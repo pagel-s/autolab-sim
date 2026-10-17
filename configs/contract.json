@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "time": "s",
+    "angle": "rad"
+  },
+  "coordinates": {
+    "up": "Z",
+    "device_front": "-Y"
+  },
+  "robot": {
+    "profile": "franka_panda",
+    "grasp_strategy": "parallel_jaw",
+    "plate_adaptation": "removable carrier with 45 mm grasp tab",
+    "status": "reachability and grasp validation pending"
+  },
+  "observations": {
+    "structured": [
+      "visible_sample_id",
+      "device_status",
+      "job_id",
+      "visible_pose"
+    ],
+    "vision": [
+      "rgb",
+      "depth",
+      "device_status"
+    ],
+    "evaluator_only": [
+      "true_identity",
+      "true_pose",
+      "fault_label",
+      "reference_result"
+    ]
+  },
+  "skills": [
+    "inspect",
+    "pick",
+    "place",
+    "open",
+    "close",
+    "start_job",
+    "await_job",
+    "read_result",
+    "quarantine"
+  ],
+  "outcome_backends": [
+    "synthetic_debug",
+    "recorded_data",
+    "validated_surrogate"
+  ],
+  "physics_backend": "isaac_adapter_pending",
+  "success": {
+    "all_required_steps": true,
+    "identity_correct": true,
+    "physical_transfers_verified": true,
+    "results_have_provenance": true
+  },
+  "fault_families": [
+    "nominal",
+    "pose_offset",
+    "misaligned_load",
+    "occupied_destination",
+    "identity_uncertain"
+  ]
+}

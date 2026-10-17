@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "workflow": "biology.workflow.json",
+  "layout": "biology.layout.json",
+  "capability_bindings": {
+    "incubate": [
+      "incubator"
+    ],
+    "fluorescence": [
+      "reader"
+    ]
+  },
+  "destination_bindings": {
+    "output_rack": "output"
+  },
+  "samples": [
+    {
+      "id": "plate-001",
+      "type": "plate384_carrier",
+      "rigid_body_prim": "/World/Sample/Sample",
+      "initial_location": "input",
+      "identity_observation": "barcode_or_structured_id; perception adapter pending"
+    }
+  ],
+  "outcomes": {
+    "provider": "synthetic_debug",
+    "recorded_dataset": null
+  },
+  "development_seeds": [
+    11,
+    23,
+    37
+  ],
+  "held_out_seeds": [
+    101,
+    103,
+    107
+  ],
+  "faults": {
+    "family": "nominal",
+    "position_offset_m": 0,
+    "occupied_destination": false
+  },
+  "physical_validation_status": "pending"
+}

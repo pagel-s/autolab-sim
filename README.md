@@ -1,0 +1,55 @@
+# Autonomous lab benchmark — materials and biology
+
+This workspace starts preparation points 1–3: an isolated Isaac environment, two sourced workflows, and two modular OpenUSD equipment cells. It is independent of the existing browser gallery.
+
+- **Materials:** identify prepared specimen → weigh → load compression fixture → test → archive result and specimen.
+- **Biology:** identify prepared 384-well cell-free reaction plate → incubate → load fluorescence reader → associate per-well results → archive.
+
+Read [reference/adaptation notes](docs/references.md) before treating either as a reproduction of a published experiment. Read [architecture](docs/architecture.md) for the extension contracts. Everything here is initial preparation, not a claim of a completed embodied benchmark.
+
+## Files
+
+`configs/`: independent workflow DAGs, layouts, device capabilities and common contract.
+`assets/`: eight reusable metric USD assets and two referenced cell stages.
+`scripts/build_assets.py`: reproducible original geometry, collisions, mass, joints and frames.
+`scripts/workflow_runtime.py`: backend-neutral state and result contract.
+`tests/`: meaningful nominal, fault/recovery, sequencing and provenance checks.
+`reports/`: installation and validation evidence.
+`vendor/IsaacLab/`: pinned upstream checkout; excluded from our source control.
+
+## Rebuild without a GPU
+
+```sh
+.venv-assets/bin/python scripts/configure.py
+.venv-assets/bin/python scripts/build_assets.py
+.venv-assets/bin/python scripts/validate_assets.py
+python3 -m unittest discover -s tests -v
+```
+
+## Important remaining validation
+
+The USD structure check is not an Isaac physics check. Robot loading, reachability, carrier compatibility and contact-based transfers still require validation. GPU physics, both cell cameras, drawer/shuttle motion, official robot training and checkpoint reload have now passed smoke checks. Scientific measurements are not inferred from rigid-body contacts. Data replay/surrogate providers are still to implement. Geometry dimensions are a mix of sourced envelope dimensions and marked design assumptions. Keep the source/provenance fields when replacing them.
+
+## Review the first layouts
+
+- [Materials geometry preview](reports/materials-preview.png)
+- [Biology geometry preview](reports/biology-preview.png)
+- [Benchmark cards and extension paths](docs/benchmark-cards.md)
+- [Isaac setup and commands](docs/infrastructure.md)
+- [Asset structure checks](reports/asset-validation.json)
+- [Workflow contract tests](reports/contract-tests.txt)
+
+The previews show original USD geometry using a small diagnostic renderer. They contain no robot yet and are not RTX camera output. Each cell has a named robot mount reserved for the supported upstream robot. The installed Isaac environment passes the current OpenUSD validators for all ten files, including physics, shading, references and stage structure. Earlier legacy-checker failures are retained in reports for traceability. These checks do not exercise dynamic physics.
+
+## Current status
+
+Isaac dependencies installed successfully using the pinned upstream lockfile. See `reports/installed-versions.json`. Upstream repository VERSION is 3.0.0 while its core Python distribution reports 28.0.0; the commit hash, not these differing version labels, is our reproducibility anchor. NVIDIA licence acceptance was explicitly authorised. First launch, both cell camera/physics checks, the official Franka reach task, two training iterations and a 64-step checkpoint playback have passed. These are infrastructure checks, not a trained laboratory manipulation policy. The host Ubuntu version remains outside NVIDIA's listed supported OS versions.
+
+## Runtime evidence
+
+- [Materials RTX render](reports/materials-isaac.png)
+- [Biology RTX render](reports/biology-isaac.png)
+- [Franka checkpoint playback](reports/franka-playback.mp4)
+- [Readiness report](reports/readiness.json)
+
+Run `./scripts/run_cell.sh materials` or `./scripts/run_cell.sh biology` for a bounded cell check. These commands use the licence acceptance authorised for this installation.
