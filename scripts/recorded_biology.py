@@ -20,6 +20,8 @@ class RecordedPlate:
         self.wells = []
         seen = set()
         for row_id, row in enumerate(csv.DictReader(io.StringIO(raw.decode())), 2):
+            ambiguous = any(float(row[f'value_{i}']) == -1 for i in range(1,4))
+            candidates = [row[f'well_{i}'] for i in range(1,4)]
             for replicate in range(1, 4):
                 well = row[f'well_{replicate}']
                 value = float(row[f'value_{replicate}'])
@@ -28,14 +30,16 @@ class RecordedPlate:
                 if not math.isfinite(value) or value < -1:
                     raise ValueError('invalid fluorescence')
                 seen.add(well)
-                self.wells.append(dict(well_id=well, formulation_id=f'AL1-row-{row_id}',
-                    replicate_id=replicate, fluorescence_au=None if value == -1 else value,
+                self.wells.append(dict(well_id=None if ambiguous else well,
+                    source_well_column=well, candidate_wells=candidates if ambiguous else [well],
+                    mapping_status='ambiguous_after_source_outlier_reordering' if ambiguous else 'source_column_mapping', formulation_id=f'AL1-row-{row_id}',
+                    replicate_id=None if ambiguous else replicate, source_replicate_slot=replicate, fluorescence_au=None if value == -1 else value,
                     quality='source_rejected' if value == -1 else 'reported', source_csv_line=row_id))
         if not self.wells: raise ValueError('empty plate')
 
     def result(self, sample_id, job_id):
         return dict(sample_id=sample_id, job_id=job_id, provenance='recorded_data',
             doi='10.1038/s41467-020-15798-5', source=SOURCE, revision=REVISION,
-            sha256=self.sha256, source_plate='plate_AL_1', wells=self.wells,
+            sha256=self.sha256, provider_version='2-outlier-mapping-aware', source_plate='plate_AL_1', wells=self.wells,
             units='instrument arbitrary fluorescence units',
-            limitation='Replay of authors processed replicate table; -1 is excluded, not negative fluorescence. Unlisted wells and control measurements are unavailable in this file. No simulated biochemical response.')
+            limitation='Replay of authors processed replicate table; -1 is excluded, not negative fluorescence. Source preprocessing reorders readings in outlier rows without reordering well labels; those readings have no asserted well or replicate identity. Unlisted wells and control measurements are unavailable in this file. No simulated biochemical response.')

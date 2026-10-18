@@ -19,7 +19,7 @@ def main():
  report=rollout(client,policy)
  report['initial_observation']=initial
  report['code_base_commit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
- report['implementation_sha256']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'labenv/agents.py',ROOT/'labenv/environment.py',ROOT/'labenv/biology_backend.py',ROOT/'labenv/isaac_backend.py']}
+ report['client_files_sha256_at_finish']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'labenv/agents.py',ROOT/'labenv/environment.py',ROOT/'labenv/biology_backend.py',ROOT/'labenv/isaac_backend.py']}
  if a.policy=='q':report['policy_sha256']=hashlib.sha256((ROOT/'reports/skill-q/policy.json').read_bytes()).hexdigest()
  report.update(policy=a.policy,metadata=getattr(policy,'metadata',{}),generations=getattr(policy,'generations',[]))
  out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,indent=2)+'\n')

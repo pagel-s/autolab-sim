@@ -97,7 +97,7 @@ class LabEnvironment:
         # row, hashes, true state, backend paths and fault labels stay evaluator-only.
         result = {k: deepcopy(raw[k]) for k in ('job_id', 'provenance', 'mass_kg', 'author_reported_toughness_J', 'wells', 'units', 'programmed_temperature_C', 'programmed_duration_s', 'limitation') if k in raw}
         if 'wells' in result:
-            result['wells'] = [{k:v for k,v in well.items() if k != 'source_csv_line'} for well in result['wells']]
+            result['wells'] = [{k:v for k,v in well.items() if k not in ('source_csv_line', 'source_well_column', 'source_replicate_slot')} for well in result['wells']]
         return result
 
     def step(self, action):

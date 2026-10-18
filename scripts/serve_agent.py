@@ -1,5 +1,7 @@
 """Run the Isaac agent API on loopback. Seed/fault are controlled by the harness."""
 import argparse
+import hashlib
+import subprocess
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,6 +27,10 @@ def main():
     env=LabEnvironment(config,IsaacBackend())
     directory=ROOT/'reports/agent-server'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     directory.mkdir(parents=True,exist_ok=True)
+    source_files = list((ROOT/'labenv').glob('*.py')) + [ROOT/'scripts/recorded_biology.py', ROOT/'scripts/recorded_materials.py']
+    provenance = {'commit': subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+                  'source_sha256_at_start': {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}}
+    (directory/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     (directory/'configuration.json').write_text(json.dumps(config,indent=2)+'\n')
     episode_number=0
     def save():
