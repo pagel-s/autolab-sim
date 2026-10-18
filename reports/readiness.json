@@ -5,7 +5,7 @@
   "official_robot_task": "Franka reach: 16 environments, 2 training iterations",
   "camera_smoke": "both cells passed, 960x720 RGBA",
   "training_checkpoint_reload": "passed: model_1.pt, 64-step rendered playback",
-  "workflow_contract_tests": "8 passed",
+  "workflow_contract_tests": "18 software tests passed, including HTTP boundary tests",
   "scenario_bindings": "both validated",
   "usd_assets": 8,
   "usd_cells": 2,
@@ -23,9 +23,12 @@
   "materials_episode": "nominal-101 passed; misaligned_load-23 recovered and passed; identity_uncertain-37 safely stopped",
   "remaining": [
     "Biology physical episode and sourced outcome provider",
-    "LLM/RL environment interface and agent evaluation",
-    "General collision-aware planning and configurable-layout validation",
+    "LLM evaluation with models and broader held-out scenarios",
+    "General collision-aware planning, rotated layouts and multiple samples",
     "Calibrated device interfaces, contact properties and geometry",
-    "Broad fault/seed evaluation"
-  ]
+    "Vision observations, low-level embodied RL wrapper and vectorization"
+  ],
+  "agent_interface": "Python reset/observe/step and loopback HTTP API; tested independent client",
+  "configurable_environment": "Independent workflow/layout/motion/devices/providers; translated balance +20 mm validated without policy or motion changes",
+  "agent_environment_validation": "nominal/reset, agent-selected physical recovery, identity safe stop, shifted layout, independent HTTP-client full episode passed"
 }

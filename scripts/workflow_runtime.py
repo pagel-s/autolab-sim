@@ -1,6 +1,7 @@
 """Backend-neutral orchestration contract; does not simulate robot success."""
 from dataclasses import dataclass, field
 import json, math
+from copy import deepcopy
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 class Rejected(ValueError): pass
@@ -21,10 +22,11 @@ class Sample:
     completed: set=field(default_factory=set)
     results: list=field(default_factory=list)
 class Workflow:
-    def __init__(self, name, samples, mode='contract_test'):
-        self.definition=json.loads((ROOT/'configs'/f'{name}.workflow.json').read_text())
-        self.devices=json.loads((ROOT/'configs'/'devices.json').read_text())
+    def __init__(self, name, samples, mode='contract_test', *, definition=None, devices=None, destinations=None):
+        self.definition=deepcopy(definition) if definition is not None else json.loads((ROOT/'configs'/f'{name}.workflow.json').read_text())
+        self.devices=deepcopy(devices) if devices is not None else json.loads((ROOT/'configs'/'devices.json').read_text())
         self.samples={s.identity:s for s in samples};self.jobs={};self.occupancy={};self.events=[];self.mode=mode
+        self.destinations=set(destinations or [])|{s.location for s in samples}
         self.clock=0.;self.counter=0
     def record(self,event,**data):self.events.append(dict(time=self.clock,event=event,**data))
     def identify(self,sid,observed_id):
@@ -35,7 +37,7 @@ class Workflow:
         self.samples[sid].verified=True;self.samples[sid].completed.add('identify');self.record('identified',sample=sid)
     def transfer(self,sid,destination,evidence):
         s=self.samples[sid]
-        destinations=set(self.devices)|{step['destination'] for step in self.definition['steps'] if 'destination' in step}|{'input'}
+        destinations=self.destinations|set(self.devices)|{step['destination'] for step in self.definition['steps'] if 'destination' in step}|{'input'}
         if destination not in destinations:raise Rejected('unknown destination')
         if not s.verified:raise Rejected('identity not verified')
         if any(j['sample']==sid and j['state']=='running' for j in self.jobs.values()):raise Rejected('sample locked by running job')

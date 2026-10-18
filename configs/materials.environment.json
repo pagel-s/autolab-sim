@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "id": "materials-agent-v1",
+  "workflow": "materials.workflow.json",
+  "layout": "materials.layout.json",
+  "devices": "devices.json",
+  "motion": "materials.motion.json",
+  "stage": "../assets/materials_cell.usda",
+  "asset_root": "../assets",
+  "samples": [
+    {
+      "id": "specimen-001",
+      "type": "specimen",
+      "rigid_body_prim": "/World/Sample/Sample",
+      "initial_location": "input"
+    }
+  ],
+  "capability_bindings": {
+    "weigh": [
+      "balance"
+    ],
+    "compress": [
+      "compression"
+    ]
+  },
+  "destination_bindings": {
+    "tested_rack": "output"
+  },
+  "providers": {
+    "weigh": {
+      "kind": "support_force"
+    },
+    "compress": {
+      "kind": "bear_record",
+      "campaign": 1,
+      "n": 8,
+      "theta": 75,
+      "r": 2,
+      "t": 0.7
+    }
+  },
+  "max_actions": 40,
+  "initial_xy_jitter_m": 0.001,
+  "observation_mode": "structured_device_reports",
+  "reward": {
+    "success": 1.0,
+    "rejection": -0.05
+  },
+  "control_mode": "skills"
+}

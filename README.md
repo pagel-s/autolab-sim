@@ -59,3 +59,16 @@ Run `./scripts/run_cell.sh materials` or `./scripts/run_cell.sh biology` for a b
 See [the episode guide](docs/materials-episode.md) for commands, dataset preparation, physical gates, and explicit limitations. Run `./scripts/run_materials.sh nominal 101` to execute the materials baseline. Additional cases exercise physical misalignment recovery and uncertain-identity rejection.
 
 The baseline uses actual finger contacts and station support forces. Its controller reads true poses, and its compression result comes from an author-published experiment; it does not simulate fracture or demonstrate LLM performance. The balance is configured as an open-pan instrument for loading. Detailed reports and milestone images live in `reports/materials-episode/`.
+
+## Agent interface and configurable layouts
+
+The current runner is the [agent environment](docs/agent-environment.md), with Python `reset/observe/step`, a loopback HTTP API, strict action schemas, and evaluator-only evidence. Workflow, layout, device bindings, motion profiles, and scientific providers are configured separately. The older `run_materials.sh` command now delegates to this implementation.
+
+```sh
+./scripts/run_agent.sh configs/materials.environment.json nominal 101 --exercise-reset
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/serve_agent.py --port 8782
+# In another terminal, while the server is running:
+python3 scripts/agent_client.py --run-baseline
+```
+
+The current adapter validates one materials specimen with structured device observations and privileged internal robot skills. It is not yet an LLM evaluation result, a vectorized RL environment, or a biology manipulation implementation.

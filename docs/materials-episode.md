@@ -1,5 +1,7 @@
 # Materials manipulation and recorded-measurement baseline
 
+The original runner has been replaced by the [agent environment](agent-environment.md). `run_materials.sh` remains a compatibility command; new reports are under `reports/agent-environment/`. Results described below in `reports/materials-episode/` are the historical pre-interface acceptance checks.
+
 This episode connects a real Isaac contact simulation to the workflow contract and an author-published compression dataset. The robot is a scripted, privileged-state baseline. It does not establish LLM performance, learned manipulation, or physical material deformation.
 
 ## Scientific scope

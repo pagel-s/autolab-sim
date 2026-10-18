@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "controller": "privileged_ik_skill",
+  "validated_layout": "materials.layout.json",
+  "grasp_offset": [
+    0,
+    0,
+    0.021
+  ],
+  "release_height_m": 0.002,
+  "stations": {
+    "input": {
+      "pick_approach": [
+        0,
+        0,
+        0.22
+      ],
+      "pick_lift": [
+        0,
+        0,
+        0.18
+      ],
+      "retreat": [
+        [
+          0,
+          0,
+          0.22
+        ]
+      ],
+      "support": "Base",
+      "load_frame": "Base/Frames/load"
+    },
+    "balance": {
+      "pick_approach": [
+        0,
+        0,
+        0.254
+      ],
+      "pick_lift": [
+        0,
+        0,
+        0.054
+      ],
+      "retreat": [
+        [
+          0,
+          0,
+          0.254
+        ],
+        [
+          0,
+          -0.3,
+          0.254
+        ]
+      ],
+      "support": "Base",
+      "load_frame": "Base/Frames/load"
+    },
+    "compression": {
+      "pick_approach": [
+        0,
+        0,
+        0.176
+      ],
+      "pick_lift": [
+        0,
+        0,
+        0.056
+      ],
+      "retreat": [
+        [
+          0,
+          0,
+          0.176
+        ],
+        [
+          0,
+          -0.2825,
+          0.176
+        ]
+      ],
+      "support": "Base",
+      "load_frame": "Base/Frames/load"
+    },
+    "output": {
+      "pick_approach": [
+        0,
+        0,
+        0.284
+      ],
+      "pick_lift": [
+        0,
+        0,
+        0.18
+      ],
+      "retreat": [
+        [
+          0,
+          0,
+          0.284
+        ]
+      ],
+      "support": "Base",
+      "load_frame": "Base/Frames/load"
+    }
+  },
+  "routes": {
+    "input->balance": [
+      {
+        "frame": "robot_base",
+        "offset": [
+          0.3,
+          0.33,
+          0.33
+        ]
+      },
+      {
+        "frame": "robot_base",
+        "offset": [
+          0,
+          0.38,
+          0.33
+        ]
+      },
+      {
+        "frame": "robot_base",
+        "offset": [
+          -0.3,
+          0.33,
+          0.33
+        ]
+      },
+      {
+        "frame": "balance",
+        "offset": [
+          0,
+          -0.3,
+          0.254
+        ]
+      },
+      {
+        "frame": "balance",
+        "offset": [
+          0,
+          -0.25,
+          0.027
+        ]
+      },
+      {
+        "frame": "balance",
+        "offset": [
+          0,
+          0,
+          0.027
+        ]
+      }
+    ],
+    "balance->compression": [
+      {
+        "frame": "balance",
+        "offset": [
+          0,
+          -0.25,
+          0.054
+        ]
+      },
+      {
+        "frame": "robot_base",
+        "offset": [
+          -0.3,
+          0.33,
+          0.37
+        ]
+      },
+      {
+        "frame": "compression",
+        "offset": [
+          0,
+          -0.2825,
+          0.116
+        ]
+      },
+      {
+        "frame": "compression",
+        "offset": [
+          0,
+          0,
+          0.027
+        ]
+      }
+    ],
+    "compression->output": [
+      {
+        "frame": "compression",
+        "offset": [
+          0,
+          -0.2825,
+          0.116
+        ]
+      },
+      {
+        "frame": "robot_base",
+        "offset": [
+          -0.3,
+          0.33,
+          0.37
+        ]
+      },
+      {
+        "frame": "output",
+        "offset": [
+          0,
+          0,
+          0.234
+        ]
+      },
+      {
+        "frame": "output",
+        "offset": [
+          0,
+          0,
+          0.027
+        ]
+      }
+    ],
+    "balance->balance": [],
+    "compression->compression": [],
+    "output->output": [],
+    "input->input": []
+  },
+  "robot": {
+    "orientation_wxyz": [
+      0.70710678,
+      0,
+      0,
+      0.70710678
+    ],
+    "default_joints": [
+      0,
+      -0.569,
+      0,
+      -2.81,
+      0,
+      3.037,
+      0.741,
+      0.04,
+      0.04
+    ],
+    "tcp_orientation_wxyz": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  "joint_initial_positions": {
+    "compression/Joints/crosshead": 0.5
+  }
+}

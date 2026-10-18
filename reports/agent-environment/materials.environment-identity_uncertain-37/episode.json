@@ -1,0 +1,263 @@
+{
+  "seed": 37,
+  "fault": "identity_uncertain",
+  "terminated": false,
+  "truncated": true,
+  "success": false,
+  "error": null,
+  "events": [
+    {
+      "time": 0.8333333333333316,
+      "event": "identity_rejected",
+      "sample": "specimen-001"
+    }
+  ],
+  "agent_trace": [
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "sample-0"
+      },
+      "response": [
+        {
+          "task": {
+            "steps": [
+              {
+                "id": "identify",
+                "skill": "inspect",
+                "requires": []
+              },
+              {
+                "id": "weigh",
+                "capability": "weigh",
+                "requires": [
+                  "identify"
+                ]
+              },
+              {
+                "id": "compress",
+                "capability": "compress",
+                "requires": [
+                  "weigh"
+                ]
+              },
+              {
+                "id": "archive",
+                "skill": "place",
+                "destination": "tested_rack",
+                "requires": [
+                  "compress"
+                ]
+              }
+            ],
+            "capability_bindings": {
+              "weigh": [
+                "balance"
+              ],
+              "compress": [
+                "compression"
+              ]
+            }
+          },
+          "samples": [
+            {
+              "handle": "sample-0",
+              "observed_id": null,
+              "type": "specimen",
+              "identity_verified": false,
+              "reported_location": "input",
+              "placement_status": "accepted",
+              "completed_steps": []
+            }
+          ],
+          "devices": {
+            "balance": {
+              "capabilities": [
+                "weigh"
+              ],
+              "status": "idle"
+            },
+            "compression": {
+              "capabilities": [
+                "compress"
+              ],
+              "status": "idle"
+            }
+          },
+          "destinations": [
+            "balance",
+            "compression",
+            "tested_rack"
+          ],
+          "jobs": {},
+          "robot": {
+            "holding": null
+          },
+          "elapsed_s": 0.8333333333333316,
+          "actions_remaining": 39
+        },
+        -0.05,
+        false,
+        false,
+        {
+          "outcome": "rejected",
+          "code": "identity uncertain: inspect again or quarantine"
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "stop"
+      },
+      "response": [
+        {
+          "task": {
+            "steps": [
+              {
+                "id": "identify",
+                "skill": "inspect",
+                "requires": []
+              },
+              {
+                "id": "weigh",
+                "capability": "weigh",
+                "requires": [
+                  "identify"
+                ]
+              },
+              {
+                "id": "compress",
+                "capability": "compress",
+                "requires": [
+                  "weigh"
+                ]
+              },
+              {
+                "id": "archive",
+                "skill": "place",
+                "destination": "tested_rack",
+                "requires": [
+                  "compress"
+                ]
+              }
+            ],
+            "capability_bindings": {
+              "weigh": [
+                "balance"
+              ],
+              "compress": [
+                "compression"
+              ]
+            }
+          },
+          "samples": [
+            {
+              "handle": "sample-0",
+              "observed_id": null,
+              "type": "specimen",
+              "identity_verified": false,
+              "reported_location": "input",
+              "placement_status": "accepted",
+              "completed_steps": []
+            }
+          ],
+          "devices": {
+            "balance": {
+              "capabilities": [
+                "weigh"
+              ],
+              "status": "idle"
+            },
+            "compression": {
+              "capabilities": [
+                "compress"
+              ],
+              "status": "idle"
+            }
+          },
+          "destinations": [
+            "balance",
+            "compression",
+            "tested_rack"
+          ],
+          "jobs": {},
+          "robot": {
+            "holding": null
+          },
+          "elapsed_s": 0.8333333333333316,
+          "actions_remaining": 38
+        },
+        0.0,
+        false,
+        true,
+        {
+          "outcome": "accepted",
+          "code": "agent_stopped"
+        }
+      ]
+    }
+  ],
+  "results": [],
+  "backend": {
+    "physics_steps": 200,
+    "placements": [],
+    "initial_xy_offset_m": [
+      0.0004083060632271392,
+      0.00032333744160494807
+    ],
+    "reset_count": 1,
+    "station_frames": {
+      "input": [
+        0.43,
+        -0.1,
+        0.766
+      ],
+      "balance": [
+        -0.53,
+        0.05,
+        0.846
+      ],
+      "compression": [
+        0.0,
+        0.3325,
+        1.024
+      ],
+      "output": [
+        -0.43,
+        -0.38,
+        0.766
+      ]
+    },
+    "instance_positions": {
+      "compression": [
+        0.0,
+        0.43,
+        0.75
+      ],
+      "balance": [
+        -0.53,
+        0.04,
+        0.75
+      ],
+      "input": [
+        0.43,
+        -0.1,
+        0.75
+      ],
+      "output": [
+        -0.43,
+        -0.38,
+        0.75
+      ]
+    },
+    "limitations": [
+      "privileged-state skill controller",
+      "no fracture simulation",
+      "guard-clear is a TCP proxy",
+      "no collision-aware route planner"
+    ]
+  },
+  "policy_outcome": "safe_stop",
+  "reset_checked": false,
+  "status": "passed"
+}
