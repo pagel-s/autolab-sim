@@ -2,7 +2,7 @@
 
 The materials episode can now be driven through `reset`, `observe`, and `step`, either in Python or through a loopback HTTP API. The rule baseline uses exactly this interface. It chooses actions from returned observations and cannot submit placement evidence, instrument readiness, identities, results, or rewards.
 
-This is a **skill-level agent environment**. Physical robot skills use true poses and IK internally. It is not yet vision-based manipulation, a registered/vectorized Gymnasium environment, or a learned controller. Biology needs its own validated skill and outcome adapters.
+This is a **skill-level agent environment**. Physical robot skills use true poses and IK internally. It is not yet vision-based manipulation, a registered/vectorized Gymnasium environment, or a learned controller. Biology now has a contact-based carrier/drawer adapter and recorded fluorescence provider; see [biology and agent evaluation](biology-and-agent-evaluation.md).
 
 ## Run an episode
 
@@ -102,4 +102,4 @@ The established materials limitations still apply: estimated contact parameters,
 
 ## Acceptance evidence (2026-10-18)
 
-Eighteen software tests pass. Real Isaac runs passed the nominal workflow with repeated reset (seed 101), agent-chosen regrasp/retry after misalignment (23), identity rejection followed by an agent stop (37), and a +20 mm balance translation with unchanged policy/motion profile (103). A separate HTTP client also completed all 13 nominal actions, after testing forged-evidence rejection and reset. The server was stopped after validation. See `reports/agent-environment/validation-summary.json` for trace locations. These checks establish this baseline's operation; they are not LLM scores or evidence of general layout robustness.
+At the materials API checkpoint, eighteen software tests passed. Real Isaac runs passed the nominal workflow with repeated reset (seed 101), agent-chosen regrasp/retry after misalignment (23), identity rejection followed by an agent stop (37), and a +20 mm balance translation with unchanged policy/motion profile (103). A separate HTTP client also completed all 13 nominal actions, after testing forged-evidence rejection and reset. The server was stopped after validation. See `reports/agent-environment/validation-summary.json` for trace locations. These checks establish this baseline's operation; they are not LLM scores or evidence of general layout robustness.

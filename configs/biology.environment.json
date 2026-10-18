@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "id": "biology-agent-v1",
+  "workflow": "biology.workflow.json",
+  "layout": "biology.layout.json",
+  "devices": "devices.json",
+  "motion": "biology.motion.json",
+  "stage": "../assets/biology_cell.usda",
+  "asset_root": "../assets",
+  "samples": [
+    {
+      "id": "plate-AL1",
+      "type": "plate384_carrier",
+      "rigid_body_prim": "/World/Sample/Sample",
+      "initial_location": "input",
+      "mass_kg": 0.075
+    }
+  ],
+  "capability_bindings": {
+    "incubate": [
+      "incubator"
+    ],
+    "fluorescence": [
+      "reader"
+    ]
+  },
+  "destination_bindings": {
+    "output_rack": "output"
+  },
+  "providers": {
+    "incubate": {
+      "kind": "programmed_exposure",
+      "duration_s": 18000,
+      "temperature_C": 30
+    },
+    "read": {
+      "kind": "cell_free_record"
+    }
+  },
+  "max_actions": 40,
+  "initial_xy_jitter_m": 0.001,
+  "observation_mode": "structured_device_reports",
+  "reward": {
+    "success": 1.0,
+    "rejection": -0.05
+  },
+  "control_mode": "skills"
+}

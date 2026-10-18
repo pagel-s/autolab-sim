@@ -18,7 +18,10 @@ def main():
     p.add_argument('--port',type=int,default=8782)
     args=p.parse_args()
     config=load_scenario(args.config)
-    from labenv.isaac_backend import IsaacBackend
+    if config['samples'][0]['type'] == 'plate384_carrier':
+        from labenv.biology_backend import BiologyBackend as IsaacBackend
+    else:
+        from labenv.isaac_backend import IsaacBackend
     env=LabEnvironment(config,IsaacBackend())
     directory=ROOT/'reports/agent-server'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     directory.mkdir(parents=True,exist_ok=True)

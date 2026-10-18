@@ -21,7 +21,10 @@ def main():
     out=ROOT/'reports/agent-environment'/f'{Path(args.config).stem}-{args.fault}-{args.seed}'
     out.mkdir(parents=True,exist_ok=True)
     (out/'episode.json').write_text(json.dumps({'status':'running'})+'\n')
-    from labenv.isaac_backend import IsaacBackend
+    if config['samples'][0]['type'] == 'plate384_carrier':
+        from labenv.biology_backend import BiologyBackend as IsaacBackend
+    else:
+        from labenv.isaac_backend import IsaacBackend
     backend=IsaacBackend(render_dir=out)
     env=LabEnvironment(config,backend)
     report={'status':'failed'}

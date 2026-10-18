@@ -75,7 +75,7 @@ def reader():
  a.box('Base/back',(0,.23,.19),(.44,.02,.27));a.box('Base/upperFront',(0,-.23,.245),(.44,.02,.16),'blue')
  a.box('Base/frontSill',(0,-.23,.083),(.44,.02,.036),'dark')
  # Aperture z=.101..165, enough for plate/carrier assembly.
- a.body('Drawer',(0,-.12,.112),.8);a.box('Drawer/tray',(0,0,0),(.19,.28,.012),'metal');a.box('Drawer/fascia',(0,-.13,.019),(.205,.018,.05),'dark')
+ a.body('Drawer',(0,-.12,.112),.8);a.box('Drawer/tray',(0,0,0),(.19,.28,.012),'metal');a.box('Drawer/fascia',(0,-.13,-.02),(.205,.018,.05),'dark')
  for i,x in enumerate([-.078,.078]):a.box(f'Drawer/guide{i}',(x,0,.01),(.008,.10,.012),'blue')
  a.frame('Drawer','load',(0,0,.006));a.frame('Drawer','approach',(0,0,.15));a.slider('drawer','Drawer',(0,-.12,.112),'Y',(-.26,0))
  a.panel('Base',(0,-.245,.245),.17)
@@ -89,7 +89,7 @@ def incubator():
  a.box('Base/back',(0,.235,.42),(.42,.02,.72));a.box('Base/front',(0,-.235,.50),(.42,.02,.56),'shell')
  a.box('Base/sill',(0,-.235,.09),(.42,.02,.06),'dark');a.panel('Base',(0,-.25,.64),.16)
  for i in range(5):a.box(f'Base/shelf{i}',(0,.04,.27+i*.09),(.34,.32,.008),'metal')
- a.body('Shuttle',(0,-.12,.147),1);a.box('Shuttle/tray',(0,0,0),(.19,.28,.012),'metal');a.box('Shuttle/door',(0,-.13,.024),(.22,.018,.075),'blue')
+ a.body('Shuttle',(0,-.12,.147),1);a.box('Shuttle/tray',(0,0,0),(.19,.28,.012),'metal');a.box('Shuttle/door',(0,-.13,-.02),(.22,.018,.05),'blue')
  a.frame('Shuttle','load',(0,0,.006));a.frame('Shuttle','approach',(0,0,.15));a.slider('shuttle','Shuttle',(0,-.12,.147),'Y',(-.28,0));a.save()
 
 def rack(name,plate=False):
@@ -119,9 +119,9 @@ def plate():
  for r in range(16):
   for c in range(24):a.box(f'Sample/well_{r}_{c}',((c-11.5)*.0045,(r-7.5)*.0045,.0046),(.0036,.0036,.0002),'green',False)
  # A collision shell, bottom, sidewalls and grasp tab, no full solid block.
- a.box('Sample/carrier',(0,0,.001),(.146,.104,.002),'blue');a.box('Sample/graspTab',(0,-.070,.009),(.045,.036,.016),'blue')
+ a.box('Sample/carrier',(0,0,.001),(.146,.104,.002),'blue');a.box('Sample/graspTab',(0,-.070,.016),(.045,.036,.030),'blue')
  a.box('Sample/idmark',(-.055,-.0429,.010),(.008,.0003,.008),'shell',False)
- a.frame('Sample','grasp',(0,-.070,.012));a.frame('Sample','base',(0,0,0));a.save()
+ a.frame('Sample','grasp',(0,-.070,.025));a.frame('Sample','base',(0,0,0));a.save()
 
 def scene(kind):
  cfg=json.loads((ROOT/'configs'/f'{kind}.layout.json').read_text());s=Usd.Stage.CreateNew(str(OUT/(kind+'_cell.usda')));UsdGeom.SetStageUpAxis(s,UsdGeom.Tokens.z);UsdGeom.SetStageMetersPerUnit(s,1);UsdPhysics.SetStageKilogramsPerUnit(s,1)

@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from workflow_runtime import Evidence
 from recorded_materials import RecordedCompression
+from recorded_biology import RecordedPlate
 
 
 class IsaacBackend:
@@ -45,12 +46,10 @@ class IsaacBackend:
         for step, provider in config['providers'].items():
             if provider['kind'] == 'bear_record':
                 self.sources[step] = RecordedCompression(**{k:v for k,v in provider.items() if k!='kind'})
-            elif provider['kind'] != 'support_force':
+            elif provider['kind'] == 'cell_free_record':
+                self.sources[step] = RecordedPlate()
+            elif provider['kind'] not in ('support_force', 'programmed_exposure'):
                 raise ValueError('unsupported outcome provider')
-        if len(self.sources) != 1:
-            raise ValueError('Isaac materials adapter requires one bound compression record')
-        if config['samples'][0]['type'] != 'specimen':
-            raise ValueError('plate manipulation requires a separate validated skill profile')
         if self.world is not None:
             self.world.stop()
             self.world.clear()
@@ -83,7 +82,7 @@ class IsaacBackend:
             orientation=np.array(robot_config['orientation_wxyz']), end_effector_prim_name='panda_hand',
             gripper_open_position=np.array([.04,.04])))
         self.sample = self.world.scene.add(SingleRigidPrim(specimen['rigid_body_prim'], name='sample'))
-        UsdPhysics.MassAPI(stage.GetPrimAtPath(specimen['rigid_body_prim'])).GetMassAttr().Set(next(iter(self.sources.values())).mass_kg)
+        UsdPhysics.MassAPI(stage.GetPrimAtPath(specimen['rigid_body_prim'])).GetMassAttr().Set(specimen.get('mass_kg', getattr(next(iter(self.sources.values())), 'mass_kg', .075)))
         for path, position in config['motion']['joint_initial_positions'].items():
             prim = stage.GetPrimAtPath('/World/'+path)
             if not prim: raise ValueError('configured joint is absent')
@@ -194,7 +193,7 @@ class IsaacBackend:
         for point in self.config['motion']['routes'][f'{source}->{station}']:
             self.move_tcp(self.frame(point['frame'])+point['offset'])
         goal = self.frame(station)+[0,0,self.config['motion']['release_height_m']]
-        if self.fault=='misaligned_load' and not self.injected and 'weigh' in self.config['devices'].get(station,{}).get('capabilities',[]):
+        if self.fault=='misaligned_load' and not self.injected and any(c in self.config['devices'].get(station,{}).get('capabilities',[]) for c in ('weigh','incubate')):
             goal += [.012,0,0]
             self.injected = True
         self.move_tcp(self.tcp()+goal-self.sample_pos(),1)
@@ -229,7 +228,8 @@ class IsaacBackend:
             guard_clear=evidence.robot_clear,weighed=any(s.get('capability')=='weigh' and s['id'] in completed for s in self.config['workflow']['steps']))
 
     def duration(self, step):
-        return self.sources[step].curve[-1][0] if step in self.sources else 0.
+        source = self.sources.get(step)
+        return source.curve[-1][0] if isinstance(source, RecordedCompression) else self.config['providers'][step].get('duration_s', 0.)
 
     def await_job(self, seconds):
         self.record('instrument_wait',duration_s=seconds,clock_mode='discrete_event_replay')
@@ -237,7 +237,12 @@ class IsaacBackend:
 
     def result(self, sid, step, jid, device):
         kind = self.config['providers'][step]['kind']
-        if kind=='bear_record': return self.sources[step].result(sid,jid)
+        if kind in ('bear_record','cell_free_record'): return self.sources[step].result(sid,jid)
+        if kind == 'programmed_exposure':
+            p = self.config['providers'][step]
+            return dict(sample_id=sid, job_id=jid, provenance='simulated_sensor',
+                        programmed_temperature_C=p['temperature_C'], programmed_duration_s=p['duration_s'],
+                        limitation='Programmed discrete-event exposure; no thermal or reaction dynamics.')
         return dict(sample_id=sid,job_id=jid,provenance='simulated_sensor',
             mass_kg=(self.last_force[device]-self.tare[device])/9.81,
             calibration='uncalibrated support force estimate')

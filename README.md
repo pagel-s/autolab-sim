@@ -28,7 +28,7 @@ python3 -m unittest discover -s tests -v
 
 ## Important remaining validation
 
-The USD structure check is not an Isaac physics check. The materials cell now has a scripted contact-based transfer baseline; biology carrier compatibility and transfers still require validation. GPU physics, both cell cameras, drawer/shuttle motion, official robot training and checkpoint reload have now passed smoke checks. Scientific measurements are not inferred from rigid-body contacts. A source-hashed BEAR compression-data reader is implemented; biological data replay and validated surrogates remain pending. Geometry dimensions are a mix of sourced envelope dimensions and marked design assumptions. Keep the source/provenance fields when replacing them.
+The USD structure check is not an Isaac physics check. Both materials and biology now have contact-based transport implementations; evidence and remaining limits are in the episode guides. GPU physics, both cell cameras, drawer/shuttle motion, official robot training and checkpoint reload have now passed smoke checks. Scientific measurements are not inferred from rigid-body contacts. A source-hashed BEAR compression-data reader is implemented; a source-hashed cell-free fluorescence replay is also implemented. Validated scientific surrogates remain pending. Geometry dimensions are a mix of sourced envelope dimensions and marked design assumptions. Keep the source/provenance fields when replacing them.
 
 ## Review the first layouts
 
@@ -71,4 +71,4 @@ OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/serve_agent.py
 python3 scripts/agent_client.py --run-baseline
 ```
 
-The current adapter validates one materials specimen with structured device observations and privileged internal robot skills. It is not yet an LLM evaluation result, a vectorized RL environment, or a biology manipulation implementation.
+Both domains use structured device observations and privileged internal robot skills. See [biology and agent evaluation](docs/biology-and-agent-evaluation.md) for real local-LLM runs, symbolic Q-learning and physical policy evaluation. This remains a single-cell skill environment, not vectorized motor-control RL.

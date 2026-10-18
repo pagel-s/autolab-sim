@@ -41,6 +41,7 @@ class LabEnvironment:
         self._observed_ids = {h: None for h in self._handles}
         self._physical_at = {s.identity: s.location for s in samples}
         self._pending = set()
+        self._read_results = set()
         self._held = None
         self._steps = 0
         self._terminated = self._truncated = False
@@ -67,7 +68,7 @@ class LabEnvironment:
                             'status': 'busy' if any(j['device']==d and j['state']=='running' for j in w.jobs.values()) else 'idle'}
                         for d,v in w.devices.items()},
             'destinations': sorted(set(w.devices) | set(self._config['destination_bindings'])),
-            'jobs': {jid: {'device': j['device'], 'step': j['step'], 'state': j['state']}
+            'jobs': {jid: {'device': j['device'], 'step': j['step'], 'state': j['state'], 'result_read': jid in self._read_results}
                      for jid,j in w.jobs.items()},
             'robot': {'holding': None if self._error else next((h for h,sid in self._handles.items() if sid==self._held), None),
                       'status': 'unknown' if self._error else 'ready'},
@@ -94,7 +95,10 @@ class LabEnvironment:
         raw = next(r for r in w.samples[j['sample']].results if r['job_id']==jid)
         # Only completed measurements are released. Reference parameters, source
         # row, hashes, true state, backend paths and fault labels stay evaluator-only.
-        return {k: deepcopy(raw[k]) for k in ('job_id', 'provenance', 'mass_kg', 'author_reported_toughness_J') if k in raw}
+        result = {k: deepcopy(raw[k]) for k in ('job_id', 'provenance', 'mass_kg', 'author_reported_toughness_J', 'wells', 'units', 'programmed_temperature_C', 'programmed_duration_s', 'limitation') if k in raw}
+        if 'wells' in result:
+            result['wells'] = [{k:v for k,v in well.items() if k != 'source_csv_line'} for well in result['wells']]
+        return result
 
     def step(self, action):
         if not self._ready:
@@ -182,6 +186,7 @@ class LabEnvironment:
                 w.finish(jid, self._backend.result(j['sample'], j['step'], jid, j['device']))
             elif name == 'read_result':
                 info['result'] = self._result(action['job'])
+                self._read_results.add(action['job'])
             elif name == 'stop':
                 self._truncated = True
                 info['code'] = 'agent_stopped'
