@@ -62,10 +62,10 @@ def compression():
 def balance():
  a=Asset('balance');a.body('Base',mass=4,anchored=True);a.feet(.28,.32)
  a.box('Base/base',(0,0,.05),(.28,.32,.06));a.box('Base/back',(0,.143,.16),(.28,.03,.22));a.cylinder('Base/pan',(0,.01,.09),.065,.012)
- # Open-front draft shield frame, deliberately no opaque collision volume across entry.
- for i,x in enumerate([-.13,.13]):
-  a.box(f'Base/side{i}',(x,.04,.19),(.008,.22,.20),'metal')
- a.box('Base/roof',(0,.04,.294),(.27,.22,.008),'metal');a.panel('Base',(0,-.164,.052))
+ # Automation configuration: removable draft shield is not installed.
+ # This is an open-pan handling prototype, not a validated analytical balance.
+ a.root.GetPrim().SetCustomDataByKey('configuration','open_pan; removable draft shield omitted for robot access')
+ a.panel('Base',(0,-.164,.052))
  a.frame('Base','load',(0,.01,.096));a.frame('Base','approach',(0,-.18,.16));a.save()
 
 def reader():

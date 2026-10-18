@@ -1,6 +1,6 @@
 """Backend-neutral orchestration contract; does not simulate robot success."""
 from dataclasses import dataclass, field
-import json
+import json, math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 class Rejected(ValueError): pass
@@ -28,38 +28,48 @@ class Workflow:
         self.clock=0.;self.counter=0
     def record(self,event,**data):self.events.append(dict(time=self.clock,event=event,**data))
     def identify(self,sid,observed_id):
-        if sid!=observed_id:raise Rejected('identity uncertain: inspect again or quarantine')
+        if sid!=observed_id:
+            self.samples[sid].verified=False
+            self.record('identity_rejected',sample=sid)
+            raise Rejected('identity uncertain: inspect again or quarantine')
         self.samples[sid].verified=True;self.samples[sid].completed.add('identify');self.record('identified',sample=sid)
     def transfer(self,sid,destination,evidence):
         s=self.samples[sid]
+        destinations=set(self.devices)|{step['destination'] for step in self.definition['steps'] if 'destination' in step}|{'input'}
+        if destination not in destinations:raise Rejected('unknown destination')
         if not s.verified:raise Rejected('identity not verified')
         if any(j['sample']==sid and j['state']=='running' for j in self.jobs.values()):raise Rejected('sample locked by running job')
         if destination in self.occupancy and self.occupancy[destination]!=sid:raise Rejected('destination occupied')
         if destination in self.devices and s.kind not in self.devices[destination]['accepts']:raise Rejected('incompatible labware')
         if evidence.sample_id!=sid or evidence.destination!=destination:raise Rejected('evidence does not match transfer')
-        if not evidence.settled or not evidence.robot_clear or evidence.position_error_m>.002:raise Rejected('physical placement unverified')
+        if not evidence.settled or not evidence.robot_clear or not math.isfinite(evidence.position_error_m) or not 0<=evidence.position_error_m<=.002:raise Rejected('physical placement unverified')
         if self.mode!='contract_test' and evidence.source!='isaac_contact':raise Rejected('production transfer requires physics evidence')
         if self.occupancy.get(s.location)==sid:del self.occupancy[s.location]
         s.location=destination;self.occupancy[destination]=sid;self.record('transfer',sample=sid,destination=destination,evidence_source=evidence.source)
     def start(self,sid,step_id,device,ready,duration_s):
         s=self.samples[sid];step=next(x for x in self.definition['steps'] if x['id']==step_id)
+        if not s.verified:raise Rejected('identity not verified')
+        if step_id in s.completed:raise Rejected('step already completed')
         if not set(step['requires'])<=s.completed:raise Rejected('workflow dependency missing')
         if self.occupancy.get(device)!=sid:raise Rejected('sample is not loaded')
         if step.get('capability') not in self.devices[device]['capabilities']:raise Rejected('device capability mismatch')
         if any(j['device']==device and j['state']=='running' for j in self.jobs.values()):raise Rejected('device busy')
         if not all(ready.get(g,False) for g in self.devices[device]['gates']):raise Rejected('instrument readiness gate failed')
-        if duration_s<0:raise Rejected('invalid duration')
+        if not math.isfinite(duration_s) or duration_s<0:raise Rejected('invalid duration')
         self.counter+=1;jid=f'job-{self.counter}';self.jobs[jid]=dict(sample=sid,step=step_id,device=device,state='running',end=self.clock+duration_s)
         self.record('job_started',job=jid,sample=sid);return jid
     def advance(self,seconds):
-        if seconds<0:raise Rejected('clock cannot go backwards')
+        if not math.isfinite(seconds) or seconds<0:raise Rejected('clock cannot go backwards')
         self.clock+=seconds
     def finish(self,jid,result):
         j=self.jobs[jid]
         if j['state']!='running' or self.clock<j['end']:raise Rejected('job incomplete or already consumed')
         if result.get('sample_id')!=j['sample'] or result.get('job_id')!=jid:raise Rejected('result association mismatch')
-        if result.get('provenance') not in ('synthetic_debug','recorded_data','validated_surrogate'):raise Rejected('missing outcome provenance')
-        s=self.samples[j['sample']];s.results.append(result);s.completed.add(j['step']);j['state']='completed';self.record('job_completed',job=jid,sample=s.identity)
+        if result.get('provenance') not in ('synthetic_debug','recorded_data','validated_surrogate','simulated_sensor'):raise Rejected('missing outcome provenance')
+        if self.mode!='contract_test' and result['provenance']=='synthetic_debug':raise Rejected('debug outcome forbidden in physical episode')
+        try: snapshot=json.loads(json.dumps(result,allow_nan=False))
+        except (ValueError,TypeError) as exc:raise Rejected('result must be finite JSON data') from exc
+        s=self.samples[j['sample']];s.results.append(snapshot);s.completed.add(j['step']);j['state']='completed';self.record('job_completed',job=jid,sample=s.identity)
     def archive(self,sid,destination,evidence):
         step=self.definition['steps'][-1];s=self.samples[sid]
         if destination!=step['destination'] or not set(step['requires'])<=s.completed:raise Rejected('archive prerequisites missing')

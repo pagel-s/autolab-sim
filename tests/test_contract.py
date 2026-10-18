@@ -15,6 +15,9 @@ class ContractTests(unittest.TestCase):
  def test_failure_and_recovery(self):
   w=Workflow('materials',[Sample('A','specimen'),Sample('B','specimen')]);w.identify('A','A');w.identify('B','B')
   with self.assertRaises(Rejected):w.identify('A','B')
+  self.assertFalse(w.samples['A'].verified)
+  with self.assertRaises(Rejected):w.transfer('A','balance',self.evidence('A','balance'))
+  w.identify('A','A')
   with self.assertRaises(Rejected):w.transfer('A','balance',self.evidence('A','balance',.02))
   self.assertEqual(w.samples['A'].location,'input')
   w.transfer('A','balance',self.evidence('A','balance'))
@@ -34,4 +37,26 @@ class ContractTests(unittest.TestCase):
   with self.assertRaises(Rejected):w.transfer('A','compression',self.evidence('A','compression'))
   w.transfer('A','reader',self.evidence('A','reader'))
   with self.assertRaises(Rejected):w.start('A','read','reader',{g:True for g in w.devices['reader']['gates']},1)
+ def test_invalid_numbers_cannot_bypass_gates(self):
+  w=Workflow('materials',[Sample('A','specimen')]);w.identify('A','A')
+  for bad in (float('nan'),float('inf'),-1.):
+   with self.assertRaises(Rejected):w.transfer('A','balance',self.evidence('A','balance',bad))
+   with self.assertRaises(Rejected):w.advance(bad)
+  w.transfer('A','balance',self.evidence('A','balance'))
+  ready={g:True for g in w.devices['balance']['gates']}
+  for bad in (float('nan'),float('inf'),-1.):
+   with self.assertRaises(Rejected):w.start('A','weigh','balance',ready,bad)
+  j=w.start('A','weigh','balance',ready,0)
+  w.finish(j,{'sample_id':'A','job_id':j,'provenance':'synthetic_debug'})
+  with self.assertRaises(Rejected):w.start('A','weigh','balance',ready,0)
+ def test_results_are_finite_and_immutable(self):
+  w=Workflow('materials',[Sample('A','specimen')]);w.identify('A','A')
+  with self.assertRaises(Rejected):w.transfer('A','nonexistent',self.evidence('A','nonexistent'))
+  w.transfer('A','balance',self.evidence('A','balance'))
+  j=w.start('A','weigh','balance',{g:True for g in w.devices['balance']['gates']},0)
+  result={'sample_id':'A','job_id':j,'provenance':'simulated_sensor','mass_kg':float('nan')}
+  with self.assertRaises(Rejected):w.finish(j,result)
+  self.assertEqual(w.jobs[j]['state'],'running')
+  result['mass_kg']=.002496;w.finish(j,result);result['mass_kg']=9
+  self.assertEqual(w.samples['A'].results[0]['mass_kg'],.002496)
 if __name__=='__main__':unittest.main()

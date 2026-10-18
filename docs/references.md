@@ -18,3 +18,7 @@ Hardware references:
 ## Fidelity and redistribution
 
 All lab geometry is generated here and contains no company labels. Reference documents are linked, not redistributed. Masses and friction are estimates; inertia is left for the physics engine to derive from collision shapes and mass. Render geometry and collision flags are separable. The current models are engineering prototypes, not photorealistic or calibrated digital twins. Vendor robot assets retain their own licences and are not copied into our asset library.
+
+## Materials record adapter (2026-10-18)
+
+The [authors' data page](https://www.kablab.org/data) links the Crossed Barrel Dataset. `scripts/recorded_materials.py` now reads its parameter table and raw curves directly from the locally downloaded archive. The selected record, units, hashes, handling-proxy limitation and reproducible commands are documented in [the materials episode guide](materials-episode.md). The balance geometry is now explicitly configured without a draft shield for robotic access; this is an automation design assumption, not a manufacturer's validated balance configuration.

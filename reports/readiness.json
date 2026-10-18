@@ -5,19 +5,27 @@
   "official_robot_task": "Franka reach: 16 environments, 2 training iterations",
   "camera_smoke": "both cells passed, 960x720 RGBA",
   "training_checkpoint_reload": "passed: model_1.pt, 64-step rendered playback",
-  "workflow_contract_tests": "4 passed",
+  "workflow_contract_tests": "8 passed",
   "scenario_bindings": "both validated",
   "usd_assets": 8,
   "usd_cells": 2,
   "current_usd_validators": "all ten files passed",
-  "physical_contact_validation": "initial sample support passed; robot grasp/load not yet tested",
+  "physical_contact_validation": "Materials: bilateral finger grasp, balance/tester/archive transfers, seeded nominal episode and physical misalignment recovery passed; biology transfers pending",
   "photorealism": "engineering prototypes only",
-  "scientific_data_provider": "pending; synthetic debug mode declared",
+  "scientific_data_provider": "Materials: source-hashed author data reader and compression replay; uncalibrated simulated weighing sensor; biology provider pending",
   "licence_acceptance": "Explicit user approval received for this installation",
   "biological_device_joint_motion": "drawer and shuttle: -0.19999m for -0.20m target",
   "known_host_issues": [
     "Ubuntu26.04 not officially listed",
     "optional asset importer missing libxml2.so.2",
     "headless playback emits backbuffer errors but video decoded and visually verified"
+  ],
+  "materials_episode": "nominal-101 passed; misaligned_load-23 recovered and passed; identity_uncertain-37 safely stopped",
+  "remaining": [
+    "Biology physical episode and sourced outcome provider",
+    "LLM/RL environment interface and agent evaluation",
+    "General collision-aware planning and configurable-layout validation",
+    "Calibrated device interfaces, contact properties and geometry",
+    "Broad fault/seed evaluation"
   ]
 }

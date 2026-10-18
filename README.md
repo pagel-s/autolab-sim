@@ -28,7 +28,7 @@ python3 -m unittest discover -s tests -v
 
 ## Important remaining validation
 
-The USD structure check is not an Isaac physics check. Robot loading, reachability, carrier compatibility and contact-based transfers still require validation. GPU physics, both cell cameras, drawer/shuttle motion, official robot training and checkpoint reload have now passed smoke checks. Scientific measurements are not inferred from rigid-body contacts. Data replay/surrogate providers are still to implement. Geometry dimensions are a mix of sourced envelope dimensions and marked design assumptions. Keep the source/provenance fields when replacing them.
+The USD structure check is not an Isaac physics check. The materials cell now has a scripted contact-based transfer baseline; biology carrier compatibility and transfers still require validation. GPU physics, both cell cameras, drawer/shuttle motion, official robot training and checkpoint reload have now passed smoke checks. Scientific measurements are not inferred from rigid-body contacts. A source-hashed BEAR compression-data reader is implemented; biological data replay and validated surrogates remain pending. Geometry dimensions are a mix of sourced envelope dimensions and marked design assumptions. Keep the source/provenance fields when replacing them.
 
 ## Review the first layouts
 
@@ -53,3 +53,9 @@ Isaac dependencies installed successfully using the pinned upstream lockfile. Se
 - [Readiness report](reports/readiness.json)
 
 Run `./scripts/run_cell.sh materials` or `./scripts/run_cell.sh biology` for a bounded cell check. These commands use the licence acceptance authorised for this installation.
+
+## Materials episode
+
+See [the episode guide](docs/materials-episode.md) for commands, dataset preparation, physical gates, and explicit limitations. Run `./scripts/run_materials.sh nominal 101` to execute the materials baseline. Additional cases exercise physical misalignment recovery and uncertain-identity rejection.
+
+The baseline uses actual finger contacts and station support forces. Its controller reads true poses, and its compression result comes from an author-published experiment; it does not simulate fracture or demonstrate LLM performance. The balance is configured as an open-pan instrument for loading. Detailed reports and milestone images live in `reports/materials-episode/`.

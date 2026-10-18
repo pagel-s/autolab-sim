@@ -9,6 +9,7 @@
 def Xform "Asset" (
     customData = {
         string asset_id = "balance"
+        string configuration = "open_pan; removable draft shield omitted for robot access"
         string dimension_status = "reference-inspired; see docs/references.md"
         string front = "-Y"
     }
@@ -244,42 +245,6 @@ def Xform "Asset" (
             double radius = 0.065
             double3 xformOp:translate = (0, 0.01, 0.09)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-        }
-
-        def Cube "side0" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            rel material:binding = </Asset/Looks/metal>
-            rel material:binding:physics = </Asset/Looks/shell>
-            double size = 1
-            float3 xformOp:scale = (0.008, 0.22, 0.2)
-            double3 xformOp:translate = (-0.13, 0.04, 0.19)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-        }
-
-        def Cube "side1" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            rel material:binding = </Asset/Looks/metal>
-            rel material:binding:physics = </Asset/Looks/shell>
-            double size = 1
-            float3 xformOp:scale = (0.008, 0.22, 0.2)
-            double3 xformOp:translate = (0.13, 0.04, 0.19)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-        }
-
-        def Cube "roof" (
-            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
-        )
-        {
-            rel material:binding = </Asset/Looks/metal>
-            rel material:binding:physics = </Asset/Looks/shell>
-            double size = 1
-            float3 xformOp:scale = (0.27, 0.22, 0.008)
-            double3 xformOp:translate = (0, 0.04, 0.294)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
         def Cube "display" (
