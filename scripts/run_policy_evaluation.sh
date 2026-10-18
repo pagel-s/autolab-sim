@@ -9,6 +9,13 @@ case "$domain" in biology|materials) ;; *) exit 2;; esac
 case "$fault" in nominal|misaligned_load|identity_uncertain) ;; *) exit 2;; esac
 case "$policy" in q|llm) ;; *) exit 2;; esac
 [[ "$seed" =~ ^[0-9]+$ ]] || exit 2
+# Refuse to contact an unrelated service already using the evaluation port.
+python3 - <<'PORT'
+import socket
+with socket.socket() as listener:
+    listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+    listener.bind(('127.0.0.1',8783))
+PORT
 mkdir -p reports/model-evaluation
 OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python -u scripts/serve_agent.py --config "configs/$domain.environment.json" --seed "$seed" --fault "$fault" --port 8783 > "reports/$domain-$fault-service.log" 2>&1 &
 service_pid=$!

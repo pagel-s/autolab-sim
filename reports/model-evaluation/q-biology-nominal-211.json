@@ -1,0 +1,148 @@
+{
+  "success": true,
+  "actions": 12,
+  "rejections": 0,
+  "results_read": 1,
+  "trace": [
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "sample-0"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "sample-0"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "sample": "sample-0",
+        "destination": "incubator"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "action": {
+        "action": "start_job",
+        "sample": "sample-0",
+        "step": "incubate",
+        "device": "incubator"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted",
+        "job_id": "job-1"
+      }
+    },
+    {
+      "action": {
+        "action": "await_job",
+        "job": "job-1"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "sample-0"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "sample": "sample-0",
+        "destination": "reader"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "action": {
+        "action": "read_result",
+        "job": "job-1"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted",
+        "result": {
+          "job_id": "job-1",
+          "provenance": "simulated_sensor",
+          "programmed_temperature_C": 30,
+          "programmed_duration_s": 18000,
+          "limitation": "Programmed discrete-event exposure; no thermal or reaction dynamics."
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "start_job",
+        "sample": "sample-0",
+        "step": "read",
+        "device": "reader"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted",
+        "job_id": "job-2"
+      }
+    },
+    {
+      "action": {
+        "action": "await_job",
+        "job": "job-2"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "sample-0"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted"
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "sample": "sample-0",
+        "destination": "output_rack"
+      },
+      "reward": 1.0,
+      "info": {
+        "outcome": "accepted",
+        "code": "task_completed"
+      }
+    }
+  ],
+  "policy": "q",
+  "metadata": {},
+  "generations": []
+}

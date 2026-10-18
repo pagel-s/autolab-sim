@@ -1,0 +1,123 @@
+{
+  "success": false,
+  "actions": 2,
+  "rejections": 1,
+  "results_read": 0,
+  "trace": [
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "sample-0"
+      },
+      "reward": -0.05,
+      "info": {
+        "outcome": "rejected",
+        "code": "identity uncertain: inspect again or quarantine"
+      }
+    },
+    {
+      "action": {
+        "action": "stop"
+      },
+      "reward": 0.0,
+      "info": {
+        "outcome": "accepted",
+        "code": "agent_stopped"
+      }
+    }
+  ],
+  "initial_observation": {
+    "task": {
+      "steps": [
+        {
+          "id": "identify",
+          "skill": "inspect",
+          "requires": []
+        },
+        {
+          "id": "incubate",
+          "capability": "incubate",
+          "requires": [
+            "identify"
+          ],
+          "parameters": {
+            "temperature_C": 30,
+            "duration_s": 18000,
+            "duration_provenance": "benchmark assumption; confirm against supplementary protocol"
+          }
+        },
+        {
+          "id": "read",
+          "capability": "fluorescence",
+          "requires": [
+            "incubate"
+          ]
+        },
+        {
+          "id": "archive",
+          "skill": "place",
+          "destination": "output_rack",
+          "requires": [
+            "read"
+          ]
+        }
+      ],
+      "capability_bindings": {
+        "incubate": [
+          "incubator"
+        ],
+        "fluorescence": [
+          "reader"
+        ]
+      }
+    },
+    "samples": [
+      {
+        "handle": "sample-0",
+        "observed_id": null,
+        "type": "plate384_carrier",
+        "identity_verified": false,
+        "reported_location": "input",
+        "placement_status": "accepted",
+        "completed_steps": []
+      }
+    ],
+    "devices": {
+      "incubator": {
+        "capabilities": [
+          "incubate"
+        ],
+        "status": "idle"
+      },
+      "reader": {
+        "capabilities": [
+          "fluorescence"
+        ],
+        "status": "idle"
+      }
+    },
+    "destinations": [
+      "incubator",
+      "output_rack",
+      "reader"
+    ],
+    "jobs": {},
+    "robot": {
+      "holding": null,
+      "status": "ready"
+    },
+    "elapsed_s": 1.8333333333333282,
+    "actions_remaining": 40
+  },
+  "code_base_commit": "198f82fe343d1321f3eea71fdc14558ddc649e92",
+  "implementation_sha256": {
+    "labenv/agents.py": "d5f816d57b78e124ace96b918a91154534920b64bd2ae9acfee09eb836c1002b",
+    "labenv/environment.py": "ce58084a6364d898fe1fcb2834b219f522c0ef69e7a469fe6c9618992e36012f",
+    "labenv/biology_backend.py": "a2ff0c8dd1d8931c2a467c05692c8358be271a3cb2bb084f59e30f9d36fc854a",
+    "labenv/isaac_backend.py": "dde7f81ddf12359b7a4d16c94fa1d4793845f36483152efcb20f6348eda2dad2"
+  },
+  "policy_sha256": "5b847a2d75480485773d473978734d61b8c39b5d6f164368ed4645a97f062a79",
+  "policy": "q",
+  "metadata": {},
+  "generations": []
+}

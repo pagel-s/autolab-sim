@@ -72,3 +72,5 @@ python3 scripts/agent_client.py --run-baseline
 ```
 
 Both domains use structured device observations and privileged internal robot skills. See [biology and agent evaluation](docs/biology-and-agent-evaluation.md) for real local-LLM runs, symbolic Q-learning and physical policy evaluation. This remains a single-cell skill environment, not vectorized motor-control RL.
+
+Latest evidence: [physical policy results](reports/model-evaluation/README.md), [biology and evaluation guide](docs/biology-and-agent-evaluation.md), and [24 software tests](reports/biology-agent-tests.txt).

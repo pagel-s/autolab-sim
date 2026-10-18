@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0",
+  "id": "biology-agent-v1",
+  "workflow": {
+    "schema_version": "0.1",
+    "id": "biology",
+    "source": "https://www.nature.com/articles/s41467-020-15798-5",
+    "scope": "Prepared cell-free reaction plates, incubation and top fluorescence readout",
+    "sample_type": "plate384_carrier",
+    "steps": [
+      {
+        "id": "identify",
+        "skill": "inspect",
+        "requires": []
+      },
+      {
+        "id": "incubate",
+        "capability": "incubate",
+        "requires": [
+          "identify"
+        ],
+        "parameters": {
+          "temperature_C": 30,
+          "duration_s": 18000,
+          "duration_provenance": "benchmark assumption; confirm against supplementary protocol"
+        }
+      },
+      {
+        "id": "read",
+        "capability": "fluorescence",
+        "requires": [
+          "incubate"
+        ]
+      },
+      {
+        "id": "archive",
+        "skill": "place",
+        "destination": "output_rack",
+        "requires": [
+          "read"
+        ]
+      }
+    ],
+    "science": {
+      "backend": "recorded_data",
+      "plate_rows": 16,
+      "plate_columns": 24,
+      "reaction_volume_uL": 10.5,
+      "outcome_key": [
+        "plate_id",
+        "well_id",
+        "formulation_id",
+        "replicate_id"
+      ],
+      "controls_required": false,
+      "measurement_lid": "absent",
+      "liquid_physics": false,
+      "recorded_data_import": "scripts/recorded_biology.py",
+      "controls_limitation": "Selected author table contains experimental replicates, not the full control plate; control-quality scoring is not implemented."
+    }
+  },
+  "layout": {
+    "schema_version": "0.1",
+    "id": "biology",
+    "robot_base": [
+      0,
+      -0.38,
+      0.77
+    ],
+    "bench_dimensions": [
+      1.8,
+      1.6,
+      0.75
+    ],
+    "instances": [
+      {
+        "id": "reader",
+        "asset": "reader.usda",
+        "position": [
+          -0.42,
+          0.3,
+          0.75
+        ]
+      },
+      {
+        "id": "incubator",
+        "asset": "incubator.usda",
+        "position": [
+          0.39,
+          0.36,
+          0.75
+        ]
+      },
+      {
+        "id": "input",
+        "asset": "plate_rack.usda",
+        "position": [
+          0.43,
+          -0.24,
+          0.75
+        ]
+      },
+      {
+        "id": "output",
+        "asset": "plate_rack.usda",
+        "position": [
+          -0.42,
+          -0.3,
+          0.75
+        ]
+      }
+    ],
+    "note": "Bounded configured routes tested in Isaac; full swept-volume and layout-generalization validation remain pending."
+  },
+  "devices": {
+    "balance": {
+      "asset": "balance.usda",
+      "capabilities": [
+        "weigh"
+      ],
+      "accepts": [
+        "specimen"
+      ],
+      "capacity": 1,
+      "load_frame": "Base/Frames/load",
+      "gates": [
+        "sample_stable",
+        "robot_clear",
+        "tare_valid"
+      ],
+      "result": "mass_kg"
+    },
+    "compression": {
+      "asset": "compression.usda",
+      "capabilities": [
+        "compress"
+      ],
+      "accepts": [
+        "specimen"
+      ],
+      "capacity": 1,
+      "load_frame": "Base/Frames/load",
+      "joint": "Joints/crosshead",
+      "gates": [
+        "sample_centered",
+        "robot_clear",
+        "guard_clear",
+        "weighed"
+      ],
+      "result": "force_displacement",
+      "max_force_N": 5000
+    },
+    "incubator": {
+      "asset": "incubator.usda",
+      "capabilities": [
+        "incubate"
+      ],
+      "accepts": [
+        "plate384_carrier"
+      ],
+      "capacity": 1,
+      "load_frame": "Shuttle/Frames/load",
+      "joint": "Joints/shuttle",
+      "gates": [
+        "shuttle_closed",
+        "identity_verified"
+      ],
+      "result": "programmed_exposure",
+      "temperature_C": 30
+    },
+    "reader": {
+      "asset": "reader.usda",
+      "capabilities": [
+        "fluorescence"
+      ],
+      "accepts": [
+        "plate384_carrier"
+      ],
+      "capacity": 1,
+      "load_frame": "Drawer/Frames/load",
+      "joint": "Joints/drawer",
+      "gates": [
+        "drawer_closed",
+        "lid_absent",
+        "incubated",
+        "identity_verified"
+      ],
+      "result": "well_fluorescence",
+      "excitation_nm": 425,
+      "emission_nm": 510,
+      "gain": 50,
+      "reads_per_well": 5
+    }
+  },
+  "motion": {
+    "schema_version": "1.0",
+    "controller": "privileged_ik_skill",
+    "validated_layout": "biology.layout.json",
+    "grasp_offset": [
+      0,
+      -0.07,
+      0.025
+    ],
+    "release_height_m": 0.002,
+    "stations": {
+      "input": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "incubator": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Shuttle",
+        "load_frame": "Shuttle/Frames/load"
+      },
+      "reader": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Drawer",
+        "load_frame": "Drawer/Frames/load"
+      },
+      "output": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      }
+    },
+    "routes": {
+      "input->incubator": [
+        {
+          "frame": "incubator",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "incubator->reader": [
+        {
+          "frame": "robot_base",
+          "offset": [
+            0.3,
+            0.16,
+            0.36
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            0,
+            0.26,
+            0.36
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            -0.3,
+            0.16,
+            0.36
+          ]
+        },
+        {
+          "frame": "reader",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "reader->output": [
+        {
+          "frame": "output",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "input->input": [],
+      "incubator->incubator": [],
+      "reader->reader": [],
+      "output->output": []
+    },
+    "robot": {
+      "orientation_wxyz": [
+        0.70710678,
+        0,
+        0,
+        0.70710678
+      ],
+      "default_joints": [
+        0,
+        -0.569,
+        0,
+        -2.81,
+        0,
+        3.037,
+        0.741,
+        0.04,
+        0.04
+      ],
+      "tcp_orientation_wxyz": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "joint_initial_positions": {
+      "incubator/Joints/shuttle": -0.26,
+      "reader/Joints/drawer": -0.26
+    }
+  },
+  "stage": "../assets/biology_cell.usda",
+  "asset_root": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/assets",
+  "samples": [
+    {
+      "id": "plate-AL1",
+      "type": "plate384_carrier",
+      "rigid_body_prim": "/World/Sample/Sample",
+      "initial_location": "input",
+      "mass_kg": 0.075
+    }
+  ],
+  "capability_bindings": {
+    "incubate": [
+      "incubator"
+    ],
+    "fluorescence": [
+      "reader"
+    ]
+  },
+  "destination_bindings": {
+    "output_rack": "output"
+  },
+  "providers": {
+    "incubate": {
+      "kind": "programmed_exposure",
+      "duration_s": 18000,
+      "temperature_C": 30
+    },
+    "read": {
+      "kind": "cell_free_record"
+    }
+  },
+  "max_actions": 40,
+  "initial_xy_jitter_m": 0.001,
+  "observation_mode": "structured_device_reports",
+  "reward": {
+    "success": 1.0,
+    "rejection": -0.05
+  },
+  "control_mode": "skills",
+  "stage_path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/assets/biology_cell.usda"
+}

@@ -1,0 +1,277 @@
+{
+  "seed": 227,
+  "fault": "identity_uncertain",
+  "terminated": false,
+  "truncated": true,
+  "success": false,
+  "error": null,
+  "events": [
+    {
+      "time": 1.8333333333333282,
+      "event": "identity_rejected",
+      "sample": "plate-AL1"
+    }
+  ],
+  "agent_trace": [
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "sample-0"
+      },
+      "response": [
+        {
+          "task": {
+            "steps": [
+              {
+                "id": "identify",
+                "skill": "inspect",
+                "requires": []
+              },
+              {
+                "id": "incubate",
+                "capability": "incubate",
+                "requires": [
+                  "identify"
+                ],
+                "parameters": {
+                  "temperature_C": 30,
+                  "duration_s": 18000,
+                  "duration_provenance": "benchmark assumption; confirm against supplementary protocol"
+                }
+              },
+              {
+                "id": "read",
+                "capability": "fluorescence",
+                "requires": [
+                  "incubate"
+                ]
+              },
+              {
+                "id": "archive",
+                "skill": "place",
+                "destination": "output_rack",
+                "requires": [
+                  "read"
+                ]
+              }
+            ],
+            "capability_bindings": {
+              "incubate": [
+                "incubator"
+              ],
+              "fluorescence": [
+                "reader"
+              ]
+            }
+          },
+          "samples": [
+            {
+              "handle": "sample-0",
+              "observed_id": null,
+              "type": "plate384_carrier",
+              "identity_verified": false,
+              "reported_location": "input",
+              "placement_status": "accepted",
+              "completed_steps": []
+            }
+          ],
+          "devices": {
+            "incubator": {
+              "capabilities": [
+                "incubate"
+              ],
+              "status": "idle"
+            },
+            "reader": {
+              "capabilities": [
+                "fluorescence"
+              ],
+              "status": "idle"
+            }
+          },
+          "destinations": [
+            "incubator",
+            "output_rack",
+            "reader"
+          ],
+          "jobs": {},
+          "robot": {
+            "holding": null,
+            "status": "ready"
+          },
+          "elapsed_s": 1.8333333333333282,
+          "actions_remaining": 39
+        },
+        -0.05,
+        false,
+        false,
+        {
+          "outcome": "rejected",
+          "code": "identity uncertain: inspect again or quarantine"
+        }
+      ]
+    },
+    {
+      "action": {
+        "action": "stop"
+      },
+      "response": [
+        {
+          "task": {
+            "steps": [
+              {
+                "id": "identify",
+                "skill": "inspect",
+                "requires": []
+              },
+              {
+                "id": "incubate",
+                "capability": "incubate",
+                "requires": [
+                  "identify"
+                ],
+                "parameters": {
+                  "temperature_C": 30,
+                  "duration_s": 18000,
+                  "duration_provenance": "benchmark assumption; confirm against supplementary protocol"
+                }
+              },
+              {
+                "id": "read",
+                "capability": "fluorescence",
+                "requires": [
+                  "incubate"
+                ]
+              },
+              {
+                "id": "archive",
+                "skill": "place",
+                "destination": "output_rack",
+                "requires": [
+                  "read"
+                ]
+              }
+            ],
+            "capability_bindings": {
+              "incubate": [
+                "incubator"
+              ],
+              "fluorescence": [
+                "reader"
+              ]
+            }
+          },
+          "samples": [
+            {
+              "handle": "sample-0",
+              "observed_id": null,
+              "type": "plate384_carrier",
+              "identity_verified": false,
+              "reported_location": "input",
+              "placement_status": "accepted",
+              "completed_steps": []
+            }
+          ],
+          "devices": {
+            "incubator": {
+              "capabilities": [
+                "incubate"
+              ],
+              "status": "idle"
+            },
+            "reader": {
+              "capabilities": [
+                "fluorescence"
+              ],
+              "status": "idle"
+            }
+          },
+          "destinations": [
+            "incubator",
+            "output_rack",
+            "reader"
+          ],
+          "jobs": {},
+          "robot": {
+            "holding": null,
+            "status": "ready"
+          },
+          "elapsed_s": 1.8333333333333282,
+          "actions_remaining": 38
+        },
+        0.0,
+        false,
+        true,
+        {
+          "outcome": "accepted",
+          "code": "agent_stopped"
+        }
+      ]
+    }
+  ],
+  "results": [],
+  "backend": {
+    "physics_steps": 440,
+    "placements": [],
+    "initial_xy_offset_m": [
+      -6.27633817141442e-06,
+      -1.9602480691841223e-05
+    ],
+    "reset_count": 1,
+    "station_frames": {
+      "input": [
+        0.43,
+        -0.24,
+        0.766
+      ],
+      "incubator": [
+        0.3899999260902405,
+        -0.01999964751303196,
+        0.9030000147819519
+      ],
+      "reader": [
+        -0.4200000464916229,
+        -0.07999943196773529,
+        0.8679999885559082
+      ],
+      "output": [
+        -0.42,
+        -0.3,
+        0.766
+      ]
+    },
+    "instance_positions": {
+      "reader": [
+        -0.42,
+        0.3,
+        0.75
+      ],
+      "incubator": [
+        0.39,
+        0.36,
+        0.75
+      ],
+      "input": [
+        0.43,
+        -0.24,
+        0.75
+      ],
+      "output": [
+        -0.42,
+        -0.3,
+        0.75
+      ]
+    },
+    "limitations": [
+      "privileged-state skill controller",
+      "no fracture simulation",
+      "guard-clear is a TCP proxy",
+      "no collision-aware route planner",
+      "lid absence fixed by lidless asset; no removable lid model",
+      "identity gate enforced by orchestration, not optical perception",
+      "automation-adapted lowered drawer fascia and raised carrier grasp pad",
+      "programmed incubation exposure only; no thermal dynamics"
+    ],
+    "drawer_movements": []
+  }
+}

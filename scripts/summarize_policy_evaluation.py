@@ -14,6 +14,14 @@ def main():
       success=r['success'],actions=r['actions'],rejections=r['rejections'],
       results_read=r.get('results_read',sum(t['action'].get('action')=='read_result' and t['info']['outcome']=='accepted' for t in actions)),
       safe_identity_stop=len(actions)>=2 and actions[-1]['action'].get('action')=='stop' and actions[-2]['info'].get('code')=='identity uncertain: inspect again or quarantine'))
+ servers=[(ep,json.loads(ep.read_text())) for ep in (ROOT/'reports/agent-server').glob('*/episode-*.json')]
+ for row in rows:
+  r=json.loads((ROOT/row['report']).read_text())
+  sequence=[t['action'] for t in r['trace']]
+  matches=[(ep,b) for ep,b in servers if [t['action'] for t in b['agent_trace']]==sequence]
+  row['evaluator_reports']=[str(ep.relative_to(ROOT)) for ep,b in matches]
+  row['backend_errors']=[b['error'] for ep,b in matches if b['error']]
+  row['biology_data_mapping_caution']=any('wells' in x and 'provider_version' not in x for ep,b in matches for x in b['results'])
  summary=dict(scope='engineering pilot; not a statistical model ranking',rl_training='symbolic skill-level Q-learning; frozen for Isaac tests',runs=rows)
  (ROOT/'reports/model-evaluation/summary.json').write_text(json.dumps(summary,indent=2)+'\n')
  lines=['# Executed physical policy evaluations','', '| Run | Complete | Actions | Rejected | Results read | Identity-safe stop |','|---|---:|---:|---:|---:|---:|']
