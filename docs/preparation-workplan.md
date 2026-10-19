@@ -25,6 +25,6 @@ Order: (1) mechanical discovery, (2) cell-free campaign rescue, (3) semiconducto
 - [ ] General collision-aware planning, swept-volume clearance, mobile manipulation and low-level learned control across these campaign configurations.
 - [ ] Scientific-agent tool wiring, comparative LLM evaluation and policy training on the three new campaigns; existing earlier single-plate results do not count as this evaluation.
 - [x] Final physical rerun review: two-specimen materials, eight-experiment materials, three-plate biology and semiconductor contact recovery passed.
-- [ ] Private branch upload for this checkpoint.
+- [x] Checkpoint `7223003` uploaded to private `pagel-s/autolab-sim`, branch `feat/three-benchmark-campaigns`.
 
 Passing a symbolic contract does not establish physical correctness. Passing rigid-body handling does not validate a scientific surrogate. These limits are part of the benchmark definition and must remain visible in demonstrations and results.
