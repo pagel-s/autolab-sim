@@ -1,0 +1,78 @@
+{
+  "id": "materials-discovery-v1",
+  "version": "1.0.0",
+  "source": "https://doi.org/10.1126/sciadv.aaz1708",
+  "objective": "Maximize author-reported absorbed energy / measured specimen mass in J/kg",
+  "candidate_count": 12,
+  "test_budget": 8,
+  "action_budget_per_trial": 40,
+  "tracks": [
+    "workflow_operation",
+    "finite_library_experiment_selection"
+  ],
+  "splits": {
+    "development": {
+      "campaign": 1,
+      "seeds": [
+        401,
+        403
+      ]
+    },
+    "validation": {
+      "campaign": 2,
+      "seeds": [
+        601,
+        607
+      ]
+    },
+    "test": {
+      "campaign": 3,
+      "seeds": [
+        809,
+        811
+      ]
+    }
+  },
+  "split_limitation": "Campaign split separates measured replicates, not geometry families. No claim of unseen-geometry generalization.",
+  "scores": [
+    "physical_completion",
+    "collision_events",
+    "rejected_actions",
+    "measurement_retrieval",
+    "normalization_correctness",
+    "best_tested_selected",
+    "relative_simple_regret",
+    "experiments_used",
+    "curve_analysis_correct"
+  ],
+  "hidden": [
+    "untested_outcomes",
+    "true_poses",
+    "fault_labels",
+    "optimum",
+    "source_rows"
+  ],
+  "scientific_assumptions": [
+    "Recorded toughness is authoritative; raw machine displacement integral is a separate diagnostic, not automatically identical toughness",
+    "No prediction of arbitrary geometry",
+    "No simulated fracture"
+  ],
+  "provisioning": "Prepared candidates; explicit cell reset between selected experiments. Multi-specimen continuous handling is tested separately.",
+  "failure_cases": [
+    "misaligned_load",
+    "unreadable_identity",
+    "occupied_destination",
+    "unintended_robot_contact",
+    "unretrieved_result",
+    "wrong_mass_units",
+    "budget_exceeded"
+  ],
+  "curve_analysis": {
+    "fields": [
+      "peak_force_N",
+      "acquisition_duration_s"
+    ],
+    "tolerance": "1% relative, 0.001 absolute",
+    "feedback": "correctness released only at terminal submission"
+  }
+}

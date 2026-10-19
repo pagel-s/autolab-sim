@@ -55,6 +55,8 @@ For example:
 
 These are separate requests, not a single JSON document. `stop` truncates the episode. Extra fields are rejected. The schema is also saved as `configs/agent.actions.schema.json` for tool/function calling. No particular LLM SDK is required.
 
+The campaign extension adds `{"action":"wait","seconds":60}` with a numeric duration greater than zero and at most 3,600 seconds. Waiting consumes an action and advances the environment clock; it does not retrieve or finish a job automatically. Configured instrument downtime is exposed as half-open `[start, end)` windows. A job cannot start if its requested interval overlaps downtime. Multiple samples use distinct handles and archive slots, and physical station occupancy is checked before movement. The old learned Q table is explicitly restricted to its original single-sample task; the LLM action menu includes every sample.
+
 Python calls use Gymnasium-style tuple semantics:
 
 ```python

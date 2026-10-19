@@ -2,6 +2,8 @@
 
 This workspace starts preparation points 1–3: an isolated Isaac environment, two sourced workflows, and two modular OpenUSD equipment cells. It is independent of the existing browser gallery.
 
+The campaign extension is tracked in [current evidence and limitations](docs/campaign-evidence.md) and the [preparation acceptance checklist](docs/preparation-workplan.md). It adds budgeted materials discovery, a control-bearing multi-plate biology campaign, and semiconductor mapping with a physical four-tip probe. The [benchmark contract](docs/benchmark-contract.md) defines interfaces, fixed evaluation cases and failure handling. Scientific outcomes use published measurements; physical handling does not simulate biological, fracture or electrical outcomes.
+
 - **Materials:** identify prepared specimen → weigh → load compression fixture → test → archive result and specimen.
 - **Biology:** identify prepared 384-well cell-free reaction plate → incubate → load fluorescence reader → associate per-well results → archive.
 

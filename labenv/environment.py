@@ -5,6 +5,7 @@ boundary when evaluating an untrusted agent; keep evaluator reports separate.
 """
 from copy import deepcopy
 import json
+import math
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -13,7 +14,7 @@ from workflow_runtime import Workflow, Sample, Rejected
 ACTION_FIELDS = {
     'inspect': {'sample'}, 'pick': {'sample'}, 'place': {'sample', 'destination'},
     'start_job': {'sample', 'step', 'device'}, 'await_job': {'job'},
-    'read_result': {'job'}, 'stop': set(),
+    'read_result': {'job'}, 'wait': {'seconds'}, 'stop': set(),
 }
 
 
@@ -42,6 +43,8 @@ class LabEnvironment:
         self._physical_at = {s.identity: s.location for s in samples}
         self._pending = set()
         self._read_results = set()
+        self._occupied_stations = {s.location:s.identity for s in samples}
+        self._archive_destinations = {s['id']:s.get('archive_destination', c['workflow']['steps'][-1]['destination']) for s in c['samples']}
         self._held = None
         self._steps = 0
         self._terminated = self._truncated = False
@@ -63,13 +66,16 @@ class LabEnvironment:
                          'type': w.samples[sid].kind, 'identity_verified': w.samples[sid].verified,
                          'reported_location': 'unknown' if self._error else ('gripper' if self._held == sid else self._physical_at[sid]),
                          'placement_status': 'unknown' if self._error else ('unverified' if sid in self._pending else 'accepted'),
+                         'archive_destination': self._archive_destinations[sid],
                          'completed_steps': sorted(w.samples[sid].completed)} for h,sid in self._handles.items()],
             'devices': {d: {'capabilities': v['capabilities'],
-                            'status': 'busy' if any(j['device']==d and j['state']=='running' for j in w.jobs.values()) else 'idle'}
+                            'status': 'unavailable' if self._unavailable(d,w.clock,w.clock) else 'busy' if any(j['device']==d and j['state']=='running' for j in w.jobs.values()) else 'idle',
+                            'availability_windows': self._config.get('device_downtime',{}).get(d,[])}
                         for d,v in w.devices.items()},
             'destinations': sorted(set(w.devices) | set(self._config['destination_bindings'])),
-            'jobs': {jid: {'device': j['device'], 'step': j['step'], 'state': j['state'], 'result_read': jid in self._read_results}
+            'jobs': {jid: {'device': j['device'], 'step': j['step'], 'state': j['state'], 'sample': next(h for h,sid in self._handles.items() if sid==j['sample']), 'result_read': jid in self._read_results}
                      for jid,j in w.jobs.items()},
+            'occupancy': {station:next(h for h,sid in self._handles.items() if sid==s) for station,s in self._occupied_stations.items()},
             'robot': {'holding': None if self._error else next((h for h,sid in self._handles.items() if sid==self._held), None),
                       'status': 'unknown' if self._error else 'ready'},
             'elapsed_s': w.clock, 'actions_remaining': max(0,self._config['max_actions']-self._steps),
@@ -79,6 +85,10 @@ class LabEnvironment:
         if handle not in self._handles:
             raise Rejected('unknown sample handle')
         return self._handles[handle]
+
+    def _unavailable(self,device,start,end):
+        return any((a<=start<b) if end==start else (start<b and end>a)
+                   for a,b in self._config.get('device_downtime',{}).get(device,[]))
 
     def _station(self, destination):
         if destination in self._workflow.devices:
@@ -95,7 +105,9 @@ class LabEnvironment:
         raw = next(r for r in w.samples[j['sample']].results if r['job_id']==jid)
         # Only completed measurements are released. Reference parameters, source
         # row, hashes, true state, backend paths and fault labels stay evaluator-only.
-        result = {k: deepcopy(raw[k]) for k in ('job_id', 'provenance', 'mass_kg', 'author_reported_toughness_J', 'wells', 'units', 'programmed_temperature_C', 'programmed_duration_s', 'limitation') if k in raw}
+        result = {k: deepcopy(raw[k]) for k in ('job_id', 'provenance', 'mass_kg', 'curve_columns', 'curve', 'author_reported_toughness_J', 'wells', 'formulations', 'lysate', 'units', 'programmed_temperature_C', 'programmed_duration_s', 'limitation') if k in raw}
+        if 'formulations' in result:
+            result['formulations']=[{k:v for k,v in row.items() if k!='source_csv_line'} for row in result['formulations']]
         if 'wells' in result:
             result['wells'] = [{k:v for k,v in well.items() if k not in ('source_csv_line', 'source_well_column', 'source_replicate_slot')} for well in result['wells']]
         return result
@@ -115,7 +127,11 @@ class LabEnvironment:
             name = action['action']
             if name not in ACTION_FIELDS or set(action) != ACTION_FIELDS[name] | {'action'}:
                 raise Rejected('unknown action or unexpected fields')
-            if any(not isinstance(action[k], str) for k in ACTION_FIELDS[name]):
+            if name=='wait':
+                seconds=action['seconds']
+                if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 0 < seconds <= 3600:
+                    raise Rejected('wait seconds must be finite and in (0, 3600]')
+            elif any(not isinstance(action[k], str) for k in ACTION_FIELDS[name]):
                 raise Rejected('action arguments must be strings')
             sid = self._sample(action['sample']) if 'sample' in action else None
             if name == 'inspect':
@@ -131,6 +147,7 @@ class LabEnvironment:
                 if 'archive' in s.completed: raise Rejected('sample already archived')
                 self._backend.pick(sid, self._physical_at[sid])
                 self._held = sid
+                self._occupied_stations.pop(self._physical_at[sid], None)
                 if w.occupancy.get(s.location)==sid: del w.occupancy[s.location]
                 s.location = 'gripper'
                 self._pending.discard(sid)
@@ -140,11 +157,13 @@ class LabEnvironment:
                 destination = action['destination']
                 station = self._station(destination)
                 s = w.samples[sid]
+                if station in self._occupied_stations and self._occupied_stations[station] != sid:
+                    raise Rejected('destination occupied')
                 if destination in w.occupancy and w.occupancy[destination] != sid:
                     raise Rejected('destination occupied')
                 if destination in w.devices and s.kind not in w.devices[destination]['accepts']:
                     raise Rejected('incompatible labware')
-                archive = destination == self._config['workflow']['steps'][-1]['destination']
+                archive = destination == self._archive_destinations[sid]
                 if archive and not set(self._config['workflow']['steps'][-1]['requires']) <= s.completed:
                     raise Rejected('archive prerequisites missing')
                 source = self._physical_at[sid]
@@ -153,8 +172,11 @@ class LabEnvironment:
                 evidence = self._backend.place(sid, source, station, destination)
                 self._held = None
                 self._physical_at[sid] = station
+                self._occupied_stations[station] = sid
                 self._pending.add(sid)
-                if archive: w.archive(sid, destination, evidence)
+                if archive:
+                    w.transfer(sid, destination, evidence)
+                    s.completed.add('archive')
                 else: w.transfer(sid, destination, evidence)
                 self._pending.discard(sid)
             elif name == 'start_job':
@@ -173,6 +195,8 @@ class LabEnvironment:
                     raise Rejected('device busy')
                 ready = self._backend.readiness(sid, device, w.samples[sid].completed)
                 duration = self._backend.duration(step['id'])
+                if self._unavailable(device,w.clock,w.clock+duration):
+                    raise Rejected('device unavailable during requested job')
                 jid = w.start(sid, step['id'], device, ready, duration)
                 info['job_id'] = jid
             elif name == 'await_job':
@@ -187,6 +211,8 @@ class LabEnvironment:
             elif name == 'read_result':
                 info['result'] = self._result(action['job'])
                 self._read_results.add(action['job'])
+            elif name == 'wait':
+                self._backend.await_job(seconds)
             elif name == 'stop':
                 self._truncated = True
                 info['code'] = 'agent_stopped'

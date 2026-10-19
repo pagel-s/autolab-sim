@@ -1,0 +1,580 @@
+{
+  "schema_version": "1.0",
+  "id": "biology-control-campaign-v1",
+  "workflow": {
+    "schema_version": "0.1",
+    "id": "biology",
+    "source": "https://www.nature.com/articles/s41467-020-15798-5",
+    "scope": "Prepared cell-free reaction plates, incubation and top fluorescence readout",
+    "sample_type": "plate384_carrier",
+    "steps": [
+      {
+        "id": "identify",
+        "skill": "inspect",
+        "requires": []
+      },
+      {
+        "id": "incubate",
+        "capability": "incubate",
+        "requires": [
+          "identify"
+        ],
+        "parameters": {
+          "temperature_C": 30,
+          "duration_s": 18000,
+          "duration_provenance": "benchmark assumption; confirm against supplementary protocol"
+        }
+      },
+      {
+        "id": "read",
+        "capability": "fluorescence",
+        "requires": [
+          "incubate"
+        ]
+      },
+      {
+        "id": "archive",
+        "skill": "place",
+        "destination": "output_rack",
+        "requires": [
+          "read"
+        ]
+      }
+    ],
+    "science": {
+      "backend": "recorded_data",
+      "plate_rows": 16,
+      "plate_columns": 24,
+      "reaction_volume_uL": 10.5,
+      "outcome_key": [
+        "plate_id",
+        "well_id",
+        "formulation_id",
+        "replicate_id"
+      ],
+      "controls_required": true,
+      "measurement_lid": "absent",
+      "liquid_physics": false,
+      "recorded_data_import": "scripts/recorded_biology.py",
+      "controls_limitation": "Control-bearing source tables; exact incubation timing unresolved; shared-control uncertainty not propagated"
+    }
+  },
+  "layout": {
+    "schema_version": "0.1",
+    "id": "biology",
+    "robot_base": [
+      0,
+      -0.38,
+      0.77
+    ],
+    "bench_dimensions": [
+      1.8,
+      1.6,
+      0.75
+    ],
+    "instances": [
+      {
+        "id": "reader",
+        "asset": "reader.usda",
+        "position": [
+          -0.42,
+          0.3,
+          0.75
+        ]
+      },
+      {
+        "id": "incubator",
+        "asset": "incubator.usda",
+        "position": [
+          0.39,
+          0.36,
+          0.75
+        ]
+      },
+      {
+        "id": "input",
+        "asset": "plate_rack.usda",
+        "position": [
+          0.43,
+          -0.24,
+          0.75
+        ]
+      },
+      {
+        "id": "output",
+        "asset": "plate_rack.usda",
+        "position": [
+          -0.42,
+          -0.3,
+          0.75
+        ]
+      },
+      {
+        "id": "input2",
+        "asset": "plate_rack.usda",
+        "position": [
+          0.43,
+          -0.44,
+          0.75
+        ]
+      },
+      {
+        "id": "output2",
+        "asset": "plate_rack.usda",
+        "position": [
+          -0.42,
+          -0.44,
+          0.75
+        ]
+      },
+      {
+        "id": "input3",
+        "asset": "plate_rack.usda",
+        "position": [
+          0.65,
+          -0.24,
+          0.75
+        ]
+      },
+      {
+        "id": "output3",
+        "asset": "plate_rack.usda",
+        "position": [
+          -0.64,
+          -0.3,
+          0.75
+        ]
+      }
+    ],
+    "note": "Three-plate candidate layout. Physical acceptance pending; do not label collision-validated."
+  },
+  "devices": "devices.json",
+  "motion": {
+    "schema_version": "1.0",
+    "controller": "privileged_ik_skill",
+    "validated_layout": "biology.layout.json",
+    "grasp_offset": [
+      0,
+      -0.07,
+      0.025
+    ],
+    "release_height_m": 0.002,
+    "stations": {
+      "input": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "incubator": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Shuttle",
+        "load_frame": "Shuttle/Frames/load"
+      },
+      "reader": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Drawer",
+        "load_frame": "Drawer/Frames/load"
+      },
+      "output": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "input2": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load",
+        "pick_transit": [
+          {
+            "frame": "robot_base",
+            "offset": [
+              0,
+              0.1,
+              0.4
+            ]
+          }
+        ]
+      },
+      "output2": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "input3": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load",
+        "pick_transit": [
+          {
+            "frame": "robot_base",
+            "offset": [
+              0,
+              0.1,
+              0.4
+            ]
+          }
+        ]
+      },
+      "output3": {
+        "pick_approach": [
+          0,
+          -0.07,
+          0.23
+        ],
+        "pick_lift": [
+          0,
+          -0.07,
+          0.2
+        ],
+        "retreat": [
+          [
+            0,
+            -0.07,
+            0.23
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      }
+    },
+    "routes": {
+      "input->incubator": [
+        {
+          "frame": "incubator",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "incubator->reader": [
+        {
+          "frame": "robot_base",
+          "offset": [
+            0.3,
+            0.16,
+            0.36
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            0,
+            0.26,
+            0.36
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            -0.3,
+            0.16,
+            0.36
+          ]
+        },
+        {
+          "frame": "reader",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "reader->output": [
+        {
+          "frame": "output",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "input->input": [],
+      "incubator->incubator": [],
+      "reader->reader": [],
+      "output->output": [],
+      "input2->incubator": [
+        {
+          "frame": "incubator",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "reader->output2": [
+        {
+          "frame": "output2",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "input2->input2": [],
+      "output2->output2": [],
+      "input3->incubator": [
+        {
+          "frame": "incubator",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "reader->output3": [
+        {
+          "frame": "output3",
+          "offset": [
+            0,
+            -0.07,
+            0.2
+          ]
+        }
+      ],
+      "input3->input3": [],
+      "output3->output3": []
+    },
+    "robot": {
+      "orientation_wxyz": [
+        0.70710678,
+        0,
+        0,
+        0.70710678
+      ],
+      "default_joints": [
+        0,
+        -0.569,
+        0,
+        -2.81,
+        0,
+        3.037,
+        0.741,
+        0.04,
+        0.04
+      ],
+      "tcp_orientation_wxyz": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "joint_initial_positions": {
+      "incubator/Joints/shuttle": -0.26,
+      "reader/Joints/drawer": -0.26
+    }
+  },
+  "stage": "../assets/biology_cell.usda",
+  "asset_root": "../assets",
+  "samples": [
+    {
+      "id": "plate-ORI",
+      "type": "plate384_carrier",
+      "rigid_body_prim": "/World/Sample/Sample",
+      "initial_location": "input",
+      "mass_kg": 0.075,
+      "asset": "plate384_carrier.usda"
+    },
+    {
+      "id": "plate-AB",
+      "type": "plate384_carrier",
+      "rigid_body_prim": "/World/Sample1/Sample",
+      "initial_location": "input2",
+      "mass_kg": 0.075,
+      "asset": "plate384_carrier.usda",
+      "archive_destination": "output_rack_2",
+      "providers": {
+        "read": {
+          "kind": "cell_free_controls",
+          "lysate": "AB"
+        }
+      }
+    },
+    {
+      "id": "plate-PS",
+      "type": "plate384_carrier",
+      "rigid_body_prim": "/World/Sample2/Sample",
+      "initial_location": "input3",
+      "mass_kg": 0.075,
+      "asset": "plate384_carrier.usda",
+      "archive_destination": "output_rack_3",
+      "providers": {
+        "read": {
+          "kind": "cell_free_controls",
+          "lysate": "PS"
+        }
+      }
+    }
+  ],
+  "capability_bindings": {
+    "incubate": [
+      "incubator"
+    ],
+    "fluorescence": [
+      "reader"
+    ]
+  },
+  "destination_bindings": {
+    "output_rack": "output",
+    "output_rack_2": "output2",
+    "output_rack_3": "output3"
+  },
+  "providers": {
+    "incubate": {
+      "kind": "programmed_exposure",
+      "duration_s": 18000,
+      "temperature_C": 30,
+      "timing_provenance": "18000 seconds is a benchmark assumption, not verified source timing"
+    },
+    "read": {
+      "kind": "cell_free_controls",
+      "lysate": "ORI"
+    }
+  },
+  "max_actions": 160,
+  "initial_xy_jitter_m": 0.001,
+  "observation_mode": "structured_device_reports",
+  "reward": {
+    "success": 1.0,
+    "rejection": -0.05
+  },
+  "control_mode": "skills",
+  "device_downtime": {
+    "reader": [
+      [
+        0,
+        19000
+      ]
+    ]
+  },
+  "physical_safety": {
+    "monitor_contacts": true,
+    "contact_limit_N": 1.0,
+    "max_tilt_deg": 5.0,
+    "max_yaw_deg": 5.0,
+    "clearance_half_extents_m": [
+      0.1,
+      0.12,
+      0.1
+    ]
+  }
+}

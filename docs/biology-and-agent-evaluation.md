@@ -1,5 +1,6 @@
 # Biology transport and agent evaluation
 
+The newer control-bearing, three-plate campaign and its scoring are documented in [campaign evidence](campaign-evidence.md). This guide retains the earlier single-plate evaluation for reproducibility.
 The biology cell uses the same public action API as the materials cell. A prepared plate is identified, transported to an incubator, loaded into a fluorescence reader, and archived. The robot grasps the carrier through bilateral finger contacts. Driven trays transport the released plate through friction/contact; no sample attachment or teleportation is used after reset.
 
 ## Scientific scope and provenance

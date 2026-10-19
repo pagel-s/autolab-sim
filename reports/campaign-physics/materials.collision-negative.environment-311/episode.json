@@ -1,0 +1,145 @@
+{
+  "seed": 311,
+  "fault": "nominal",
+  "terminated": true,
+  "truncated": false,
+  "success": false,
+  "error": "RuntimeError('unintended robot contact')",
+  "events": [
+    {
+      "time": 0.8333333333333316,
+      "event": "identified",
+      "sample": "specimen-001"
+    },
+    {
+      "time": 3.166666666666719,
+      "event": "motion",
+      "target": [
+        0.0,
+        -0.28,
+        1.17
+      ],
+      "tracking_error_m": 0.0005469805924830323,
+      "tcp_m": [
+        5.426011147273754e-10,
+        -0.2795493833681721,
+        1.1696899477146143
+      ],
+      "joints": [
+        5.736912044085329e-06,
+        -1.6253410577774048,
+        -1.895830223475059e-06,
+        -2.8476834297180176,
+        -2.053439402516233e-06,
+        1.2210158109664917,
+        -0.7853473424911499,
+        0.04000020772218704,
+        0.039999958127737045
+      ]
+    },
+    {
+      "time": 4.545833333333396,
+      "event": "unintended_contact",
+      "link": "/World/Robot/panda_hand",
+      "obstacle": "/World/compression/Base",
+      "force_N": 166.2115936279297,
+      "tcp_m": [
+        0.29524029582844213,
+        -0.028294671305196084,
+        1.0363695611943904
+      ],
+      "sample_m": [
+        0.42930132150650024,
+        0.08012688159942627,
+        0.766000509262085
+      ]
+    }
+  ],
+  "backend": {
+    "initial_offsets": {
+      "specimen-001": [
+        -0.0006986831154913671,
+        0.00012688835721126482
+      ]
+    },
+    "collision_events": [
+      {
+        "link": "/World/Robot/panda_hand",
+        "obstacle": "/World/compression/Base",
+        "force_N": 166.2115936279297,
+        "tcp_m": [
+          0.29524029582844213,
+          -0.028294671305196084,
+          1.0363695611943904
+        ],
+        "sample_m": [
+          0.42930132150650024,
+          0.08012688159942627,
+          0.766000509262085
+        ]
+      }
+    ],
+    "peak_unintended_contact_N": 166.2115936279297,
+    "contact_monitor_enabled": true,
+    "physics_steps": 1091,
+    "placements": [],
+    "initial_xy_offset_m": [
+      -0.0006986831154913671,
+      0.00012688835721126482
+    ],
+    "reset_count": 1,
+    "station_frames": {
+      "input": [
+        0.43,
+        0.08,
+        0.766
+      ],
+      "balance": [
+        -0.53,
+        0.05,
+        0.846
+      ],
+      "compression": [
+        0.0,
+        0.3325,
+        1.024
+      ],
+      "output": [
+        -0.43,
+        -0.38,
+        0.766
+      ]
+    },
+    "instance_positions": {
+      "compression": [
+        0.0,
+        0.43,
+        0.75
+      ],
+      "balance": [
+        -0.53,
+        0.04,
+        0.75
+      ],
+      "input": [
+        0.43,
+        0.08,
+        0.75
+      ],
+      "output": [
+        -0.43,
+        -0.38,
+        0.75
+      ]
+    },
+    "limitations": [
+      "privileged-state skill controller",
+      "no fracture simulation",
+      "guard-clear is a TCP proxy",
+      "no collision-aware route planner"
+    ]
+  },
+  "status": "failed",
+  "harness_error": "RuntimeError(\"{'outcome': 'failed', 'code': 'backend_execution_failed'}\")",
+  "full_evidence": "episode.json.gz"
+}

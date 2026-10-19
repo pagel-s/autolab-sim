@@ -1,0 +1,548 @@
+{
+  "schema_version": "1.0",
+  "id": "materials-multi-v2",
+  "workflow": "materials.workflow.json",
+  "layout": {
+    "schema_version": "0.1",
+    "id": "materials",
+    "robot_base": [
+      0,
+      -0.38,
+      0.77
+    ],
+    "bench_dimensions": [
+      1.8,
+      1.6,
+      0.75
+    ],
+    "instances": [
+      {
+        "id": "compression",
+        "asset": "compression.usda",
+        "position": [
+          0,
+          0.43,
+          0.75
+        ]
+      },
+      {
+        "id": "balance",
+        "asset": "balance.usda",
+        "position": [
+          -0.53,
+          0.04,
+          0.75
+        ]
+      },
+      {
+        "id": "input",
+        "asset": "specimen_rack.usda",
+        "position": [
+          0.43,
+          -0.1,
+          0.75
+        ]
+      },
+      {
+        "id": "output",
+        "asset": "specimen_rack.usda",
+        "position": [
+          -0.43,
+          -0.38,
+          0.75
+        ]
+      },
+      {
+        "id": "input2",
+        "asset": "specimen_rack.usda",
+        "position": [
+          0.43,
+          -0.32,
+          0.75
+        ]
+      },
+      {
+        "id": "output2",
+        "asset": "specimen_rack.usda",
+        "position": [
+          -0.67,
+          -0.38,
+          0.75
+        ]
+      }
+    ],
+    "note": "Bounded configured routes tested in Isaac; full swept-volume and layout-generalization validation remain pending."
+  },
+  "devices": "devices.json",
+  "motion": {
+    "schema_version": "1.0",
+    "controller": "privileged_ik_skill",
+    "validated_layout": "materials.layout.json",
+    "grasp_offset": [
+      0,
+      0,
+      0.021
+    ],
+    "release_height_m": 0.002,
+    "stations": {
+      "input": {
+        "pick_approach": [
+          0,
+          0,
+          0.22
+        ],
+        "pick_lift": [
+          0,
+          0,
+          0.18
+        ],
+        "retreat": [
+          [
+            0,
+            0,
+            0.22
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "balance": {
+        "pick_approach": [
+          0,
+          0,
+          0.254
+        ],
+        "pick_lift": [
+          0,
+          0,
+          0.054
+        ],
+        "retreat": [
+          [
+            0,
+            0,
+            0.254
+          ],
+          [
+            0,
+            -0.3,
+            0.254
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "compression": {
+        "pick_approach": [
+          0,
+          0,
+          0.176
+        ],
+        "pick_lift": [
+          0,
+          0,
+          0.056
+        ],
+        "retreat": [
+          [
+            0,
+            0,
+            0.176
+          ],
+          [
+            0,
+            -0.2825,
+            0.176
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "output": {
+        "pick_approach": [
+          0,
+          0,
+          0.284
+        ],
+        "pick_lift": [
+          0,
+          0,
+          0.18
+        ],
+        "retreat": [
+          [
+            0,
+            0,
+            0.284
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "input2": {
+        "pick_approach": [
+          0,
+          0,
+          0.22
+        ],
+        "pick_lift": [
+          0,
+          0,
+          0.18
+        ],
+        "retreat": [
+          [
+            0,
+            0,
+            0.22
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      },
+      "output2": {
+        "pick_approach": [
+          0,
+          0,
+          0.284
+        ],
+        "pick_lift": [
+          0,
+          0,
+          0.18
+        ],
+        "retreat": [
+          [
+            0,
+            0,
+            0.284
+          ]
+        ],
+        "support": "Base",
+        "load_frame": "Base/Frames/load"
+      }
+    },
+    "routes": {
+      "input->balance": [
+        {
+          "frame": "robot_base",
+          "offset": [
+            0.3,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            0,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            -0.3,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "balance",
+          "offset": [
+            0,
+            -0.3,
+            0.254
+          ]
+        },
+        {
+          "frame": "balance",
+          "offset": [
+            0,
+            -0.25,
+            0.027
+          ]
+        },
+        {
+          "frame": "balance",
+          "offset": [
+            0,
+            0,
+            0.027
+          ]
+        }
+      ],
+      "balance->compression": [
+        {
+          "frame": "balance",
+          "offset": [
+            0,
+            -0.25,
+            0.054
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            -0.3,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "compression",
+          "offset": [
+            0,
+            -0.2825,
+            0.116
+          ]
+        },
+        {
+          "frame": "compression",
+          "offset": [
+            0,
+            0,
+            0.027
+          ]
+        }
+      ],
+      "compression->output": [
+        {
+          "frame": "compression",
+          "offset": [
+            0,
+            -0.2825,
+            0.116
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            -0.3,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "output",
+          "offset": [
+            0,
+            0,
+            0.234
+          ]
+        },
+        {
+          "frame": "output",
+          "offset": [
+            0,
+            0,
+            0.027
+          ]
+        }
+      ],
+      "balance->balance": [],
+      "compression->compression": [],
+      "output->output": [],
+      "input->input": [],
+      "input2->balance": [
+        {
+          "frame": "robot_base",
+          "offset": [
+            0.3,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            0,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            -0.3,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "balance",
+          "offset": [
+            0,
+            -0.3,
+            0.254
+          ]
+        },
+        {
+          "frame": "balance",
+          "offset": [
+            0,
+            -0.25,
+            0.027
+          ]
+        },
+        {
+          "frame": "balance",
+          "offset": [
+            0,
+            0,
+            0.027
+          ]
+        }
+      ],
+      "compression->output2": [
+        {
+          "frame": "compression",
+          "offset": [
+            0,
+            -0.2825,
+            0.116
+          ]
+        },
+        {
+          "frame": "robot_base",
+          "offset": [
+            -0.3,
+            0.18,
+            0.37
+          ]
+        },
+        {
+          "frame": "output2",
+          "offset": [
+            0,
+            0,
+            0.234
+          ]
+        },
+        {
+          "frame": "output2",
+          "offset": [
+            0,
+            0,
+            0.027
+          ]
+        }
+      ],
+      "output->output2": [],
+      "input2->input": [],
+      "input2->input2": [],
+      "output2->output2": []
+    },
+    "robot": {
+      "orientation_wxyz": [
+        0.70710678,
+        0,
+        0,
+        0.70710678
+      ],
+      "default_joints": [
+        0,
+        -0.569,
+        0,
+        -2.81,
+        0,
+        3.037,
+        0.741,
+        0.04,
+        0.04
+      ],
+      "tcp_orientation_wxyz": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "joint_initial_positions": {
+      "compression/Joints/crosshead": 0.5
+    },
+    "pick_transit": [
+      {
+        "frame": "robot_base",
+        "offset": [
+          0,
+          0.1,
+          0.4
+        ]
+      }
+    ]
+  },
+  "stage": "../assets/materials_cell.usda",
+  "asset_root": "../assets",
+  "samples": [
+    {
+      "id": "specimen-001",
+      "type": "specimen",
+      "rigid_body_prim": "/World/Sample/Sample",
+      "initial_location": "input"
+    },
+    {
+      "id": "specimen-002",
+      "type": "specimen",
+      "rigid_body_prim": "/World/Sample1/Sample",
+      "initial_location": "input2",
+      "archive_destination": "tested_rack_2",
+      "asset": "specimen.usda",
+      "providers": {
+        "compress": {
+          "kind": "bear_record",
+          "campaign": 1,
+          "n": 6,
+          "theta": 0,
+          "r": 1.5,
+          "t": 0.7
+        }
+      }
+    }
+  ],
+  "capability_bindings": {
+    "weigh": [
+      "balance"
+    ],
+    "compress": [
+      "compression"
+    ]
+  },
+  "destination_bindings": {
+    "tested_rack": "output",
+    "tested_rack_2": "output2"
+  },
+  "providers": {
+    "weigh": {
+      "kind": "support_force"
+    },
+    "compress": {
+      "kind": "bear_record",
+      "campaign": 1,
+      "n": 8,
+      "theta": 75,
+      "r": 2,
+      "t": 0.7
+    }
+  },
+  "max_actions": 100,
+  "initial_xy_jitter_m": 0.001,
+  "observation_mode": "structured_device_reports",
+  "reward": {
+    "success": 1.0,
+    "rejection": -0.05
+  },
+  "control_mode": "skills",
+  "physical_safety": {
+    "monitor_contacts": true,
+    "contact_limit_N": 1.0,
+    "max_tilt_deg": 5.0,
+    "max_yaw_deg": 180.0,
+    "clearance_half_extents_m": [
+      0.1,
+      0.12,
+      0.1
+    ]
+  }
+}

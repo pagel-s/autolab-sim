@@ -26,8 +26,16 @@ def validate(config):
     if config.get('observation_mode') != 'structured_device_reports' or config.get('control_mode') != 'skills':
         raise ValueError('this version exposes structured observations and skill control only')
     samples = config['samples']
-    if len(samples) != 1:
-        raise ValueError('this adapter version supports exactly one sample per cell')
+    if not samples or len({s['id'] for s in samples}) != len(samples):
+        raise ValueError('samples need distinct identities')
+    if len({s['initial_location'] for s in samples}) != len(samples):
+        raise ValueError('one sample per initial station is required')
+    if len({s['rigid_body_prim'] for s in samples}) != len(samples):
+        raise ValueError('sample rigid body paths must be distinct')
+    for sample in samples:
+        yaw=sample.get('initial_yaw_deg',0)
+        if type(yaw) not in (int,float) or not math.isfinite(yaw) or abs(yaw)>180:
+            raise ValueError('initial sample yaw must be finite degrees within [-180, 180]')
     instances = config['layout']['instances']
     ids = [x['id'] for x in instances]
     if len(set(ids)) != len(ids):
@@ -55,18 +63,42 @@ def validate(config):
             if step['id'] not in config['providers']:
                 raise ValueError('missing outcome provider')
     destinations = config['destination_bindings']
+    for device,windows in config.get('device_downtime',{}).items():
+        if device not in ids or device not in config['devices']:
+            raise ValueError('downtime refers to absent device')
+        for window in windows:
+            if len(window)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) for v in window) or not 0<=window[0]<window[1]:
+                raise ValueError('downtime must contain increasing nonnegative time pairs')
     if any(v not in ids for v in destinations.values()):
         raise ValueError('destination binding refers to absent station')
     if steps[-1].get('destination') not in destinations:
         raise ValueError('final archive step needs a bound destination')
-    if samples[0]['initial_location'] not in ids:
+    if any(s['initial_location'] not in ids for s in samples):
         raise ValueError('initial location is absent')
+    archives = [s.get('archive_destination', steps[-1]['destination']) for s in samples]
+    if any(a not in destinations for a in archives):
+        raise ValueError('sample archive destination is not bound')
+    if len({destinations[a] for a in archives}) != len(samples):
+        raise ValueError('each sample requires a distinct physical archive slot')
     if type(config['max_actions']) is not int or config['max_actions'] <= 0:
         raise ValueError('max_actions must be a positive integer')
     for value in config['reward'].values():
         if type(value) not in (int,float) or not math.isfinite(value):
             raise ValueError('rewards must be finite numbers')
     motion = config['motion']
+    safety=config.get('physical_safety',{})
+    if safety:
+        if type(safety.get('monitor_contacts')) is not bool:
+            raise ValueError('contact monitoring flag must be boolean')
+        for key in ('contact_limit_N','max_tilt_deg','max_yaw_deg'):
+            value=safety.get(key)
+            if type(value) not in (int,float) or not math.isfinite(value) or value<=0:
+                raise ValueError('physical safety limits must be finite and positive')
+        if safety['max_tilt_deg']>180 or safety['max_yaw_deg']>180:
+            raise ValueError('orientation tolerances cannot exceed 180 degrees')
+        half=safety.get('clearance_half_extents_m')
+        if half is not None and (len(half)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in half)):
+            raise ValueError('clearance box half extents must be positive finite XYZ')
     if set(motion['stations']) != set(ids):
         raise ValueError('motion station profiles must match the installed stations')
     for station in ids:
@@ -80,3 +112,9 @@ def validate(config):
                 raise ValueError('unknown motion frame')
             if len(point['offset']) != 3 or not all(type(x) in (int,float) and math.isfinite(x) for x in point['offset']):
                 raise ValueError('invalid waypoint offset')
+    pickup_points = list(motion.get('pick_transit', []))
+    for profile in motion['stations'].values():
+        pickup_points.extend(profile.get('pick_transit', []))
+    for point in pickup_points:
+        if point['frame'] not in ids+['robot_base'] or len(point['offset'])!=3 or not all(type(x) in (int,float) and math.isfinite(x) for x in point['offset']):
+            raise ValueError('invalid pickup transit waypoint')

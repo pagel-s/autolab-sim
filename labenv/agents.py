@@ -6,14 +6,18 @@ from .environment import ACTION_FIELDS
 
 def action_menu(obs):
     """Enumerate syntactically valid choices; do NOT mask failed preconditions."""
-    h=obs['samples'][0]['handle']
-    menu=[dict(action=a,sample=h) for a in ('inspect','pick')]
-    menu += [dict(action='place',sample=h,destination=d) for d in obs['destinations']]
-    for s in obs['task']['steps']:
-        for d in obs['task']['capability_bindings'].get(s.get('capability'),[]):
-            menu.append(dict(action='start_job',sample=h,step=s['id'],device=d))
+    menu=[]
+    for sample in obs['samples']:
+        h=sample['handle']
+        menu += [dict(action=a,sample=h) for a in ('inspect','pick')]
+        menu += [dict(action='place',sample=h,destination=d) for d in obs['destinations']]
+        for s in obs['task']['steps']:
+            for d in obs['task']['capability_bindings'].get(s.get('capability'),[]):
+                menu.append(dict(action='start_job',sample=h,step=s['id'],device=d))
     for j in obs['jobs']:
         menu += [dict(action=a,job=j) for a in ('await_job','read_result')]
+    if any(d.get('availability_windows') for d in obs['devices'].values()):
+        menu += [dict(action='wait',seconds=s) for s in (10,60,600,3600)]
     menu.append(dict(action='stop'))
     return menu
 
@@ -22,18 +26,21 @@ def key(action): return json.dumps(action,sort_keys=True)
 def state(obs,info):
     sample=obs['samples'][0]
     return json.dumps([[s['id'] for s in obs['task']['steps']],sample['identity_verified'],sample['reported_location'],
-        sample['placement_status'],sample['completed_steps'],obs['jobs'],
+        sample['placement_status'],sample['completed_steps'],{j:{k:v for k,v in job.items() if k in ('device','step','state','result_read')} for j,job in obs['jobs'].items()},
         info.get('code')=='identity uncertain: inspect again or quarantine'],sort_keys=True)
 
 class QPolicy:
     def __init__(self,table):self.table=table
     def choose(self,obs,info):
+        if len(obs['samples'])!=1:raise ValueError('legacy Q policy supports one sample only')
         values=self.table.get(state(obs,info),{})
         menu=action_menu(obs)
         return max(menu,key=lambda a:values.get(key(a),0.))
 
 class LocalLLM:
     def __init__(self,model_path):
+        from .measurement_tools import PublicMeasurementStore
+        self.measurements=PublicMeasurementStore()
         import torch
         import transformers
         from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -54,7 +61,7 @@ class LocalLLM:
                 'when placement is rejected; recover by picking and placing again. Start a job only at its device. '
                 'Await running jobs before moving the sample. Read completed results. If identity remains uncertain, stop. '
                 'Choose exactly one action from choices. Return only that action as a JSON object, no prose.')
-        prompt=json.dumps(dict(observation=obs,last_response=info,recent_actions=self.history[-5:],choices=action_menu(obs)),separators=(',',':'))
+        prompt=json.dumps(dict(observation=obs,last_response=self.measurements.feedback(info),recent_actions=self.history[-5:],choices=action_menu(obs)),separators=(',',':'))
         inputs=self.tokenizer.apply_chat_template([dict(role='system',content=system),dict(role='user',content=prompt)],
             tokenize=True,add_generation_prompt=True,return_tensors='pt',return_dict=True).to('cuda')
         start=time.monotonic()

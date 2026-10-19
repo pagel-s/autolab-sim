@@ -50,7 +50,7 @@ def handler_for(env, reset, on_transition=None):
 
 def action_schema():
     return {'$schema':'https://json-schema.org/draft/2020-12/schema',
-            'oneOf':[{'type':'object','properties':{'action':{'const':name},**{k:{'type':'string'} for k in sorted(fields)}},
+            'oneOf':[{'type':'object','properties':{'action':{'const':name},**{k:({'type':'number','exclusiveMinimum':0,'maximum':3600} if name=='wait' and k=='seconds' else {'type':'string'}) for k in sorted(fields)}},
                       'required':['action',*sorted(fields)],'additionalProperties':False}
                      for name,fields in ACTION_FIELDS.items()]}
 

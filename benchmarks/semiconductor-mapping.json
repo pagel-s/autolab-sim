@@ -1,0 +1,40 @@
+{
+  "id": "semiconductor-mapping-v1",
+  "status": "executable recorded-data task with physical contact on synthetic fixture",
+  "paper": "https://arxiv.org/abs/2411.09892",
+  "dataset": "https://osf.io/sdy7k/",
+  "measurement_file": "https://osf.io/download/ab658/",
+  "measurement_sha256": "723a989e7134d3aa617bd4dc19adcccb7f68abcaf314fe3539f5acaf92cb1077",
+  "recorded_measurements": 3025,
+  "compositions": 34,
+  "measurement_key": "composition plus zero-based source row ordinal within composition; source Index alone is not unique",
+  "source_limitations": [
+    "Recorded gains only; no raw dark/light I/V curves in this file",
+    "True film boundaries absent",
+    "Pose units and physical calibration require verification",
+    "No arbitrary-position interpolation"
+  ],
+  "remaining_acceptance": [
+    "verify source coordinate calibration before claiming physical source reconstruction",
+    "obtain raw I/V curves and film masks before electrical or source-boundary simulation"
+  ],
+  "measurement_budget": 18,
+  "action_budget": 200,
+  "development_seeds": [
+    701,
+    703
+  ],
+  "evaluation_split": "Fixed episode seeds; scoring uses unmeasured positions within each episode. Compositions can overlap across seeds; no unseen-composition generalization claim.",
+  "scores": [
+    "held_out_rmse",
+    "best_film_correct",
+    "measurements"
+  ],
+  "version": "1.0.0",
+  "objective": "Budgeted spatial characterization and ranking of prepared semiconductor films with valid robotic probe contact",
+  "evaluation_seeds": [
+    1009,
+    1013
+  ],
+  "physical_adaptation": "Four independent spring tips on driven XYZ/yaw gantry, synthetic 12 mm radius film, source XY rescaled to 8 mm square. External provisioning between films."
+}

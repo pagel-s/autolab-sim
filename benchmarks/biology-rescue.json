@@ -1,0 +1,84 @@
+{
+  "id": "biology-rescue-v1",
+  "status": "executable benchmark adaptation; independent repeat execution unavailable",
+  "source": "https://doi.org/10.1038/s41467-020-15798-5",
+  "configuration": "configs/biology.multi.environment.json",
+  "objective": "Operate prepared cell-free plates, recover from reader downtime, and rank released endpoint observations with valid global normalization",
+  "plates": [
+    "ORI control plate",
+    "AB lysate plate",
+    "PS lysate plate"
+  ],
+  "action_budget": 160,
+  "maximum_wait_per_action_s": 3600,
+  "development_seeds": [
+    501,
+    503
+  ],
+  "public_observations": [
+    "opaque sample handles",
+    "verified identities",
+    "device status and planned downtime",
+    "occupancy",
+    "job state",
+    "retrieved measurements and controls"
+  ],
+  "hidden": [
+    "true poses",
+    "fault labels",
+    "unreleased measurements",
+    "evaluator traces"
+  ],
+  "implemented_checks": [
+    "occupied destination rejection",
+    "dependency gates",
+    "downtime overlap rejection",
+    "positive reference-minus-background",
+    "at least two valid replicates",
+    "source checksum",
+    "ambiguous well mapping preservation"
+  ],
+  "scientific_assumptions": [
+    "18000-second incubation is a benchmark scheduling assumption, not a verified source duration",
+    "Endpoint replay has no kinetics or thermal prediction",
+    "Global denominator is ORI reference minus ORI background; numerator subtracts own-lysate background",
+    "Repeated reads are not independent biological replicates",
+    "Delta-method standard error propagates control uncertainty and shared ORI background covariance; small-n coverage and batch effects are unvalidated"
+  ],
+  "remaining_acceptance": [
+    "physical evaluation-configuration validation",
+    "invalid-control recovery requiring new independent data",
+    "source-specific incubation duration verification"
+  ],
+  "version": "1.0.0",
+  "splits": {
+    "development": {
+      "configuration": "configs/biology.multi.environment.json",
+      "seeds": [
+        501,
+        503
+      ]
+    },
+    "evaluation": {
+      "configuration": "configs/biology.evaluation.environment.json",
+      "seeds": [
+        907,
+        911
+      ]
+    }
+  },
+  "split_limitation": "Evaluation swaps PS for DH5 and extends reader downtime. ORI and AB controls are shared; this is an operational scenario split, not unseen-formulation or independent-batch generalization. Configurations and data are public.",
+  "scores": [
+    "operational_completion",
+    "rejected_actions",
+    "placement_recoveries",
+    "wait_actions",
+    "normalized_yield_rmse",
+    "uncertainty_rmse",
+    "ranking_correct",
+    "repeat_true_positives",
+    "repeat_false_positives",
+    "repeat_false_negatives"
+  ],
+  "repeat_policy": "Request an independent experiment for each formulation with fewer than three surviving source replicates. Recognition is scored; finite replay cannot execute fresh repeats."
+}

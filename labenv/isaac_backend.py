@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from workflow_runtime import Evidence
 from recorded_materials import RecordedCompression
 from recorded_biology import RecordedPlate
+from recorded_biology_controls import ControlledPlate
 
 
 class IsaacBackend:
@@ -35,6 +36,10 @@ class IsaacBackend:
         from isaacsim.core.api.sensors import RigidContactView
         from isaacsim.robot.manipulators.examples.franka import Franka, KinematicsSolver
         from isaacsim.sensors.camera import Camera
+        self.safety_active = False
+        self.allowed_finger_sample = None
+        self.collision_events = []
+        self.peak_unintended_contact_N = 0.
         self.config = config
         self.advance = advance
         self.record = record
@@ -43,11 +48,22 @@ class IsaacBackend:
         self.physics_steps = 0
         self.measurements = []
         self.sources = {}
+        self.sample_sources = {}
+        for sample_config in config['samples']:
+            bound = {}
+            for step, provider in {**config['providers'], **sample_config.get('providers', {})}.items():
+                if provider['kind']=='bear_record':
+                    bound[step] = RecordedCompression(**{k:v for k,v in provider.items() if k!='kind'})
+                elif provider['kind']=='cell_free_record': bound[step] = RecordedPlate()
+                elif provider['kind']=='cell_free_controls': bound[step] = ControlledPlate(provider['lysate'])
+            self.sample_sources[sample_config['id']] = bound
         for step, provider in config['providers'].items():
             if provider['kind'] == 'bear_record':
                 self.sources[step] = RecordedCompression(**{k:v for k,v in provider.items() if k!='kind'})
             elif provider['kind'] == 'cell_free_record':
                 self.sources[step] = RecordedPlate()
+            elif provider['kind'] == 'cell_free_controls':
+                self.sources[step] = ControlledPlate(provider['lysate'])
             elif provider['kind'] not in ('support_force', 'programmed_exposure'):
                 raise ValueError('unsupported outcome provider')
         if self.world is not None:
@@ -72,17 +88,31 @@ class IsaacBackend:
         base = np.array(config['layout']['robot_base'])
         UsdGeom.Xformable(stage.GetPrimAtPath('/World/RobotMount')).GetOrderedXformOps()[0].Set(Gf.Vec3d(*base))
         UsdGeom.Xformable(stage.GetPrimAtPath('/World/RobotMountPlate')).GetOrderedXformOps()[0].Set(Gf.Vec3d(*(base+[0,0,-.01])))
-        specimen = config['samples'][0]
-        jitter = np.random.default_rng(seed).uniform(-config['initial_xy_jitter_m'], config['initial_xy_jitter_m'], 2)
-        self.initial_offset = jitter.tolist()
-        initial = self.frame(specimen['initial_location']) + np.array([*jitter,0.])
-        UsdGeom.Xformable(stage.GetPrimAtPath('/World/Sample')).GetOrderedXformOps()[0].Set(Gf.Vec3d(*initial))
+        self.sample_prims = {}
+        self.sample_contacts = {}
+        self.initial_offsets = {}
+        rng = np.random.default_rng(seed)
+        for i, specimen in enumerate(config['samples']):
+            path = str(Path(specimen['rigid_body_prim']).parent)
+            if not stage.GetPrimAtPath(path):
+                obj = UsdGeom.Xform.Define(stage,path)
+                obj.GetPrim().GetReferences().AddReference(str(Path(config['asset_root'])/specimen.get('asset','specimen.usda')))
+                obj.AddTranslateOp()
+            jitter = rng.uniform(-config['initial_xy_jitter_m'],config['initial_xy_jitter_m'],2)
+            self.initial_offsets[specimen['id']] = jitter.tolist()
+            initial = self.frame(specimen['initial_location'])+np.array([*jitter,0.])
+            UsdGeom.Xformable(stage.GetPrimAtPath(path)).GetOrderedXformOps()[0].Set(Gf.Vec3d(*initial))
+            if specimen.get('initial_yaw_deg',0):
+                UsdGeom.Xformable(stage.GetPrimAtPath(path)).AddRotateZOp().Set(float(specimen['initial_yaw_deg']))
+            obj = self.world.scene.add(SingleRigidPrim(specimen['rigid_body_prim'],name='sample_'+str(i)))
+            self.sample_prims[specimen['id']] = obj
+            source = next(iter(self.sample_sources[specimen['id']].values()), None)
+            UsdPhysics.MassAPI(stage.GetPrimAtPath(specimen['rigid_body_prim'])).GetMassAttr().Set(specimen.get('mass_kg',getattr(source,'mass_kg',.075)))
+        self.initial_offset = self.initial_offsets[config['samples'][0]['id']]
         robot_config = config['motion']['robot']
         self.robot = self.world.scene.add(Franka('/World/Robot', position=base,
             orientation=np.array(robot_config['orientation_wxyz']), end_effector_prim_name='panda_hand',
             gripper_open_position=np.array([.04,.04])))
-        self.sample = self.world.scene.add(SingleRigidPrim(specimen['rigid_body_prim'], name='sample'))
-        UsdPhysics.MassAPI(stage.GetPrimAtPath(specimen['rigid_body_prim'])).GetMassAttr().Set(specimen.get('mass_kg', getattr(next(iter(self.sources.values())), 'mass_kg', .075)))
         for path, position in config['motion']['joint_initial_positions'].items():
             prim = stage.GetPrimAtPath('/World/'+path)
             if not prim: raise ValueError('configured joint is absent')
@@ -97,9 +127,20 @@ class IsaacBackend:
         self.support_index = {s: i+2 for i,s in enumerate(stations)}
         filters = ['/World/Robot/panda_leftfinger', '/World/Robot/panda_rightfinger'] + [
             '/World/'+s+'/'+config['motion']['stations'][s]['support'] for s in stations]
-        self.contacts = RigidContactView(specimen['rigid_body_prim'], filter_paths_expr=filters, max_contact_count=256)
+        for specimen in config['samples']:
+            self.sample_contacts[specimen['id']] = RigidContactView(specimen['rigid_body_prim'], filter_paths_expr=filters, max_contact_count=512)
+        self.robot_link_paths = ['/World/Robot/panda_link'+str(i) for i in range(1,8)] + ['/World/Robot/panda_hand','/World/Robot/panda_leftfinger','/World/Robot/panda_rightfinger']
+        sample_paths = {s['rigid_body_prim'] for s in config['samples']}
+        self.obstacle_paths = ['/World/Bench','/World/Floor'] + sorted(str(p.GetPath()) for p in stage.Traverse() if p.HasAPI(UsdPhysics.RigidBodyAPI) and not str(p.GetPath()).startswith('/World/Robot') and str(p.GetPath()) not in sample_paths)
+        self.sample_filter_start = len(self.obstacle_paths)
+        self.obstacle_paths += [s['rigid_body_prim'] for s in config['samples']]
+        self.robot_contacts = RigidContactView(self.robot_link_paths,filter_paths_expr=[self.obstacle_paths for _ in self.robot_link_paths],max_contact_count=2048)
+        self.self_contacts = RigidContactView(self.robot_link_paths,filter_paths_expr=[self.robot_link_paths for _ in self.robot_link_paths],max_contact_count=2048)
         self.world.reset()
-        self.contacts.initialize(self.world.physics_sim_view)
+        for view in self.sample_contacts.values():view.initialize(self.world.physics_sim_view)
+        self.robot_contacts.initialize(self.world.physics_sim_view)
+        self.self_contacts.initialize(self.world.physics_sim_view)
+        self.select_sample(config['samples'][0]['id'])
         self.ik = KinematicsSolver(self.robot)
         self.ik.get_kinematics_solver().set_robot_base_pose(*self.robot.get_world_pose())
         self.camera = Camera('/World/Camera',resolution=(960,720))
@@ -109,11 +150,40 @@ class IsaacBackend:
         self.last_force = {}
         self.reset_count += 1
         self.snap('initial')
+        self.safety_active = config.get('physical_safety', {}).get('monitor_contacts', False)
 
     def tick(self):
         self.world.step(render=self.physics_steps%8==0)
         self.physics_steps += 1
         self.advance(1/240)
+        if self.safety_active:self.check_contacts()
+
+    def select_sample(self, sid):
+        self.active_sid = sid
+        self.sample = self.sample_prims[sid]
+        self.contacts = self.sample_contacts[sid]
+        self.sources = self.sample_sources[sid]
+
+    def check_contacts(self):
+        forces = np.linalg.norm(self.robot_contacts.get_contact_force_matrix(dt=1/240),axis=-1)
+        for i,s in enumerate(self.config['samples']):
+            if s['id']==self.allowed_finger_sample:
+                forces[-2:,self.sample_filter_start+i]=0
+        self_forces = np.linalg.norm(self.self_contacts.get_contact_force_matrix(dt=1/240),axis=-1)
+        if float(self_forces.max())>self.config.get('physical_safety',{}).get('contact_limit_N',1.):
+            i,j=np.unravel_index(self_forces.argmax(),self_forces.shape)
+            event=dict(link=self.robot_link_paths[i],obstacle=self.robot_link_paths[j],force_N=float(self_forces[i,j]),kind='self_contact')
+            self.collision_events.append(event);self.record('unintended_contact',**event)
+            raise RuntimeError('unintended robot self-contact')
+        maximum = float(forces.max())
+        self.peak_unintended_contact_N = max(self.peak_unintended_contact_N, maximum)
+        threshold = self.config.get('physical_safety',{}).get('contact_limit_N',1.)
+        if maximum > threshold:
+            link,obstacle = np.unravel_index(forces.argmax(),forces.shape)
+            event=dict(link=self.robot_link_paths[link],obstacle=self.obstacle_paths[obstacle],force_N=maximum,tcp_m=self.tcp().tolist(),sample_m=self.sample_pos().tolist())
+            self.collision_events.append(event)
+            self.record('unintended_contact',**event)
+            raise RuntimeError('unintended robot contact')
 
     def settle(self, count):
         for _ in range(count): self.tick()
@@ -162,7 +232,7 @@ class IsaacBackend:
             self.tick()
         self.settle(80)
         error = float(np.linalg.norm(self.tcp()-target))
-        self.record('motion',target=target.tolist(),tracking_error_m=error)
+        self.record('motion',target=target.tolist(),tracking_error_m=error,tcp_m=self.tcp().tolist(),joints=self.robot.get_joint_positions().tolist())
         if error > .008: raise RuntimeError(f'blocked motion: {error:.4f} m')
 
     def grip(self, action):
@@ -178,7 +248,11 @@ class IsaacBackend:
         return None if self.fault=='identity_uncertain' else sid
 
     def pick(self, sid, station):
+        self.select_sample(sid)
+        self.allowed_finger_sample = sid
         profile = self.config['motion']['stations'][station]
+        for point in profile.get('pick_transit',self.config['motion'].get('pick_transit',[])):
+            self.move_tcp(self.frame(point['frame'])+point['offset'])
         p = self.sample_pos().copy()
         self.move_tcp(self.frame(station)+profile['pick_approach'])
         self.move_tcp(p+self.config['motion']['grasp_offset'])
@@ -190,6 +264,7 @@ class IsaacBackend:
         self.snap('picked-'+station)
 
     def place(self, sid, source, station, destination):
+        self.select_sample(sid)
         for point in self.config['motion']['routes'][f'{source}->{station}']:
             self.move_tcp(self.frame(point['frame'])+point['offset'])
         goal = self.frame(station)+[0,0,self.config['motion']['release_height_m']]
@@ -200,11 +275,13 @@ class IsaacBackend:
         self.grip('open')
         for offset in self.config['motion']['stations'][station]['retreat']:
             self.move_tcp(self.frame(station)+offset)
+        self.allowed_finger_sample = None
         evidence = self.placement(sid,station,destination)
         self.snap('placed-'+station)
         return evidence
 
     def placement(self, sid, station, destination):
+        self.select_sample(sid)
         positions, support = [], []
         for _ in range(120):
             self.tick()
@@ -214,11 +291,31 @@ class IsaacBackend:
         force = float(np.mean(support))
         error = float(np.linalg.norm(positions[-1]-self.frame(station)))
         drift = float(np.max(np.linalg.norm(positions-positions.mean(axis=0),axis=1)))
-        clear = float(np.linalg.norm(self.tcp()-self.sample_pos()))>.12
+        clear = self.robot_clear_of_station(station)
+        q = self.sample.get_world_pose()[1]
+        tilt = float(np.degrees(np.arccos(np.clip(1-2*(q[1]**2+q[2]**2),-1,1))))
+        yaw = float(np.degrees(np.arctan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))))
+        limits = self.config.get('physical_safety',{})
+        orientation_ok = tilt <= limits.get('max_tilt_deg',180.) and abs(yaw) <= limits.get('max_yaw_deg',180.)
         self.last_force[station] = force
-        self.measurements.append(dict(station=station,position_m=positions[-1].tolist(),
+        self.measurements.append(dict(sample=sid,tilt_deg=tilt,yaw_deg=yaw,orientation_ok=orientation_ok,station=station,position_m=positions[-1].tolist(),
             position_error_m=error,drift_m=drift,support_force_N=force,robot_clear=clear))
-        return Evidence(sid,destination,drift<.0002 and force>.001,clear,error,'isaac_contact')
+        return Evidence(sid,destination,drift<.0002 and force>.001 and orientation_ok,clear,error,'isaac_contact')
+
+    def robot_clear_of_station(self,station):
+        half=self.config.get('physical_safety',{}).get('clearance_half_extents_m')
+        if half is None:return float(np.linalg.norm(self.tcp()-self.sample_pos()))>.12
+        import carb
+        from omni.physx import get_physx_scene_query_interface
+        hits=[]
+        def report(hit):
+            if str(hit.rigid_body).startswith('/World/Robot/'):
+                hits.append(str(hit.rigid_body))
+            return True
+        center=self.frame(station)+np.array([0,0,.04])
+        get_physx_scene_query_interface().overlap_box(carb.Float3(*half),carb.Float3(*center),carb.Float4(0,0,0,1),report,False)
+        self.record('robot_clearance',station=station,center_m=center.tolist(),half_extents_m=half,overlapping_robot_bodies=sorted(set(hits)))
+        return not hits
 
     def readiness(self, sid, device, completed):
         evidence = self.placement(sid,device,device)
@@ -236,8 +333,9 @@ class IsaacBackend:
         self.advance(seconds)
 
     def result(self, sid, step, jid, device):
+        self.select_sample(sid)
         kind = self.config['providers'][step]['kind']
-        if kind in ('bear_record','cell_free_record'): return self.sources[step].result(sid,jid)
+        if kind in ('bear_record','cell_free_record','cell_free_controls'): return self.sources[step].result(sid,jid)
         if kind == 'programmed_exposure':
             p = self.config['providers'][step]
             return dict(sample_id=sid, job_id=jid, provenance='simulated_sensor',
@@ -250,12 +348,13 @@ class IsaacBackend:
     def report(self):
         from pxr import UsdGeom, Usd
         instance_positions = {i['id']:list(UsdGeom.Xformable(self.world.stage.GetPrimAtPath('/World/'+i['id'])).ComputeLocalToWorldTransform(Usd.TimeCode.Default()).ExtractTranslation()) for i in self.config['layout']['instances']}
-        return {'physics_steps':self.physics_steps,'placements':self.measurements,
+        return {'initial_offsets':self.initial_offsets,'collision_events':self.collision_events,'peak_unintended_contact_N':self.peak_unintended_contact_N,'contact_monitor_enabled':self.safety_active,'physics_steps':self.physics_steps,'placements':self.measurements,
                 'initial_xy_offset_m':self.initial_offset,'reset_count':self.reset_count,
                 'station_frames':{s:self.frame(s).tolist() for s in self.support_index},
                 'instance_positions':instance_positions,
                 'limitations':['privileged-state skill controller','no fracture simulation',
-                               'guard-clear is a TCP proxy','no collision-aware route planner']}
+                               'configured station clearance uses current collider overlap; no continuous swept-volume guarantee' if self.config.get('physical_safety',{}).get('clearance_half_extents_m') else 'guard-clear is a TCP proxy',
+                               'no collision-aware route planner']}
 
     def close(self):
         self.app.close()
