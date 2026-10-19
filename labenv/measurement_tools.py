@@ -6,20 +6,30 @@ series in a prompt. This store is scoped to an agent session, not a filesystem.
 """
 from copy import deepcopy
 import json
+import hashlib
 
 class PublicMeasurementStore:
     FIELDS = frozenset(('curve', 'wells', 'formulations'))
 
-    def __init__(self):
+    def __init__(self, *, max_results=128, max_bytes=64*1024*1024):
+        if any(type(v) is not int or v <= 0 for v in (max_results, max_bytes)):
+            raise ValueError('measurement storage limits must be positive integers')
         self._results = {}
+        self._digests = {}
+        self._bytes = 0
+        self.max_results, self.max_bytes = max_results, max_bytes
 
     def capture(self, result):
         if not isinstance(result, dict):
             raise ValueError('public result must be an object')
         if any(not isinstance(value, list) for key, value in result.items() if key in self.FIELDS):
             raise ValueError('measurement series must be a list')
-        handle = f'measurement-{len(self._results)}'
-        self._results[handle] = deepcopy(result)
+        try:
+            encoded = json.dumps(result, sort_keys=True, allow_nan=False).encode()
+        except (TypeError, ValueError) as exc:
+            raise ValueError('measurement must contain finite JSON data') from exc
+        digest = hashlib.sha256(encoded).hexdigest()
+        handle = self._digests.get(digest, f'measurement-{len(self._results)}')
         summary = {}
         for key, value in result.items():
             if key in self.FIELDS:
@@ -27,6 +37,14 @@ class PublicMeasurementStore:
                                     access='read_page', independent_replicate=False)
             else:
                 summary[key] = deepcopy(value)
+        if len(json.dumps(summary).encode()) > 8192:
+            raise ValueError('measurement metadata exceeds prompt byte budget')
+        if digest not in self._digests:
+            if len(self._results) >= self.max_results or self._bytes+len(encoded) > self.max_bytes:
+                raise ValueError('measurement storage budget exhausted')
+            self._results[handle] = deepcopy(result)
+            self._digests[digest] = handle
+            self._bytes += len(encoded)
         return summary
 
     def read_page(self, handle, field, *, offset=0, limit=16):

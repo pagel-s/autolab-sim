@@ -4,7 +4,7 @@ Status on 2026-10-19. See the [v1 contract](benchmark-contract.md) for informati
 
 ## Software and fixed-case matrix
 
-`reports/campaigns/contract-matrix.json` records 14 passing contract cases: six materials cases, four biology cases and four semiconductor cases. `python3 scripts/run_campaign_contracts.py` reproduces the matrix using the pinned local data. The regression suite has 41 passing tests, including bounded measurement paging, invalid controls, repeated-read rejection, source integrity, wrong units, action budgets, occupancy and downtime.
+`reports/campaigns/contract-matrix.json` records 14 passing contract cases: six materials cases, four biology cases and four semiconductor cases. `python3 scripts/run_campaign_contracts.py` reproduces the matrix using the pinned local data. The regression suite has 49 passing tests, including bounded measurement paging, invalid controls, repeated-read rejection, source integrity, wrong units, action budgets, occupancy and downtime.
 
 The policies are deterministic references using public observations. These results are **not LLM benchmark scores**. Materials relative simple regret ranges from 0 to approximately 0.132 despite successful operation, illustrating why scientific performance is reported separately.
 
@@ -18,7 +18,7 @@ The [BEAR source](https://doi.org/10.1126/sciadv.aaz1708) author-reported absorb
 
 ## Biology
 
-The prepared-plate campaign runs ORI, AB and PS, handles a scheduled reader outage, and ranks 237 released formulations using a common ORI reference denominator and each lysate's own background. Source-rejected values remain excluded; ambiguous processed-table well mappings remain unassigned. The evaluation configuration substitutes DH5 for PS and extends the outage; it passes contract execution.
+The prepared-plate campaign runs ORI, AB and PS, handles a scheduled reader outage, and ranks 237 released formulations using a common ORI reference denominator and each lysate's own background. Source-rejected values remain excluded; ambiguous processed-table well mappings remain unassigned. The evaluation configuration substitutes DH5 for PS and extends the outage; it passes contract execution and physical evaluation at seed 907, with zero unintended contacts, one placement recovery and two outage waits. See [the hardening record](hardening.md).
 
 [Supplementary Figure 4b](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7170859/supplementaryFiles) distinguishes local and global normalization. Control-bearing files are pinned to author repository revision `52816965250802a9243183ee391da7c09f08f069` and checked by SHA-256. The supplementary preliminary calibration describes overnight reactions; it does not establish a duration for every selected table. The configured 18,000 seconds is explicitly a benchmark scheduling assumption, with no timing-dependent yield inference.
 

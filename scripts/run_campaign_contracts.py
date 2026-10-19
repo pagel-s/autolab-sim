@@ -1,16 +1,26 @@
 """Run the frozen baseline matrix. Contract evidence never implies physics."""
-import json, subprocess, sys
+import json, subprocess, sys, tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def run(script,args,report):
- subprocess.run([sys.executable,str(ROOT/'scripts'/script),*args],cwd=ROOT,check=True)
  p=ROOT/'reports/campaigns'/report
- data=json.loads(p.read_text())
- if data.get('error'):raise RuntimeError(f'{report}: {data["error"]}')
- return data
+ p.parent.mkdir(parents=True,exist_ok=True)
+ # Move old evidence out of the expected path so a successful process that
+ # writes nothing cannot accidentally pass using yesterday's report.
+ with tempfile.TemporaryDirectory(prefix='.campaign-report-',dir=p.parent) as directory:
+  backup=Path(directory)/p.name
+  if p.exists():p.replace(backup)
+  try:
+   subprocess.run([sys.executable,str(ROOT/'scripts'/script),*args],cwd=ROOT,check=True,timeout=300)
+   if not p.is_file():raise RuntimeError(f'{report}: current run produced no report')
+   data=json.loads(p.read_text())
+   if data.get('error'):raise RuntimeError(f'{report}: {data["error"]}')
+   return data
+  finally:
+   if not p.exists() and backup.exists():backup.replace(p)
 
-def main():
+def run_matrix():
  rows=[]
  spec=json.loads((ROOT/'benchmarks/materials-discovery.json').read_text())
  for split,case in spec['splits'].items():
@@ -35,7 +45,18 @@ def main():
    passed=d.get('outcome')=='accepted' and d['measurements']==18 and d['held_out_count']>0
    rows.append(dict(task='semiconductor',split=split,seed=seed,report=name,contract_passed=passed,score=d))
  report=dict(evidence_mode='contract_only',policy='deterministic public-observation baselines; not LLM evaluation',passed=all(r['contract_passed'] for r in rows),cases=rows)
- (ROOT/'reports/campaigns/contract-matrix.json').write_text(json.dumps(report,indent=2)+'\n')
- print('CONTRACT MATRIX',len(rows),'cases',report['passed'])
+ return report
+
+def main():
+ path=ROOT/'reports/campaigns/contract-matrix.json'
+ path.parent.mkdir(parents=True,exist_ok=True)
+ path.write_text(json.dumps(dict(status='running',passed=False))+'\n')
+ try:
+  report=run_matrix();report['status']='completed'
+ except Exception as exc:
+  path.write_text(json.dumps(dict(status='failed',passed=False,error=repr(exc)),indent=2)+'\n')
+  raise
+ path.write_text(json.dumps(report,indent=2)+'\n')
+ print('CONTRACT MATRIX',len(report['cases']),'cases',report['passed'])
  if not report['passed']:raise SystemExit(1)
 if __name__=='__main__':main()

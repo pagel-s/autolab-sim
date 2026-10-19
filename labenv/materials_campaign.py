@@ -25,7 +25,7 @@ class RecordedMaterialsBackend(SymbolicBackend):
 class MaterialsCampaign:
     def __init__(self, backend, *, split='development',seed=401,budget=8,candidate_count=12):
         if split not in ('development','validation','test'):raise ValueError('unknown split')
-        if not 1<=budget<=candidate_count:raise ValueError('invalid experiment budget')
+        if type(budget) is not int or type(candidate_count) is not int or not 1<=budget<=candidate_count:raise ValueError('invalid experiment budget')
         self.backend=backend;self.split=split;self.seed=seed;self.budget=budget;self.used=0
         self.provenance=source_manifest()
         self.trials=[];self.completed={};self.analyses={};self.active=None;self.finished=False;self.audit=[]

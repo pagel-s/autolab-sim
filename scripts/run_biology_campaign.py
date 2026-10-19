@@ -69,7 +69,7 @@ def main():
  manifest=source_manifest()
  if a.physics:
   from labenv.biology_backend import BiologyBackend
-  backend=BiologyBackend(render_dir=ROOT/'reports/campaign-physics/biology-multi')
+  backend=BiologyBackend(render_dir=ROOT/'reports/campaign-physics'/f'biology-{a.seed}-{Path(a.config).stem}')
  else:backend=ControlledBiologyBackend()
  env=LabEnvironment(c,backend);out=ROOT/'reports/campaigns';out.mkdir(exist_ok=True,parents=True)
  variant='' if Path(a.config).name=='biology.multi.environment.json' else '-'+Path(a.config).stem

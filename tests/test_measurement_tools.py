@@ -30,3 +30,20 @@ class MeasurementToolTests(unittest.TestCase):
         with self.assertRaises(ValueError):store.read_page(handle,'../../secret')
         huge=store.capture(dict(formulations=['x'*9000]))['formulations']
         with self.assertRaisesRegex(ValueError,'byte budget'):store.read_page(huge['measurement_handle'],'formulations')
+
+    def test_duplicate_reads_reuse_handle_without_consuming_capacity(self):
+        store=PublicMeasurementStore(max_results=1)
+        result=dict(job_id='j1',curve=[[0,0,1]])
+        first=store.capture(result)
+        self.assertEqual(first,store.capture(result))
+        with self.assertRaisesRegex(ValueError,'storage budget'):
+            store.capture(dict(job_id='j2',curve=[[0,0,2]]))
+        self.assertEqual(store.read_page(first['curve']['measurement_handle'],'curve')['rows'],[[0,0,1]])
+
+    def test_invalid_or_large_metadata_does_not_allocate_a_handle(self):
+        store=PublicMeasurementStore(max_results=1)
+        for result in (dict(curve=[[float('nan')]]),dict(notes='x'*9000),dict(curve={})):
+            with self.assertRaises(ValueError):store.capture(result)
+        self.assertEqual(store.capture(dict(curve=[]))['curve']['measurement_handle'],'measurement-0')
+        tiny=PublicMeasurementStore(max_bytes=20)
+        with self.assertRaisesRegex(ValueError,'storage budget'):tiny.capture(dict(curve=[[0,1,2],[3,4,5]]))

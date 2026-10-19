@@ -44,7 +44,7 @@ def main():
  except Exception as exc:error=repr(exc)
  finally:
   out=ROOT/'reports/campaigns';out.mkdir(exist_ok=True,parents=True);name=f'semiconductor-{a.seed}-{"recovery" if a.contact_fault else "nominal"}-{"physics" if a.physics else "contract"}'
-  with gzip.open(out/(name+'.json.gz'),'wt') as f:json.dump(dict(trace=env.trace,result=result,backend=backend.report() if backend else None,error=error,provenance=manifest),f)
+  with gzip.open(out/(name+'.json.gz'),'wt') as f:json.dump(dict(trace=env.trace,result=result,backend=backend.report() if backend else None,error=error,backend_errors=env.backend_errors,provenance=manifest),f)
   (out/(name+'.json')).write_text(json.dumps(dict(evidence_mode='isaac_contact' if a.physics else 'contract_test',error=error,full_evidence=name+'.json.gz',**result),indent=2)+'\n')
   print(result,error,flush=True)
   if backend:backend.close()

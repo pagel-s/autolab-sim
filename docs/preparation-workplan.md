@@ -15,11 +15,12 @@ Order: (1) mechanical discovery, (2) cell-free campaign rescue, (3) semiconducto
 - [x] Biology: multi-plate contract workflow, outage handling, source controls, propagated standard errors, ranking and repeat-request scoring; physically demonstrated three-plate handling (see latest run report).
 - [x] Semiconductor: pinned spatial measurements, measurement budget, dark/light command ordering, physical four-tip contact and edge rejection; physically demonstrated mapping campaign (see latest run report).
 - [x] Shared: frozen case definitions, failure taxonomy, source provenance manifests and separate negative fixtures.
-- [x] Regression: 41 tests pass; 14 fixed contract cases pass.
+- [x] Regression: 49 tests pass; 14 fixed contract cases pass.
 
 ## Still open — do not claim the original preparation ambition is fully complete
 
-- [ ] Broader physical evaluation over the alternate biology configuration, multiple seeds and layout perturbations.
+- [x] Alternate biology configuration physically validated at seed 907: three plates, extended outage, one placement recovery and zero unintended contacts.
+- [ ] Broader physical coverage over additional seeds and layout perturbations.
 - [ ] Source-specific biology incubation duration, independent-repeat data and invalid-control recovery using fresh experiments. Current duration and repeat threshold are transparent benchmark assumptions.
 - [ ] Source-calibrated semiconductor coordinates, true film masks and raw I/V if the goal extends beyond the explicitly synthetic contact fixture.
 - [ ] General collision-aware planning, swept-volume clearance, mobile manipulation and low-level learned control across these campaign configurations.
@@ -28,3 +29,5 @@ Order: (1) mechanical discovery, (2) cell-free campaign rescue, (3) semiconducto
 - [x] Checkpoint `7223003` uploaded to private `pagel-s/autolab-sim`, branch `feat/three-benchmark-campaigns`.
 
 Passing a symbolic contract does not establish physical correctness. Passing rigid-body handling does not validate a scientific surrogate. These limits are part of the benchmark definition and must remain visible in demonstrations and results.
+
+The subsequent [hardening pass](hardening.md) adds acquisition invalidation, terminal backend errors, fresh-report checks and bounded measurement retention.
