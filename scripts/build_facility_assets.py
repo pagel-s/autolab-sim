@@ -117,6 +117,58 @@ def handling_assets():
     a.save()
 
 
+def preparation_assets():
+    # Reference-inspired USD proxies, not exports of the earlier browser gallery.
+    a = Asset('liquid_handler')
+    a.body('Base', mass=45, anchored=True)
+    a.box('Base/deck', (0, 0, .04), (.92, .72, .08), 'metal')
+    for i, x in enumerate((-.44, .44)):
+        a.box(f'Base/post{i}', (x, .32, .42), (.045, .045, .76), 'dark')
+        a.box(f'Base/frontPost{i}', (x, -.33, .42), (.035, .035, .76), 'dark')
+    a.box('Base/top', (0, 0, .82), (.94, .74, .04), 'shell')
+    a.box('Base/rail', (0, .08, .67), (.82, .035, .035), 'metal')
+    a.box('Base/carriage', (.15, .055, .64), (.11, .10, .09), 'dark')
+    a.box('Base/pipette', (.15, .03, .50), (.09, .09, .25), 'shell')
+    for i in range(8):
+        a.cylinder(f'Base/tip{i}', (.115+i*.01, .03, .34), .003, .07, 'metal')
+    for i, x in enumerate((-.15, .15)):
+        a.box(f'Base/plateNest{i}', (x, -.18, .09), (.16, .12, .02), 'blue')
+    a.box('Base/tipRack', (-.27, .14, .11), (.15, .11, .06), 'blue')
+    for i in range(8):
+        for j in range(12):
+            a.cylinder(f'Base/rackTip{i}_{j}', (-.32+j*.009, .11+i*.009, .15), .0025, .025, 'metal', False)
+    a.box('Base/reagentRack', (0, .20, .11), (.16, .10, .06), 'shell')
+    for i in range(4):
+        a.cylinder(f'Base/reagent{i}', (-.054+i*.036, .20, .16), .012, .08, 'blue')
+    a.box('Base/waste', (.32, .14, .14), (.15, .18, .20), 'dark')
+    a.panel('Base', (0, -.366, .045), .20)
+    a.frame('Base', 'load', (-.15, -.18, .10))
+    a.root.GetPrim().SetCustomDataByKey('scope', 'Dispensing contract proxy; no liquid dynamics or calibrated gantry')
+    a.save()
+    a = Asset('seal_station')
+    a.body('Base', mass=25, anchored=True)
+    # Separate sealing and peeling modules share a logical workstation.
+    for i, x in enumerate((-.24, .24)):
+        a.box(f'Base/chassis{i}', (x, .10, .25), (.40, .36, .50), 'shell')
+        a.box(f'Base/aperture{i}', (x, -.085, .14), (.18, .012, .10), 'dark', False)
+        a.box(f'Base/tray{i}', (x, -.22, .08), (.19, .23, .025), 'metal')
+        a.box(f'Base/roller{i}', (x, .02, .52), (.30, .12, .09), 'blue')
+        a.panel(f'Base/control{i}', (x, -.086, .34), .15)
+    a.box('Base/sealWaste', (.24, .32, .10), (.30, .15, .20), 'dark')
+    a.frame('Base', 'load', (-.24, -.22, .093))
+    a.root.GetPrim().SetCustomDataByKey('scope', 'Two-module seal/unseal process proxy; no film mechanics, heat or internal transfer validation')
+    a.save()
+    a = Asset('supply_rack')
+    a.body('Base', mass=5, anchored=True)
+    for i, z in enumerate((.02, .22, .42)):
+        a.box(f'Base/shelf{i}', (0, 0, z), (.70, .45, .025), 'metal')
+        for j, x in enumerate((-.22, 0, .22)):
+            a.box(f'Base/bin{i}_{j}', (x, 0, z+.06), (.18, .30, .10), 'blue')
+    for i, x in enumerate((-.34, .34)):
+        a.box(f'Base/post{i}', (x, .18, .25), (.025, .025, .50), 'dark')
+    a.save()
+
+
 class Room:
     def __init__(self, config):
         self.c = config
@@ -199,11 +251,19 @@ class Room:
                 self.shape(f'Benches/{sid}/Drawer{k}', (x-.40, y+front*.369, .23+k*.18), (.32, .018, .15), 'white')
                 self.shape(f'Benches/{sid}/Handle{k}', (x-.40, y+front*.39, .28+k*.18), (.19, .018, .012), 'steel')
             asset = self.c['catalog'][station['device']]['asset']
-            if station['role'] in ('archive', 'input'):
+            if station['device'] in ('plate_storage', 'specimen_storage'):
                 for i, slot in enumerate(station['slots']):
                     self.reference(f'Stations/{sid}/{slot}', asset, (x+(i-(len(station['slots'])-1)/2)*.30, y, z), station['yaw_deg'])
             else:
                 self.reference(f'Stations/{sid}', asset, (x, y, z), station['yaw_deg'])
+            if station['device'] == 'cooling_transfer':
+                self.shape(f'Inspection/{sid}/Mast', (x+.38, y+.24, z+.35), (.03, .03, .65), 'steel')
+                self.shape(f'Inspection/{sid}/Crossbar', (x+.30, y+.24, z+.65), (.19, .03, .03), 'steel')
+                self.shape(f'Inspection/{sid}/Bracket', (x+.22, y+.17, z+.65), (.03, .17, .03), 'steel')
+                self.shape(f'Inspection/{sid}/Camera', (x+.22, y+.10, z+.65), (.12, .14, .07), 'dark')
+                self.shape(f'Inspection/{sid}/Light', (x+.22, y+.10, z+.61), (.15, .16, .01), 'white', collision=False)
+            if station['role'] == 'quarantine':
+                self.shape(f'Quarantine/{sid}/Marker', (x, y, z+.005), (1.20, .80, .01), 'orange', collision=False)
             if station.get('identification_scanner'):
                 self.shape(f'Scanners/{sid}/Foot', (x+.35, y, z+.015), (.15, .15, .03), 'dark')
                 self.shape(f'Scanners/{sid}/Mast', (x+.35, y, z+.19), (.035, .035, .35), 'steel')
@@ -221,6 +281,10 @@ class Room:
                 z += .183
                 self.reference(f'BuildPlates/Plate{i}', 'build_plate.usda', (x, y-.01, z), station['yaw_deg'])
                 z += .005
+            elif dev == 'liquid_handler':
+                x += -.15 if sample['slot'] == 'a' else .15
+                y -= .18
+                z += .10
             else:
                 slot_i = station['slots'].index(sample['slot'])
                 x += (slot_i-(len(station['slots'])-1)/2)*.30
@@ -275,4 +339,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     printer()
     handling_assets()
+    preparation_assets()
     print(Room(load_facility(args.config)).build())

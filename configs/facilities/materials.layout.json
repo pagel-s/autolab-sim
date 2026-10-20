@@ -1,6 +1,6 @@
 {
   "room_size_m": [
-    8,
+    10,
     7
   ],
   "stations": {
@@ -95,6 +95,35 @@
         "b",
         "c"
       ]
+    },
+    "supplies": {
+      "device": "supplies",
+      "role": "consumables",
+      "position_m": [
+        4,
+        1.65,
+        0.82
+      ],
+      "yaw_deg": 0,
+      "dock_node": "supplies_dock",
+      "slots": [
+        "reserve"
+      ]
+    },
+    "quarantine": {
+      "device": "specimen_storage",
+      "role": "quarantine",
+      "position_m": [
+        4,
+        -1.65,
+        0.82
+      ],
+      "yaw_deg": 180,
+      "dock_node": "quarantine_dock",
+      "slots": [
+        "reject_a",
+        "reject_b"
+      ]
     }
   },
   "nodes": {
@@ -137,6 +166,18 @@
     "archive_dock": [
       2,
       -0.5
+    ],
+    "aisle_extension": [
+      4,
+      0
+    ],
+    "supplies_dock": [
+      4,
+      0.5
+    ],
+    "quarantine_dock": [
+      4,
+      -0.5
     ]
   },
   "edges": [
@@ -175,6 +216,18 @@
     [
       "aisle_right",
       "archive_dock"
+    ],
+    [
+      "aisle_right",
+      "aisle_extension"
+    ],
+    [
+      "aisle_extension",
+      "supplies_dock"
+    ],
+    [
+      "aisle_extension",
+      "quarantine_dock"
     ]
   ],
   "obstacles": [
@@ -237,6 +290,28 @@
       "id": "archive_bench",
       "center": [
         2,
+        -1.65
+      ],
+      "size": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "id": "supplies_bench",
+      "center": [
+        4,
+        1.65
+      ],
+      "size": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "id": "quarantine_bench",
+      "center": [
+        4,
         -1.65
       ],
       "size": [

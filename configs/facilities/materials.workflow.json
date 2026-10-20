@@ -53,10 +53,20 @@
       "retain_input_carrier": true
     },
     {
+      "id": "inspection",
+      "kind": "process",
+      "capability": "inspect_geometry",
+      "requires": [
+        "detach"
+      ],
+      "duration_s": 5,
+      "provider": "process_event"
+    },
+    {
       "id": "verify",
       "kind": "identify",
       "requires": [
-        "detach"
+        "inspection"
       ],
       "station_capability": "weigh"
     },

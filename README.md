@@ -80,3 +80,5 @@ python3 scripts/agent_client.py --run-baseline
 Both domains use structured device observations and privileged internal robot skills. See [biology and agent evaluation](docs/biology-and-agent-evaluation.md) for real local-LLM runs, symbolic Q-learning and physical policy evaluation. This remains a single-cell skill environment, not vectorized motor-control RL.
 
 Latest evidence: [physical policy results](reports/model-evaluation/README.md), [biology and evaluation guide](docs/biology-and-agent-evaluation.md), and [24 software tests](reports/biology-agent-tests.txt).
+
+The current [modular facilities](docs/modular-facility.md) include biology preparation and seal-state contracts, finite consumables/waste capacity, materials inspection staging, and separate quarantine locations. New USD devices are operational prototypes; liquid handling, defect detection and room-scale mobile manipulation remain unqualified physically.

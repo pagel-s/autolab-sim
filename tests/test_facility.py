@@ -276,5 +276,55 @@ class FacilityTests(unittest.TestCase):
         self.assertEqual(env.held, 'specimen-001')
 
 
+    def test_preparation_consumption_and_seal_completion(self):
+        env = self.env('biology')
+        self.assertTrue(run_reference(env)['success'])
+        self.assertEqual(env.resources, {k: 2 for k in env.resources})
+        for sample in env.samples.values():
+            self.assertFalse(sample['state']['sealed'])
+            self.assertLess(sample['completed'].index('seal'), sample['completed'].index('incubate'))
+            self.assertLess(sample['completed'].index('unseal'), sample['completed'].index('read'))
+        env.reset()
+        self.assertEqual(env.resources['tip_sets'], 4)
+
+    def test_depleted_tips_reject_without_partial_consumption(self):
+        env = self.env('biology')
+        env.samples['plate-ORI']['completed'] = ['identify']
+        env.resources['tip_sets'] = 0
+        before = deepcopy(env.resources)
+        self.assertFalse(self.act(env, 'start', sample='plate-ORI', station='input', step='dispense')['accepted'])
+        self.assertEqual(before, env.resources)
+        self.assertFalse(env.jobs)
+
+    def test_seal_only_changes_on_completion_and_blocks_incompatible_state(self):
+        env = self.env('biology')
+        sample = env.samples['plate-ORI']
+        sample.update(station='sealer', slot='load', completed=['identify', 'dispense'])
+        self.assertTrue(self.act(env, 'start', sample='plate-ORI', station='sealer', step='seal')['accepted'])
+        self.assertNotIn('sealed', sample['state'])
+        self.act(env, 'wait', seconds=15)
+        self.assertTrue(sample['state']['sealed'])
+        sample.update(station='incubator_a', slot='load')
+        sample['state']['sealed'] = False
+        self.assertFalse(self.act(env, 'start', sample='plate-ORI', station='incubator_a', step='incubate')['accepted'])
+
+    def test_invalid_resource_and_state_configurations(self):
+        for mutation in ('negative', 'unknown', 'state'):
+            c = self.config('biology')
+            if mutation == 'negative':
+                c['resources']['tip_sets'] = -1
+            elif mutation == 'unknown':
+                c['workflow']['steps'][1]['consumes']['unknown'] = 1
+            else:
+                c['workflow']['steps'][2]['state_updates']['sealed'] = 'yes'
+            with self.assertRaises(ValueError):
+                validate_facility(c)
+
+    def test_quarantine_is_separate_from_success_archive(self):
+        env = self.prepared_at('quarantine', list(self.env().steps)[:-1])
+        self.assertFalse(self.act(env, 'archive', sample='specimen-001', step='archive')['accepted'])
+        self.assertFalse(env.success)
+
+
 if __name__ == '__main__':
     unittest.main()

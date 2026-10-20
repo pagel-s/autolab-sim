@@ -157,3 +157,11 @@ The current [setup guide](setups.md) embeds saved Isaac images. It is an evidenc
 At handoff record: code revision, machine/GPU/driver, runtime revision, dataset hashes, commands, seeds/configuration, start/end time, report paths and any failures. For agents add model identity, prompt/tool configuration, tokens and cost where available. Never commit credentials.
 
 Before submission confirm current deadline/format and prepared-code rules, disclose the preparation baseline, verify the video against recorded evidence, and review what may be made public. The repository remains private.
+
+## Updated facility preparation scope (2026-10-20)
+
+The enlarged rooms now have eight benches each. Biology runs dispensing → sealing → incubation → peeling → reading contracts with finite tips/reagents/seals and waste capacity. Materials adds an inspection checkpoint at release, supply storage and quarantine. Both have separate quarantine destinations; quarantine is not successful completion. See [the facility guide](modular-facility.md#preparation-and-recovery-extension) for implementation boundaries and references.
+
+Rebuild configuration with `python3 scripts/configure_facilities.py`, rebuild both USD rooms using the commands in the facility guide, then run both `scripts/run_facility.py` configurations and the full test suite. Rendering requires the Isaac environment; contract runs do not. Inspect fresh report hashes rather than assuming old physical acceptance covers new stations.
+
+Do not present preparation jobs as liquid physics, inspection completion as a defect verdict, or recorded biology yields as predictions from arbitrary recipes. The existing detailed browser-gallery robot has not been ported to this USD prototype. Physical replenishment and autonomous quarantine/replacement policies remain follow-up work.

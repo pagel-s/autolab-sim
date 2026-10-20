@@ -1,7 +1,7 @@
 {
-  "id": "prepared_cell_free_plates",
+  "id": "prepare_and_measure_cell_free_plates",
   "source": "https://doi.org/10.1038/s41467-020-15798-5",
-  "adaptation": "Prepared plates and recorded endpoints. Room/mobile transport are an engineering adaptation; incubation time is a benchmark assumption, not a fitted yield model.",
+  "adaptation": "Dispensing and seal handling are bounded process contracts; recorded endpoints remain fixed source data, not predictions from a reagent recipe. Room/mobile transport are an engineering adaptation; incubation time is a benchmark assumption, not a fitted yield model.",
   "steps": [
     {
       "id": "identify",
@@ -9,22 +9,78 @@
       "requires": []
     },
     {
+      "id": "dispense",
+      "kind": "process",
+      "capability": "dispense",
+      "requires": [
+        "identify"
+      ],
+      "duration_s": 60,
+      "provider": "process_event",
+      "consumes": {
+        "tip_sets": 1,
+        "reagent_aliquots": 1,
+        "tip_waste_capacity": 1
+      }
+    },
+    {
+      "id": "seal",
+      "kind": "process",
+      "capability": "seal",
+      "requires": [
+        "dispense"
+      ],
+      "duration_s": 15,
+      "provider": "process_event",
+      "consumes": {
+        "seals": 1
+      },
+      "state_updates": {
+        "sealed": true
+      }
+    },
+    {
       "id": "incubate",
       "kind": "process",
       "capability": "incubate",
       "requires": [
-        "identify"
+        "seal"
       ],
+      "required_state": {
+        "sealed": true
+      },
       "duration_s": 180,
       "provider": "process_event"
+    },
+    {
+      "id": "unseal",
+      "kind": "process",
+      "capability": "unseal",
+      "requires": [
+        "incubate"
+      ],
+      "duration_s": 15,
+      "provider": "process_event",
+      "required_state": {
+        "sealed": true
+      },
+      "state_updates": {
+        "sealed": false
+      },
+      "consumes": {
+        "seal_waste_capacity": 1
+      }
     },
     {
       "id": "read",
       "kind": "process",
       "capability": "fluorescence",
       "requires": [
-        "incubate"
+        "unseal"
       ],
+      "required_state": {
+        "sealed": false
+      },
       "duration_s": 20,
       "provider": "cell_free_controls"
     },

@@ -6,16 +6,16 @@ Built 2026-10-20. This extends the existing three benchmark campaigns without re
 
 One facility runtime, a public-observation reference scheduler and a loopback agent API operate two configurations:
 
-- Materials: two printers with removable build plates, a cooling/release station with two empty-plate return slots, an identification/weighing station, a guarded compression instrument and three-slot archive. Two specimen proxies are provisioned on printer sheets. Printing/cooling/detachment are declared process jobs; weighing/compression release pinned BEAR data.
-- Biology: plate intake, two incubators, two readers and three-slot archive. Two prepared plates use existing control-bearing cell-free data. The first reader has an outage; the scheduler can use the other reader.
+- Materials: two printers with removable build plates, a cooling/release station with two empty-plate return slots, an inspection camera fixture at the cooling/release station, an identification/weighing station, a guarded compression instrument, three-slot archive, supply rack and separate two-slot quarantine rack. Two specimen proxies are provisioned on printer sheets. Printing/cooling/detachment are declared process jobs; weighing/compression release pinned BEAR data.
+- Biology: a liquid-handler deck with two plate nests, reagent positions, tip rack and tip waste; two incubators; two readers; a paired sealing/peeling workstation; three-slot archive; and separate two-slot quarantine rack. Two plate jobs run preparation contracts before releasing existing control-bearing cell-free data. The first reader has an outage; the scheduler can use the other reader.
 
 The materials layout includes an injected 18 mm docking offset. The first docking attempt is rejected, and a localization-refinement command clears the declared contract fault. This is not a measured physical docking experiment.
 
-Both layouts compose into separate 8 × 7 m OpenUSD rooms with six benches, device assets, explicit dock markings, samples, a mobile base prototype with a retained-load tray, and a supported Franka model added by the Isaac renderer. All room dimensions, hardware envelopes and process durations in this extension are engineering/benchmark assumptions.
+Both layouts compose into separate 10 × 7 m OpenUSD rooms with eight benches, device assets, explicit dock markings, samples, a mobile base prototype with a retained-load tray, and a supported Franka model added by the Isaac renderer. All room dimensions, hardware envelopes and process durations in this extension are engineering/benchmark assumptions.
 
 The materials sequence is now:
 
-`identify → print → cool for removal → transport sheet → condition → detach into specimen carrier → transport → verify identity → weigh → guarded compression → archive`
+`identify → print → cool for removal → transport sheet → condition → detach into specimen carrier → inspection checkpoint → transport → verify identity → weigh → guarded compression → archive`
 
 A specimen initially travels with its build sheet. Detachment changes its carrier type and retains the empty sheet in a finite return slot; full return storage blocks detachment. `pick → stow → navigate → dock → unstow → place` separates stationary manipulation from travel. Navigation with a gripper-held sample is rejected. Access to the tester must be open for loading/unloading and closed for testing; an operating tester cannot be opened. These are tested operational contracts, not physical safety certification.
 
@@ -155,7 +155,27 @@ OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/run_guard_qual
 
 `reports/guard-qualification/acceptance.json` records five checks: closed, open, obstructed closing, reopening and recovered closing. The 790 mm opening command produced approximately 787.6 mm travel. A deliberately injected obstacle left 230.0 mm residual opening, so the ≤5 mm closed-position gate rejected closure. After clearing the obstacle, the shield closed successfully. This proves the isolated driven-joint/obstruction gate, not protective performance against fragments or certification of an interlock.
 
-The latest handling revision passes 70 software tests and both operational workflows. Materials uses 112 actions and biology 68 with the current reference scheduler. These action counts include explicit tray stowing/retrieval and the materials docking retry.
+The preparation extension passes 75 software tests and both operational workflows. See `reports/facilities/acceptance.json` for current action counts and configuration hashes. These action counts include explicit tray stowing/retrieval and the materials docking retry.
+
+## Preparation and recovery extension
+
+The biology sequence is `identify → dispense → seal → incubate → unseal → fluorescence read → archive`. Sealed plates are required for this example's incubation, and unsealed plates for reading. This is a selected interface contract, not a claim that all readers require unsealing. State changes occur only when jobs complete; dependencies prevent premature processing.
+
+Each dispensing job consumes one configured tip-set unit, one reagent-aliquot unit and one tip-waste-capacity unit. Sealing consumes one seal; peeling consumes one seal-waste-capacity unit. Each resource starts at four units for the two-plate demonstration. All quantities are **abstract benchmark units**, not validated well-level recipes or microlitre volumes. Reservation occurs atomically at job start; failed admission consumes nothing. Public observations expose remaining stock. Episode reset restores stock. In-episode physical replenishment is not implemented.
+
+Materials inspection is a timed process checkpoint with a camera fixture, **not a vision classifier or geometric defect solver**. Its current result reports process completion only and must not be interpreted as a quality-pass measurement. A camera-based or geometry-derived provider and rejection policy remain acceptance gates. Quarantine stations accept compatible carriers through ordinary placement actions, preserve custody and finite occupancy, and cannot satisfy the successful archive step. Quarantine does not automatically mark an episode successful or manufacture a replacement sample. The reference scheduler follows the nominal workflow; it does not implement defect recovery.
+
+The supply rack is a storage geometry prototype. Biology's consumable positions are on the pipetting deck. Liquid-handler and seal-station USD files are newly built physics-oriented proxies, **not conversions of the detailed browser-gallery pipetting robot**. Gantry motion, aspiration/dispensing accuracy, tip pickup/ejection, film mechanics and internal transfer between sealing/peeling modules are not qualified. Published biological endpoints remain fixed replay: changing preparation contracts does not predict a new yield.
+
+Equipment scope is now frozen for this phase. Next priorities are physical mobile transfer, qualified preparation interfaces, a genuine inspection result, recovery policy, scientific scoring and comparative agent evaluation.
+
+Reference examples consulted before building these proxies:
+
+- [Opentrons Flex components](https://docs.opentrons.com/flex/system-description/robot/): enclosed gantry/deck and waste arrangement.
+- [Opentrons quick transfer](https://docs.opentrons.com/flex/touchscreen/quick-transfer/): explicit source, destination, tips and waste positions.
+- [Azenta automated sealing and peeling](https://www.azenta.com/learning-center/resources/automate-microplate-sealing-peeling-with-a4s-xpeel): separate seal and peel operations, combined here as one logical workstation.
+
+The additional stations, dimensions and scheduling durations are our engineering assumptions; these examples do not establish manufacturer-equivalent performance or publication-exact automation.
 
 ## Next physical acceptance gates
 

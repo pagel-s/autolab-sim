@@ -125,8 +125,18 @@ def validate_facility(c):
     ids = [s['id'] for s in steps]
     if len(set(ids)) != len(ids) or not steps:
         raise ValueError('duplicate/empty workflow')
+    resources = c.get('resources', {})
+    if not isinstance(resources, dict) or any(not isinstance(k, str) or not number(v) for k, v in resources.items()):
+        raise ValueError('invalid resource inventory')
     seen = set()
     for step in steps:
+        costs = step.get('consumes', {})
+        if not isinstance(costs, dict) or any(k not in resources or not number(v, True) for k, v in costs.items()):
+            raise ValueError('invalid resource consumption')
+        for field in ('required_state', 'state_updates'):
+            states = step.get(field, {})
+            if not isinstance(states, dict) or any(not isinstance(k, str) or type(v) is not bool for k, v in states.items()):
+                raise ValueError('invalid sample state contract')
         if step['kind'] not in ('identify', 'process', 'archive') or not set(step['requires']) <= seen:
             raise ValueError('unsupported step or cyclic/unsorted workflow')
         seen.add(step['id'])
@@ -266,9 +276,10 @@ class Facility:
         self.backend.reset(self.c)
         self.samples = {s['id']: dict(station=s['station'], slot=s['slot'],
                         carrier=s['carrier'], carrier_id=s['id']+'-carrier',
-                        completed=[], identified=False, handling_lock=None) for s in self.c['samples']}
+                        completed=[], identified=False, handling_lock=None, state={}) for s in self.c['samples']}
         self.jobs, self.trace = {}, []
         self.retained_carriers = {}
+        self.resources = deepcopy(self.c.get('resources', {}))
         self.access = {sid: 'closed' for sid, station in self.c['layout']['stations'].items()
                        if self.c['catalog'][station['device']].get('guarded', False)}
         self.steps = {s['id']: s for s in self.c['workflow']['steps']}
@@ -287,7 +298,7 @@ class Facility:
         # Source bindings and backend internals are intentionally absent.
         return deepcopy(dict(evidence_mode=self.backend.evidence_mode, workflow=self.c['workflow'],
             elapsed_s=self.time, robot=dict(node=self.node, docked=self.docked, holding=self.held, secured_load=self.stowed),
-            retained_carriers=self.retained_carriers,
+            retained_carriers=self.retained_carriers, resources=self.resources,
             stations=stations, samples=self.samples,
             jobs={k: {a: b for a, b in v.items() if a != 'result'} for k, v in self.jobs.items()},
             actions_remaining=max(0, self.c['max_actions']-self.actions),
@@ -313,6 +324,7 @@ class Facility:
                 job['state'] = 'complete'
                 sample, step = self.samples[job['sample']], self.steps[job['step']]
                 sample['completed'].append(job['step'])
+                sample['state'].update(step.get('state_updates', {}))
                 if sample['handling_lock'] == step['id']:
                     sample['handling_lock'] = None
                 if step.get('handling_locked_until'):
@@ -461,6 +473,9 @@ class Facility:
             self._require(self.access.get(station, 'closed') == 'closed', 'close guard before processing')
             self._require(not any(j['station'] == station and j['state'] == 'running' for j in self.jobs.values()), 'device busy')
             self._require(not self._down(station, self.time, self.time+step['duration_s']), 'device unavailable during job')
+            self._require(all(sample['state'].get(k) == v for k, v in step.get('required_state', {}).items()), 'sample state incompatible')
+            costs = step.get('consumes', {})
+            self._require(all(self.resources[k] >= v for k, v in costs.items()), 'consumable depleted or waste capacity exhausted')
             if 'output_carrier' in step:
                 self._require(sample['carrier'] == step['input_carrier'], 'wrong input carrier')
                 occupied = {v['slot'] for v in self.retained_carriers.values() if v['station'] == station}
@@ -468,6 +483,8 @@ class Facility:
                 self._require(return_slot is not None, 'empty carrier return storage full')
                 self.retained_carriers[sample['carrier_id']] = dict(station=station, slot=return_slot,
                     carrier=sample['carrier'], state='reserved_until_detachment')
+            for resource, amount in costs.items():
+                self.resources[resource] -= amount
             job = f'job-{len(self.jobs)}'
             self.jobs[job] = dict(sample=sid, station=station, step=step['id'], state='running',
                                   start_s=self.time, end_s=self.time+step['duration_s'], read=False)

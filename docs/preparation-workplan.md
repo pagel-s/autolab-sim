@@ -31,3 +31,20 @@ Order: (1) mechanical discovery, (2) cell-free campaign rescue, (3) semiconducto
 Passing a symbolic contract does not establish physical correctness. Passing rigid-body handling does not validate a scientific surrogate. These limits are part of the benchmark definition and must remain visible in demonstrations and results.
 
 The subsequent [hardening pass](hardening.md) adds acquisition invalidation, terminal backend errors, fresh-report checks and bounded measurement retention.
+
+## Enlarged facility extension — current preparation checkpoint
+
+This section concerns the separate modular room runtime, not the qualified small-cell campaigns above.
+
+- [x] Two eight-bench room configurations with the same scheduler and device contracts.
+- [x] Biology dispensing, sealing, incubation, peeling and readout ordering; finite consumable and waste units; explicit seal state.
+- [x] Materials inspection checkpoint/camera fixture and supply storage.
+- [x] Separate finite quarantine slots in both rooms; quarantine cannot count as successful archiving.
+- [x] New USD liquid-handler, paired seal/peel and supply-rack proxies; regenerated room scenes.
+- [x] 75 software checks and both expanded operational workflows pass.
+- [ ] Port/refine the detailed gallery liquid handler and qualify gantry, tip and liquid transfer interfaces.
+- [ ] Replace inspection completion with measured image/geometry quality evidence and test a failed specimen.
+- [ ] Implement physical consumable replenishment and a quarantine/replacement recovery policy.
+- [ ] Qualify room-scale mobile manipulation and connect scientific scoring and LLM policies.
+
+See [current facility scope, references and evidence](modular-facility.md). The added preparation jobs do not turn fixed published endpoints into a biochemical simulator. Freeze major equipment additions until these end-to-end gates pass.
