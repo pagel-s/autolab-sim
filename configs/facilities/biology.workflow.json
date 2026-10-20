@@ -1,0 +1,40 @@
+{
+  "id": "prepared_cell_free_plates",
+  "source": "https://doi.org/10.1038/s41467-020-15798-5",
+  "adaptation": "Prepared plates and recorded endpoints. Room/mobile transport are an engineering adaptation; incubation time is a benchmark assumption, not a fitted yield model.",
+  "steps": [
+    {
+      "id": "identify",
+      "kind": "identify",
+      "requires": []
+    },
+    {
+      "id": "incubate",
+      "kind": "process",
+      "capability": "incubate",
+      "requires": [
+        "identify"
+      ],
+      "duration_s": 180,
+      "provider": "process_event"
+    },
+    {
+      "id": "read",
+      "kind": "process",
+      "capability": "fluorescence",
+      "requires": [
+        "incubate"
+      ],
+      "duration_s": 20,
+      "provider": "cell_free_controls"
+    },
+    {
+      "id": "archive",
+      "kind": "archive",
+      "requires": [
+        "read"
+      ],
+      "destination_role": "archive"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 Start with the [hackathon plan](docs/hackathon-plan.md), [team runbook](docs/hackathon-runbook.md), and [three current Isaac setups with images](docs/setups.md). These describe the current campaign scope and distinguish completed reference-policy evidence from pending LLM evaluation.
 
+The new [modular facility prototype](docs/modular-facility.md) adds larger materials and biology rooms, a shared operational scheduler and a loopback agent API. Its mobile actions are contract-level; mobile driving/grasping are not yet physically connected or validated.
+
 This workspace starts preparation points 1–3: an isolated Isaac environment, two sourced workflows, and two modular OpenUSD equipment cells. It is independent of the existing browser gallery.
 
 The campaign extension is tracked in [current evidence and limitations](docs/campaign-evidence.md) and the [preparation acceptance checklist](docs/preparation-workplan.md). It adds budgeted materials discovery, a control-bearing multi-plate biology campaign, and semiconductor mapping with a physical four-tip probe. The [benchmark contract](docs/benchmark-contract.md) defines interfaces, fixed evaluation cases and failure handling. Scientific outcomes use published measurements; physical handling does not simulate biological, fracture or electrical outcomes.

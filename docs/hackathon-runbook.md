@@ -2,6 +2,8 @@
 
 Recorded 2026-10-20. Run commands from the repository root. Read the [plan](hackathon-plan.md) and [setup views](setups.md) first.
 
+For the larger configurable rooms and their new operational API, use the [modular facility run instructions](modular-facility.md). Those contracts and scene renders are separate from the physical small-cell campaign commands below.
+
 ## 1. Get the prepared source
 
 ```bash

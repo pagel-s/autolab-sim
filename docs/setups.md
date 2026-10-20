@@ -2,6 +2,8 @@
 
 Saved renders from executed physical checks, reviewed 2026-10-20. These are engineering prototypes with simplified geometry, not the photorealistic browser equipment gallery. They do not show a live running simulation.
 
+Also available: [larger configurable materials and biology rooms](modular-facility.md), with a shared facility runtime. The new mobile-base scenes are rendered in Isaac, but their motion API currently uses operational contracts rather than validated mobile physics.
+
 ## 1. Materials discovery cell
 
 ![Materials cell with robot, balance, compression fixture and specimen slots](../reports/campaign-physics/materials.multi.environment-301/1-initial.png)

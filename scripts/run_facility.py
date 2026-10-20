@@ -1,0 +1,116 @@
+"""Generic public-observation reference scheduler for either facility.
+
+Queues remote process jobs while other samples are in flight. Robot navigation
+and handling remain contract evidence; science uses the existing pinned replay.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+from datetime import datetime, timezone
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from labenv.facility import Facility, load_facility
+
+
+def run_reference(env):
+    def act(action, **kwargs):
+        obs, feedback = env.step(dict(action=action, **kwargs))
+        if not feedback['accepted']:
+            raise RuntimeError(feedback['reason'])
+        return obs, feedback
+
+    def dock(station):
+        act('navigate', station=station)
+        obs, feedback = env.step(dict(action='dock', station=station, refine=False))
+        if not feedback['accepted']:
+            if obs['terminated']:
+                raise RuntimeError('backend failed')
+            act('dock', station=station, refine=True)
+
+    while not env.observe()['success']:
+        obs = env.observe()
+        if obs['terminated'] or obs['truncated']:
+            raise RuntimeError('facility terminated or exhausted budget')
+        unread = next((j for j, v in obs['jobs'].items() if v['state'] == 'complete' and not v['read']), None)
+        if unread is not None:
+            act('read', job=unread)
+            continue
+        progressed = False
+        for sid, sample in obs['samples'].items():
+            if any(j['sample'] == sid and j['state'] == 'running' for j in obs['jobs'].values()):
+                continue
+            step = next((s for s in obs['workflow']['steps'] if s['id'] not in sample['completed']
+                         and set(s['requires']) <= set(sample['completed'])), None)
+            if step is None:
+                continue
+            if step['kind'] == 'identify':
+                dock(sample['station'])
+                act('inspect', sample=sid)
+                progressed = True
+                break
+            candidates = []
+            for station, status in obs['stations'].items():
+                eligible = (step['capability'] in status['capabilities']) if step['kind'] == 'process' else status['role'] == step['destination_role']
+                duration = step.get('duration_s', 0)
+                crosses_outage = any(obs['elapsed_s'] < b and obs['elapsed_s']+duration > a for a, b in status['downtime_s'])
+                if not eligible or status['busy'] or status['unavailable'] or crosses_outage:
+                    continue
+                slot = next((slot for slot in status['slots'] if status['occupancy'].get(slot) in (None, sid)), None)
+                if slot is not None:
+                    candidates.append((station != sample['station'], station, slot))
+            if not candidates:
+                continue
+            _, station, slot = min(candidates)
+            if sample['station'] != station:
+                dock(sample['station'])
+                act('pick', sample=sid)
+                dock(station)
+                act('place', station=station, slot=slot)
+            if step['kind'] == 'process':
+                act('start', sample=sid, step=step['id'], station=station)
+            else:
+                act('archive', sample=sid, step=step['id'])
+            progressed = True
+            break
+        if not progressed:
+            future = [j['end_s'] for j in obs['jobs'].values() if j['state'] == 'running']
+            future += [b for s in obs['stations'].values() for a, b in s['downtime_s'] if b > obs['elapsed_s']]
+            if not future:
+                raise RuntimeError('reference scheduler deadlocked')
+            act('wait', seconds=min(86400, max(.001, min(future)-obs['elapsed_s'])))
+    return env.report()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--config', default='configs/facilities/materials.facility.json')
+    parser.add_argument('--output', default=None)
+    args = parser.parse_args()
+    c = load_facility(args.config)
+    out = Path(args.output) if args.output else ROOT/'reports/facilities'/c['id']/'contract.json'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(dict(status='running', success=False)))
+    env = Facility(c)
+    try:
+        report = run_reference(env)
+        report['status'] = 'passed' if report['success'] else 'failed'
+    except Exception as exc:
+        report = env.report()
+        report.update(status='failed', harness_error=repr(exc))
+    report['configuration_sha256'] = hashlib.sha256(json.dumps(c, sort_keys=True).encode()).hexdigest()
+    report['recorded_at_utc'] = datetime.now(timezone.utc).isoformat()
+    report['code_sha256'] = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                            for p in (ROOT/'labenv/facility.py', ROOT/'scripts/run_facility.py',
+                                      ROOT/'labenv/measurement_tools.py')}
+    report['configuration'] = c
+    out.write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps({k: v for k, v in report.items() if k not in ('trace', 'configuration')}))
+    if report['status'] != 'passed':
+        raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main()

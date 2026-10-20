@@ -1,0 +1,421 @@
+"""Configurable facility orchestration, independent of science and robot control.
+
+The default backend is an operational contract model, NOT mobile-robot physics.
+No configurations silently opt into physical validation.
+"""
+from copy import deepcopy
+import heapq
+import json
+import math
+from pathlib import Path
+
+
+class Rejected(ValueError):
+    pass
+
+
+def number(value, positive=False):
+    return type(value) in (int, float) and math.isfinite(value) and (
+        value > 0 if positive else value >= 0)
+
+
+def vector(value, length):
+    return isinstance(value, list) and len(value) == length and all(
+        type(v) in (int, float) and math.isfinite(v) for v in value)
+
+
+def clear_segment(a, b, obstacles, radius):
+    """Exact segment intersection against conservatively inflated XY rectangles."""
+    for obstacle in obstacles:
+        lo = [obstacle['center'][i]-obstacle['size'][i]/2-radius for i in range(2)]
+        hi = [obstacle['center'][i]+obstacle['size'][i]/2+radius for i in range(2)]
+        enter, leave = 0., 1.
+        for i in range(2):
+            delta = b[i]-a[i]
+            if abs(delta) < 1e-12:
+                if a[i] < lo[i] or a[i] > hi[i]:
+                    enter, leave = 1., 0.
+                    break
+            else:
+                t0, t1 = sorted(((lo[i]-a[i])/delta, (hi[i]-a[i])/delta))
+                enter, leave = max(enter, t0), min(leave, t1)
+        if enter <= leave:
+            return False
+    return True
+
+
+def load_facility(path):
+    p = Path(path)
+    c = json.loads(p.read_text())
+    for field in ('layout', 'workflow', 'catalog', 'robot'):
+        if isinstance(c[field], str):
+            c[field] = json.loads((p.parent/c[field]).read_text())
+    validate_facility(c)
+    return c
+
+
+def validate_facility(c):
+    json.dumps(c, allow_nan=False)
+    if c.get('schema_version') != 'facility-1':
+        raise ValueError('unsupported facility schema')
+    if type(c['max_actions']) is not int or c['max_actions'] < 1:
+        raise ValueError('positive integer action budget required')
+    robot, layout, catalog = c['robot'], c['layout'], c['catalog']
+    if robot['kind'] != 'mobile_manipulator':
+        raise ValueError('facility v1 supports mobile_manipulator contracts only')
+    if not number(robot['footprint_radius_m'], True) or not number(robot['speed_m_s'], True) or not number(robot['station_envelope_m'], True):
+        raise ValueError('invalid mobile footprint/speed')
+    for k in ('dock_position_tolerance_m', 'dock_yaw_tolerance_deg'):
+        if not number(robot[k], True):
+            raise ValueError('invalid docking tolerance')
+    if not vector(layout['room_size_m'], 2) or min(layout['room_size_m']) <= 0:
+        raise ValueError('invalid room')
+    nodes = layout['nodes']
+    if robot['start_node'] not in nodes:
+        raise ValueError('robot start absent')
+    for xy in nodes.values():
+        if not vector(xy, 2) or any(abs(xy[i])+robot['footprint_radius_m'] >= layout['room_size_m'][i]/2 for i in range(2)):
+            raise ValueError('navigation node outside room')
+    for obstacle in layout['obstacles']:
+        if not vector(obstacle['center'], 2) or not vector(obstacle['size'], 2) or min(obstacle['size']) <= 0:
+            raise ValueError('invalid obstacle')
+    adjacency = {n: set() for n in nodes}
+    for edge in layout['edges']:
+        if len(edge) != 2 or any(n not in nodes for n in edge) or edge[0] == edge[1]:
+            raise ValueError('invalid navigation edge')
+        a, b = edge
+        if not clear_segment(nodes[a], nodes[b], layout['obstacles'], robot['footprint_radius_m']):
+            raise ValueError('navigation edge intersects inflated obstacle')
+        adjacency[a].add(b)
+        adjacency[b].add(a)
+    reached, todo = set(), [robot['start_node']]
+    while todo:
+        n = todo.pop()
+        if n not in reached:
+            reached.add(n)
+            todo.extend(adjacency[n]-reached)
+    if reached != set(nodes):
+        raise ValueError('disconnected navigation graph')
+    stations = layout['stations']
+    for sid, station in stations.items():
+        if station['device'] not in catalog or station['dock_node'] not in nodes:
+            raise ValueError('unknown station device/dock')
+        if not vector(station['position_m'], 3) or not number(station.get('dock_error_m', 0)):
+            raise ValueError('invalid station placement')
+        if type(station['yaw_deg']) not in (int, float) or not math.isfinite(station['yaw_deg']):
+            raise ValueError('invalid station yaw')
+        if not isinstance(station['slots'], list) or not station['slots'] or len(set(station['slots'])) != len(station['slots']):
+            raise ValueError('station slots must be distinct')
+        if not set(catalog[station['device']]['accepts']) & set(robot['accepts']):
+            raise ValueError('robot cannot handle station labware')
+        # Explicit coarse envelope gate; not an IK/reachability certificate.
+        if math.dist(station['position_m'][:2], nodes[station['dock_node']]) > robot['station_envelope_m']:
+            raise ValueError('station outside configured docking envelope')
+        for a, b in station.get('downtime_s', []):
+            if not number(a) or not number(b) or a >= b:
+                raise ValueError('invalid downtime')
+    steps = c['workflow']['steps']
+    ids = [s['id'] for s in steps]
+    if len(set(ids)) != len(ids) or not steps:
+        raise ValueError('duplicate/empty workflow')
+    seen = set()
+    for step in steps:
+        if step['kind'] not in ('identify', 'process', 'archive') or not set(step['requires']) <= seen:
+            raise ValueError('unsupported step or cyclic/unsorted workflow')
+        seen.add(step['id'])
+        if step['kind'] == 'process':
+            if not number(step['duration_s'], True):
+                raise ValueError('invalid process duration')
+            if not any(step['capability'] in catalog[s['device']]['capabilities'] for s in stations.values()):
+                raise ValueError('missing device capability')
+            if step['provider'] not in ('process_event', 'bear_mass', 'bear_compression', 'cell_free_controls'):
+                raise ValueError('unsupported scientific provider')
+            lock = step.get('handling_locked_until')
+            if lock and (lock not in ids or ids.index(lock) <= ids.index(step['id'])):
+                raise ValueError('handling lock needs a later workflow step')
+        if step['kind'] == 'archive' and step['destination_role'] not in {s['role'] for s in stations.values()}:
+            raise ValueError('missing archive role')
+    samples = c['samples']
+    if not samples or len({s['id'] for s in samples}) != len(samples):
+        raise ValueError('duplicate/empty samples')
+    occupied = set()
+    for s in samples:
+        station = stations.get(s['station'])
+        key = (s['station'], s['slot'])
+        if not station or s['slot'] not in station['slots'] or key in occupied:
+            raise ValueError('invalid/occupied sample slot')
+        occupied.add(key)
+        if s['carrier'] not in robot['accepts'] or s['carrier'] not in catalog[station['device']]['accepts']:
+            raise ValueError('incompatible carrier')
+        for step in steps:
+            if step['kind'] == 'process':
+                if not any(step['capability'] in catalog[t['device']]['capabilities'] and s['carrier'] in catalog[t['device']]['accepts'] for t in stations.values()):
+                    raise ValueError('sample lacks compatible process station')
+                if step['provider'].startswith('bear_') and s.get('source', {}).get('kind') != 'bear':
+                    raise ValueError('missing BEAR source binding')
+                if step['provider'] == 'cell_free_controls' and s.get('source', {}).get('kind') != 'cell_free':
+                    raise ValueError('missing cell-free source binding')
+            if step['kind'] == 'archive' and not any(t['role'] == step['destination_role'] and s['carrier'] in catalog[t['device']]['accepts'] for t in stations.values()):
+                raise ValueError('sample lacks compatible archive')
+
+
+class ContractMobileBackend:
+    evidence_mode = 'operational_contract'
+
+    def reset(self, config):
+        self.config = config
+        self.failed_docks = set()
+
+    def navigate(self, path):
+        return {'accepted': True, 'path': path, 'evidence_mode': self.evidence_mode}
+
+    def dock(self, station, refine):
+        # Optional one-shot offset is a declared test fixture, not a sensor reading.
+        error = self.config['layout']['stations'][station].get('dock_error_m', 0)
+        if refine:
+            self.failed_docks.add(station)
+        if station in self.failed_docks:
+            error = 0
+        return {'accepted': error <= self.config['robot']['dock_position_tolerance_m'],
+                'position_error_m': error, 'yaw_error_deg': 0,
+                'evidence_mode': self.evidence_mode}
+
+    def transfer(self, sample, station, operation):
+        return {'accepted': True, 'evidence_mode': self.evidence_mode}
+
+
+class PublishedProviders:
+    """Loads only on result retrieval, behind the agent-facing boundary."""
+    def result(self, provider, sample, job):
+        if provider == 'process_event':
+            return dict(provenance='declared_process_model', sample_id=sample['id'],
+                        job_id=job, scientific_prediction=False)
+        if provider in ('bear_mass', 'bear_compression'):
+            from scripts.recorded_materials import RecordedCompression
+            source = RecordedCompression(**{k: v for k, v in sample['source'].items() if k != 'kind'})
+            if provider == 'bear_mass':
+                return dict(sample_id=sample['id'], job_id=job, mass_kg=source.mass_kg,
+                            provenance='recorded_mass_not_simulated_balance', **source.hashes)
+            return source.result(sample['id'], job)
+        if provider == 'cell_free_controls':
+            # Existing source module has sibling imports.
+            import sys
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+            from recorded_biology_controls import ControlledPlate
+            return ControlledPlate(sample['source']['lysate']).result(sample['id'], job)
+        raise ValueError('unsupported scientific provider')
+
+
+class Facility:
+    ACTIONS = {
+        'navigate': {'station'}, 'dock': {'station', 'refine'},
+        'inspect': {'sample'}, 'pick': {'sample'},
+        'place': {'station', 'slot'}, 'start': {'sample', 'step', 'station'},
+        'wait': {'seconds'}, 'read': {'job'},
+        'read_page': {'handle', 'field', 'offset', 'limit'},
+        'archive': {'sample', 'step'},
+    }
+
+    def __init__(self, config, backend=None, providers=None):
+        validate_facility(config)
+        self.c = deepcopy(config)
+        self.backend = backend or ContractMobileBackend()
+        self.providers = providers or PublishedProviders()
+        self.reset()
+
+    def reset(self):
+        from labenv.measurement_tools import PublicMeasurementStore
+        self.store = PublicMeasurementStore()
+        self.time = 0.
+        self.node = self.c['robot']['start_node']
+        self.docked = self.held = None
+        self.actions = 0
+        self.terminal_error = None
+        self.backend.reset(self.c)
+        self.samples = {s['id']: dict(station=s['station'], slot=s['slot'],
+                        completed=[], identified=False, handling_lock=None) for s in self.c['samples']}
+        self.jobs, self.trace = {}, []
+        self.steps = {s['id']: s for s in self.c['workflow']['steps']}
+        return self.observe()
+
+    def observe(self):
+        stations = {}
+        for sid, s in self.c['layout']['stations'].items():
+            stations[sid] = dict(role=s['role'], capabilities=self.c['catalog'][s['device']]['capabilities'],
+                accepts=self.c['catalog'][s['device']]['accepts'], slots=s['slots'],
+                occupancy={v['slot']: k for k, v in self.samples.items() if v['station'] == sid},
+                busy=any(j['station'] == sid and j['state'] == 'running' for j in self.jobs.values()),
+                unavailable=self._down(sid, self.time, self.time), downtime_s=s.get('downtime_s', []))
+        # Source bindings and backend internals are intentionally absent.
+        return deepcopy(dict(evidence_mode=self.backend.evidence_mode, workflow=self.c['workflow'],
+            elapsed_s=self.time, robot=dict(node=self.node, docked=self.docked, holding=self.held),
+            stations=stations, samples=self.samples,
+            jobs={k: {a: b for a, b in v.items() if a != 'result'} for k, v in self.jobs.items()},
+            actions_remaining=max(0, self.c['max_actions']-self.actions),
+            success=self.success, terminated=self.terminal_error is not None,
+            truncated=self.actions >= self.c['max_actions'] and not self.success))
+
+    @property
+    def success(self):
+        return all(set(s['completed']) == set(self.steps) for s in self.samples.values())
+
+    def _down(self, sid, start, end):
+        return any((a <= start < b) if start == end else (start < b and end > a)
+                   for a, b in self.c['layout']['stations'][sid].get('downtime_s', []))
+
+    def _require(self, condition, message):
+        if not condition:
+            raise Rejected(message)
+
+    def _advance(self, seconds):
+        self.time += seconds
+        for job in self.jobs.values():
+            if job['state'] == 'running' and job['end_s'] <= self.time:
+                job['state'] = 'complete'
+                sample, step = self.samples[job['sample']], self.steps[job['step']]
+                sample['completed'].append(job['step'])
+                if sample['handling_lock'] == step['id']:
+                    sample['handling_lock'] = None
+                if step.get('handling_locked_until'):
+                    sample['handling_lock'] = step['handling_locked_until']
+
+    def _path(self, destination):
+        nodes = self.c['layout']['nodes']
+        graph = {n: [] for n in nodes}
+        for a, b in self.c['layout']['edges']:
+            graph[a].append(b)
+            graph[b].append(a)
+        queue, visited = [(0., self.node, [self.node])], set()
+        while queue:
+            distance, node, path = heapq.heappop(queue)
+            if node == destination:
+                return distance, path
+            if node not in visited:
+                visited.add(node)
+                for other in graph[node]:
+                    heapq.heappush(queue, (distance+math.dist(nodes[node], nodes[other]), other, path+[other]))
+        raise Rejected('no route')
+
+    def step(self, action):
+        if self.terminal_error or self.success or self.actions >= self.c['max_actions']:
+            return self.observe(), dict(accepted=False, reason='episode finished')
+        self.actions += 1
+        try:
+            self._require(isinstance(action, dict), 'action must be an object')
+            kind = action.get('action')
+            self._require(isinstance(kind, str) and kind in self.ACTIONS, 'unknown action')
+            self._require(set(action) == self.ACTIONS[kind] | {'action'}, 'action fields mismatch')
+            for key in set(action)-{'action', 'refine', 'seconds', 'offset', 'limit'}:
+                self._require(isinstance(action[key], str), 'identifiers must be strings')
+            result = self._execute(kind, action)
+            feedback = {'accepted': True, **(result or {})}
+        except Rejected as exc:
+            feedback = dict(accepted=False, reason=str(exc))
+        except Exception as exc:
+            # Backend/provider failures are evaluator-only, terminal and fail closed.
+            self.terminal_error = repr(exc)
+            feedback = dict(accepted=False, reason='backend failure; episode terminated')
+        self.trace.append(deepcopy(dict(action=action, response=feedback, elapsed_s=self.time)))
+        return self.observe(), feedback
+
+    def _execute(self, kind, a):
+        stations = self.c['layout']['stations']
+        sid = a.get('sample')
+        station = a.get('station')
+        if sid is not None:
+            self._require(sid in self.samples, 'unknown sample')
+        if station is not None:
+            self._require(station in stations, 'unknown station')
+        sample = self.samples.get(sid)
+        if kind == 'navigate':
+            distance, path = self._path(stations[station]['dock_node'])
+            self.docked = None
+            response = self.backend.navigate(path)
+            self._require(response['accepted'], 'navigation rejected')
+            self.node, self.docked = path[-1], None
+            self._advance(distance/self.c['robot']['speed_m_s'])
+            return dict(distance_m=distance, path=path)
+        if kind == 'dock':
+            self._require(type(a['refine']) is bool, 'refine must be boolean')
+            self._require(self.node == stations[station]['dock_node'], 'navigate to station first')
+            self.docked = None
+            response = self.backend.dock(station, a['refine'])
+            self._advance(2.)
+            valid = (number(response['position_error_m']) and number(response['yaw_error_deg'])
+                     and response['position_error_m'] <= self.c['robot']['dock_position_tolerance_m']
+                     and response['yaw_error_deg'] <= self.c['robot']['dock_yaw_tolerance_deg'])
+            self._require(response['accepted'] and valid, 'docking rejected; refine localization')
+            self.docked = station
+            return response
+        if kind == 'inspect':
+            self._require(sample['station'] == self.docked and self.docked is not None, 'dock at sample first')
+            for step in self.steps.values():
+                if step['kind'] == 'identify' and set(step['requires']) <= set(sample['completed']):
+                    if step['id'] not in sample['completed']:
+                        sample['completed'].append(step['id'])
+                    sample['identified'] = True
+            return dict(observed_id=sid)
+        if kind == 'pick':
+            self._require(self.held is None and self.docked is not None and sample['station'] == self.docked, 'sample not available at dock')
+            self._require(sample['identified'], 'inspect sample first')
+            self._require(not sample['handling_lock'], 'sample handling locked until '+str(sample['handling_lock']))
+            self._require(not any(j['sample'] == sid and j['state'] == 'running' for j in self.jobs.values()), 'sample processing')
+            self._require(not self._down(self.docked, self.time, self.time), 'station unavailable')
+            self._require(self.backend.transfer(sid, self.docked, 'pick')['accepted'], 'pick rejected')
+            self.held = sid
+            sample.update(station=None, slot=None)
+            self._advance(4.)
+        elif kind == 'place':
+            self._require(self.held is not None and self.docked == station, 'dock with a held sample first')
+            self._require(a['slot'] in stations[station]['slots'], 'unknown slot')
+            self._require(not any(s['station'] == station and s['slot'] == a['slot'] for s in self.samples.values()), 'slot occupied')
+            self._require(not self._down(station, self.time, self.time), 'station unavailable')
+            carrier = next(s['carrier'] for s in self.c['samples'] if s['id'] == self.held)
+            self._require(carrier in self.c['catalog'][stations[station]['device']]['accepts'], 'incompatible carrier')
+            self._require(self.backend.transfer(self.held, station, 'place')['accepted'], 'placement rejected')
+            self.samples[self.held].update(station=station, slot=a['slot'])
+            self.held = None
+            self._advance(4.)
+        elif kind in ('start', 'archive'):
+            step = self.steps.get(a['step'])
+            self._require(step is not None, 'unknown step')
+            self._require(step['id'] not in sample['completed'], 'step already complete')
+            self._require(set(step['requires']) <= set(sample['completed']), 'dependencies incomplete')
+            self._require(not any(j['sample'] == sid and j['state'] == 'running' for j in self.jobs.values()), 'sample processing')
+            if kind == 'archive':
+                self._require(step['kind'] == 'archive' and sample['station'] is not None, 'not an archive placement')
+                self._require(stations[sample['station']]['role'] == step['destination_role'], 'wrong archive role')
+                sample['completed'].append(step['id'])
+                return
+            self._require(step['kind'] == 'process', 'not a process step')
+            self._require(sample['station'] == station, 'sample not loaded')
+            self._require(step['capability'] in self.c['catalog'][stations[station]['device']]['capabilities'], 'missing capability')
+            self._require(not any(j['station'] == station and j['state'] == 'running' for j in self.jobs.values()), 'device busy')
+            self._require(not self._down(station, self.time, self.time+step['duration_s']), 'device unavailable during job')
+            job = f'job-{len(self.jobs)}'
+            self.jobs[job] = dict(sample=sid, station=station, step=step['id'], state='running',
+                                  start_s=self.time, end_s=self.time+step['duration_s'], read=False)
+            return dict(job=job)
+        elif kind == 'wait':
+            self._require(number(a['seconds'], True) and a['seconds'] <= 86400, 'wait must be in (0,86400]')
+            self._advance(a['seconds'])
+        elif kind == 'read':
+            self._require(a['job'] in self.jobs, 'unknown job')
+            job = self.jobs[a['job']]
+            self._require(job['state'] == 'complete', 'measurement not ready')
+            if 'result' not in job:
+                spec = next(s for s in self.c['samples'] if s['id'] == job['sample'])
+                job['result'] = self.store.capture(self.providers.result(self.steps[job['step']]['provider'], spec, a['job']))
+            job['read'] = True
+            return dict(result=deepcopy(job['result']))
+        elif kind == 'read_page':
+            try:
+                return self.store.read_page(a['handle'], a['field'], offset=a['offset'], limit=a['limit'])
+            except ValueError as exc:
+                raise Rejected(str(exc)) from exc
+
+    def report(self):
+        return dict(success=self.success, evidence_mode=self.backend.evidence_mode,
+                    mobile_physics_validated=False, elapsed_s=self.time,
+                    scientific_score=None, success_scope='workflow completion only',
+                    backend_error=self.terminal_error, actions=self.actions, trace=deepcopy(self.trace))

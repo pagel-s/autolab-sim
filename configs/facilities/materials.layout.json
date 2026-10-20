@@ -1,0 +1,250 @@
+{
+  "room_size_m": [
+    8,
+    7
+  ],
+  "stations": {
+    "printer_a": {
+      "device": "printer",
+      "role": "fabrication",
+      "position_m": [
+        -2,
+        1.65,
+        0.82
+      ],
+      "yaw_deg": 0,
+      "dock_node": "printer_a_dock",
+      "slots": [
+        "bed"
+      ]
+    },
+    "printer_b": {
+      "device": "printer",
+      "role": "fabrication",
+      "position_m": [
+        0,
+        1.65,
+        0.82
+      ],
+      "yaw_deg": 0,
+      "dock_node": "printer_b_dock",
+      "slots": [
+        "bed"
+      ]
+    },
+    "printer_c": {
+      "device": "printer",
+      "role": "fabrication",
+      "position_m": [
+        2,
+        1.65,
+        0.82
+      ],
+      "yaw_deg": 0,
+      "dock_node": "printer_c_dock",
+      "slots": [
+        "bed"
+      ],
+      "downtime_s": [
+        [
+          0,
+          180
+        ]
+      ]
+    },
+    "balance": {
+      "device": "balance",
+      "role": "measurement",
+      "position_m": [
+        -2,
+        -1.65,
+        0.82
+      ],
+      "yaw_deg": 180,
+      "dock_node": "balance_dock",
+      "slots": [
+        "pan"
+      ],
+      "dock_error_m": 0.018
+    },
+    "compression": {
+      "device": "compression",
+      "role": "measurement",
+      "position_m": [
+        0,
+        -1.65,
+        0.82
+      ],
+      "yaw_deg": 180,
+      "dock_node": "compression_dock",
+      "slots": [
+        "fixture"
+      ]
+    },
+    "archive": {
+      "device": "specimen_storage",
+      "role": "archive",
+      "position_m": [
+        2,
+        -1.65,
+        0.82
+      ],
+      "yaw_deg": 180,
+      "dock_node": "archive_dock",
+      "slots": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  "nodes": {
+    "home": [
+      -0.8,
+      0
+    ],
+    "aisle_left": [
+      -2,
+      0
+    ],
+    "aisle_middle": [
+      0,
+      0
+    ],
+    "aisle_right": [
+      2,
+      0
+    ],
+    "printer_a_dock": [
+      -2,
+      0.65
+    ],
+    "printer_b_dock": [
+      0,
+      0.65
+    ],
+    "printer_c_dock": [
+      2,
+      0.65
+    ],
+    "balance_dock": [
+      -2,
+      -0.65
+    ],
+    "compression_dock": [
+      0,
+      -0.65
+    ],
+    "archive_dock": [
+      2,
+      -0.65
+    ]
+  },
+  "edges": [
+    [
+      "home",
+      "aisle_left"
+    ],
+    [
+      "home",
+      "aisle_middle"
+    ],
+    [
+      "aisle_middle",
+      "aisle_right"
+    ],
+    [
+      "aisle_left",
+      "printer_a_dock"
+    ],
+    [
+      "aisle_middle",
+      "printer_b_dock"
+    ],
+    [
+      "aisle_right",
+      "printer_c_dock"
+    ],
+    [
+      "aisle_left",
+      "balance_dock"
+    ],
+    [
+      "aisle_middle",
+      "compression_dock"
+    ],
+    [
+      "aisle_right",
+      "archive_dock"
+    ]
+  ],
+  "obstacles": [
+    {
+      "id": "printer_a_bench",
+      "center": [
+        -2,
+        1.65
+      ],
+      "size": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "id": "printer_b_bench",
+      "center": [
+        0,
+        1.65
+      ],
+      "size": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "id": "printer_c_bench",
+      "center": [
+        2,
+        1.65
+      ],
+      "size": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "id": "balance_bench",
+      "center": [
+        -2,
+        -1.65
+      ],
+      "size": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "id": "compression_bench",
+      "center": [
+        0,
+        -1.65
+      ],
+      "size": [
+        1.25,
+        0.9
+      ]
+    },
+    {
+      "id": "archive_bench",
+      "center": [
+        2,
+        -1.65
+      ],
+      "size": [
+        1.25,
+        0.9
+      ]
+    }
+  ],
+  "provenance": "Proposed modular room; dimensions and docking graph are engineering assumptions, not a reconstruction."
+}

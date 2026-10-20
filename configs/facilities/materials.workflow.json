@@ -1,0 +1,61 @@
+{
+  "id": "bear_fabrication_and_testing",
+  "source": "https://doi.org/10.1126/sciadv.aaz1708",
+  "adaptation": "Multi-printer room/mobile transport are proposed. Samples are provisioned rigid proxies; fabricate/cool are process events, not thermomechanical models. Durations are benchmark assumptions.",
+  "steps": [
+    {
+      "id": "identify",
+      "kind": "identify",
+      "requires": []
+    },
+    {
+      "id": "print",
+      "kind": "process",
+      "capability": "fabricate",
+      "requires": [
+        "identify"
+      ],
+      "duration_s": 120,
+      "provider": "process_event",
+      "handling_locked_until": "cool"
+    },
+    {
+      "id": "cool",
+      "kind": "process",
+      "capability": "cool",
+      "requires": [
+        "print"
+      ],
+      "duration_s": 40,
+      "provider": "process_event"
+    },
+    {
+      "id": "weigh",
+      "kind": "process",
+      "capability": "weigh",
+      "requires": [
+        "cool"
+      ],
+      "duration_s": 5,
+      "provider": "bear_mass"
+    },
+    {
+      "id": "compress",
+      "kind": "process",
+      "capability": "compress",
+      "requires": [
+        "weigh"
+      ],
+      "duration_s": 30,
+      "provider": "bear_compression"
+    },
+    {
+      "id": "archive",
+      "kind": "archive",
+      "requires": [
+        "compress"
+      ],
+      "destination_role": "archive"
+    }
+  ]
+}

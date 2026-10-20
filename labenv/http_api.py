@@ -4,7 +4,7 @@ import json
 from .environment import ACTION_FIELDS
 
 
-def handler_for(env, reset, on_transition=None):
+def handler_for(env, reset, on_transition=None, schema_factory=None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_): pass
         def send_json(self,status,payload):
@@ -15,7 +15,7 @@ def handler_for(env, reset, on_transition=None):
             self.end_headers();self.wfile.write(body)
         def do_GET(self):
             if self.path=='/observe':self.send_json(200,env.observe())
-            elif self.path=='/actions':self.send_json(200,action_schema())
+            elif self.path=='/actions':self.send_json(200,(schema_factory or action_schema)())
             elif self.path=='/health':self.send_json(200,{'status':'ready','api_version':'1.0'})
             else:self.send_json(404,{'error':'not_found'})
         def do_POST(self):
@@ -55,8 +55,8 @@ def action_schema():
                      for name,fields in ACTION_FIELDS.items()]}
 
 
-def serve(env, reset, port=8782, on_transition=None):
+def serve(env, reset, port=8782, on_transition=None, schema_factory=None):
     # Single-threaded: all Isaac calls remain on its owning thread.
-    with HTTPServer(('127.0.0.1',port),handler_for(env,reset,on_transition)) as server:
+    with HTTPServer(('127.0.0.1',port),handler_for(env,reset,on_transition,schema_factory)) as server:
         print(f'Agent API ready: http://127.0.0.1:{server.server_port}',flush=True)
         server.serve_forever()
