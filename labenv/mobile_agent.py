@@ -29,7 +29,7 @@ class MobileAgent:
 
     def save(self):
         self.report['episodes']=[dict(condition='llm_mobile_skills',fixture='mobile_manipulator',initial_state='origin_reset',calls=self.calls,trace=self.trace,
-          score=dict(operational_success=self.report['status']=='completed',scientifically_valid=self.report.get('qualification',{}).get('scientific_process',{}).get('scientifically_valid') if self.scientific else None),video=str((self.output/'execution.mp4').relative_to(ROOT)))]
+          score=dict(operational_success=self.report['status']=='completed',scientifically_valid=(bool(self.report.get('qualification',{}).get('scientific_process',{}).get('scientifically_valid')) and self.report['status']=='completed') if self.scientific and self.report['status']!='running' else None),video=str((self.output/'execution.mp4').relative_to(ROOT)))]
         temp=self.output/'results.tmp';temp.write_text(json.dumps(self.report,indent=2)+'\n');temp.replace(self.output/'results.json')
 
     def choose(self,options):

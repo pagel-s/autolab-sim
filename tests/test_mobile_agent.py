@@ -35,6 +35,12 @@ class MobileCommandTests(unittest.TestCase):
         agent.close(dict(status='failed',error='budget'))
         self.assertEqual([t['action'] for t in agent.trace],['inspect'])
         self.assertEqual(len(agent.calls),1)
+    def test_physical_failure_cannot_be_reported_as_scientific_success(self):
+        agent=MobileAgent('http://unused/v1','test','test-revision',self.output,self.video,lambda:dict(physics_steps=10),scientific=True)
+        agent.close(dict(status='failed',error='final docking check failed',scientific_process=dict(scientifically_valid=True)))
+        result=json.loads((self.output/'results.json').read_text())
+        self.assertFalse(result['episodes'][0]['score']['scientifically_valid'])
+        self.assertFalse(result['episodes'][0]['score']['operational_success'])
     def test_extra_command_fields_are_not_accepted(self):
         self.mock.infer.return_value=dict(text='{"choice": 0,"action":"teleport"}')
         agent=self.agent()

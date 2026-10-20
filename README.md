@@ -1,5 +1,25 @@
 # Autonomous lab benchmark — materials and biology
 
+## Current experimental work — 20 October 2026
+
+Use the [execution tracker](docs/expansion-status.md) and [experimental runbook](docs/expansion-runbook.md) for the current work. The goal is **Rehearse before you experiment**: evaluate whether an agent can use independent simulation to protect the scientific validity of its final laboratory experiment.
+
+Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. Integrated stretch extensions are under validation; the [readiness audit](reports/lab-readiness.json) explicitly separates passed component checks from pending full-lab gates. No rehearsal advantage or new-material discovery is claimed.
+
+```bash
+# Read actual acceptance evidence; nonzero means open gates remain
+python3 scripts/check_lab_readiness.py --strict
+
+# Inspect a reproducible launch plan without touching the GPU
+python3 scripts/run_lab_experiment.py --scenario materials --thinking --rehearsal full_robot --dry-run
+```
+
+The [local research console](http://127.0.0.1:8785/?view=live) shows current physical observations and commands while the service is running. The single-command launcher and validation queue serialize GPU ownership; their commands and limitations are in the experimental runbook. Presentation video and paper-figure work are deferred. Tomorrow's parallel-lab figure concept is recorded in the tracker only.
+
+## Earlier preparation and component guides
+
+The sections below retain the preparation history and individual component commands. Prefer the dated execution tracker for current completion status.
+
 Start with the [hackathon plan](docs/hackathon-plan.md), [team runbook](docs/hackathon-runbook.md), and [three current Isaac setups with images](docs/setups.md). These describe the current campaign scope and distinguish completed reference-policy evidence from pending LLM evaluation.
 
 The new [modular facility prototype](docs/modular-facility.md) adds larger materials and biology rooms, a shared operational scheduler and a loopback agent API. Its mobile actions are contract-level; mobile driving/grasping are not yet physically connected or validated.

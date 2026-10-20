@@ -230,7 +230,7 @@ The separate frozen comparison is
 
 ## Current sequential follow-ups
 
-`reports/expansion/qwen14b-validity-20261020-v1/status.json` records the active non-thinking study. `reports/expansion/followup-queue-20261020-v4/status.json` waits for its terminal state, then executes a real mobile-agent episode, validates independent Arena worlds, runs native Cosmos against the actual full-cell environment with and without raw camera input, and finally qualifies bounded-thinking inference and runs its separately specified comparison. One Isaac application runs at a time. Infrastructure failures stop dependent work; agent and physical failures remain reported outcomes. The queue freezes its implementation and checks service process identity before a graceful model switch.
+`reports/expansion/qwen14b-validity-20261020-v1/status.json` records the active non-thinking study. `reports/expansion/followup-queue-20261020-v5/status.json` waits for its terminal state, then executes a real mobile-agent episode, validates independent Arena worlds, runs native Cosmos against the actual full-cell environment with and without raw camera input, and finally qualifies bounded-thinking inference and runs its separately specified comparison. One Isaac application runs at a time. Infrastructure failures stop dependent work; agent and physical failures remain reported outcomes. The queue freezes its implementation and checks service process identity before a graceful model switch.
 
 Do not edit frozen source while these studies run. The thinking study is an exploratory development follow-up, with explicitly different output-token limits; it is not a retrospective replacement for earlier results.
 
