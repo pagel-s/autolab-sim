@@ -153,5 +153,19 @@ retained; no interface tuning was performed during this comparison.
 
 GPU rehearsal is separately qualified with four live parallel cases and repeated
 resets. The LLM comparison above still used the measured-replay rehearsal backend.
-Cosmos access was rechecked after the user's approval and still returned
-`GatedRepoError`; account access, not conversational approval, is the dependency.
+That earlier Cosmos-Reason2 access check returned `GatedRepoError`. It is
+superseded by the Cosmos3-Edge runtime check below; no HF token is needed for
+the replacement public checkpoint.
+
+
+## Cosmos3 replacement runtime check — 2026-10-20
+
+The archived Reason2 HF collection redirects to Cosmos3. Anonymous access to
+[nvidia/Cosmos3-Edge](https://huggingface.co/nvidia/Cosmos3-Edge) succeeds; pinned
+revision `344d602b128d1bbdacb43b08d0a3626f46343e29` is not gated. The current
+Transformers 5.10.4 does not recognize `cosmos3_edge`. NVIDIA's official reasoner
+notebook uses `vllm/vllm-openai:cosmos3`. This host has Docker installed but the
+current account cannot access its daemon, and non-interactive sudo requires
+additional authentication. No container or Cosmos inference ran. The working
+Isaac environment was not upgraded. See [the recorded check](../reports/cosmos3-runtime-check.json).
+The remaining dependency is a compatible authorized runtime, not a token.

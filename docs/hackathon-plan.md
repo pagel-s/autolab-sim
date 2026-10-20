@@ -12,6 +12,37 @@ Include the intended extensions: measured GPU-parallel physical rehearsals, a Co
 
 Deliver executable code, reproducible experiments, raw traces, cost and validity metrics, dated milestones, and a compelling demonstration and research summary. Prioritize scientific contribution and meaningful agent behavior over adding equipment or visual polish.
 
+## Physical execution milestone — 2026-10-20
+
+The isolated balance experiment now has a separate, actual fixed-arm cell runner:
+`run_full_cell_agent.py`, with recorded Isaac camera video and a human-operated
+cell console. The nominal two-specimen materials run completed all operations and
+returned the correct source ranking using contact-derived mass. It used explicit
+public workflow constraints and constrained action decoding. Failed earlier
+harness attempts remain in the run registry. Three materials checks now pass: nominal, an injected placement fault recovered
+before weighing, and reversed candidate assignments (which correctly changed the
+recommendation to sample-1). The three-plate biology cell also completed its physical workflow after the
+transit-route fix, including two placement retries. Its scientific interpretation
+remains outside this runner. Qualification and retained controller failures are
+documented in [full-cell runs](full-cell-agent-runs.md).
+
+This does **not** close the overall goal. Remaining integration/evaluation gates:
+
+1. Connect agent-chosen rehearsal to the full-cell mission and run a frozen,
+   budget-matched direct/extra-reasoning/rehearsal comparison. Current full-cell
+   runs are developmental execution checks, without rehearsal.
+2. Qualify wider poses, schedules, specimen/plate placements and fault recovery;
+   report failure rates rather than treating one successful seed as robustness.
+3. Add biology scientific submissions/control-quality decisions to the LLM
+   full-cell runner; the existing biology campaign scorer alone is insufficient.
+4. Qualify actual mobile manipulation in the larger rooms. Their room renders
+   and contract backend are not physical mobile-robot execution.
+5. Run Cosmos3 through a compatible authorized runtime. Public checkpoint access
+   works; installed Transformers lacks the architecture and Docker access is
+   currently denied. Preserve an independent vision baseline and evaluator.
+6. Complete and qualify the upstream Arena adapter and any selected scientific
+   multiphysics surrogate. Neither is established by a successful Isaac cell run.
+
 ## Ambitious extensions and acceptance gates
 
 Agreed 2026-10-20. These are additions/refinements to the research goal, not completed
@@ -180,7 +211,7 @@ User instruction, 2026-10-20: keep the goal aligned with the actual agreed resea
 
 This objective supersedes the earlier instrument-library objective. Research work is **in progress**, not complete. The native goal tracker remains on the older `usageLimited` objective because its available API can change status but cannot edit the objective or replace an unfinished goal. Do not mark that goal complete merely to bypass this limitation. This document is the maintained project objective until the native tracker supports replacement.
 
-Current evidence: 93 exploratory real-LLM episodes across the earlier small-model runs and Qwen3-4B development runs; 114 passing software/evidence tests. A two-candidate BEAR mission now connects live contact-derived weighing to published compression energy and a scored scientific recommendation. A selected physical fault reverses the apparent ranking; diagnostic recovery restores it. The latest three-condition run produced valid direct and rehearsal-access conclusions, but its agent never called rehearsal. **No rehearsal advantage has been demonstrated.** All failed development runs are retained. The [research console](research-console.md) provides interactive balance controls, trace playback and camera evidence. GPU PhysX contact qualification passed at 1/8/32 fixtures with independent intervention checks; [timings and limits](gpu-contact.md). A bounded live GPU rehearsal API now passes reset/recovery and information-boundary checks for four cases; it is not yet connected to the materials LLM runner. A frozen four-placement comparison scored 4/4 direct, 1/4 extra reasoning and 4/4 rehearsal access, with no rehearsal calls. Cosmos model access is gated and inference has not run. See [experiment status](rehearsal-experiments.md) for remaining gates.
+Before the physical-cell milestone: 93 exploratory real-LLM episodes across the earlier small-model runs and Qwen3-4B development runs; 114 passing software/evidence tests. A two-candidate BEAR mission now connects live contact-derived weighing to published compression energy and a scored scientific recommendation. A selected physical fault reverses the apparent ranking; diagnostic recovery restores it. The latest three-condition run produced valid direct and rehearsal-access conclusions, but its agent never called rehearsal. **No rehearsal advantage has been demonstrated.** All failed development runs are retained. The [research console](research-console.md) provides interactive balance controls, trace playback and camera evidence. GPU PhysX contact qualification passed at 1/8/32 fixtures with independent intervention checks; [timings and limits](gpu-contact.md). A bounded live GPU rehearsal API now passes reset/recovery and information-boundary checks for four cases; it is not yet connected to the materials LLM runner. A frozen four-placement comparison scored 4/4 direct, 1/4 extra reasoning and 4/4 rehearsal access, with no rehearsal calls. The archived Cosmos-Reason2 Hugging Face collection redirects to Cosmos3. The public `nvidia/Cosmos3-Edge` checkpoint is the replacement candidate; account access is not the current blocker. Inference/runtime qualification has not run. See [experiment status](rehearsal-experiments.md) for remaining gates.
 
 ## Current foundation
 

@@ -1,12 +1,32 @@
 """Local human-facing research console. Never use report routes as agent inputs."""
 import io
 import json
+import re
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from labenv.contact_replay import ContactReplay, ContactRehearsal
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def video_range(header, size):
+    if not header:
+        return 0, size-1
+    match = re.fullmatch(r"bytes=(\d*)-(\d*)", header)
+    if not match or size <= 0 or not any(match.groups()):
+        raise ValueError("Invalid range")
+    first, last = match.groups()
+    if not first:
+        count = int(last)
+        if count <= 0:
+            raise ValueError("Invalid suffix range")
+        return max(0, size-count), size-1
+    start = int(first)
+    end = min(int(last), size-1) if last else size-1
+    if start >= size or end < start:
+        raise ValueError("Unsatisfiable range")
+    return start, end
 
 
 def catalog():
@@ -25,6 +45,8 @@ def catalog():
         runs.append(dict(id=str(path.relative_to(ROOT)), status=data["status"],
                          name=path.parent.name, episodes=len(rows),
                          valid=sum(e["score"]["scientifically_valid"] for e in rows),
+                         operational=sum(e["score"].get("operational_success", False) for e in rows),
+                         operational_scored=any("operational_success" in e["score"] for e in rows),
                          mode=data.get("spec", {}).get("final_execution", "measured_contact_replay" if path.parent.name == "contact-agent" else "unspecified"),
                          split=data.get("spec", {}).get("split", "exploratory"),
                          model=Path(data.get("model_path", "")).parent.parent.name))
@@ -98,6 +120,37 @@ def handler_for(console):
             self.end_headers()
             self.wfile.write(body)
 
+        def video(self, target):
+            size = target.stat().st_size
+            requested = self.headers.get("Range")
+            try:
+                start, end = video_range(requested, size)
+            except ValueError:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            self.send_response(206 if requested else 200)
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(end-start+1))
+            if requested:
+                self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.end_headers()
+            try:
+                with target.open("rb") as stream:
+                    stream.seek(start)
+                    remaining = end-start+1
+                    while remaining > 0:
+                        block = stream.read(min(65536, remaining))
+                        if not block:
+                            break
+                        self.wfile.write(block)
+                        remaining -= len(block)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
         def allowed_host(self):
             host = self.headers.get("Host", "")
             return host in (f"127.0.0.1:{self.server.server_port}",
@@ -119,7 +172,9 @@ def handler_for(console):
             if path.startswith("/reports/"):
                 target = (ROOT/path.lstrip("/")).resolve()
                 if (target.is_relative_to(ROOT/"reports") and target.is_file()
-                        and target.suffix in (".json", ".png")):
+                        and target.suffix in (".json", ".png", ".mp4")):
+                    if target.suffix == ".mp4":
+                        return self.video(target)
                     return self.reply(target.read_bytes(), content_type=
                                       "image/png" if target.suffix == ".png" else "application/json")
             self.reply({"error": "Not found"}, 404)

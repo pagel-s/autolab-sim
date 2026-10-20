@@ -6,6 +6,14 @@ For the larger configurable rooms and their new operational API, use the [modula
 
 The facility handling revision also supplies `scripts/run_transfer_qualification.py` (nominal and `--fault misaligned_load`) and `scripts/run_guard_qualification.py`. Run them sequentially with the installed Isaac Python after building facility assets. Their reports validate isolated transfer and shield mechanisms, not mobile navigation or printer-part removal. See the facility guide for exact commands, thresholds and results.
 
+## Watch or operate the physical cell
+
+Use the [research console instructions](research-console.md) for camera-video replay
+on port 8785 and a human-operated Isaac robot cell on port 8786.
+The replay server can coexist with one GPU simulator; do not launch multiple
+Isaac applications on this host. The large mobile rooms remain a separate
+integration target, not a capability implied by these fixed-arm runs.
+
 ## 1. Get the prepared source
 
 ```bash

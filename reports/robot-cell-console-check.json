@@ -1,0 +1,141 @@
+{
+  "interaction": "Browser UI inspect then pick",
+  "state": {
+    "mode": "live_isaac_robot_cell",
+    "observation": {
+      "task": {
+        "steps": [
+          {
+            "id": "identify",
+            "skill": "inspect",
+            "requires": []
+          },
+          {
+            "id": "weigh",
+            "capability": "weigh",
+            "requires": [
+              "identify"
+            ]
+          },
+          {
+            "id": "compress",
+            "capability": "compress",
+            "requires": [
+              "weigh"
+            ]
+          },
+          {
+            "id": "archive",
+            "skill": "place",
+            "destination": "tested_rack",
+            "requires": [
+              "compress"
+            ]
+          }
+        ],
+        "capability_bindings": {
+          "weigh": [
+            "balance"
+          ],
+          "compress": [
+            "compression"
+          ]
+        }
+      },
+      "samples": [
+        {
+          "handle": "sample-0",
+          "observed_id": "specimen-001",
+          "type": "specimen",
+          "identity_verified": true,
+          "reported_location": "gripper",
+          "placement_status": "accepted",
+          "archive_destination": "tested_rack",
+          "completed_steps": [
+            "identify"
+          ]
+        },
+        {
+          "handle": "sample-1",
+          "observed_id": null,
+          "type": "specimen",
+          "identity_verified": false,
+          "reported_location": "input2",
+          "placement_status": "accepted",
+          "archive_destination": "tested_rack_2",
+          "completed_steps": []
+        }
+      ],
+      "devices": {
+        "balance": {
+          "capabilities": [
+            "weigh"
+          ],
+          "status": "idle",
+          "availability_windows": []
+        },
+        "compression": {
+          "capabilities": [
+            "compress"
+          ],
+          "status": "idle",
+          "availability_windows": []
+        }
+      },
+      "destinations": [
+        "balance",
+        "compression",
+        "tested_rack",
+        "tested_rack_2"
+      ],
+      "jobs": {},
+      "occupancy": {
+        "input2": "sample-1"
+      },
+      "robot": {
+        "holding": "sample-0",
+        "status": "ready"
+      },
+      "elapsed_s": 10.999999999999696,
+      "actions_remaining": 98
+    },
+    "choices": [
+      {
+        "action": "place",
+        "sample": "sample-0",
+        "destination": "balance"
+      },
+      {
+        "action": "inspect",
+        "sample": "sample-1"
+      },
+      {
+        "action": "stop"
+      }
+    ],
+    "trace": [
+      {
+        "request": {
+          "action": "inspect",
+          "sample": "sample-0"
+        },
+        "feedback": {
+          "outcome": "accepted"
+        }
+      },
+      {
+        "request": {
+          "action": "pick",
+          "sample": "sample-0"
+        },
+        "feedback": {
+          "outcome": "accepted"
+        }
+      }
+    ],
+    "finished": false,
+    "outcome": null,
+    "assistance": "Choices filtered by public preconditions; physical checks remain active."
+  },
+  "camera": "robot-cell-console-grasp.png"
+}

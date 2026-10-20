@@ -55,3 +55,14 @@ class ResearchViewerTests(unittest.TestCase):
         ):
             with self.assertRaises(HTTPError):
                 self.get(path, body, headers)
+
+class VideoRangeTests(unittest.TestCase):
+    def test_ranges_for_video_seeking(self):
+        from labenv.research_viewer import video_range
+        self.assertEqual(video_range(None, 100), (0,99))
+        self.assertEqual(video_range('bytes=10-19',100),(10,19))
+        self.assertEqual(video_range('bytes=95-',100),(95,99))
+        self.assertEqual(video_range('bytes=-10',100),(90,99))
+        self.assertEqual(video_range('bytes=90-1000',100),(90,99))
+        for header in ('bytes=100-', 'bytes=20-10', 'bytes=-0', 'bytes=-', 'bytes=0-1,5-6'):
+            with self.assertRaises(ValueError): video_range(header,100)

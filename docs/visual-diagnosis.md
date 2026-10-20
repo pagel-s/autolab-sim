@@ -61,6 +61,14 @@ and misaligned labels. It reports coverage, accuracy among decided cases, false
 reassurance, false alarms, abstentions and Brier score. Proposed actions are
 recorded, not scored as successful physical recoveries.
 
+## Current runtime dependency
+
+Cosmos3-Edge is publicly accessible without an HF token. The installed
+Transformers runtime does not recognize its architecture, and this account lacks
+Docker-daemon access for NVIDIA's official Cosmos3 container. See the
+[recorded runtime check](../reports/cosmos3-runtime-check.json). No Cosmos
+predictions or accuracy claims have been produced.
+
 ## Next acceptance gates
 
 1. Qualify an available Cosmos checkpoint or endpoint on actual team hardware;

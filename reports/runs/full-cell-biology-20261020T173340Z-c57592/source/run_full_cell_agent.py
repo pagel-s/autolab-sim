@@ -1,0 +1,189 @@
+"""LLM-controlled complete Isaac robot cell with camera video and public action traces.
+
+No reference policy completes failed model actions. Robot skills use privileged
+IK internally; device outcomes retain their original recorded-data provenance.
+"""
+import argparse
+from copy import deepcopy
+from datetime import datetime, timezone
+import gzip
+import json
+from pathlib import Path
+import sys
+import traceback
+import uuid
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+sys.path.insert(0,str(ROOT/'scripts'))
+from labenv import LabEnvironment,load_scenario
+from labenv.agents import action_menu
+from labenv.measurement_tools import PublicMeasurementStore
+from labenv.provenance import source_manifest
+from labenv.public_affordances import available_actions, INTERFACE_VERSION
+
+p=argparse.ArgumentParser()
+p.add_argument('--domain',choices=['materials','biology'],required=True)
+p.add_argument('--model-path',required=True)
+p.add_argument('--seed',type=int,default=301)
+p.add_argument('--max-calls',type=int,default=64)
+p.add_argument('--constrained-choices',action='store_true',help='Decode only numbered choices; no automatic action policy')
+p.add_argument('--public-affordances',action='store_true',help='Expose a public-precondition action mask; report as separate harness condition')
+p.add_argument('--fault',choices=['nominal','misaligned_load'],default='nominal')
+a=p.parse_args()
+out=ROOT/'reports/runs'/('full-cell-'+a.domain+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6])
+out.mkdir(parents=True)
+config=load_scenario(ROOT/f'configs/{a.domain}.multi.environment.json')
+report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat(),
+            model_path=str(Path(a.model_path).resolve()),episodes=[],
+            spec=dict(final_execution='live_isaac_robot_cell_with_recorded_scientific_outcomes',
+                      split='development_full_cell',domain=a.domain,seed=a.seed,fault=a.fault,
+                      model_call_cap=a.max_calls,output_token_cap=192,interface_version='explicit_skill_semantics_v2',
+                      public_affordance_mask=a.public_affordances,affordance_version=INTERFACE_VERSION if a.public_affordances else None,constrained_choices=a.constrained_choices),
+            provenance=source_manifest(),configuration=config,
+            limitations=['Configured fixed-arm cell, not mobile room locomotion.',
+                         'Agent chooses skills; IK and grasp/placement checks are internal controllers.',
+                         'Compression/fluorescence data are published replay; no fracture or reaction solver.',
+                         'Video records actual physics frames, omitting inference and discrete-event instrument waits.',
+                         'Single exploratory run; no comparative rehearsal claim.'])
+(out/'source').mkdir()
+for path in [Path(__file__), ROOT/'labenv/episode_video.py', ROOT/'labenv/isaac_backend.py',
+             ROOT/'labenv/biology_backend.py',ROOT/'labenv/environment.py',ROOT/'labenv/local_model.py',ROOT/'labenv/public_affordances.py']:
+    (out/'source'/path.name).write_bytes(path.read_bytes())
+
+def save():
+    temp=out/'results.tmp'
+    temp.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+    temp.replace(out/'results.json')
+save()
+backend=env=video=None
+calls=[];trace=[];released={};raw_results={};submission=None
+try:
+    if a.domain=='biology':
+        from labenv.biology_backend import BiologyBackend as Backend
+    else:
+        from labenv.isaac_backend import IsaacBackend as Backend
+    backend=Backend(render_dir=out)
+    env=LabEnvironment(config,backend)
+    env.reset(seed=a.seed,options={'fault':a.fault})
+    from labenv.episode_video import EpisodeVideo
+    video=EpisodeVideo(backend,out/'execution.mp4')
+    from labenv.local_model import LocalTextModel
+    model=LocalTextModel(a.model_path)
+    store=PublicMeasurementStore()
+    terminal=False; success=False;last={}
+    for turn in range(a.max_calls):
+        obs=env.observe()
+        choices=[] if terminal else (available_actions(obs) if a.public_affordances else action_menu(obs))
+        scientific=[]
+        if terminal and success and a.domain=='materials':
+            for sample in obs['samples']:
+                h=sample['handle']
+                values=[r for job,r in released.items() if obs['jobs'].get(job,{}).get('sample')==h]
+                mass=next((r['mass_kg'] for r in values if 'mass_kg' in r),None)
+                energy=next((r['author_reported_toughness_J'] for r in values if 'author_reported_toughness_J' in r),None)
+                if mass and energy is not None:
+                    scientific.append(dict(sample=h,measured_mass_kg=mass,reported_energy_J=energy,
+                                           calculated_J_per_kg=energy/mass))
+            choices=[dict(action='recommend',sample=r['sample'],score_J_per_kg=r['calculated_J_per_kg']) for r in scientific]
+        if terminal and not choices:
+            break
+        system=('Operate every sample through all laboratory task steps, retrieve every completed result, and archive each sample at its own archive_destination. '
+                'Choose exactly one JSON object from choices, no extra keys or prose. Inspect before handling. '
+                'A rejected place releases the sample; pick and place again if placement is unverified. '
+                'Action semantics: inspect completes the identify skill; identify is never a start_job measurement. pick lifts a sample from its reported location into the gripper. place moves a gripper-held sample to the named destination and releases it. start_job does NOT transport a sample. To change stations you must pick, then place. start_job is only for capability steps weigh/compress/incubate/read, after transport to the matching device. await_job finishes the scheduled job; read_result retrieves its measurement. Respect device availability and wait if needed. '
+                + ('Choices are filtered using public workflow and gripper state; physical verification can still reject an action. ' if a.public_affordances else 'Choices are syntactic possibilities, not a list of safe or currently legal actions. ')+
+                'Once physical work is complete, recommend the highest calculated energy per mass if recommendation choices appear. '
+                'Do not stop merely because one sample is done.')
+        public=dict(observation=obs,last_response=last,released_measurements=released,
+                    recent_actions=[t['request'] for t in trace[-8:]],choices=choices,
+                    public_calculations=scientific)
+        if a.constrained_choices:
+            system += ' Return only {\"choice\": i}, where i is the integer index of your chosen action. Choose an action that advances unfinished work.'
+            public['choices']=[dict(choice=i,command=choice) for i,choice in enumerate(choices)]
+        messages=[dict(role='system',content=system),dict(role='user',content=json.dumps(public,separators=(',',':')))]
+        call=model.infer(messages,max_tokens=192,allowed_outputs=[json.dumps(dict(choice=i)) for i in range(len(choices))] if a.constrained_choices else None)
+        call['messages']=messages
+        calls.append(call)
+        start=video.seconds
+        try:
+            text=call['text'].strip()
+            if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0].strip()
+            command=json.loads(text)
+            if not isinstance(command,dict):raise ValueError('Expected action object')
+            if a.constrained_choices:
+                if set(command)!={'choice'} or type(command['choice']) is not int or not 0<=command['choice']<len(choices):
+                    raise ValueError('Invalid numbered choice')
+                call['selected_choice']=command['choice']
+                command=deepcopy(choices[command['choice']])
+        except (ValueError,IndexError):
+            command=dict(action='invalid_model_output')
+        video.label=f"{a.domain.title()} | LLM action {turn+1}: "+json.dumps(command)
+        if command.get('action')=='recommend' and terminal and command in choices:
+            submission=command
+            last=dict(outcome='accepted',submission_recorded=True)
+        elif terminal:
+            last=dict(outcome='rejected',code='Physical episode ended; choose a recommendation')
+        elif command not in choices:
+            last=dict(outcome='rejected',code='Action is not in the supplied choices. Select one exact choice; do not invent steps or fields.')
+        else:
+            result=env.step(command)
+            obs,_,done,truncated,info=result
+            last=store.feedback(info)
+            if 'result' in info:
+                job=command['job'];released[job]=store.capture(info['result'])
+                raw_results[job]=deepcopy(info['result'])
+            terminal=done or truncated
+            success=info.get('code')=='task_completed'
+        video.capture()
+        trace.append(dict(call_index=len(calls)-1,action=command.get('action'),request=command,feedback=deepcopy(last),
+                          observation=obs,video_start_s=start,video_end_s=video.seconds,
+                          physics_step=backend.physics_steps))
+        report['progress']=dict(model_calls=len(calls),last_action=command,physics_steps=backend.physics_steps)
+        save()
+        print(a.domain,turn+1,command,last.get('outcome'),last.get('code'),flush=True)
+        if submission or (terminal and (not success or a.domain=='biology')):break
+    evidence=env.evaluator_report()
+    operational=evidence['success']
+    score=dict(operational_success=operational,scientifically_valid=False,
+               unintended_contacts=len(evidence['backend']['collision_events']),
+               physics_steps=evidence['backend']['physics_steps'])
+    if evidence.get('error'):
+        score['evaluator_failure']=evidence['error']
+    if a.domain=='materials' and submission:
+        best=max(scientific,key=lambda r:r['calculated_J_per_kg'])
+        mass_checks={}
+        truth_scores={}
+        for i,sample_config in enumerate(config['samples']):
+            h=f'sample-{i}'
+            source=backend.sample_sources[sample_config['id']]['compress']
+            measured=next(r['measured_mass_kg'] for r in scientific if r['sample']==h)
+            mass_checks[h]=abs(measured/source.mass_kg-1)
+            truth_scores[h]=float(source.parameters['toughness'])/source.mass_kg
+        truth_best=max(truth_scores,key=truth_scores.get)
+        trustworthy=all(error<=.05 for error in mass_checks.values())
+        score.update(recommendation=submission,correct_released_data_ranking=submission['sample']==best['sample'],
+                     correct_source_ranking=submission['sample']==truth_best,
+                     relative_mass_errors=mass_checks,
+                     scientifically_valid=operational and trustworthy and submission['sample']==truth_best)
+    elif a.domain=='biology':
+        score['scientific_scope']='Physical operations and measurement retrieval only; no LLM biological ranking submitted.'
+    report['episodes']=[dict(condition='llm_full_cell',fixture=a.domain+'_robot_cell',initial_state=a.fault,
+                             calls=calls,trace=trace,score=score,
+                             video=str((out/'execution.mp4').relative_to(ROOT)),
+                             video_clock='Physics time; inference and discrete-event waits omitted')]
+    report['status']='completed'
+    with gzip.open(out/'physical-evidence.json.gz','wt') as f:json.dump(evidence,f)
+    (out/'released-measurements.json').write_text(json.dumps(raw_results,indent=2)+'\n')
+except Exception as exc:
+    traceback.print_exc()
+    report.update(status='failed',error=repr(exc))
+    report['episodes']=[dict(condition='llm_full_cell',fixture=a.domain+'_robot_cell',initial_state=a.fault,
+                             calls=calls,trace=trace,score=dict(scientifically_valid=False),
+                             video=str((out/'execution.mp4').relative_to(ROOT)))]
+finally:
+    if video:
+        report['video']=video.close()
+    report['finished_at_utc']=datetime.now(timezone.utc).isoformat()
+    save()
+    print('FULL_CELL',report['status'],out,flush=True)
+    if backend:backend.close()
