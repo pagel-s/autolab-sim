@@ -1,0 +1,46 @@
+"""Sequential GPU ownership for biology, mobile qualification and frozen comparison."""
+import argparse,hashlib,json,os,subprocess,sys,time
+from datetime import datetime,timezone
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+p=argparse.ArgumentParser();p.add_argument('--model-path',required=True);p.add_argument('--spec',type=Path,default=ROOT/'benchmarks/full-cell-planning-transfer-v1.json');p.add_argument('--batch-id',required=True);p.add_argument('--skip-qualifications',action='store_true');p.add_argument('--skip-mobile',action='store_true');a=p.parse_args()
+python=ROOT/'vendor/IsaacLab/.venv/bin/python'
+out=ROOT/'reports/expansion'/a.batch_id;out.mkdir(parents=True,exist_ok=False)
+spec=json.loads(a.spec.read_text());report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat(),spec=spec,spec_sha256=hashlib.sha256(a.spec.read_bytes()).hexdigest(),jobs=[],comparisons=[])
+environment={**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'}
+def save():
+    tmp=out/'status.tmp';tmp.write_text(json.dumps(report,indent=2)+'\n');tmp.replace(out/'status.json')
+def run(name,script,args):
+    command=[str(python),'-u',str(ROOT/'scripts'/script),*map(str,args)]
+    entry=dict(name=name,command=command,status='running');report['jobs'].append(entry);save();start=time.monotonic()
+    with (out/(name+'.log')).open('w') as log:
+        try:
+            result=subprocess.run(command,cwd=ROOT,env=environment,stdout=log,stderr=subprocess.STDOUT,timeout=1800)
+            entry.update(status='completed' if result.returncode==0 else 'failed',returncode=result.returncode)
+        except subprocess.TimeoutExpired:entry.update(status='failed',error='30-minute timeout')
+    entry['wall_seconds']=time.monotonic()-start;save();print(name,entry['status'],flush=True)
+    return entry
+save()
+try:
+    if not a.skip_qualifications:
+        if not a.skip_mobile:run('mobile','qualify_mobile_base.py',[])
+        run('biology','run_full_cell_agent.py',['--domain','biology','--model-path',a.model_path,'--seed','511','--public-affordances','--constrained-choices','--output-dir',ROOT/'reports/runs'/('full-cell-biology-'+a.batch_id)])
+    for case in spec['cases']:
+        for condition in spec['conditions']:
+            name=case['id']+'-'+condition;plan=out/name
+            job=run(name+'-planning','plan_with_gpu_rehearsal.py',['--model-path',a.model_path,'--condition',condition,'--max-calls',spec['planning_call_cap'],'--output',plan])
+            if job['status']!='completed':continue
+            planning=json.loads((plan/'planning-evaluation.json').read_text());consumed=len(planning['calls'])
+            destination=ROOT/'reports/runs'/('full-cell-'+a.batch_id+'-'+name)
+            args=['--domain','materials','--model-path',a.model_path,'--seed',case['seed'],'--fault',case['fault'],'--public-affordances','--constrained-choices','--max-calls',spec['model_call_cap_total']-consumed,'--output-token-cap',spec['output_token_cap_per_call'],'--planning-record',plan/'public-planning.json','--output-dir',destination]
+            if case['swap_materials']:args+=['--swap-materials']
+            execution=run(name+'-execution','run_full_cell_agent.py',args)
+            if not (destination/'results.json').exists():continue
+            result=json.loads((destination/'results.json').read_text())
+            episodes=result.get('episodes',[]);ep=episodes[0] if episodes else {};calls=planning['calls']+ep.get('calls',[])
+            report['comparisons'].append(dict(case=case['id'],condition=condition,run=str(destination.relative_to(ROOT)),status=result['status'],score=ep.get('score'),model_calls_total=len(calls),input_tokens_total=sum(c['input_tokens'] for c in calls),output_tokens_total=sum(c['output_tokens'] for c in calls),inference_seconds_total=sum(c['seconds'] for c in calls),rehearsal_batches=planning.get('rehearsal_batches',0),rehearsal_wall_seconds=planning['wall_seconds'],execution_wall_seconds=execution['wall_seconds']))
+            save()
+    report['status']='completed' if all(j['status']=='completed' for j in report['jobs']) else 'completed_with_failures'
+finally:
+    report['finished_at_utc']=datetime.now(timezone.utc).isoformat();save()
+    subprocess.run([str(python),str(ROOT/'scripts/summarize_expansion.py'),str(out/'status.json')],cwd=ROOT,check=False)

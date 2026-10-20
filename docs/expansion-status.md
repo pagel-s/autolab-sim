@@ -1,0 +1,36 @@
+# Full research expansion — execution tracker
+
+Updated 2026-10-20. User authorized all remaining work, including the larger
+mobile and scientific-process extensions. This is the maintained work tracker;
+the native goal remains an older usage-limited instrument-library goal and its
+API cannot edit that objective. Do not mark it complete to bypass that limit.
+
+| Work package | Current evidence / remaining acceptance |
+|---|---|
+| Full-cell rehearsal | Agent-chosen GPU diagnostic batch executed; exported public planning brief completed a real fixed-arm run: 31 calls, 48,760 physics steps, correct source ranking, no unintended contacts (`full-cell-materials-20261020T180228Z-bc6c53`). This is subtask rehearsal, not robot trajectory rehearsal. |
+| Main comparison | Frozen 12-episode engineering specification at `benchmarks/full-cell-planning-transfer-v1.json`; matched 64 total planning+execution calls, 384 output tokens per call. Still not a powered scientific rehearsal-benefit study. |
+| Stronger scientific challenge | Still open: new source pairs, mass constraints, covertly biased accepted measurements in the full cell, uncertainty-aware conclusions. Visible placement rejection is not a substitute. |
+| Biology | Public control-normalization calculator and agent top-candidate/repeat-policy submission implemented. Physical end-to-end verification pending. Top-ten shortlist is explicit calculator assistance. |
+| Robustness | Frozen nominal/offset placements and swapped source assignments pending; broader layouts and fault families remain. |
+| GPU rehearsal | One real agent-selected four-fixture batch executed. Two planner attempts retained; first emitted invalid tool arguments. Full-trajectory parallel rollout remains open. |
+| Cosmos + baseline | Blocked by Docker daemon permission and interactive sudo. Public checkpoint is accessible. No new inference claimed. User asked to enable runtime or provide host. |
+| Arena | Checked-out API/authoring skill inspected at dc775643623c501a755fa372613051a06733ee0b. Runtime blocked by Docker. Task adapter authored/syntax-checked; scene assembly and upstream integration gate remain open. |
+| Benchmark artifact | Video + decisions and atomic live snapshots implemented; paired intervention dataset, frozen analysis and publication package remain. |
+| Mobile platform | Three wheel-driven waypoints passed with all-base-body bench contact checks; failed joint-geometry and sensor attempts retained. Arm mounting, docking, transfers and obstacle planning remain. |
+| Scientific process | Warp 1-D linear-elastic bar provider passed analytical displacement, energy, mesh convergence and validity-domain checks on GPU. Not experimentally validated, nonlinear mechanics or robot-coupled sample physics. |
+| Viewing | Actual autonomous camera frames + current decisions at `http://127.0.0.1:8785/?view=live`; replay retained. Human console is stopped while experiments own the GPU. |
+| Reproduction / submission | Other-machine reproduction, results figure, four-minute video and one-page write-up remain. |
+
+## Execute the queued work
+
+`run_expansion_batch.py` owns the GPU sequentially: mobile qualification, a biology
+run, then twelve materials runs with independent planning processes. Inspect its
+`reports/expansion/<batch>/status.json` and per-job logs. It retains failed jobs and
+continues independent cases. Agent failures are outcomes, not successful benchmark
+results. Never change the frozen spec while its batch runs.
+
+The public planning record excludes private GPU force audits and final-world
+parameters. Rehearsal geometry/distribution is authored development data. An
+execution brief is model output and can be wrong: it is not a recovery controller.
+The current planner's interpretation of small force fluctuations is questionable;
+retain it and evaluate the resulting actions rather than rewriting its answer.

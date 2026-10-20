@@ -1,0 +1,90 @@
+# Expanded experiment runbook
+
+All commands run from the repository root. One Isaac application owns this GPU
+at a time. Stop the human-operated cell before starting an experiment; the
+non-GPU research console may remain running.
+
+## Watch
+
+- Autonomous camera + decisions: http://127.0.0.1:8785/?view=live
+- Mobile-base qualification video: http://127.0.0.1:8785/reports/mobile-base/execution.mp4
+- Recorded run selection: http://127.0.0.1:8785/
+
+Live frames are atomic PNG snapshots, refreshed during physics. The image holds
+while inference runs. Once the run ends the view labels the final image as such.
+This is an observer, not a controller. The MP4 becomes playable after finalization.
+
+## Planning and execution
+
+Use the pinned model path in a previous run's `model_path` field. Example:
+
+```bash
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/plan_with_gpu_rehearsal.py \
+  --model-path .cache/models/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554 \
+  --condition rehearsal --output reports/planning/unique-name
+```
+
+Supply `--planning-record reports/planning/unique-name/public-planning.json` to
+`run_full_cell_agent.py`. Never pass `planning-evaluation.json` to an agent.
+The planner can choose useful or useless tests, emit malformed actions, or finish
+without rehearsal. Preserve all of these outcomes. The planning phase currently
+runs before execution; mid-execution branching and whole-robot rehearsal are open.
+
+`run_expansion_batch.py --model-path <path> --batch-id <unique-name>` runs mobile,
+biology and the frozen 12-case materials comparison sequentially. Use
+`--skip-qualifications` only when separately retaining those qualification runs.
+It deducts actual planning calls from the common 64-call execution budget. It
+records actual token costs rather than assuming equal caps imply equal costs.
+At completion it writes CSV, JSON and plot summaries. An agent returning a wrong
+answer is a recorded result; a script finishing does not imply scientific success.
+
+## Biology interpretation
+
+The public calculator normalizes 237 source formulations using local backgrounds
+and the global ORI reference. It exposes a numerical top-ten shortlist and missing
+replicate counts. The LLM chooses a top formulation and whether to request fresh
+independent repeats. A separate scorer checks the decision against released data.
+This is calculator-assisted interpretation, not autonomous statistical-method
+selection. Repeat requests do not create new biological data.
+
+## Physical extensions
+
+- `qualify_mobile_base.py`: differential wheel drives, privileged waypoint control,
+  contact monitoring of chassis/wheels/casters and actual camera video. No arm,
+  mobile manipulation, lidar navigation or arbitrary obstacle planning yet.
+- `qualify_elastic_process.py`: batched Warp axial elastic finite elements,
+  analytical compliance, energy balance, refinement and domain checks. Numerical
+  verification is not experimental validation. It must not replace published
+  nonlinear compression outcomes without a separately validated constitutive model.
+- `integrations/arena/balance_task.py`: authored task using actual upstream task,
+  completion and metric APIs. Runtime scene assembly/evaluation remains pending.
+
+Warp's [FEM documentation](https://nvidia.github.io/warp/v1.17/domain_modules/fem.html)
+and [elasticity example](https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_mixed_elasticity.py)
+provide the broader route to multidimensional physics. The implemented provider
+is deliberately limited to its tested one-dimensional equations.
+
+## Vision comparison
+
+The official [Qwen3-VL checkpoint](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+is pinned in `reports/vision-baseline-model.json` after download. Export requests
+with `export_vision_requests.py`; run `run_visual_baseline.py` separately for
+`--modality instrument` and `--modality vision`. Run `score_visual_diagnosis.py`
+only after predictions are saved. Invalid model JSON is retained, not silently
+converted to abstention or corrected using evaluator labels.
+
+For Cosmos, start a compatible local/SSH-forwarded server following the
+[official runtime instructions](https://docs.nvidia.com/cosmos/latest/cosmos3/quickstart_guide.html),
+then use `run_vision_endpoint.py --model <served-id> --revision <pinned-revision>
+--requests <public-jsonl> --output <new-directory>`. This connector does not start
+or qualify the server. Docker access on this host still requires user-side setup.
+
+## Submission and reproduction
+
+Retain the prepared-code commit and dated run provenance. Another team machine
+must reproduce a contract and physical case before claiming portability. The
+four-minute demo should show: scientific question, actual command/evidence,
+failed or questionable measurement, agent response, final result, and the complete
+comparison including costs and failures. The one-page summary must distinguish
+physical contact, published outcomes and numerical-process models. A rehearsal
+advantage is an empirical result to test, not a promised feature.

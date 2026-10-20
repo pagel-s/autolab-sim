@@ -12,6 +12,12 @@ Include the intended extensions: measured GPU-parallel physical rehearsals, a Co
 
 Deliver executable code, reproducible experiments, raw traces, cost and validity metrics, dated milestones, and a compelling demonstration and research summary. Prioritize scientific contribution and meaningful agent behavior over adding equipment or visual polish.
 
+## Expanded execution tracker
+
+The user authorized every remaining item, including mobile manipulation and
+scientific-process physics. Follow [current execution status](expansion-status.md)
+and the [expanded runbook](expansion-runbook.md) for dated evidence and open gates.
+
 ## Physical execution milestone — 2026-10-20
 
 The isolated balance experiment now has a separate, actual fixed-arm cell runner:

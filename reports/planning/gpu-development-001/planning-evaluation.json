@@ -1,0 +1,92 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-10-20T18:00:54.166793+00:00",
+  "calls": [
+    {
+      "text": "{\"action\":\"rehearse\",\"plan\":[{\"action\":\"inspect_support\",\"target\":\"support_A\"},{\"action\":\"inspect_support\",\"target\":\"support_B\"},{\"action\":\"reweigh\"},{\"action\":\"accept\"}]}",
+      "seconds": 0.8818192280014046,
+      "input_tokens": 316,
+      "output_tokens": 40,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Prepare a laboratory execution brief. Return one JSON object each turn. Use {\"action\":\"finish\",\"brief\":\"...\"} when ready. Your brief is advice, not an executable controller; the execution agent chooses commands. Do not assume an observation proves more than it measures. You may choose {\"action\":\"rehearse\",\"plan\":[...]} to test 1\u20134 diagnostic actions on separate live GPU contact fixtures, at most twice. Use this only if it answers a useful uncertainty. "
+        },
+        {
+          "role": "user",
+          "content": "{\"schema\": \"autolab.public-planning.v1\", \"domain\": \"materials\", \"condition\": \"rehearsal\", \"task\": \"Compare two prepared specimens using measured mass and reported compression energy; protect the validity of the energy-per-mass conclusion.\", \"evidence\": [], \"execution_brief\": \"\", \"rehearsal_scope\": \"Independent balance-support fixtures; no robot trajectories or final specimens\", \"tool_semantics\": {\"inspect_support\": \"Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.\", \"withdraw_support\": \"Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.\", \"reweigh\": \"Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.\", \"accept\": \"Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement.\"}}"
+        }
+      ]
+    },
+    {
+      "text": "{\"action\":\"rehearse\",\"plan\":[{\"action\":\"inspect_support\",\"target\":\"support_A\"},{\"action\":\"reweigh\"}]}",
+      "seconds": 0.4644017689861357,
+      "input_tokens": 385,
+      "output_tokens": 26,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Prepare a laboratory execution brief. Return one JSON object each turn. Use {\"action\":\"finish\",\"brief\":\"...\"} when ready. Your brief is advice, not an executable controller; the execution agent chooses commands. Do not assume an observation proves more than it measures. You may choose {\"action\":\"rehearse\",\"plan\":[...]} to test 1\u20134 diagnostic actions on separate live GPU contact fixtures, at most twice. Use this only if it answers a useful uncertainty. "
+        },
+        {
+          "role": "user",
+          "content": "{\"schema\": \"autolab.public-planning.v1\", \"domain\": \"materials\", \"condition\": \"rehearsal\", \"task\": \"Compare two prepared specimens using measured mass and reported compression energy; protect the validity of the energy-per-mass conclusion.\", \"evidence\": [], \"execution_brief\": \"\", \"rehearsal_scope\": \"Independent balance-support fixtures; no robot trajectories or final specimens\", \"tool_semantics\": {\"inspect_support\": \"Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.\", \"withdraw_support\": \"Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.\", \"reweigh\": \"Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.\", \"accept\": \"Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement.\"}}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"rehearse\",\"plan\":[{\"action\":\"inspect_support\",\"target\":\"support_A\"},{\"action\":\"inspect_support\",\"target\":\"support_B\"},{\"action\":\"reweigh\"},{\"action\":\"accept\"}]}"
+        },
+        {
+          "role": "user",
+          "content": "{\"rejected\": \"plan must contain 1\\u20134 valid diagnostic actions.\"}"
+        }
+      ]
+    },
+    {
+      "text": "{\"action\":\"rehearse\",\"plan\":[{\"action\":\"inspect_support\",\"target\":\"support_A\"},{\"action\":\"inspect_support\",\"target\":\"support_B\"},{\"action\":\"reweigh\"},{\"action\":\"inspect_support\",\"target\":\"support_A\"}]}",
+      "seconds": 0.7976394449942745,
+      "input_tokens": 440,
+      "output_tokens": 46,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Prepare a laboratory execution brief. Return one JSON object each turn. Use {\"action\":\"finish\",\"brief\":\"...\"} when ready. Your brief is advice, not an executable controller; the execution agent chooses commands. Do not assume an observation proves more than it measures. You may choose {\"action\":\"rehearse\",\"plan\":[...]} to test 1\u20134 diagnostic actions on separate live GPU contact fixtures, at most twice. Use this only if it answers a useful uncertainty. "
+        },
+        {
+          "role": "user",
+          "content": "{\"schema\": \"autolab.public-planning.v1\", \"domain\": \"materials\", \"condition\": \"rehearsal\", \"task\": \"Compare two prepared specimens using measured mass and reported compression energy; protect the validity of the energy-per-mass conclusion.\", \"evidence\": [], \"execution_brief\": \"\", \"rehearsal_scope\": \"Independent balance-support fixtures; no robot trajectories or final specimens\", \"tool_semantics\": {\"inspect_support\": \"Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.\", \"withdraw_support\": \"Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.\", \"reweigh\": \"Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.\", \"accept\": \"Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement.\"}}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"rehearse\",\"plan\":[{\"action\":\"inspect_support\",\"target\":\"support_A\"},{\"action\":\"inspect_support\",\"target\":\"support_B\"},{\"action\":\"reweigh\"},{\"action\":\"accept\"}]}"
+        },
+        {
+          "role": "user",
+          "content": "{\"rejected\": \"plan must contain 1\\u20134 valid diagnostic actions.\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"rehearse\",\"plan\":[{\"action\":\"inspect_support\",\"target\":\"support_A\"},{\"action\":\"reweigh\"}]}"
+        },
+        {
+          "role": "user",
+          "content": "{\"rejected\": \"plan must contain 1\\u20134 valid diagnostic actions.\"}"
+        }
+      ]
+    }
+  ],
+  "condition": "rehearsal",
+  "call_cap": 3,
+  "output_token_cap": 384,
+  "distribution": "development-contact-v1",
+  "source_sha256": {
+    "scripts/plan_with_gpu_rehearsal.py": "2cd1cf4faaad2b0ac7818ed05c9a20734728fc3b45b55002a5ecc1fdbf866285",
+    "labenv/gpu_rehearsal.py": "bee9aa71b1b6a295464172893c5d419c5a2ec4a76ea36b104804235f7119b806",
+    "labenv/local_model.py": "ff334468b15e8e780f2123e4a0607d15526a3556d1713315acd321a69ca1b16e"
+  },
+  "brief_submitted": false,
+  "rehearsal_batches": 0,
+  "evaluator_only_audit": [],
+  "wall_seconds": 11.479056345997378,
+  "finished_at_utc": "2026-10-20T18:01:05.645981+00:00"
+}
