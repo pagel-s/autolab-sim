@@ -281,3 +281,5 @@ python3 scripts/run_lab_experiment.py --scenario materials --cosmos
 ```
 
 Run one at a time. The launcher refuses to compete with the validation queue. The console at http://127.0.0.1:8785/?view=live observes the active run. Each launch records its exact model revision, commands, logs and scores in `reports/launches/<run-id>/manifest.json`; raw run artifacts appear under `reports/runs/<run-id>/`. Scientific failure is a possible benchmark result, never silently turned into a successful experiment.
+
+Launcher defaults match named validation cases: nominal materials uses seed 621 and clear support; full-robot rehearsal uses a separate final seed 901 with shared support; biology uses seed 512; Cosmos uses seed 631 with shared support. Override `--seed` and `--support` for new tests, which are new cases rather than already-qualified demonstrations. These defaults do not imply that pending queue cases passed.

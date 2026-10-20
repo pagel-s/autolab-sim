@@ -8,9 +8,12 @@ import argparse,datetime,json,os,signal,subprocess,sys,time,urllib.request,fcntl
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--scenario',choices=['materials','biology','mobile'],default='materials');p.add_argument('--rehearsal',choices=['none','contact','full_robot'],default='none');p.add_argument('--thinking',action='store_true');p.add_argument('--cosmos',action='store_true');p.add_argument('--support',choices=['clear','shared'],default='shared');p.add_argument('--seed',type=int,default=1001);p.add_argument('--dry-run',action='store_true');p.add_argument('--run-id');a=p.parse_args()
+p.add_argument('--scenario',choices=['materials','biology','mobile'],default='materials');p.add_argument('--rehearsal',choices=['none','contact','full_robot'],default='none');p.add_argument('--thinking',action='store_true');p.add_argument('--cosmos',action='store_true');p.add_argument('--support',choices=['clear','shared']);p.add_argument('--seed',type=int);p.add_argument('--dry-run',action='store_true');p.add_argument('--run-id');a=p.parse_args()
 if a.rehearsal!='none' and (a.scenario!='materials' or a.cosmos):p.error('Rehearsal is currently supported for Qwen materials runs only')
 if a.cosmos and (a.thinking or a.scenario=='mobile'):p.error('Native Cosmos is currently supported for non-thinking fixed-cell runs')
+# Defaults match the named engineering/development validation cases.
+if a.seed is None:a.seed=631 if a.cosmos else 512 if a.scenario=='biology' else 901 if a.rehearsal=='full_robot' else 621
+if a.support is None:a.support='shared' if a.cosmos or a.rehearsal=='full_robot' else 'clear'
 runid=a.run_id or 'lab-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 if not runid or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in runid):p.error('Run ID must contain only letters, digits, underscores and hyphens')
 management=ROOT/'reports/launches'/runid;resultdir=ROOT/'reports/runs'/runid;serverdir=ROOT/'reports/deployments'/runid

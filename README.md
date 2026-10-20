@@ -49,7 +49,7 @@ Read [reference/adaptation notes](docs/references.md) before treating either as 
 .venv-assets/bin/python scripts/configure.py
 .venv-assets/bin/python scripts/build_assets.py
 .venv-assets/bin/python scripts/validate_assets.py
-python3 -m unittest discover -s tests -v
+vendor/IsaacLab/.venv/bin/python -m unittest discover -s tests -v
 ```
 
 ## Important remaining validation
