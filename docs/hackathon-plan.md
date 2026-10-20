@@ -4,9 +4,21 @@ Recorded 2026-10-20. Baseline implementation: `dbe6659`, branch `feat/three-benc
 
 ## Objective
 
-Test whether an LLM can execute a literature-grounded laboratory campaign, recover from operational failures and make a good scientific recommendation under a fixed experiment budget. Keep workflow, layout, device, scientific-provider and agent interfaces separate so new tasks can be added later.
+Build and evaluate **“Rehearse before you experiment”**: a configurable scientific laboratory environment in which an LLM proposes an experimental plan, chooses simulation rehearsals, diagnoses threats to measurement validity, revises its execution and makes an evidence-grounded scientific recommendation. Test whether rehearsal improves scientifically valid conclusions compared with direct execution and additional reasoning without rehearsal, under explicit, comparable budgets.
 
-Use materials mechanical discovery as the flagship demonstration. Biology campaign rescue and semiconductor mapping demonstrate extension to other workflows. This is a proposed presentation priority, not removal of either campaign.
+Use a literature-grounded materials workflow as the flagship: compare energy-absorbing structures under a mass constraint, with genuine physical support/contact effects that can invalidate weighing and alter the recommendation. Transfer the same planning/rehearsal interface to a biology workflow with controls, sample provenance and resource constraints. Preserve modular workflow, layout, device, scientific-provider and agent interfaces so additional workflows remain possible. Existing semiconductor work remains reusable infrastructure.
+
+Include the intended extensions: measured GPU-parallel physical rehearsals, a Cosmos visual-diagnosis comparison against independent simulator evidence, and a verified Isaac Lab-Arena adapter. NVIDIA components should serve a measurable scientific or engineering purpose. Do not claim compatibility, throughput, discoveries or performance gains without evidence.
+
+Deliver executable code, reproducible experiments, raw traces, cost and validity metrics, dated milestones, and a compelling demonstration and research summary. Prioritize scientific contribution and meaningful agent behavior over adding equipment or visual polish.
+
+### Goal maintenance and current status
+
+User instruction, 2026-10-20: keep the goal aligned with the actual agreed research objective as scope evolves; routine alignment does not require another permission request.
+
+This objective supersedes the earlier instrument-library objective. Research work is **in progress**, not complete. The native goal tracker remains on the older `usageLimited` objective because its available API can change status but cannot edit the objective or replace an unfinished goal. Do not mark that goal complete merely to bypass this limitation. This document is the maintained project objective until the native tracker supports replacement.
+
+Current evidence: 60 exploratory real-LLM episodes, including 24 live Isaac contact-fixture episodes, and 99 passing software/evidence tests. No rehearsal advantage has been demonstrated; the small local model did not select the rehearsal tool. See [experiment status and remaining integrations](rehearsal-experiments.md). Remaining work includes stronger-agent evaluation, robot-operated diagnostics, full scientific conclusions, independent evaluation cases, biology transfer and the GPU/Cosmos/Arena extensions.
 
 ## Current foundation
 
@@ -34,7 +46,7 @@ Completion gate: another teammate can reproduce a contract case and physical run
 
 ## During the event
 
-Compare the deterministic reference policy, a basic tool-using LLM, and an LLM with explicit planning/verification/recovery. Add one ablation to identify the contribution of feedback or verification. Do not attribute automatic skill-level recovery to the LLM.
+The primary comparison is the same LLM with direct execution, additional reasoning without rehearsal, and simulation rehearsal. Keep a deterministic reference policy as an engineering control. Report actual inference and simulation costs alongside common budget caps. Do not attribute automatic skill-level recovery to the LLM. Rehearsal worlds must be separate from final evaluation cases.
 
 | Track | Deliverable |
 |---|---|
