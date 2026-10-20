@@ -74,6 +74,11 @@ curves in the existing scientific adapter remain separate from these fixtures.
 
 ## Required remaining work
 
+The maintained goal now specifies [acceptance gates for autonomous quality
+control, Cosmos diagnosis, Arena integration and observation-to-intervention
+episodes](hackathon-plan.md#ambitious-extensions-and-acceptance-gates).
+These are intended extensions; the experiments below do not qualify them.
+
 | Integration | Current state | Completion evidence required |
 |---|---|---|
 | Agent-selected rehearsal | Implemented for contact replay; available in mission contracts | A capable agent chooses useful rehearsals and revises execution without a prescribed recovery |

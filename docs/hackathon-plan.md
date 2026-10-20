@@ -12,6 +12,110 @@ Include the intended extensions: measured GPU-parallel physical rehearsals, a Co
 
 Deliver executable code, reproducible experiments, raw traces, cost and validity metrics, dated milestones, and a compelling demonstration and research summary. Prioritize scientific contribution and meaningful agent behavior over adding equipment or visual polish.
 
+## Ambitious extensions and acceptance gates
+
+Agreed 2026-10-20. These are additions/refinements to the research goal, not completed
+integrations. They share the same task definitions, observations, actions and
+evaluation records. Build the reliable materials loop first, then extend it.
+
+### 1. Autonomous quality-control evaluation — core extension
+
+Make the environment a reproducible testbed for an autonomous lab orchestrator:
+protocol → resource allocation → execution → measurement-quality decision →
+diagnostic/recovery → scientific conclusion. A device job completing must remain
+distinct from its measurement being trustworthy.
+
+Expose a common capability-based device/robot interface, sample and measurement
+provenance, observation timestamps and a bounded rehearsal API. The agent may
+accept, remeasure, request another observation or defer a conclusion. Quality
+decisions must cite observations actually available to it. Keep private physical
+truth and final scoring outside this interface.
+
+Acceptance: one literature-grounded materials campaign in which the agent owns
+the diagnostic decision, plus a biology transfer using controls and traceable
+samples. Report invalid measurements accepted, unnecessary interventions,
+scientifically valid conclusions and resource cost. This evaluates orchestration
+capabilities; it does not imply an integration with Thermo Fisher hardware.
+
+Basis: NVIDIA's [Thermo Fisher announcement](https://nvidianews.nvidia.com/_gallery/download_pdf/69650cc63d633240fd1f1096/)
+describes protocol generation, execution and real-time quality control, with DGX
+Spark in its proposed lab orchestration infrastructure. Our proposed contribution
+is independently reproducible evaluation before physical deployment. DGX Spark
+is not a hardware dependency or a validated target for our implementation.
+
+### 2. Visual diagnosis that changes an experiment — high-value extension
+
+Give a qualified Cosmos model timestamped simulated camera images/video and the
+same permitted instrument observations as the comparison vision model. Require
+a structured diagnosis, uncertainty/abstention and a proposed diagnostic action.
+The scientific agent decides whether and how to act on it.
+
+Use independent contact forces and device/sample state as evaluator truth.
+Include clear, faulty and occluded/ambiguous scenes; some failures cannot be
+diagnosed from an image alone. Asking for another view or a sensor measurement
+can be correct. Do not supply contact labels, private state or evaluator hints
+in prompts, overlays or filenames.
+
+Acceptance: compare instrument-only, instrument-plus-baseline-vision and
+instrument-plus-Cosmos conditions on the same held-out cases and declared
+budgets. Measure false reassurance, false alarms, abstention, diagnostic cost
+and the effect on final scientific validity. Keep this perception comparison
+separate from the primary three-way rehearsal experiment before combining them.
+Pin the actual available checkpoint, inference interface and hardware; qualify
+memory and latency before committing to a particular Cosmos variant.
+
+Basis: [Cosmos 3](https://research.nvidia.com/labs/cosmos-lab/cosmos3/) supports
+physical reasoning from images and video. This motivates testing the capability;
+it is not evidence of accuracy on laboratory measurement validity.
+
+### 3. Reusable scientific tasks in Isaac Lab-Arena — infrastructure extension
+
+Package the qualified balance-support diagnostic as the first task with scene,
+robot/actuator, objects, observations, reset distribution, termination and metrics
+defined separately. Add a second task only after the first works through the
+actual upstream API. Maintain a boundary between high-level scientific planning
+and low-level robot policies so either can be replaced independently.
+
+Acceptance: pin an upstream Arena version, run an integration test through its
+real evaluator, preserve our scientific metrics and demonstrate independent
+resets. Measure supported parallel counts (for example 1, 8 and 32 where feasible),
+wall time, memory, correctness and physics backend. Distinguish rendering,
+inference and physics costs; report unsupported configurations honestly.
+
+Basis: [Isaac Lab-Arena](https://developer.nvidia.com/isaac/lab-arena) provides
+modular task setup and GPU-parallel policy evaluation. Its page still describes
+agentic evaluation/root-cause analysis as forthcoming. Our adapter must target
+available APIs, not assume those future capabilities exist.
+
+### 4. Observation-to-intervention benchmark episodes — research artifact
+
+Export synchronized observation clips, public device logs, agent actions and
+measurement lineage, with independent evaluator labels in a separate partition.
+Build paired episodes: the same underlying fault evaluated with observation
+alone and with permission to request evidence and intervene. Pair initial
+conditions, not hidden final-state access. Split by underlying scene/fault
+configuration so frames from one episode cannot leak across train/test sets.
+
+Acceptance: determine whether an agent can progress from detecting a questionable
+state to an effective diagnostic and a valid conclusion. Retain unsuccessful
+interventions and ambiguous cases. Release original simulated data and metadata
+with explicit scope; do not claim membership in, compatibility with or results
+on another benchmark without actually establishing them.
+
+Basis: NVIDIA's [XR AI laboratory collaboration](https://developer.nvidia.com/xr/xr-ai)
+describes LabOS and LabSuperVision. These are relevant precedents for laboratory
+perception and assistance. Our intended distinction is experimentally consequential
+action and reproducible scientific-outcome scoring. No XR headset or LabOS
+integration is required for this extension.
+
+### Demonstration target
+
+An agent observes an apparently superior candidate, identifies uncertainty about
+the measurement, chooses a rehearsal or diagnostic, executes the physical check,
+and retains or revises its recommendation with evidence. This is a target to
+test, not a scripted success or promised finding. Preserve the initial answer,
+actual observations, action sequence, cost and final answer for review.
+
 ### Goal maintenance and current status
 
 User instruction, 2026-10-20: keep the goal aligned with the actual agreed research objective as scope evolves; routine alignment does not require another permission request.
