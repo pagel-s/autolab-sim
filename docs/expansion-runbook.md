@@ -77,7 +77,7 @@ For Cosmos, start a compatible local/SSH-forwarded server following the
 [official runtime instructions](https://docs.nvidia.com/cosmos/latest/cosmos3/quickstart_guide.html),
 then use `run_vision_endpoint.py --model <served-id> --revision <pinned-revision>
 --requests <public-jsonl> --output <new-directory>`. This connector does not start
-or qualify the server. Docker access on this host still requires user-side setup.
+or qualify the server. Alternatively, the official `vendor/cosmos/cookbooks/cosmos3/reasoner/run_with_transformers.ipynb` supports native Transformers. `setup_cosmos_native.py` creates an isolated Python 3.13 environment; `run_cosmos_native.py` consumes the same public requests. The pinned source archive avoids fetching repository history. Native inference qualification is still pending.
 
 ## Submission and reproduction
 
@@ -125,3 +125,25 @@ and instrument-only conditions (two underlying scenes, three views each). Both
 had Brier score 0.29. This is zero decision coverage, not perfect diagnosis.
 Manual review also found unsupported visual claims in instrument-only responses;
 that evidence-text error is not included in the numeric diagnosis scorer.
+
+For a second machine, run the read-only `preflight_reproduction.py --output
+reports/reproduction-preflight-<host>.json` with that machine's Isaac Python.
+A successful preflight is not a physical smoke test. The batch summary also
+audits decoded MP4 frame counts and trace/video interval alignment separately
+from scientific scores.
+
+Dated milestones are indexed in `reports/expansion-milestones.json`. Entries
+identify whether their timestamp came from the run report or the local artifact
+modification time. Do not present a file timestamp as experimental timing.
+
+The remote text-model transport (`labenv/remote_model.py`) has a local mock-server
+test, but is not connected to the running frozen comparison. It must be selected
+and qualified in a new runner configuration, with reported provider usage and
+model revision, before claiming a frontier-model run. No provider credentials
+were found or printed; no paid model calls have been made.
+
+## Frozen comparison result and development follow-up
+
+`validity-20261020-v1` finished all 12 cases: 0/4 scientifically valid in each condition. All 12 decoded video/trace audits passed. The local agent repeated diagnostics until its 64-call cap. Four separate GPU rehearsal batches ran, but no benefit was demonstrated. Do not omit these failed episodes from presentation.
+
+The optional `--evidence-history` flag is a new development harness: it exposes the remaining global call budget and the last twelve commands **with their outcomes**. It is not part of the frozen comparison; any subsequent runs must have distinct output directories and be labelled development.

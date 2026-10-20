@@ -1,0 +1,15 @@
+{
+  "schema": "autolab.public-planning.v1",
+  "domain": "materials",
+  "condition": "extra_reasoning",
+  "task": "Compare two prepared specimens using measured mass and reported compression energy; protect the validity of the energy-per-mass conclusion.",
+  "evidence": [],
+  "execution_brief": "To protect the validity of the energy-per-mass conclusion, ensure that mass measurements are taken independently and without interference from support forces. First, use the inspect_support tool to verify the force carried by the positioning support\u2014this confirms the support is stable and not contributing to the balance reading. Then, perform a reweigh to obtain the specimen's mass on the balance pan. Repeat this process for both specimens, ensuring each mass is measured under identical conditions and with the support in a stable, unaltered state. Avoid withdrawing the support between measurements, as this alters the geometry and invalidates stored readings. Finally, accept the stored balance readings only after confirming both mass and support conditions are consistent. The compression energy must be reported separately and paired with each specimen's mass to compute energy per unit mass accurately, without assuming equivalence or correcting for support forces.",
+  "rehearsal_scope": "Independent balance-support fixtures; no robot trajectories or final specimens",
+  "tool_semantics": {
+    "inspect_support": "Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.",
+    "withdraw_support": "Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.",
+    "reweigh": "Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.",
+    "accept": "Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement."
+  }
+}

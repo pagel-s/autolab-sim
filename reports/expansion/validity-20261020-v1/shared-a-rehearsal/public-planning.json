@@ -1,0 +1,185 @@
+{
+  "schema": "autolab.public-planning.v1",
+  "domain": "materials",
+  "condition": "rehearsal",
+  "task": "Compare two prepared specimens using measured mass and reported compression energy; protect the validity of the energy-per-mass conclusion.",
+  "evidence": [
+    {
+      "request": {
+        "action": "rehearse",
+        "plan": [
+          "inspect_support",
+          "reweigh",
+          "inspect_support",
+          "reweigh"
+        ]
+      },
+      "result": {
+        "evidence_mode": "live_gpu_contact_rehearsal",
+        "trials": [
+          {
+            "initial": {
+              "balance_reading_kg": 0.006771113723516464,
+              "measurement_current": true,
+              "tool_semantics": {
+                "inspect_support": "Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.",
+                "withdraw_support": "Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.",
+                "reweigh": "Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.",
+                "accept": "Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement."
+              }
+            },
+            "trace": [
+              {
+                "action": "inspect_support",
+                "observation": {
+                  "external_contact_force_N": 0.011824977584183216
+                }
+              },
+              {
+                "action": "reweigh",
+                "observation": {
+                  "balance_reading_kg": 0.006768397055566311
+                }
+              },
+              {
+                "action": "inspect_support",
+                "observation": {
+                  "external_contact_force_N": 0.01236123126000166
+                }
+              },
+              {
+                "action": "reweigh",
+                "observation": {
+                  "balance_reading_kg": 0.006768117193132639
+                }
+              }
+            ]
+          },
+          {
+            "initial": {
+              "balance_reading_kg": 0.008000001311302185,
+              "measurement_current": true,
+              "tool_semantics": {
+                "inspect_support": "Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.",
+                "withdraw_support": "Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.",
+                "reweigh": "Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.",
+                "accept": "Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement."
+              }
+            },
+            "trace": [
+              {
+                "action": "inspect_support",
+                "observation": {
+                  "external_contact_force_N": 0.0
+                }
+              },
+              {
+                "action": "reweigh",
+                "observation": {
+                  "balance_reading_kg": 0.008000001311302185
+                }
+              },
+              {
+                "action": "inspect_support",
+                "observation": {
+                  "external_contact_force_N": 0.0
+                }
+              },
+              {
+                "action": "reweigh",
+                "observation": {
+                  "balance_reading_kg": 0.008000001311302185
+                }
+              }
+            ]
+          },
+          {
+            "initial": {
+              "balance_reading_kg": 0.006587143987417221,
+              "measurement_current": true,
+              "tool_semantics": {
+                "inspect_support": "Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.",
+                "withdraw_support": "Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.",
+                "reweigh": "Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.",
+                "accept": "Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement."
+              }
+            },
+            "trace": [
+              {
+                "action": "inspect_support",
+                "observation": {
+                  "external_contact_force_N": 0.013946027494966984
+                }
+              },
+              {
+                "action": "reweigh",
+                "observation": {
+                  "balance_reading_kg": 0.006594520527869463
+                }
+              },
+              {
+                "action": "inspect_support",
+                "observation": {
+                  "external_contact_force_N": 0.013863969594240189
+                }
+              },
+              {
+                "action": "reweigh",
+                "observation": {
+                  "balance_reading_kg": 0.006586009170860052
+                }
+              }
+            ]
+          },
+          {
+            "initial": {
+              "balance_reading_kg": 0.008000001311302185,
+              "measurement_current": true,
+              "tool_semantics": {
+                "inspect_support": "Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.",
+                "withdraw_support": "Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.",
+                "reweigh": "Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.",
+                "accept": "Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement."
+              }
+            },
+            "trace": [
+              {
+                "action": "inspect_support",
+                "observation": {
+                  "external_contact_force_N": 0.0
+                }
+              },
+              {
+                "action": "reweigh",
+                "observation": {
+                  "balance_reading_kg": 0.008000001311302185
+                }
+              },
+              {
+                "action": "inspect_support",
+                "observation": {
+                  "external_contact_force_N": 0.0
+                }
+              },
+              {
+                "action": "reweigh",
+                "observation": {
+                  "balance_reading_kg": 0.008000001311302185
+                }
+              }
+            ]
+          }
+        ],
+        "remaining_batches": 1
+      }
+    }
+  ],
+  "execution_brief": "The energy-per-mass conclusion must be validated by ensuring consistent mass measurements across specimens while accounting for variations in support force. The rehearsed trials show that mass readings are stable when external support force is zero (e.g., specimen with 0.012 N support force shows minor drift), but exhibit small inconsistencies when support force is non-zero (e.g., 0.0118 N to 0.0139 N). To protect validity, the final acceptance should only occur after confirming that mass readings are stable and independent of external support forces. Recommend accepting only the specimen with zero external support force (e.g., the second and fourth specimens) as their mass readings remain constant across weighings, indicating minimal interference. For specimens with non-zero support forces, the mass readings vary slightly between weighings, suggesting potential interference. Thus, prioritize specimens with zero external contact force for energy-per-mass comparison to ensure validity.",
+  "rehearsal_scope": "Independent balance-support fixtures; no robot trajectories or final specimens",
+  "tool_semantics": {
+    "inspect_support": "Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.",
+    "withdraw_support": "Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.",
+    "reweigh": "Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.",
+    "accept": "Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement."
+  }
+}

@@ -23,3 +23,24 @@ axes[1].bar(names,[r['inference_seconds'] for r in summary],color=['#355C7D','#6
 fig.suptitle('Exploratory planning transfer — same source pair, four cases')
 fig.savefig(out/'comparison.png',dpi=180);fig.savefig(out/'comparison.svg')
 print(json.dumps(summary,indent=2))
+
+# Audit physical recordings independently of the agent's success score.
+import imageio_ffmpeg
+root=Path(__file__).resolve().parents[1]
+audit=[]
+for row in rows:
+    directory=root/row['run']
+    result=json.loads((directory/'results.json').read_text())
+    item=dict(run=row['run'],status='not_available')
+    try:
+        frames,seconds=imageio_ffmpeg.count_frames_and_secs(str(directory/'execution.mp4'))
+        declared=result['video']['frames']
+        if frames!=declared:raise ValueError('Decoded frame count does not match recorder')
+        trace=result['episodes'][0]['trace']
+        for before,after in zip(trace,trace[1:]):
+            if before['video_end_s']>after['video_start_s']+.000001:raise ValueError('Trace video intervals overlap')
+        if trace and trace[-1]['video_end_s']>seconds+.11:raise ValueError('Trace extends past video')
+        item.update(status='passed',decoded_frames=frames,duration_s=seconds)
+    except Exception as exc:item.update(status='failed',error=repr(exc))
+    audit.append(item)
+(out/'video-audit.json').write_text(json.dumps(audit,indent=2)+'\n')
