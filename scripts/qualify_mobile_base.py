@@ -4,10 +4,11 @@ Wheel joints apply velocity drives. Pose is read for a privileged waypoint
 controller; the chassis is never teleported during execution. Records actual
 pose, wheel commands and obstacle-contact force for the independent evaluator.
 """
-import json,math,sys,hashlib
+import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-out=ROOT/'reports/mobile-base';out.mkdir(exist_ok=True)
+parser=argparse.ArgumentParser();parser.add_argument('--payload',action='store_true');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+out=args.output;out.mkdir(parents=True,exist_ok=True)
 from isaacsim import SimulationApp
 app=SimulationApp({'headless':True,'width':960,'height':720})
 report=dict(status='running',control='privileged-pose waypoint controller, wheel velocity drives',
@@ -54,10 +55,14 @@ try:
         UsdPhysics.RigidBodyAPI.Apply(sphere.GetPrim());UsdPhysics.CollisionAPI.Apply(sphere.GetPrim());UsdPhysics.MassAPI.Apply(sphere.GetPrim()).CreateMassAttr(.1)
         UsdShade.MaterialBindingAPI.Apply(sphere.GetPrim()).Bind(UsdShade.Material(castermat.GetPrim()),materialPurpose='physics')
         joint=UsdPhysics.FixedJoint.Define(stage,f'/World/Mobile/casterJoint{i}');joint.CreateBody0Rel().SetTargets(['/World/Mobile/chassis']);joint.CreateBody1Rel().SetTargets([sphere.GetPath()]);joint.CreateLocalPos0Attr(Gf.Vec3f(x,0,-.14));joint.CreateLocalPos1Attr(Gf.Vec3f(0,0,0))
+    payload=None
+    if args.payload:
+        payload=world.scene.add(DynamicCuboid('/World/Payload',name='payload',position=np.array([0.,0.,.255]),scale=np.array([.06,.04,.02]),mass=.075,color=np.array([.8,.5,.05])))
     world.scene.add(FixedCuboid('/World/Bench',name='bench',position=np.array([1.,1.,.4]),scale=np.array([.6,.6,.8]),color=np.array([.7,.7,.65])))
     camera=world.scene.add(Camera('/World/Camera',position=np.array([3.,-4.,3.]),orientation=euler_angles_to_quat(np.array([0.,30.,130.]),degrees=True),resolution=(960,720),frequency=30))
     camera.set_focal_length(12.)
     views=[RigidContactView('/World/Mobile/'+name,filter_paths_expr=['/World/Bench'],max_contact_count=128) for name in ('chassis','left','right','caster0','caster1')]
+    if payload:views.append(RigidContactView('/World/Payload',filter_paths_expr=['/World/Bench'],max_contact_count=128))
     world.reset();camera.initialize()
     for view in views:view.initialize(world.physics_sim_view)
     from isaacsim.core.utils.viewports import set_camera_view
@@ -70,7 +75,7 @@ try:
     from labenv.episode_video import EpisodeVideo
     for _ in range(240):backend.tick()
     video=EpisodeVideo(backend,out/'execution.mp4');video.provenance_caption='Physical wheel drives | Privileged waypoint control | No sample-process data';video.label='Physical mobile base | wheel-driven navigation qualification'
-    peak=0.; reached=[]
+    peak=0.; reached=[];payload_peak_offset=0.
     for goal in ([1.,0.],[1.8,0.],[1.8,1.]):
         for step in range(9600):
             pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))
@@ -80,6 +85,10 @@ try:
             v=min(.30,dist)*max(0.,math.cos(error));w=max(-.8,min(.8,2*error))
             for d,speed in zip(drives,((v-w*.2)/.1,(v+w*.2)/.1)):d.GetTargetVelocityAttr().Set(float(speed*180/math.pi))
             backend.tick()
+            if payload:
+                payload_pos,_=payload.get_world_pose()
+                payload_peak_offset=max(payload_peak_offset,float(np.linalg.norm(payload_pos[:2]-pos[:2])))
+                if payload_peak_offset>.02 or payload_pos[2]<.24:raise RuntimeError('Payload support lost or drift exceeded 20 mm')
             contact=max(float(np.linalg.norm(view.get_contact_force_matrix(dt=1/240))) for view in views);peak=max(peak,contact)
             if step%120==0:report['trace'].append(dict(step=backend.physics_steps,goal=goal,position=pos.tolist(),yaw=yaw,linear_command_m_s=v,angular_command_rad_s=w,obstacle_contact_N=contact))
             if contact>1.:raise RuntimeError('Obstacle contact exceeded 1 N')
@@ -87,7 +96,7 @@ try:
         if not reached[-1]:raise RuntimeError('Waypoint timeout')
     for d in drives:d.GetTargetVelocityAttr().Set(0.)
     for _ in range(240):backend.tick()
-    report.update(status='passed',waypoints_reached=reached,peak_obstacle_contact_N=peak,physics_steps=backend.physics_steps)
+    report.update(status='passed',payload_transported=bool(payload),payload_peak_horizontal_offset_m=payload_peak_offset if payload else None,waypoints_reached=reached,peak_obstacle_contact_N=peak,physics_steps=backend.physics_steps)
 except Exception as exc:
     report.update(status='failed',error=repr(exc));raise
 finally:

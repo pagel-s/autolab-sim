@@ -88,3 +88,9 @@ failed or questionable measurement, agent response, final result, and the comple
 comparison including costs and failures. The one-page summary must distinguish
 physical contact, published outcomes and numerical-process models. A rehearsal
 advantage is an empirical result to test, not a promised feature.
+
+An optional mobile payload test is available with
+`qualify_mobile_base.py --payload --output reports/mobile-payload-<unique-name>`.
+It monitors a freely supported 75 g load during navigation; no fixed attachment
+or sample teleport is used during motion. The initial load is placed by scene
+reset, so passing this test does not qualify autonomous loading/unloading.

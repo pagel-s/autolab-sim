@@ -9,7 +9,7 @@ a.output.mkdir(parents=True,exist_ok=False)
 model=Qwen3VLForConditionalGeneration.from_pretrained(a.model_path,local_files_only=True,dtype=torch.float16).to('cuda').eval()
 processor=AutoProcessor.from_pretrained(a.model_path,local_files_only=True)
 requests=[json.loads(line) for line in a.requests.read_text().splitlines() if line.strip()]
-report=dict(status='running',modality=a.modality,model_path=str(Path(a.model_path).resolve()),calls=[],predictions=[],max_output_tokens=384,decoding='greedy',request_sha256=hashlib.sha256(a.requests.read_bytes()).hexdigest())
+report=dict(source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),torch_version=torch.__version__,status='running',modality=a.modality,model_path=str(Path(a.model_path).resolve()),calls=[],predictions=[],max_output_tokens=384,decoding='greedy',request_sha256=hashlib.sha256(a.requests.read_bytes()).hexdigest())
 try:
     for row in requests:
         prompt=row['prompt']
@@ -34,6 +34,9 @@ try:
         (a.output/'results.json').write_text(json.dumps(report,indent=2)+'\n')
         print(row['id'],text,flush=True)
     report['status']='completed' if len(report['predictions'])==len(requests) else 'completed_with_invalid_outputs'
+except Exception as exc:
+    report.update(status='failed',error=repr(exc))
+    raise
 finally:
     (a.output/'results.json').write_text(json.dumps(report,indent=2)+'\n')
     (a.output/'predictions.json').write_text(json.dumps(report['predictions'],indent=2)+'\n')

@@ -28,6 +28,9 @@ try:
             prediction['id']=row['id'];report['predictions'].append(prediction)
         except (ValueError,IndexError):record['parse_error']=True
     report['status']='completed'
+except Exception as exc:
+    report.update(status='failed',error=repr(exc))
+    raise
 finally:
     (a.output/'results.json').write_text(json.dumps(report,indent=2)+'\n')
     (a.output/'predictions.json').write_text(json.dumps(report['predictions'],indent=2)+'\n')
