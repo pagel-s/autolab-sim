@@ -145,3 +145,43 @@ were found or printed; no paid model calls have been made.
 `validity-20261020-v1` finished all 12 cases: 0/4 scientifically valid in each condition. All 12 decoded video/trace audits passed. The local agent repeated diagnostics until its 64-call cap. Four separate GPU rehearsal batches ran, but no benefit was demonstrated. Do not omit these failed episodes from presentation.
 
 The optional `--evidence-history` flag is a new development harness: it exposes the remaining global call budget and the last twelve commands **with their outcomes**. It is not part of the frozen comparison; any subsequent runs must have distinct output directories and be labelled development.
+
+## Qualified native NVIDIA integrations
+
+Cosmos3-Edge runs natively in `.venv-cosmos3` using the pinned Transformers source
+revision in `reports/cosmos-native-runtime.json`. Docker and a Hugging Face token
+were not required for this public checkpoint. Free-form reasoning exhausted the
+384-token budget; the direct mode also produced schema-invalid answers. Keep
+those attempts. `vision-choice-v1` is a separate, prospectively frozen three-class
+probe; Cosmos and Qwen both abstained on all six views in both modalities. Those
+views cover two physical scenes. Do not equate abstention with incorrectness when
+an image cannot establish load-bearing contact.
+
+Arena's native environment is `vendor/IsaacLab-Arena/.venv`. Setup uses its pinned
+lockfile and workspace CMake/Ninja; no system packages were changed. See
+`reports/arena-native-runtime.json`. The upstream 20-step smoke passed but completed
+no episode. Our balance task then passed at 4, 16 and 64 environments through the
+real Arena builder/reset/step/termination path. See `integrations/arena/README.md`
+for the tested interface and remaining scientific-agent integration gates.
+
+## Mobile development evidence
+
+`reports/mobile-arm-006/execution.mp4` is the visually checked wheel-driven arm
+transport/docking clip: 3.57 mm, 0.90 degrees, zero workstation contacts. It includes
+a small arm motion, not a specimen transfer. Pickup trials exposed unstable
+reaching on the original lightweight base. Failed attempts remain in the reports.
+The pickup extension tests physical finger contact, tray support, parking brakes
+and driven stabilizer feet. `--start-docked` is explicitly a reset-based manipulation
+debug mode; passing it would not establish a navigation-plus-transfer workflow.
+
+The larger base design is informed by [Clearpath's Ridgeback specifications](https://clearpathrobotics.com/ridgeback-indoor-robot-platform/)
+(135 kg, 960 × 793 mm footprint), while retaining an authored differential-drive
+mechanism and dimensions; it is not a Ridgeback model. [NIST's stability study](https://www.nist.gov/publications/mobile-manipulator-stability-measurements)
+provides context for treating arm/base load distribution as a real qualification
+problem. Neither source validates our dynamics parameters or controller.
+
+The larger local-agent experiment is being prepared with official Qwen3-14B,
+revision `40c069824f4251a91eefaf281ebe4c544efd3e18`. The NF4 endpoint script binds only
+localhost and retains actual token usage, revision and grammar assistance. It has
+not yet run or demonstrated an improvement; the existing 4B comparison remains
+unchanged. A local mock transport test is distinct from model/runtime qualification.

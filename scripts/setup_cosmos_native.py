@@ -1,8 +1,9 @@
 """Install the isolated official native Cosmos reasoner runtime; refuse to replace a venv."""
-import os,subprocess,json,re
+import os,subprocess,json,re,argparse
 from pathlib import Path
 root=Path(__file__).resolve().parents[1];env={**os.environ,'UV_CACHE_DIR':str(root/'.cache/uv-cosmos'),'UV_PYTHON_INSTALL_DIR':str(root/'.cache/python-cosmos'),'UV_LINK_MODE':'copy'}
-revision=subprocess.check_output(['git','ls-remote','https://github.com/huggingface/transformers.git','HEAD'],text=True).split()[0]
+parser=argparse.ArgumentParser();parser.add_argument('--transformers-revision',default='4321355eeae7934bba83fce43269345c5f17feda');args=parser.parse_args()
+revision=args.transformers_revision
 assert re.fullmatch('[0-9a-f]{40}',revision)
 venv=root/'.venv-cosmos3'
 if venv.exists():raise SystemExit('Existing Cosmos environment preserved; inspect it before reinstalling')
