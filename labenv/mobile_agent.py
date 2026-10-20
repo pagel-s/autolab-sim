@@ -13,20 +13,23 @@ from .run_events import publish_progress
 ROOT=Path(__file__).resolve().parents[1]
 
 class MobileAgent:
-    def __init__(self,endpoint,model,revision,output,video,observe,max_calls=16):
+    def __init__(self,endpoint,model,revision,output,video,observe,max_calls=16,scientific=False):
         self.model=RemoteTextModel(endpoint,model);self.output=Path(output).resolve()
         self.video=video;self.observe=observe;self.max_calls=max_calls
-        self.calls=[];self.trace=[];self.pending=None
+        self.calls=[];self.trace=[];self.pending=None;self.scientific=scientific
         self.report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat(),remote_model=model,remote_model_revision=revision,
           spec=dict(final_execution='live_isaac_mobile_agent',split='development_mobile_commands',domain='mobile_transport',constrained_choices=True,public_affordance_mask=True,affordance_scope='Transfer-stage mask; every published waypoint remains selectable during navigation',model_call_cap=max_calls),
           limitations=['Authored differential-drive cell and waypoint set, not general room navigation.','Odometry is exact simulator pose; transfer skills use privileged IK.','Agent chooses commands; mechanics, contact checks and scoring are independent.','Transport task only: no scientific measurement or discovery score.'],episodes=[])
         source=self.output/'source';source.mkdir(exist_ok=True)
         for path in (Path(__file__),ROOT/'labenv/remote_model.py'):(source/path.name).write_bytes(path.read_bytes())
+        if scientific:
+            self.report['spec']['domain']='mobile_elastic_assay'
+            self.report['limitations'][-1]='Contact weighing and an authored event-level axial elastic solver; no deformable robot contact or material discovery.'
         self.save()
 
     def save(self):
         self.report['episodes']=[dict(condition='llm_mobile_skills',fixture='mobile_manipulator',initial_state='origin_reset',calls=self.calls,trace=self.trace,
-          score=dict(operational_success=self.report['status']=='completed',scientifically_valid=None),video=str((self.output/'execution.mp4').relative_to(ROOT)))]
+          score=dict(operational_success=self.report['status']=='completed',scientifically_valid=self.report.get('qualification',{}).get('scientific_process',{}).get('scientifically_valid') if self.scientific else None),video=str((self.output/'execution.mp4').relative_to(ROOT)))]
         temp=self.output/'results.tmp';temp.write_text(json.dumps(self.report,indent=2)+'\n');temp.replace(self.output/'results.json')
 
     def choose(self,options):
@@ -36,7 +39,8 @@ class MobileAgent:
             choices=[*options,dict(action='inspect'),dict(action='stop')]
             observation=self.observe()
             messages=[dict(role='system',content=(
-              'Deliver the specimen from the workstation to its target tray. Choose one JSON object {"choice": i}. '
+              'Deliver the specimen from the workstation to its target tray. Choose one JSON object {"choice": i}. '+
+              ('After delivery, complete contact weighing, a valid small-strain elastic test and accept the result. Do not accept a rejected or out-of-domain assay. ' if self.scientific else '')+
               'You control waypoint navigation and physical transfer skills. Navigation turns toward the chosen point then drives toward it; it does not plan around obstacles. '
               'Docking includes support deployment and a small arm settling check. '
               'Use the public footprint, bench geometry and approach locations when choosing a safe route. Docking aligns yaw to zero. '

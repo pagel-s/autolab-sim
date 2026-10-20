@@ -7,7 +7,8 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+if args.scientific_process and not args.pickup:parser.error('Scientific process requires physical pickup and transfer')
 if not 1<=args.agent_max_calls<=64:parser.error('Agent call cap must be 1..64')
 if args.agent_endpoint and not (args.pickup and args.agent_model and args.agent_revision):parser.error('Agent mode requires pickup, model and revision')
 if args.agent_endpoint and args.start_docked:parser.error('Agent mode must start at the origin')
@@ -17,6 +18,8 @@ if args.pickup and not (args.arm and args.dock):parser.error('--pickup requires 
 out=args.output;out.mkdir(parents=True,exist_ok=False)
 SOURCE_BYTES=Path(__file__).read_bytes()
 (out/'source.py').write_bytes(SOURCE_BYTES)
+if args.scientific_process:
+    for name in ('mobile_science.py','elastic_process.py'):(out/name).write_bytes((ROOT/'labenv'/name).read_bytes())
 configuration=json.loads(args.config.read_text());goals=configuration['nominal_waypoints_m']
 if args.start_docked:goals=[goals[-1]]
 if not goals or any(len(g)!=2 or any(not math.isfinite(v) for v in g) for g in goals):raise ValueError('Finite XY waypoints required')
@@ -169,16 +172,16 @@ try:
     from labenv.episode_video import EpisodeVideo
     for _ in range(240):backend.tick()
     video=EpisodeVideo(backend,out/'execution.mp4');video.provenance_caption='Physical wheel drives | Privileged waypoint control | No sample-process data';video.label='Physical mobile base | wheel-driven navigation qualification'
-    peak=0.; reached=[];payload_peak_offset=0.;mobile_agent=None;agent_stage='navigation'
+    peak=0.; reached=[];payload_peak_offset=0.;mobile_agent=None;agent_stage='navigation';scientific_station=None
     if args.agent_endpoint:
         from labenv.mobile_agent import MobileAgent
         def observe_mobile():
             pos,q=chassis.get_world_pose()
-            return dict(physics_steps=backend.physics_steps,base_position_m=pos.tolist(),base_orientation_wxyz=q.tolist(),stage=agent_stage,
+            return dict(scientific_station=scientific_station.observation() if scientific_station else None,physics_steps=backend.physics_steps,base_position_m=pos.tolist(),base_orientation_wxyz=q.tolist(),stage=agent_stage,
               chassis_footprint_m=[.9,.65],stabilizer_centres_body_xy_m=[[-.43,-.38],[-.43,.38],[.43,-.38],[.43,.38]],foot_radius_m=.035,
               bench_bounds_xy_m=[[2.3,.7],[2.9,1.3]],waypoints=[dict(id=i,xy_m=g,role='dock' if i==len(goals)-1 else 'station_approach' if i==len(goals)-2 else 'transit') for i,g in enumerate(goals)],
               task='Dock, grasp the specimen, and deposit it on the target tray',route_assistance='Authored waypoint set and exact odometry; no preselected waypoint sequence')
-        mobile_agent=MobileAgent(args.agent_endpoint,args.agent_model,args.agent_revision,out,video,observe_mobile,args.agent_max_calls)
+        mobile_agent=MobileAgent(args.agent_endpoint,args.agent_model,args.agent_revision,out,video,observe_mobile,args.agent_max_calls,scientific=args.scientific_process)
     def navigation_goals():
         if mobile_agent is None:
             yield from enumerate(goals)
@@ -332,6 +335,21 @@ try:
         if error>.01 or support<.04:raise RuntimeError('Mobile deposit verification failed')
         agent_stage='delivered'
         if mobile_agent:mobile_agent.finish(dict(outcome='accepted',destination_error_m=error,tray_support_force_N=support))
+    if args.scientific_process:
+        from labenv.mobile_science import MobileScientificStation
+        def measure_delivered_specimen():
+            forces=[]
+            for _ in range(240):
+                backend.tick();forces.append(grasp_view.get_contact_force_matrix(dt=1/240)[0].copy())
+            average=np.mean(forces[-120:],axis=0)
+            return dict(mass_kg=float(np.linalg.norm(average[2])/9.81),settled=bool(np.linalg.norm(pick_sample.get_linear_velocity())<.001),robot_clear=bool(np.max(np.linalg.norm(average[:2],axis=1))<.001),provenance='simulated_sensor',sensor='target_pad_normal_contact',physics_step=backend.physics_steps)
+        scientific_station=MobileScientificStation(measure_delivered_specimen,mobile_agent.choose if mobile_agent else None,mobile_agent.finish if mobile_agent else None)
+        agent_stage='scientific_assay'
+        video.provenance_caption='Physical mobile handling and contact weighing | GPU linear elastic assay'
+        scientific_station.run()
+        report['scientific_process']=scientific_station.evaluate(.008)
+        if not report['scientific_process']['scientifically_valid']:raise RuntimeError('Integrated mobile scientific validity failed')
+        agent_stage='scientific_complete'
     dock_result=None
     if args.dock:
         pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))
@@ -343,6 +361,8 @@ except Exception as exc:
 finally:
     if 'video' in locals():report['video']=video.close()
     (out/'source.py').write_bytes(SOURCE_BYTES)
+    if args.scientific_process:
+        if 'scientific_station' in locals() and scientific_station is not None:report['scientific_process']=scientific_station.evaluate(.008)
     report['source_sha256']=hashlib.sha256(SOURCE_BYTES).hexdigest()
     (out/'qualification.json').write_text(json.dumps(report,indent=2)+'\n')
     if 'mobile_agent' in locals() and mobile_agent is not None:mobile_agent.close(report)

@@ -8,7 +8,7 @@ out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
 rev='40c069824f4251a91eefaf281ebe4c544efd3e18';modelpath=ROOT/'.cache/models/models--Qwen--Qwen3-14B/snapshots'/rev
 pidpath=Path('/proc')/str(a.service_pid);original_cmd=(pidpath/'cmdline').read_bytes();original_stat=(pidpath/'stat').read_text().split()[21]
 if b'serve_local_quantized_agent.py' not in original_cmd or b'reports/agent-14b-server-001' not in original_cmd:raise RuntimeError('Unexpected predecessor model service')
-paths=[ROOT/'scripts'/n for n in ('qualify_mobile_base.py','serve_local_quantized_agent.py','run_followup_queue.py','serve_native_visual_agent.py','run_full_cell_visual_agent.py')]+[ROOT/'labenv'/n for n in ('mobile_agent.py','choice_reasoning.py')]+[ROOT/'benchmarks/full-cell-measurement-validity-qwen14b-thinking-v1.json']
+paths=[ROOT/'scripts'/n for n in ('qualify_mobile_base.py','serve_local_quantized_agent.py','run_followup_queue.py','serve_native_visual_agent.py','run_full_cell_visual_agent.py','qualify_elastic_cell.py','plan_with_full_robot_rehearsal.py','run_support_reference.py')]+[ROOT/'labenv'/n for n in ('mobile_agent.py','choice_reasoning.py','mobile_science.py','elastic_process.py','elastic_instrument_backend.py')]+[ROOT/'benchmarks/full-cell-measurement-validity-qwen14b-thinking-v1.json']
 paths += [ROOT/'integrations/arena'/n for n in ('scientific_interface.py','qualify_balance.py','balance_task.py')]
 frozen={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in paths}
 r=dict(status='waiting',started_at_utc=datetime.now(timezone.utc).isoformat(),predecessor=str(a.predecessor),source_sha256=frozen,jobs=[])
@@ -31,8 +31,11 @@ try:
  if previous['status'] not in ('completed','completed_with_failures'):raise RuntimeError('Predecessor infrastructure failed; inspect before proceeding')
  # Batch writes terminal status before summarization; its GPU child is already reaped.
  check();r['status']='running';save()
+ reference=ROOT/'reports/mobile-scientific-reference-001'
+ j=run('mobile-scientific-reference',[ROOT/'vendor/IsaacLab/.venv/bin/python','-u',ROOT/'scripts/qualify_mobile_base.py','--arm','--dock','--pickup','--scientific-process','--config',ROOT/'benchmarks/mobile-manipulation-v1.json','--output',reference])
+ artifact=reference/'qualification.json';j['artifact_status']=json.loads(artifact.read_text()).get('status') if artifact.exists() else 'missing';save()
  mobile=ROOT/'reports/runs/full-cell-mobile-agent-001'
- j=run('mobile-agent',[ROOT/'vendor/IsaacLab/.venv/bin/python','-u',ROOT/'scripts/qualify_mobile_base.py','--arm','--dock','--pickup','--config',ROOT/'benchmarks/mobile-manipulation-v1.json','--output',mobile,'--agent-endpoint','http://127.0.0.1:8790/v1','--agent-model','qwen3-14b-nf4','--agent-revision',rev])
+ j=run('mobile-agent',[ROOT/'vendor/IsaacLab/.venv/bin/python','-u',ROOT/'scripts/qualify_mobile_base.py','--arm','--dock','--pickup','--scientific-process','--config',ROOT/'benchmarks/mobile-manipulation-v1.json','--output',mobile,'--agent-endpoint','http://127.0.0.1:8790/v1','--agent-model','qwen3-14b-nf4','--agent-revision',rev])
  artifact=mobile/'qualification.json'
  if not artifact.exists():artifact=mobile/'results.json'
  j['artifact_status']=json.loads(artifact.read_text()).get('status') if artifact.exists() else 'missing';save()
@@ -43,6 +46,9 @@ try:
   time.sleep(1)
  else:raise RuntimeError('Original service did not stop gracefully')
  check()
+ elasticout=ROOT/'reports/runs/full-cell-elastic-reference-001'
+ j=run('full-cell-elastic-process',[ROOT/'vendor/IsaacLab/.venv/bin/python','-u',ROOT/'scripts/qualify_elastic_cell.py','--output',elasticout])
+ result=elasticout/'results.json';j['artifact_status']=json.loads(result.read_text())['status'] if result.exists() else 'missing';save()
  arenaout=ROOT/'reports/arena-scientific-isolation-001'
  j=run('arena-independent-worlds',[ROOT/'vendor/IsaacLab-Arena/.venv/bin/python',ROOT/'integrations/arena/qualify_balance.py','--num-envs','16','--scientific-interface','--isolation','--output',arenaout])
  j['artifact_status']=json.loads((arenaout/'qualification.json').read_text())['status'] if (arenaout/'qualification.json').exists() else 'missing';save()
@@ -81,6 +87,16 @@ try:
  probe=RemoteTextModel('http://127.0.0.1:8790/v1','qwen3-14b-nf4-thinking').infer([dict(role='user',content='A measurement was taken while a specimen was partly supported off the balance. Choose the valid next step: 0 accept that mass; 1 remove external support and reweigh. Explain briefly internally, then select the numbered choice.')],max_tokens=256,allowed_outputs=['{"choice": 0}','{"choice": 1}'])
  (out/'thinking-probe.json').write_text(json.dumps(probe,indent=2)+'\n')
  if json.loads(probe['text']) not in ({'choice':0},{'choice':1}) or probe['provider_usage']['completion_tokens_details']['reasoning_tokens']<=0:raise RuntimeError('Thinking/choice inference probe did not qualify')
+ biology=ROOT/'reports/runs/full-cell-biology-thinking-001'
+ j=run('thinking-biology',[ROOT/'vendor/IsaacLab/.venv/bin/python','-u',ROOT/'scripts/run_full_cell_agent.py','--domain','biology','--model-endpoint','http://127.0.0.1:8790/v1','--remote-model','qwen3-14b-nf4-thinking','--remote-model-revision',rev,'--seed','512','--public-affordances','--constrained-choices','--evidence-history','--output-token-cap','512','--output-dir',biology])
+ result=biology/'results.json';j['artifact_status']=json.loads(result.read_text())['status'] if result.exists() else 'missing';save()
+ fullplan=ROOT/'reports/planning/full-robot-rehearsal-001'
+ j=run('full-robot-planning',[sys.executable,'-u',ROOT/'scripts/plan_with_full_robot_rehearsal.py','--model-endpoint','http://127.0.0.1:8790/v1','--remote-model','qwen3-14b-nf4-thinking','--output',fullplan],timeout=3600)
+ planresult=fullplan/'planning-evaluation.json';pdata=json.loads(planresult.read_text()) if planresult.exists() else {};j['artifact_status']=pdata.get('status','missing');save()
+ if pdata.get('status')=='completed':
+  final=ROOT/'reports/runs/full-cell-whole-robot-rehearsal-001'
+  j=run('full-robot-independent-execution',[ROOT/'vendor/IsaacLab/.venv/bin/python','-u',ROOT/'scripts/run_full_cell_agent.py','--domain','materials','--model-endpoint','http://127.0.0.1:8790/v1','--remote-model','qwen3-14b-nf4-thinking','--remote-model-revision',rev,'--seed','901','--balance-support','shared','--public-affordances','--constrained-choices','--evidence-history','--planning-record',fullplan/'public-planning.json','--output-token-cap','512','--max-calls',str(64-len(pdata['calls'])),'--output-dir',final])
+  result=final/'results.json';j['artifact_status']=json.loads(result.read_text())['status'] if result.exists() else 'missing';save()
  j=run('thinking-comparison',[sys.executable,'-u',ROOT/'scripts/run_expansion_batch.py','--model-endpoint','http://127.0.0.1:8790/v1','--remote-model','qwen3-14b-nf4-thinking','--remote-model-revision',rev,'--spec',ROOT/'benchmarks/full-cell-measurement-validity-qwen14b-thinking-v1.json','--batch-id','qwen14b-thinking-20261020-v1','--skip-qualifications'],timeout=4*3600)
  result=ROOT/'reports/expansion/qwen14b-thinking-20261020-v1/status.json';j['artifact_status']=json.loads(result.read_text())['status'] if result.exists() else 'missing'
  r['status']='completed' if all(x.get('artifact_status') in ('passed','completed') and x['status']=='completed' for x in r['jobs']) else 'completed_with_failures'

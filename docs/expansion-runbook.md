@@ -230,7 +230,7 @@ The separate frozen comparison is
 
 ## Current sequential follow-ups
 
-`reports/expansion/qwen14b-validity-20261020-v1/status.json` records the active non-thinking study. `reports/expansion/followup-queue-20261020-v2/status.json` waits for its terminal state, then executes a real mobile-agent episode, validates independent Arena worlds, runs native Cosmos against the actual full-cell environment with and without raw camera input, and finally qualifies bounded-thinking inference and runs its separately specified comparison. One Isaac application runs at a time. Infrastructure failures stop dependent work; agent and physical failures remain reported outcomes. The queue freezes its implementation and checks service process identity before a graceful model switch.
+`reports/expansion/qwen14b-validity-20261020-v1/status.json` records the active non-thinking study. `reports/expansion/followup-queue-20261020-v4/status.json` waits for its terminal state, then executes a real mobile-agent episode, validates independent Arena worlds, runs native Cosmos against the actual full-cell environment with and without raw camera input, and finally qualifies bounded-thinking inference and runs its separately specified comparison. One Isaac application runs at a time. Infrastructure failures stop dependent work; agent and physical failures remain reported outcomes. The queue freezes its implementation and checks service process identity before a graceful model switch.
 
 Do not edit frozen source while these studies run. The thinking study is an exploratory development follow-up, with explicitly different output-token limits; it is not a retrospective replacement for earlier results.
 
@@ -245,3 +245,39 @@ The mobile model chooses among all public waypoints, then stage-appropriate gras
 Run `python3 scripts/check_lab_readiness.py --strict` to inspect evidence-backed gates. It writes `reports/lab-readiness.json` and returns nonzero while required evidence is missing. A successful component does not silently satisfy a broader integration requirement. Full robot rehearsal, same-world mobile scientific handoff, numerical process/device coupling and external-host reproduction are explicitly open until measured.
 
 No presentation media work is queued. Raw physical run recordings remain diagnostic evidence. Tomorrow's figure concept is noted in `docs/expansion-status.md`, with no new figure-generation task.
+
+## Same-world and full-workflow stretch validations
+
+The current queue includes these new physical gates before the final model comparison:
+
+- `mobile-scientific-reference-001`: navigate from origin, dock, grasp and deposit, read mass from actual pad contact, invoke a bounded GPU elastic assay, and check the conclusion. The solver is an instrument-level event; it does not deform the rendered rigid specimen.
+- `full-cell-mobile-agent-001`: the same world with real LLM command selection. Independent physics and analytical scoring remain outside the model prompt.
+- `full-cell-elastic-reference-001`: fixed-arm workflow loads both specimens, recovers a biased weighing, invokes the GPU solver only behind verified instrument-loading gates, retrieves and archives results.
+- `arena-scientific-isolation-001`: selective interventions and resets in 16 worlds.
+- `full-cell-cosmos-{instrument,vision}-001`: native Cosmos chooses actions in the actual full cell. Vision sees raw camera pixels, without HUD or evaluator labels.
+- `full-robot-rehearsal-001`: the agent can select up to two plan recipes, each executed in independent clear/shared development worlds; a separate `full-cell-whole-robot-rehearsal-001` consumes the public findings. This is sequential whole-workflow rehearsal, not a parallel whole-lab throughput claim.
+
+These names are intended outputs, not claims of passing results. Inspect their actual status and `check_lab_readiness.py`. The queue retains failed physical outcomes and does not substitute a scripted result for a failed agent.
+
+## Tomorrow: one-command experiments
+
+The new launcher owns its model service, keeps each run in a new directory, checks for competing GPU jobs, and closes its own service afterwards. Command construction is checked; its own end-to-end launch still needs qualification after the active queue finishes.
+
+```bash
+# Preview exact commands without using the GPU
+python3 scripts/run_lab_experiment.py --scenario materials --thinking --rehearsal full_robot --dry-run
+
+# Full-cell materials experiment, with independent physical workflow rehearsal
+python3 scripts/run_lab_experiment.py --scenario materials --thinking --rehearsal full_robot
+
+# Biology interpretation and repeat-policy decisions
+python3 scripts/run_lab_experiment.py --scenario biology --thinking
+
+# Same-world mobile delivery, contact weighing and numerical assay
+python3 scripts/run_lab_experiment.py --scenario mobile
+
+# Native Cosmos actions using raw camera observations in the full cell
+python3 scripts/run_lab_experiment.py --scenario materials --cosmos
+```
+
+Run one at a time. The launcher refuses to compete with the validation queue. The console at http://127.0.0.1:8785/?view=live observes the active run. Each launch records its exact model revision, commands, logs and scores in `reports/launches/<run-id>/manifest.json`; raw run artifacts appear under `reports/runs/<run-id>/`. Scientific failure is a possible benchmark result, never silently turned into a successful experiment.

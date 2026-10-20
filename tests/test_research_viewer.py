@@ -4,7 +4,9 @@ import unittest
 from http.server import HTTPServer
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
-from labenv.research_viewer import Console, handler_for
+from labenv.research_viewer import Console
+# Exercise the same compatibility handler used by scripts/serve_research.py.
+from labenv.research_catalog import handler_for
 
 
 class ResearchViewerTests(unittest.TestCase):

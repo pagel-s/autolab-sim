@@ -22,12 +22,11 @@ for modality in ('instrument','vision'):
  artifact('cosmos_full_cell_'+modality,'reports/runs/full-cell-cosmos-'+modality+'-001/results.json',lambda d:d['status']=='completed' and len(d['episodes'][0]['calls'])>0,'Native model actually operates full lab; scientific score must be reported separately')
 artifact('parallel_arms','reports/parallel-arms-16/qualification.json',lambda d:d['status']=='passed','16 independent joint trajectories; does not qualify sample manipulation or whole-lab rehearsal')
 artifact('elastic_numerical_verification','reports/elastic-process/qualification.json',lambda d:d['status']=='passed','Analytic and mesh-convergence verification; no nonlinear or experimental validation')
-for name,scope in [
- ('whole_robot_rehearsal','Sample handling and scientific workflow trajectories in independent rehearsal labs, not merely parallel joints'),
- ('mobile_scientific_handoff','Mobile delivery and the scientific instrument workflow in the same physical scene; no reset/teleport bridge'),
- ('numerical_process_device_coupling','Qualified elastic provider invoked by an actual loaded instrument job with sample identity and provenance'),
- ('external_reproduction','Actual execution on a second compatible machine')]:
- checks.append(dict(name=name,status='pending',scope=scope))
+artifact('whole_robot_rehearsal','reports/planning/full-robot-rehearsal-001/planning-evaluation.json',lambda d:d['status']=='completed' and d.get('full_robot_rollouts',0)>0 and all(t['returncode']==0 for t in d['trials']),'Agent-selected full physical workflow rollouts in independent worlds; sequential, not parallel whole laboratories')
+artifact('whole_robot_rehearsal_final_execution','reports/runs/full-cell-whole-robot-rehearsal-001/results.json',lambda d:d['status']=='completed' and len(d['episodes'][0]['calls'])>0,'Separate full-lab execution consumes only public rehearsal evidence; scientific outcome is not assumed successful')
+artifact('mobile_scientific_handoff','reports/mobile-scientific-reference-001/qualification.json',lambda d:d['status']=='passed' and d['scientific_process']['scientifically_valid'],'Mobile delivery, contact weighing and an event-level elastic assay in the same physical scene; no reset/teleport handoff')
+artifact('numerical_process_device_coupling','reports/runs/full-cell-elastic-reference-001/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['scientifically_valid'] and len(d.get('process_events',[]))==2,'Numerical elastic provider invoked by two physically loaded instrument jobs; authored parameters, no deformable contact model')
+checks.append(dict(name='external_reproduction',status='pending',scope='Actual execution on a second compatible machine; local replay does not satisfy this gate'))
 r=dict(checked_at_utc=datetime.now(timezone.utc).isoformat(),status='ready' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,definition='Readiness is evidence per gate, not an assertion that every scientific agent succeeds. No figures or presentation media are generated.')
 a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')
 for c in checks:print(c['status'].upper(),c['name'])

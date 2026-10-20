@@ -25,7 +25,7 @@ API cannot edit that objective. Do not mark it complete to bypass that limit.
 
 Presentation video and figure production are deferred. Existing drafts are historical working artifacts; do not spend further validation time polishing them. Preserve raw simulator evidence needed to inspect experiments.
 
-Acceptance target: reproducible development and experimental commands, all stretch features tested, and an end-to-end full-lab integration run. Component checks alone do not qualify an integrated stretch feature. Explicitly retain open integration gates for mobile manipulation plus scientific measurement, full-robot rehearsal, active perception, per-world Arena agents, and coupling the numerical process provider to laboratory actions.
+Acceptance target: reproducible development and experimental commands, all stretch features tested, and an end-to-end full-lab integration run. Component checks alone do not qualify an integrated stretch feature. Explicitly retain open integration gates for mobile manipulation plus scientific measurement, full-robot rehearsal, active perception, per-world Arena agents, and coupling the numerical process provider to laboratory actions. Implementations for same-world mobile science, full-cell process coupling and full-workflow robot rehearsal are now in queue v4; they remain pending until runtime evidence passes.
 
 Figure concept for tomorrow (record only; do not build now): many parallel laboratory visualizations with slightly different configurations and experimental setups, accompanied by result panels. Aim for a visually striking comparison grounded in actual recorded configurations and outcomes.
 

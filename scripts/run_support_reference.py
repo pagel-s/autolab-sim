@@ -5,19 +5,19 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from labenv import LabEnvironment,load_scenario
 from labenv.balance_diagnostic_backend import BalanceDiagnosticBackend
 from labenv.run_events import publish_progress
-p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--seed',type=int,default=701);p.add_argument('--support',choices=['clear','shared'],default='shared');p.add_argument('--diagnose-support',choices=['yes','no'],default='yes');args=p.parse_args()
 out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
 (out/'source').mkdir()
 for path in [Path(__file__),ROOT/'labenv/balance_diagnostic_backend.py',ROOT/'labenv/isaac_backend.py',ROOT/'labenv/environment.py']:
     (out/'source'/path.name).write_bytes(path.read_bytes())
 config=load_scenario(ROOT/'configs/materials.multi.environment.json')
-backend=BalanceDiagnosticBackend(shared_support=True,render_dir=out);video=None;trace=[];values={}
-report=dict(status='running',spec=dict(final_execution='live_isaac_reference_policy',split='engineering_positive_control'),episodes=[],limitations=['Deterministic diagnostic policy, not LLM behavior','Published energy replay; no fracture model'])
+backend=BalanceDiagnosticBackend(shared_support=args.support=='shared',render_dir=out);video=None;trace=[];values={}
+report=dict(status='running',spec=dict(final_execution='live_isaac_reference_policy',split='engineering_positive_control'),episodes=[],rehearsal_recipe=dict(diagnose_support=args.diagnose_support,seed=args.seed,support=args.support),limitations=['Deterministic diagnostic policy, not LLM behavior','Published energy replay; no fracture model'])
 def save():
     temporary=out/'results.tmp';temporary.write_text(json.dumps(report,indent=2)+'\n');temporary.replace(out/'results.json')
 save()
 try:
-    env=LabEnvironment(config,backend);env.reset(seed=701)
+    env=LabEnvironment(config,backend);env.reset(seed=args.seed)
     from labenv.episode_video import EpisodeVideo
     video=EpisodeVideo(backend,out/'execution.mp4')
     def act(command,invoke=None):
@@ -48,7 +48,7 @@ try:
                 act(dict(action='pick',sample=h));act(dict(action='place',sample=h,destination=device))
                 jid=act(dict(action='start_job',sample=h,step=step['id'],device=device))['job_id']
                 act(dict(action='await_job',job=jid));measurement=act(dict(action='read_result',job=jid))['result'];values[h].update(measurement)
-                if step['capability']=='weigh':
+                if step['capability']=='weigh' and args.diagnose_support=='yes':
                     contact=act(dict(action='inspect_support',sample=h),lambda:backend.inspect_support(sid))
                     if contact['external_contact_force_N']>.001:
                         act(dict(action='withdraw_support'),backend.withdraw_support)
