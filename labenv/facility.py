@@ -147,6 +147,8 @@ def validate_facility(c):
                 raise ValueError('missing device capability')
             if step['provider'] not in ('process_event', 'bear_mass', 'bear_compression', 'cell_free_controls'):
                 raise ValueError('unsupported scientific provider')
+            if 'inspection_tolerance_mm' in step and not number(step['inspection_tolerance_mm'], True):
+                raise ValueError('invalid inspection tolerance')
             lock = step.get('handling_locked_until')
             if lock and (lock not in ids or ids.index(lock) <= ids.index(step['id'])):
                 raise ValueError('handling lock needs a later workflow step')
@@ -167,6 +169,10 @@ def validate_facility(c):
     samples = c['samples']
     if not samples or len({s['id'] for s in samples}) != len(samples):
         raise ValueError('duplicate/empty samples')
+    for sample in samples:
+        fixture = sample.get('inspection_fixture', {})
+        if not isinstance(fixture, dict) or not number(fixture.get('residual_mm', 0)) or type(fixture.get('recoverable', True)) is not bool:
+            raise ValueError('invalid inspection fixture')
     occupied = set()
     for s in samples:
         station = stations.get(s['station'])
@@ -203,6 +209,7 @@ class ContractMobileBackend:
     def reset(self, config):
         self.config = config
         self.failed_docks = set()
+        self.release_retries = set()
 
     def navigate(self, path):
         return {'accepted': True, 'path': path, 'evidence_mode': self.evidence_mode}
@@ -222,6 +229,19 @@ class ContractMobileBackend:
         return {'accepted': True, 'evidence_mode': self.evidence_mode}
 
     def access(self, station, mode):
+        return {'accepted': True, 'evidence_mode': self.evidence_mode}
+
+    def inspect_geometry(self, sample):
+        spec = next(s for s in self.config['samples'] if s['id'] == sample)
+        fixture = spec.get('inspection_fixture', {})
+        residual = fixture.get('residual_mm', 0.)
+        if sample in self.release_retries and fixture.get('recoverable', True):
+            residual = 0.
+        return dict(residual_mm=residual, evidence_mode=self.evidence_mode,
+                    measurement_kind='declared_geometry_fixture_not_camera')
+
+    def retry_release(self, sample):
+        self.release_retries.add(sample)
         return {'accepted': True, 'evidence_mode': self.evidence_mode}
 
 
@@ -255,6 +275,7 @@ class Facility:
         'wait': {'seconds'}, 'read': {'job'},
         'read_page': {'handle', 'field', 'offset', 'limit'},
         'archive': {'sample', 'step'},
+        'retry_release': {'sample'},
         'stow': set(), 'unstow': set(), 'access': {'station', 'mode'},
     }
 
@@ -276,7 +297,7 @@ class Facility:
         self.backend.reset(self.c)
         self.samples = {s['id']: dict(station=s['station'], slot=s['slot'],
                         carrier=s['carrier'], carrier_id=s['id']+'-carrier',
-                        completed=[], identified=False, handling_lock=None, state={}) for s in self.c['samples']}
+                        completed=[], identified=False, handling_lock=None, state={}, inspection=None, release_retries=0) for s in self.c['samples']}
         self.jobs, self.trace = {}, []
         self.retained_carriers = {}
         self.resources = deepcopy(self.c.get('resources', {}))
@@ -325,6 +346,14 @@ class Facility:
                 sample, step = self.samples[job['sample']], self.steps[job['step']]
                 sample['completed'].append(job['step'])
                 sample['state'].update(step.get('state_updates', {}))
+                if 'inspection_tolerance_mm' in step:
+                    measurement = self.backend.inspect_geometry(job['sample'])
+                    if not number(measurement.get('residual_mm')):
+                        raise ValueError('invalid inspection measurement')
+                    sample['inspection'] = deepcopy(measurement)
+                    sample['state']['inspection_valid'] = measurement['residual_mm'] <= step['inspection_tolerance_mm']
+                    job['inspection'] = deepcopy(measurement)
+
                 if sample['handling_lock'] == step['id']:
                     sample['handling_lock'] = None
                 if step.get('handling_locked_until'):
@@ -353,7 +382,7 @@ class Facility:
         raise Rejected('no route')
 
     def step(self, action):
-        if self.terminal_error or self.success or self.actions >= self.c['max_actions']:
+        if self.terminal_error or (self.success and (not isinstance(action, dict) or action.get('action') not in ('read', 'read_page'))) or self.actions >= self.c['max_actions']:
             return self.observe(), dict(accepted=False, reason='episode finished')
         self.actions += 1
         try:
@@ -456,7 +485,20 @@ class Facility:
             self.samples[self.held].update(station=station, slot=a['slot'])
             self.held = None
             self._advance(4.)
+        elif kind == 'retry_release':
+            self._require(sample['station'] == self.docked and self.docked is not None, 'dock at sample first')
+            self._require('detach' in self.c['catalog'][stations[self.docked]['device']]['capabilities'], 'release station required')
+            self._require(sample['state'].get('inspection_valid') is False, 'failed inspection required')
+            self._require(sample['release_retries'] < 1, 'release retry budget exhausted')
+            self._require(not any(j['sample'] == sid and j['state'] == 'running' for j in self.jobs.values()), 'sample processing')
+            self._require(self.backend.retry_release(sid)['accepted'], 'release retry rejected')
+            sample['release_retries'] += 1
+            sample['completed'] = [x for x in sample['completed'] if 'inspection_tolerance_mm' not in self.steps[x]]
+            # A commanded retry is not evidence of successful release. Reinspection is mandatory.
+            sample['state']['inspection_valid'] = False
+            self._advance(10.)
         elif kind in ('start', 'archive'):
+
             step = self.steps.get(a['step'])
             self._require(step is not None, 'unknown step')
             self._require(step['id'] not in sample['completed'], 'step already complete')

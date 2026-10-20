@@ -82,10 +82,10 @@ def main():
             dict(id='condition', kind='process', capability='condition', requires=['cool'], duration_s=40, provider='process_event'),
             dict(id='detach', kind='process', capability='detach', requires=['condition'], duration_s=10,
                  provider='process_event', input_carrier='build_plate', output_carrier='specimen_carrier', retain_input_carrier=True),
-            dict(id='inspection', kind='process', capability='inspect_geometry', requires=['detach'], duration_s=5, provider='process_event'),
+            dict(id='inspection', kind='process', capability='inspect_geometry', requires=['detach'], inspection_tolerance_mm=.5, duration_s=5, provider='process_event'),
             dict(id='verify', kind='identify', requires=['inspection'], station_capability='weigh'),
-            dict(id='weigh', kind='process', capability='weigh', requires=['verify'], duration_s=5, provider='bear_mass'),
-            dict(id='compress', kind='process', capability='compress', requires=['weigh'], duration_s=30, provider='bear_compression'),
+            dict(id='weigh', kind='process', capability='weigh', requires=['verify'], required_state={'inspection_valid': True}, duration_s=5, provider='bear_mass'),
+            dict(id='compress', kind='process', capability='compress', requires=['weigh'], required_state={'inspection_valid': True}, duration_s=30, provider='bear_compression'),
             dict(id='archive', kind='archive', requires=['compress'], destination_role='archive'),
         ]))
     biology = layout([

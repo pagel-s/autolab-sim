@@ -48,3 +48,15 @@ This section concerns the separate modular room runtime, not the qualified small
 - [ ] Qualify room-scale mobile manipulation and connect scientific scoring and LLM policies.
 
 See [current facility scope, references and evidence](modular-facility.md). The added preparation jobs do not turn fixed published endpoints into a biochemical simulator. Freeze major equipment additions until these end-to-end gates pass.
+
+## Protocol and experimental-validity benchmark extension
+
+- [x] Four task levels across biology/materials, with development/evaluation variants and a shared public action boundary.
+- [x] Plan validation for dependencies, bindings, time units, controls, replicate counts and volume budgets.
+- [x] A failed declared inspection blocks measurement; bounded retry requires fresh inspection.
+- [x] Separate scientific interpretation using retrieved published measurements; no evaluator score feedback before final submission.
+- [x] Fixed/adaptive deterministic baselines and executable 32-run matrix.
+- [ ] Unrestricted literature-to-protocol compilation, physically executed well-level preparation, image-derived defect detection and new independent experiments.
+- [ ] Comparative LLM and stronger classical-planner results.
+
+See [scope and reproduction](protocol-missions.md). These additions do not certify full room-scale physics or invent a yield model.

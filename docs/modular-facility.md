@@ -155,7 +155,7 @@ OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/run_guard_qual
 
 `reports/guard-qualification/acceptance.json` records five checks: closed, open, obstructed closing, reopening and recovered closing. The 790 mm opening command produced approximately 787.6 mm travel. A deliberately injected obstacle left 230.0 mm residual opening, so the ≤5 mm closed-position gate rejected closure. After clearing the obstacle, the shield closed successfully. This proves the isolated driven-joint/obstruction gate, not protective performance against fragments or certification of an interlock.
 
-The preparation extension passes 75 software tests and both operational workflows. See `reports/facilities/acceptance.json` for current action counts and configuration hashes. These action counts include explicit tray stowing/retrieval and the materials docking retry.
+The protocol-mission extension passes 88 software tests and both operational workflows. See `reports/facilities/acceptance.json` for current action counts and configuration hashes. These action counts include explicit tray stowing/retrieval and the materials docking retry.
 
 ## Preparation and recovery extension
 
@@ -163,7 +163,7 @@ The biology sequence is `identify → dispense → seal → incubate → unseal 
 
 Each dispensing job consumes one configured tip-set unit, one reagent-aliquot unit and one tip-waste-capacity unit. Sealing consumes one seal; peeling consumes one seal-waste-capacity unit. Each resource starts at four units for the two-plate demonstration. All quantities are **abstract benchmark units**, not validated well-level recipes or microlitre volumes. Reservation occurs atomically at job start; failed admission consumes nothing. Public observations expose remaining stock. Episode reset restores stock. In-episode physical replenishment is not implemented.
 
-Materials inspection is a timed process checkpoint with a camera fixture, **not a vision classifier or geometric defect solver**. Its current result reports process completion only and must not be interpreted as a quality-pass measurement. A camera-based or geometry-derived provider and rejection policy remain acceptance gates. Quarantine stations accept compatible carriers through ordinary placement actions, preserve custody and finite occupancy, and cannot satisfy the successful archive step. Quarantine does not automatically mark an episode successful or manufacture a replacement sample. The reference scheduler follows the nominal workflow; it does not implement defect recovery.
+Materials inspection now acquires a declared residual-material observation from the contract backend. A 0.5 mm tolerance gates weighing and compression; one release retry requires reinspection. This is **not camera-based defect detection or calibrated geometry physics**. See [protocol missions](protocol-missions.md) for the fault fixtures, information boundary and tests. Quarantine stations accept compatible carriers through ordinary placement actions, preserve custody and finite occupancy, and cannot satisfy the successful archive step. Quarantine does not automatically mark an episode successful or manufacture a replacement sample. The adaptive reference scheduler can retry incomplete release once and reinspect. It does not implement quarantine/replacement recovery.
 
 The supply rack is a storage geometry prototype. Biology's consumable positions are on the pipetting deck. Liquid-handler and seal-station USD files are newly built physics-oriented proxies, **not conversions of the detailed browser-gallery pipetting robot**. Gantry motion, aspiration/dispensing accuracy, tip pickup/ejection, film mechanics and internal transfer between sealing/peeling modules are not qualified. Published biological endpoints remain fixed replay: changing preparation contracts does not predict a new yield.
 
@@ -186,3 +186,7 @@ The additional stations, dimensions and scheduling durations are our engineering
 5. Attach existing campaign scientific scoring and an LLM connector, then compare policies on fixed cases.
 
 Until these pass, keep the original small-cell physical campaigns as the embodied evidence baseline.
+
+## Protocol mission interface
+
+The [four-level protocol benchmark](protocol-missions.md) adds plan validation, bound instrument choices, experimental-design checks, causal inspection gates, final scientific submissions and a separate loopback agent interface. Scientific scores are available in the mission wrapper; the standalone facility report still scores workflow completion only.

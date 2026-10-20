@@ -82,3 +82,5 @@ Both domains use structured device observations and privileged internal robot sk
 Latest evidence: [physical policy results](reports/model-evaluation/README.md), [biology and evaluation guide](docs/biology-and-agent-evaluation.md), and [24 software tests](reports/biology-agent-tests.txt).
 
 The current [modular facilities](docs/modular-facility.md) include biology preparation and seal-state contracts, finite consumables/waste capacity, materials inspection staging, and separate quarantine locations. New USD devices are operational prototypes; liquid handling, defect detection and room-scale mobile manipulation remain unqualified physically.
+
+The [protocol-mission benchmark](docs/protocol-missions.md) now separates protocol compilation, room operation, failure adaptation and scientific interpretation. Run `python3 scripts/run_protocol_benchmark.py` for the deterministic comparison, or `python3 scripts/serve_protocol_benchmark.py` for the external-agent boundary. These are contract-level benchmarks; no LLM or full mobile-physics result is implied.

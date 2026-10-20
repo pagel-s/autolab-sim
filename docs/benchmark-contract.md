@@ -68,3 +68,7 @@ The store has no backend, file or source-provider access. Unknown handles and fi
 Loss of probe contact invalidates both acquisitions and requires a new approach. A new contact attempt or dark acquisition also invalidates the prior illuminated acquisition. Backend exceptions terminate the probe campaign; detailed errors are evaluator-only, and the public response reports a terminal backend failure.
 
 The contract matrix moves prior case reports aside before execution, requires a newly written report, and times out each contract subprocess after 300 seconds. Missing reports cannot inherit earlier success. The aggregate matrix starts in a non-passing running state and records failure on an exception. Previous reports are restored when no replacement was produced, for historical inspection only; the aggregate run remains failed. Run matrices sequentially against a given report directory.
+
+## Separate facility protocol-mission ladder
+
+[Protocol missions](protocol-missions.md) add execution, controlled-language compilation, operational adaptation and experimental interpretation to the two room configurations. These have their own public interface and deterministic baseline matrix. They do not replace or extend the physical-evidence claims of the three original campaigns. Level four presently scores interpretation/repeat requests, not execution of new independent experiments.

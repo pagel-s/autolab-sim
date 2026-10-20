@@ -1598,11 +1598,11 @@
     }
   ],
   "status": "passed",
-  "configuration_sha256": "3cc28935f0d214e836fa43ea7567e55892262d01f6cb66cf60dec3e6901a5210",
-  "recorded_at_utc": "2026-10-20T13:12:46.406235+00:00",
+  "configuration_sha256": "5c9fa7725955f20ed8568c29f41b88936c28aea353d4749fc8170f658b1088f1",
+  "recorded_at_utc": "2026-10-20T13:52:29.820047+00:00",
   "code_sha256": {
-    "labenv/facility.py": "5bb99db22a27b41a3e7b42d4b4a1a60ee392ff1eec483a95994eb7862a1985a3",
-    "scripts/run_facility.py": "93f7e966923877fc8a1fe33568624a10f1121791a67d2d3985ee76a58d15f9c7",
+    "labenv/facility.py": "3cebd3b409ab813f0c06c9f292717e9364bc77d62a736698164cccdc38b16289",
+    "scripts/run_facility.py": "ebb23f7f44563297b02ff779f7efbca72802e3b7dd69548bfa10f1b2484e2fd9",
     "labenv/measurement_tools.py": "b7d159f075af7f3c39211e2e0fdca9c947dae6bf0d1719ab527bf2b1fefc1528"
   },
   "configuration": {
@@ -1993,6 +1993,7 @@
           "requires": [
             "detach"
           ],
+          "inspection_tolerance_mm": 0.5,
           "duration_s": 5,
           "provider": "process_event"
         },
@@ -2011,6 +2012,9 @@
           "requires": [
             "verify"
           ],
+          "required_state": {
+            "inspection_valid": true
+          },
           "duration_s": 5,
           "provider": "bear_mass"
         },
@@ -2021,6 +2025,9 @@
           "requires": [
             "weigh"
           ],
+          "required_state": {
+            "inspection_valid": true
+          },
           "duration_s": 30,
           "provider": "bear_compression"
         },

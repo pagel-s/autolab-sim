@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from labenv.facility import Facility, load_facility
 
 
-def run_reference(env):
+def run_reference(env, recover=True, bindings=None):
     def act(action, **kwargs):
         obs, feedback = env.step(dict(action=action, **kwargs))
         if not feedback['accepted']:
@@ -59,6 +59,15 @@ def run_reference(env):
         for sid, sample in obs['samples'].items():
             if any(j['sample'] == sid and j['state'] == 'running' for j in obs['jobs'].values()):
                 continue
+            if sample['state'].get('inspection_valid') is False:
+                inspection = next(s for s in obs['workflow']['steps'] if 'inspection_tolerance_mm' in s)
+                if inspection['id'] in sample['completed']:
+                    if not recover:
+                        raise RuntimeError('baseline has no inspection recovery policy')
+                    dock(sample['station'])
+                    act('retry_release', sample=sid)
+                    progressed = True
+                    break
             step = next((s for s in obs['workflow']['steps'] if s['id'] not in sample['completed']
                          and set(s['requires']) <= set(sample['completed'])), None)
             if step is None:
@@ -74,6 +83,8 @@ def run_reference(env):
                 eligible = capability in status['capabilities'] if capability else status['role'] == step['destination_role']
                 duration = step.get('duration_s', 0)
                 crosses_outage = any(obs['elapsed_s'] < b and obs['elapsed_s']+duration > a for a, b in status['downtime_s'])
+                if bindings is not None and station not in bindings.get(step['id'], [station]):
+                    continue
                 if not eligible or sample['carrier'] not in status['accepts'] or status['busy'] or status['unavailable'] or crosses_outage:
                     continue
                 slot = next((slot for slot in status['slots'] if status['occupancy'].get(slot) in (None, sid)), None)

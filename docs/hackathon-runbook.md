@@ -165,3 +165,9 @@ The enlarged rooms now have eight benches each. Biology runs dispensing → seal
 Rebuild configuration with `python3 scripts/configure_facilities.py`, rebuild both USD rooms using the commands in the facility guide, then run both `scripts/run_facility.py` configurations and the full test suite. Rendering requires the Isaac environment; contract runs do not. Inspect fresh report hashes rather than assuming old physical acceptance covers new stations.
 
 Do not present preparation jobs as liquid physics, inspection completion as a defect verdict, or recorded biology yields as predictions from arbitrary recipes. The existing detailed browser-gallery robot has not been ported to this USD prototype. Physical replenishment and autonomous quarantine/replacement policies remain follow-up work.
+
+## Protocol mission rehearsal
+
+Run `python3 scripts/run_protocol_benchmark.py` and inspect `reports/protocol-benchmark/summary.json`. This exercises 16 public cases with two deterministic policies (32 runs). Keep protocol, operational, deadline and scientific scores separate. An expected fixed-policy failure demonstrates a gate; it is not an LLM result.
+
+Start the external agent boundary with `python3 scripts/serve_protocol_benchmark.py --domain materials --level operational_adaptation --port 8784`. Read `/observe` and `/actions`, submit a valid plan, then issue facility actions. See [protocol missions](protocol-missions.md) for interpretation submissions, the 16 KiB request bound and all evidence limitations. The server does not start Isaac or a model. Freeze prompts/policies before using evaluation cases.

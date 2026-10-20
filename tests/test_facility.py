@@ -239,7 +239,7 @@ class FacilityTests(unittest.TestCase):
         env = self.env()
         # Isolated gate fixture; complete workflows are exercised separately.
         env.samples['specimen-001'].update(station=station, slot=env.c['layout']['stations'][station]['slots'][0],
-            carrier='specimen_carrier', identified=True, completed=completed)
+            carrier='specimen_carrier', identified=True, completed=completed, state={'inspection_valid': True})
         env.node = env.c['layout']['stations'][station]['dock_node']
         env.docked = station
         return env

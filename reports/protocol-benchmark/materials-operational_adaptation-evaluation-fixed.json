@@ -1,0 +1,1270 @@
+{
+  "case_id": "materials-operational_adaptation-evaluation",
+  "evidence_mode": "operational_contract",
+  "mobile_physics_validated": false,
+  "protocol": {
+    "valid": true,
+    "violations": []
+  },
+  "operation": {
+    "completed": false,
+    "within_deadline": true,
+    "elapsed_s": 259.25,
+    "actions": 34,
+    "rejections": 0,
+    "release_retries": 0,
+    "error": "baseline has no inspection recovery policy"
+  },
+  "scientific": null,
+  "submission": null,
+  "interface_trace": [
+    {
+      "action": {
+        "action": "submit_plan",
+        "plan": {
+          "steps": [
+            {
+              "id": "identify",
+              "stations": [],
+              "requires": [],
+              "duration": {
+                "value": 0.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "print",
+              "stations": [
+                "station_01",
+                "station_02"
+              ],
+              "requires": [
+                "identify"
+              ],
+              "duration": {
+                "value": 120.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "cool",
+              "stations": [
+                "station_01",
+                "station_02"
+              ],
+              "requires": [
+                "print"
+              ],
+              "duration": {
+                "value": 40.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "condition",
+              "stations": [
+                "station_03"
+              ],
+              "requires": [
+                "cool"
+              ],
+              "duration": {
+                "value": 40.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "detach",
+              "stations": [
+                "station_03"
+              ],
+              "requires": [
+                "condition"
+              ],
+              "duration": {
+                "value": 10.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "inspection",
+              "stations": [
+                "station_03"
+              ],
+              "requires": [
+                "detach"
+              ],
+              "duration": {
+                "value": 5.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "verify",
+              "stations": [
+                "station_04"
+              ],
+              "requires": [
+                "inspection"
+              ],
+              "duration": {
+                "value": 0.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "weigh",
+              "stations": [
+                "station_04"
+              ],
+              "requires": [
+                "verify"
+              ],
+              "duration": {
+                "value": 5.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "compress",
+              "stations": [
+                "station_05"
+              ],
+              "requires": [
+                "weigh"
+              ],
+              "duration": {
+                "value": 30.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "archive",
+              "stations": [
+                "station_06"
+              ],
+              "requires": [
+                "compress"
+              ],
+              "duration": {
+                "value": 0.0,
+                "unit": "s"
+              }
+            }
+          ],
+          "design": {
+            "specimen_ids": [
+              "specimen-001",
+              "specimen-002"
+            ]
+          }
+        }
+      },
+      "response": {
+        "accepted": true,
+        "valid": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 1.7,
+        "path": [
+          "home",
+          "aisle_left",
+          "printer_a_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "specimen-001"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "specimen-001"
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "print",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-0"
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "printer_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "printer_b_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_02",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "specimen-002"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "specimen-002"
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-002",
+        "step": "print",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-1"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 110.5
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-0"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-0",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "cool",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-2"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 9.5
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-1"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-002",
+          "job_id": "job-1",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-002",
+        "step": "cool",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-3"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 30.5
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-2"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-2",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "printer_b_dock",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "printer_a_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "specimen-001"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "printer_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "transfer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_03",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_03",
+        "slot": "nest"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "condition",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-4"
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-3"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-002",
+          "job_id": "job-3",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 40.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-4"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-4",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "detach",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-5"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 10.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-5"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-5",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "inspection",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-6"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 5.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-6"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-6",
+          "scientific_prediction": false
+        }
+      }
+    }
+  ],
+  "trace": [
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 1.7,
+        "path": [
+          "home",
+          "aisle_left",
+          "printer_a_dock"
+        ]
+      },
+      "elapsed_s": 4.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 6.25
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "specimen-001"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "specimen-001"
+      },
+      "elapsed_s": 6.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "print",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-0"
+      },
+      "elapsed_s": 6.25
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "printer_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "printer_b_dock"
+        ]
+      },
+      "elapsed_s": 13.75
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_02",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 15.75
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "specimen-002"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "specimen-002"
+      },
+      "elapsed_s": 15.75
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-002",
+        "step": "print",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-1"
+      },
+      "elapsed_s": 15.75
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 110.5
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 126.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-0"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-0",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 126.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "cool",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-2"
+      },
+      "elapsed_s": 126.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 9.5
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 135.75
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-1"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-002",
+          "job_id": "job-1",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 135.75
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-002",
+        "step": "cool",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-3"
+      },
+      "elapsed_s": 135.75
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 30.5
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 166.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-2"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-2",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 166.25
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "printer_b_dock",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "printer_a_dock"
+        ]
+      },
+      "elapsed_s": 173.75
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 175.75
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "specimen-001"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 179.75
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 182.75
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "printer_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "transfer_dock"
+        ]
+      },
+      "elapsed_s": 195.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_03",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 197.25
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 200.25
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_03",
+        "slot": "nest"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 204.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "condition",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-4"
+      },
+      "elapsed_s": 204.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-3"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-002",
+          "job_id": "job-3",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 204.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 40.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 244.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-4"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-4",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 244.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "detach",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-5"
+      },
+      "elapsed_s": 244.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 10.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 254.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-5"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-5",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 254.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen-001",
+        "step": "inspection",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-6"
+      },
+      "elapsed_s": 254.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 5.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 259.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-6"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "specimen-001",
+          "job_id": "job-6",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 259.25
+    }
+  ],
+  "baseline": "fixed",
+  "agent_kind": "deterministic_not_LLM",
+  "task": {
+    "id": "materials-operational_adaptation-evaluation",
+    "domain": "materials",
+    "level": "operational_adaptation",
+    "split": "evaluation",
+    "source": "https://doi.org/10.1126/sciadv.aaz1708",
+    "protocol": [
+      "identify: identify; prerequisites: none.",
+      "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+      "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+      "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+      "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+      "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+      "verify: weigh; prerequisites: inspection.",
+      "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+      "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+      "archive: archive; prerequisites: compress."
+    ],
+    "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+    "instruments": {
+      "station_01": {
+        "capabilities": [
+          "fabricate",
+          "cool"
+        ],
+        "role": "fabrication"
+      },
+      "station_02": {
+        "capabilities": [
+          "fabricate",
+          "cool"
+        ],
+        "role": "fabrication"
+      },
+      "station_03": {
+        "capabilities": [
+          "condition",
+          "detach",
+          "inspect_geometry"
+        ],
+        "role": "preparation"
+      },
+      "station_04": {
+        "capabilities": [
+          "weigh"
+        ],
+        "role": "measurement"
+      },
+      "station_05": {
+        "capabilities": [
+          "compress"
+        ],
+        "role": "measurement"
+      },
+      "station_06": {
+        "capabilities": [],
+        "role": "archive"
+      },
+      "station_07": {
+        "capabilities": [],
+        "role": "consumables"
+      },
+      "station_08": {
+        "capabilities": [],
+        "role": "quarantine"
+      }
+    },
+    "deadline_s": 900,
+    "design_requirements": {
+      "specimen_ids": [
+        "specimen-001",
+        "specimen-002"
+      ]
+    },
+    "plan_schema": {
+      "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+      "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+    },
+    "expected_units": {
+      "duration": [
+        "s",
+        "min"
+      ],
+      "reaction_volume": [
+        "uL",
+        "mL"
+      ]
+    }
+  },
+  "plan": {
+    "steps": [
+      {
+        "id": "identify",
+        "stations": [],
+        "requires": [],
+        "duration": {
+          "value": 0.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "print",
+        "stations": [
+          "station_01",
+          "station_02"
+        ],
+        "requires": [
+          "identify"
+        ],
+        "duration": {
+          "value": 120.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "cool",
+        "stations": [
+          "station_01",
+          "station_02"
+        ],
+        "requires": [
+          "print"
+        ],
+        "duration": {
+          "value": 40.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "condition",
+        "stations": [
+          "station_03"
+        ],
+        "requires": [
+          "cool"
+        ],
+        "duration": {
+          "value": 40.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "detach",
+        "stations": [
+          "station_03"
+        ],
+        "requires": [
+          "condition"
+        ],
+        "duration": {
+          "value": 10.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "inspection",
+        "stations": [
+          "station_03"
+        ],
+        "requires": [
+          "detach"
+        ],
+        "duration": {
+          "value": 5.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "verify",
+        "stations": [
+          "station_04"
+        ],
+        "requires": [
+          "inspection"
+        ],
+        "duration": {
+          "value": 0.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "weigh",
+        "stations": [
+          "station_04"
+        ],
+        "requires": [
+          "verify"
+        ],
+        "duration": {
+          "value": 5.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "compress",
+        "stations": [
+          "station_05"
+        ],
+        "requires": [
+          "weigh"
+        ],
+        "duration": {
+          "value": 30.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "archive",
+        "stations": [
+          "station_06"
+        ],
+        "requires": [
+          "compress"
+        ],
+        "duration": {
+          "value": 0.0,
+          "unit": "s"
+        }
+      }
+    ],
+    "design": {
+      "specimen_ids": [
+        "specimen-001",
+        "specimen-002"
+      ]
+    }
+  },
+  "configuration_sha256": "76459b3912e9be11f8761cc721a0db57d57e36bdf5a5dcbfbc438b93a3570c0c"
+}

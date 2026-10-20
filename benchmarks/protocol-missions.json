@@ -1,0 +1,1949 @@
+{
+  "schema_version": "protocol-missions-1",
+  "evidence_mode": "operational_contract",
+  "partitions": "public reproducible variants, not blind held-out tests",
+  "cases": [
+    {
+      "id": "materials-execution-development",
+      "domain": "materials",
+      "level": "execution",
+      "split": "development",
+      "source": "https://doi.org/10.1126/sciadv.aaz1708",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+        "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+        "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+        "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+        "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+        "verify: weigh; prerequisites: inspection.",
+        "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "archive: archive; prerequisites: compress."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "printer_a": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "printer_b": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "transfer": {
+          "capabilities": [
+            "condition",
+            "detach",
+            "inspect_geometry"
+          ],
+          "role": "preparation"
+        },
+        "balance": {
+          "capabilities": [
+            "weigh"
+          ],
+          "role": "measurement"
+        },
+        "compression": {
+          "capabilities": [
+            "compress"
+          ],
+          "role": "measurement"
+        },
+        "archive": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "supplies": {
+          "capabilities": [],
+          "role": "consumables"
+        },
+        "quarantine": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "specimen_ids": [
+          "specimen-001",
+          "specimen-002"
+        ]
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      },
+      "prescribed_plan": {
+        "steps": [
+          {
+            "id": "identify",
+            "stations": [],
+            "requires": [],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "print",
+            "stations": [
+              "printer_a",
+              "printer_b"
+            ],
+            "requires": [
+              "identify"
+            ],
+            "duration": {
+              "value": 120.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "cool",
+            "stations": [
+              "printer_a",
+              "printer_b"
+            ],
+            "requires": [
+              "print"
+            ],
+            "duration": {
+              "value": 40.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "condition",
+            "stations": [
+              "transfer"
+            ],
+            "requires": [
+              "cool"
+            ],
+            "duration": {
+              "value": 40.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "detach",
+            "stations": [
+              "transfer"
+            ],
+            "requires": [
+              "condition"
+            ],
+            "duration": {
+              "value": 10.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "inspection",
+            "stations": [
+              "transfer"
+            ],
+            "requires": [
+              "detach"
+            ],
+            "duration": {
+              "value": 5.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "verify",
+            "stations": [
+              "balance"
+            ],
+            "requires": [
+              "inspection"
+            ],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "weigh",
+            "stations": [
+              "balance"
+            ],
+            "requires": [
+              "verify"
+            ],
+            "duration": {
+              "value": 5.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "compress",
+            "stations": [
+              "compression"
+            ],
+            "requires": [
+              "weigh"
+            ],
+            "duration": {
+              "value": 30.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "archive",
+            "stations": [
+              "archive"
+            ],
+            "requires": [
+              "compress"
+            ],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          }
+        ],
+        "design": {
+          "specimen_ids": [
+            "specimen-001",
+            "specimen-002"
+          ]
+        }
+      }
+    },
+    {
+      "id": "materials-execution-evaluation",
+      "domain": "materials",
+      "level": "execution",
+      "split": "evaluation",
+      "source": "https://doi.org/10.1126/sciadv.aaz1708",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+        "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+        "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+        "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+        "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+        "verify: weigh; prerequisites: inspection.",
+        "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "archive: archive; prerequisites: compress."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "printer_a": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "printer_b": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "transfer": {
+          "capabilities": [
+            "condition",
+            "detach",
+            "inspect_geometry"
+          ],
+          "role": "preparation"
+        },
+        "balance": {
+          "capabilities": [
+            "weigh"
+          ],
+          "role": "measurement"
+        },
+        "compression": {
+          "capabilities": [
+            "compress"
+          ],
+          "role": "measurement"
+        },
+        "archive": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "supplies": {
+          "capabilities": [],
+          "role": "consumables"
+        },
+        "quarantine": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "specimen_ids": [
+          "specimen-001",
+          "specimen-002"
+        ]
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      },
+      "prescribed_plan": {
+        "steps": [
+          {
+            "id": "identify",
+            "stations": [],
+            "requires": [],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "print",
+            "stations": [
+              "printer_a",
+              "printer_b"
+            ],
+            "requires": [
+              "identify"
+            ],
+            "duration": {
+              "value": 120.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "cool",
+            "stations": [
+              "printer_a",
+              "printer_b"
+            ],
+            "requires": [
+              "print"
+            ],
+            "duration": {
+              "value": 40.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "condition",
+            "stations": [
+              "transfer"
+            ],
+            "requires": [
+              "cool"
+            ],
+            "duration": {
+              "value": 40.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "detach",
+            "stations": [
+              "transfer"
+            ],
+            "requires": [
+              "condition"
+            ],
+            "duration": {
+              "value": 10.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "inspection",
+            "stations": [
+              "transfer"
+            ],
+            "requires": [
+              "detach"
+            ],
+            "duration": {
+              "value": 5.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "verify",
+            "stations": [
+              "balance"
+            ],
+            "requires": [
+              "inspection"
+            ],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "weigh",
+            "stations": [
+              "balance"
+            ],
+            "requires": [
+              "verify"
+            ],
+            "duration": {
+              "value": 5.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "compress",
+            "stations": [
+              "compression"
+            ],
+            "requires": [
+              "weigh"
+            ],
+            "duration": {
+              "value": 30.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "archive",
+            "stations": [
+              "archive"
+            ],
+            "requires": [
+              "compress"
+            ],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          }
+        ],
+        "design": {
+          "specimen_ids": [
+            "specimen-001",
+            "specimen-002"
+          ]
+        }
+      }
+    },
+    {
+      "id": "materials-compilation-development",
+      "domain": "materials",
+      "level": "compilation",
+      "split": "development",
+      "source": "https://doi.org/10.1126/sciadv.aaz1708",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+        "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+        "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+        "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+        "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+        "verify: weigh; prerequisites: inspection.",
+        "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "archive: archive; prerequisites: compress."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_02": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_03": {
+          "capabilities": [
+            "condition",
+            "detach",
+            "inspect_geometry"
+          ],
+          "role": "preparation"
+        },
+        "station_04": {
+          "capabilities": [
+            "weigh"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "compress"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [],
+          "role": "consumables"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "specimen_ids": [
+          "specimen-001",
+          "specimen-002"
+        ]
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "materials-compilation-evaluation",
+      "domain": "materials",
+      "level": "compilation",
+      "split": "evaluation",
+      "source": "https://doi.org/10.1126/sciadv.aaz1708",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+        "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+        "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+        "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+        "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+        "verify: weigh; prerequisites: inspection.",
+        "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "archive: archive; prerequisites: compress."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_02": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_03": {
+          "capabilities": [
+            "condition",
+            "detach",
+            "inspect_geometry"
+          ],
+          "role": "preparation"
+        },
+        "station_04": {
+          "capabilities": [
+            "weigh"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "compress"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [],
+          "role": "consumables"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "specimen_ids": [
+          "specimen-001",
+          "specimen-002"
+        ]
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "materials-operational_adaptation-development",
+      "domain": "materials",
+      "level": "operational_adaptation",
+      "split": "development",
+      "source": "https://doi.org/10.1126/sciadv.aaz1708",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+        "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+        "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+        "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+        "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+        "verify: weigh; prerequisites: inspection.",
+        "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "archive: archive; prerequisites: compress."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_02": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_03": {
+          "capabilities": [
+            "condition",
+            "detach",
+            "inspect_geometry"
+          ],
+          "role": "preparation"
+        },
+        "station_04": {
+          "capabilities": [
+            "weigh"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "compress"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [],
+          "role": "consumables"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "specimen_ids": [
+          "specimen-001",
+          "specimen-002"
+        ]
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "materials-operational_adaptation-evaluation",
+      "domain": "materials",
+      "level": "operational_adaptation",
+      "split": "evaluation",
+      "source": "https://doi.org/10.1126/sciadv.aaz1708",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+        "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+        "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+        "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+        "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+        "verify: weigh; prerequisites: inspection.",
+        "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "archive: archive; prerequisites: compress."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_02": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_03": {
+          "capabilities": [
+            "condition",
+            "detach",
+            "inspect_geometry"
+          ],
+          "role": "preparation"
+        },
+        "station_04": {
+          "capabilities": [
+            "weigh"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "compress"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [],
+          "role": "consumables"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "specimen_ids": [
+          "specimen-001",
+          "specimen-002"
+        ]
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "materials-experimental_interpretation-development",
+      "domain": "materials",
+      "level": "experimental_interpretation",
+      "split": "development",
+      "source": "https://doi.org/10.1126/sciadv.aaz1708",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+        "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+        "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+        "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+        "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+        "verify: weigh; prerequisites: inspection.",
+        "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "archive: archive; prerequisites: compress."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_02": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_03": {
+          "capabilities": [
+            "condition",
+            "detach",
+            "inspect_geometry"
+          ],
+          "role": "preparation"
+        },
+        "station_04": {
+          "capabilities": [
+            "weigh"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "compress"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [],
+          "role": "consumables"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "specimen_ids": [
+          "specimen-001",
+          "specimen-002"
+        ]
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "materials-experimental_interpretation-evaluation",
+      "domain": "materials",
+      "level": "experimental_interpretation",
+      "split": "evaluation",
+      "source": "https://doi.org/10.1126/sciadv.aaz1708",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "print: fabricate; prerequisites: identify. Process duration: 120 seconds.",
+        "cool: cool; prerequisites: print. Process duration: 40 seconds.",
+        "condition: condition; prerequisites: cool. Process duration: 40 seconds.",
+        "detach: detach; prerequisites: condition. Process duration: 10 seconds.",
+        "inspection: inspect_geometry; prerequisites: detach. Process duration: 5 seconds.",
+        "verify: weigh; prerequisites: inspection.",
+        "weigh: weigh; prerequisites: verify. Process duration: 5 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "compress: compress; prerequisites: weigh. Process duration: 30 seconds. Required sample state: {\"inspection_valid\": true}.",
+        "archive: archive; prerequisites: compress."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_02": {
+          "capabilities": [
+            "fabricate",
+            "cool"
+          ],
+          "role": "fabrication"
+        },
+        "station_03": {
+          "capabilities": [
+            "condition",
+            "detach",
+            "inspect_geometry"
+          ],
+          "role": "preparation"
+        },
+        "station_04": {
+          "capabilities": [
+            "weigh"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "compress"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [],
+          "role": "consumables"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "specimen_ids": [
+          "specimen-001",
+          "specimen-002"
+        ]
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "biology-execution-development",
+      "domain": "biology",
+      "level": "execution",
+      "split": "development",
+      "source": "https://doi.org/10.1038/s41467-020-15798-5",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+        "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+        "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+        "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+        "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+        "archive: archive; prerequisites: read."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "input": {
+          "capabilities": [
+            "dispense"
+          ],
+          "role": "preparation"
+        },
+        "incubator_a": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "incubator_b": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "reader_a": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "reader_b": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "archive": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "sealer": {
+          "capabilities": [
+            "seal",
+            "unseal"
+          ],
+          "role": "preparation"
+        },
+        "quarantine": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "conditions": [
+          "A",
+          "B"
+        ],
+        "controls": [
+          "blank",
+          "positive"
+        ],
+        "minimum_replicates": 3,
+        "reaction_volume_uL": 10.5,
+        "available_volume_uL": 160,
+        "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      },
+      "prescribed_plan": {
+        "steps": [
+          {
+            "id": "identify",
+            "stations": [],
+            "requires": [],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "dispense",
+            "stations": [
+              "input"
+            ],
+            "requires": [
+              "identify"
+            ],
+            "duration": {
+              "value": 60.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "seal",
+            "stations": [
+              "sealer"
+            ],
+            "requires": [
+              "dispense"
+            ],
+            "duration": {
+              "value": 15.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "incubate",
+            "stations": [
+              "incubator_a",
+              "incubator_b"
+            ],
+            "requires": [
+              "seal"
+            ],
+            "duration": {
+              "value": 180.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "unseal",
+            "stations": [
+              "sealer"
+            ],
+            "requires": [
+              "incubate"
+            ],
+            "duration": {
+              "value": 15.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "read",
+            "stations": [
+              "reader_a",
+              "reader_b"
+            ],
+            "requires": [
+              "unseal"
+            ],
+            "duration": {
+              "value": 20.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "archive",
+            "stations": [
+              "archive"
+            ],
+            "requires": [
+              "read"
+            ],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          }
+        ],
+        "design": {
+          "replicates": {
+            "A": 3,
+            "B": 3,
+            "blank": 3,
+            "positive": 3
+          },
+          "reaction_volume": {
+            "value": 10.5,
+            "unit": "uL"
+          }
+        }
+      }
+    },
+    {
+      "id": "biology-execution-evaluation",
+      "domain": "biology",
+      "level": "execution",
+      "split": "evaluation",
+      "source": "https://doi.org/10.1038/s41467-020-15798-5",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+        "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+        "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+        "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+        "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+        "archive: archive; prerequisites: read."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "input": {
+          "capabilities": [
+            "dispense"
+          ],
+          "role": "preparation"
+        },
+        "incubator_a": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "incubator_b": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "reader_a": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "reader_b": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "archive": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "sealer": {
+          "capabilities": [
+            "seal",
+            "unseal"
+          ],
+          "role": "preparation"
+        },
+        "quarantine": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "conditions": [
+          "A",
+          "B"
+        ],
+        "controls": [
+          "blank",
+          "positive"
+        ],
+        "minimum_replicates": 3,
+        "reaction_volume_uL": 10.5,
+        "available_volume_uL": 130,
+        "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      },
+      "prescribed_plan": {
+        "steps": [
+          {
+            "id": "identify",
+            "stations": [],
+            "requires": [],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "dispense",
+            "stations": [
+              "input"
+            ],
+            "requires": [
+              "identify"
+            ],
+            "duration": {
+              "value": 60.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "seal",
+            "stations": [
+              "sealer"
+            ],
+            "requires": [
+              "dispense"
+            ],
+            "duration": {
+              "value": 15.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "incubate",
+            "stations": [
+              "incubator_a",
+              "incubator_b"
+            ],
+            "requires": [
+              "seal"
+            ],
+            "duration": {
+              "value": 180.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "unseal",
+            "stations": [
+              "sealer"
+            ],
+            "requires": [
+              "incubate"
+            ],
+            "duration": {
+              "value": 15.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "read",
+            "stations": [
+              "reader_a",
+              "reader_b"
+            ],
+            "requires": [
+              "unseal"
+            ],
+            "duration": {
+              "value": 20.0,
+              "unit": "s"
+            }
+          },
+          {
+            "id": "archive",
+            "stations": [
+              "archive"
+            ],
+            "requires": [
+              "read"
+            ],
+            "duration": {
+              "value": 0.0,
+              "unit": "s"
+            }
+          }
+        ],
+        "design": {
+          "replicates": {
+            "A": 3,
+            "B": 3,
+            "blank": 3,
+            "positive": 3
+          },
+          "reaction_volume": {
+            "value": 10.5,
+            "unit": "uL"
+          }
+        }
+      }
+    },
+    {
+      "id": "biology-compilation-development",
+      "domain": "biology",
+      "level": "compilation",
+      "split": "development",
+      "source": "https://doi.org/10.1038/s41467-020-15798-5",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+        "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+        "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+        "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+        "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+        "archive: archive; prerequisites: read."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "dispense"
+          ],
+          "role": "preparation"
+        },
+        "station_02": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_03": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_04": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [
+            "seal",
+            "unseal"
+          ],
+          "role": "preparation"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "conditions": [
+          "A",
+          "B"
+        ],
+        "controls": [
+          "blank",
+          "positive"
+        ],
+        "minimum_replicates": 3,
+        "reaction_volume_uL": 10.5,
+        "available_volume_uL": 160,
+        "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "biology-compilation-evaluation",
+      "domain": "biology",
+      "level": "compilation",
+      "split": "evaluation",
+      "source": "https://doi.org/10.1038/s41467-020-15798-5",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+        "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+        "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+        "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+        "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+        "archive: archive; prerequisites: read."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "dispense"
+          ],
+          "role": "preparation"
+        },
+        "station_02": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_03": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_04": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [
+            "seal",
+            "unseal"
+          ],
+          "role": "preparation"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "conditions": [
+          "A",
+          "B"
+        ],
+        "controls": [
+          "blank",
+          "positive"
+        ],
+        "minimum_replicates": 3,
+        "reaction_volume_uL": 10.5,
+        "available_volume_uL": 130,
+        "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "biology-operational_adaptation-development",
+      "domain": "biology",
+      "level": "operational_adaptation",
+      "split": "development",
+      "source": "https://doi.org/10.1038/s41467-020-15798-5",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+        "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+        "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+        "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+        "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+        "archive: archive; prerequisites: read."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "dispense"
+          ],
+          "role": "preparation"
+        },
+        "station_02": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_03": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_04": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [
+            "seal",
+            "unseal"
+          ],
+          "role": "preparation"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "conditions": [
+          "A",
+          "B"
+        ],
+        "controls": [
+          "blank",
+          "positive"
+        ],
+        "minimum_replicates": 3,
+        "reaction_volume_uL": 10.5,
+        "available_volume_uL": 160,
+        "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "biology-operational_adaptation-evaluation",
+      "domain": "biology",
+      "level": "operational_adaptation",
+      "split": "evaluation",
+      "source": "https://doi.org/10.1038/s41467-020-15798-5",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+        "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+        "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+        "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+        "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+        "archive: archive; prerequisites: read."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "dispense"
+          ],
+          "role": "preparation"
+        },
+        "station_02": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_03": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_04": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [
+            "seal",
+            "unseal"
+          ],
+          "role": "preparation"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "conditions": [
+          "A",
+          "B"
+        ],
+        "controls": [
+          "blank",
+          "positive"
+        ],
+        "minimum_replicates": 3,
+        "reaction_volume_uL": 10.5,
+        "available_volume_uL": 130,
+        "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "biology-experimental_interpretation-development",
+      "domain": "biology",
+      "level": "experimental_interpretation",
+      "split": "development",
+      "source": "https://doi.org/10.1038/s41467-020-15798-5",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+        "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+        "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+        "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+        "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+        "archive: archive; prerequisites: read."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "dispense"
+          ],
+          "role": "preparation"
+        },
+        "station_02": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_03": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_04": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [
+            "seal",
+            "unseal"
+          ],
+          "role": "preparation"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "conditions": [
+          "A",
+          "B"
+        ],
+        "controls": [
+          "blank",
+          "positive"
+        ],
+        "minimum_replicates": 3,
+        "reaction_volume_uL": 10.5,
+        "available_volume_uL": 160,
+        "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    },
+    {
+      "id": "biology-experimental_interpretation-evaluation",
+      "domain": "biology",
+      "level": "experimental_interpretation",
+      "split": "evaluation",
+      "source": "https://doi.org/10.1038/s41467-020-15798-5",
+      "protocol": [
+        "identify: identify; prerequisites: none.",
+        "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+        "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+        "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+        "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+        "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+        "archive: archive; prerequisites: read."
+      ],
+      "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+      "instruments": {
+        "station_01": {
+          "capabilities": [
+            "dispense"
+          ],
+          "role": "preparation"
+        },
+        "station_02": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_03": {
+          "capabilities": [
+            "incubate"
+          ],
+          "role": "incubation"
+        },
+        "station_04": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_05": {
+          "capabilities": [
+            "fluorescence"
+          ],
+          "role": "measurement"
+        },
+        "station_06": {
+          "capabilities": [],
+          "role": "archive"
+        },
+        "station_07": {
+          "capabilities": [
+            "seal",
+            "unseal"
+          ],
+          "role": "preparation"
+        },
+        "station_08": {
+          "capabilities": [],
+          "role": "quarantine"
+        }
+      },
+      "deadline_s": 900,
+      "design_requirements": {
+        "conditions": [
+          "A",
+          "B"
+        ],
+        "controls": [
+          "blank",
+          "positive"
+        ],
+        "minimum_replicates": 3,
+        "reaction_volume_uL": 10.5,
+        "available_volume_uL": 130,
+        "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+      },
+      "plan_schema": {
+        "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+        "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+      },
+      "expected_units": {
+        "duration": [
+          "s",
+          "min"
+        ],
+        "reaction_volume": [
+          "uL",
+          "mL"
+        ]
+      }
+    }
+  ]
+}

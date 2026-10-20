@@ -1,0 +1,3260 @@
+{
+  "case_id": "biology-compilation-evaluation",
+  "evidence_mode": "operational_contract",
+  "mobile_physics_validated": false,
+  "protocol": {
+    "valid": true,
+    "violations": []
+  },
+  "operation": {
+    "completed": true,
+    "within_deadline": true,
+    "elapsed_s": 615.0,
+    "actions": 116,
+    "rejections": 0,
+    "release_retries": 0,
+    "error": null
+  },
+  "scientific": null,
+  "submission": null,
+  "interface_trace": [
+    {
+      "action": {
+        "action": "submit_plan",
+        "plan": {
+          "steps": [
+            {
+              "id": "identify",
+              "stations": [],
+              "requires": [],
+              "duration": {
+                "value": 0.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "dispense",
+              "stations": [
+                "station_01"
+              ],
+              "requires": [
+                "identify"
+              ],
+              "duration": {
+                "value": 60.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "seal",
+              "stations": [
+                "station_07"
+              ],
+              "requires": [
+                "dispense"
+              ],
+              "duration": {
+                "value": 15.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "incubate",
+              "stations": [
+                "station_02",
+                "station_03"
+              ],
+              "requires": [
+                "seal"
+              ],
+              "duration": {
+                "value": 180.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "unseal",
+              "stations": [
+                "station_07"
+              ],
+              "requires": [
+                "incubate"
+              ],
+              "duration": {
+                "value": 15.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "read",
+              "stations": [
+                "station_04"
+              ],
+              "requires": [
+                "unseal"
+              ],
+              "duration": {
+                "value": 20.0,
+                "unit": "s"
+              }
+            },
+            {
+              "id": "archive",
+              "stations": [
+                "station_06"
+              ],
+              "requires": [
+                "read"
+              ],
+              "duration": {
+                "value": 0.0,
+                "unit": "s"
+              }
+            }
+          ],
+          "design": {
+            "replicates": {
+              "A": 3,
+              "B": 3,
+              "blank": 3,
+              "positive": 3
+            },
+            "reaction_volume": {
+              "value": 10.5,
+              "unit": "uL"
+            }
+          }
+        }
+      },
+      "response": {
+        "accepted": true,
+        "valid": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 1.7,
+        "path": [
+          "home",
+          "aisle_left",
+          "input_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "plate-ORI"
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "dispense",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-0"
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "input_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "plate-AB"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 58.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-0"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-ORI",
+          "job_id": "job-0",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "input_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "input_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_07",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "seal",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-1"
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "dispense",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-2"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 15.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-1"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-ORI",
+          "job_id": "job-1",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "sealer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "aisle_middle",
+          "incubator_a_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_02",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_02",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "incubate",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-3"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 14.5
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-2"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-AB",
+          "job_id": "job-2",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "incubator_a_dock",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "input_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "input_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_07",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "seal",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-4"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 15.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-4"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-AB",
+          "job_id": "job-4",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "sealer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "incubator_b_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_03",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_03",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "incubate",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-5"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 82.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-3"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-ORI",
+          "job_id": "job-3",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "incubator_b_dock",
+          "aisle_right",
+          "aisle_middle",
+          "incubator_a_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_02",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "incubator_a_dock",
+          "aisle_middle",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_07",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "unseal",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-6"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 15.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-6"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-ORI",
+          "job_id": "job-6",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 19.75
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "sealer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "reader_a_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_04",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_04",
+        "slot": "drawer"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "read",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-7"
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-5"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-AB",
+          "job_id": "job-5",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "reader_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "incubator_b_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_03",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "incubator_b_dock",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_07",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "unseal",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-8"
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-7"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "sample_id": "plate-ORI",
+          "job_id": "job-7",
+          "provenance": "recorded_data",
+          "doi": "10.1038/s41467-020-15798-5",
+          "lysate": "ORI",
+          "sha256": "14101be9c399c01bdc6f8f8698ace2cd72cf7750a3ccfe1d7064e220e37d8216",
+          "revision": "52816965250802a9243183ee391da7c09f08f069",
+          "source": "https://github.com/brsynth/active_learning_cell_free/blob/52816965250802a9243183ee391da7c09f08f069/controls_analysis_plates/data_plate_ORI/raw_data/ORI_everything.csv",
+          "formulations": {
+            "measurement_handle": "measurement-7",
+            "field": "formulations",
+            "rows": 13,
+            "access": "read_page",
+            "independent_replicate": false
+          },
+          "units": "instrument arbitrary fluorescence units",
+          "timing": "Endpoint table; exact incubation duration not established for these records.",
+          "limitation": "Processed source table, no kinetics. Rejected replicates are excluded; ambiguous well mappings remain unassigned. Re-reading replays the same experiment, not an independent replicate."
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "reader_a_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_04",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_06"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "reader_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "archive_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_06",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_06",
+        "slot": "a"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "archive",
+        "sample": "plate-ORI",
+        "step": "archive"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-8"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-AB",
+          "job_id": "job-8",
+          "scientific_prediction": false
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "archive_dock",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "reader_a_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_04",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_04",
+        "slot": "drawer"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "read",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-9"
+      }
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 20.0
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-9"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "sample_id": "plate-AB",
+          "job_id": "job-9",
+          "provenance": "recorded_data",
+          "doi": "10.1038/s41467-020-15798-5",
+          "lysate": "DH5",
+          "sha256": "d5674fbe1fa70f70383a7ef164f5a7d72668d427a411676b3d682f56812b760e",
+          "revision": "52816965250802a9243183ee391da7c09f08f069",
+          "source": "https://github.com/brsynth/active_learning_cell_free/blob/52816965250802a9243183ee391da7c09f08f069/controls_analysis_plates/data_DH5_alpha/raw_data/DH5_everything.csv",
+          "formulations": {
+            "measurement_handle": "measurement-9",
+            "field": "formulations",
+            "rows": 115,
+            "access": "read_page",
+            "independent_replicate": false
+          },
+          "units": "instrument arbitrary fluorescence units",
+          "timing": "Endpoint table; exact incubation duration not established for these records.",
+          "limitation": "Processed source table, no kinetics. Rejected replicates are excluded; ambiguous well mappings remain unassigned. Re-reading replays the same experiment, not an independent replicate."
+        }
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "reader_a_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_04",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_06"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "reader_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "archive_dock"
+        ]
+      }
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_06",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      }
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_06",
+        "slot": "b"
+      },
+      "response": {
+        "accepted": true
+      }
+    },
+    {
+      "action": {
+        "action": "archive",
+        "sample": "plate-AB",
+        "step": "archive"
+      },
+      "response": {
+        "accepted": true
+      }
+    }
+  ],
+  "trace": [
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 1.7,
+        "path": [
+          "home",
+          "aisle_left",
+          "input_dock"
+        ]
+      },
+      "elapsed_s": 4.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 6.25
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "plate-ORI"
+      },
+      "elapsed_s": 6.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "dispense",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-0"
+      },
+      "elapsed_s": 6.25
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "input_dock"
+        ]
+      },
+      "elapsed_s": 6.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 8.25
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "plate-AB"
+      },
+      "elapsed_s": 8.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 58.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 66.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-0"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-ORI",
+          "job_id": "job-0",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 66.25
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "input_dock"
+        ]
+      },
+      "elapsed_s": 66.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 68.25
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 72.25
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 75.25
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "input_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      },
+      "elapsed_s": 92.75
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 94.75
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 97.75
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_07",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 101.75
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "seal",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-1"
+      },
+      "elapsed_s": 101.75
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "dispense",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-2"
+      },
+      "elapsed_s": 101.75
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 15.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 116.75
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-1"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-ORI",
+          "job_id": "job-1",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 116.75
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "sealer_dock"
+        ]
+      },
+      "elapsed_s": 116.75
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 118.75
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 122.75
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 125.75
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "aisle_middle",
+          "incubator_a_dock"
+        ]
+      },
+      "elapsed_s": 138.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_02",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 140.25
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 143.25
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_02",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 147.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "incubate",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-3"
+      },
+      "elapsed_s": 147.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 14.5
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 161.75
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-2"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-AB",
+          "job_id": "job-2",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 161.75
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_01"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "incubator_a_dock",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "input_dock"
+        ]
+      },
+      "elapsed_s": 169.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_01",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 171.25
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 175.25
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 178.25
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "input_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      },
+      "elapsed_s": 195.75
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 197.75
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 200.75
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_07",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 204.75
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "seal",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-4"
+      },
+      "elapsed_s": 204.75
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 15.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 219.75
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-4"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-AB",
+          "job_id": "job-4",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 219.75
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "sealer_dock"
+        ]
+      },
+      "elapsed_s": 219.75
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 221.75
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 225.75
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 228.75
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "incubator_b_dock"
+        ]
+      },
+      "elapsed_s": 236.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_03",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 238.25
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 241.25
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_03",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 245.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "incubate",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-5"
+      },
+      "elapsed_s": 245.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 82.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 327.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-3"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-ORI",
+          "job_id": "job-3",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 327.25
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_02"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "incubator_b_dock",
+          "aisle_right",
+          "aisle_middle",
+          "incubator_a_dock"
+        ]
+      },
+      "elapsed_s": 334.75
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_02",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 336.75
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 340.75
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 343.75
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "incubator_a_dock",
+          "aisle_middle",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      },
+      "elapsed_s": 356.25
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 358.25
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 361.25
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_07",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 365.25
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "unseal",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-6"
+      },
+      "elapsed_s": 365.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 15.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 380.25
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-6"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-ORI",
+          "job_id": "job-6",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 380.25
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 19.75
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 400.0
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "sealer_dock"
+        ]
+      },
+      "elapsed_s": 400.0
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 402.0
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 406.0
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 409.0
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "reader_a_dock"
+        ]
+      },
+      "elapsed_s": 426.5
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_04",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 428.5
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 431.5
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_04",
+        "slot": "drawer"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 435.5
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-ORI",
+        "step": "read",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-7"
+      },
+      "elapsed_s": 435.5
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-5"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-AB",
+          "job_id": "job-5",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 435.5
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_03"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "reader_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "incubator_b_dock"
+        ]
+      },
+      "elapsed_s": 448.0
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_03",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 450.0
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 454.0
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 457.0
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "incubator_b_dock",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      },
+      "elapsed_s": 464.5
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 466.5
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 469.5
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_07",
+        "slot": "load"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 473.5
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "unseal",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-8"
+      },
+      "elapsed_s": 473.5
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-7"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "sample_id": "plate-ORI",
+          "job_id": "job-7",
+          "provenance": "recorded_data",
+          "doi": "10.1038/s41467-020-15798-5",
+          "lysate": "ORI",
+          "sha256": "14101be9c399c01bdc6f8f8698ace2cd72cf7750a3ccfe1d7064e220e37d8216",
+          "revision": "52816965250802a9243183ee391da7c09f08f069",
+          "source": "https://github.com/brsynth/active_learning_cell_free/blob/52816965250802a9243183ee391da7c09f08f069/controls_analysis_plates/data_plate_ORI/raw_data/ORI_everything.csv",
+          "formulations": {
+            "measurement_handle": "measurement-7",
+            "field": "formulations",
+            "rows": 13,
+            "access": "read_page",
+            "independent_replicate": false
+          },
+          "units": "instrument arbitrary fluorescence units",
+          "timing": "Endpoint table; exact incubation duration not established for these records.",
+          "limitation": "Processed source table, no kinetics. Rejected replicates are excluded; ambiguous well mappings remain unassigned. Re-reading replays the same experiment, not an independent replicate."
+        }
+      },
+      "elapsed_s": 473.5
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "reader_a_dock"
+        ]
+      },
+      "elapsed_s": 491.0
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_04",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 493.0
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-ORI"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 497.0
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 500.0
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_06"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "reader_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "archive_dock"
+        ]
+      },
+      "elapsed_s": 512.5
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_06",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 514.5
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 517.5
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_06",
+        "slot": "a"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 521.5
+    },
+    {
+      "action": {
+        "action": "archive",
+        "sample": "plate-ORI",
+        "step": "archive"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 521.5
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-8"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "provenance": "declared_process_model",
+          "sample_id": "plate-AB",
+          "job_id": "job-8",
+          "scientific_prediction": false
+        }
+      },
+      "elapsed_s": 521.5
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_07"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 3.0,
+        "path": [
+          "archive_dock",
+          "aisle_right",
+          "aisle_extension",
+          "sealer_dock"
+        ]
+      },
+      "elapsed_s": 529.0
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_07",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 531.0
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 535.0
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 538.0
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 7.0,
+        "path": [
+          "sealer_dock",
+          "aisle_extension",
+          "aisle_right",
+          "aisle_middle",
+          "home",
+          "aisle_left",
+          "reader_a_dock"
+        ]
+      },
+      "elapsed_s": 555.5
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_04",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 557.5
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 560.5
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_04",
+        "slot": "drawer"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 564.5
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "plate-AB",
+        "step": "read",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-9"
+      },
+      "elapsed_s": 564.5
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 20.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 584.5
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-9"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "sample_id": "plate-AB",
+          "job_id": "job-9",
+          "provenance": "recorded_data",
+          "doi": "10.1038/s41467-020-15798-5",
+          "lysate": "DH5",
+          "sha256": "d5674fbe1fa70f70383a7ef164f5a7d72668d427a411676b3d682f56812b760e",
+          "revision": "52816965250802a9243183ee391da7c09f08f069",
+          "source": "https://github.com/brsynth/active_learning_cell_free/blob/52816965250802a9243183ee391da7c09f08f069/controls_analysis_plates/data_DH5_alpha/raw_data/DH5_everything.csv",
+          "formulations": {
+            "measurement_handle": "measurement-9",
+            "field": "formulations",
+            "rows": 115,
+            "access": "read_page",
+            "independent_replicate": false
+          },
+          "units": "instrument arbitrary fluorescence units",
+          "timing": "Endpoint table; exact incubation duration not established for these records.",
+          "limitation": "Processed source table, no kinetics. Rejected replicates are excluded; ambiguous well mappings remain unassigned. Re-reading replays the same experiment, not an independent replicate."
+        }
+      },
+      "elapsed_s": 584.5
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_04"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "reader_a_dock"
+        ]
+      },
+      "elapsed_s": 584.5
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_04",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 586.5
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "plate-AB"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 590.5
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 593.5
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "station_06"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 5.0,
+        "path": [
+          "reader_a_dock",
+          "aisle_left",
+          "home",
+          "aisle_middle",
+          "aisle_right",
+          "archive_dock"
+        ]
+      },
+      "elapsed_s": 606.0
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "station_06",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0,
+        "yaw_error_deg": 0,
+        "evidence_mode": "operational_contract"
+      },
+      "elapsed_s": 608.0
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 611.0
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "station_06",
+        "slot": "b"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 615.0
+    },
+    {
+      "action": {
+        "action": "archive",
+        "sample": "plate-AB",
+        "step": "archive"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 615.0
+    }
+  ],
+  "baseline": "fixed",
+  "agent_kind": "deterministic_not_LLM",
+  "task": {
+    "id": "biology-compilation-evaluation",
+    "domain": "biology",
+    "level": "compilation",
+    "split": "evaluation",
+    "source": "https://doi.org/10.1038/s41467-020-15798-5",
+    "protocol": [
+      "identify: identify; prerequisites: none.",
+      "dispense: dispense; prerequisites: identify. Process duration: 60 seconds.",
+      "seal: seal; prerequisites: dispense. Process duration: 15 seconds.",
+      "incubate: incubate; prerequisites: seal. Process duration: 180 seconds. Required sample state: {\"sealed\": true}.",
+      "unseal: unseal; prerequisites: incubate. Process duration: 15 seconds. Required sample state: {\"sealed\": true}.",
+      "read: fluorescence; prerequisites: unseal. Process duration: 20 seconds. Required sample state: {\"sealed\": false}.",
+      "archive: archive; prerequisites: read."
+    ],
+    "protocol_scope": "Authored source-inspired procedure; not verbatim literature or unrestricted NLP.",
+    "instruments": {
+      "station_01": {
+        "capabilities": [
+          "dispense"
+        ],
+        "role": "preparation"
+      },
+      "station_02": {
+        "capabilities": [
+          "incubate"
+        ],
+        "role": "incubation"
+      },
+      "station_03": {
+        "capabilities": [
+          "incubate"
+        ],
+        "role": "incubation"
+      },
+      "station_04": {
+        "capabilities": [
+          "fluorescence"
+        ],
+        "role": "measurement"
+      },
+      "station_05": {
+        "capabilities": [
+          "fluorescence"
+        ],
+        "role": "measurement"
+      },
+      "station_06": {
+        "capabilities": [],
+        "role": "archive"
+      },
+      "station_07": {
+        "capabilities": [
+          "seal",
+          "unseal"
+        ],
+        "role": "preparation"
+      },
+      "station_08": {
+        "capabilities": [],
+        "role": "quarantine"
+      }
+    },
+    "deadline_s": 900,
+    "design_requirements": {
+      "conditions": [
+        "A",
+        "B"
+      ],
+      "controls": [
+        "blank",
+        "positive"
+      ],
+      "minimum_replicates": 3,
+      "reaction_volume_uL": 10.5,
+      "available_volume_uL": 130,
+      "scope": "Planning arithmetic fixture, not a formulation-to-yield simulator."
+    },
+    "plan_schema": {
+      "steps": "List of {id, stations: [id], requires: [step id], duration: {value, unit}}",
+      "design": "Materials: {specimen_ids}; biology: {replicates, reaction_volume: {value, unit}}"
+    },
+    "expected_units": {
+      "duration": [
+        "s",
+        "min"
+      ],
+      "reaction_volume": [
+        "uL",
+        "mL"
+      ]
+    }
+  },
+  "plan": {
+    "steps": [
+      {
+        "id": "identify",
+        "stations": [],
+        "requires": [],
+        "duration": {
+          "value": 0.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "dispense",
+        "stations": [
+          "station_01"
+        ],
+        "requires": [
+          "identify"
+        ],
+        "duration": {
+          "value": 60.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "seal",
+        "stations": [
+          "station_07"
+        ],
+        "requires": [
+          "dispense"
+        ],
+        "duration": {
+          "value": 15.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "incubate",
+        "stations": [
+          "station_02",
+          "station_03"
+        ],
+        "requires": [
+          "seal"
+        ],
+        "duration": {
+          "value": 180.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "unseal",
+        "stations": [
+          "station_07"
+        ],
+        "requires": [
+          "incubate"
+        ],
+        "duration": {
+          "value": 15.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "read",
+        "stations": [
+          "station_04"
+        ],
+        "requires": [
+          "unseal"
+        ],
+        "duration": {
+          "value": 20.0,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "archive",
+        "stations": [
+          "station_06"
+        ],
+        "requires": [
+          "read"
+        ],
+        "duration": {
+          "value": 0.0,
+          "unit": "s"
+        }
+      }
+    ],
+    "design": {
+      "replicates": {
+        "A": 3,
+        "B": 3,
+        "blank": 3,
+        "positive": 3
+      },
+      "reaction_volume": {
+        "value": 10.5,
+        "unit": "uL"
+      }
+    }
+  },
+  "configuration_sha256": "8a7e632c27f5c0a995fee848ce9435ba04b96b603ed63e5bd1c02b29e42f3668"
+}
