@@ -1,0 +1,11 @@
+{
+ "id":"vision-choice-v1",
+ "frozen_before_runs":true,
+ "models":["nvidia/Cosmos3-Edge@344d602b128d1bbdacb43b08d0a3626f46343e29","Qwen/Qwen3-VL-2B-Instruct@89644892e4d85e24eaac8bacfd4f463576704203"],
+ "modalities":["instrument","vision"],
+ "requests":"reports/vision-requests/evaluation.jsonl",
+ "classes":{"0":"valid","1":"invalid","2":"uncertain"},
+ "method":"Next-token argmax over the three single-token digits with thinking disabled. Same prompt and output restriction for both models.",
+ "metrics":["coverage","accuracy_when_decided","false_reassurance","false_alarms","abstentions","inference_seconds"],
+ "limitations":["Development follow-up after free-form schema failures, not original frozen vision benchmark.","Six correlated views of only two underlying physical scenes.","Restricted token probabilities are not calibrated measurement-validity probabilities.","Classifies observations only; does not execute proposed recovery."]
+}
