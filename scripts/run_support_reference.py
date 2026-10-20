@@ -1,18 +1,20 @@
 """Engineering positive control for the full-cell diagnostic; never an LLM result."""
-import json,gzip,sys
+import json,gzip,sys,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from labenv import LabEnvironment,load_scenario
 from labenv.balance_diagnostic_backend import BalanceDiagnosticBackend
 from labenv.run_events import publish_progress
-out=ROOT/'reports/runs/reference-cell-support-001';out.mkdir(parents=True,exist_ok=False)
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
 (out/'source').mkdir()
 for path in [Path(__file__),ROOT/'labenv/balance_diagnostic_backend.py',ROOT/'labenv/isaac_backend.py',ROOT/'labenv/environment.py']:
     (out/'source'/path.name).write_bytes(path.read_bytes())
 config=load_scenario(ROOT/'configs/materials.multi.environment.json')
 backend=BalanceDiagnosticBackend(shared_support=True,render_dir=out);video=None;trace=[];values={}
 report=dict(status='running',spec=dict(final_execution='live_isaac_reference_policy',split='engineering_positive_control'),episodes=[],limitations=['Deterministic diagnostic policy, not LLM behavior','Published energy replay; no fracture model'])
-def save():(out/'results.json').write_text(json.dumps(report,indent=2)+'\n')
+def save():
+    temporary=out/'results.tmp';temporary.write_text(json.dumps(report,indent=2)+'\n');temporary.replace(out/'results.json')
 save()
 try:
     env=LabEnvironment(config,backend);env.reset(seed=701)
@@ -24,8 +26,17 @@ try:
         if invoke:feedback=invoke()
         else:
             response=env.step(command);feedback=response[-1]
-            if feedback['outcome']!='accepted':raise RuntimeError(str(feedback))
         video.capture();trace.append(dict(action=command['action'],request=command,feedback=feedback,observation=env.observe(),video_start_s=start,video_end_s=video.seconds))
+        report['episodes']=[dict(condition='deterministic_reference',fixture='materials_robot_cell',initial_state='shared_support',calls=[],trace=trace,score={},video=str((out/'execution.mp4').relative_to(ROOT)))]
+        save()
+        if feedback.get('outcome') not in (None,'accepted'):
+            if command['action']=='place' and feedback.get('code')=='physical placement unverified':
+                act(dict(action='pick',sample=command['sample']))
+                # One explicit retry, retained as another command and physical attempt.
+                start=video.seconds;reply=env.step(command)[-1];video.capture()
+                trace.append(dict(action='place',request=command,feedback=reply,observation=env.observe(),video_start_s=start,video_end_s=video.seconds))
+                if reply['outcome']=='accepted':return reply
+            raise RuntimeError(str(feedback))
         return feedback
     observation=env.observe()
     for sample in observation['samples']:
@@ -56,5 +67,7 @@ try:
 except Exception as exc:
     report.update(status='failed',error=repr(exc));raise
 finally:
+    if not report['episodes']:report['episodes']=[dict(condition='deterministic_reference',fixture='materials_robot_cell',initial_state='shared_support',calls=[],trace=trace,score=dict(operational_success=False,scientifically_valid=False),video=str((out/'execution.mp4').relative_to(ROOT)))]
+    if report['status']=='failed':report['episodes'][0]['score']=dict(operational_success=False,scientifically_valid=False)
     if video:report['video']=video.close()
     save();publish_progress(out,phase=report['status']);print('REFERENCE',report['status'],flush=True);backend.close()

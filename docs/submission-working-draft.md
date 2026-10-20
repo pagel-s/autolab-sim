@@ -18,7 +18,7 @@ contact physics supplies handling and weighing consequences.
 Actual Isaac fixed-arm execution and synchronized video; agent-chosen GPU
 contact rehearsal followed by one valid materials execution; a new biology
 interpretation interface; GPU fixture qualification; wheel-driven mobile-base
-navigation; and a numerically verified axial-elastic provider. These components
+navigation; and a numerically verified axial-elastic provider. The frozen 12-case local-model comparison produced 0/4 scientifically valid completions in every condition; repeated diagnostics exhausted the budget. Biology physical execution completed but scientific interpretation failed. The visual baseline abstained on all six views. These components
 have different maturity and do not together establish a general autonomous lab.
 
 ## Primary figure

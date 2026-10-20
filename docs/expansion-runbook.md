@@ -137,9 +137,7 @@ identify whether their timestamp came from the run report or the local artifact
 modification time. Do not present a file timestamp as experimental timing.
 
 The remote text-model transport (`labenv/remote_model.py`) has a local mock-server
-test, but is not connected to the running frozen comparison. It must be selected
-and qualified in a new runner configuration, with reported provider usage and
-model revision, before claiming a frontier-model run. No provider credentials
+test, and is now selectable in the full-cell runner using `--model-endpoint`, `--remote-model`, and `--remote-model-revision`. Credentials are read from `AUTOLAB_AGENT_API_KEY`. It was not part of the frozen comparison and has not been qualified against a live external deployment; provider usage is retained without inventing missing token counts. No provider credentials
 were found or printed; no paid model calls have been made.
 
 ## Frozen comparison result and development follow-up

@@ -21,5 +21,6 @@ Authoring/syntax checks are complete. Required before claiming compatibility:
 
 The physical force predicate alone is not a scientific conclusion metric. No
 runtime import, upstream evaluation, Arena compatibility or policy success is
-claimed. The current host cannot access its Docker daemon; do not bypass this
-by silently changing the qualified Isaac environment.
+claimed. The current host cannot access Docker. The pinned checkout also documents a supported native `uv sync --extra dev` route (excluding cuRobo), and its setup skill prefers that route when uv is available. It is being installed in `vendor/IsaacLab-Arena/.venv`, isolated from the qualified robot-cell runtime. The older contributor Docker-only instruction conflicts with the newer installation guide; the documented native product route is used explicitly.
+
+`qualify_balance.py --output <new-directory> --num-envs 4` assembles a primitive fixture through the actual Arena builder with no robot embodiment. It checks two resets, negative shared-support state and positive termination after a commanded kinematic withdrawal. Until it has run successfully, this script remains an authored qualification, not integration evidence.

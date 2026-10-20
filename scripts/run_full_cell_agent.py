@@ -49,6 +49,7 @@ if a.balance_support and a.domain!='materials':p.error('Balance diagnostics requ
 if a.swap_materials and a.domain!='materials':
     p.error('--swap-materials applies only to the two-specimen materials cell')
 out=a.output_dir or ROOT/'reports/runs'/('full-cell-'+a.domain+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6])
+out=out.resolve()
 out.mkdir(parents=True,exist_ok=False)
 config=load_scenario(ROOT/f'configs/{a.domain}.multi.environment.json')
 if a.swap_materials:
