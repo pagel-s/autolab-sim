@@ -171,3 +171,7 @@ Do not present preparation jobs as liquid physics, inspection completion as a de
 Run `python3 scripts/run_protocol_benchmark.py` and inspect `reports/protocol-benchmark/summary.json`. This exercises 16 public cases with two deterministic policies (32 runs). Keep protocol, operational, deadline and scientific scores separate. An expected fixed-policy failure demonstrates a gate; it is not an LLM result.
 
 Start the external agent boundary with `python3 scripts/serve_protocol_benchmark.py --domain materials --level operational_adaptation --port 8784`. Read `/observe` and `/actions`, submit a valid plan, then issue facility actions. See [protocol missions](protocol-missions.md) for interpretation submissions, the 16 KiB request bound and all evidence limitations. The server does not start Isaac or a model. Freeze prompts/policies before using evaluation cases.
+
+## Rehearsal milestone
+
+The mission API now exposes pre-commitment `rehearse` calls. Run `python3 scripts/demo_rehearsal.py` to verify paired scenario comparisons and final-episode isolation. The [build log](build-log.md) records UTC milestones and remaining work. Current rehearsal evidence is contract-level and deterministic; it is not an LLM comparison or a physical rollout.

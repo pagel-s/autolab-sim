@@ -93,3 +93,11 @@ The current work establishes executable benchmark contracts and causal validity 
 The initial matrix passes all 16 adaptive-reference cases across development/evaluation (32 runs including the fixed comparator). Both policies submit valid plans in all cases. The adaptive policy completes all 16 within the modeled deadline. The fixed policy completes 14, with 12 within deadline: two materials cases stop on failed inspection; two biology cases finish late after waiting for the designated reader. Both policies pass all four scientific interpretation cases. These are deterministic, authored-case results—not LLM results or evidence of broad generalization.
 
 The regression suite passes 88 tests. The full traces and hash manifests are in [the matrix summary](../reports/protocol-benchmark/summary.json). Physical fixture evidence from earlier checkpoints is unchanged and does not qualify the new inspection/release contracts.
+
+## Bounded rehearsal tool
+
+Before committing a plan, call `rehearse` with `plan`, `trials` (integer 1–4), and `recover_release` (boolean). At most three batches are available per session. Candidate revisions share the same authored rehearsal worlds; the final world is never cloned into rehearsal. Operational/scientific state and resources in the final episode remain unchanged. Rehearsal uses dummy process outcomes and cannot retrieve published scientific results.
+
+The tool evaluates instrument bindings with the existing deterministic scheduler and an optional release-retry strategy. It does not accept arbitrary controller programs or synthesize new diagnostic actions. Fault distributions are explicit engineering assumptions; these are serial contract runs, not GPU physics or a calibrated predictive twin. Wall time and trial action counts are reported.
+
+Run `python3 scripts/demo_rehearsal.py` for paired candidate evaluations in both domains. See [dated build milestones](build-log.md).

@@ -7,6 +7,9 @@ def action_schema():
     for action,field in (('submit_plan','plan'),('submit_science','submission')):
         schema['oneOf'].append(dict(type='object',properties={'action':{'const':action},field:{'type':'object'}},
                                     required=['action',field],additionalProperties=False))
+    schema['oneOf'].append(dict(type='object',properties={'action':{'const':'rehearse'},
+        'plan':{'type':'object'},'trials':{'type':'integer','minimum':1,'maximum':4},
+        'recover_release':{'type':'boolean'}},required=['action','plan','trials','recover_release'],additionalProperties=False))
     return schema
 
 

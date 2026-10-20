@@ -270,11 +270,14 @@ class MissionSession:
         self.interface_trace = []
         self.interface_actions = 0
         self.released = {}
+        self.rehearsal_batches = 0
+        self.rehearsal_results = []
         return self.observe()
 
     def observe(self):
         observation = dict(task=public_task(self.case), plan_accepted=self.plan is not None,
                            plan_attempts_remaining=3-self.plan_attempts, finished=self.finished,
+                           rehearsal_batches_remaining=3-self.rehearsal_batches,
                            interface_actions_remaining=max(0,self.case['configuration']['max_actions']+10-self.interface_actions),
                            scientific_submission_required=self.case['level']=='experimental_interpretation')
         if self.plan is not None:
@@ -295,6 +298,20 @@ class MissionSession:
         if not isinstance(action,dict):
             return dict(accepted=False,reason='action must be an object')
         kind = action.get('action')
+        if kind=='rehearse':
+            if self.plan is not None or self.rehearsal_batches>=3:
+                return dict(accepted=False,reason='rehearsal available only before plan commitment; at most three batches')
+            if set(action)!={'action','plan','trials','recover_release'} or type(action['trials']) is not int or not 1<=action['trials']<=4 or type(action['recover_release']) is not bool:
+                return dict(accepted=False,reason='invalid bounded rehearsal request')
+            score=validate_plan(self.case,action['plan'])
+            if not score['valid']:
+                return dict(accepted=False,**score)
+            from .rehearsal import rehearse
+            batch=self.rehearsal_batches
+            self.rehearsal_batches+=1
+            result=rehearse(self.case['domain'],self.case['level'],action['plan'],action['trials'],action['recover_release'],batch)
+            self.rehearsal_results.append(deepcopy(result))
+            return dict(accepted=True,result=result)
         if kind=='submit_plan':
             if self.plan is not None or self.plan_attempts>=3:
                 return dict(accepted=False,reason='plan submission closed')
@@ -346,4 +363,5 @@ class MissionSession:
                                    rejections=sum(not t['response']['accepted'] for t in self.interface_trace),
                                    release_retries=sum(s['release_retries'] for s in self.env.samples.values())),
                     scientific=self.science, submission=self.submission,
+                    rehearsals=deepcopy(self.rehearsal_results),
                     interface_trace=deepcopy(self.interface_trace), trace=deepcopy(self.env.trace))
