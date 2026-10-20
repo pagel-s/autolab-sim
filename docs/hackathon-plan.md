@@ -108,6 +108,64 @@ perception and assistance. Our intended distinction is experimentally consequent
 action and reproducible scientific-outcome scoring. No XR headset or LabOS
 integration is required for this extension.
 
+### 5. Simulate the experiment's physical process — gated multiphysics extension
+
+User broadened scope on 2026-10-20 to include fluidics and solid mechanics.
+Extend beyond robot/fixture dynamics to physical sample processes when they
+support a meaningful scientific-agent experiment. This is intended exploratory
+scope, not a commitment to implement every solver or candidate below.
+
+Relevant stack:
+
+- [NVIDIA Warp](https://developer.nvidia.com/warp-python): GPU programming for
+  custom computational physics, including fluids and elastic materials.
+- [Newton](https://developer.nvidia.com/newton-physics): modular robotics physics
+  built on Warp, with deformable and granular solvers among its capabilities.
+  Qualify the particular solver needed; do not assume arbitrary liquid handling,
+  fracture or constitutive behavior is implemented by installing Newton.
+- [PhysicsNeMo](https://developer.nvidia.com/physicsnemo): physics-ML models and
+  surrogate training for domains including fluid dynamics and structural mechanics.
+  It is not a universal pretrained laboratory simulator. Training data, boundary
+  conditions and independent validation remain necessary.
+
+Candidate work packages, in proposed feasibility order:
+
+| Candidate | Agent's scientific task | Physically consequential challenge | Completion gate |
+|---|---|---|---|
+| Viscosity-sensitive dispensing | Deliver a specified amount reliably while minimizing time and wasted sample; adapt aspiration/dispense timing | Commanded volume differs from delivered volume and can corrupt downstream concentrations | Reproduce independent transfer measurements across held-out conditions, conserve mass and separate calibration from evaluation |
+| Microfluidic mixing | Select flow conditions or a mixer configuration meeting an outlet-uniformity target and pressure/sample constraints | A visually blended projection or coarse numerical solution can hide concentration heterogeneity | Validated flow/transport solver, spatial mixing metric, pressure checks and grid/time-step convergence before scoring agent optimization |
+| Deformable specimen testing | Infer stiffness or compare structures under a specified loading protocol | Alignment, boundary conditions and loading rate can change the inferred response | Verify an elastic reference case first; independently validate each added nonlinear/viscoelastic model before interpreting energy absorption |
+
+Literature anchors for investigation:
+
+- [Optimization of liquid handling parameters for viscous liquid transfers with
+  pipetting robots, a “sticky situation”](https://doi.org/10.1039/D3DD00255A),
+  Digital Discovery (2024). Relevant to parameter calibration on real pipetting
+  robots. Full methods/data extraction and reuse checks are still required;
+  the publisher blocked full-text retrieval during this scoping pass.
+- [Stroock et al., Chaotic mixer for microchannels](https://doi.org/10.1126/science.1066238),
+  Science (2002). Relevant starting point for low-Reynolds-number mixing;
+  reproducing its three-dimensional grooved geometry is a separate validation
+  task, not something a generic 2D diffusion demo establishes.
+- Existing BEAR material records remain the experimental anchor for the materials
+  campaign. A linear-elastic model alone does not reproduce their nonlinear
+  energy-absorption tests.
+
+Implement sample-process solvers behind a separate scientific-provider interface
+with explicit units, geometry/material parameters, boundary conditions, solver
+version, uncertainty/validity domain and provenance. Exchange device actions and
+measurements with the robotics environment rather than requiring an engine
+migration. Rigid contact, continuum physics, recorded data and learned surrogates
+must remain identifiable in every result.
+
+An ambitious follow-on is **fidelity-aware rehearsal**: let the agent decide
+whether a cheap surrogate is adequate or a more expensive solver/diagnostic is
+needed before making a recommendation. Compare fixed cheap, fixed reference and
+adaptive fidelity under declared budgets. Evaluate on an independent reference
+or held-out experimental measurements; never use a surrogate to grade itself.
+Report error, scientific validity and all relevant simulation/training costs.
+This test follows qualification of one physical process; it is not implemented yet.
+
 ### Demonstration target
 
 An agent observes an apparently superior candidate, identifies uncertainty about
