@@ -50,7 +50,11 @@ class IsaacContactFixture:
     def withdraw(self):
         self.support.set_world_pose(position=self.np.array([.06, 0, -.2]))
 
-    def reset(self, offset_m, supported):
+    def reset(self, offset_m, supported, mass_kg=.008):
+        import math
+        if not math.isfinite(mass_kg) or mass_kg <= 0:
+            raise ValueError("Specimen mass must be finite and positive")
+        self.sample.set_mass(mass_kg)
         self.support.set_world_pose(position=self.np.array([.06, 0, 0 if supported else -.2]))
         self.sample.set_world_pose(position=self.np.array([offset_m, 0, .035]),
                                    orientation=self.np.array([1., 0, 0, 0]))
@@ -60,11 +64,11 @@ class IsaacContactFixture:
 
 
 class LiveContactEpisode(ContactReplay):
-    def __init__(self, fixture, offset_m, supported):
+    def __init__(self, fixture, offset_m, supported, mass_kg=.008):
         self.fixture = fixture
-        initial = fixture.reset(offset_m, supported)
+        initial = fixture.reset(offset_m, supported, mass_kg)
         # Only evaluator uses truth. Observation contains the actual measured force.
-        super().__init__(dict(mass_truth_kg=.008,
+        super().__init__(dict(mass_truth_kg=mass_kg,
                               shared_reading_kg=initial["balance_reading_kg"],
                               released_reading_kg=initial["balance_reading_kg"]), supported)
         self.initial_physics = initial

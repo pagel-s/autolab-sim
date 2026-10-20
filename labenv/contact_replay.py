@@ -5,6 +5,13 @@ Truth and evaluation scores must never be returned as tool observations.
 """
 from copy import deepcopy
 
+DIAGNOSTIC_TOOLS = {
+    "inspect_support": "Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.",
+    "withdraw_support": "Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.",
+    "reweigh": "Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.",
+    "accept": "Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement.",
+}
+
 
 class ContactReplay:
     def __init__(self, measurement, supported=True):
@@ -24,6 +31,7 @@ class ContactReplay:
             "balance_reading_kg": self._reading,
             "fixture": "Balance pan beside a positioning support; clearance is unverified.",
             "measurement_current": self._fresh,
+            "tool_semantics": deepcopy(DIAGNOSTIC_TOOLS),
         }
 
     def step(self, action):

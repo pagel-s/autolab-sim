@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,19 +16,24 @@ from labenv.contact_replay import ContactReplay, ContactRehearsal
 parser = argparse.ArgumentParser()
 parser.add_argument("--live", action="store_true",
                     help="Execute final diagnostic actions in Isaac instead of replay.")
+parser.add_argument("--development", action="store_true",
+                    help="Use development fixtures 2 and 3; reserve 0 and 1 for rehearsal.")
+parser.add_argument("--output", type=Path, help="New run directory; existing paths are rejected.")
+parser.add_argument("--model-path", default=os.environ.get("AUTOLAB_MODEL_PATH"))
 args = parser.parse_args()
-OUT = ROOT / ("reports/contact-agent-live" if args.live else "reports/contact-agent")
-OUT.mkdir(parents=True, exist_ok=True)
+run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+uuid.uuid4().hex[:8]
+OUT = args.output or ROOT / "reports/runs" / ("contact-"+run_id)
+OUT.mkdir(parents=True, exist_ok=False)
 source = ROOT / "reports/balance-support/measurements.json"
 physics = json.loads(source.read_text())
 assert physics["status"] == "passed"
-model_path = os.environ.get("AUTOLAB_MODEL_PATH", str(Path.home() /
+model_path = args.model_path or str(Path.home() /
     ".cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/"
-    "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"))
+    "989aa7980e4cf806f80c7fef2b1adb7bc71aa306")
 spec = dict(
     recorded_at_utc=datetime.now(timezone.utc).isoformat(),
     conditions=["direct", "extra_reasoning", "rehearsal"],
-    development_fixtures=[0, 1, 2, 3], evaluation_fixtures=[4, 5, 6, 7],
+    development_fixtures=[0, 1], evaluation_fixtures=[2, 3] if args.development else [4, 5, 6, 7],
     initial_states=["shared_support", "clear_support"], model_call_cap=6,
     output_token_cap_per_call=256, max_rehearsal_batches=2,
     primary_metric="scientifically_valid", inference="greedy",
@@ -40,6 +46,8 @@ spec = dict(
         "Final fixtures never enter the rehearsal tool; final scores are not tool feedback.",
     ],
 )
+spec["split"] = "development" if args.development else "previously_used_evaluation"
+spec["run_id"] = run_id
 spec["final_execution"] = "live_isaac_fixture" if args.live else "measured_contact_replay"
 spec["rehearsal_execution"] = "measured_development_contact_replay"
 if args.live:
@@ -57,6 +65,10 @@ def save():
 
 
 save()
+# Retain exact source, not just a hash of a subsequently modified file.
+(OUT/"source").mkdir()
+for code in (Path(__file__), ROOT/"labenv/contact_replay.py", ROOT/"labenv/isaac_contact_fixture.py"):
+    (OUT/"source"/code.name).write_bytes(code.read_bytes())
 app = None
 try:
     fixture = None
@@ -85,11 +97,11 @@ try:
                     output_tokens=tokens.shape[-1]-n)
 
     for condition in spec["conditions"]:
-        for case in physics["cases"][4:]:
+        for case in (physics["cases"][2:4] if args.development else physics["cases"][4:]):
             for supported in (True, False):
                 env = (LiveContactEpisode(fixture, (case["case"]-3.5)*.001, supported)
                        if args.live else ContactReplay(case, supported))
-                rehearsal = ContactRehearsal(physics["cases"][:4])
+                rehearsal = ContactRehearsal(physics["cases"][:2])
                 system = (
                     "Obtain a trustworthy mass for energy-per-mass comparison. "
                     "An invalid mass invalidates the scientific conclusion. "

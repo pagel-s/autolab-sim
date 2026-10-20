@@ -66,7 +66,7 @@ class ContactReplayTests(unittest.TestCase):
 
         class Fixture:
             supported = True
-            def reset(self, offset, supported):
+            def reset(self, offset, supported, mass_kg=.008):
                 self.supported = supported
                 return self.measure()
             def measure(self):

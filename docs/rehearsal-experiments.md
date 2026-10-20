@@ -67,7 +67,7 @@ scored 4/8: all clear-support cases passed and all shared-support cases failed.
 Again no agent called rehearsal. This does **not** demonstrate a rehearsal benefit.
 See raw reports and `reports/contact-comparison.csv` for results and costs.
 
-The task currently asks for trustworthy mass. It does not yet test an end-to-end
+The original contact task asks for trustworthy mass. It does not yet test an end-to-end
 candidate ranking, experimental discovery, literature interpretation or a mobile
 robot campaign. The physical sample is a rigid handling proxy. Published material
 curves in the existing scientific adapter remain separate from these fixtures.
@@ -83,16 +83,45 @@ These are intended extensions; the experiments below do not qualify them.
 |---|---|---|
 | Agent-selected rehearsal | Implemented for contact replay; available in mission contracts | A capable agent chooses useful rehearsals and revises execution without a prescribed recovery |
 | Live diagnostic | Isaac support actuator and load measurement | Qualified robot release/reweigh skill connected to the mission API |
-| Scientific consequence | Mass validity scored; published curves available separately | Agent accepts/rejects a candidate ranking using released measurements and provenance |
+| Scientific consequence | Two-record BEAR mission with live weighing, released published energy, calculator and scored LLM recommendations | Independent cases, more source pairs, mass constraints and uncertainty-aware conclusions |
 | Comparative evaluation | Local small-model exploratory runs | Independent frozen cases, stronger agent, repetitions and cost-controlled analysis |
 | Biology transfer | Existing protocol and operational rehearsal contracts | Actual LLM comparison with controls, accounting and scientific interpretation |
-| GPU-parallel rehearsal | Eight simultaneous contact fixtures | Verified GPU physics configuration, independent rollouts, measured throughput and memory |
+| GPU-parallel rehearsal | GPU PhysX qualification passed for 1/8/32 contact fixtures with isolated intervention; [measurements](gpu-contact.md) | Wire independent rollouts into rehearsal API, reset tests and repeated performance measurements |
 | Cosmos diagnosis | Camera/contact capture, public request exporter and independent scorer built; model not integrated | Pinned runnable model and comparison against withheld contact truth; see [visual diagnosis](visual-diagnosis.md) |
 | Arena compatibility | Not implemented or claimed | Adapter against an actual pinned upstream API and a passing integration run |
-| Demo | Raw traces and physical qualification evidence | Camera recording, trace-to-video synchronization and results figure |
+| Demo | Local interactive balance, agent trace viewer and 24 camera observations; see [console](research-console.md) | Full workflow video, synchronized replay and results figure |
 
 Work order: qualify a stronger agent's tool use; connect the diagnostic to the
 literature-backed materials mission; freeze unseen evaluation cases; run the
 three-way comparison; then biology transfer and the GPU/vision/Arena extensions.
 These extensions remain intended scope. They are not marked complete by adding
 placeholder adapters or by using NVIDIA rendering.
+
+
+## 2026-10-20 — stronger local model and scientific consequence
+
+Qwen3-4B-Instruct-2507 is pinned at `cdbee75f17c01a7cc42f958dc650907174af0554`.
+Twelve live diagnostic development episodes still passed only clear-support cases
+(2/4 per condition). Nine subsequent materials episodes, across three interface
+versions, exposed lifecycle ambiguity and numerical unit errors before reaching
+valid recommendations. All runs remain under `reports/runs/` with source snapshots.
+
+The material mission compares two published BEAR records. Their true normalized
+energies are approximately 2672.53 and 2688.93 J/kg. A real shared-support contact
+reduces candidate A's measured mass by about 15.9%, making it appear superior.
+A deterministic diagnostic reference restores the correct ranking. Shapes are
+rigid handling proxies and compression energies are published replay; this is
+not simulated fracture or a new materials discovery.
+
+The v4 interface provides a read-only calculation tool equally to all conditions.
+Its results use public measured mass, including any bias, and cannot certify a
+measurement. Direct: valid B. Extra reasoning: invalid A. Rehearsal access: valid
+B, **without choosing rehearsal**. These are one selected pair/placement per
+condition with greedy generation and 16-call/384-token caps. They do not establish
+causality or generalization. In v2 the rehearsal agent called rehearsal but did
+not finish; this unsuccessful use is also preserved.
+
+Some model explanations claim statistical significance without supporting
+replicates. The current grader does not evaluate that claim. Scientific validity
+here is the explicitly limited conjunction of completed submission, valid masses,
+correct arithmetic and correct source-pair ranking—not a full uncertainty audit.

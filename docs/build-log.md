@@ -76,3 +76,42 @@ Each completed milestone will receive its own timestamp, commit/evidence referen
   These are not model results. No Cosmos inference has run in this milestone.
 - Full software/evidence suite: 104 tests passed.
 - Reproduction and remaining gates: [visual diagnosis](visual-diagnosis.md).
+
+
+## 2026-10-20, 15:43–16:01 UTC — scientific mission and GPU qualification
+
+- Downloaded/pinned Qwen3-4B-Instruct-2507 locally; added immutable per-run source
+  snapshots and complete model/tool traces. Ran 12 live diagnostic episodes and
+  nine material-mission episodes across three documented interface versions.
+- Connected two published BEAR compression records to live proxy-mass weighing.
+  Physical support bias reverses the apparent ranking; deterministic recovery
+  restores it. This is a selected development pair, not an independent test.
+- Preserved failed v2 lifecycle and v3 unit-conversion runs. Added explicit task
+  semantics and a public-data calculator. V4 yields valid direct and rehearsal-
+  access recommendations, invalid extra-reasoning recommendation. No successful
+  agent calls rehearsal; no rehearsal benefit demonstrated.
+- Added cost/outcome CSV, local trace playback, interactive measured replay/live
+  Isaac controls, and a camera-evidence browser. [Viewing runbook](research-console.md).
+- GPU PhysX checks pass for 1, 8 and 32 contact fixtures after correcting static
+  support motion to a kinematic actuator. Isolated intervention, force conservation
+  and restored readings verified. [Timing evidence and limits](gpu-contact.md).
+- Cosmos checkpoint metadata pinned, but model files are access-gated. No terms
+  accepted or identity shared. No Cosmos inference result claimed.
+- Inspected official Arena source at `dc775643623c501a755fa372613051a06733ee0b`;
+  no adapter or integration qualification claimed.
+- Software suite: 112 tests passed, including HTTP boundaries, mission lifecycle,
+  private-truth separation, calculator behavior and stale measurement handling.
+
+## 2026-10-20, 16:03 UTC — live console handoff verification
+
+- Started the live console on localhost:8785. Browser controls measured 7.092 g
+  with shared support, marked the reading stale after withdrawal, reweighed at
+  8.000 g, and returned a scientifically valid accepted measurement.
+- Verified agent replay advances to the actual recorded diagnostic and displays
+  the recorded response and independent final score. Inspected the saved live
+  camera frame at `reports/research-console-live.png`.
+- Browser screenshot capture timed out; UI state checks and simulator camera
+  inspection succeeded. No full-page screenshot claimed.
+- Final suite still passes 112 tests. Full stretch scope remains open: independent
+  evaluation, biology-agent transfer, robot-operated diagnostics, batched rehearsal
+  integration, Cosmos inference, Arena task and multiphysics qualification.
