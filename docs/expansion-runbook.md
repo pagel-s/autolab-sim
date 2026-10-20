@@ -137,7 +137,7 @@ identify whether their timestamp came from the run report or the local artifact
 modification time. Do not present a file timestamp as experimental timing.
 
 The remote text-model transport (`labenv/remote_model.py`) has a local mock-server
-test, and is now selectable in the full-cell runner using `--model-endpoint`, `--remote-model`, and `--remote-model-revision`. Credentials are read from `AUTOLAB_AGENT_API_KEY`. It was not part of the frozen comparison and has not been qualified against a live external deployment; provider usage is retained without inventing missing token counts. No provider credentials
+test, and is now selectable in the full-cell runner using `--model-endpoint`, `--remote-model`, and `--remote-model-revision`. Credentials are read from `AUTOLAB_AGENT_API_KEY`. It was not part of the original 4B frozen comparison and has now been qualified against an actual local 14B NF4 deployment; provider usage is retained without inventing missing token counts. No provider credentials
 were found or printed; no paid model calls have been made.
 
 ## Frozen comparison result and development follow-up
@@ -227,3 +227,21 @@ use alongside one running Isaac mobile qualification measured 13,150 MiB on the
 16,376 MiB RTX 4080. This is a memory/transport check, not agent competence.
 The separate frozen comparison is
 `benchmarks/full-cell-measurement-validity-qwen14b-v1.json`.
+
+## Current sequential follow-ups
+
+`reports/expansion/qwen14b-validity-20261020-v1/status.json` records the active non-thinking study. `reports/expansion/followup-queue-20261020-v2/status.json` waits for its terminal state, then executes a real mobile-agent episode, validates independent Arena worlds, runs native Cosmos against the actual full-cell environment with and without raw camera input, and finally qualifies bounded-thinking inference and runs its separately specified comparison. One Isaac application runs at a time. Infrastructure failures stop dependent work; agent and physical failures remain reported outcomes. The queue freezes its implementation and checks service process identity before a graceful model switch.
+
+Do not edit frozen source while these studies run. The thinking study is an exploratory development follow-up, with explicitly different output-token limits; it is not a retrospective replacement for earlier results.
+
+Full-route scripted mobile replay: http://127.0.0.1:8785/reports/mobile-manipulation-019/execution.mp4
+
+LLM mobile replay, once recorded: http://127.0.0.1:8785/?run=full-cell-mobile-agent-001
+
+The mobile model chooses among all public waypoints, then stage-appropriate grasp/deposit skills. Exact simulator odometry and privileged IK are disclosed assistance. It is not a general navigation policy.
+
+## Readiness acceptance
+
+Run `python3 scripts/check_lab_readiness.py --strict` to inspect evidence-backed gates. It writes `reports/lab-readiness.json` and returns nonzero while required evidence is missing. A successful component does not silently satisfy a broader integration requirement. Full robot rehearsal, same-world mobile scientific handoff, numerical process/device coupling and external-host reproduction are explicitly open until measured.
+
+No presentation media work is queued. Raw physical run recordings remain diagnostic evidence. Tomorrow's figure concept is noted in `docs/expansion-status.md`, with no new figure-generation task.

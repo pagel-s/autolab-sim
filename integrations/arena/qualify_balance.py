@@ -6,10 +6,12 @@ kinematic fixture motion. Does not qualify scientific measurement acceptance.
 import argparse,json,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
-p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--num-envs',type=int,default=4);p.add_argument('--scientific-interface',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--num-envs',type=int,default=4);p.add_argument('--scientific-interface',action='store_true');p.add_argument('--isolation',action='store_true');a=p.parse_args()
+if a.isolation and (not a.scientific_interface or a.num_envs<2):p.error('Isolation requires scientific interface and at least two environments')
 a.output.mkdir(parents=True,exist_ok=False)
 from isaaclab.app import AppLauncher
 launcher=AppLauncher(headless=True);app=launcher.app
+source_bytes=Path(__file__).read_bytes();interface_bytes=(ROOT/'integrations/arena/scientific_interface.py').read_bytes();task_bytes=(ROOT/'integrations/arena/balance_task.py').read_bytes()
 report=dict(status='running',num_envs=a.num_envs,scope='Arena build/reset and contact predicate; no robot control',resets=[])
 try:
     import torch
@@ -48,6 +50,25 @@ try:
         for _ in range(60):env.step(actions)
         negative=task.predicate(env).cpu().tolist()
         forces_before=env.scene.sensors['sample_contact'].data.normal_force_matrix_w.torch.cpu().tolist()
+        if a.isolation:
+            selected=list(range(0,a.num_envs,2))
+            interface.command('reweigh');interface.command('accept')
+            interface.command('withdraw_support',selected)
+            if any(interface.command('accept',selected)['accepted']):raise RuntimeError('Selected worlds accepted stale readings')
+            for _ in range(60):env.step(actions)
+            interface.command('reweigh');interface.command('accept')
+            validity=interface.evaluate(.008)
+            expected=[i in selected for i in range(a.num_envs)]
+            physical=task.predicate(env).cpu().tolist()
+            if validity['scientifically_valid']!=expected or physical!=expected:raise RuntimeError('Per-world physical intervention or scoring leaked')
+            interface.reset(torch.tensor(selected,device=env.device))
+            if not bool(interface.accepted[1::2].all()) or bool(interface.accepted[::2].any()):raise RuntimeError('Selected reset leaked acceptance lineage')
+            report.setdefault('isolation_checks',[]).append(dict(selected_env_ids=selected,evaluator=validity,physical_termination_before_reset=physical,subset_reset_isolated=True))
+            interface.reset()
+            for name in ('pan','support','sample'):
+                asset=env.scene[name];state=asset.data.default_root_state.clone();state[:,:3]+=env.scene.env_origins
+                asset.write_root_pose_to_sim(state[:,:7]);asset.write_root_velocity_to_sim(state[:,7:])
+            for _ in range(60):env.step(actions)
         if a.scientific_interface:
             commands=[dict(action='inspect_support',response=interface.command('inspect_support')),dict(action='reweigh',response=interface.command('reweigh')),dict(action='accept',response=interface.command('accept'))]
             invalid_reading_score=interface.evaluate(.008)
@@ -77,11 +98,12 @@ try:
         report['resets'].append(dict(negative_control_success=negative,positive_termination_observed=seen.cpu().tolist(),initial_contact_forces=forces_before))
         if any(negative) or not bool(seen.all()):raise RuntimeError('Contact restoration negative/positive gate failed')
     elapsed=time.perf_counter()-start
-    report.update(status='passed',elapsed_seconds=elapsed,environment_type=type(env).__name__,control_steps=360 if a.scientific_interface else 240,environment_steps=(360 if a.scientific_interface else 240)*a.num_envs,environment_steps_per_second=(360 if a.scientific_interface else 240)*a.num_envs/elapsed,physics_dt_s=env.physics_dt,control_dt_s=env.step_dt,timing_scope='Stepping and two resets; excludes process launch and scene construction')
+    counted_steps=(360 if a.scientific_interface else 240)+(240 if a.isolation else 0)
+    report.update(status='passed',elapsed_seconds=elapsed,environment_type=type(env).__name__,control_steps=counted_steps,environment_steps=counted_steps*a.num_envs,environment_steps_per_second=counted_steps*a.num_envs/elapsed,physics_dt_s=env.physics_dt,control_dt_s=env.step_dt,timing_scope='Stepping and two resets; excludes process launch and scene construction')
     env.close()
 except Exception as exc:
     report.update(status='failed',error=repr(exc));raise
 finally:
-    (a.output/'scientific_interface.py').write_bytes((ROOT/'integrations/arena/scientific_interface.py').read_bytes())
+    (a.output/'scientific_interface.py').write_bytes(interface_bytes)
     (a.output/'qualification.json').write_text(json.dumps(report,indent=2)+'\n')
-    (a.output/'source.py').write_bytes(Path(__file__).read_bytes());(a.output/'balance_task.py').write_bytes((ROOT/'integrations/arena/balance_task.py').read_bytes());app.close()
+    (a.output/'source.py').write_bytes(source_bytes);(a.output/'balance_task.py').write_bytes(task_bytes);app.close()

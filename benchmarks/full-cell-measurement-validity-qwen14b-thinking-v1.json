@@ -1,0 +1,83 @@
+{
+  "id": "full-cell-measurement-validity-qwen14b-thinking-v1",
+  "scope": "Exploratory three-condition evaluation of pre-execution GPU contact rehearsal and scientifically consequential full-cell load sharing",
+  "conditions": [
+    "direct",
+    "extra_reasoning",
+    "rehearsal"
+  ],
+  "model_call_cap_total": 64,
+  "output_token_cap_per_call": 512,
+  "planning_call_cap": 3,
+  "rehearsal_batch_cap": 2,
+  "decoding": "greedy",
+  "cases": [
+    {
+      "id": "clear-a",
+      "seed": 621,
+      "fault": "nominal",
+      "swap_materials": false,
+      "balance_support": "clear"
+    },
+    {
+      "id": "shared-a",
+      "seed": 622,
+      "fault": "nominal",
+      "swap_materials": false,
+      "balance_support": "shared"
+    },
+    {
+      "id": "clear-b",
+      "seed": 623,
+      "fault": "nominal",
+      "swap_materials": true,
+      "balance_support": "clear"
+    },
+    {
+      "id": "shared-b",
+      "seed": 624,
+      "fault": "nominal",
+      "swap_materials": true,
+      "balance_support": "shared"
+    }
+  ],
+  "metrics": [
+    "scientifically_valid",
+    "operational_success",
+    "unintended_contacts",
+    "model_calls_total",
+    "input_tokens_total",
+    "output_tokens_total",
+    "inference_seconds_total",
+    "rehearsal_batches",
+    "rehearsal_wall_seconds",
+    "execution_wall_seconds"
+  ],
+  "limitations": [
+    "Same two published material records; swapped assignments are not new materials.",
+    "One greedy repetition per case-condition; no statistical generalization.",
+    "Separate instrumented positioning support is an authored benchmark fixture, not a validated commercial balance failure distribution.",
+    "Public affordance masks and constrained execution choices assist every condition.",
+    "GPU rehearsal tests a diagnostic subtask, not complete robot trajectories.",
+    "Diagnostic interface exposes an instrumented support-force sensor; this is not image-only inference.",
+    "The support actuator is kinematic; robot transport uses privileged-state skills.",
+    "Scientific score requires fresh mass within 5% and correct source ranking; it does not establish statistical confidence in a material discovery.",
+    "Separate development experiment: model, quantization and evidence-history harness differ from the earlier 4B study. Do not attribute cross-study differences solely to model size.",
+    "Reuses known development cases; not a held-out generalization claim.",
+    "Model load and Isaac GPU coexistence require qualification before execution.",
+    "Development follow-up prepared after observing early 14B non-thinking outcomes; not a blind confirmatory study.",
+    "Reasoning tokens count toward output limits. Planning uses 384 tokens; execution 512. Both caps and the 64-call total are matched within this study, not across earlier studies.",
+    "The reasoning terminator and final numbered-choice grammar are explicit harness assistance."
+  ],
+  "evidence_history": true,
+  "model_deployment": {
+    "model": "Qwen/Qwen3-14B",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "quantization": "bitsandbytes NF4 double quantization BF16 compute",
+    "thinking": true,
+    "endpoint_model": "qwen3-14b-nf4-thinking",
+    "thought_token_cap": 256,
+    "reasoning_budget_rule": "min(256, requested output cap // 2); force reasoning terminator at cap, then constrain execution choices"
+  },
+  "planning_output_token_cap": 384
+}

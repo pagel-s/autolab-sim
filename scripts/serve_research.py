@@ -5,7 +5,8 @@ from http.server import HTTPServer
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from labenv.research_viewer import Console, handler_for
+from labenv.research_viewer import Console
+from labenv.research_catalog import handler_for
 
 p = argparse.ArgumentParser()
 p.add_argument("--port", type=int, default=8785)

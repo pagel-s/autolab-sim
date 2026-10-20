@@ -7,7 +7,11 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+if not 1<=args.agent_max_calls<=64:parser.error('Agent call cap must be 1..64')
+if args.agent_endpoint and not (args.pickup and args.agent_model and args.agent_revision):parser.error('Agent mode requires pickup, model and revision')
+if args.agent_endpoint and args.start_docked:parser.error('Agent mode must start at the origin')
+if args.agent_endpoint and not args.output.resolve().is_relative_to(ROOT):parser.error('Agent replay output must be inside this repository')
 if args.start_docked and not args.pickup:parser.error('--start-docked is only a manipulation development reset')
 if args.pickup and not (args.arm and args.dock):parser.error('--pickup requires --arm --dock')
 out=args.output;out.mkdir(parents=True,exist_ok=False)
@@ -165,8 +169,26 @@ try:
     from labenv.episode_video import EpisodeVideo
     for _ in range(240):backend.tick()
     video=EpisodeVideo(backend,out/'execution.mp4');video.provenance_caption='Physical wheel drives | Privileged waypoint control | No sample-process data';video.label='Physical mobile base | wheel-driven navigation qualification'
-    peak=0.; reached=[];payload_peak_offset=0.
-    for goal_index,goal in enumerate(goals):
+    peak=0.; reached=[];payload_peak_offset=0.;mobile_agent=None;agent_stage='navigation'
+    if args.agent_endpoint:
+        from labenv.mobile_agent import MobileAgent
+        def observe_mobile():
+            pos,q=chassis.get_world_pose()
+            return dict(physics_steps=backend.physics_steps,base_position_m=pos.tolist(),base_orientation_wxyz=q.tolist(),stage=agent_stage,
+              chassis_footprint_m=[.9,.65],stabilizer_centres_body_xy_m=[[-.43,-.38],[-.43,.38],[.43,-.38],[.43,.38]],foot_radius_m=.035,
+              bench_bounds_xy_m=[[2.3,.7],[2.9,1.3]],waypoints=[dict(id=i,xy_m=g,role='dock' if i==len(goals)-1 else 'station_approach' if i==len(goals)-2 else 'transit') for i,g in enumerate(goals)],
+              task='Dock, grasp the specimen, and deposit it on the target tray',route_assistance='Authored waypoint set and exact odometry; no preselected waypoint sequence')
+        mobile_agent=MobileAgent(args.agent_endpoint,args.agent_model,args.agent_revision,out,video,observe_mobile,args.agent_max_calls)
+    def navigation_goals():
+        if mobile_agent is None:
+            yield from enumerate(goals)
+        else:
+            while True:
+                command=mobile_agent.choose([dict(action='navigate',waypoint=i) for i in range(len(goals))])
+                i=command['waypoint'];yield i,goals[i]
+                if i==len(goals)-1:break
+                mobile_agent.finish(dict(outcome='accepted',reached_waypoint=i,odometry=observe_mobile()))
+    for goal_index,goal in navigation_goals():
         yaw_integral=0.
         for step in range(9600):
             pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))
@@ -231,6 +253,9 @@ try:
         arm_result['mount_error']=mount_error();report['mounted_arm']=arm_result
         if arm_result['mount_error']['translation_m']>.002 or arm_result['mount_error']['rotation_rad']>.01:raise RuntimeError('Rigid mount constraint violated')
         if arm_error>.03 or drift>.02:raise RuntimeError('Mounted-arm settling tolerance exceeded')
+    if mobile_agent:
+        agent_stage='docked'
+        mobile_agent.finish(dict(outcome='accepted',docked=True,supports_deployed=True,arm_check=arm_result,odometry=observe_mobile()))
     pickup_result=None
     if args.pickup:
         from scipy.spatial.transform import Rotation,Slerp
@@ -287,6 +312,8 @@ try:
             report['manipulation_trace'].append(dict(action='finger_target',position_m=value,physics_step=backend.physics_steps))
             arm.apply_action(ArticulationAction(joint_positions=np.array([value,value]),joint_indices=finger_indices))
             for _ in range(240):backend.tick()
+        agent_stage='docked'
+        if mobile_agent:mobile_agent.choose([dict(action='grasp',sample='specimen')])
         original=pick_sample.get_world_pose()[0].copy()
         fingers(.04);move_tcp(original+np.array([0,0,.18]));move_tcp(original+np.array([0,0,.021]));fingers(0.)
         forces=grasp_view.get_contact_force_matrix(dt=1/240)[0,:2]
@@ -294,12 +321,17 @@ try:
         move_tcp(original+np.array([0,0,.121]))
         lifted=pick_sample.get_world_pose()[0].copy()
         if lifted[2]-original[2]<.07:raise RuntimeError('Specimen did not physically follow mobile gripper')
+        if mobile_agent:mobile_agent.finish(dict(outcome='accepted',measured_lift_m=float(lifted[2]-original[2]),bilateral_contact=True))
+        agent_stage='holding'
+        if mobile_agent:mobile_agent.choose([dict(action='deposit',destination='target_tray')])
         destination=np.array([2.35,1.2,.63])
         move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
         for _ in range(240):backend.tick()
         final=pick_sample.get_world_pose()[0];error=float(np.linalg.norm(final-destination));support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,2]))
         pickup_result=dict(initial_position_m=original.tolist(),measured_lift_m=float(lifted[2]-original[2]),bilateral_grasp_forces_N=np.linalg.norm(forces,axis=1).tolist(),destination_error_m=error,tray_support_force_N=support,control='Privileged Cartesian IK and physical finger contact; no sample pose changes or grasp constraint')
         if error>.01 or support<.04:raise RuntimeError('Mobile deposit verification failed')
+        agent_stage='delivered'
+        if mobile_agent:mobile_agent.finish(dict(outcome='accepted',destination_error_m=error,tray_support_force_N=support))
     dock_result=None
     if args.dock:
         pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))
@@ -313,4 +345,5 @@ finally:
     (out/'source.py').write_bytes(SOURCE_BYTES)
     report['source_sha256']=hashlib.sha256(SOURCE_BYTES).hexdigest()
     (out/'qualification.json').write_text(json.dumps(report,indent=2)+'\n')
+    if 'mobile_agent' in locals() and mobile_agent is not None:mobile_agent.close(report)
     print('MOBILE',report['status'],out,flush=True);app.close()

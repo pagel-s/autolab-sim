@@ -54,3 +54,7 @@ OMNI_KIT_ACCEPT_EULA=yes ACCEPT_EULA=Y vendor/IsaacLab-Arena/.venv/bin/python \
 
 Remaining: robot embodiment connected to these commands, per-environment agent
 policies, standard evaluation CLI packaging, and complete laboratory rollouts.
+
+## Independent environment commands (validation pending)
+
+`command(action, env_ids=[...])` targets selected worlds, preserving all others' measurement and acceptance histories. CPU tests cover isolation and invalid-index rejection. `qualify_balance.py --scientific-interface --isolation --num-envs 16 --output <new-directory>` adds two physical tests: withdraw support only in alternating environments, verify selective scientific termination, and reset only those histories. This is queued as `arena-scientific-isolation-001`; do not call it physically qualified before that artifact passes.
