@@ -115,3 +115,24 @@ Each completed milestone will receive its own timestamp, commit/evidence referen
 - Final suite still passes 112 tests. Full stretch scope remains open: independent
   evaluation, biology-agent transfer, robot-operated diagnostics, batched rehearsal
   integration, Cosmos inference, Arena task and multiphysics qualification.
+
+
+## 2026-10-20T16:15:51.646519+00:00 — approved continuation
+
+- Added a bounded live GPU rehearsal API with separate evaluator audit, invalid-
+  plan rejection, budget limits, physical reset and repeated-batch qualification.
+  Four parallel development fixtures: uncorrected support cases invalid, corrected
+  cases valid; restored initial conditions reproduce readings. 7,200 world steps.
+- Fixed GPU reset tensor typing and unsupported individual velocity setters;
+  verify the batched velocity reset by reading it back. Retained failed and
+  intermediate reports. Concurrent Isaac startup stalled with the live console;
+  sequential runtime ownership succeeded and is documented.
+- Froze four new placement/support cases in commit `5815947`, then ran 12 LLM
+  episodes. Scientifically valid: direct 4/4, extra reasoning 1/4, rehearsal access
+  4/4. No rehearsal requests. Same source pair, so no materials-generalization or
+  rehearsal-advantage claim. Costs and failures preserved.
+- Rechecked Cosmos access: still gated. No account form or license acceptance
+  submitted. Software checks: 114 tests passed.
+- Updated maintained plan, runbook and results. Live console restored after GPU
+  experiments. GPU rehearsal-to-agent wiring, Arena, Cosmos and broader scientific
+  process/biology evaluation remain open.

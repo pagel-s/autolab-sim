@@ -8,7 +8,7 @@ for path in sorted((ROOT/'reports/runs').glob('materials-agent-*/results.json'))
     report = json.loads(path.read_text())
     for e in report['episodes']:
         row = dict(run=path.parent.name, interface=report['spec']['interface_version'],
-                   condition=e['condition'], **{k: e['score'][k] for k in (
+                   condition=e['condition'], fixture=e['fixture'], split=report['spec']['split'], **{k: e['score'][k] for k in (
                        'finished','correct_ranking','arithmetic_correct',
                        'all_measurements_valid','scientifically_valid')})
         row.update(model_calls=len(e['calls']),

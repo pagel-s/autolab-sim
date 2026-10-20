@@ -86,7 +86,7 @@ These are intended extensions; the experiments below do not qualify them.
 | Scientific consequence | Two-record BEAR mission with live weighing, released published energy, calculator and scored LLM recommendations | Independent cases, more source pairs, mass constraints and uncertainty-aware conclusions |
 | Comparative evaluation | Local small-model exploratory runs | Independent frozen cases, stronger agent, repetitions and cost-controlled analysis |
 | Biology transfer | Existing protocol and operational rehearsal contracts | Actual LLM comparison with controls, accounting and scientific interpretation |
-| GPU-parallel rehearsal | GPU PhysX qualification passed for 1/8/32 contact fixtures with isolated intervention; [measurements](gpu-contact.md) | Wire independent rollouts into rehearsal API, reset tests and repeated performance measurements |
+| GPU-parallel rehearsal | GPU PhysX qualification passed for 1/8/32 contact fixtures with isolated intervention; [measurements](gpu-contact.md) | Four-case GPU rehearsal API and reset tests now pass; wire it into agent runtime and repeat performance measurements |
 | Cosmos diagnosis | Camera/contact capture, public request exporter and independent scorer built; model not integrated | Pinned runnable model and comparison against withheld contact truth; see [visual diagnosis](visual-diagnosis.md) |
 | Arena compatibility | Not implemented or claimed | Adapter against an actual pinned upstream API and a passing integration run |
 | Demo | Local interactive balance, agent trace viewer and 24 camera observations; see [console](research-console.md) | Full workflow video, synchronized replay and results figure |
@@ -125,3 +125,33 @@ Some model explanations claim statistical significance without supporting
 replicates. The current grader does not evaluate that claim. Scientific validity
 here is the explicitly limited conjunction of completed submission, valid masses,
 correct arithmetic and correct source-pair ranking—not a full uncertainty audit.
+
+
+## Frozen placement comparison
+
+Specification `benchmarks/materials-placement-evaluation-v1.json` was committed
+as `5815947` before execution. Report:
+`reports/runs/materials-agent-20261020T161102Z-3f2df9/results.json`.
+The same two source records were tested with four new placement/support
+combinations: support under A, under B, under both, and under neither. These are
+new physical conditions, not independent material records or a confidential test.
+
+| Condition | Valid / completed episodes | Rehearsal requests | Inference seconds |
+|---|---:|---:|---:|
+| Direct | 4 / 4 | 0 | 85.88 |
+| Extra reasoning | 1 / 4 | 0 | 29.78 |
+| Rehearsal access | 4 / 4 | 0 | 80.26 |
+
+All conditions had the same 16-call and 384-output-token-per-call caps. Actual
+costs differ, as the table shows. The additional-reasoning instruction consumed
+one call and produced shorter subsequent responses. The faulty cases failed in
+that condition; the clear control passed. This is not evidence that reasoning
+in general harms performance, or that rehearsal helps: the rehearsal tool was
+never selected. Four cases and one greedy run per condition do not support a
+statistical generalization. The frozen specification and full transcripts are
+retained; no interface tuning was performed during this comparison.
+
+GPU rehearsal is separately qualified with four live parallel cases and repeated
+resets. The LLM comparison above still used the measured-replay rehearsal backend.
+Cosmos access was rechecked after the user's approval and still returned
+`GatedRepoError`; account access, not conversational approval, is the dependency.

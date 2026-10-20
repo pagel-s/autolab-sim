@@ -67,8 +67,28 @@ OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/run_materials_
   --model-path .cache/models/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554
 ```
 
-Run without the live viewer if GPU memory is constrained. Each run writes a new
+Stop the live viewer before running a separate Isaac experiment on this machine; concurrent application startup stalled during qualification. Restart the viewer afterward. Each run writes a new
 `reports/runs/materials-agent-<UTC>-<id>/` directory with source snapshots, model
 responses, tool feedback, provenance and independent scoring. Refresh the console
 when a new run finishes. Model weights are local cache files, not stored in Git.
 The selected BEAR pair and placement are development cases, not a blind test.
+
+To reproduce the frozen placement comparison, add:
+
+```text
+--evaluation-spec benchmarks/materials-placement-evaluation-v1.json
+```
+
+That runs four placement/support combinations in each of three conditions.
+The placement specification was committed before execution (`5815947`). The
+published material pair is reused, so these cases are not a held-out materials
+benchmark. Refresh Run overview after completion to load the new trace set.
+
+For the separate GPU rehearsal API qualification:
+
+```bash
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/qualify_gpu_rehearsal.py
+```
+
+This deterministic qualification does not call an LLM. Its evidence is stored
+under `reports/gpu-rehearsal/` and is not an agent episode in the replay selector.
