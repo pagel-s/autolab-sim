@@ -97,4 +97,3 @@ class ContactReplayTests(unittest.TestCase):
 
     def test_rehearsal_is_separate_bounded_and_hides_truth(self):
         test_rehearsal_is_separate_bounded_and_hides_truth()
-

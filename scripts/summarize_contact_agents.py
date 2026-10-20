@@ -29,7 +29,7 @@ for name in ("contact-agent", "contact-agent-live"):
             ))
 out = ROOT / "reports/contact-comparison.csv"
 with out.open("w") as stream:
-    writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+    writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
 print(out)
