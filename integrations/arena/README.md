@@ -58,3 +58,9 @@ policies, standard evaluation CLI packaging, and complete laboratory rollouts.
 ## Independent environment commands (validation pending)
 
 `command(action, env_ids=[...])` targets selected worlds, preserving all others' measurement and acceptance histories. CPU tests cover isolation and invalid-index rejection. `qualify_balance.py --scientific-interface --isolation --num-envs 16 --output <new-directory>` adds two physical tests: withdraw support only in alternating environments, verify selective scientific termination, and reset only those histories. This is queued as `arena-scientific-isolation-001`; do not call it physically qualified before that artifact passes.
+
+## Native policy-runner integration (runtime qualification queued)
+
+`instrument_actions.py` supplies an actual action-manager term (wait / inspect / withdraw / reweigh / accept) and public instrument observations. Commands are routed independently per environment. `instrument_policy.py` is a transparent sensor-based reference policy implementing upstream `PolicyBase`; it is not an LLM or learned robot policy.
+
+`qualify_policy_runner.py --num-envs 16 --output <fresh-directory>` uses upstream `rollout_policy`, alternating clear/shared support fixtures, full physical reset events and scientific termination. It requires 32 episodes and the native scientific success metric of 1.0. This qualifies the standard instrument-policy path, not robot-motor control through Arena. Its intended result is `reports/arena-policy-runner-001/qualification.json`; inspect that report before calling it passed.

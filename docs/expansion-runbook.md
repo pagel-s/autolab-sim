@@ -283,3 +283,7 @@ python3 scripts/run_lab_experiment.py --scenario materials --cosmos
 Run one at a time. The launcher refuses to compete with the validation queue. The console at http://127.0.0.1:8785/?view=live observes the active run. Each launch records its exact model revision, commands, logs and scores in `reports/launches/<run-id>/manifest.json`; raw run artifacts appear under `reports/runs/<run-id>/`. Scientific failure is a possible benchmark result, never silently turned into a successful experiment.
 
 Launcher defaults match named validation cases: nominal materials uses seed 621 and clear support; full-robot rehearsal uses a separate final seed 901 with shared support; biology uses seed 512; Cosmos uses seed 631 with shared support. Override `--seed` and `--support` for new tests, which are new cases rather than already-qualified demonstrations. These defaults do not imply that pending queue cases passed.
+
+## Final native-runner and launcher checks
+
+`reports/expansion/post-queue-20261020-v1/status.json` waits for queue v5 and its model service to finish. It then runs the native Arena policy adapter across 16 alternating clear/shared-support worlds and 32 completed episodes, checks the actual `success_rate` metric, and executes a fresh nominal experiment through the operator launcher. A GPU file lock protects the Arena check. No presentation or figure generation is part of these checks.
