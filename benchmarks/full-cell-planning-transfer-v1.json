@@ -1,0 +1,18 @@
+{
+  "id": "full-cell-planning-transfer-v1",
+  "scope": "Engineering evaluation of pre-execution contact rehearsal transferred to a fixed-arm workflow; not a powered rehearsal-benefit study",
+  "conditions": ["direct", "extra_reasoning", "rehearsal"],
+  "model_call_cap_total": 64,
+  "output_token_cap_per_call": 384,
+  "planning_call_cap": 3,
+  "rehearsal_batch_cap": 2,
+  "decoding": "greedy",
+  "cases": [
+    {"id": "nominal-a", "seed": 411, "fault": "nominal", "swap_materials": false},
+    {"id": "offset-a", "seed": 412, "fault": "misaligned_load", "swap_materials": false},
+    {"id": "nominal-b", "seed": 413, "fault": "nominal", "swap_materials": true},
+    {"id": "offset-b", "seed": 414, "fault": "misaligned_load", "swap_materials": true}
+  ],
+  "metrics": ["scientifically_valid", "operational_success", "unintended_contacts", "model_calls_total", "input_tokens_total", "output_tokens_total", "inference_seconds_total", "rehearsal_batches", "rehearsal_wall_seconds", "execution_wall_seconds"],
+  "limitations": ["Same two published material records; swapped assignments are not new materials.", "One greedy repetition per case-condition; no statistical generalization.", "Placement rejection is visible, unlike a covertly biased accepted mass.", "Public affordance masks and constrained execution choices assist every condition.", "GPU rehearsal tests a diagnostic subtask, not complete robot trajectories."]
+}
