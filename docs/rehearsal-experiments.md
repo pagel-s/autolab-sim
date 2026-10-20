@@ -87,7 +87,7 @@ These are intended extensions; the experiments below do not qualify them.
 | Comparative evaluation | Local small-model exploratory runs | Independent frozen cases, stronger agent, repetitions and cost-controlled analysis |
 | Biology transfer | Existing protocol and operational rehearsal contracts | Actual LLM comparison with controls, accounting and scientific interpretation |
 | GPU-parallel rehearsal | Eight simultaneous contact fixtures | Verified GPU physics configuration, independent rollouts, measured throughput and memory |
-| Cosmos diagnosis | Not integrated | Qualified image observations, pinned runnable model and comparison against withheld contact truth |
+| Cosmos diagnosis | Camera/contact capture, public request exporter and independent scorer built; model not integrated | Pinned runnable model and comparison against withheld contact truth; see [visual diagnosis](visual-diagnosis.md) |
 | Arena compatibility | Not implemented or claimed | Adapter against an actual pinned upstream API and a passing integration run |
 | Demo | Raw traces and physical qualification evidence | Camera recording, trace-to-video synchronization and results figure |
 

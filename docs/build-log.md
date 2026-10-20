@@ -61,3 +61,18 @@ Each completed milestone will receive its own timestamp, commit/evidence referen
 
 - Verification after this milestone: 99 software/evidence tests passed, including
   HTTP boundaries, rehearsal isolation, stale readings and force conservation.
+
+## 2026-10-20T15:17:59.816187+00:00 — visual-diagnosis stretch artifact
+
+- Captured 24 real Isaac images across four contact-fixture episodes, three camera
+  views and initial/post-withdrawal phases; 8,640 physics steps. Force labels and
+  images are aligned to the same settled simulation step.
+- Inspected images and corrected framing/material visibility before publishing.
+  Evidence is a simple physical fixture, not a photorealistic laboratory.
+- Added a public-only, checksum-checked request exporter and an independent
+  prediction scorer. Evaluation uses initial frames only; labels and post-action
+  evidence are not included in exported requests.
+- Scorer sanity checks pass for constant valid/invalid/uncertain policies.
+  These are not model results. No Cosmos inference has run in this milestone.
+- Full software/evidence suite: 104 tests passed.
+- Reproduction and remaining gates: [visual diagnosis](visual-diagnosis.md).
