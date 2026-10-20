@@ -10,10 +10,18 @@ model_args=['--model-path',a.model_path] if a.model_path else ['--model-endpoint
 python=ROOT/'vendor/IsaacLab/.venv/bin/python'
 out=ROOT/'reports/expansion'/a.batch_id;out.mkdir(parents=True,exist_ok=False)
 spec=json.loads(a.spec.read_text());report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat(),spec=spec,spec_sha256=hashlib.sha256(a.spec.read_bytes()).hexdigest(),jobs=[],comparisons=[])
+runtime_scripts=['run_expansion_batch.py','run_full_cell_agent.py','plan_with_gpu_rehearsal.py','workflow_runtime.py','recorded_materials.py','recorded_biology.py','recorded_biology_controls.py']
+frozen_paths=sorted({*(ROOT/'scripts'/name for name in runtime_scripts),*ROOT.glob('labenv/*.py'),*ROOT.glob('configs/**/*.json'),a.spec.resolve()})
+frozen_sources={str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in frozen_paths}
+report['runtime_source_sha256']={str(Path(path).relative_to(ROOT)) if Path(path).is_relative_to(ROOT) else path:digest for path,digest in frozen_sources.items()}
+def assert_sources_frozen():
+    changed=[path for path,digest in frozen_sources.items() if not Path(path).exists() or hashlib.sha256(Path(path).read_bytes()).hexdigest()!=digest]
+    if changed:raise RuntimeError('Frozen experiment source changed during batch: '+', '.join(changed))
 environment={**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'}
 def save():
     tmp=out/'status.tmp';tmp.write_text(json.dumps(report,indent=2)+'\n');tmp.replace(out/'status.json')
 def run(name,script,args):
+    assert_sources_frozen()
     command=[str(python),'-u',str(ROOT/'scripts'/script),*map(str,args)]
     entry=dict(name=name,command=command,status='running');report['jobs'].append(entry);save();start=time.monotonic()
     with (out/(name+'.log')).open('w') as log:
@@ -51,6 +59,8 @@ try:
             report['comparisons'].append(dict(case=case['id'],condition=condition,run=str(destination.relative_to(ROOT)),status=result['status'],score=ep.get('score'),model_calls_total=len(calls),input_tokens_total=sum(c['input_tokens'] for c in calls),output_tokens_total=sum(c['output_tokens'] for c in calls),inference_seconds_total=sum(c['seconds'] for c in calls),rehearsal_batches=planning.get('rehearsal_batches',0),rehearsal_wall_seconds=planning['wall_seconds'],execution_wall_seconds=execution['wall_seconds']))
             save()
     report['status']='completed' if all(j['status']=='completed' for j in report['jobs']) else 'completed_with_failures'
+except Exception as exc:
+    report.update(status='failed',error=repr(exc));raise
 finally:
     report['finished_at_utc']=datetime.now(timezone.utc).isoformat();save()
     subprocess.run([str(python),str(ROOT/'scripts/summarize_expansion.py'),str(out/'status.json')],cwd=ROOT,check=False)
