@@ -1,26 +1,56 @@
-# Balance-support Arena task — runtime qualification pending
+# Balance-support Arena task — basic runtime qualified
 
-The task follows upstream `LiftObjectTask`, `TaskTerminationCfg`,
-`CompletionCriteria` and `SuccessRateMetric` at commit
-`dc775643623c501a755fa372613051a06733ee0b`. It accepts scene and reset/event configs,
-so the task does not hard-code a particular robot or recreate Arena's evaluator.
+Pinned upstream: `dc775643623c501a755fa372613051a06733ee0b`.
+The native `uv` route runs in `vendor/IsaacLab-Arena/.venv`, isolated from the
+robot-cell runtime. The upstream 20-step zero-action smoke exited 0; it completed
+no episode and is not a policy-success result. CMake 3.31.10 and Ninja 1.13.2 were
+installed inside the workspace for the `egl-probe` build. cuRobo is not installed.
 
-A scene must provide a rigid `sample`, and a `sample_contact` sensor with filters
-ordered `[pan, external_support]`. Its controller must manipulate the support or
-sample physically. Contact sensing must be activated on the sample. An external
-support contact above 1 mN, a pan load error above 5%, or sample speed above 1 mm/s
-prevents success. Those are benchmark tolerances, not device specifications.
+`qualify_balance.py` builds through `ArenaEnvBuilder.make_registered`, then uses
+the actual `IsaacLabArenaManagerBasedRLEnv.reset/step` and task termination logic.
+Four, sixteen and sixty-four environments passed two explicit fixture resets:
+shared support never passed, and commanded withdrawal produced termination in
+all environments. Evidence: `reports/arena-balance-002`, `arena-balance-16`, and
+`arena-balance-64`. The first v3 tensor-shape failure is retained separately.
 
-Authoring/syntax checks are complete. Required before claiming compatibility:
+The adapter uses v3 `normal_force_matrix_w.torch`; these are **normal contact
+forces**, not total friction-inclusive forces. The static horizontal fixture
+makes that sufficient for its load-sharing check. Filters are ordered pan then
+external support. Pan error >5%, external normal force >1 mN or sample speed
+>1 mm/s prevents success. Those are authored benchmark tolerances.
 
-1. Assemble the supplied fixture geometry as Arena assets and choose an embodiment.
-2. Build/reset through the actual pinned Arena factory and evaluator.
-3. Demonstrate a valid intervention and a negative control; test independent resets.
-4. Measure throughput at supported batch sizes and retain evaluator outputs.
-5. Add measurement freshness/acceptance metrics for a scientific-agent benchmark.
+The measured 16/64-environment rates are about 1,087/2,562 environment steps/s,
+including two resets and stepping but excluding startup/build. This primitive
+fixture benchmark is not a throughput claim about robot laboratories.
 
-The physical force predicate alone is not a scientific conclusion metric. No
-runtime import, upstream evaluation, Arena compatibility or policy success is
-claimed. The current host cannot access Docker. The pinned checkout also documents a supported native `uv sync --extra dev` route (excluding cuRobo), and its setup skill prefers that route when uv is available. It is being installed in `vendor/IsaacLab-Arena/.venv`, isolated from the qualified robot-cell runtime. The older contributor Docker-only instruction conflicts with the newer installation guide; the documented native product route is used explicitly.
+Still required for the broader scientific-agent integration:
 
-`qualify_balance.py --output <new-directory> --num-envs 4` assembles a primitive fixture through the actual Arena builder with no robot embodiment. It checks two resets, negative shared-support state and positive termination after a commanded kinematic withdrawal. Until it has run successfully, this script remains an authored qualification, not integration evidence.
+1. A reusable public observation/action interface and robot embodiment.
+2. Standard policy-runner registration and archived episode metrics.
+3. Measurement freshness and scientific-conclusion scoring.
+4. Full-robot trajectory rehearsal and cross-machine reproduction.
+
+Run with the isolated Arena Python and `OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y`:
+`integrations/arena/qualify_balance.py --output <new-directory> --num-envs 4`.
+
+## Scientific instrument interface qualification
+
+`scientific_interface.py` exposes `inspect_support`, `withdraw_support`, `reweigh`
+and `accept` over the real contact sensor and kinematic support actuator. The
+command applies to the whole batch; this is not a robot action space or learned
+policy. Truth mass is used only by the separate evaluator.
+
+`reports/arena-scientific-001/qualification.json` passed 16 environments and two
+resets: biased readings fail scientific scoring, support movement invalidates
+readings, stale acceptance is rejected, fresh recovered readings pass, and the
+Arena automatic reset clears lineage. Physical restoration alone cannot terminate
+the scientific task. The qualification uses a scripted controller, not an LLM.
+
+```bash
+OMNI_KIT_ACCEPT_EULA=yes ACCEPT_EULA=Y vendor/IsaacLab-Arena/.venv/bin/python \
+  integrations/arena/qualify_balance.py --num-envs 16 --scientific-interface \
+  --output reports/arena-scientific-new
+```
+
+Remaining: robot embodiment connected to these commands, per-environment agent
+policies, standard evaluation CLI packaging, and complete laboratory rollouts.
