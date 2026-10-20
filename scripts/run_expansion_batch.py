@@ -34,6 +34,7 @@ try:
             destination=ROOT/'reports/runs'/('full-cell-'+a.batch_id+'-'+name)
             args=['--domain','materials','--model-path',a.model_path,'--seed',case['seed'],'--fault',case['fault'],'--public-affordances','--constrained-choices','--max-calls',spec['model_call_cap_total']-consumed,'--output-token-cap',spec['output_token_cap_per_call'],'--planning-record',plan/'public-planning.json','--output-dir',destination]
             if case['swap_materials']:args+=['--swap-materials']
+            if case.get('balance_support'):args+=['--balance-support',case['balance_support']]
             execution=run(name+'-execution','run_full_cell_agent.py',args)
             if not (destination/'results.json').exists():continue
             result=json.loads((destination/'results.json').read_text())

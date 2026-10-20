@@ -123,10 +123,14 @@ class IsaacBackend:
                 contact.CreateContactOffsetAttr(.001)
                 contact.CreateRestOffsetAttr(0)
         self.robot.set_joints_default_state(positions=np.array(robot_config['default_joints']))
+        self.extra_contact_filters = []
+        self.configure_scene(stage)
         stations = list(config['motion']['stations'])
         self.support_index = {s: i+2 for i,s in enumerate(stations)}
         filters = ['/World/Robot/panda_leftfinger', '/World/Robot/panda_rightfinger'] + [
             '/World/'+s+'/'+config['motion']['stations'][s]['support'] for s in stations]
+        self.extra_contact_start = len(filters)
+        filters += self.extra_contact_filters
         for specimen in config['samples']:
             self.sample_contacts[specimen['id']] = RigidContactView(specimen['rigid_body_prim'], filter_paths_expr=filters, max_contact_count=512)
         self.robot_link_paths = ['/World/Robot/panda_link'+str(i) for i in range(1,8)] + ['/World/Robot/panda_hand','/World/Robot/panda_leftfinger','/World/Robot/panda_rightfinger']
@@ -151,6 +155,10 @@ class IsaacBackend:
         self.reset_count += 1
         self.snap('initial')
         self.safety_active = config.get('physical_safety', {}).get('monitor_contacts', False)
+
+    def configure_scene(self, stage):
+        """Optional scene extension before contact sensors initialize."""
+        pass
 
     def tick(self):
         self.world.step(render=self.physics_steps%8==0)

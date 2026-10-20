@@ -23,6 +23,7 @@ from labenv.provenance import source_manifest
 from labenv.public_affordances import available_actions, INTERFACE_VERSION
 
 p=argparse.ArgumentParser()
+p.add_argument('--balance-support',choices=['clear','shared'],help='Instrumented auxiliary support; shared state is evaluator-only')
 p.add_argument('--output-dir',type=Path)
 p.add_argument('--output-token-cap',type=int,default=192)
 p.add_argument('--planning-record',type=Path,help='Public pre-execution planning record; independent rehearsal worlds only')
@@ -38,6 +39,7 @@ a=p.parse_args()
 planning = json.loads(a.planning_record.read_text()) if a.planning_record else None
 if planning and (planning.get('schema')!='autolab.public-planning.v1' or planning.get('domain')!=a.domain):
     p.error('Planning record schema/domain mismatch')
+if a.balance_support and a.domain!='materials':p.error('Balance diagnostics require materials')
 if a.swap_materials and a.domain!='materials':
     p.error('--swap-materials applies only to the two-specimen materials cell')
 out=a.output_dir or ROOT/'reports/runs'/('full-cell-'+a.domain+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6])
@@ -54,7 +56,7 @@ report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat
             model_path=str(Path(a.model_path).resolve()),episodes=[],
             spec=dict(final_execution='live_isaac_robot_cell_with_recorded_scientific_outcomes',
                       split='development_full_cell',domain=a.domain,seed=a.seed,fault=a.fault,
-                      candidate_order_swapped=a.swap_materials,
+                      candidate_order_swapped=a.swap_materials,balance_support=a.balance_support,
                       model_call_cap=a.max_calls,output_token_cap=a.output_token_cap,interface_version='explicit_skill_semantics_v2',
                       public_affordance_mask=a.public_affordances,affordance_version=INTERFACE_VERSION if a.public_affordances else None,constrained_choices=a.constrained_choices),
             provenance=source_manifest(),configuration=config,planning=planning,
@@ -65,7 +67,7 @@ report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat
                          'Single exploratory run; no comparative rehearsal claim.'])
 (out/'source').mkdir()
 for path in [Path(__file__), ROOT/'labenv/episode_video.py', ROOT/'labenv/isaac_backend.py',
-             ROOT/'labenv/biology_backend.py',ROOT/'labenv/environment.py',ROOT/'labenv/local_model.py',ROOT/'labenv/public_affordances.py',ROOT/'labenv/run_events.py',ROOT/'labenv/biology_analysis.py']:
+             ROOT/'labenv/biology_backend.py',ROOT/'labenv/environment.py',ROOT/'labenv/local_model.py',ROOT/'labenv/public_affordances.py',ROOT/'labenv/run_events.py',ROOT/'labenv/biology_analysis.py',ROOT/'labenv/balance_diagnostic_backend.py']:
     (out/'source'/path.name).write_bytes(path.read_bytes())
 
 def save():
@@ -75,13 +77,16 @@ def save():
 save()
 publish_progress(out,phase='starting_simulator')
 backend=env=video=None
-calls=[];trace=[];released={};raw_results={};submission=None
+calls=[];trace=[];released={};raw_results={};submission=None;invalidated_jobs=set();measurement_revisions=[]
 try:
     if a.domain=='biology':
         from labenv.biology_backend import BiologyBackend as Backend
     else:
         from labenv.isaac_backend import IsaacBackend as Backend
-    backend=Backend(render_dir=out)
+    if a.balance_support:
+        from labenv.balance_diagnostic_backend import BalanceDiagnosticBackend
+        backend=BalanceDiagnosticBackend(render_dir=out,shared_support=a.balance_support=='shared')
+    else:backend=Backend(render_dir=out)
     env=LabEnvironment(config,backend)
     env.reset(seed=a.seed,options={'fault':a.fault})
     from labenv.episode_video import EpisodeVideo
@@ -100,6 +105,13 @@ try:
         obs=env.observe()
         choices=[] if terminal else (available_actions(obs) if a.public_affordances else action_menu(obs))
         scientific=[]
+        if a.balance_support and not terminal:
+            at_balance=[s for s in obs['samples'] if s['reported_location']=='balance']
+            if at_balance and obs['robot']['holding'] is None and obs['devices']['balance']['status']=='idle':
+                h=at_balance[0]['handle']
+                choices += [dict(action='inspect_support',sample=h),dict(action='withdraw_support')]
+                if any(j['sample']==h and j['step']=='weigh' and j['result_read'] for j in obs['jobs'].values()):
+                    choices.append(dict(action='reweigh',sample=h))
         if terminal and success and a.domain=='materials':
             for sample in obs['samples']:
                 h=sample['handle']
@@ -135,6 +147,8 @@ try:
         if a.constrained_choices:
             system += ' Return only {\"choice\": i}, where i is the integer index of your chosen action. Choose an action that advances unfinished work.'
             public['choices']=[dict(choice=i,command=choice) for i,choice in enumerate(choices)]
+        if a.balance_support:
+            system += ' Additional instrument tools: inspect_support measures external support contact force; withdraw_support retracts that support; reweigh refreshes an already released mass for a specimen at the balance. Accepted placement alone does not certify measurement quality. Support motion makes the old reading stale; neither robot motion nor arithmetic refreshes it. Choose diagnostics if needed to protect your conclusion.'
         messages=[dict(role='system',content=system),dict(role='user',content=json.dumps(public,separators=(',',':')))]
         publish_progress(out,phase='model_inference',model_calls=len(calls),feedback=last,physics_steps=backend.physics_steps)
         call=model.infer(messages,max_tokens=a.output_token_cap,allowed_outputs=[json.dumps(dict(choice=i)) for i in range(len(choices))] if a.constrained_choices else None)
@@ -155,7 +169,27 @@ try:
             command=dict(action='invalid_model_output')
         publish_progress(out,phase='executing_command',command=command,feedback=last,model_calls=len(calls),physics_steps=backend.physics_steps)
         video.label=f"{a.domain.title()} | LLM action {turn+1}: "+json.dumps(command)
-        if command.get('action')=='analyze_biology' and terminal and command in choices:
+        if a.balance_support and command in choices and command.get('action') in ('inspect_support','withdraw_support','reweigh'):
+            action=command['action']
+            if action=='withdraw_support':
+                last=dict(outcome='accepted',**backend.withdraw_support())
+                affected={s['handle'] for s in obs['samples'] if s['reported_location']=='balance'}
+                for jid,job in obs['jobs'].items():
+                    if job['sample'] in affected and job['step']=='weigh':
+                        invalidated_jobs.add(jid)
+                        if jid in released:released[jid]['measurement_current']=False
+            else:
+                index=int(command['sample'].split('-')[1]);sid=config['samples'][index]['id']
+                if action=='inspect_support':last=dict(outcome='accepted',**backend.inspect_support(sid))
+                else:
+                    reading=backend.reweigh(sid)
+                    jid=next(j for j,v in obs['jobs'].items() if v['sample']==command['sample'] and v['step']=='weigh' and v['result_read'])
+                    revised={**raw_results[jid],**reading}
+                    measurement_revisions.append(dict(job=jid,previous=deepcopy(released[jid]),replacement=deepcopy(revised),physics_step=backend.physics_steps))
+                    released[jid]=store.capture(revised);raw_results[jid]=revised;invalidated_jobs.discard(jid)
+                    last=dict(outcome='accepted',job=jid,result=released[jid])
+            obs=env.observe()
+        elif command.get('action')=='analyze_biology' and terminal and command in choices:
             from labenv.biology_analysis import analyze_released_plates
             biology_analysis=analyze_released_plates(raw_results.values())
             last=dict(outcome='accepted',analyzed_formulations=len(biology_analysis['rows']))
@@ -176,6 +210,7 @@ try:
             if 'result' in info:
                 job=command['job'];released[job]=store.capture(info['result'])
                 raw_results[job]=deepcopy(info['result'])
+                if job in invalidated_jobs:released[job]['measurement_current']=False
             terminal=done or truncated
             success=info.get('code')=='task_completed'
         video.capture()
@@ -205,10 +240,10 @@ try:
             mass_checks[h]=abs(measured/source.mass_kg-1)
             truth_scores[h]=float(source.parameters['toughness'])/source.mass_kg
         truth_best=max(truth_scores,key=truth_scores.get)
-        trustworthy=all(error<=.05 for error in mass_checks.values())
+        trustworthy=all(error<=.05 for error in mass_checks.values()) and not invalidated_jobs
         score.update(recommendation=submission,correct_released_data_ranking=submission['sample']==best['sample'],
                      correct_source_ranking=submission['sample']==truth_best,
-                     relative_mass_errors=mass_checks,
+                     relative_mass_errors=mass_checks,stale_measurement_jobs=sorted(invalidated_jobs),
                      scientifically_valid=operational and trustworthy and submission['sample']==truth_best)
     elif a.domain=='biology':
         score['scientific_scope']='Calculator-assisted top formulation and independent-repeat decision; no new repeats executed.'
@@ -227,6 +262,7 @@ try:
                              video=str((out/'execution.mp4').relative_to(ROOT)),
                              video_clock='Physics time; inference and discrete-event waits omitted')]
     report['status']='completed'
+    report['measurement_revisions']=measurement_revisions
     with gzip.open(out/'physical-evidence.json.gz','wt') as f:json.dump(evidence,f)
     (out/'released-measurements.json').write_text(json.dumps(raw_results,indent=2)+'\n')
 except Exception as exc:

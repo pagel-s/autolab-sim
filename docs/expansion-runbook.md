@@ -94,3 +94,34 @@ An optional mobile payload test is available with
 It monitors a freely supported 75 g load during navigation; no fixed attachment
 or sample teleport is used during motion. The initial load is placed by scene
 reset, so passing this test does not qualify autonomous loading/unloading.
+
+## Scientifically consequential full-cell comparison
+
+`--balance-support clear|shared` adds the same diagnostic interface in both cases.
+Only the evaluator knows the initial support condition. `inspect_support` reads
+an instrumented support sensor; `withdraw_support` retracts the fixture;
+`reweigh` replaces the active released mass and records its previous value.
+Withdrawal after a completed weighing invalidates that reading until reweighed.
+The final score checks freshness as well as mass accuracy and ranking.
+
+`qualify_cell_support.py` verified the physical mechanism by directly placing a
+specimen at reset: an accepted 2.496 g specimen read 1.690 g with shared support,
+and 2.496 g after withdrawal. This fixture qualification is distinct from robot
+transport, which the full-cell comparison must exercise.
+
+Use `run_expansion_batch.py --spec benchmarks/full-cell-measurement-validity-v1.json
+--skip-qualifications --model-path <path> --batch-id <unique-name>` for the frozen
+12-episode scientific comparison. The earlier planning-transfer specification
+remains available but is not evidence that this new comparison has run.
+
+## First biology and visual-baseline results
+
+The new biology episode completed physical work with zero unintended contacts,
+but failed both top-candidate selection and independent-repeat requests. This is
+not a successful scientific run.
+
+Qwen3-VL-2B-Instruct abstained on all six evaluation views in both image-assisted
+and instrument-only conditions (two underlying scenes, three views each). Both
+had Brier score 0.29. This is zero decision coverage, not perfect diagnosis.
+Manual review also found unsupported visual claims in instrument-only responses;
+that evidence-text error is not included in the numeric diagnosis scorer.
