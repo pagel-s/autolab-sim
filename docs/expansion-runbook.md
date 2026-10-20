@@ -287,3 +287,7 @@ Launcher defaults match named validation cases: nominal materials uses seed 621 
 ## Final native-runner and launcher checks
 
 `reports/expansion/post-queue-20261020-v1/status.json` waits for queue v5 and its model service to finish. It then runs the native Arena policy adapter across 16 alternating clear/shared-support worlds and 32 completed episodes, checks the actual `success_rate` metric, and executes a fresh nominal experiment through the operator launcher. A GPU file lock protects the Arena check. No presentation or figure generation is part of these checks.
+
+## Completed 14B non-thinking comparison
+
+`qwen14b-validity-20261020-v1` completed at 2026-10-20 21:05 UTC. Direct, extra-reasoning and diagnostic-rehearsal conditions each achieved 3/4 operational completions and 1/4 scientifically valid completions. Four actual independent GPU rehearsal batches ran. This is a negative rehearsal-benefit result on four authored development cases, not a statistical equivalence result. Keep the earlier 4B 0/4-per-condition result as a separate study; model, quantization and evidence-history harness differ.

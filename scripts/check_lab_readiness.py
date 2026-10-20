@@ -10,7 +10,7 @@ def artifact(name,path,predicate,scope):
  if not file.exists():checks.append(dict(name=name,status='pending',artifact=path,scope=scope));return
  try:
   data=json.loads(file.read_text());passed=predicate(data)
-  checks.append(dict(name=name,status='passed' if passed else 'not_passed',artifact=path,artifact_status=data.get('status'),scope=scope))
+  checks.append(dict(name=name,status='passed' if passed else 'running' if data.get('status') in ('running','waiting','loading') else 'not_passed',artifact=path,artifact_status=data.get('status'),scope=scope))
  except Exception as exc:checks.append(dict(name=name,status='invalid_artifact',artifact=path,error=repr(exc),scope=scope))
 artifact('full_cell_engineering_recovery','reports/runs/reference-cell-support-002/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['scientifically_valid'],'Scripted full physical workflow, contact diagnosis, intervention, fresh mass and source ranking')
 artifact('full_cell_real_llm_success','reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-a-direct/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['scientifically_valid'],'Real LLM, fixed robot, physical mass and published-data ranking; one authored clear case')
