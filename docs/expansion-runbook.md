@@ -185,3 +185,21 @@ revision `40c069824f4251a91eefaf281ebe4c544efd3e18`. The NF4 endpoint script bin
 localhost and retains actual token usage, revision and grammar assistance. It has
 not yet run or demonstrated an improvement; the existing 4B comparison remains
 unchanged. A local mock transport test is distinct from model/runtime qualification.
+
+### Parallel physical arm rollout qualification
+
+```bash
+OMNI_KIT_ACCEPT_EULA=yes ACCEPT_EULA=Y vendor/IsaacLab-Arena/.venv/bin/python \
+  scripts/qualify_parallel_arms.py --num-envs 4 --output reports/parallel-arms-new
+```
+
+`parallel-arms-001` passed four independent bounded joint targets, three phases
+and two resets (4,320 physics steps, 2,347 environment-steps/s excluding startup).
+Gravity is active; PD control has a declared 0.04 radian tracking tolerance.
+This is a robot dynamics/controller check, not a sample-handling episode or
+complete laboratory rehearsal. It does not establish collision avoidance.
+
+The scripted full-cell recovery control `reference-cell-support-002` now passes
+physical completion and scientific scoring with no unintended contacts. It is
+not an LLM result. The single-articulation mobile mount also passes relative-pose
+checks, but pickup is not qualified until the complete contact transfer passes.
