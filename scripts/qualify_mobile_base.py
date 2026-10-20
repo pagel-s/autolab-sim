@@ -7,15 +7,19 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+if args.start_docked and not args.pickup:parser.error('--start-docked is only a manipulation development reset')
 if args.pickup and not (args.arm and args.dock):parser.error('--pickup requires --arm --dock')
 out=args.output;out.mkdir(parents=True,exist_ok=False)
+SOURCE_BYTES=Path(__file__).read_bytes()
+(out/'source.py').write_bytes(SOURCE_BYTES)
 configuration=json.loads(args.config.read_text());goals=configuration['nominal_waypoints_m']
+if args.start_docked:goals=[goals[-1]]
 if not goals or any(len(g)!=2 or any(not math.isfinite(v) for v in g) for g in goals):raise ValueError('Finite XY waypoints required')
 from isaacsim import SimulationApp
 app=SimulationApp({'headless':True,'width':960,'height':720})
 report=dict(status='running',control='privileged-pose waypoint controller, wheel velocity drives',
-            scope=('Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner' if args.pickup else 'Mounted arm transport and small joint motion; no specimen transfer or general obstacle planner' if args.arm else 'Mobile-base navigation only; no arm manipulation, specimen transfer or general obstacle planner'),configuration=configuration,trace=[])
+            initialization='docked_reset_for_manipulation_debug' if args.start_docked else 'origin_reset_then_wheel_navigation',scope=('Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner' if args.pickup else 'Mounted arm transport and small joint motion; no specimen transfer or general obstacle planner' if args.arm else 'Mobile-base navigation only; no arm manipulation, specimen transfer or general obstacle planner'),configuration=configuration,trace=[])
 try:
     import numpy as np
     from pxr import UsdGeom,UsdPhysics,PhysxSchema,Gf
@@ -29,12 +33,13 @@ try:
     world.scene.add_default_ground_plane()
     stage=world.stage
     light=UsdGeom.Xform.Define(stage,'/World/Mobile')
+    if args.start_docked:light.AddTranslateOp().Set(Gf.Vec3d(goals[-1][0],goals[-1][1],0.))
     UsdPhysics.ArticulationRootAPI.Apply(light.GetPrim())
-    PhysxSchema.PhysxArticulationAPI.Apply(light.GetPrim()).CreateSleepThresholdAttr(0.)
+    base_api=PhysxSchema.PhysxArticulationAPI.Apply(light.GetPrim());base_api.CreateSleepThresholdAttr(0.);base_api.CreateSolverPositionIterationCountAttr(64);base_api.CreateSolverVelocityIterationCountAttr(16)
     body=UsdGeom.Xform.Define(stage,'/World/Mobile/chassis')
     body.AddTranslateOp().Set(Gf.Vec3d(0,0,.18))
-    UsdPhysics.RigidBodyAPI.Apply(body.GetPrim());UsdPhysics.MassAPI.Apply(body.GetPrim()).CreateMassAttr(45. if args.arm else 20.)
-    shape=UsdGeom.Cube.Define(stage,'/World/Mobile/chassis/shape');shape.CreateSizeAttr(1.);shape.AddScaleOp().Set(Gf.Vec3d(.5,.32,.12));shape.CreateDisplayColorAttr([(.2,.35,.4)]);UsdPhysics.CollisionAPI.Apply(shape.GetPrim())
+    UsdPhysics.RigidBodyAPI.Apply(body.GetPrim());UsdPhysics.MassAPI.Apply(body.GetPrim()).CreateMassAttr(135. if args.pickup else 45. if args.arm else 20.)
+    shape=UsdGeom.Cube.Define(stage,'/World/Mobile/chassis/shape');shape.CreateSizeAttr(1.);shape.AddScaleOp().Set(Gf.Vec3d(.9,.65,.12) if args.pickup else Gf.Vec3d(.5,.32,.12));shape.CreateDisplayColorAttr([(.2,.35,.4)]);UsdPhysics.CollisionAPI.Apply(shape.GetPrim())
     chassis=world.scene.add(SingleRigidPrim('/World/Mobile/chassis',name='chassis'))
     def material(path,friction):
         m=UsdPhysics.MaterialAPI.Apply(stage.DefinePrim(path,'Material'))
@@ -42,8 +47,10 @@ try:
         return m
     from pxr import UsdShade
     tire=material('/World/Tire',1.0);castermat=material('/World/CasterMaterial',.005)
-    drives=[]
-    for name,y in [('left',.20),('right',-.20)]:
+    drives=[];half_track=.375 if args.pickup else .20
+    report['cosmetic_mounts']='Caster stems and stabilizer legs/brackets are visual geometry; rigid-joint forces connect the bodies'
+    report['base_geometry']=dict(chassis_size_m=[.9,.65,.12] if args.pickup else [.5,.32,.12],chassis_mass_kg=135. if args.pickup else 45. if args.arm else 20.,wheel_track_m=2*half_track,reference='Ridgeback mass/footprint scale only; authored differential-drive base, not a replica')
+    for name,y in [('left',half_track),('right',-half_track)]:
         path='/World/Mobile/'+name
         wheel=UsdGeom.Cylinder.Define(stage,path);wheel.CreateRadiusAttr(.1);wheel.CreateHeightAttr(.05);wheel.CreateAxisAttr('Y')
         wheel.AddTranslateOp().Set(Gf.Vec3d(0,y,.1));wheel.CreateDisplayColorAttr([(0.08,.08,.08)])
@@ -54,17 +61,31 @@ try:
         joint.CreateLocalPos0Attr(Gf.Vec3f(0,y,-.08));joint.CreateLocalPos1Attr(Gf.Vec3f(0,0,0))
         drive=UsdPhysics.DriveAPI.Apply(joint.GetPrim(),'angular');drive.CreateTypeAttr('force');drive.CreateDampingAttr(100. if args.arm else 20.);drive.CreateStiffnessAttr(0.);drive.CreateMaxForceAttr(40. if args.arm else 20.);drive.CreateTargetVelocityAttr(0.)
         drives.append(drive)
-    for i,x in enumerate((-.2,.2)):
+    for i,x in enumerate((-.4,.4) if args.pickup else (-.2,.2)):
         sphere=UsdGeom.Sphere.Define(stage,f'/World/Mobile/caster{i}');sphere.CreateRadiusAttr(.04);sphere.AddTranslateOp().Set(Gf.Vec3d(x,0,.04))
         UsdPhysics.RigidBodyAPI.Apply(sphere.GetPrim());UsdPhysics.CollisionAPI.Apply(sphere.GetPrim());UsdPhysics.MassAPI.Apply(sphere.GetPrim()).CreateMassAttr(.1)
         UsdShade.MaterialBindingAPI.Apply(sphere.GetPrim()).Bind(UsdShade.Material(castermat.GetPrim()),materialPurpose='physics')
+        stem=UsdGeom.Cylinder.Define(stage,f'/World/Mobile/caster{i}/stem');stem.CreateRadiusAttr(.012);stem.CreateHeightAttr(.11);stem.CreateAxisAttr('Z');stem.AddTranslateOp().Set(Gf.Vec3d(0,0,.055));stem.CreateDisplayColorAttr([(.35,.4,.45)])
         joint=UsdPhysics.FixedJoint.Define(stage,f'/World/Mobile/casterJoint{i}');joint.CreateBody0Rel().SetTargets(['/World/Mobile/chassis']);joint.CreateBody1Rel().SetTargets([sphere.GetPath()]);joint.CreateLocalPos0Attr(Gf.Vec3f(x,0,-.14));joint.CreateLocalPos1Attr(Gf.Vec3f(0,0,0))
+    stabilizers=[]
+    if args.pickup:
+        footmat=material('/World/StabilizerMaterial',1.2)
+        for i,(x,y) in enumerate(((-.43,-.38),(-.43,.38),(.43,-.38),(.43,.38))):
+            path=f'/World/Mobile/stabilizer{i}'
+            foot=UsdGeom.Sphere.Define(stage,path);foot.CreateRadiusAttr(.035);foot.AddTranslateOp().Set(Gf.Vec3d(x,y,.06));foot.CreateDisplayColorAttr([(.15,.15,.15)])
+            leg=UsdGeom.Cylinder.Define(stage,path+'/leg');leg.CreateRadiusAttr(.012);leg.CreateHeightAttr(.13);leg.CreateAxisAttr('Z');leg.AddTranslateOp().Set(Gf.Vec3d(0,0,.065));leg.CreateDisplayColorAttr([(.4,.45,.5)])
+            bracket=UsdGeom.Cube.Define(stage,f'/World/Mobile/chassis/bracket{i}');bracket.CreateSizeAttr(1.);bracket.AddScaleOp().Set(Gf.Vec3d(.07,.13,.03));bracket.AddTranslateOp().Set(Gf.Vec3d(x,y*.92,-.015));bracket.CreateDisplayColorAttr([(.2,.35,.4)])
+            UsdPhysics.RigidBodyAPI.Apply(foot.GetPrim());UsdPhysics.CollisionAPI.Apply(foot.GetPrim());UsdPhysics.MassAPI.Apply(foot.GetPrim()).CreateMassAttr(.2)
+            UsdShade.MaterialBindingAPI.Apply(foot.GetPrim()).Bind(UsdShade.Material(footmat.GetPrim()),materialPurpose='physics')
+            joint=UsdPhysics.PrismaticJoint.Define(stage,f'/World/Mobile/stabilizerJoint{i}');joint.CreateBody0Rel().SetTargets(['/World/Mobile/chassis']);joint.CreateBody1Rel().SetTargets([path]);joint.CreateAxisAttr('Z');joint.CreateLocalPos0Attr(Gf.Vec3f(x,y,-.12));joint.CreateLocalPos1Attr(Gf.Vec3f(0,0,0));joint.CreateLowerLimitAttr(-.04);joint.CreateUpperLimitAttr(0.)
+            drive=UsdPhysics.DriveAPI.Apply(joint.GetPrim(),'linear');drive.CreateTypeAttr('force');drive.CreateStiffnessAttr(100000.);drive.CreateDampingAttr(1000.);drive.CreateMaxForceAttr(500.);drive.CreateTargetPositionAttr(0.);stabilizers.append(drive)
     arm=None
     if args.arm:
+        pedestal=UsdGeom.Cylinder.Define(stage,'/World/Mobile/chassis/pedestal');pedestal.CreateRadiusAttr(.04);pedestal.CreateHeightAttr(.12);pedestal.CreateAxisAttr('Z');pedestal.AddTranslateOp().Set(Gf.Vec3d(0,0,.12));pedestal.CreateDisplayColorAttr([(.4,.45,.5)]);UsdPhysics.CollisionAPI.Apply(pedestal.GetPrim())
         from isaacsim.core.utils.extensions import enable_extension
         enable_extension('isaacsim.robot.manipulators.examples')
         from isaacsim.robot.manipulators.examples.franka import Franka
-        Franka('/World/Arm',name='arm_asset_loader',position=np.array([0.,0.,.24]),end_effector_prim_name='panda_hand')
+        Franka('/World/Arm',name='arm_asset_loader',position=np.array([goals[-1][0],goals[-1][1],.36] if args.start_docked else [0.,0.,.36]),end_effector_prim_name='panda_hand')
         for prim in list(stage.Traverse()):
             if str(prim.GetPath()).startswith('/World/Arm') and prim.IsA(UsdPhysics.FixedJoint):
                 joint=UsdPhysics.FixedJoint(prim)
@@ -72,35 +93,63 @@ try:
                     if prim.HasAPI(UsdPhysics.ArticulationRootAPI):prim.RemoveAPI(UsdPhysics.ArticulationRootAPI)
                     prim.SetActive(False)
         armroot=stage.GetPrimAtPath('/World/Arm/panda_link0')
-        # Each mechanism remains a separate articulation, connected by a fixed constraint.
+        # One reduced-coordinate articulation makes the rigid mount exact.
         for prim in list(stage.Traverse()):
             if str(prim.GetPath()).startswith('/World/Arm') and prim.HasAPI(UsdPhysics.ArticulationRootAPI):prim.RemoveAPI(UsdPhysics.ArticulationRootAPI)
-        UsdPhysics.ArticulationRootAPI.Apply(armroot)
-        PhysxSchema.PhysxArticulationAPI.Apply(armroot).CreateSleepThresholdAttr(0.)
+        UsdPhysics.ArticulationRootAPI.Apply(body.GetPrim())
+        light.GetPrim().RemoveAPI(UsdPhysics.ArticulationRootAPI)
+        api=PhysxSchema.PhysxArticulationAPI.Apply(body.GetPrim());api.CreateSleepThresholdAttr(0.);api.CreateSolverPositionIterationCountAttr(64);api.CreateSolverVelocityIterationCountAttr(16)
         mount=UsdPhysics.FixedJoint.Define(stage,'/World/ArmMount')
         mount.CreateBody0Rel().SetTargets(['/World/Mobile/chassis']);mount.CreateBody1Rel().SetTargets(['/World/Arm/panda_link0'])
-        mount.CreateLocalPos0Attr(Gf.Vec3f(0,0,.06));mount.CreateLocalPos1Attr(Gf.Vec3f(0,0,0));mount.CreateExcludeFromArticulationAttr(True)
-        arm=world.scene.add(SingleArticulation('/World/Arm/panda_link0',name='mounted_arm'))
-        arm.set_joints_default_state(positions=np.array([0.,-.569,0.,-2.81,0.,3.037,.741,.04,.04]))
+        mount.CreateLocalPos0Attr(Gf.Vec3f(0,0,.18));mount.CreateLocalPos1Attr(Gf.Vec3f(0,0,0));mount.CreateExcludeFromArticulationAttr(False)
+        mount.CreateLocalRot0Attr(Gf.Quatf(1.));mount.CreateLocalRot1Attr(Gf.Quatf(1.));mount.CreateJointEnabledAttr(True)
+        arm=world.scene.add(SingleArticulation('/World/Mobile/chassis',name='mounted_arm'))
+        arm_root_view=SingleRigidPrim('/World/Arm/panda_link0',name='arm_root_read_only')
     payload=None
     if args.payload:
         payload=world.scene.add(DynamicCuboid('/World/Payload',name='payload',position=np.array([0.,0.,.255]),scale=np.array([.06,.04,.02]),mass=.075,color=np.array([.8,.5,.05])))
-    world.scene.add(FixedCuboid('/World/Bench',name='bench',position=np.array([2.5,1.,.3] if args.pickup else [1.,1.,.4]),scale=np.array([.6,.6,.6] if args.pickup else [.6,.6,.8]),color=np.array([.7,.7,.65])))
+    world.scene.add(FixedCuboid('/World/Bench',name='bench',position=np.array([2.6,1.,.3] if args.pickup else [1.,1.,.4]),scale=np.array([.6,.6,.6] if args.pickup else [.6,.6,.8]),color=np.array([.7,.7,.65])))
     pick_sample=None
     if args.pickup:
-        pick_sample=world.scene.add(DynamicCuboid('/World/PickSample',name='pick_sample',position=np.array([2.25,.9,.62]),scale=np.array([.035,.03,.04]),mass=.008,color=np.array([.85,.45,.08])))
-        world.scene.add(FixedCuboid('/World/TargetTray',name='target_tray',position=np.array([2.25,1.2,.605]),scale=np.array([.12,.12,.01]),color=np.array([.2,.5,.6])))
+        pick_sample=world.scene.add(DynamicCuboid('/World/PickSample',name='pick_sample',position=np.array([2.35,.9,.62]),scale=np.array([.035,.03,.04]),mass=.008,color=np.array([.85,.45,.08])))
+        world.scene.add(FixedCuboid('/World/TargetTray',name='target_tray',position=np.array([2.35,1.2,.605]),scale=np.array([.12,.12,.01]),color=np.array([.2,.5,.6])))
         grasp_view=RigidContactView('/World/PickSample',filter_paths_expr=['/World/Arm/panda_leftfinger','/World/Arm/panda_rightfinger','/World/TargetTray'],max_contact_count=128)
     camera=world.scene.add(Camera('/World/Camera',position=np.array([3.,-4.,3.]),orientation=euler_angles_to_quat(np.array([0.,30.,130.]),degrees=True),resolution=(960,720),frequency=30))
     camera.set_focal_length(1.6)
     views=[RigidContactView('/World/Mobile/'+name,filter_paths_expr=['/World/Bench'],max_contact_count=128) for name in ('chassis','left','right','caster0','caster1')]
     if arm:
+        if args.pickup:physical_hand=world.scene.add(SingleRigidPrim('/World/Arm/panda_hand',name='physical_hand'))
         for name in ['panda_link'+str(i) for i in range(1,8)]+['panda_hand','panda_leftfinger','panda_rightfinger']:
             views.append(RigidContactView('/World/Arm/'+name,filter_paths_expr=['/World/Bench'],max_contact_count=128))
+    if args.pickup:
+        link_paths=['/World/Arm/panda_link'+str(i) for i in range(1,8)]+['/World/Arm/panda_hand','/World/Arm/panda_leftfinger','/World/Arm/panda_rightfinger']
+        mount_contacts=RigidContactView(link_paths,filter_paths_expr=[['/World/Mobile/chassis'] for _ in link_paths],max_contact_count=2048)
+        self_contact=RigidContactView(link_paths,filter_paths_expr=[link_paths for _ in link_paths],max_contact_count=2048)
+    if args.pickup:
+        views += [RigidContactView(f'/World/Mobile/stabilizer{i}',filter_paths_expr=['/World/Bench'],max_contact_count=128) for i in range(4)]
     if payload:views.append(RigidContactView('/World/Payload',filter_paths_expr=['/World/Bench'],max_contact_count=128))
+    foot_views=[]
+    if args.pickup:
+        foot_views=[world.scene.add(SingleRigidPrim(f'/World/Mobile/stabilizer{i}',name=f'foot_view_{i}')) for i in range(4)]
+    for prim in stage.Traverse():
+        if prim.HasAPI(UsdPhysics.CollisionAPI):
+            contact_api=PhysxSchema.PhysxCollisionAPI.Apply(prim);contact_api.CreateContactOffsetAttr(.001);contact_api.CreateRestOffsetAttr(0.)
     world.reset();camera.initialize()
+    if arm:
+        arm_root_view.initialize(world.physics_sim_view)
+        report['joint_limits']={name:dict(lower=float(props['lower']),upper=float(props['upper']),max_effort=float(props['maxEffort'])) for name,props in zip(arm.dof_names,arm.dof_properties)}
+        report['controller_gains']=[x.tolist() for x in arm.get_articulation_controller().get_gains()]
+        arm_indices=np.array([arm.get_dof_index('panda_joint'+str(i)) for i in range(1,8)])
+        finger_indices=np.array([arm.get_dof_index('panda_finger_joint'+str(i)) for i in (1,2)])
+        kp,kd=arm.get_articulation_controller().get_gains();kp[arm_indices]=4000.;kd[arm_indices]=80.
+        arm.get_articulation_controller().set_gains(kps=kp,kds=kd)
+        report['qualified_controller_candidate']=dict(arm_stiffness_Nm_rad=4000.,arm_damping_Nm_s_rad=80.,effort_limits_preserved=True)
+        initial=arm.get_joint_positions().copy();initial[arm_indices]=[0.,-.569,0.,-2.81,0.,3.037,.741];initial[finger_indices]=.04
+        arm.set_joint_positions(initial);arm.set_joints_default_state(positions=initial)
+        from isaacsim.core.utils.types import ArticulationAction
+        arm.apply_action(ArticulationAction(joint_positions=initial[np.r_[arm_indices,finger_indices]],joint_indices=np.r_[arm_indices,finger_indices]))
     for view in views:view.initialize(world.physics_sim_view)
-    if args.pickup:grasp_view.initialize(world.physics_sim_view)
+    if args.pickup:grasp_view.initialize(world.physics_sim_view);self_contact.initialize(world.physics_sim_view);mount_contacts.initialize(world.physics_sim_view)
     from isaacsim.core.utils.viewports import set_camera_view
     set_camera_view(eye=np.array([3.,-4.,3.]),target=np.array([.7,.3,.1]),camera_prim_path='/World/Camera')
     class VideoBackend:
@@ -108,6 +157,11 @@ try:
         def tick(self):
             world.step(render=self.physics_steps%8==7);self.physics_steps+=1
     backend=VideoBackend();backend.camera=camera
+    def mount_error():
+        from scipy.spatial.transform import Rotation
+        bp,bq=chassis.get_world_pose();ap,aq=arm_root_view.get_world_pose()
+        br=Rotation.from_quat(bq[[1,2,3,0]]);ar=Rotation.from_quat(aq[[1,2,3,0]])
+        return dict(translation_m=float(np.linalg.norm(ap-bp-br.apply([0,0,.18]))),rotation_rad=float((br.inv()*ar).magnitude()))
     from labenv.episode_video import EpisodeVideo
     for _ in range(240):backend.tick()
     video=EpisodeVideo(backend,out/'execution.mp4');video.provenance_caption='Physical wheel drives | Privileged waypoint control | No sample-process data';video.label='Physical mobile base | wheel-driven navigation qualification'
@@ -124,13 +178,16 @@ try:
                 if not docking or abs(yaw)<math.radians(1.):break
                 error=math.atan2(math.sin(-yaw),math.cos(-yaw));v=0.
             else:v=min(.10 if arm else .30,max(.025 if arm else 0.,dist))*max(0.,math.cos(error))
+            # Align before translating: wide turning arcs can strike the bench
+            # with the larger mobile-manipulator footprint.
+            if arm and abs(error)>.15:v=0.
             turn_limit=.3 if arm else .8
             if docking and dist<tolerance:
                 yaw_integral=max(-1.,min(1.,yaw_integral+error/240))
             else:yaw_integral=0.
             w=max(-turn_limit,min(turn_limit,2*error+.5*yaw_integral))
             if arm and abs(error)>math.radians(1.) and abs(w)<.06:w=math.copysign(.06,w)
-            for d,speed in zip(drives,((v-w*.2)/.1,(v+w*.2)/.1)):d.GetTargetVelocityAttr().Set(float(speed*180/math.pi))
+            for d,speed in zip(drives,((v-w*half_track)/.1,(v+w*half_track)/.1)):d.GetTargetVelocityAttr().Set(float(speed*180/math.pi))
             backend.tick()
             if payload:
                 payload_pos,_=payload.get_world_pose()
@@ -139,52 +196,96 @@ try:
             contact=max(float(np.linalg.norm(view.get_contact_force_matrix(dt=1/240))) for view in views);peak=max(peak,contact)
             if step%120==0:report['trace'].append(dict(step=backend.physics_steps,goal=goal,position=pos.tolist(),yaw=yaw,linear_command_m_s=v,angular_command_rad_s=w,obstacle_contact_N=contact))
             if step%120==0:(out/'progress.json').write_text(json.dumps(report['trace'][-1])+'\n')
-            if contact>configuration['unintended_contact_threshold_N']:raise RuntimeError('Obstacle contact exceeded configured threshold')
+            if contact>configuration['unintended_contact_threshold_N']:
+                report['collision']=dict(physics_step=backend.physics_steps,chassis_position_m=pos.tolist(),force_by_view_N=[float(np.linalg.norm(v.get_contact_force_matrix(dt=1/240))) for v in views])
+                raise RuntimeError('Obstacle contact exceeded configured threshold')
         reached.append(dist<tolerance and (not docking or abs(yaw)<math.radians(1.)))
         if not reached[-1]:raise RuntimeError('Waypoint timeout')
-    for d in drives:d.GetTargetVelocityAttr().Set(0.)
+    for d in drives:
+        d.GetTargetVelocityAttr().Set(0.)
+        if args.pickup:
+            d.GetDampingAttr().Set(200.);d.GetMaxForceAttr().Set(40.)
+    if args.pickup:
+        set_camera_view(eye=np.array([3.7,-1.1,2.1]),target=np.array([2.15,1.,.55]),camera_prim_path='/World/Camera')
+        camera.set_focal_length(2.2)
+    if args.pickup:report['parking_brakes']=dict(mechanism='Wheel zero-velocity drive',damping=200.,max_torque_Nm=40.,limitation='Authored mechanical-brake approximation; no world attachment')
+    if args.pickup:
+        video.label='Mobile manipulation | Deploy physical stabilizer feet'
+        for step in range(480):
+            for d in stabilizers:d.GetTargetPositionAttr().Set(-.03*min(1.,(step+1)/240))
+            backend.tick()
+        report['stabilizers']=dict(foot_positions_m=[v.get_world_pose()[0].tolist() for v in foot_views],chassis_pose=[v.tolist() for v in chassis.get_world_pose()],count=4,actuation='Prismatic-joint feet driven down 30 mm against floor; no world fixation',max_force_per_foot_N=500.)
     for _ in range(240):backend.tick()
     arm_result=None
     if arm:
         from isaacsim.core.utils.types import ArticulationAction
-        target=arm.get_joint_positions().copy();target[0]+=.15
+        target=arm.get_joint_positions()[arm_indices].copy();target[0]+=.15
         before=chassis.get_world_pose()[0].copy()
-        arm.apply_action(ArticulationAction(joint_positions=target))
+        arm.apply_action(ArticulationAction(joint_positions=target,joint_indices=arm_indices))
         for _ in range(480):
             backend.tick()
             if max(float(np.linalg.norm(v.get_contact_force_matrix(dt=1/240))) for v in views)>1.:raise RuntimeError('Contact during mounted-arm motion')
         drift=float(np.linalg.norm(chassis.get_world_pose()[0]-before))
-        arm_error=float(np.max(np.abs(arm.get_joint_positions()-target)))
-        arm_result=dict(joint_error=arm_error,base_drift_m=drift,mount='fixed inter-articulation constraint',task='small joint motion, not manipulation')
+        arm_error=float(np.max(np.abs(arm.get_joint_positions()[arm_indices]-target)))
+        arm_result=dict(joint_error=arm_error,base_drift_m=drift,mount='fixed joint within one reduced-coordinate articulation',task='small joint motion, not manipulation')
+        arm_result['mount_error']=mount_error();report['mounted_arm']=arm_result
+        if arm_result['mount_error']['translation_m']>.002 or arm_result['mount_error']['rotation_rad']>.01:raise RuntimeError('Rigid mount constraint violated')
         if arm_error>.03 or drift>.02:raise RuntimeError('Mounted-arm settling tolerance exceeded')
     pickup_result=None
     if args.pickup:
+        from scipy.spatial.transform import Rotation,Slerp
         from isaacsim.robot.manipulators.examples.franka import KinematicsSolver
         from isaacsim.core.utils.types import ArticulationAction
         ik=KinematicsSolver(arm)
+        report['tool_orientation_wxyz']=[0.,0.,1.,0.]
+        report['orientation_choice']='180-degree-equivalent parallel-jaw grasp orientation, avoiding the wrist-limit branch'
         report['manipulation_trace']=[]
         def move_tcp(target):
             video.label='Mobile manipulation | Move gripper to '+str(np.round(target,3))
             report['manipulation_trace'].append(dict(action='move_tcp',target_m=np.asarray(target).tolist(),physics_step=backend.physics_steps))
-            ik.get_kinematics_solver().set_robot_base_pose(*arm.get_world_pose())
-            start=ik.compute_end_effector_pose()[0].copy();target=np.asarray(target)
-            for step in range(720):
+            ik.get_kinematics_solver().set_robot_base_pose(*arm_root_view.get_world_pose())
+            start,rotation=ik.compute_end_effector_pose();start=start.copy();target=np.asarray(target)
+            hand_position,hand_q=physical_hand.get_world_pose();physical_tcp=hand_position+Rotation.from_quat(hand_q[[1,2,3,0]]).apply([0,0,.1])
+            report['manipulation_trace'][-1]['initial_fk_vs_physical_tcp_error_m']=float(np.linalg.norm(start-physical_tcp))
+            orientation_path=Slerp([0.,1.],Rotation.concatenate([Rotation.from_matrix(rotation),Rotation.from_quat([0.,1.,0.,0.])]))
+            for step in range(1440):
                 if step%8==0:
-                    ik.get_kinematics_solver().set_robot_base_pose(*arm.get_world_pose())
-                    t=(step+1)/720;t=t*t*(3-2*t)
-                    command,ok=ik.compute_inverse_kinematics(start+(target-start)*t,np.array([0.,1.,0.,0.]),position_tolerance=.001,orientation_tolerance=.02)
+                    ik.get_kinematics_solver().set_robot_base_pose(*arm_root_view.get_world_pose())
+                    t=(step+1)/1440;t=t*t*(3-2*t)
+                    q=orientation_path(t).as_quat()[[3,0,1,2]]
+                    command,ok=ik.compute_inverse_kinematics(start+(target-start)*t,q,position_tolerance=.001,orientation_tolerance=.02)
                     if not ok:raise RuntimeError('Mobile-arm IK failed')
                     arm.apply_action(command)
                 backend.tick()
                 if max(float(np.linalg.norm(v.get_contact_force_matrix(dt=1/240))) for v in views)>1.:raise RuntimeError('Workstation contact during pickup motion')
-            for _ in range(240):backend.tick()
-            report['manipulation_trace'][-1].update(tcp_m=ik.compute_end_effector_pose()[0].tolist(),base_pose=[x.tolist() for x in arm.get_world_pose()],actual_joints=arm.get_joint_positions().tolist(),target_joints=command.joint_positions.tolist(),target_joint_indices=command.joint_indices.tolist())
+                if float(np.linalg.norm(mount_contacts.get_contact_force_matrix(dt=1/240),axis=-1).max())>1.:raise RuntimeError('Arm-to-chassis contact during pickup motion')
+            # Hold a single terminal joint target so redundant IK does not keep
+            # moving its null-space solution during the settling interval.
+            ik.get_kinematics_solver().set_robot_base_pose(*arm_root_view.get_world_pose())
+            command,ok=ik.compute_inverse_kinematics(target,np.array([0.,0.,1.,0.]),position_tolerance=.001,orientation_tolerance=.02)
+            if not ok:raise RuntimeError('Final mobile-arm IK failed')
+            arm.apply_action(command)
+            for settle in range(2400):
+                backend.tick()
+                if settle%240==239:
+                    ik.get_kinematics_solver().set_robot_base_pose(*arm_root_view.get_world_pose())
+                    if float(np.linalg.norm(ik.compute_end_effector_pose()[0]-target))<.004:break
+                if max(float(np.linalg.norm(v.get_contact_force_matrix(dt=1/240))) for v in views)>1.:raise RuntimeError('Workstation contact during settling')
+            ik.get_kinematics_solver().set_robot_base_pose(*arm_root_view.get_world_pose())
+            report['manipulation_trace'][-1].update(tcp_m=ik.compute_end_effector_pose()[0].tolist(),base_pose=[x.tolist() for x in arm_root_view.get_world_pose()],chassis_pose=[x.tolist() for x in chassis.get_world_pose()],foot_positions_m=[v.get_world_pose()[0].tolist() for v in foot_views],actual_joints=arm.get_joint_positions().tolist(),joint_velocities=arm.get_joint_velocities().tolist(),target_joints=np.asarray(command.joint_positions).tolist(),target_joint_indices=np.asarray(command.joint_indices).tolist())
+            report['manipulation_trace'][-1]['mount_error']=mount_error()
+            report['manipulation_trace'][-1]['settling_steps']=settle+1
+            report['manipulation_trace'][-1]['arm_chassis_contact_N']=np.linalg.norm(mount_contacts.get_contact_force_matrix(dt=1/240),axis=-1).tolist()
+            report['manipulation_trace'][-1]['finger_contact_N']=np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,:2],axis=-1).tolist()
+            report['manipulation_trace'][-1]['sample_position_m']=pick_sample.get_world_pose()[0].tolist()
+            report['manipulation_trace'][-1]['self_contact_forces_N']=np.linalg.norm(self_contact.get_contact_force_matrix(dt=1/240),axis=-1).tolist()
+            if mount_error()['rotation_rad']>.01:raise RuntimeError('Rigid mount constraint violated during reach')
             error=float(np.linalg.norm(ik.compute_end_effector_pose()[0]-target))
             if error>.008:raise RuntimeError('Mobile-arm TCP tracking failed: '+str(error))
         def fingers(value):
             video.label='Mobile manipulation | '+('Open' if value else 'Close')+' fingers'
             report['manipulation_trace'].append(dict(action='finger_target',position_m=value,physics_step=backend.physics_steps))
-            arm.apply_action(ArticulationAction(joint_positions=np.array([value,value]),joint_indices=np.array([7,8])))
+            arm.apply_action(ArticulationAction(joint_positions=np.array([value,value]),joint_indices=finger_indices))
             for _ in range(240):backend.tick()
         original=pick_sample.get_world_pose()[0].copy()
         fingers(.04);move_tcp(original+np.array([0,0,.18]));move_tcp(original+np.array([0,0,.021]));fingers(0.)
@@ -193,7 +294,7 @@ try:
         move_tcp(original+np.array([0,0,.121]))
         lifted=pick_sample.get_world_pose()[0].copy()
         if lifted[2]-original[2]<.07:raise RuntimeError('Specimen did not physically follow mobile gripper')
-        destination=np.array([2.25,1.2,.63])
+        destination=np.array([2.35,1.2,.63])
         move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
         for _ in range(240):backend.tick()
         final=pick_sample.get_world_pose()[0];error=float(np.linalg.norm(final-destination));support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,2]))
@@ -209,7 +310,7 @@ except Exception as exc:
     report.update(status='failed',error=repr(exc));raise
 finally:
     if 'video' in locals():report['video']=video.close()
-    (out/'source.py').write_bytes(Path(__file__).read_bytes())
-    report['source_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    (out/'source.py').write_bytes(SOURCE_BYTES)
+    report['source_sha256']=hashlib.sha256(SOURCE_BYTES).hexdigest()
     (out/'qualification.json').write_text(json.dumps(report,indent=2)+'\n')
     print('MOBILE',report['status'],out,flush=True);app.close()

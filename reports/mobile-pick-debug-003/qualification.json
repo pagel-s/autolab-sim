@@ -1,0 +1,171 @@
+{
+  "status": "failed",
+  "control": "privileged-pose waypoint controller, wheel velocity drives",
+  "initialization": "docked_reset_for_manipulation_debug",
+  "scope": "Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner",
+  "configuration": {
+    "id": "mobile-transport-v1",
+    "scope": "Engineering qualification of a physical differential-drive carrier before arm integration",
+    "controller": "privileged-pose waypoint control",
+    "nominal_waypoints_m": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.8,
+        0.0
+      ],
+      [
+        1.8,
+        1.0
+      ]
+    ],
+    "waypoint_tolerance_m": 0.06,
+    "unintended_contact_threshold_N": 1.0,
+    "required_next_gates": [
+      "payload support retained during transport",
+      "docking precision and repeatability",
+      "arm-mounted stability and reach",
+      "physical pick/place after docking",
+      "reset isolation",
+      "obstacle variation and failed docking recovery"
+    ],
+    "not_established": [
+      "learned navigation",
+      "general motion planning",
+      "mobile manipulation",
+      "full-room workflow"
+    ]
+  },
+  "trace": [],
+  "manipulation_trace": [
+    {
+      "action": "finger_target",
+      "position_m": 0.04,
+      "physics_step": 960
+    },
+    {
+      "action": "move_tcp",
+      "target_m": [
+        2.25,
+        0.8999999165534973,
+        0.8000000047683715
+      ],
+      "physics_step": 1200,
+      "tcp_m": [
+        2.2488678124648604,
+        0.8929900612724047,
+        0.7989064090937297
+      ],
+      "base_pose": [
+        [
+          1.7679617404937744,
+          0.8621380925178528,
+          0.25632259249687195
+        ],
+        [
+          0.832823634147644,
+          -0.04211015999317169,
+          -0.022839538753032684,
+          -0.5514616370201111
+        ]
+      ],
+      "actual_joints": [
+        -0.8119947910308838,
+        -0.7428606748580933,
+        -0.9839369058609009,
+        -1.6884692907333374,
+        -0.6520957946777344,
+        1.2932679653167725,
+        -2.016725778579712,
+        0.0400041826069355,
+        0.040002189576625824
+      ],
+      "target_joints": [
+        -0.8009569883068853,
+        -0.7375954073543722,
+        -0.9817064267480997,
+        -1.6880027606998407,
+        -0.6520643585680788,
+        1.2933447701976102,
+        -2.016582434952832
+      ],
+      "target_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "action": "move_tcp",
+      "target_m": [
+        2.25,
+        0.8999999165534973,
+        0.6410000047683716
+      ],
+      "physics_step": 2160,
+      "tcp_m": [
+        2.2511597150287903,
+        0.8879512794373802,
+        0.6404449603820115
+      ],
+      "base_pose": [
+        [
+          1.7832666635513306,
+          0.8026026487350464,
+          0.2399992048740387
+        ],
+        [
+          0.3670963644981384,
+          1.891192550829146e-05,
+          -2.0436086742847692e-06,
+          -0.9301829934120178
+        ]
+      ],
+      "actual_joints": [
+        1.1534607410430908,
+        -0.5357192754745483,
+        -0.9435085654258728,
+        -2.188624858856201,
+        -0.3966080844402313,
+        1.8564945459365845,
+        -1.890766978263855,
+        0.04000922292470932,
+        0.04000774025917053
+      ],
+      "target_joints": [
+        1.1766112225034988,
+        -0.5367815558375575,
+        -0.9401714839040255,
+        -2.187987749644664,
+        -0.3964949501562538,
+        1.8565617275847093,
+        -1.890792095784692
+      ],
+      "target_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "error": "RuntimeError('Mobile-arm TCP tracking failed: 0.012117040462699943')",
+  "video": {
+    "path": "reports/mobile-pick-debug-003/execution.mp4",
+    "frames": 121,
+    "fps": 10,
+    "duration_s": 12.1,
+    "captured_every_physics_steps": 24,
+    "clock": "Physics time only; inference and discrete-event instrument waits omitted"
+  },
+  "source_sha256": "5e780ba0062aafdaa7164350b35bb8d0a9617dd7b76e93cb20bd536d7bcda628"
+}

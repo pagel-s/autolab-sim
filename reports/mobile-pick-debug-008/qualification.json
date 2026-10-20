@@ -1,0 +1,118 @@
+{
+  "status": "failed",
+  "control": "privileged-pose waypoint controller, wheel velocity drives",
+  "initialization": "docked_reset_for_manipulation_debug",
+  "scope": "Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner",
+  "configuration": {
+    "id": "mobile-transport-v1",
+    "scope": "Engineering qualification of a physical differential-drive carrier before arm integration",
+    "controller": "privileged-pose waypoint control",
+    "nominal_waypoints_m": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.8,
+        0.0
+      ],
+      [
+        1.8,
+        1.0
+      ]
+    ],
+    "waypoint_tolerance_m": 0.06,
+    "unintended_contact_threshold_N": 1.0,
+    "required_next_gates": [
+      "payload support retained during transport",
+      "docking precision and repeatability",
+      "arm-mounted stability and reach",
+      "physical pick/place after docking",
+      "reset isolation",
+      "obstacle variation and failed docking recovery"
+    ],
+    "not_established": [
+      "learned navigation",
+      "general motion planning",
+      "mobile manipulation",
+      "full-room workflow"
+    ]
+  },
+  "trace": [],
+  "base_geometry": {
+    "chassis_size_m": [
+      0.9,
+      0.65,
+      0.12
+    ],
+    "chassis_mass_kg": 135.0,
+    "wheel_track_m": 0.75,
+    "reference": "Ridgeback mass/footprint scale only; authored differential-drive base, not a replica"
+  },
+  "parking_brakes": {
+    "mechanism": "Wheel zero-velocity drive",
+    "damping": 200.0,
+    "max_torque_Nm": 40.0,
+    "limitation": "Authored mechanical-brake approximation; no world attachment"
+  },
+  "stabilizers": {
+    "foot_positions_m": [
+      [
+        1.369956135749817,
+        0.6199987530708313,
+        0.03499850630760193
+      ],
+      [
+        1.369966745376587,
+        1.3799986839294434,
+        0.034998536109924316
+      ],
+      [
+        2.2299561500549316,
+        0.6199868321418762,
+        0.034998342394828796
+      ],
+      [
+        2.229966640472412,
+        1.3799867630004883,
+        0.03499820828437805
+      ]
+    ],
+    "chassis_pose": [
+      [
+        1.7999639511108398,
+        0.9999930262565613,
+        0.1800067126750946
+      ],
+      [
+        1.0,
+        -8.541437637177296e-07,
+        8.685824468557257e-06,
+        -6.9512216214207e-06
+      ]
+    ],
+    "count": 4,
+    "actuation": "Prismatic-joint feet driven down 30 mm against floor; no world fixation",
+    "max_force_per_foot_N": 500.0
+  },
+  "mounted_arm": {
+    "joint_error": 0.001237332820892334,
+    "base_drift_m": 2.696780939004384e-06,
+    "mount": "fixed inter-articulation constraint",
+    "task": "small joint motion, not manipulation",
+    "mount_error": {
+      "translation_m": 6.867618630957588e-07,
+      "rotation_rad": 0.03183317180766307
+    }
+  },
+  "error": "RuntimeError('Rigid mount constraint violated')",
+  "video": {
+    "path": "reports/mobile-pick-debug-008/execution.mp4",
+    "frames": 51,
+    "fps": 10,
+    "duration_s": 5.1,
+    "captured_every_physics_steps": 24,
+    "clock": "Physics time only; inference and discrete-event instrument waits omitted"
+  },
+  "source_sha256": "967de58ae1f53f55424d4b2d1eb9e291dc4e7fc1329a340f41e1cfa2ed5c69cb"
+}

@@ -1,0 +1,504 @@
+{
+  "status": "failed",
+  "control": "privileged-pose waypoint controller, wheel velocity drives",
+  "initialization": "docked_reset_for_manipulation_debug",
+  "scope": "Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner",
+  "configuration": {
+    "id": "mobile-transport-v1",
+    "scope": "Engineering qualification of a physical differential-drive carrier before arm integration",
+    "controller": "privileged-pose waypoint control",
+    "nominal_waypoints_m": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.8,
+        0.0
+      ],
+      [
+        1.8,
+        1.0
+      ]
+    ],
+    "waypoint_tolerance_m": 0.06,
+    "unintended_contact_threshold_N": 1.0,
+    "required_next_gates": [
+      "payload support retained during transport",
+      "docking precision and repeatability",
+      "arm-mounted stability and reach",
+      "physical pick/place after docking",
+      "reset isolation",
+      "obstacle variation and failed docking recovery"
+    ],
+    "not_established": [
+      "learned navigation",
+      "general motion planning",
+      "mobile manipulation",
+      "full-room workflow"
+    ]
+  },
+  "trace": [],
+  "base_geometry": {
+    "chassis_size_m": [
+      0.9,
+      0.65,
+      0.12
+    ],
+    "chassis_mass_kg": 135.0,
+    "wheel_track_m": 0.75,
+    "reference": "Ridgeback mass/footprint scale only; authored differential-drive base, not a replica"
+  },
+  "joint_limits": {
+    "leftJoint": {
+      "lower": -3.4028234663852886e+38,
+      "upper": 3.4028234663852886e+38,
+      "max_effort": 40.0
+    },
+    "rightJoint": {
+      "lower": -3.4028234663852886e+38,
+      "upper": 3.4028234663852886e+38,
+      "max_effort": 40.0
+    },
+    "stabilizerJoint0": {
+      "lower": -0.03999999910593033,
+      "upper": 0.0,
+      "max_effort": 500.0
+    },
+    "stabilizerJoint1": {
+      "lower": -0.03999999910593033,
+      "upper": 0.0,
+      "max_effort": 500.0
+    },
+    "stabilizerJoint2": {
+      "lower": -0.03999999910593033,
+      "upper": 0.0,
+      "max_effort": 500.0
+    },
+    "stabilizerJoint3": {
+      "lower": -0.03999999910593033,
+      "upper": 0.0,
+      "max_effort": 500.0
+    },
+    "panda_joint1": {
+      "lower": -2.8973000049591064,
+      "upper": 2.8973000049591064,
+      "max_effort": 87.0
+    },
+    "panda_joint2": {
+      "lower": -1.7627999782562256,
+      "upper": 1.7627999782562256,
+      "max_effort": 87.0
+    },
+    "panda_joint3": {
+      "lower": -2.8973000049591064,
+      "upper": 2.8973000049591064,
+      "max_effort": 87.0
+    },
+    "panda_joint4": {
+      "lower": -3.0717999935150146,
+      "upper": -0.0697999969124794,
+      "max_effort": 87.0
+    },
+    "panda_joint5": {
+      "lower": -2.8973000049591064,
+      "upper": 2.8973000049591064,
+      "max_effort": 12.0
+    },
+    "panda_joint6": {
+      "lower": -0.017500000074505806,
+      "upper": 3.752500057220459,
+      "max_effort": 12.0
+    },
+    "panda_joint7": {
+      "lower": -2.8973000049591064,
+      "upper": 2.8973000049591064,
+      "max_effort": 12.0
+    },
+    "panda_finger_joint1": {
+      "lower": 0.0,
+      "upper": 0.03999999910593033,
+      "max_effort": 7.199999809265137
+    },
+    "panda_finger_joint2": {
+      "lower": 0.0,
+      "upper": 0.03999999910593033,
+      "max_effort": 0.0
+    }
+  },
+  "controller_gains": [
+    [
+      0.0,
+      0.0,
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      400.0,
+      0.0
+    ],
+    [
+      5729.578125,
+      5729.578125,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      80.0,
+      0.0
+    ]
+  ],
+  "parking_brakes": {
+    "mechanism": "Wheel zero-velocity drive",
+    "damping": 200.0,
+    "max_torque_Nm": 40.0,
+    "limitation": "Authored mechanical-brake approximation; no world attachment"
+  },
+  "stabilizers": {
+    "foot_positions_m": [
+      [
+        1.37003755569458,
+        0.6200032830238342,
+        0.03499850630760193
+      ],
+      [
+        1.3700581789016724,
+        1.3800032138824463,
+        0.03499850630760193
+      ],
+      [
+        2.2300374507904053,
+        0.6199799180030823,
+        0.03499843180179596
+      ],
+      [
+        2.230058193206787,
+        1.3799798488616943,
+        0.03499846160411835
+      ]
+    ],
+    "chassis_pose": [
+      [
+        1.8000502586364746,
+        0.999991774559021,
+        0.18000635504722595
+      ],
+      [
+        1.0,
+        -6.540107619912305e-07,
+        8.215719390136655e-06,
+        -1.362048351438716e-05
+      ]
+    ],
+    "count": 4,
+    "actuation": "Prismatic-joint feet driven down 30 mm against floor; no world fixation",
+    "max_force_per_foot_N": 500.0
+  },
+  "mounted_arm": {
+    "joint_error": 0.0008268356323242188,
+    "base_drift_m": 3.3010696824931074e-06,
+    "mount": "fixed joint within one reduced-coordinate articulation",
+    "task": "small joint motion, not manipulation",
+    "mount_error": {
+      "translation_m": 2.3090823075003723e-08,
+      "rotation_rad": 0.0
+    }
+  },
+  "manipulation_trace": [
+    {
+      "action": "finger_target",
+      "position_m": 0.04,
+      "physics_step": 1440
+    },
+    {
+      "action": "move_tcp",
+      "target_m": [
+        2.3499999046325684,
+        0.8999999165534973,
+        0.8000000047683715
+      ],
+      "physics_step": 1680,
+      "initial_fk_vs_physical_tcp_error_m": 2.0929026209490868e-07,
+      "tcp_m": [
+        2.3474521723258457,
+        0.8872968357937858,
+        0.7989294531716303
+      ],
+      "base_pose": [
+        [
+          1.80012047290802,
+          0.9999446272850037,
+          0.36008089780807495
+        ],
+        [
+          1.0,
+          6.59490906400606e-05,
+          0.00010115993791259825,
+          -1.3611227586807217e-05
+        ]
+      ],
+      "chassis_pose": [
+        [
+          1.8000839948654175,
+          0.9999683499336243,
+          0.18008090555667877
+        ],
+        [
+          1.0,
+          6.59490906400606e-05,
+          0.00010115993791259825,
+          -1.3611227586807217e-05
+        ]
+      ],
+      "foot_positions_m": [
+        [
+          1.3700443506240845,
+          0.6199992299079895,
+          0.03499844670295715
+        ],
+        [
+          1.3700649738311768,
+          1.3799992799758911,
+          0.03499846160411835
+        ],
+        [
+          2.230044364929199,
+          0.6199758052825928,
+          0.034998342394828796
+        ],
+        [
+          2.230064868927002,
+          1.3799757957458496,
+          0.034998297691345215
+        ]
+      ],
+      "actual_joints": [
+        0.0038479419890791178,
+        0.0029064244590699673,
+        -0.025119353085756302,
+        -0.025219567120075226,
+        -0.02494545467197895,
+        -0.0250457301735878,
+        0.6579275131225586,
+        -0.019758084788918495,
+        -0.8529389500617981,
+        -1.805221438407898,
+        -0.01571187749505043,
+        1.7900649309158325,
+        -2.523959159851074,
+        0.039999961853027344,
+        0.03999986872076988
+      ],
+      "target_joints": [
+        0.663969082406988,
+        -0.020988124376584223,
+        -0.8356577007366331,
+        -1.8042421111046787,
+        -0.015691154928579,
+        1.7900400307594773,
+        -2.524242947389841
+      ],
+      "target_joint_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "mount_error": {
+        "translation_m": 6.389451150367691e-08,
+        "rotation_rad": 0.0
+      },
+      "settling_steps": 2400,
+      "arm_chassis_contact_N": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "finger_contact_N": [
+        0.0,
+        0.0
+      ],
+      "sample_position_m": [
+        2.3499999046325684,
+        0.8999998569488525,
+        0.6200000047683716
+      ],
+      "self_contact_forces_N": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "error": "RuntimeError('Mobile-arm TCP tracking failed: 0.013000203129788238')",
+  "video": {
+    "path": "reports/mobile-pick-debug-014/execution.mp4",
+    "frames": 221,
+    "fps": 10,
+    "duration_s": 22.1,
+    "captured_every_physics_steps": 24,
+    "clock": "Physics time only; inference and discrete-event instrument waits omitted"
+  },
+  "source_sha256": "aaeb5b2a6d7bd8a4cf8be32556195106257b043984bc267e78f5065e258a40e5"
+}

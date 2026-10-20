@@ -42,3 +42,14 @@ live inference, describe published data as a new experiment, or advertise the
 mobile room as physically qualified manipulation. The prepared-code baseline and
 event contributions must retain dated commits. Public posting remains a separate
 submission action; this file does not publish the private repository.
+
+## Generated working artifacts
+
+- `output/pdf/autolab-evidence-draft.pdf`: one page, rendered and visually checked.
+- `reports/expansion-figure/evidence.png` and `.svg`: input hashes in `provenance.json`.
+- `reports/evidence-reel/autolab-working-evidence.mp4`: 237 seconds, original
+  physics-time speed, no narration. Its manifest records source clips and cuts.
+
+These artifacts show the frozen negative 4B comparison and separately labeled
+engineering controls. The larger-model comparison and full mobile route are still
+pending. Regenerate the draft from completed evidence before a final submission.

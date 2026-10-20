@@ -1,0 +1,121 @@
+{
+  "status": "failed",
+  "control": "privileged-pose waypoint controller, wheel velocity drives",
+  "initialization": "docked_reset_for_manipulation_debug",
+  "scope": "Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner",
+  "configuration": {
+    "id": "mobile-transport-v1",
+    "scope": "Engineering qualification of a physical differential-drive carrier before arm integration",
+    "controller": "privileged-pose waypoint control",
+    "nominal_waypoints_m": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.8,
+        0.0
+      ],
+      [
+        1.8,
+        1.0
+      ]
+    ],
+    "waypoint_tolerance_m": 0.06,
+    "unintended_contact_threshold_N": 1.0,
+    "required_next_gates": [
+      "payload support retained during transport",
+      "docking precision and repeatability",
+      "arm-mounted stability and reach",
+      "physical pick/place after docking",
+      "reset isolation",
+      "obstacle variation and failed docking recovery"
+    ],
+    "not_established": [
+      "learned navigation",
+      "general motion planning",
+      "mobile manipulation",
+      "full-room workflow"
+    ]
+  },
+  "trace": [],
+  "parking_brakes": {
+    "mechanism": "Wheel zero-velocity drive",
+    "damping": 5000.0,
+    "max_torque_Nm": 200.0,
+    "limitation": "Authored mechanical-brake approximation; no world attachment"
+  },
+  "manipulation_trace": [
+    {
+      "action": "finger_target",
+      "position_m": 0.04,
+      "physics_step": 960
+    },
+    {
+      "action": "move_tcp",
+      "target_m": [
+        2.25,
+        0.8999999165534973,
+        0.8000000047683715
+      ],
+      "physics_step": 1200,
+      "tcp_m": [
+        2.4380439893409136,
+        -0.09090238391055672,
+        0.3031024449264672
+      ],
+      "base_pose": [
+        [
+          1.9751213788986206,
+          0.6822834014892578,
+          0.2904200553894043
+        ],
+        [
+          0.14212310314178467,
+          0.48176783323287964,
+          -0.3637124001979828,
+          0.7844833135604858
+        ]
+      ],
+      "actual_joints": [
+        -0.8504563570022583,
+        -1.3084415197372437,
+        0.04595234990119934,
+        -0.876926064491272,
+        -0.02604829892516136,
+        0.930810809135437,
+        -1.1333903074264526,
+        0.04001191630959511,
+        0.03999967500567436
+      ],
+      "target_joints": [
+        -0.9484260244782141,
+        1.4005087586144835,
+        -0.3917001072617406,
+        -0.46069963455608454,
+        -0.32774638971988856,
+        0.780543237297634,
+        -0.8873657855625048
+      ],
+      "target_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "error": "RuntimeError('Mobile-arm TCP tracking failed: 1.1243465195254705')",
+  "video": {
+    "path": "reports/mobile-pick-debug-004/execution.mp4",
+    "frames": 81,
+    "fps": 10,
+    "duration_s": 8.1,
+    "captured_every_physics_steps": 24,
+    "clock": "Physics time only; inference and discrete-event instrument waits omitted"
+  },
+  "source_sha256": "ad6dab46b0882a34edb496393efc2c85835a44a5cbd97511db171b5b90934478"
+}
