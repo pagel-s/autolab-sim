@@ -19,7 +19,7 @@ for path in sorted((ROOT/'reports/runs').glob('materials-agent-*/results.json'))
         rows.append(row)
 if rows:
     with (ROOT/'reports/materials-agent-comparison.csv').open('w') as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 print(f'{len(rows)} episode summaries; development only, not independent trials.')
