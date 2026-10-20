@@ -203,3 +203,27 @@ The scripted full-cell recovery control `reference-cell-support-002` now passes
 physical completion and scientific scoring with no unintended contacts. It is
 not an LLM result. The single-articulation mobile mount also passes relative-pose
 checks, but pickup is not qualified until the complete contact transfer passes.
+
+### Reproduction handoff
+
+Prepared native runtimes can execute the engineering suite sequentially:
+
+```bash
+python3 scripts/reproduce_physical_qualifications.py \
+  --output reports/reproduction-on-this-machine --full-cell
+```
+
+The wrapper checks both exit status and result artifacts, because simulator
+shutdown can conceal a Python failure. It preserves logs and never overwrites
+previous runs. `reports/reproduction-command-preflight` validates command assembly
+only. A run on another machine remains required before claiming reproduction.
+
+### Larger local-model deployment
+
+Pinned Qwen3-14B revision `40c069824f4251a91eefaf281ebe4c544efd3e18` downloaded
+successfully. Its isolated NF4 endpoint passed a real constrained HTTP inference
+(`agent-14b-endpoint-probe.json`). CUDA allocation at load was 9.97 GB; total GPU
+use alongside one running Isaac mobile qualification measured 13,150 MiB on the
+16,376 MiB RTX 4080. This is a memory/transport check, not agent competence.
+The separate frozen comparison is
+`benchmarks/full-cell-measurement-validity-qwen14b-v1.json`.
