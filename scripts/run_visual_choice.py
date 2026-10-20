@@ -20,7 +20,7 @@ try:
         inputs=processor.apply_chat_template([dict(role='user',content=content)],tokenize=True,enable_thinking=False,add_generation_prompt=True,return_dict=True,return_tensors='pt').to(model.device,torch.bfloat16)
         start=time.perf_counter()
         with torch.inference_mode():
-            logits=model(**inputs).logits[0,-1,[x[0] for x in ids]].float()
+            logits=model(**inputs,logits_to_keep=1).logits[0,-1,[x[0] for x in ids]].float()
             probabilities=torch.softmax(logits,dim=-1).cpu().tolist();choice=int(logits.argmax().item())
         report['calls'].append(dict(id=row['id'],diagnosis=report['classes'][choice],restricted_choice_probabilities=probabilities,input_tokens=int(inputs['input_ids'].shape[-1]),seconds=time.perf_counter()-start,prompt=prompt,image_sha256=hashlib.sha256(Path(row['image_path']).read_bytes()).hexdigest() if a.modality=='vision' else None))
         (a.output/'results.json').write_text(json.dumps(report,indent=2)+'\n');print(row['id'],report['classes'][choice],flush=True)
