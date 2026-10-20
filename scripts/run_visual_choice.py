@@ -10,7 +10,7 @@ model=AutoModelForImageTextToText.from_pretrained(a.model_path,local_files_only=
 processor=AutoProcessor.from_pretrained(a.model_path,local_files_only=True)
 ids=[processor.tokenizer.encode(str(i),add_special_tokens=False) for i in range(3)]
 if any(len(x)!=1 for x in ids):raise ValueError('Class identifiers must be single tokens')
-report=dict(status='running',family=a.family,modality=a.modality,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),request_sha256=hashlib.sha256(a.requests.read_bytes()).hexdigest(),model_path=a.model_path,device_map=str(model.hf_device_map),classes=['valid','invalid','uncertain'],method='Argmax over next-token logits for digits 0/1/2; same constraint for both models; thinking disabled',calls=[])
+report=dict(status='running',family=a.family,modality=a.modality,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),request_sha256=hashlib.sha256(a.requests.read_bytes()).hexdigest(),model_path=a.model_path,device_map=str(getattr(model,'hf_device_map',model.device)),classes=['valid','invalid','uncertain'],method='Argmax over next-token logits for digits 0/1/2; same constraint for both models; thinking disabled',calls=[])
 try:
     for row in [json.loads(x) for x in a.requests.read_text().splitlines() if x.strip()]:
         prompt=row['prompt'].split('Return one JSON object')[0]+' Reply with exactly one digit: 0 means the measurement is valid; 1 means invalid; 2 means insufficient evidence to decide. Do not output prose or JSON.'
