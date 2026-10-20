@@ -30,6 +30,23 @@ def run_reference(env):
                 raise RuntimeError('backend failed')
             act('dock', station=station, refine=True)
 
+    def open_access(station):
+        status = env.observe()['stations'][station]
+        if status['guarded'] and status['access'] != 'open':
+            act('access', station=station, mode='open')
+
+    def transfer(sid, sample, station, slot):
+        if sample['station'] == station:
+            return
+        dock(sample['station'])
+        open_access(sample['station'])
+        act('pick', sample=sid)
+        act('stow')
+        dock(station)
+        open_access(station)
+        act('unstow')
+        act('place', station=station, slot=slot)
+
     while not env.observe()['success']:
         obs = env.observe()
         if obs['terminated'] or obs['truncated']:
@@ -46,17 +63,18 @@ def run_reference(env):
                          and set(s['requires']) <= set(sample['completed'])), None)
             if step is None:
                 continue
-            if step['kind'] == 'identify':
+            if step['kind'] == 'identify' and 'station_capability' not in step:
                 dock(sample['station'])
                 act('inspect', sample=sid)
                 progressed = True
                 break
             candidates = []
             for station, status in obs['stations'].items():
-                eligible = (step['capability'] in status['capabilities']) if step['kind'] == 'process' else status['role'] == step['destination_role']
+                capability = step.get('capability', step.get('station_capability'))
+                eligible = capability in status['capabilities'] if capability else status['role'] == step['destination_role']
                 duration = step.get('duration_s', 0)
                 crosses_outage = any(obs['elapsed_s'] < b and obs['elapsed_s']+duration > a for a, b in status['downtime_s'])
-                if not eligible or status['busy'] or status['unavailable'] or crosses_outage:
+                if not eligible or sample['carrier'] not in status['accepts'] or status['busy'] or status['unavailable'] or crosses_outage:
                     continue
                 slot = next((slot for slot in status['slots'] if status['occupancy'].get(slot) in (None, sid)), None)
                 if slot is not None:
@@ -64,13 +82,17 @@ def run_reference(env):
             if not candidates:
                 continue
             _, station, slot = min(candidates)
-            if sample['station'] != station:
-                dock(sample['station'])
-                act('pick', sample=sid)
-                dock(station)
-                act('place', station=station, slot=slot)
+            transfer(sid, sample, station, slot)
             if step['kind'] == 'process':
+                if env.observe()['stations'][station]['guarded']:
+                    if env.observe()['robot']['docked'] != station:
+                        dock(station)
+                    act('access', station=station, mode='closed')
                 act('start', sample=sid, step=step['id'], station=station)
+            elif step['kind'] == 'identify':
+                if env.observe()['robot']['docked'] != station:
+                    dock(station)
+                act('inspect', sample=sid)
             else:
                 act('archive', sample=sid, step=step['id'])
             progressed = True

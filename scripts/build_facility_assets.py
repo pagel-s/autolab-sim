@@ -26,7 +26,9 @@ def printer():
         a.cylinder(f'Base/zrail{i}', (x*.78, .08, .34), .009, .52, 'metal')
     a.box('Base/back', (0, .25, .35), (.52, .018, .60), 'dark')
     a.box('Base/heater', (0, -.01, .17), (.38, .36, .025), 'metal')
-    a.box('Base/buildplate', (0, -.01, .186), (.36, .34, .007), 'black')
+    # Removable sheets are separate objects, not welded printer geometry.
+    for i, x in enumerate((-.18, .18)):
+        a.box(f'Base/plateLocator{i}', (x, .15, .19), (.008, .02, .014), 'blue')
     a.box('Base/xrail', (0, .04, .46), (.48, .025, .025), 'metal')
     a.box('Base/toolhead', (.06, .02, .43), (.075, .07, .075), 'blue')
     a.cylinder('Base/nozzle', (.06, .02, .383), .009, .025, 'metal')
@@ -43,6 +45,75 @@ def printer():
         a.box(f'Base/rearVent{i}', (-.21+i*.032, .261, .56), (.012, .003, .065), 'black', False)
     a.frame('Base', 'load', (0, -.01, .19))
     a.root.GetPrim().SetCustomDataByKey('scope', 'FDM process geometry only; no deposition/cooling simulation')
+    a.save()
+
+def handling_assets():
+    a = Asset('build_plate')
+    a.body('Sample', mass=.25)
+    a.box('Sample/sheet', (0, 0, .002), (.36, .34, .004), 'metal')
+    a.box('Sample/coating', (0, 0, .0042), (.35, .33, .0004), 'black', False)
+    a.box('Sample/graspTab', (0, -.19, .012), (.045, .04, .024), 'blue')
+    a.frame('Sample', 'grasp', (0, -.19, .012))
+    a.root.GetPrim().SetCustomDataByKey('scope', 'Rigid transport proxy for removable sheet; no elastic release physics')
+    a.save()
+    a = Asset('release_nest')
+    a.body('Base', mass=1, anchored=True)
+    a.box('Base/floor', (0, 0, .008), (.24, .14, .016), 'metal')
+    for i, x in enumerate((-.11, .11)):
+        a.box(f'Base/guide{i}', (x, 0, .024), (.008, .14, .03), 'blue')
+    for i, (x, y) in enumerate(((-.085, -.05), (.085, -.05), (-.085, .05), (.085, .05))):
+        a.cylinder(f'Base/locator{i}', (x, y, .019), .004, .006, 'dark')
+    a.frame('Base', 'load', (0, 0, .016))
+    a.frame('Base', 'approach', (0, 0, .22))
+    a.save()
+    a = Asset('cooling_transfer')
+    a.body('Base', mass=18, anchored=True)
+    a.box('Base/housing', (0, 0, .05), (.92, .55, .10), 'shell')
+    a.box('Base/coolingDeck', (-.20, 0, .111), (.40, .36, .022), 'metal')
+    for i in range(10):
+        a.box(f'Base/vent{i}', (-.37+i*.038, -.25, .065), (.018, .005, .04), 'dark', False)
+    for i, x in enumerate((-.39, -.01)):
+        a.box(f'Base/sheetGuide{i}', (x, 0, .13), (.014, .37, .035), 'blue')
+    # Proposed flexing fixture and cooled-part nest; actuation/adhesion not simulated.
+    for i, x in enumerate((-.35, -.05)):
+        a.cylinder(f'Base/releaseRoller{i}', (x, .08, .14), .012, .12, 'metal').AddRotateXOp().Set(90)
+    a.box('Base/nest', (.22, -.10, .112), (.24, .14, .024), 'metal')
+    for i, x in enumerate((.11, .33)):
+        a.box(f'Base/nestGuide{i}', (x, -.10, .13), (.008, .14, .03), 'blue')
+    # Two empty-sheet return slots, independent of the occupied transfer nest.
+    for i, z in enumerate((.18, .25)):
+        a.box(f'Base/returnShelf{i}', (.23, .13, z), (.39, .22, .008), 'dark')
+    for i, x in enumerate((.035, .425)):
+        a.box(f'Base/returnUpright{i}', (x, .20, .20), (.012, .035, .30), 'metal')
+    a.panel('Base', (-.24, -.281, .055), .16)
+    a.frame('Base', 'load', (-.20, 0, .122))
+    a.frame('Base', 'release', (.22, -.10, .124))
+    a.root.GetPrim().SetCustomDataByKey('scope', 'Proposed cooling/release station; no thermal or detachment validation')
+    a.save()
+    a = Asset('compression_guarded')
+    a.root.GetPrim().GetReferences().AddReference('./compression.usda')
+    # Existing Base is inherited; guard structure does not alter the legacy asset.
+    glass = UsdShade.Material.Define(a.s, '/Asset/Looks/guardGlass')
+    shader = UsdShade.Shader.Define(a.s, '/Asset/Looks/guardGlass/Shader')
+    shader.CreateIdAttr('UsdPreviewSurface')
+    shader.CreateInput('diffuseColor', Sdf.ValueTypeNames.Color3f).Set((.35, .65, .72))
+    shader.CreateInput('opacity', Sdf.ValueTypeNames.Float).Set(.20)
+    shader.CreateInput('roughness', Sdf.ValueTypeNames.Float).Set(.15)
+    glass.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), 'surface')
+    a.materials['guardGlass'] = glass
+    for i, x in enumerate((-.42, .42)):
+        a.box(f'Base/guardPost{i}', (x, -.405, .87), (.025, .025, 1.6), 'dark')
+        a.box(f'Base/guardSide{i}', (x, 0, .87), (.012, .8, 1.6), 'guardGlass')
+    a.box('Base/guardTop', (0, 0, 1.68), (.865, .85, .03), 'dark')
+    a.box('Base/guardUpperFront', (0, -.41, 1.29), (.81, .012, .73), 'guardGlass')
+    a.body('Guard', (0, -.43, .54), 3)
+    a.box('Guard/panel', (0, 0, 0), (.81, .014, .74), 'guardGlass')
+    for i, x in enumerate((-.40, .40)):
+        a.box(f'Guard/rail{i}', (x, 0, 0), (.02, .025, .74), 'dark')
+    a.box('Guard/handle', (0, -.025, -.29), (.22, .03, .02), 'metal')
+    a.box('Base/interlock', (.41, -.45, .19), (.025, .035, .04), 'green')
+    a.slider('guard', 'Guard', (0, -.43, .54), 'Z', (0, .79))
+    a.root.GetPrim().SetCustomDataByKey('scope', 'Reference-inspired shield and sliding access; interlock contract not safety-certified')
     a.save()
 
 
@@ -133,8 +204,13 @@ class Room:
                     self.reference(f'Stations/{sid}/{slot}', asset, (x+(i-(len(station['slots'])-1)/2)*.30, y, z), station['yaw_deg'])
             else:
                 self.reference(f'Stations/{sid}', asset, (x, y, z), station['yaw_deg'])
+            if station.get('identification_scanner'):
+                self.shape(f'Scanners/{sid}/Foot', (x+.35, y, z+.015), (.15, .15, .03), 'dark')
+                self.shape(f'Scanners/{sid}/Mast', (x+.35, y, z+.19), (.035, .035, .35), 'steel')
+                self.shape(f'Scanners/{sid}/Head', (x+.28, y, z+.37), (.18, .09, .06), 'dark')
+                self.shape(f'Scanners/{sid}/Lens', (x+.22, y-.045, z+.36), (.05, .007, .03), 'green', collision=False)
             dock = self.c['layout']['nodes'][station['dock_node']]
-            self.shape(f'Docks/{sid}', (*dock, .008), (.65, .60, .012), 'blue', collision=False)
+            self.shape(f'Docks/{sid}', (*dock, .008), (.72, 1.1, .012), 'blue', collision=False)
             for k in (-1, 1):
                 self.shape(f'Docks/{sid}Marker{k+1}', (dock[0]+k*.27, dock[1], .017), (.025, .40, .004), 'white', collision=False)
         for i, sample in enumerate(self.c['samples']):
@@ -142,12 +218,14 @@ class Room:
             x, y, z = station['position_m']
             dev = station['device']
             if dev == 'printer':
-                z += .19
+                z += .183
+                self.reference(f'BuildPlates/Plate{i}', 'build_plate.usda', (x, y-.01, z), station['yaw_deg'])
+                z += .005
             else:
                 slot_i = station['slots'].index(sample['slot'])
                 x += (slot_i-(len(station['slots'])-1)/2)*.30
                 z += .016
-            asset = 'specimen.usda' if sample['carrier'] == 'specimen_carrier' else 'plate384_carrier.usda'
+            asset = 'specimen.usda' if sample['carrier'] in ('specimen_carrier', 'build_plate') else 'plate384_carrier.usda'
             self.reference(f'Samples/Sample{i}', asset, (x, y, z), station['yaw_deg'])
         # Mobile base geometry is deliberately static until a validated locomotion adapter exists.
         bx, by = self.c['layout']['nodes'][self.c['robot']['start_node']]
@@ -159,7 +237,12 @@ class Room:
             wheel = self.shape(f'Mobile/Wheel{i}', (bx+dx, by+dy, .105), (.10, .07), 'dark', cylinder=True)
             wheel.AddRotateYOp().Set(90)
         self.shape('Mobile/Lidar', (bx, by-.30, .43), (.055, .05), 'dark', cylinder=True, collision=False)
-        self.shape('Mobile/Tray', (bx, by+.23, .46), (.40, .16, .035), 'bench')
+        # Rear cradle has raised perimeter and retention stops for a build-plate carrier.
+        self.shape('Mobile/Tray', (bx, by+.36, .46), (.44, .42, .035), 'bench')
+        for i, dx in enumerate((-.215, .215)):
+            self.shape(f'Mobile/TrayRail{i}', (bx+dx, by+.36, .50), (.012, .42, .06), 'blue')
+        for i, dy in enumerate((.155, .565)):
+            self.shape(f'Mobile/TrayStop{i}', (bx, by+dy, .50), (.44, .012, .06), 'blue')
         self.shape('Mobile/Status', (bx, by-.335, .29), (.28, .01, .025), 'green', collision=False)
         mount = UsdGeom.Xform.Define(self.s, '/World/Mobile/ArmMount')
         mount.AddTranslateOp().Set(Gf.Vec3d(bx, by, .65))
@@ -191,4 +274,5 @@ if __name__ == '__main__':
     parser.add_argument('--config', default='configs/facilities/materials.facility.json')
     args = parser.parse_args()
     printer()
+    handling_assets()
     print(Room(load_facility(args.config)).build())

@@ -61,8 +61,10 @@ class FacilityTests(unittest.TestCase):
         self.act(env, 'dock', station='printer_a', refine=False)
         self.act(env, 'inspect', sample='specimen-001')
         self.act(env, 'pick', sample='specimen-001')
+        self.act(env, 'stow')
         self.act(env, 'navigate', station='printer_b')
         self.act(env, 'dock', station='printer_b', refine=False)
+        self.act(env, 'unstow')
         self.assertFalse(self.act(env, 'place', station='printer_b', slot='bed')['accepted'])
         self.assertEqual(env.observe()['robot']['holding'], 'specimen-001')
 
@@ -191,7 +193,7 @@ class FacilityTests(unittest.TestCase):
         station['position_m'] = [-3.2, 1.65, .82]
         # Add capability at a separate named dock using the same valid aisle approach.
         station['dock_node'] = 'extra_dock'
-        c['layout']['nodes']['extra_dock'] = [-3.2, .65]
+        c['layout']['nodes']['extra_dock'] = [-3.2, .50]
         c['layout']['edges'].append(['aisle_left', 'extra_dock'])
         c['layout']['obstacles'].append(dict(id='extra_bench', center=[-3.2, 1.65], size=[.9, .9]))
         c['layout']['stations']['extra_printer'] = station
@@ -206,6 +208,72 @@ class FacilityTests(unittest.TestCase):
         self.act(env, 'wait', seconds=1)
         self.assertTrue(env.observe()['truncated'])
         self.assertFalse(self.act(env, 'wait', seconds=1)['accepted'])
+
+    def test_navigation_requires_secured_load(self):
+        env = self.env()
+        self.act(env, 'navigate', station='printer_a')
+        self.act(env, 'dock', station='printer_a', refine=False)
+        self.act(env, 'inspect', sample='specimen-001')
+        self.act(env, 'pick', sample='specimen-001')
+        before = env.node
+        self.assertFalse(self.act(env, 'navigate', station='transfer')['accepted'])
+        self.assertEqual(env.node, before)
+        self.assertTrue(self.act(env, 'stow')['accepted'])
+        self.assertIsNone(env.observe()['robot']['holding'])
+        self.assertEqual(env.observe()['robot']['secured_load'], 'specimen-001')
+        self.assertTrue(self.act(env, 'navigate', station='transfer')['accepted'])
+        self.assertFalse(self.act(env, 'unstow')['accepted'])
+        self.act(env, 'dock', station='transfer', refine=False)
+        self.assertTrue(self.act(env, 'unstow')['accepted'])
+
+    def test_carrier_conversion_preserves_two_empty_buildplates(self):
+        env = self.env()
+        self.assertTrue(run_reference(env)['success'])
+        self.assertEqual(len(env.retained_carriers), 2)
+        self.assertEqual({v['state'] for v in env.retained_carriers.values()}, {'retained_empty'})
+        self.assertEqual({v['carrier'] for v in env.samples.values()}, {'specimen_carrier'})
+        self.assertEqual({v['carrier'] for v in env.retained_carriers.values()}, {'build_plate'})
+        self.assertEqual(len({v['slot'] for v in env.retained_carriers.values()}), 2)
+
+    def prepared_at(self, station, completed):
+        env = self.env()
+        # Isolated gate fixture; complete workflows are exercised separately.
+        env.samples['specimen-001'].update(station=station, slot=env.c['layout']['stations'][station]['slots'][0],
+            carrier='specimen_carrier', identified=True, completed=completed)
+        env.node = env.c['layout']['stations'][station]['dock_node']
+        env.docked = station
+        return env
+
+    def test_guard_blocks_processing_and_loading(self):
+        env = self.prepared_at('compression', ['identify', 'print', 'cool', 'condition', 'detach', 'verify', 'weigh'])
+        self.assertFalse(self.act(env, 'pick', sample='specimen-001')['accepted'])
+        self.assertTrue(self.act(env, 'access', station='compression', mode='open')['accepted'])
+        self.assertFalse(self.act(env, 'start', station='compression', sample='specimen-001', step='compress')['accepted'])
+        self.act(env, 'access', station='compression', mode='closed')
+        self.assertTrue(self.act(env, 'start', station='compression', sample='specimen-001', step='compress')['accepted'])
+        self.assertFalse(self.act(env, 'access', station='compression', mode='open')['accepted'])
+
+    def test_carrier_return_capacity_blocks_detachment(self):
+        env = self.prepared_at('transfer', ['identify', 'print', 'cool', 'condition'])
+        env.samples['specimen-001']['carrier'] = 'build_plate'
+        env.retained_carriers = {str(i): dict(station='transfer', slot=slot) for i, slot in
+                                enumerate(env.c['layout']['stations']['transfer']['retained_carrier_slots'])}
+        self.assertFalse(self.act(env, 'start', sample='specimen-001', station='transfer', step='detach')['accepted'])
+        self.assertEqual(env.samples['specimen-001']['carrier'], 'build_plate')
+        self.assertEqual(env.jobs, {})
+
+    def test_buildplate_cannot_be_placed_on_specimen_balance(self):
+        env = self.env()
+        self.act(env, 'navigate', station='printer_a')
+        self.act(env, 'dock', station='printer_a', refine=False)
+        self.act(env, 'inspect', sample='specimen-001')
+        self.act(env, 'pick', sample='specimen-001')
+        self.act(env, 'stow')
+        self.act(env, 'navigate', station='balance')
+        self.act(env, 'dock', station='balance', refine=True)
+        self.act(env, 'unstow')
+        self.assertFalse(self.act(env, 'place', station='balance', slot='pan')['accepted'])
+        self.assertEqual(env.held, 'specimen-001')
 
 
 if __name__ == '__main__':

@@ -32,24 +32,22 @@
         "bed"
       ]
     },
-    "printer_c": {
-      "device": "printer",
-      "role": "fabrication",
+    "transfer": {
+      "device": "cooling_transfer",
+      "role": "preparation",
       "position_m": [
         2,
         1.65,
         0.82
       ],
       "yaw_deg": 0,
-      "dock_node": "printer_c_dock",
+      "dock_node": "transfer_dock",
       "slots": [
-        "bed"
+        "nest"
       ],
-      "downtime_s": [
-        [
-          0,
-          180
-        ]
+      "retained_carrier_slots": [
+        "return_a",
+        "return_b"
       ]
     },
     "balance": {
@@ -65,7 +63,8 @@
       "slots": [
         "pan"
       ],
-      "dock_error_m": 0.018
+      "dock_error_m": 0.018,
+      "identification_scanner": true
     },
     "compression": {
       "device": "compression",
@@ -117,27 +116,27 @@
     ],
     "printer_a_dock": [
       -2,
-      0.65
+      0.5
     ],
     "printer_b_dock": [
       0,
-      0.65
+      0.5
     ],
-    "printer_c_dock": [
+    "transfer_dock": [
       2,
-      0.65
+      0.5
     ],
     "balance_dock": [
       -2,
-      -0.65
+      -0.5
     ],
     "compression_dock": [
       0,
-      -0.65
+      -0.5
     ],
     "archive_dock": [
       2,
-      -0.65
+      -0.5
     ]
   },
   "edges": [
@@ -163,7 +162,7 @@
     ],
     [
       "aisle_right",
-      "printer_c_dock"
+      "transfer_dock"
     ],
     [
       "aisle_left",
@@ -202,7 +201,7 @@
       ]
     },
     {
-      "id": "printer_c_bench",
+      "id": "transfer_bench",
       "center": [
         2,
         1.65

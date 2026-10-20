@@ -256,15 +256,27 @@ def Xform "Asset" (
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
-        def Cube "buildplate" (
+        def Cube "plateLocator0" (
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
         )
         {
-            rel material:binding = </Asset/Looks/black>
+            rel material:binding = </Asset/Looks/blue>
             rel material:binding:physics = </Asset/Looks/shell>
             double size = 1
-            float3 xformOp:scale = (0.36, 0.34, 0.007)
-            double3 xformOp:translate = (0, -0.01, 0.186)
+            float3 xformOp:scale = (0.008, 0.02, 0.014)
+            double3 xformOp:translate = (-0.18, 0.15, 0.19)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "plateLocator1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/blue>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.008, 0.02, 0.014)
+            double3 xformOp:translate = (0.18, 0.15, 0.19)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 

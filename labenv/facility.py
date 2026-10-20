@@ -68,6 +68,8 @@ def validate_facility(c):
     for k in ('dock_position_tolerance_m', 'dock_yaw_tolerance_deg'):
         if not number(robot[k], True):
             raise ValueError('invalid docking tolerance')
+    if type(robot.get('transport_requires_stow', False)) is not bool:
+        raise ValueError('transport_requires_stow must be boolean')
     if not vector(layout['room_size_m'], 2) or min(layout['room_size_m']) <= 0:
         raise ValueError('invalid room')
     nodes = layout['nodes']
@@ -100,12 +102,17 @@ def validate_facility(c):
     for sid, station in stations.items():
         if station['device'] not in catalog or station['dock_node'] not in nodes:
             raise ValueError('unknown station device/dock')
+        if type(catalog[station['device']].get('guarded', False)) is not bool:
+            raise ValueError('guarded flag must be boolean')
         if not vector(station['position_m'], 3) or not number(station.get('dock_error_m', 0)):
             raise ValueError('invalid station placement')
         if type(station['yaw_deg']) not in (int, float) or not math.isfinite(station['yaw_deg']):
             raise ValueError('invalid station yaw')
         if not isinstance(station['slots'], list) or not station['slots'] or len(set(station['slots'])) != len(station['slots']):
             raise ValueError('station slots must be distinct')
+        retained = station.get('retained_carrier_slots', [])
+        if not isinstance(retained, list) or len(set(retained)) != len(retained) or set(retained) & set(station['slots']):
+            raise ValueError('retained carrier slots must be distinct from loading slots')
         if not set(catalog[station['device']]['accepts']) & set(robot['accepts']):
             raise ValueError('robot cannot handle station labware')
         # Explicit coarse envelope gate; not an IK/reachability certificate.
@@ -133,6 +140,18 @@ def validate_facility(c):
             lock = step.get('handling_locked_until')
             if lock and (lock not in ids or ids.index(lock) <= ids.index(step['id'])):
                 raise ValueError('handling lock needs a later workflow step')
+            if 'output_carrier' in step:
+                if step.get('input_carrier') not in robot['accepts'] or step['output_carrier'] not in robot['accepts']:
+                    raise ValueError('unsupported carrier transformation')
+                if step.get('retain_input_carrier') is not True:
+                    raise ValueError('carrier change must preserve input carrier custody')
+                if not any(step['capability'] in catalog[t['device']]['capabilities']
+                           and {step['input_carrier'], step['output_carrier']} <= set(catalog[t['device']]['accepts'])
+                           and t.get('retained_carrier_slots') for t in stations.values()):
+                    raise ValueError('carrier transformation needs return storage')
+        if step['kind'] == 'identify' and 'station_capability' in step:
+            if not any(step['station_capability'] in catalog[t['device']]['capabilities'] for t in stations.values()):
+                raise ValueError('missing identification station capability')
         if step['kind'] == 'archive' and step['destination_role'] not in {s['role'] for s in stations.values()}:
             raise ValueError('missing archive role')
     samples = c['samples']
@@ -147,15 +166,24 @@ def validate_facility(c):
         occupied.add(key)
         if s['carrier'] not in robot['accepts'] or s['carrier'] not in catalog[station['device']]['accepts']:
             raise ValueError('incompatible carrier')
+        carrier = s['carrier']
         for step in steps:
+            if step['kind'] == 'identify' and 'station_capability' in step:
+                if not any(step['station_capability'] in catalog[t['device']]['capabilities']
+                           and carrier in catalog[t['device']]['accepts'] for t in stations.values()):
+                    raise ValueError('carrier incompatible with identification station')
             if step['kind'] == 'process':
-                if not any(step['capability'] in catalog[t['device']]['capabilities'] and s['carrier'] in catalog[t['device']]['accepts'] for t in stations.values()):
+                if not any(step['capability'] in catalog[t['device']]['capabilities'] and carrier in catalog[t['device']]['accepts'] for t in stations.values()):
                     raise ValueError('sample lacks compatible process station')
+                if 'output_carrier' in step:
+                    if step['input_carrier'] != carrier:
+                        raise ValueError('carrier transformation input mismatch')
+                    carrier = step['output_carrier']
                 if step['provider'].startswith('bear_') and s.get('source', {}).get('kind') != 'bear':
                     raise ValueError('missing BEAR source binding')
                 if step['provider'] == 'cell_free_controls' and s.get('source', {}).get('kind') != 'cell_free':
                     raise ValueError('missing cell-free source binding')
-            if step['kind'] == 'archive' and not any(t['role'] == step['destination_role'] and s['carrier'] in catalog[t['device']]['accepts'] for t in stations.values()):
+            if step['kind'] == 'archive' and not any(t['role'] == step['destination_role'] and carrier in catalog[t['device']]['accepts'] for t in stations.values()):
                 raise ValueError('sample lacks compatible archive')
 
 
@@ -181,6 +209,9 @@ class ContractMobileBackend:
                 'evidence_mode': self.evidence_mode}
 
     def transfer(self, sample, station, operation):
+        return {'accepted': True, 'evidence_mode': self.evidence_mode}
+
+    def access(self, station, mode):
         return {'accepted': True, 'evidence_mode': self.evidence_mode}
 
 
@@ -214,6 +245,7 @@ class Facility:
         'wait': {'seconds'}, 'read': {'job'},
         'read_page': {'handle', 'field', 'offset', 'limit'},
         'archive': {'sample', 'step'},
+        'stow': set(), 'unstow': set(), 'access': {'station', 'mode'},
     }
 
     def __init__(self, config, backend=None, providers=None):
@@ -228,13 +260,17 @@ class Facility:
         self.store = PublicMeasurementStore()
         self.time = 0.
         self.node = self.c['robot']['start_node']
-        self.docked = self.held = None
+        self.docked = self.held = self.stowed = None
         self.actions = 0
         self.terminal_error = None
         self.backend.reset(self.c)
         self.samples = {s['id']: dict(station=s['station'], slot=s['slot'],
+                        carrier=s['carrier'], carrier_id=s['id']+'-carrier',
                         completed=[], identified=False, handling_lock=None) for s in self.c['samples']}
         self.jobs, self.trace = {}, []
+        self.retained_carriers = {}
+        self.access = {sid: 'closed' for sid, station in self.c['layout']['stations'].items()
+                       if self.c['catalog'][station['device']].get('guarded', False)}
         self.steps = {s['id']: s for s in self.c['workflow']['steps']}
         return self.observe()
 
@@ -245,10 +281,13 @@ class Facility:
                 accepts=self.c['catalog'][s['device']]['accepts'], slots=s['slots'],
                 occupancy={v['slot']: k for k, v in self.samples.items() if v['station'] == sid},
                 busy=any(j['station'] == sid and j['state'] == 'running' for j in self.jobs.values()),
+                access=self.access.get(sid, 'open'), guarded=sid in self.access,
+                retained_carrier_slots=s.get('retained_carrier_slots', []),
                 unavailable=self._down(sid, self.time, self.time), downtime_s=s.get('downtime_s', []))
         # Source bindings and backend internals are intentionally absent.
         return deepcopy(dict(evidence_mode=self.backend.evidence_mode, workflow=self.c['workflow'],
-            elapsed_s=self.time, robot=dict(node=self.node, docked=self.docked, holding=self.held),
+            elapsed_s=self.time, robot=dict(node=self.node, docked=self.docked, holding=self.held, secured_load=self.stowed),
+            retained_carriers=self.retained_carriers,
             stations=stations, samples=self.samples,
             jobs={k: {a: b for a, b in v.items() if a != 'result'} for k, v in self.jobs.items()},
             actions_remaining=max(0, self.c['max_actions']-self.actions),
@@ -278,6 +317,11 @@ class Facility:
                     sample['handling_lock'] = None
                 if step.get('handling_locked_until'):
                     sample['handling_lock'] = step['handling_locked_until']
+                if 'output_carrier' in step:
+                    retained = self.retained_carriers[sample['carrier_id']]
+                    retained['state'] = 'retained_empty'
+                    sample['carrier'] = step['output_carrier']
+                    sample['carrier_id'] = job['sample']+'-'+step['id']+'-carrier'
 
     def _path(self, destination):
         nodes = self.c['layout']['nodes']
@@ -328,6 +372,8 @@ class Facility:
             self._require(station in stations, 'unknown station')
         sample = self.samples.get(sid)
         if kind == 'navigate':
+            self._require(self.held is None or not self.c['robot'].get('transport_requires_stow', False),
+                          'secure load in transport tray before navigating')
             distance, path = self._path(stations[station]['dock_node'])
             self.docked = None
             response = self.backend.navigate(path)
@@ -351,6 +397,8 @@ class Facility:
             self._require(sample['station'] == self.docked and self.docked is not None, 'dock at sample first')
             for step in self.steps.values():
                 if step['kind'] == 'identify' and set(step['requires']) <= set(sample['completed']):
+                    if step.get('station_capability') not in (None, *self.c['catalog'][stations[self.docked]['device']]['capabilities']):
+                        continue
                     if step['id'] not in sample['completed']:
                         sample['completed'].append(step['id'])
                     sample['identified'] = True
@@ -361,16 +409,36 @@ class Facility:
             self._require(not sample['handling_lock'], 'sample handling locked until '+str(sample['handling_lock']))
             self._require(not any(j['sample'] == sid and j['state'] == 'running' for j in self.jobs.values()), 'sample processing')
             self._require(not self._down(self.docked, self.time, self.time), 'station unavailable')
+            self._require(self.access.get(self.docked, 'open') == 'open', 'open guard before loading/unloading')
             self._require(self.backend.transfer(sid, self.docked, 'pick')['accepted'], 'pick rejected')
             self.held = sid
             sample.update(station=None, slot=None)
             self._advance(4.)
+        elif kind == 'stow':
+            self._require(self.held is not None and self.stowed is None and self.docked is not None, 'no load or transport tray occupied')
+            self._require(self.backend.transfer(self.held, 'transport_tray', 'stow')['accepted'], 'tray retention unverified')
+            self.stowed, self.held = self.held, None
+            self._advance(3.)
+        elif kind == 'unstow':
+            self._require(self.stowed is not None and self.held is None and self.docked is not None, 'dock before retrieving secured load')
+            self._require(self.backend.transfer(self.stowed, 'transport_tray', 'unstow')['accepted'], 'retrieval failed')
+            self.held, self.stowed = self.stowed, None
+            self._advance(3.)
+        elif kind == 'access':
+            self._require(station in self.access and a['mode'] in ('open', 'closed'), 'unsupported access command')
+            self._require(self.docked == station, 'dock before operating guard')
+            self._require(self.held is None, 'gripper must be clear before operating guard')
+            self._require(not any(j['station'] == station and j['state'] == 'running' for j in self.jobs.values()), 'instrument operating')
+            self._require(self.backend.access(station, a['mode'])['accepted'], 'guard position unverified')
+            self.access[station] = a['mode']
+            self._advance(2.)
         elif kind == 'place':
             self._require(self.held is not None and self.docked == station, 'dock with a held sample first')
             self._require(a['slot'] in stations[station]['slots'], 'unknown slot')
             self._require(not any(s['station'] == station and s['slot'] == a['slot'] for s in self.samples.values()), 'slot occupied')
             self._require(not self._down(station, self.time, self.time), 'station unavailable')
-            carrier = next(s['carrier'] for s in self.c['samples'] if s['id'] == self.held)
+            self._require(self.access.get(station, 'open') == 'open', 'open guard before loading/unloading')
+            carrier = self.samples[self.held]['carrier']
             self._require(carrier in self.c['catalog'][stations[station]['device']]['accepts'], 'incompatible carrier')
             self._require(self.backend.transfer(self.held, station, 'place')['accepted'], 'placement rejected')
             self.samples[self.held].update(station=station, slot=a['slot'])
@@ -390,8 +458,16 @@ class Facility:
             self._require(step['kind'] == 'process', 'not a process step')
             self._require(sample['station'] == station, 'sample not loaded')
             self._require(step['capability'] in self.c['catalog'][stations[station]['device']]['capabilities'], 'missing capability')
+            self._require(self.access.get(station, 'closed') == 'closed', 'close guard before processing')
             self._require(not any(j['station'] == station and j['state'] == 'running' for j in self.jobs.values()), 'device busy')
             self._require(not self._down(station, self.time, self.time+step['duration_s']), 'device unavailable during job')
+            if 'output_carrier' in step:
+                self._require(sample['carrier'] == step['input_carrier'], 'wrong input carrier')
+                occupied = {v['slot'] for v in self.retained_carriers.values() if v['station'] == station}
+                return_slot = next((s for s in stations[station].get('retained_carrier_slots', []) if s not in occupied), None)
+                self._require(return_slot is not None, 'empty carrier return storage full')
+                self.retained_carriers[sample['carrier_id']] = dict(station=station, slot=return_slot,
+                    carrier=sample['carrier'], state='reserved_until_detachment')
             job = f'job-{len(self.jobs)}'
             self.jobs[job] = dict(sample=sid, station=station, step=step['id'], state='running',
                                   start_s=self.time, end_s=self.time+step['duration_s'], read=False)

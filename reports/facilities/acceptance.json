@@ -1,27 +1,27 @@
 {
-  "recorded_at_utc": "2026-10-20T07:15:29.776296+00:00",
-  "software_tests_passed": 65,
-  "legacy_contract_cases_passed": 14,
+  "recorded_at_utc": "2026-10-20T11:56:52.021498+00:00",
+  "software_tests_passed": 70,
+  "mobile_physics_validated": false,
   "facility_contracts": {
     "materials": {
       "status": "passed",
-      "actions": 68,
-      "elapsed_s": 359.625,
-      "configuration_sha256": "66da136d8f76ab4221f15e789e943242ca77ae4f45f07e6d2067a8b2b86bcf52",
+      "actions": 112,
+      "elapsed_s": 547.25,
+      "configuration_sha256": "a854b838cca1a2a44b05349b0dc64fb37d83ef796ae86c5cf7a52a8672160413",
       "code_sha256": {
-        "labenv/facility.py": "560efca1a0f00fe7bf6aaba11e7eb0cd3ae19ac16f41f1573d8e7350e9c340e7",
-        "scripts/run_facility.py": "dc3b8ca02b397655e28c6927ecdca64d174d94ba2571a1202551bc869cec4334",
+        "labenv/facility.py": "43eef997728ec820b43008cde4e2458378d81b511c879141c71d4ed933e86398",
+        "scripts/run_facility.py": "93f7e966923877fc8a1fe33568624a10f1121791a67d2d3985ee76a58d15f9c7",
         "labenv/measurement_tools.py": "b7d159f075af7f3c39211e2e0fdca9c947dae6bf0d1719ab527bf2b1fefc1528"
       }
     },
     "biology": {
       "status": "passed",
-      "actions": 56,
-      "elapsed_s": 334.375,
-      "configuration_sha256": "d6eea5a696dfcb478ba8fb0826789d68d9312a8d96671d82249155176b8fc33f",
+      "actions": 68,
+      "elapsed_s": 358.75,
+      "configuration_sha256": "5ff9d1c9be022da5ac4e3564c334ef44cc214400b9979eda931521be0ef8e784",
       "code_sha256": {
-        "labenv/facility.py": "560efca1a0f00fe7bf6aaba11e7eb0cd3ae19ac16f41f1573d8e7350e9c340e7",
-        "scripts/run_facility.py": "dc3b8ca02b397655e28c6927ecdca64d174d94ba2571a1202551bc869cec4334",
+        "labenv/facility.py": "43eef997728ec820b43008cde4e2458378d81b511c879141c71d4ed933e86398",
+        "scripts/run_facility.py": "93f7e966923877fc8a1fe33568624a10f1121791a67d2d3985ee76a58d15f9c7",
         "labenv/measurement_tools.py": "b7d159f075af7f3c39211e2e0fdca9c947dae6bf0d1719ab527bf2b1fefc1528"
       }
     }
@@ -52,6 +52,129 @@
       "scope": "Stage load, stationary robot and cameras; no navigation, docking or grasp qualification."
     }
   },
-  "mobile_physics_validated": false,
-  "known_host_limitation": "Optional Isaac asset importer reports missing libxml2.so.2; these USD room load/render checks passed."
+  "isolated_transfer": {
+    "misaligned_load-1201": {
+      "status": "passed",
+      "recovered": true,
+      "measured_mass_kg": 0.00800000384039835,
+      "last_placement": {
+        "sample": "specimen-001",
+        "tilt_deg": 0.0,
+        "yaw_deg": -0.013457675464451313,
+        "orientation_ok": true,
+        "station": "balance",
+        "position_m": [
+          -0.5289770364761353,
+          0.050004374235868454,
+          0.8460003137588501
+        ],
+        "position_error_m": 0.0010229729241489642,
+        "drift_m": 5.938538265581883e-07,
+        "support_force_N": 0.07848003767430782,
+        "robot_clear": true
+      },
+      "unintended_contacts": 0,
+      "scope": "Fixed-arm release-nest -> balance transfer and weighing; no mobile navigation/docking, extraction or adhesion qualification."
+    },
+    "nominal-1201": {
+      "status": "passed",
+      "recovered": false,
+      "measured_mass_kg": 0.008000001074594986,
+      "last_placement": {
+        "sample": "specimen-001",
+        "tilt_deg": 0.0,
+        "yaw_deg": 0.11963707953691483,
+        "orientation_ok": true,
+        "station": "balance",
+        "position_m": [
+          -0.5289803147315979,
+          0.05026695877313614,
+          0.8460003137588501
+        ],
+        "position_error_m": 0.001054051768935133,
+        "drift_m": 3.631919298641151e-07,
+        "support_force_N": 0.07848001054177682,
+        "robot_clear": true
+      },
+      "unintended_contacts": 0,
+      "scope": "Fixed-arm release-nest -> balance transfer and weighing; no mobile navigation/docking, extraction or adhesion qualification."
+    }
+  },
+  "guard": {
+    "status": "passed",
+    "evidence_mode": "isaac_joint_position",
+    "tests": [
+      {
+        "case": "closed",
+        "target_m": 0.0,
+        "measured_travel_m": 0.0,
+        "position_error_m": 0.0,
+        "obstruction_position_m": [
+          1.0,
+          -0.4300000071525574,
+          0.36000001430511475
+        ],
+        "close_authorized": true
+      },
+      {
+        "case": "open",
+        "target_m": 0.79,
+        "measured_travel_m": 0.7875573039054871,
+        "position_error_m": 0.002442696094512975,
+        "obstruction_position_m": [
+          1.0,
+          -0.4300000071525574,
+          0.36000001430511475
+        ],
+        "close_authorized": false
+      },
+      {
+        "case": "blocked_close",
+        "target_m": 0.0,
+        "measured_travel_m": 0.23000788688659668,
+        "position_error_m": 0.23000788688659668,
+        "obstruction_position_m": [
+          0.0,
+          -0.4300000071525574,
+          0.36000001430511475
+        ],
+        "close_authorized": false
+      },
+      {
+        "case": "reopen",
+        "target_m": 0.79,
+        "measured_travel_m": 0.7875571846961975,
+        "position_error_m": 0.0024428153038025258,
+        "obstruction_position_m": [
+          0.0,
+          -0.4300000071525574,
+          0.36000001430511475
+        ],
+        "close_authorized": false
+      },
+      {
+        "case": "recovered_close",
+        "target_m": 0.0,
+        "measured_travel_m": 5.960464477539063e-08,
+        "position_error_m": 5.960464477539063e-08,
+        "obstruction_position_m": [
+          1.0,
+          -0.4300000071525574,
+          0.36000001430511475
+        ],
+        "close_authorized": true
+      }
+    ],
+    "limitations": [
+      "isolated fixture; not connected to facility robot backend",
+      "declared joint-position gate; no certified interlock hardware",
+      "obstruction injected kinematically; no mobile loading qualification"
+    ],
+    "asset_sha256": {
+      "compression_guarded.usda": "3d8b7064667923f6651f53dc3fda63915f0c190c69509ef71f381d707b4512e3",
+      "compression.usda": "58d19aea2b977548337e97692dfcb98f2013bf2cdd9b22149b33fe1444e70039"
+    },
+    "code_sha256": "352584147ae607954d80f7662ac14078b1f1c1e003d8d025edf6670ae1590a4d"
+  },
+  "legacy_contract_matrix": "../campaigns/contract-matrix.json (prior checkpoint; no legacy execution changes in this revision)"
 }

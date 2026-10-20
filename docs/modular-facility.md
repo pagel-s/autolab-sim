@@ -6,12 +6,20 @@ Built 2026-10-20. This extends the existing three benchmark campaigns without re
 
 One facility runtime, a public-observation reference scheduler and a loopback agent API operate two configurations:
 
-- Materials: three printers, balance, compression instrument and three-slot archive. Two specimens are provisioned on printer beds. Printing/cooling are declared process jobs; weighing/compression release pinned BEAR data.
+- Materials: two printers with removable build plates, a cooling/release station with two empty-plate return slots, an identification/weighing station, a guarded compression instrument and three-slot archive. Two specimen proxies are provisioned on printer sheets. Printing/cooling/detachment are declared process jobs; weighing/compression release pinned BEAR data.
 - Biology: plate intake, two incubators, two readers and three-slot archive. Two prepared plates use existing control-bearing cell-free data. The first reader has an outage; the scheduler can use the other reader.
 
 The materials layout includes an injected 18 mm docking offset. The first docking attempt is rejected, and a localization-refinement command clears the declared contract fault. This is not a measured physical docking experiment.
 
-Both layouts compose into separate 8 × 7 m OpenUSD rooms with six benches, device assets, explicit dock markings, samples, a mobile base prototype and a supported Franka model added by the Isaac renderer. The FDM printer is original reference-inspired geometry. All room dimensions, hardware envelopes and process durations in this extension are engineering/benchmark assumptions.
+Both layouts compose into separate 8 × 7 m OpenUSD rooms with six benches, device assets, explicit dock markings, samples, a mobile base prototype with a retained-load tray, and a supported Franka model added by the Isaac renderer. All room dimensions, hardware envelopes and process durations in this extension are engineering/benchmark assumptions.
+
+The materials sequence is now:
+
+`identify → print → cool for removal → transport sheet → condition → detach into specimen carrier → transport → verify identity → weigh → guarded compression → archive`
+
+A specimen initially travels with its build sheet. Detachment changes its carrier type and retains the empty sheet in a finite return slot; full return storage blocks detachment. `pick → stow → navigate → dock → unstow → place` separates stationary manipulation from travel. Navigation with a gripper-held sample is rejected. Access to the tester must be open for loading/unloading and closed for testing; an operating tester cannot be opened. These are tested operational contracts, not physical safety certification.
+
+This is a bounded two-specimen campaign. Automatic empty-sheet return/reuse and continuous printer replenishment are not implemented; return-storage exhaustion is explicitly rejected rather than silently discarding labware.
 
 ![Materials room](../reports/facilities/materials-mobile-facility/overview.png)
 
@@ -26,17 +34,23 @@ Both layouts compose into separate 8 × 7 m OpenUSD rooms with six benches, devi
 | Facility orchestration | Executed operational contracts with concurrent jobs, custody, occupancy, capabilities, outage checks and docking rejection/recovery |
 | Data | Existing checksummed published providers; measurements released only after the matching completed job, with bounded paging |
 | Room | Isaac stage load, 90 physics steps with a stationary arm, and three camera outputs per room |
+| Isolated specimen transfer | Fixed-arm release-nest → balance nominal/recovery cases passed with zero unintended contacts; not a full-room mobile transfer |
+| Tester shield | Isolated open/close/obstruction/recovery test passed using measured joint position; not integrated mobile loading |
 | Mobile locomotion and manipulation | **Not physically validated or connected to the facility API** |
-| Printing/cooling | Explicit discrete-event process model; provisioned specimen proxies, no deposition or thermal solver |
+| Printing/cooling/detachment | Explicit discrete-event process model; provisioned specimen proxies, no deposition, thermal or adhesion solver |
 | Scientific evaluation | Facility report scores workflow completion only; the earlier campaign scientific scorers are not yet integrated here |
 
 The API is usable now for planning/tool-use experiments, but its navigation and pick/place acceptance is contract-level. The room renders do not prove manipulation reachability. The robot footprint check covers a configured planar envelope, not a moving arm's swept volume. Do not present a successful facility contract as an embodied-agent result.
+
+The station scanner is a geometric interface prototype; `inspect` currently returns contract identity, not camera/OCR measurements.
 
 ## Separation of concerns
 
 `configs/facilities/` contains independently referenced robot, device-catalog, layout and workflow files. Sample manifests carry labware and provider bindings. Physical coordinates do not appear in workflow steps.
 
 `labenv/facility.py` validates capability/carrier compatibility, DAG dependencies, slot occupancy, process durations, docking envelopes, graph connectivity and conservative XY obstacle clearance. It owns custody, process locks, concurrent device jobs and bounded episode actions.
+
+Carrier changes are explicit workflow effects, not silent geometry substitutions. The robot footprint was enlarged to cover the rear transport cradle, and dock positions moved accordingly. The distance envelope remains a coarse gate, not an IK certificate.
 
 `ContractMobileBackend` is the current robot adapter. Its `navigate`, `dock` and `transfer` interface is an extension seam, not a certificate that a new controller works. Future physical adapters must enforce collision and contact checks and propagate uncertain custody.
 
@@ -100,6 +114,8 @@ Check fresh `render.json` reports and `overview.png`, `aisle.png`, `workstations
 
 Tests run both domains with the same scheduler; relocate a station through configuration; add a compatible printer; reject missing capabilities, unsupported providers/carriers, blocked/disconnected routes and out-of-envelope station positions. They also cover concurrent processing, cooling custody locks, occupied destinations, malformed actions, action budgets, backend failure privacy, docking tolerances, measurement release and the HTTP boundary.
 
+The handling revision also checks retained build-plate identity/capacity, rejection of a build plate on a specimen-only balance, secured transport, and guarded loading/testing.
+
 These checks establish operational extensibility. Changes to layouts still require rebuilding the USD scene and physically validating new routes.
 
 ## Grounding
@@ -108,6 +124,38 @@ These checks establish operational extensibility. Changes to layouts still requi
 - [Cell-free active learning](https://doi.org/10.1038/s41467-020-15798-5): source for the biological endpoint measurements. Our instrument arrangement and schedule are adaptations.
 - [Mobile robotic chemist](https://www.nature.com/articles/s41586-020-2442-2): precedent for mobile laboratory operation, not the scientific task implemented here.
 - [Mobile microplate handling](https://pmc.ncbi.nlm.nih.gov/articles/PMC11752899/): precedent for navigation followed by precision instrument localization; our current contract does not implement that visual/tactile controller.
+- [Prusa removable spring-steel sheets](https://help.prusa3d.com/article/smooth-steel-sheet_196550) and [cooling before removal](https://blog.prusa3d.com/how-to-print-on-a-powder-coated-sheet_30178/): physical interface references. The proposed automated sheet-release fixture is our engineering adaptation, not a demonstrated reproduction.
+- [Instron debris shields and interlocks](https://instron.com/en/products/testing-accessories/load-frame-accessories/debris-shields/): reference for a guarded test space with loading access. Our shield geometry and software interlocks are not safety-certified hardware.
+
+## Isolated transfer qualification
+
+The new `release_nest.usda` has explicit support, guide and load-frame geometry. A bounded Isaac test uses the existing contact-aware arm controller to pick a released specimen, place it on the balance and read support-force mass. A second run injects a 12 mm placement offset and requires rejection plus a successful regrasp/reseat.
+
+```bash
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/run_transfer_qualification.py
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/run_transfer_qualification.py --fault misaligned_load
+```
+
+Read fresh `reports/transfer-qualification/<fault>-1201/acceptance.json` and the adjacent compressed episode. This is an isolated fixed-arm test at a known pose, **not proof of room-scale mobile docking, printer extraction, build-sheet bending or adhesion release**. Gate criteria include bilateral grasp contact, lift, position error ≤2 mm, drift <0.2 mm, measured support, orientation, robot clearance and no unintended contact.
+
+Recorded seed 1201 results:
+
+| Case | Final position error | Unintended contacts | Measured mass |
+|---|---|---|---|
+| Nominal | 1.054 mm | 0 | approximately 8.000 g |
+| Misaligned placement and recovery | 1.023 mm | 0 | approximately 8.000 g |
+
+The failed initial placement in the recovery case is retained in the episode trace; the final accepted position is not substituted for that failure.
+
+## Tester-shield fixture acceptance
+
+```bash
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/run_guard_qualification.py
+```
+
+`reports/guard-qualification/acceptance.json` records five checks: closed, open, obstructed closing, reopening and recovered closing. The 790 mm opening command produced approximately 787.6 mm travel. A deliberately injected obstacle left 230.0 mm residual opening, so the ≤5 mm closed-position gate rejected closure. After clearing the obstacle, the shield closed successfully. This proves the isolated driven-joint/obstruction gate, not protective performance against fragments or certification of an interlock.
+
+The latest handling revision passes 70 software tests and both operational workflows. Materials uses 112 actions and biology 68 with the current reference scheduler. These action counts include explicit tray stowing/retrieval and the materials docking retry.
 
 ## Next physical acceptance gates
 

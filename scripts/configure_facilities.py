@@ -19,7 +19,7 @@ def layout(devices):
         x = (-2, 0, 2)[i % 3]
         y = 1.65 if i < 3 else -1.65
         dock = sid+'_dock'
-        nodes[dock] = [x, .65 if i < 3 else -.65]
+        nodes[dock] = [x, .50 if i < 3 else -.50]
         edges.append([('aisle_left', 'aisle_middle', 'aisle_right')[i % 3], dock])
         stations[sid] = dict(device=device, role=role, position_m=[x, y, .82],
             yaw_deg=0 if i < 3 else 180, dock_node=dock, slots=slots)
@@ -30,43 +30,51 @@ def layout(devices):
 
 def main():
     write('mobile.robot.json', dict(kind='mobile_manipulator', start_node='home',
-        footprint_radius_m=.4, speed_m_s=.4, station_envelope_m=1.1,
+        footprint_radius_m=.65, speed_m_s=.4, station_envelope_m=1.25,
         dock_position_tolerance_m=.005, dock_yaw_tolerance_deg=.5,
-        accepts=['specimen_carrier', 'plate_carrier'],
+        accepts=['build_plate', 'specimen_carrier', 'plate_carrier'],
+        transport_requires_stow=True,
         control='navigate then dock; manipulation while stationary',
         physics_status='contract only; no wheel dynamics or mobile manipulation validation'))
     catalog = {}
     for name, caps, accepts, asset in (
-        ('printer', ['fabricate', 'cool'], ['specimen_carrier'], 'fdm_printer.usda'),
+        ('printer', ['fabricate', 'cool'], ['build_plate'], 'fdm_printer.usda'),
+        ('cooling_transfer', ['condition', 'detach'], ['build_plate', 'specimen_carrier'], 'cooling_transfer.usda'),
         ('balance', ['weigh'], ['specimen_carrier'], 'balance.usda'),
-        ('compression', ['compress'], ['specimen_carrier'], 'compression.usda'),
+        ('compression', ['compress'], ['specimen_carrier'], 'compression_guarded.usda'),
         ('specimen_storage', [], ['specimen_carrier'], 'specimen_rack.usda'),
         ('plate_storage', [], ['plate_carrier'], 'plate_rack.usda'),
         ('incubator', ['incubate'], ['plate_carrier'], 'incubator.usda'),
         ('reader', ['fluorescence'], ['plate_carrier'], 'reader.usda'),
     ):
         catalog[name] = dict(capabilities=caps, accepts=accepts, asset=asset)
+    catalog['compression']['guarded'] = True
     write('devices.catalog.json', catalog)
     materials = layout([
         ('printer_a', 'printer', 'fabrication', ['bed']),
         ('printer_b', 'printer', 'fabrication', ['bed']),
-        ('printer_c', 'printer', 'fabrication', ['bed']),
+        ('transfer', 'cooling_transfer', 'preparation', ['nest']),
         ('balance', 'balance', 'measurement', ['pan']),
         ('compression', 'compression', 'measurement', ['fixture']),
         ('archive', 'specimen_storage', 'archive', ['a', 'b', 'c']),
     ])
     materials['stations']['balance']['dock_error_m'] = .018
-    materials['stations']['printer_c']['downtime_s'] = [[0, 180]]
+    materials['stations']['transfer']['retained_carrier_slots'] = ['return_a', 'return_b']
+    materials['stations']['balance']['identification_scanner'] = True
     write('materials.layout.json', materials)
     write('materials.workflow.json', dict(id='bear_fabrication_and_testing',
         source='https://doi.org/10.1126/sciadv.aaz1708',
-        adaptation='Multi-printer room/mobile transport are proposed. Samples are provisioned rigid proxies; fabricate/cool are process events, not thermomechanical models. Durations are benchmark assumptions.',
+        adaptation='Two-printer room/mobile transport and removable plates are engineering adaptations. Printing, thermal conditioning and detachment are process contracts, not material/adhesion solvers. Durations are benchmark assumptions. Empty plates are retained in finite return slots.',
         steps=[
             dict(id='identify', kind='identify', requires=[]),
             dict(id='print', kind='process', capability='fabricate', requires=['identify'],
                  duration_s=120, provider='process_event', handling_locked_until='cool'),
             dict(id='cool', kind='process', capability='cool', requires=['print'], duration_s=40, provider='process_event'),
-            dict(id='weigh', kind='process', capability='weigh', requires=['cool'], duration_s=5, provider='bear_mass'),
+            dict(id='condition', kind='process', capability='condition', requires=['cool'], duration_s=40, provider='process_event'),
+            dict(id='detach', kind='process', capability='detach', requires=['condition'], duration_s=10,
+                 provider='process_event', input_carrier='build_plate', output_carrier='specimen_carrier', retain_input_carrier=True),
+            dict(id='verify', kind='identify', requires=['detach'], station_capability='weigh'),
+            dict(id='weigh', kind='process', capability='weigh', requires=['verify'], duration_s=5, provider='bear_mass'),
             dict(id='compress', kind='process', capability='compress', requires=['weigh'], duration_s=30, provider='bear_compression'),
             dict(id='archive', kind='archive', requires=['compress'], destination_role='archive'),
         ]))
@@ -91,9 +99,9 @@ def main():
         ]))
     for domain in ('materials', 'biology'):
         samples = [
-            dict(id='specimen-001', carrier='specimen_carrier', station='printer_a', slot='bed',
+            dict(id='specimen-001', carrier='build_plate', station='printer_a', slot='bed',
                  source=dict(kind='bear', campaign=1, n=8, theta=75, r=2, t=.7)),
-            dict(id='specimen-002', carrier='specimen_carrier', station='printer_b', slot='bed',
+            dict(id='specimen-002', carrier='build_plate', station='printer_b', slot='bed',
                  source=dict(kind='bear', campaign=1, n=6, theta=0, r=1.5, t=.7))
         ] if domain == 'materials' else [
             dict(id='plate-'+lysate, carrier='plate_carrier', station='input', slot=slot,

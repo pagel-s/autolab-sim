@@ -1,0 +1,524 @@
+{
+  "status": "passed",
+  "evidence_mode": "isaac_contact",
+  "seed": 1201,
+  "fault": "misaligned_load",
+  "recovered": true,
+  "measured_mass_kg": 0.00800000384039835,
+  "last_placement": {
+    "sample": "specimen-001",
+    "tilt_deg": 0.0,
+    "yaw_deg": -0.013457675464451313,
+    "orientation_ok": true,
+    "station": "balance",
+    "position_m": [
+      -0.5289770364761353,
+      0.050004374235868454,
+      0.8460003137588501
+    ],
+    "position_error_m": 0.0010229729241489642,
+    "drift_m": 5.938538265581883e-07,
+    "support_force_N": 0.07848003767430782,
+    "robot_clear": true
+  },
+  "unintended_contacts": 0,
+  "physics_steps": 12200,
+  "scope": "Fixed-arm release-nest -> balance transfer and weighing; no mobile navigation/docking, extraction or adhesion qualification.",
+  "mobile_physics_validated": false,
+  "configuration": {
+    "schema_version": "1.0",
+    "id": "release-nest-to-balance",
+    "workflow": {
+      "schema_version": "0.1",
+      "id": "materials",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148087/",
+      "scope": "Prepared specimen weighing and compression; fabrication excluded",
+      "sample_type": "specimen",
+      "steps": [
+        {
+          "id": "identify",
+          "skill": "inspect",
+          "requires": []
+        },
+        {
+          "id": "weigh",
+          "capability": "weigh",
+          "requires": [
+            "identify"
+          ]
+        },
+        {
+          "id": "archive",
+          "skill": "place",
+          "destination": "tested_rack",
+          "requires": [
+            "weigh"
+          ]
+        }
+      ],
+      "science": {
+        "backend": "recorded_data",
+        "quantity": "author_reported_toughness_J",
+        "fracture_physics": false,
+        "recorded_data_import": "scripts/recorded_materials.py; local author archive required",
+        "geometry_role": "handling_proxy",
+        "raw_displacement": "machine coordinate; not specimen strain"
+      }
+    },
+    "layout": {
+      "schema_version": "0.1",
+      "id": "materials",
+      "robot_base": [
+        0,
+        -0.38,
+        0.77
+      ],
+      "bench_dimensions": [
+        1.8,
+        1.6,
+        0.75
+      ],
+      "instances": [
+        {
+          "id": "compression",
+          "asset": "compression.usda",
+          "position": [
+            0,
+            0.43,
+            0.75
+          ]
+        },
+        {
+          "id": "balance",
+          "asset": "balance.usda",
+          "position": [
+            -0.53,
+            0.04,
+            0.75
+          ]
+        },
+        {
+          "id": "input",
+          "asset": "release_nest.usda",
+          "position": [
+            0.43,
+            -0.1,
+            0.75
+          ]
+        },
+        {
+          "id": "output",
+          "asset": "specimen_rack.usda",
+          "position": [
+            -0.43,
+            -0.38,
+            0.75
+          ]
+        }
+      ],
+      "note": "Bounded configured routes tested in Isaac; full swept-volume and layout-generalization validation remain pending."
+    },
+    "devices": {
+      "balance": {
+        "asset": "balance.usda",
+        "capabilities": [
+          "weigh"
+        ],
+        "accepts": [
+          "specimen"
+        ],
+        "capacity": 1,
+        "load_frame": "Base/Frames/load",
+        "gates": [
+          "sample_stable",
+          "robot_clear",
+          "tare_valid"
+        ],
+        "result": "mass_kg"
+      },
+      "compression": {
+        "asset": "compression.usda",
+        "capabilities": [
+          "compress"
+        ],
+        "accepts": [
+          "specimen"
+        ],
+        "capacity": 1,
+        "load_frame": "Base/Frames/load",
+        "joint": "Joints/crosshead",
+        "gates": [
+          "sample_centered",
+          "robot_clear",
+          "guard_clear",
+          "weighed"
+        ],
+        "result": "force_displacement",
+        "max_force_N": 5000
+      },
+      "incubator": {
+        "asset": "incubator.usda",
+        "capabilities": [
+          "incubate"
+        ],
+        "accepts": [
+          "plate384_carrier"
+        ],
+        "capacity": 1,
+        "load_frame": "Shuttle/Frames/load",
+        "joint": "Joints/shuttle",
+        "gates": [
+          "shuttle_closed",
+          "identity_verified"
+        ],
+        "result": "programmed_exposure",
+        "temperature_C": 30
+      },
+      "reader": {
+        "asset": "reader.usda",
+        "capabilities": [
+          "fluorescence"
+        ],
+        "accepts": [
+          "plate384_carrier"
+        ],
+        "capacity": 1,
+        "load_frame": "Drawer/Frames/load",
+        "joint": "Joints/drawer",
+        "gates": [
+          "drawer_closed",
+          "lid_absent",
+          "incubated",
+          "identity_verified"
+        ],
+        "result": "well_fluorescence",
+        "excitation_nm": 425,
+        "emission_nm": 510,
+        "gain": 50,
+        "reads_per_well": 5
+      }
+    },
+    "motion": {
+      "schema_version": "1.0",
+      "controller": "privileged_ik_skill",
+      "validated_layout": "materials.layout.json",
+      "grasp_offset": [
+        0,
+        0,
+        0.021
+      ],
+      "release_height_m": 0.002,
+      "stations": {
+        "input": {
+          "pick_approach": [
+            0,
+            0,
+            0.22
+          ],
+          "pick_lift": [
+            0,
+            0,
+            0.18
+          ],
+          "retreat": [
+            [
+              0,
+              0,
+              0.22
+            ]
+          ],
+          "support": "Base",
+          "load_frame": "Base/Frames/load"
+        },
+        "balance": {
+          "pick_approach": [
+            0,
+            0,
+            0.254
+          ],
+          "pick_lift": [
+            0,
+            0,
+            0.054
+          ],
+          "retreat": [
+            [
+              0,
+              0,
+              0.254
+            ],
+            [
+              0,
+              -0.3,
+              0.254
+            ]
+          ],
+          "support": "Base",
+          "load_frame": "Base/Frames/load"
+        },
+        "compression": {
+          "pick_approach": [
+            0,
+            0,
+            0.176
+          ],
+          "pick_lift": [
+            0,
+            0,
+            0.056
+          ],
+          "retreat": [
+            [
+              0,
+              0,
+              0.176
+            ],
+            [
+              0,
+              -0.2825,
+              0.176
+            ]
+          ],
+          "support": "Base",
+          "load_frame": "Base/Frames/load"
+        },
+        "output": {
+          "pick_approach": [
+            0,
+            0,
+            0.284
+          ],
+          "pick_lift": [
+            0,
+            0,
+            0.18
+          ],
+          "retreat": [
+            [
+              0,
+              0,
+              0.284
+            ]
+          ],
+          "support": "Base",
+          "load_frame": "Base/Frames/load"
+        }
+      },
+      "routes": {
+        "input->balance": [
+          {
+            "frame": "robot_base",
+            "offset": [
+              0.3,
+              0.18,
+              0.37
+            ]
+          },
+          {
+            "frame": "robot_base",
+            "offset": [
+              0,
+              0.18,
+              0.37
+            ]
+          },
+          {
+            "frame": "robot_base",
+            "offset": [
+              -0.3,
+              0.18,
+              0.37
+            ]
+          },
+          {
+            "frame": "balance",
+            "offset": [
+              0,
+              -0.3,
+              0.254
+            ]
+          },
+          {
+            "frame": "balance",
+            "offset": [
+              0,
+              -0.25,
+              0.027
+            ]
+          },
+          {
+            "frame": "balance",
+            "offset": [
+              0,
+              0,
+              0.027
+            ]
+          }
+        ],
+        "balance->compression": [
+          {
+            "frame": "balance",
+            "offset": [
+              0,
+              -0.25,
+              0.054
+            ]
+          },
+          {
+            "frame": "robot_base",
+            "offset": [
+              -0.3,
+              0.18,
+              0.37
+            ]
+          },
+          {
+            "frame": "compression",
+            "offset": [
+              0,
+              -0.2825,
+              0.116
+            ]
+          },
+          {
+            "frame": "compression",
+            "offset": [
+              0,
+              0,
+              0.027
+            ]
+          }
+        ],
+        "compression->output": [
+          {
+            "frame": "compression",
+            "offset": [
+              0,
+              -0.2825,
+              0.116
+            ]
+          },
+          {
+            "frame": "robot_base",
+            "offset": [
+              -0.3,
+              0.18,
+              0.37
+            ]
+          },
+          {
+            "frame": "output",
+            "offset": [
+              0,
+              0,
+              0.234
+            ]
+          },
+          {
+            "frame": "output",
+            "offset": [
+              0,
+              0,
+              0.027
+            ]
+          }
+        ],
+        "balance->balance": [],
+        "compression->compression": [],
+        "output->output": [],
+        "input->input": []
+      },
+      "robot": {
+        "orientation_wxyz": [
+          0.70710678,
+          0,
+          0,
+          0.70710678
+        ],
+        "default_joints": [
+          0,
+          -0.569,
+          0,
+          -2.81,
+          0,
+          3.037,
+          0.741,
+          0.04,
+          0.04
+        ],
+        "tcp_orientation_wxyz": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "joint_initial_positions": {
+        "compression/Joints/crosshead": 0.5
+      },
+      "pick_transit": [
+        {
+          "frame": "robot_base",
+          "offset": [
+            0,
+            0.1,
+            0.4
+          ]
+        }
+      ]
+    },
+    "stage": "../assets/materials_cell.usda",
+    "asset_root": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/assets",
+    "samples": [
+      {
+        "id": "specimen-001",
+        "type": "specimen",
+        "rigid_body_prim": "/World/Sample/Sample",
+        "initial_location": "input",
+        "mass_kg": 0.008
+      }
+    ],
+    "capability_bindings": {
+      "weigh": [
+        "balance"
+      ]
+    },
+    "destination_bindings": {
+      "tested_rack": "output"
+    },
+    "providers": {
+      "weigh": {
+        "kind": "support_force"
+      }
+    },
+    "max_actions": 20,
+    "initial_xy_jitter_m": 0.001,
+    "observation_mode": "structured_device_reports",
+    "reward": {
+      "success": 1.0,
+      "rejection": -0.05
+    },
+    "control_mode": "skills",
+    "physical_safety": {
+      "monitor_contacts": true,
+      "contact_limit_N": 1.0,
+      "max_tilt_deg": 5.0,
+      "max_yaw_deg": 180.0,
+      "clearance_half_extents_m": [
+        0.1,
+        0.12,
+        0.1
+      ]
+    },
+    "stage_path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/assets/materials_cell.usda"
+  },
+  "asset_sha256": {
+    "release_nest.usda": "d12daeb653b47584d7de618d415355dde9b81d67bf5920cbe1be633219718c80",
+    "specimen.usda": "332fe360f64d4d01f24bdc2762f425d4ce3f67453498345e83365c64785e0e39",
+    "balance.usda": "694b8522b7a581705f9eeb721c2e9232858d94a2880a91a6f43df6ab57857688"
+  },
+  "code_sha256": {
+    "scripts/run_transfer_qualification.py": "b30b17f244a82f83d251ad3a7ffecdfda15c6997c9ffb16ce81866f815f15f9f",
+    "labenv/isaac_backend.py": "4e5ed7960b9b7f210812f5a06c13db0e1fb61cab16c84cfe1552821cb4a1d85f"
+  }
+}
