@@ -21,3 +21,43 @@ Times below are UTC recording times. Git history and evidence manifests identify
 5. Integrate a visual demonstration and produce a figure from actual evaluation results.
 
 Each completed milestone will receive its own timestamp, commit/evidence references and limitations. No background execution is implied by this checklist.
+
+## 2026-10-20T14:57:22.824837+00:00 — physical measurement qualification
+
+- Ran eight independent contact fixtures in one Isaac world, 1,440 shared physics
+  steps. An 8 g specimen read 6.926–7.247 g while a second support carried part
+  of its weight. Withdrawing that support restored the reading to approximately
+  8 g. The two measured support forces conserve the specimen's weight.
+- Evidence: `reports/balance-support/measurements.json`.
+- This is contact-derived measurement error, not an injected observation bias.
+  It does not establish GPU scaling or autonomous robot manipulation.
+
+## 2026-10-20T15:07:08.429447+00:00 — real LLM and live physics experiments
+
+- Ran 60 local Qwen2.5-1.5B-Instruct episodes: 12 initial supplied-evidence
+  pilot episodes, 24 agent-selected rehearsal/replay episodes, and 24 live
+  Isaac episodes.
+- Added a bounded diagnostic tool interface, development-only rehearsal,
+  nominal controls, stale-reading tracking and independent physical validity
+  checks. Equal six-call/256-output-token caps in the two follow-up comparisons;
+  actual costs and full model/tool traces retained.
+- Live run completed 54,000 physics steps in approximately 62 seconds including
+  simulator/model startup and inference. This is a single sequential run,
+  **not** an isolated physics throughput measurement.
+- Live valid submissions: direct 4/8, extra reasoning 4/8, rehearsal access 4/8.
+  Each condition failed all shared-support cases and passed all clear-support
+  cases. No agent selected rehearsal. There is no demonstrated rehearsal benefit.
+- The live agent's diagnostic commands operate a scripted support actuator and
+  read contact forces. Rehearsals replay independent development measurements.
+  No robot release skill, mobile navigation or complete materials ranking is
+  demonstrated by this experiment.
+- Evidence: `reports/rehearsal-llm/pilot.json`,
+  `reports/contact-agent/results.json`, `reports/contact-agent-live/results.json`
+  and `reports/contact-comparison.csv`.
+- Reproduction and remaining gates: [rehearsal experiments](rehearsal-experiments.md).
+- Goal tracker limitation: a new goal could not be created because an unrelated
+  instrument-library goal remained usage-limited. That goal was not falsely
+  marked complete. This work was executed directly under the user's authorization.
+
+- Verification after this milestone: 99 software/evidence tests passed, including
+  HTTP boundaries, rehearsal isolation, stale readings and force conservation.

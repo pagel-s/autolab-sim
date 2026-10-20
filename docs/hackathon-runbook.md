@@ -175,3 +175,8 @@ Start the external agent boundary with `python3 scripts/serve_protocol_benchmark
 ## Rehearsal milestone
 
 The mission API now exposes pre-commitment `rehearse` calls. Run `python3 scripts/demo_rehearsal.py` to verify paired scenario comparisons and final-episode isolation. The [build log](build-log.md) records UTC milestones and remaining work. Current rehearsal evidence is contract-level and deterministic; it is not an LLM comparison or a physical rollout.
+# Rehearsal experiment entry point
+
+The new contact-physics and real-LLM experiments, commands, limitations and remaining
+integration gates are documented in [rehearsal experiments](rehearsal-experiments.md).
+Use that guide for the “rehearse before you experiment” research track.
