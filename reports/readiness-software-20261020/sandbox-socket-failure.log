@@ -1,0 +1,119 @@
+MOBILE_AGENT 1 {'action': 'inspect'}
+MOBILE_AGENT 2 {'action': 'navigate', 'waypoint': 2}
+MOBILE_AGENT 1 {'action': 'inspect'}
+======================================================================
+ERROR: test_facility_http_boundary_and_own_action_schema (test_facility.FacilityTests.test_facility_http_boundary_and_own_action_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_facility.py", line 117, in test_facility_http_boundary_and_own_action_schema
+    server = HTTPServer(('127.0.0.1', 0), handler_for(api, api.reset, schema_factory=action_schema))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wire_boundary_and_fixed_reset (test_http_api.HttpTests.test_wire_boundary_and_fixed_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_http_api.py", line 17, in setUp
+    self.server=HTTPServer(('127.0.0.1',0),handler_for(self.env,self.reset))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_http_public_boundary_and_plan_action (test_protocol_benchmark.ProtocolTests.test_http_public_boundary_and_plan_action)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_protocol_benchmark.py", line 133, in test_http_public_boundary_and_plan_action
+    with HTTPServer(('127.0.0.1',0),handler_for(api,api.reset,schema_factory=action_schema)) as server:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_numbered_choices_and_usage (test_remote_model.RemoteModelTests.test_numbered_choices_and_usage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_remote_model.py", line 16, in test_numbered_choices_and_usage
+    server=HTTPServer(('127.0.0.1',0),Handler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_catalog_and_raw_report (test_research_viewer.ResearchViewerTests.test_catalog_and_raw_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_research_viewer.py", line 13, in setUp
+    self.server = HTTPServer(("127.0.0.1", 0), handler_for(self.console))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_cross_origin_and_private_path_rejected (test_research_viewer.ResearchViewerTests.test_cross_origin_and_private_path_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_research_viewer.py", line 13, in setUp
+    self.server = HTTPServer(("127.0.0.1", 0), handler_for(self.console))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_diagnostic_actions_and_terminal_score (test_research_viewer.ResearchViewerTests.test_diagnostic_actions_and_terminal_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_research_viewer.py", line 13, in setUp
+    self.server = HTTPServer(("127.0.0.1", 0), handler_for(self.console))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_rehearsal_does_not_modify_final_state (test_research_viewer.ResearchViewerTests.test_rehearsal_does_not_modify_final_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_research_viewer.py", line 13, in setUp
+    self.server = HTTPServer(("127.0.0.1", 0), handler_for(self.console))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 137 tests in 1.811s
+
+FAILED (errors=8)
