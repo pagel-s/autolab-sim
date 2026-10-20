@@ -144,3 +144,19 @@ and result retrieval, not a scientific recommendation. No rehearsal advantage is
 claimed for these exploratory full-cell runs.
 
 Detailed qualifications and retained failures: [physical-cell agent runs](full-cell-agent-runs.md).
+
+### Watch execution and decisions together
+
+The Agent replay view presents recorded Isaac video beside the selected command
+and the previous tool feedback. Press **Play video**, use 1×/2×/4× speed, or jump
+to a rejected action, the following response, or the final decision. Current-action
+feedback stays pending until its recorded end time; the full trace and evaluator
+outcomes remain available in the expandable details below. Command selection is
+recorded evidence, not a generated rationale. This is replay, not live inference.
+
+Recommended recovery example:
+http://127.0.0.1:8785/?run=full-cell-materials-20261020T173935Z-a2b8a9
+
+Verified in the browser: 960×720 video decodes and advances (190.2 s duration),
+the recovery chapter shows the rejected placement as prior feedback, and the
+selected pick command remains pending until execution completes.
