@@ -17,11 +17,16 @@ from labenv.run_events import publish_progress
 from labenv.contact_replay import DIAGNOSTIC_TOOLS
 
 p=argparse.ArgumentParser()
-p.add_argument('--model-path',required=True)
+p.add_argument('--model-path')
+p.add_argument('--model-endpoint')
+p.add_argument('--remote-model')
+p.add_argument('--remote-model-revision')
 p.add_argument('--condition',choices=['direct','extra_reasoning','rehearsal'],required=True)
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--max-calls',type=int,default=3)
 a=p.parse_args()
+if bool(a.model_path)==bool(a.model_endpoint):p.error('Select exactly one local model path or remote endpoint')
+if a.model_endpoint and not (a.remote_model and a.remote_model_revision):p.error('Remote model and pinned revision required')
 if not 1<=a.max_calls<=8:p.error('max-calls must be 1..8')
 a.output.mkdir(parents=True,exist_ok=True)
 public=dict(schema='autolab.public-planning.v1',domain='materials',condition=a.condition,
@@ -31,7 +36,7 @@ public=dict(schema='autolab.public-planning.v1',domain='materials',condition=a.c
 report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat(),calls=[],
             condition=a.condition,call_cap=a.max_calls,output_token_cap=384,
             distribution='development-contact-v1',source_sha256={})
-for file in [Path(__file__),ROOT/'labenv/gpu_rehearsal.py',ROOT/'labenv/local_model.py']:
+for file in [Path(__file__),ROOT/'labenv/gpu_rehearsal.py',ROOT/'labenv/local_model.py',ROOT/'labenv/remote_model.py']:
     report['source_sha256'][str(file.relative_to(ROOT))]=hashlib.sha256(file.read_bytes()).hexdigest()
 app=None; rehearsal=None; started=time.monotonic()
 try:
@@ -43,8 +48,13 @@ try:
             # Authored development distribution, fixed independently of evaluation.
             rehearsal=GPUContactRehearsal([dict(offset_m=o,mass_kg=.008,supported=s)
                                          for o in (-.002,.002) for s in (True,False)],max_batches=2)
-        from labenv.local_model import LocalTextModel
-        model=LocalTextModel(a.model_path)
+        if a.model_endpoint:
+            from labenv.remote_model import RemoteTextModel
+            model=RemoteTextModel(a.model_endpoint,a.remote_model)
+            report['model_deployment']=dict(endpoint=a.model_endpoint,model=a.remote_model,revision=a.remote_model_revision)
+        else:
+            from labenv.local_model import LocalTextModel
+            model=LocalTextModel(a.model_path)
         messages=[dict(role='system',content=(
             'Prepare a laboratory execution brief. Return one JSON object each turn. '
             'Use {"action":"finish","brief":"..."} when ready. '
