@@ -1,0 +1,3938 @@
+{
+  "status": "failed",
+  "spec": {
+    "final_execution": "live_isaac_reference_policy",
+    "split": "engineering_positive_control"
+  },
+  "episodes": [
+    {
+      "condition": "deterministic_reference",
+      "fixture": "elastic_materials_robot_cell",
+      "initial_state": "shared_support",
+      "calls": [],
+      "trace": [
+        {
+          "action": "inspect",
+          "request": {
+            "action": "inspect",
+            "sample": "sample-0"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "input",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {},
+            "occupancy": {
+              "input": "sample-0",
+              "input2": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 0.8333333333333316,
+            "actions_remaining": 99
+          },
+          "video_start_s": 0.1,
+          "video_end_s": 0.2
+        },
+        {
+          "action": "pick",
+          "request": {
+            "action": "pick",
+            "sample": "sample-0"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "gripper",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {},
+            "occupancy": {
+              "input2": "sample-1"
+            },
+            "robot": {
+              "holding": "sample-0",
+              "status": "ready"
+            },
+            "elapsed_s": 10.999999999999696,
+            "actions_remaining": 98
+          },
+          "video_start_s": 0.2,
+          "video_end_s": 10.5
+        },
+        {
+          "action": "place",
+          "request": {
+            "action": "place",
+            "sample": "sample-0",
+            "destination": "balance"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {},
+            "occupancy": {
+              "input2": "sample-1",
+              "balance": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 32.3333333333321,
+            "actions_remaining": 97
+          },
+          "video_start_s": 10.5,
+          "video_end_s": 31.9
+        },
+        {
+          "action": "start_job",
+          "request": {
+            "action": "start_job",
+            "sample": "sample-0",
+            "step": "weigh",
+            "device": "balance"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "job_id": "job-1"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "busy",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "running",
+                "sample": "sample-0",
+                "result_read": false
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "balance": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 32.8333333333325,
+            "actions_remaining": 96
+          },
+          "video_start_s": 31.9,
+          "video_end_s": 32.5
+        },
+        {
+          "action": "await_job",
+          "request": {
+            "action": "await_job",
+            "job": "job-1"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": false
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "balance": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 33.333333333332895,
+            "actions_remaining": 95
+          },
+          "video_start_s": 32.5,
+          "video_end_s": 33.1
+        },
+        {
+          "action": "read_result",
+          "request": {
+            "action": "read_result",
+            "job": "job-1"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "result": {
+              "job_id": "job-1",
+              "provenance": "simulated_sensor",
+              "mass_kg": 0.0006911535528996365
+            }
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "balance": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 33.333333333332895,
+            "actions_remaining": 94
+          },
+          "video_start_s": 33.1,
+          "video_end_s": 33.2
+        },
+        {
+          "action": "inspect_support",
+          "request": {
+            "action": "inspect_support",
+            "sample": "sample-0"
+          },
+          "feedback": {
+            "external_contact_force_N": 0.017687417566776276,
+            "sensor": "instrumented_positioning_support",
+            "measurement_requires_new_reading": true
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "balance": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 33.83333333333329,
+            "actions_remaining": 94
+          },
+          "video_start_s": 33.2,
+          "video_end_s": 33.8
+        },
+        {
+          "action": "withdraw_support",
+          "request": {
+            "action": "withdraw_support"
+          },
+          "feedback": {
+            "command_completed": true,
+            "mass_requires_new_reading": true,
+            "actuator": "kinematic positioning support"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "balance": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 34.83333333333409,
+            "actions_remaining": 94
+          },
+          "video_start_s": 33.8,
+          "video_end_s": 34.9
+        },
+        {
+          "action": "reweigh",
+          "request": {
+            "action": "reweigh",
+            "sample": "sample-0"
+          },
+          "feedback": {
+            "mass_kg": 0.00249599966255684,
+            "provenance": "simulated_sensor",
+            "sensor": "balance support force",
+            "measurement_current": true
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "balance": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 35.33333333333449,
+            "actions_remaining": 94
+          },
+          "video_start_s": 34.9,
+          "video_end_s": 35.5
+        },
+        {
+          "action": "pick",
+          "request": {
+            "action": "pick",
+            "sample": "sample-0"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "gripper",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1"
+            },
+            "robot": {
+              "holding": "sample-0",
+              "status": "ready"
+            },
+            "elapsed_s": 45.500000000009244,
+            "actions_remaining": 93
+          },
+          "video_start_s": 35.5,
+          "video_end_s": 45.8
+        },
+        {
+          "action": "place",
+          "request": {
+            "action": "place",
+            "sample": "sample-0",
+            "destination": "compression"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "compression",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "compression": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 62.166666666689174,
+            "actions_remaining": 92
+          },
+          "video_start_s": 45.8,
+          "video_end_s": 62.5
+        },
+        {
+          "action": "start_job",
+          "request": {
+            "action": "start_job",
+            "sample": "sample-0",
+            "step": "compress",
+            "device": "compression"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "job_id": "job-2"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "compression",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "busy",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "running",
+                "sample": "sample-0",
+                "result_read": false
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "compression": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 62.66666666668957,
+            "actions_remaining": 91
+          },
+          "video_start_s": 62.5,
+          "video_end_s": 63.1
+        },
+        {
+          "action": "await_job",
+          "request": {
+            "action": "await_job",
+            "job": "job-2"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "compression",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": false
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "compression": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 65.66666666668866,
+            "actions_remaining": 90
+          },
+          "video_start_s": 63.1,
+          "video_end_s": 64.2
+        },
+        {
+          "action": "read_result",
+          "request": {
+            "action": "read_result",
+            "job": "job-2"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "result": {
+              "job_id": "job-2",
+              "provenance": "simulated_sensor"
+            }
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "compression",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "compression": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 65.66666666668866,
+            "actions_remaining": 89
+          },
+          "video_start_s": 64.2,
+          "video_end_s": 64.3
+        },
+        {
+          "action": "pick",
+          "request": {
+            "action": "pick",
+            "sample": "sample-0"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "gripper",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1"
+            },
+            "robot": {
+              "holding": "sample-0",
+              "status": "ready"
+            },
+            "elapsed_s": 75.83333333334608,
+            "actions_remaining": 88
+          },
+          "video_start_s": 64.3,
+          "video_end_s": 74.6
+        },
+        {
+          "action": "place",
+          "request": {
+            "action": "place",
+            "sample": "sample-0",
+            "destination": "tested_rack"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": null,
+                "type": "specimen",
+                "identity_verified": false,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": []
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "output": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 90.16666666666637,
+            "actions_remaining": 87
+          },
+          "video_start_s": 74.6,
+          "video_end_s": 89.0
+        },
+        {
+          "action": "inspect",
+          "request": {
+            "action": "inspect",
+            "sample": "sample-1"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "input2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "input2": "sample-1",
+              "output": "sample-0"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 90.16666666666637,
+            "actions_remaining": 86
+          },
+          "video_start_s": 89.0,
+          "video_end_s": 89.1
+        },
+        {
+          "action": "pick",
+          "request": {
+            "action": "pick",
+            "sample": "sample-1"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "gripper",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0"
+            },
+            "robot": {
+              "holding": "sample-1",
+              "status": "ready"
+            },
+            "elapsed_s": 100.3333333333238,
+            "actions_remaining": 85
+          },
+          "video_start_s": 89.1,
+          "video_end_s": 99.4
+        },
+        {
+          "action": "place",
+          "request": {
+            "action": "place",
+            "sample": "sample-1",
+            "destination": "balance"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "balance": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 121.66666666663772,
+            "actions_remaining": 84
+          },
+          "video_start_s": 99.4,
+          "video_end_s": 120.8
+        },
+        {
+          "action": "start_job",
+          "request": {
+            "action": "start_job",
+            "sample": "sample-1",
+            "step": "weigh",
+            "device": "balance"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "job_id": "job-3"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "busy",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "running",
+                "sample": "sample-1",
+                "result_read": false
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "balance": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 122.16666666663727,
+            "actions_remaining": 83
+          },
+          "video_start_s": 120.8,
+          "video_end_s": 121.4
+        },
+        {
+          "action": "await_job",
+          "request": {
+            "action": "await_job",
+            "job": "job-3"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": false
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "balance": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 122.66666666663681,
+            "actions_remaining": 82
+          },
+          "video_start_s": 121.4,
+          "video_end_s": 122.0
+        },
+        {
+          "action": "read_result",
+          "request": {
+            "action": "read_result",
+            "job": "job-3"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "result": {
+              "job_id": "job-3",
+              "provenance": "simulated_sensor",
+              "mass_kg": 0.001713100232492792
+            }
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "balance": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 122.66666666663681,
+            "actions_remaining": 81
+          },
+          "video_start_s": 122.0,
+          "video_end_s": 122.1
+        },
+        {
+          "action": "inspect_support",
+          "request": {
+            "action": "inspect_support",
+            "sample": "sample-1"
+          },
+          "feedback": {
+            "external_contact_force_N": 0.0,
+            "sensor": "instrumented_positioning_support",
+            "measurement_requires_new_reading": true
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "balance",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "balance": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 123.16666666663636,
+            "actions_remaining": 81
+          },
+          "video_start_s": 122.1,
+          "video_end_s": 122.7
+        },
+        {
+          "action": "pick",
+          "request": {
+            "action": "pick",
+            "sample": "sample-1"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "gripper",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0"
+            },
+            "robot": {
+              "holding": "sample-1",
+              "status": "ready"
+            },
+            "elapsed_s": 133.33333333329378,
+            "actions_remaining": 80
+          },
+          "video_start_s": 122.7,
+          "video_end_s": 133.0
+        },
+        {
+          "action": "place",
+          "request": {
+            "action": "place",
+            "sample": "sample-1",
+            "destination": "compression"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "compression",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "compression": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 149.9999999999453,
+            "actions_remaining": 79
+          },
+          "video_start_s": 133.0,
+          "video_end_s": 149.8
+        },
+        {
+          "action": "start_job",
+          "request": {
+            "action": "start_job",
+            "sample": "sample-1",
+            "step": "compress",
+            "device": "compression"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "job_id": "job-4"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "compression",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "busy",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              },
+              "job-4": {
+                "device": "compression",
+                "step": "compress",
+                "state": "running",
+                "sample": "sample-1",
+                "result_read": false
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "compression": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 150.49999999994483,
+            "actions_remaining": 78
+          },
+          "video_start_s": 149.8,
+          "video_end_s": 150.4
+        },
+        {
+          "action": "await_job",
+          "request": {
+            "action": "await_job",
+            "job": "job-4"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "compression",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              },
+              "job-4": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": false
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "compression": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 153.49999999994392,
+            "actions_remaining": 77
+          },
+          "video_start_s": 150.4,
+          "video_end_s": 151.5
+        },
+        {
+          "action": "read_result",
+          "request": {
+            "action": "read_result",
+            "job": "job-4"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "result": {
+              "job_id": "job-4",
+              "provenance": "simulated_sensor"
+            }
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "compression",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              },
+              "job-4": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "compression": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 153.49999999994392,
+            "actions_remaining": 76
+          },
+          "video_start_s": 151.5,
+          "video_end_s": 151.6
+        },
+        {
+          "action": "pick",
+          "request": {
+            "action": "pick",
+            "sample": "sample-1"
+          },
+          "feedback": {
+            "outcome": "accepted"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "gripper",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              },
+              "job-4": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0"
+            },
+            "robot": {
+              "holding": "sample-1",
+              "status": "ready"
+            },
+            "elapsed_s": 163.66666666660134,
+            "actions_remaining": 75
+          },
+          "video_start_s": 151.6,
+          "video_end_s": 161.8
+        },
+        {
+          "action": "place",
+          "request": {
+            "action": "place",
+            "sample": "sample-1",
+            "destination": "tested_rack_2"
+          },
+          "feedback": {
+            "outcome": "accepted",
+            "code": "task_completed"
+          },
+          "observation": {
+            "task": {
+              "steps": [
+                {
+                  "id": "identify",
+                  "skill": "inspect",
+                  "requires": []
+                },
+                {
+                  "id": "weigh",
+                  "capability": "weigh",
+                  "requires": [
+                    "identify"
+                  ]
+                },
+                {
+                  "id": "compress",
+                  "capability": "compress",
+                  "requires": [
+                    "weigh"
+                  ]
+                },
+                {
+                  "id": "archive",
+                  "skill": "place",
+                  "destination": "tested_rack",
+                  "requires": [
+                    "compress"
+                  ]
+                }
+              ],
+              "capability_bindings": {
+                "weigh": [
+                  "balance"
+                ],
+                "compress": [
+                  "compression"
+                ]
+              }
+            },
+            "samples": [
+              {
+                "handle": "sample-0",
+                "observed_id": "specimen-001",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              },
+              {
+                "handle": "sample-1",
+                "observed_id": "specimen-002",
+                "type": "specimen",
+                "identity_verified": true,
+                "reported_location": "output2",
+                "placement_status": "accepted",
+                "archive_destination": "tested_rack_2",
+                "completed_steps": [
+                  "archive",
+                  "compress",
+                  "identify",
+                  "weigh"
+                ]
+              }
+            ],
+            "devices": {
+              "balance": {
+                "capabilities": [
+                  "weigh"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              },
+              "compression": {
+                "capabilities": [
+                  "compress"
+                ],
+                "status": "idle",
+                "availability_windows": []
+              }
+            },
+            "destinations": [
+              "balance",
+              "compression",
+              "tested_rack",
+              "tested_rack_2"
+            ],
+            "jobs": {
+              "job-1": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-2": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-0",
+                "result_read": true
+              },
+              "job-3": {
+                "device": "balance",
+                "step": "weigh",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              },
+              "job-4": {
+                "device": "compression",
+                "step": "compress",
+                "state": "completed",
+                "sample": "sample-1",
+                "result_read": true
+              }
+            },
+            "occupancy": {
+              "output": "sample-0",
+              "output2": "sample-1"
+            },
+            "robot": {
+              "holding": null,
+              "status": "ready"
+            },
+            "elapsed_s": 177.99999999992164,
+            "actions_remaining": 74
+          },
+          "video_start_s": 161.8,
+          "video_end_s": 176.3
+        }
+      ],
+      "score": {
+        "operational_success": false,
+        "scientifically_valid": false
+      },
+      "video": "reports/runs/full-cell-elastic-reference-001/execution.mp4"
+    }
+  ],
+  "limitations": [
+    "Deterministic diagnostic policy, not LLM behavior",
+    "Authored elastic parameters and rigid specimen proxies; no experimental material validation",
+    "Quasistatic axial solver at a loaded instrument job; no continuous deformable contact model"
+  ],
+  "error": "KeyError('elastic_strain_energy_J')",
+  "video": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/runs/full-cell-elastic-reference-001/execution.mp4",
+    "frames": 1763,
+    "fps": 10,
+    "duration_s": 176.3,
+    "captured_every_physics_steps": 24,
+    "clock": "Physics time only; inference and discrete-event instrument waits omitted"
+  }
+}

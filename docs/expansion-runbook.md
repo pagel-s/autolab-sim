@@ -291,3 +291,30 @@ Launcher defaults match named validation cases: nominal materials uses seed 621 
 ## Completed 14B non-thinking comparison
 
 `qwen14b-validity-20261020-v1` completed at 2026-10-20 21:05 UTC. Direct, extra-reasoning and diagnostic-rehearsal conditions each achieved 3/4 operational completions and 1/4 scientifically valid completions. Four actual independent GPU rehearsal batches ran. This is a negative rehearsal-benefit result on four authored development cases, not a statistical equivalence result. Keep the earlier 4B 0/4-per-condition result as a separate study; model, quantization and evidence-history harness differ.
+
+
+## 2026-10-21 recovery and operator validation
+
+The original worker processes were absent on inspection, although queue files still said running. Their status is now explicitly interrupted; the cause is unknown. Do not restart queue v5 over its existing directories.
+
+`reports/expansion/local-completion-20261021-v1/status.json` records the recovery worker. It first runs the one-command nominal launcher, then completes all seven unfinished thinking-agent cases. The five finished original cases are retained, with the interrupted sixth attempt preserved separately. The only original runtime delta is an additive allowlist for elastic readout fields; source equality and this exact delta are checked before continuation. The model service restart is disclosed. The final combined report requires exactly all twelve declared case/condition pairs.
+
+Passed new integration evidence:
+- `reports/runs/full-cell-mobile-agent-001/results.json`: real LLM mobile delivery, contact weighing and elastic assay, scientifically valid.
+- `reports/runs/full-cell-elastic-reference-002/results.json`: two physical instrument jobs and independent elastic scoring; attempt 001 retained as an API failure.
+- `reports/arena-policy-runner-001/qualification.json`: native runner, 16 worlds, 32 episodes, success rate 1.0, reference sensor policy.
+- `/tmp/autolab-regression-20261021.log`: 139 regression tests passed; retained repository copy is in `reports/readiness-software-20261021/`.
+
+After the validation worker releases the GPU, run:
+
+```bash
+python3 scripts/run_lab_experiment.py --scenario materials
+python3 scripts/run_lab_experiment.py --scenario mobile
+python3 scripts/run_lab_experiment.py --scenario biology --thinking
+python3 scripts/run_lab_experiment.py --scenario materials --thinking --rehearsal full_robot
+python3 scripts/run_lab_experiment.py --scenario materials --cosmos
+```
+
+These are experiments, not promises of model success. Inspect operational and scientific scores separately. Biology repeat selection and Cosmos/whole-workflow final execution currently include agent failures. Do not replace them with reference-policy success in reporting.
+
+Read-only live inspection: `http://127.0.0.1:8785/?view=live`. Launcher manifests supply a run-specific replay URL. This console does not require a second Isaac application. Interactive manual physics control should wait until the experiment owns no GPU resources.

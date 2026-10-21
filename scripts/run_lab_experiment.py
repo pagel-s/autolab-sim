@@ -48,7 +48,7 @@ for proc in Path('/proc').iterdir():
   cmd=(proc/'cmdline').read_bytes().split(b'\0');cwd=(proc/'cwd').resolve()
  except OSError:continue
  if cwd!=ROOT:continue
- if any(Path(x.decode(errors='replace')).name in ('run_followup_queue.py','run_expansion_batch.py','run_lab_experiment.py','run_full_cell_agent.py','qualify_mobile_base.py','serve_local_quantized_agent.py','serve_native_visual_agent.py','serve_robot_cell.py') for x in cmd if x):conflicts.append(int(proc.name))
+ if any(Path(x.decode(errors='replace')).name in ('run_followup_queue.py','run_expansion_batch.py','run_lab_experiment.py','run_full_cell_agent.py','run_full_cell_visual_agent.py','qualify_mobile_base.py','qualify_elastic_cell.py','qualify_policy_runner.py','qualify_balance.py','serve_local_quantized_agent.py','serve_native_visual_agent.py','serve_robot_cell.py') for x in cmd if x):conflicts.append(int(proc.name))
 if conflicts:raise SystemExit('Lab GPU is owned by another lab process; wait or stop it explicitly. PIDs: '+str(conflicts))
 with socket.socket() as probe:
  if probe.connect_ex(('127.0.0.1',port))==0:raise SystemExit('Model service port is occupied; refusing to attach to another deployment')
@@ -84,5 +84,10 @@ finally:
  if model is not None and model.poll() is None:
   model.send_signal(signal.SIGINT)
   try:model.wait(timeout=60)
-  except subprocess.TimeoutExpired:manifest['model_shutdown']='Still running; inspect PID '+str(model.pid)
+  except subprocess.TimeoutExpired:
+   model.terminate()
+   try:model.wait(timeout=15)
+   except subprocess.TimeoutExpired:model.kill();model.wait(timeout=15)
+ if model is not None:
+  manifest['model_shutdown']={'status':'stopped' if model.poll() is not None else 'running','returncode':model.poll()}
  save();print(json.dumps(manifest,indent=2))

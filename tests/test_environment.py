@@ -58,6 +58,18 @@ class EnvironmentTests(unittest.TestCase):
         self.env.reset(seed=11)
         self.assertEqual(self.env.observe()['jobs'],{})
         self.assertFalse(self.env.observe()['samples'][0]['identity_verified'])
+    def test_elastic_readout_is_public_but_parameters_and_physics_truth_are_private(self):
+        self.backend.result=lambda sid,step,jid,device: dict(
+            job_id=jid, provenance='simulated_sensor', elastic_strain_energy_J=.0002,
+            displacement_m=-.00004, max_axial_strain=.001,
+            within_declared_small_strain_domain=True, parameters={'young_Pa':2e9},
+            physical_loading_evidence={'true_pose':[1,2,3]}, sample_id=sid)
+        self.inspect();self.pick();self.place('balance')
+        measurement=self.job('weigh','balance')[-1]['result']
+        self.assertEqual(measurement['elastic_strain_energy_J'],.0002)
+        self.assertEqual(measurement['displacement_m'],-.00004)
+        for private in ('parameters','physical_loading_evidence','sample_id'):
+            self.assertNotIn(private,measurement)
     def test_agent_cannot_forge_evidence_or_gates(self):
         before=len(self.backend.calls)
         for action in [dict(action='place',sample='sample-0',destination='balance',settled=True),
