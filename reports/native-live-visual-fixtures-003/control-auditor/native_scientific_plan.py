@@ -57,16 +57,21 @@ def compile_plan(plan):
 def public_rehearsal_evidence(report):
     """Sensor/operation evidence only; never leak hidden mass or final score."""
     worlds=[]
+    session=report.get('control_protocol_version')==2
     for world in report.get('worlds',[]):
-        observations=[];last_mass=None
+        observations=[];last_mass=None;assay_current=False;support_revision=0
         for e in world.get('events',[]):
             if e.get('action')=='withdraw':last_mass=None
+            if session and e.get('action')=='withdraw':assay_current=False;support_revision+=1
+            if session and e.get('action')=='weigh':last_mass=None
+            if session and e.get('action')=='assay':assay_current=False
             if e.get('outcome')=='mass':
                 last_mass=e['mass_kg']
                 observations.append(dict(type='balance',step=e['step'],mass_kg=e['mass_kg'],
                                          revision=e['revision'],quality=deepcopy(e.get('quality'))))
             elif e.get('outcome')=='support_observation':
                 row=dict(type='external_support_sensor',step=e['step'],force_N=e['external_support_force_N'])
+                if session:row['revision']=e['revision']
                 if last_mass is not None and 'external_vertical_force_N' in e:
                     row['measured_load_comparison']=support_load_comparison(last_mass,e['external_vertical_force_N'])
                 observations.append(row)
@@ -74,14 +79,26 @@ def public_rehearsal_evidence(report):
                 observations.append(dict(type='deposit',station=e['station'],error_m=e['error_m'],support_force_N=e['support_force_N']))
             elif e.get('outcome')=='assay':
                 result=e['result']
+                assay_current=True
                 observations.append(dict(type='assay',job_id=e['job_id'],energy_J=result['elastic_strain_energy_J'],
                     numerical_model_domain=dict(within_declared_domain=result.get('within_declared_domain',result.get('within_declared_small_strain_domain')),
                         scope='Constitutive numerical model only. This flag does not assess balance loading, external support or scientific measurement validity.')))
             elif e.get('outcome')=='measurement_quality_failed':
                 observations.append(dict(type='measurement_refused',quality=deepcopy(e['quality'])))
+            elif session and e.get('outcome')=='episode_started':
+                observations.append(dict(type='episode',epoch=e['epoch'],command_budget=e['command_budget']))
+            elif session and e.get('outcome')=='operation_finished':
+                observations.append(dict(type='command_result',attempt_id=e['attempt_id'],status=e['status'],
+                    reason=e.get('reason')))
+            elif session and e.get('outcome') in ('episode_truncated','episode_aborted'):
+                observations.append(dict(type='episode_end',reason=e['reason']))
+        if session:
+            observations.append(dict(type='instrument_state',mass_current=last_mass is not None,
+                assay_current=assay_current,support_revision=support_revision,
+                scope='Operational freshness only; a current reading can still be biased or scientifically invalid.'))
         worlds.append(dict(id=world['id'],observations=observations,
             completed=any(e.get('outcome') in ('workflow_complete','balance_complete') for e in world.get('events',[]))))
-    return dict(schema_version='native-rehearsal-evidence-3',scope='Independent simulated development worlds; not the eventual final world',
+    return dict(schema_version='native-rehearsal-evidence-4' if session else 'native-rehearsal-evidence-3',scope='Independent simulated development worlds; not the eventual final world',
                 worlds=worlds,execution_error=report.get('error'),physics_steps=report.get('steps'))
 
 

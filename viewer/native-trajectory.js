@@ -32,10 +32,10 @@ function renderNativeTrace(){
  for(const station of data.stations){const [x,y]=xy(station.position_m);ctx.fillStyle='#d5e2d8';ctx.fillRect(x-15,y-15,30,30);ctx.fillStyle='#284d40';ctx.fillText(station.id,x+20,y-9);}
  for(const [key,color] of [['base_m','#2875b9'],['sample_m','#d97824'],['tcp_m','#855cb9']]){
   ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();
-  history.forEach((w,i)=>{const [x,y]=xy(w[key]);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+  history.forEach((w,i)=>{const [x,y]=xy(w[key]);if(i===0||w.reset_before_sample||w.epoch!==history[i-1].epoch)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
   if(current){const [x,y]=xy(current[key]);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,key==='base_m'?9:6,0,2*Math.PI);ctx.fill();}
  }
- $('nativeTraceStatus').textContent=`World ${id} · actual snapshot ${index+1}/${data.frames.length} · physics step ${frame.steps} · command ${current?.command.kind||'unavailable'}${current?.done?' · operations completed':''}`;
+ $('nativeTraceStatus').textContent=`World ${id}${Number.isInteger(current?.epoch)?' · episode '+current.epoch:''} · actual snapshot ${index+1}/${data.frames.length} · physics step ${frame.steps} · command ${current?.command.kind||'unavailable'}${current?.done?(current.operations_completed===true||current.epoch===undefined?' · operations completed':' · episode ended: '+(current.episode_status||'unscored')):''}`;
  $('nativeTraceEvidence').textContent=json({run:data.run,recorded_step:frame.steps,world:current,trajectory_sha256:data.trajectory_sha256,dropped_records:data.dropped_records,scope:data.scope});
 }
 $('nativeTraceStep').oninput=renderNativeTrace;$('nativeTraceWorld').onchange=renderNativeTrace;

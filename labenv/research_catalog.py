@@ -41,6 +41,9 @@ def handler_for(console,supervisor=None):
             if unquote(urlparse(self.path).path)=='/native-labs.js':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply((ROOT/'viewer/native-labs.js').read_bytes(),content_type='text/javascript; charset=utf-8')
+            if unquote(urlparse(self.path).path)=='/native-labs.css':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply((ROOT/'viewer/native-labs.css').read_bytes(),content_type='text/css; charset=utf-8')
             if unquote(urlparse(self.path).path)=='/native-trajectory.js':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply((ROOT/'viewer/native-trajectory.js').read_bytes(),content_type='text/javascript; charset=utf-8')
@@ -124,7 +127,7 @@ def facility_catalog(root=ROOT):
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
-    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -153,6 +156,8 @@ def native_lab_catalog(root=ROOT):
                 scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
             break
         campaign_audit=None
+        session_run=base.parent.name=='session' and base.parent.parent.name.startswith('native-session-')
+        owner=base.parent.parent if session_run else base.parent
         audit_name=('campaign-audit.json' if (base.parent/'campaign-audit.json').exists() else 'transfer-audit.json') if base.name=='final-execution' else 'control-audit.json' if base.name=='physical' else None
         if audit_name:
             try:
@@ -161,16 +166,32 @@ def native_lab_catalog(root=ROOT):
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),
                     artifact=str((base.parent/audit_name).relative_to(root)))
             except (OSError,ValueError,TypeError):pass
+        if session_run:
+            try:
+                assessed=json.loads((owner/'session-audit.json').read_text());inputs=assessed.get('input_sha256',{})
+                bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
+                campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/'session-audit.json').relative_to(root)))
+            except (OSError,ValueError,TypeError):pass
         worlds=data.get('worlds',[])
         for world in worlds:
-            world['agent']=native_agent_summary(base.parent,world.get('id'),root)
+            world['agent']=native_agent_summary(owner,world.get('id'),root,epoch=world.get('epoch') if session_run else None)
+            if session_run:
+                history=[]
+                for episode in data.get('completed_episodes',[]):
+                    if episode.get('id')!=world.get('id'):continue
+                    terminal=episode.get('terminal_evaluation',{})
+                    history.append(dict(epoch=episode.get('epoch'),status=terminal.get('status'),
+                        operational_success=terminal.get('operational_success'),scientifically_valid=terminal.get('scientifically_valid'),
+                        reward=terminal.get('reward'),reason=terminal.get('termination_reason'),commands=len(episode.get('requested_commands',[])),
+                        artifact=str((base/f'episodes/world-{world["id"]}-epoch-{episode["epoch"]}.json').relative_to(root))))
+                world['episode_history']=history
         nested=base.parent.name.startswith(('native-rehearsal-','native-autonomous-','native-live-'))
         decision_stage='after physical rehearsal' if campaign and campaign.get('rehearsal_requested') else 'initial planning'
         rationale=campaign.get('model_rationale') if campaign else None
         if campaign and not rationale:
             try:rationale=json.loads((base.parent/'initial-planning/planning.json').read_text())['decision']['rationale']
             except (OSError,ValueError,KeyError):pass
-        runs.append(dict(id=str(base.relative_to(root)),name=base.parent.name+'/'+base.name if nested else base.name,
+        runs.append(dict(id=str(base.relative_to(root)),name=owner.name+'/session' if session_run else base.parent.name+'/'+base.name if nested else base.name,
             status=data.get('status','unfinalized') if final else 'unfinalized',
             finalized=bool(final),requested_stage=data.get('requested_stage'),
             independent_audit=independent,
@@ -185,6 +206,9 @@ def native_lab_catalog(root=ROOT):
             model_rationale=rationale,model_decision_stage=decision_stage,
             rehearsal_requested=campaign.get('rehearsal_requested') if campaign else None,
             proposal_origin=campaign.get('proposal_origin') if campaign else None,
+            session_summary=(dict(episodes=len(data.get('completed_episodes',[])),valid=sum(e.get('terminal_evaluation',{}).get('scientifically_valid') is True for e in data.get('completed_episodes',[])),
+                invalid=sum(e.get('terminal_evaluation',{}).get('scientifically_valid') is False for e in data.get('completed_episodes',[])),unscored=sum(e.get('terminal_evaluation',{}).get('scientifically_valid') is None for e in data.get('completed_episodes',[])),
+                resets=data.get('episode_resets',[]),protocol=data.get('control_protocol_version')) if session_run else None),
             environment_steps_per_second=data.get('environment_steps_per_second')))
     runs.sort(key=lambda r:(root/r['id']).stat().st_mtime)
     return dict(runs=runs)
@@ -194,7 +218,7 @@ def native_trajectory(root,run):
     """Human-only recorded poses; no interpolation or replay of camera pixels."""
     import math
     root=Path(root).resolve();base=(root/run).resolve()
-    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-')) for p in base.relative_to(root/'reports').parts):
+    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-')) for p in base.relative_to(root/'reports').parts):
         raise ValueError('Expected a native run inside repository reports')
     file=(base/'trajectory.jsonl').resolve()
     if not file.is_relative_to(root/'reports'):raise ValueError('Trajectory cannot leave reports')
@@ -215,16 +239,33 @@ def native_trajectory(root,run):
             if frames and step==frames[-1]['steps']:frames.pop()
             frames.append(dict(steps=step,worlds=worlds))
         except (ValueError,KeyError,TypeError):dropped+=1
+    metadata={}
+    for name in ('qualification.json','live.json'):
+        try:metadata=json.loads((base/name).read_text());break
+        except (OSError,ValueError):pass
+    if metadata.get('control_protocol_version')==2:
+        previous_step=-1
+        for frame in frames:
+            for world in frame['worlds']:
+                resets=[r for r in metadata.get('episode_resets',[]) if r.get('world')==world['id']]
+                epoch=max([0]+[r['epoch'] for r in resets if r['step']<frame['steps']])
+                world['epoch']=epoch
+                world['reset_before_sample']=any(previous_step<=r['step']<frame['steps'] for r in resets)
+                closed=next((e for e in metadata.get('completed_episodes',[]) if e.get('id')==world['id'] and e.get('epoch')==epoch),None)
+                if world['done'] and closed:
+                    world['operations_completed']=closed.get('operations_completed',False)
+                    world['episode_status']=closed.get('terminal_evaluation',{}).get('status')
+            previous_step=frame['steps']
     try:network=json.loads((base/'station-network.json').read_text())
     except (OSError,ValueError):network={}
     return dict(run=run,frames=frames,dropped_records=dropped,trajectory_sha256=hashlib.sha256(raw).hexdigest(),
         stations=[dict(id=s['id'],position_m=s['sample_position_m']) for s in network.get('stations',[])],
-        scope='Actual sampled simulator positions at recorded physics steps. Lines join samples; intervening motion and camera frames are not reconstructed. Contact peaks have their separately declared monitoring scope.')
+        scope='Actual sampled simulator positions at recorded physics steps. Lines join samples within episodes; reset boundaries break the path. Intervening motion and camera frames are not reconstructed. A closed episode need not be a completed experiment. Contact peaks have their separately declared monitoring scope.')
 
 
 _agent_summary_cache={}
-def native_agent_summary(parent,world,root=ROOT):
-    path=parent/f'agent-world-{world}.json'
+def native_agent_summary(parent,world,root=ROOT,epoch=None):
+    path=parent/(f'agent-world-{world}-epoch-{epoch}.json' if epoch is not None else f'agent-world-{world}.json')
     try:
         stat=path.stat();key=(str(path),stat.st_mtime_ns,stat.st_size)
         if key in _agent_summary_cache:return _agent_summary_cache[key]

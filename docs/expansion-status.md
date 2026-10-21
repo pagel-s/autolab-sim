@@ -53,6 +53,17 @@ not establish scientific success or novelty.
 
 ## Hackathon goal tracker — all ten workstreams
 
+Current development: [independent scientific sessions](native-scientific-sessions.md)
+implement per-world device refusals, budget truncation, terminal reward, journals
+and physical reset. Two worlds/two epochs produced **three valid episodes and one
+deliberate unscored budget failure** in the balance fixture, with a passed 70-check
+audit and a reset while the other lab was active. Full mobile/Gym validation is
+running at `reports/native-session-mobile-001`; actual local 14B agents in two
+complete mobile labs are queued at `reports/native-session-local-agents-001`.
+Their terminal results remain pending. The user has confirmed **local models
+only**; external provider access is not a dependency. The conclusion-protection,
+adaptive experimentation and visual-recovery priorities below remain in force.
+
 These ten workstreams are the hackathon scope, including the ambitious extensions.
 They are not a separate post-hackathon project. Open items remain open until their
 implementation and qualification are recorded. “Qualified” means the stated
@@ -64,7 +75,7 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 | **Mobile laboratory execution** | Preparation → measurement → archive works with actual grasping, secured transport, docking, handoffs and contact checks | Broader room layouts, perception-based docking and more general manipulation; current control uses exact state and IK |
 | **Physical recovery** | Failed-dock correction, declared-obstacle detour and mobile support withdrawal qualified. An actual unstable acquisition now returns public refusal, followed by physical inspection/withdrawal and a fresh valid mass | Unexpected-obstacle detection and online replanning; broader custody-preserving recovery and per-world isolation of other command failures |
 | **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases; independent transfer audit passed 52 checks | Agent-authored initial proposal/rehearsal choice, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
-| **Parallel laboratories** | Eight complete native labs passed with separate public feedback controllers, physical refusal/recovery and a 97-check independent audit; reset isolation passed. Separately, four complete nonlinear reference labs passed | Scale beyond eight; successful independent model orchestration, asynchronous episode resets/Gym integration and controlled resource/throughput comparisons |
+| **Parallel laboratories** | Eight complete native labs passed with separate public feedback controllers and a 97-check audit. New per-world episode/refusal/reward/reset interfaces passed a two-world balance fixture; complete mobile/Gym requalification is running. Four nonlinear reference labs passed separately | Scale beyond eight; successful independent model orchestration, full-mobile multi-episode qualification, complete Arena task integration and controlled throughput comparisons |
 | **GPU scientific simulation** | Warp axial elasticity connected to physically loaded jobs. Nonlinear neo-Hookean provider passed 43 CPU and 43 GPU numerical checks, then four contact-loaded native fixtures and a complete four-world robot-delivered workflow with independent audits | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the new provider is a reduced homogeneous constitutive solve |
 | **Cosmos** | Native per-world three-camera inputs and live Cosmos commands now verified against actual model-service hashes. Paired native instrument cases completed, but only one of two conclusions was valid | Useful visual diagnosis and full-workflow recovery remain unqualified; authentic camera input and operational completion did not ensure scientific validity |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |

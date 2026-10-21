@@ -8,6 +8,25 @@ from labenv.research_catalog import native_lab_catalog, facility_catalog
 
 
 class NativeCatalogTests(unittest.TestCase):
+    def test_session_history_keeps_budget_failure_separate_and_binds_audit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);owner=root/'reports/native-session-test';base=owner/'session/physical';base.mkdir(parents=True)
+            episodes=[dict(id=0,epoch=0,requested_commands=[{'action':'accept_result'}],terminal_evaluation=dict(
+                status='budget_exhausted',scientifically_valid=None,operational_success=False,reward=0.,termination_reason='command_budget')),
+                dict(id=0,epoch=1,requested_commands=[],terminal_evaluation=dict(status='science_completed',scientifically_valid=True,operational_success=True,reward=1.))]
+            raw=json.dumps(dict(status='evaluated',requested_stage='balance',num_envs=1,
+                operations_completed=False,worlds=[dict(id=0,epoch=1)],completed_episodes=episodes,
+                scientific_valid_episodes=1,scientific_invalid_episodes=0,scientific_unscored_episodes=1)).encode()
+            (base/'qualification.json').write_bytes(raw)
+            (owner/'session-audit.json').write_text(json.dumps(dict(status='qualified_with_truncations',checks=[{}],input_sha256={'session/physical/qualification.json':hashlib.sha256(raw).hexdigest()})))
+            row=native_lab_catalog(root)['runs'][0]
+            self.assertEqual(row['name'],'native-session-test/session')
+            self.assertFalse(row['operations_completed']);self.assertEqual(row['session_summary']['unscored'],1)
+            self.assertEqual([e['reward'] for e in row['worlds'][0]['episode_history']],[0.,1.])
+            self.assertTrue(row['campaign_audit']['bound_to_inputs'])
+            (base/'qualification.json').write_bytes(raw+b'\n')
+            self.assertFalse(native_lab_catalog(root)['runs'][0]['campaign_audit']['bound_to_inputs'])
+
     def test_independent_audit_is_bound_to_exact_qualification_and_sources(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);base=root/'reports/native-labs-bound';base.mkdir(parents=True)

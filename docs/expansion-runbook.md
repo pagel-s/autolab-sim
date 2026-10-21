@@ -5,6 +5,18 @@ prepared, pinned runtimes and local model weights. Run **one GPU experiment at a
 time**; the observer/operator can stay open. Second-machine reproduction
 is deferred and portability is not yet qualified.
 
+For independently controlled episodes, real physical resets, typed Gym actions,
+budget refusal/truncation and local-only agent launch, use the
+[native scientific session guide](native-scientific-sessions.md). Qualification
+status is recorded there and in the overall tracker; an implemented API is not
+a successful agent run. Each owning session holds one GPU lease and closes its
+owned worker/model processes. A per-world Gym environment cannot stop its siblings.
+
+Reproduce the software checks with a fresh report directory:
+`vendor/IsaacLab/.venv/bin/python scripts/qualify_software.py --output reports/my-software-check`.
+This runs CPU/software and local HTTP lifecycle tests; physical qualification is
+a separate requirement.
+
 ## Highest-impact native demonstration
 
 The [native scientific rehearsal guide](native-scientific-rehearsal.md) describes

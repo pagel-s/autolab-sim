@@ -83,8 +83,13 @@ class NativeScientificControl:
             def do_GET(self):
                 path=urlparse(self.path).path
                 try:
-                    if path=='/health':return self.reply(dict(status='ready',worlds=len(control.worlds),scope=__doc__))
+                    if path=='/health':return self.reply(dict(status='ready',worlds=len(control.worlds),scope=getattr(control,'scope',__doc__),
+                        protocol_version=getattr(control,'protocol_version',1),max_commands=control.max_commands,
+                        max_episodes=getattr(control,'max_episodes',1),session_id=getattr(control,'session_id',None)))
                     parts=path.strip('/').split('/')
+                    if len(parts)==3 and parts[0]=='world' and parts[1].isdigit() and parts[2]=='evaluation' and hasattr(control,'evaluation'):
+                        epoch=int(parse_qs(urlparse(self.path).query).get('epoch',[''])[0])
+                        return self.reply(control.evaluation(int(parts[1]),epoch))
                     if len(parts)==4 and parts[0]=='world' and parts[1].isdigit() and parts[2]=='camera':
                         revision=int(parse_qs(urlparse(self.path).query).get('revision',[''])[0])
                         captured=control.camera(int(parts[1]),parts[3],revision);raw=captured['png']
@@ -96,11 +101,21 @@ class NativeScientificControl:
                 except ValueError as exc:self.reply(dict(error=str(exc)),400)
             def do_POST(self):
                 try:
-                    if self.path!='/action':return self.reply(dict(error='Unknown endpoint'),404)
+                    if self.path not in ('/action','/reset','/ack','/abort'):return self.reply(dict(error='Unknown endpoint'),404)
                     if self.headers.get('Origin'):raise ValueError('Browser requests are not an agent control channel')
                     length=int(self.headers.get('Content-Length','0'))
                     if not 0<length<=4096:raise ValueError('Bounded JSON request required')
                     data=json.loads(self.rfile.read(length))
+                    if self.path in ('/reset','/ack'):
+                        method=getattr(control,'request_reset' if self.path=='/reset' else 'acknowledge',None)
+                        if method is None:return self.reply(dict(error='Unknown endpoint'),404)
+                        if not isinstance(data,dict) or set(data)!={'world','revision'}:raise ValueError('world and revision required')
+                        return self.reply(method(data['world'],data['revision']),202)
+                    if self.path=='/abort':
+                        method=getattr(control,'abort',None)
+                        if method is None:return self.reply(dict(error='Unknown endpoint'),404)
+                        if not isinstance(data,dict) or set(data)!={'world','revision','reason'}:raise ValueError('world, revision and bounded reason required')
+                        return self.reply(method(data['world'],data['revision'],data['reason']),202)
                     if not isinstance(data,dict) or set(data)!={'world','revision','command'} or not isinstance(data['command'],dict):raise ValueError('world, revision and command required')
                     self.reply(control.submit(data['world'],data['revision'],data['command']),202)
                 except (ValueError,TypeError,KeyError) as exc:self.reply(dict(error=str(exc)),400)

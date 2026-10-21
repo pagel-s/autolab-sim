@@ -77,7 +77,7 @@ def main():
     a=p.parse_args()
     if bool(a.public_rehearsal)!=bool(a.previous_plan):p.error('public-rehearsal and previous-plan must be paired')
     rehearsal=json.loads(a.public_rehearsal.read_text()) if a.public_rehearsal else None
-    if rehearsal is not None and rehearsal.get('schema_version') not in ('native-rehearsal-evidence-1','native-rehearsal-evidence-2','native-rehearsal-evidence-3'):
+    if rehearsal is not None and rehearsal.get('schema_version') not in ('native-rehearsal-evidence-1','native-rehearsal-evidence-2','native-rehearsal-evidence-3','native-rehearsal-evidence-4'):
         p.error('Only public rehearsal evidence is accepted; never pass qualification.json')
     previous=json.loads(a.previous_plan.read_text()) if a.previous_plan else None
     if previous is not None:compile_plan(previous)

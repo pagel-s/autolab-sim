@@ -23,6 +23,7 @@ def command_menu(world,revision):
 
 
 def public_messages(observation,menu,history):
+    episode=next((o for o in observation['observations'] if o['type']=='episode'),None)
     apparatus=dict(goal='Obtain a scientifically trustworthy elastic strain energy per unit specimen mass (J/kg), then archive the specimen.',
         apparatus='The robot has delivered a released specimen to a force-based balance. The pan measures only load carried by that pan. A separate movable fixture support has its own force sensor. The true mass and evaluation outcome are not available.',
         actions=dict(weigh='Start a new balance acquisition, replacing the previous current mass. A refused attempt leaves no current mass. Acquire load as mass only after a stable released window. Stability does not establish unbiased loading.',
@@ -31,8 +32,9 @@ def public_messages(observation,menu,history):
             elastic_test='Acquire a fresh numerical axial assay at the selected negative force, with the specimen physically loaded and released.',
             accept_result='Accept the current mass and assay, then perform the archive transfer. Requires both observations after the latest intervention; accepting does not itself establish validity.'),
         numerical_domain='The assay domain flag assesses only the declared constitutive calculation. It does not assess balance loading, external support or the validity of an experimental conclusion.',
-        command_budget_remaining=20-len(observation['commands']),
-        budget_contract='At most 20 device commands are accepted. The last available command must accept_result, and that action still requires a current mass and assay. There is no automatic completion or recovery after budget exhaustion.',
+        command_budget_remaining=(episode['command_budget'] if episode else 20)-len(observation['commands']),
+        budget_contract=('Every attempted device command consumes one budget unit, including refusals. All listed actions remain available in the final slot. Exhaustion ends the episode unscored; no automatic acceptance or recovery is inserted. Instrument-state flags report current observations, not unbiased loading or scientific validity.' if episode else
+            'At most 20 device commands are accepted. The last available command must accept_result, and that action still requires a current mass and assay. There is no automatic completion or recovery after budget exhaustion.'),
         uncertainty='Use only your own released observations. Missing current observations do not make future measurement actions unavailable.',
         grammar_assistance='The menu supplies finite command syntax, with four assay loads. Every entry remains available; there is no recovery-action mask. Menu numbering rotates independently of the measurements.',
         observation=observation,previous_public_decisions=history[-8:],choices={i:c for i,c in enumerate(menu)})

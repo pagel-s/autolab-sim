@@ -11,6 +11,7 @@ import sys
 import traceback
 import signal
 import threading
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,10 @@ parser.add_argument('--cameras', action='store_true', help='Capture actual nativ
 parser.add_argument('--diagnostic-views',action='store_true',help='Freeze three actual station-relative camera views at public scientific action boundaries')
 parser.add_argument('--science-plan', type=Path, help='Agent-authored measurement commands; syntax validation does not enforce scientific validity')
 parser.add_argument('--control-port',type=int,help='Local public scientific control, with one independent asynchronous channel per world')
+parser.add_argument('--control-protocol',type=int,choices=(1,2),default=1)
+parser.add_argument('--control-session-id',help='Protocol 2 owner identity, not an authentication credential')
+parser.add_argument('--command-budget',type=int,default=20)
+parser.add_argument('--episodes-per-world',type=int,default=1,help='Protocol 2: explicit episode-boundary resets, applied only by the simulator')
 parser.add_argument('--physical-cases', type=Path, help='Frozen per-world fixture variations; private evaluator/scene input')
 parser.add_argument('--process-provider', choices=('linear','hyperelastic'),default='linear',help='Event-level numerical instrument provider; not deformable contact')
 parser.add_argument('--max-steps', type=int, default=180000)
@@ -37,6 +42,12 @@ args.control_bridge=None
 if args.control_port is not None and (args.science_plan or args.stage not in ('balance','workflow') or not 0<=args.control_port<=65535):
     parser.error('control-port requires balance/workflow, valid local port and no fixed science-plan')
 if args.diagnostic_views and (not args.cameras or args.control_port is None):parser.error('diagnostic-views requires cameras and public control')
+if not 1<=args.command_budget<=20 or not 1<=args.episodes_per_world<=64:parser.error('Command/episode budgets outside declared limits')
+if (args.control_protocol==2 and args.control_port is None) or (args.control_protocol==1 and (args.command_budget!=20 or args.episodes_per_world!=1)):
+    parser.error('Episode/command budget changes require public control protocol 2')
+if args.control_protocol==2:
+    args.control_session_id=args.control_session_id or uuid.uuid4().hex
+    if not args.control_session_id.isalnum() or len(args.control_session_id)>64:parser.error('Alphanumeric session id required')
 if not 1 <= args.num_envs <= 64:
     parser.error('num-envs must be 1..64')
 if args.science_plan:
@@ -61,6 +72,7 @@ sources = {p.name: p.read_bytes() for p in
             ROOT/'labenv/native_process.py',ROOT/'labenv/hyperelastic_process.py',ROOT/'labenv/native_navigation.py',
             ROOT/'labenv/gpu_lease.py')}
 sources['native_control.py']=(ROOT/'labenv/native_control.py').read_bytes()
+sources['native_session_control.py']=(ROOT/'labenv/native_session_control.py').read_bytes()
 report = dict(status='starting', scope=__doc__, num_envs=args.num_envs,
               process_provider=args.process_provider,
               requested_stage=args.stage, start_docked=args.start_docked,
@@ -73,7 +85,10 @@ if args.science_plan_data is not None:
                   execution_mode='custom_plan_evaluation')
     (args.output/'scientific-plan.json').write_text(json.dumps(args.science_plan_data,indent=2)+'\n')
 if args.control_port is not None:
-    report.update(execution_mode='public_scientific_control',requested_scientific_plans={str(i):[] for i in range(args.num_envs)})
+    report.update(execution_mode='public_scientific_control',control_protocol_version=args.control_protocol,
+                  command_budget=args.command_budget,episodes_per_world=args.episodes_per_world,
+                  control_session_id=args.control_session_id,
+                  requested_scientific_plans={str(i):[] for i in range(args.num_envs)})
 if args.physical_cases_data is not None:
     report['physical_cases']=args.physical_cases_data
     (args.output/'physical-cases.json').write_text(json.dumps(args.physical_cases_data,indent=2)+'\n')
@@ -105,6 +120,9 @@ except BaseException as exc:
     raise
 finally:
     if args.control_bridge is not None:args.control_bridge.close()
+    if args.control_bridge is not None and args.control_protocol==2:
+        (args.output/'public-control-final.json').write_text(json.dumps(args.control_bridge.public_snapshot(),indent=2)+'\n')
+        (args.output/'terminal-evaluations.json').write_text(json.dumps(list(args.control_bridge.results.values()),indent=2)+'\n')
     for name, data in sources.items():
         (args.output/name).write_bytes(data)
     (args.output/'station-network.json').write_bytes(args.network.read_bytes())

@@ -1,0 +1,75 @@
+{
+  "status": "executed",
+  "profile": "reset",
+  "stage": "balance",
+  "num_worlds": 2,
+  "episodes_per_world": 2,
+  "controller": "public_sensor_reference",
+  "source_sha256": {
+    "qualify_native_session.py": "e05aca5588caf42d53133e4aa642d10bf9eec16c4df69ad2311eeba15f3e985a"
+  },
+  "scope": "Exercise independent native episodes with explicit, fallible reference policies.\n\nOne owning native GPU process, separate public clients and per-world resets.\nThe reset profile deliberately truncates world 0's first episode. Qualification\nof execution integrity must not be presented as success of that bad policy.\n",
+  "endpoint": "http://127.0.0.1:34301",
+  "controllers": [
+    {
+      "world": 0,
+      "episodes": [
+        {
+          "world": 0,
+          "epoch": 0,
+          "terminated": false,
+          "truncated": true,
+          "operational_success": false,
+          "scientifically_valid": null,
+          "reward": 0.0,
+          "termination_reason": "command_budget",
+          "status": "budget_exhausted"
+        },
+        {
+          "world": 0,
+          "epoch": 1,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "science_completed"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "episodes": [
+        {
+          "world": 1,
+          "epoch": 0,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "science_completed"
+        },
+        {
+          "world": 1,
+          "epoch": 1,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "science_completed"
+        }
+      ]
+    }
+  ],
+  "seconds": 64.3140606650013,
+  "shutdown": {
+    "pid": 202123,
+    "stopped": true,
+    "returncode": 0
+  }
+}

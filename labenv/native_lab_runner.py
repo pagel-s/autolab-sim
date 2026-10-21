@@ -23,6 +23,7 @@ def run(args, report):
 
     n = args.num_envs
     controlled=getattr(args,'control_port',None) is not None
+    session_control=controlled and getattr(args,'control_protocol',1)==2
     backend_config = json.loads(args.backend_config.read_text())
     wheel_radius = backend_config['wheel_radius_m']
     if not .09 <= wheel_radius <= .12:
@@ -238,7 +239,11 @@ def run(args, report):
         dict(kind='weigh',label='fresh'),dict(kind='assay'),dict(kind='accept')]
     if controlled:
         from labenv.native_control import NativeScientificControl
-        args.control_bridge=bridge=NativeScientificControl(n)
+        if session_control:
+            from labenv.native_session_control import NativeSessionControl
+            args.control_bridge=bridge=NativeSessionControl(n,args.command_budget,args.episodes_per_world,args.control_session_id)
+            report.update(completed_episodes=[],episode_resets=[],session_evidence_version=2)
+        else:args.control_bridge=bridge=NativeScientificControl(n)
         port=bridge.serve(args.control_port)
         report['public_control']=dict(endpoint=f'http://127.0.0.1:{port}',worlds=n,
             scope='Released per-world instrument events only. Independent asynchronous scientific commands; privileged odometry/IK transport skills.')
@@ -262,28 +267,24 @@ def run(args, report):
         return [command('tcp', station=station, z=.14), command('tcp', station=station, z=.021),
                 command('fingers', value=.04), command('tcp', station=station, z=.18),
                 command('deposit', station=station)]
-    for i in range(n):
-        q = [command('wait', ticks=i*48)]
+    def episode_queue(i,settling_ticks=0):
+        q=[command('wait',ticks=i*48+settling_ticks)]
         if args.stage=='archive':
-            q += [command('feet',value=-.03)] + pickup(measurement['id'])
-            q += transfer(network['subsequent_transfers'][0]) + place(archive['id'])
-            queues.append(q)
-            states.append(dict(index=0,age=0,initialized=False,done=False,sample_start_z=None,support_revision=0,mass=None,assay=None))
-            continue
-        if args.stage=='balance':
-            q += deepcopy(science_commands)
+            return q+[command('feet',value=-.03)]+pickup(measurement['id'])+transfer(network['subsequent_transfers'][0])+place(archive['id'])
+        if args.stage=='balance':q+=deepcopy(science_commands)
         elif not args.start_docked:
             q += [command('navigate', goal=g, dock=k==3) for k,g in enumerate(
                 ((.8,.2),(1.6,.2),(1.65,1.),tuple(source['dock_xy_m'])))]
-        if args.stage!='balance':
-            q += [command('feet', value=-.03)] + pickup(source['id'])
+        if args.stage!='balance':q += [command('feet',value=-.03)]+pickup(source['id'])
         if args.stage not in ('pickup','balance'):
-            q += transfer(network['transfer']) + place(measurement['id'])
-            q += deepcopy(science_commands)
-            q += pickup(measurement['id']) + transfer(network['subsequent_transfers'][0]) + place(archive['id'])
-        queues.append(q)
-        states.append(dict(index=0, age=0, initialized=False, done=False,
-                           sample_start_z=None, support_revision=0, mass=None, assay=None))
+            q += transfer(network['transfer'])+place(measurement['id'])+deepcopy(science_commands)
+            q += pickup(measurement['id'])+transfer(network['subsequent_transfers'][0])+place(archive['id'])
+        return q
+    def episode_state():
+        return dict(index=0,age=0,initialized=False,done=False,sample_start_z=None,
+                    support_revision=0,mass=None,assay=None)
+    for i in range(n):
+        queues.append(episode_queue(i));states.append(episode_state())
     offset = torch.tensor([0.,0.,.1], device=device).expand(n, -1)
     desired_quat = torch.tensor([0.,1.,0.,0.], device=device).expand(n, -1)
     started = time.perf_counter()
@@ -298,7 +299,9 @@ def run(args, report):
             sample_m=(sample.data.root_pose_w.torch[i,:3]-origins[i]).tolist(),tcp_m=current_tcp[i].tolist(),
             wheel_speeds_rad_s=robot.data.joint_vel.torch[i,wheel_ids].tolist(),
             wheel_targets_rad_s=velocity[i,wheel_ids].tolist(),feet_m=robot.data.joint_pos.torch[i,foot_ids].tolist(),
-            done=s['done']) for i,s in enumerate(states)])
+            done=s['done'],**(dict(epoch=report['worlds'][i].get('epoch'),
+                episode_status=report['worlds'][i].get('status'),
+                operations_completed=report['worlds'][i].get('operations_completed',False)) if session_control else {})) for i,s in enumerate(states)])
         temp=args.output/'progress.tmp';temp.write_text(json.dumps(progress,indent=2)+'\n');temp.replace(args.output/'progress.json')
         with (args.output/'trajectory.jsonl').open('a') as stream:stream.write(json.dumps(progress)+'\n')
 
@@ -333,7 +336,85 @@ def run(args, report):
         report['worlds'][i].setdefault('diagnostic_camera_records',[]).extend(records)
         return views
 
-    while report['steps'] < args.max_steps and not all(s['done'] for s in states):
+    def begin_episode(i,epoch):
+        report['worlds'][i]['epoch']=epoch
+        event(i,outcome='episode_started',epoch=epoch,command_budget=args.command_budget)
+
+    def finish_episode(i,*,status=None,reason=None):
+        state=states[i];world=report['worlds'][i]
+        completed=status is None
+        state['done']=True
+        world.update(status='completed' if completed else status,operations_completed=completed,
+            final_sample_position_m=(sample.data.root_pose_w.torch[i,:3]-origins[i]).tolist())
+        event(i,outcome=(args.stage+'_complete' if completed else 'episode_aborted' if status=='aborted' else 'episode_truncated'),
+              **({} if completed else dict(reason=reason)))
+        verdict=bridge.finish(i,world['events'],stage=args.stage,operational_success=completed,
+            scientifically_valid=world.get('scientific_evaluation',{}).get('scientifically_valid'),
+            status=status,reason=reason,monitored_contact_N=float(peak_obstacle[i]))
+        world['terminal_evaluation']=verdict
+        closed=deepcopy(world)
+        closed['requested_commands']=deepcopy(report['requested_scientific_plans'][str(i)])
+        report['completed_episodes'].append(closed)
+        folder=args.output/'episodes';folder.mkdir(exist_ok=True)
+        (folder/f'world-{i}-epoch-{world["epoch"]}.json').write_text(json.dumps(closed,indent=2)+'\n')
+
+    def reset_episode(i,epoch):
+        # These writes occur only after a trusted terminal boundary. Other labs
+        # keep their controllers and physics clock; there is no global settling
+        # loop that could move another robot without updating its controller.
+        if not states[i]['done']:raise RuntimeError('Active laboratory reset was rejected too late')
+        other=[j for j in range(n) if j!=i]
+        before_root=robot.data.root_pose_w.torch[other].clone()
+        before_sample=sample.data.root_pose_w.torch[other].clone()
+        before_targets=joint_pos[other].clone()
+        before_cursors=[(states[j]['index'],states[j]['age'],states[j]['done']) for j in other]
+        before_jobs=deepcopy({k:v for k,v in instrument_jobs.pending.items() if v['world']!=i})
+        before_results=deepcopy({k:v for k,v in instrument_jobs.results.items() if not k.startswith(f'world-{i}-')})
+        instrument_jobs.reset(i)
+        pose=robot.data.default_root_state.torch[i:i+1,:7].clone();pose[:,:3]+=origins[i:i+1]
+        robot.write_root_pose_to_sim_index(root_pose=pose,env_ids=[i])
+        robot.write_root_velocity_to_sim_index(root_velocity=torch.zeros((1,6),device=device),env_ids=[i])
+        joint_pos[i]=robot.data.default_joint_pos.torch[i];velocity[i]=0.
+        robot.write_joint_position_to_sim_index(position=joint_pos[i:i+1],env_ids=[i])
+        robot.write_joint_velocity_to_sim_index(velocity=torch.zeros_like(joint_pos[i:i+1]),env_ids=[i])
+        for asset in (sample,support):
+            pose=asset.data.default_root_state.torch[i:i+1,:7].clone();pose[:,:3]+=origins[i:i+1]
+            if asset is support:pose=support_episode_initial_pose[i:i+1].clone()
+            asset.write_root_pose_to_sim_index(root_pose=pose,env_ids=[i])
+            asset.write_root_velocity_to_sim_index(root_velocity=torch.zeros((1,6),device=device),env_ids=[i])
+        scene.reset(env_ids=[i])
+        intact=(torch.equal(before_root,robot.data.root_pose_w.torch[other])
+            and torch.equal(before_sample,sample.data.root_pose_w.torch[other])
+            and torch.equal(before_targets,joint_pos[other])
+            and before_cursors==[(states[j]['index'],states[j]['age'],states[j]['done']) for j in other]
+            and before_jobs=={k:v for k,v in instrument_jobs.pending.items() if v['world']!=i}
+            and before_results=={k:v for k,v in instrument_jobs.results.items() if not k.startswith(f'world-{i}-')})
+        report['episode_resets'].append(dict(world=i,epoch=epoch,step=report['steps'],
+            terminal_boundary=True,other_worlds=other,immediate_other_state_unchanged=bool(intact),
+            other_worlds_active=[j for j in other if not states[j]['done']],
+            scope='Immediate pose/target/cursor/job preservation; subsequent physical evolution of active worlds is expected.'))
+        if not intact:raise RuntimeError('Per-world episode reset changed another laboratory')
+        queues[i]=episode_queue(i,settling_ticks=240);states[i]=episode_state()
+        report['requested_scientific_plans'][str(i)]=[]
+        report['worlds'][i]=dict(id=i,events=[],status='running',
+            assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1)))
+        begin_episode(i,epoch)
+
+    if session_control:
+        for i in range(n):begin_episode(i,0)
+    while report['steps'] < args.max_steps:
+        if session_control:
+            if args.cancelled.is_set():raise KeyboardInterrupt('Native session interrupted')
+            for i in range(n):
+                epoch=bridge.take_reset(i)
+                if epoch is not None:reset_episode(i,epoch)
+            if all(s['done'] for s in states):
+                if bridge.all_finished() and bridge.terminals_acknowledged():break
+                # Between closed episodes the simulation is explicitly paused.
+                # Active worlds are never paused for another world's reset.
+                time.sleep(.02)
+                continue
+        elif all(s['done'] for s in states):break
         hand_pose = robot.data.body_pose_w.torch[:, hand_id]
         hand_pos = hand_pose[:, :3] + quat_apply(hand_pose[:, 3:], offset)
         root_pose = robot.data.root_pose_w.torch
@@ -356,6 +437,11 @@ def run(args, report):
         for i, s in enumerate(states):
             if s['done']:
                 continue
+            if session_control:
+                abort=bridge.take_abort(i)
+                if abort is not None:
+                    finish_episode(i,status='aborted',reason=abort)
+                    continue
             q = queues[i][s['index']]
             kind = q['kind']
             if not s['initialized']:
@@ -392,7 +478,11 @@ def run(args, report):
                 if kind=='navigate' and q.get('dock'):
                     from labenv.native_navigation import NativeDockController
                     s['dock_controller']=NativeDockController(q['goal'])
-                if kind=='await_scientific_action':bridge.ready(i,report['worlds'][i]['events'],diagnostic_views(i))
+                if kind=='await_scientific_action':
+                    available=bridge.ready(i,report['worlds'][i]['events'],diagnostic_views(i))
+                    if session_control and not available:
+                        finish_episode(i,status='budget_exhausted',reason='command_budget')
+                        continue
             finished = False
             age = s['age']
             if kind == 'wait':
@@ -404,7 +494,7 @@ def run(args, report):
                     if chosen['kind']=='weigh':chosen['label']='initial' if not any(c['action']=='weigh' for c in history) else 'fresh' if s['support_revision'] else 'repeat'
                     history.append(chosen['requested_action'])
                     queues[i][s['index']]=chosen
-                    if chosen['kind']!='accept':queues[i].insert(s['index']+1,dict(kind='await_scientific_action'))
+                    if chosen['kind']!='accept' or session_control:queues[i].insert(s['index']+1,dict(kind='await_scientific_action'))
                     s.update(initialized=False,age=0)
                 continue
             elif kind == 'feet':
@@ -506,7 +596,8 @@ def run(args, report):
                         raise RuntimeError(f'World {i} weighing exhausted settling budget without a stable acquisition window')
             elif kind == 'inspect':
                 event(i,outcome='support_observation',external_support_force_N=float(torch.linalg.vector_norm(contact[i,4])),
-                      external_vertical_force_N=abs(float(contact[i,4,2])))
+                      external_vertical_force_N=abs(float(contact[i,4,2])),
+                      **(dict(revision=s['support_revision']) if session_control else {}))
                 finished=True
             elif kind == 'withdraw':
                 pose=s['support_start'].clone()
@@ -519,9 +610,22 @@ def run(args, report):
                         or float(torch.linalg.vector_norm(contact[i,:2]))>.001
                         or float(torch.linalg.vector_norm(contact[i,2]))<.005
                         or float(torch.linalg.vector_norm(contact[i,[2,4]],dim=-1).sum())<.04):
-                    raise RuntimeError(f'World {i} assay requires physically loaded, released specimen')
+                    if session_control:
+                        q['refusal_reason']='loaded_released_specimen_required'
+                        finished=True
+                    else:raise RuntimeError(f'World {i} assay requires physically loaded, released specimen')
+                if finished:
+                    event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason=q['refusal_reason'])
+                    s.update(index=s['index']+1,initialized=False,age=0)
+                    continue
                 if 'assay_job_id' not in s:
                     force=q.get('force_N',report['worlds'][i]['assay_force_N'])
+                    if session_control:
+                        event(i,outcome='assay_loading_observation',sample_position_m=sample_pos[i].tolist(),
+                            position_error_m=float(torch.linalg.vector_norm(sample_pos[i]-target)),
+                            finger_contact_N=float(torch.linalg.vector_norm(contact[i,:2])),
+                            pan_contact_N=float(torch.linalg.vector_norm(contact[i,2])),
+                            total_support_contact_N=float(torch.linalg.vector_norm(contact[i,[2,4]],dim=-1).sum()))
                     report['worlds'][i]['assay_force_N']=force
                     parameters=process_parameters(args.process_provider,force)
                     s['assay_job_id']=instrument_jobs.submit(i,parameters,report['steps'])
@@ -535,6 +639,10 @@ def run(args, report):
                     finished=True
             elif kind == 'accept':
                 if s['mass'] is None or s['mass']['revision']!=s['support_revision'] or s['assay'] is None:
+                    if session_control:
+                        event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='current_mass_and_assay_required')
+                        s.update(index=s['index']+1,initialized=False,age=0)
+                        continue
                     raise RuntimeError(f'World {i} invalid measurement lineage')
                 error=abs(s['mass']['kg']/.008-1)
                 valid=error<=.05 and within_domain(s['assay'])
@@ -548,10 +656,21 @@ def run(args, report):
                 # never insert a recovery command into the requested plan.
                 event(i,outcome='result_accepted',mass_kg=s['mass']['kg'],revision=s['support_revision'],
                       energy_J=s['assay']['elastic_strain_energy_J'])
+                if session_control:
+                    # Only successful acceptance exits the scientific gate.
+                    queues[i].pop(s['index']+1)
                 finished=True
             if finished:
+                if session_control and 'attempt_id' in q:
+                    refused=kind=='weigh' and s['mass'] is None
+                    event(i,outcome='operation_finished',attempt_id=q['attempt_id'],
+                        status='measurement_refused' if refused else 'completed',
+                        **(dict(reason='acquisition_quality') if refused else {}))
                 s.update(index=s['index']+1, initialized=False, age=0)
                 if s['index']==len(queues[i]):
+                    if session_control:
+                        finish_episode(i)
+                        continue
                     s['done']=True
                     report['worlds'][i].update(status='completed' if custom_science else 'passed',
                                              operations_completed=True,final_sample_position_m=sample_pos[i].tolist())
@@ -591,16 +710,22 @@ def run(args, report):
         raise RuntimeError('Native laboratory step budget exhausted')
     elapsed=time.perf_counter()-started
     evaluations=[w.get('scientific_evaluation',{}).get('scientifically_valid') for w in report['worlds']]
+    episodes=report.get('completed_episodes',[])
     report.update(status='evaluated' if custom_science else 'passed' if args.stage=='workflow' else args.stage+'_passed',
-                  operations_completed=True,
+                  operations_completed=all(e.get('operations_completed') is True for e in episodes) if session_control else True,
                   scientific_valid_worlds=sum(v is True for v in evaluations),
                   scientific_invalid_worlds=sum(v is False for v in evaluations),
                   workflow_qualified=args.stage=='workflow' and not custom_science, elapsed_seconds=elapsed,
                   environment_steps_per_second=(report['steps']-240)*n/elapsed,
                   timing_scope='Physical workflow after startup and initial settling')
+    if session_control:
+        report.update(all_episodes_terminal=bridge.all_finished(),
+            scientific_valid_episodes=sum(e['terminal_evaluation']['scientifically_valid'] is True for e in episodes),
+            scientific_invalid_episodes=sum(e['terminal_evaluation']['scientifically_valid'] is False for e in episodes),
+            scientific_unscored_episodes=sum(e['terminal_evaluation']['scientifically_valid'] is None for e in episodes))
     save_progress()
     save_live()
-    if args.stage=='workflow' and n>1:
+    if args.stage=='workflow' and n>1 and not session_control:
         # Episode-boundary reset of world 0 only. Other worlds remain archived
         # and physically simulated; measure their drift and command preservation.
         before_sample=sample.data.root_pose_w.torch[1:,:3].clone()

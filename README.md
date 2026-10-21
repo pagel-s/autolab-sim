@@ -4,6 +4,12 @@
 
 New development and qualification:
 
+- [Independent native scientific episodes](docs/native-scientific-sessions.md):
+  per-world command refusal, budget truncation, terminal reward and physical
+  resets while other worlds continue. The balance fixture passed 70 audit checks
+  with three valid episodes and one deliberate unscored failure. Full mobile/Gym
+  and local-only 14B-agent validation are in progress; passing results are pending.
+
 - [Native parallel mobile labs](docs/native-parallel-labs.md): **eight complete mobile laboratories passed in one GPU scene**, including
   preparation → measurement → archive, refused acquisition and physical support
   recovery, independent feedback controllers and a 97-check audit. Four complete

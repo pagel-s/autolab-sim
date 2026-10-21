@@ -6,6 +6,20 @@ from labenv.research_catalog import native_trajectory
 
 
 class TrajectoryTests(unittest.TestCase):
+    def test_reset_breaks_path_and_truncation_is_not_labelled_completion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);base=root/'reports/native-session-test/session/physical';base.mkdir(parents=True)
+            world=dict(id=0,base_m=[0,1,2],sample_m=[1,2,3],tcp_m=[2,3,4],command=dict(kind='await_scientific_action'),done=True)
+            rows=[dict(steps=100,worlds=[world]),dict(steps=120,worlds=[dict(world,done=False,base_m=[3,1,2])])]
+            (base/'trajectory.jsonl').write_text('\n'.join(json.dumps(r) for r in rows))
+            (base/'qualification.json').write_text(json.dumps(dict(control_protocol_version=2,
+                episode_resets=[dict(world=0,epoch=1,step=110)],completed_episodes=[dict(id=0,epoch=0,
+                operations_completed=False,terminal_evaluation=dict(status='budget_exhausted'))])))
+            data=native_trajectory(root,'reports/native-session-test/session/physical')
+            first,second=[frame['worlds'][0] for frame in data['frames']]
+            self.assertFalse(first['operations_completed']);self.assertEqual(first['episode_status'],'budget_exhausted')
+            self.assertEqual((first['epoch'],second['epoch']),(0,1));self.assertTrue(second['reset_before_sample'])
+
     def test_bounded_native_paths_cannot_read_other_files_or_follow_escape(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'reports/native-labs-test').mkdir(parents=True)
