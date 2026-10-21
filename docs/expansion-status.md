@@ -5,6 +5,30 @@ mobile and scientific-process extensions. This is the maintained work tracker;
 the native goal remains an older usage-limited instrument-library goal and its
 API cannot edit that objective. Do not mark it complete to bypass that limit.
 
+## Active stretch closure — 2026-10-21
+
+The current authorized sequence is mobile scientific diagnosis/reweighing,
+parallel diagnostic laboratories, useful native visual diagnosis, and fresh
+biology repeats. Implementation and physical qualification are in progress;
+new acceptance is determined by the run artifacts, not by code presence.
+
+- `mobile-diagnostic-001`: physical split-support weighing, contact inspection,
+  driven support withdrawal, invalidation of old jobs, fresh mass and assay,
+  followed by archive delivery. Qualification running.
+- The parallel coordinator can now require diagnostic-specific standalone
+  evidence and audit diagnostic recovery in each child world. Diagnostic batch
+  qualification pending. This remains process parallelism, not native batching.
+- `mobile-visual-diagnostic-001`: queued native Cosmos decisions using live camera
+  observations and explicitly requested sensor feedback. No forced repair or
+  model fallback. A failed/abstained model run remains a failed qualification.
+- `biology-fresh-repeats-001`: queued physical source-plate workflow followed by
+  new prepared-plate episodes. Fresh endpoint draws are explicitly labelled an
+  **unvalidated stochastic surrogate**, conditioned on source triplicate moments;
+  no new empirical observation, kinetic-model or biological validation claim.
+- Software regression currently passes 196 tests, including stale measurement
+  invalidation, independent preparation identities, stable rereads and model
+  decision dispatch. Physical acceptance remains separate.
+
 ## Active priority: environment development first
 
 User direction: agent comparisons are secondary beyond validation. Do not queue

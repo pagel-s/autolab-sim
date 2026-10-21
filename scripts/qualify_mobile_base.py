@@ -7,7 +7,7 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--facility-api-port',type=int);parser.add_argument('--facility-api-idle-timeout',type=float,default=900.);parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--diagnostic-model-endpoint');parser.add_argument('--diagnostic-model');parser.add_argument('--diagnostic-model-revision');parser.add_argument('--measurement-diagnostic',action='store_true');parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--facility-api-port',type=int);parser.add_argument('--facility-api-idle-timeout',type=float,default=900.);parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
 if args.facility_api_port is not None and (not args.facility_scheduler or not 1<=args.facility_api_port<=65535):parser.error('Physical API requires scheduler and a valid port')
 if not math.isfinite(args.facility_api_idle_timeout) or args.facility_api_idle_timeout<=0:parser.error('Positive finite API idle timeout required')
 if args.scientific_process and not args.pickup:parser.error('Scientific process requires physical pickup and transfer')
@@ -20,6 +20,8 @@ if args.pickup and not (args.arm and args.dock):parser.error('--pickup requires 
 if args.station_network and (not args.pickup or args.agent_endpoint or args.start_docked):parser.error('Station network currently requires a full-route reference pickup run, without an agent')
 if args.facility_scheduler and not (args.station_network and args.scientific_process):parser.error('Scheduler requires station network and scientific process')
 if args.plan_transfers and not args.station_network:parser.error('Transfer planning requires a station network')
+if args.diagnostic_model_endpoint and not (args.measurement_diagnostic and args.diagnostic_model and args.diagnostic_model_revision):parser.error('Visual diagnostic model requires diagnostic fixture and pinned model identity')
+if args.measurement_diagnostic and not args.facility_scheduler:parser.error('Measurement diagnostic requires physical scheduler')
 network=None
 if args.station_network:
     from labenv.physical_facility import validate_station_network
@@ -45,7 +47,7 @@ if network:
     (out/'physical_facility.py').write_bytes((ROOT/'labenv/physical_facility.py').read_bytes())
     (out/'facility_route_planner.py').write_bytes((ROOT/'labenv/facility_route_planner.py').read_bytes())
     if args.facility_scheduler:
-        for name in ('facility.py','physical_scheduler.py'):(out/name).write_bytes((ROOT/'labenv'/name).read_bytes())
+        for name in ('facility.py','physical_scheduler.py','mobile_visual_diagnostic.py','remote_model.py'):(out/name).write_bytes((ROOT/'labenv'/name).read_bytes())
         (out/'run_facility.py').write_bytes((ROOT/'scripts/run_facility.py').read_bytes())
         if args.facility_api_port is not None:
             for name in ('physical_facility_api.py','facility_api.py','http_api.py'):(out/name).write_bytes((ROOT/'labenv'/name).read_bytes())
@@ -160,6 +162,12 @@ try:
     if args.pickup:
         pick_sample=world.scene.add(DynamicCuboid('/World/PickSample',name='pick_sample',position=np.array(source_station['sample_position_m'] if network else [2.35,.9,.62]),scale=np.array([.035,.03,.04]),mass=.008,color=np.array([.85,.45,.08])))
         world.scene.add(FixedCuboid('/World/TargetTray',name='target_tray',position=np.array(destination_station['sample_position_m'])-np.array([0,0,.025]) if network else np.array([2.35,1.2,.605]),scale=np.array([.12,.12,.01]),color=np.array([.2,.5,.6])))
+        diagnostic_support=None
+        if args.measurement_diagnostic:
+            pad=world.scene.get_object('target_tray')
+            center=np.array(destination_station['sample_position_m'])-np.array([0,0,.025])
+            pad.set_local_scale(np.array([.06,.12,.01]));pad.set_world_pose(position=center+np.array([-.03,0,0]))
+            diagnostic_support=world.scene.add(FixedCuboid('/World/DiagnosticSupport',name='diagnostic_support',position=center+np.array([.03,0,0]),scale=np.array([.06,.12,.01]),color=np.array([.8,.2,.15])))
         pad_paths=['/World/TargetTray']
         pad_indices={destination_station['id']:2} if network else {}
         if network:
@@ -169,7 +177,8 @@ try:
                 path='/World/TransferPad'+str(len(pad_paths))
                 world.scene.add(FixedCuboid(path,name='transfer_pad_'+station['id'],position=np.array(station['sample_position_m'])-np.array([0,0,.025]),scale=np.array([.12,.12,.01]),color=np.array([.3,.6,.4])))
                 pad_indices[station['id']]=2+len(pad_paths);pad_paths.append(path)
-        grasp_view=RigidContactView('/World/PickSample',filter_paths_expr=['/World/Arm/panda_leftfinger','/World/Arm/panda_rightfinger']+pad_paths,max_contact_count=256)
+        support_index=2+len(pad_paths)
+        grasp_view=RigidContactView('/World/PickSample',filter_paths_expr=['/World/Arm/panda_leftfinger','/World/Arm/panda_rightfinger']+pad_paths+(['/World/DiagnosticSupport'] if diagnostic_support else []),max_contact_count=256)
     camera=world.scene.add(Camera('/World/Camera',position=np.array([3.,-4.,3.]),orientation=euler_angles_to_quat(np.array([0.,30.,130.]),degrees=True),resolution=(960,720),frequency=30))
     camera.set_focal_length(1.6)
     views=[RigidContactView('/World/Mobile/'+name,filter_paths_expr=bench_paths,max_contact_count=128) for name in ('chassis','left','right','caster0','caster1')]
@@ -418,6 +427,8 @@ try:
                 for _ in range(240):backend.tick()
                 error=float(np.linalg.norm(pick_sample.get_world_pose()[0]-destination))
                 support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,pad_indices[station]]))
+                if diagnostic_support and station==network['transfer']['destination']:
+                    support+=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,support_index]))
                 if error>.01 or support<.04:raise RuntimeError('Scheduler deposit verification failed')
                 report['station_handoffs'].append(dict(station=station,event='verified_deposit',physics_step=backend.physics_steps,destination_error_m=error,support_force_N=support))
             def physical_retained():
@@ -448,14 +459,24 @@ try:
                 average=np.mean(forces[-120:],axis=0)
                 return dict(mass_kg=float(np.linalg.norm(average[2])/9.81),settled=bool(np.linalg.norm(pick_sample.get_linear_velocity())<.001),robot_clear=bool(np.max(np.linalg.norm(average[:2],axis=1))<.001),provenance='simulated_sensor',sensor='target_pad_normal_contact',physics_step=backend.physics_steps)
             physical_backend=PhysicalSchedulerBackend(network,pick=physical_pick,place=physical_place,secure=physical_secure,retained=physical_retained,transport=lambda route:transport_loaded(route,stations[route['destination']]),docking=physical_docking)
-            scientific_station=MobileScientificStation(physical_measure)
+            def inspect_support():
+                forces=[]
+                for _ in range(240):
+                    backend.tick();forces.append(float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,support_index])))
+                return dict(support_contact_N=float(np.mean(forces[-120:])),physics_step=backend.physics_steps,provenance='simulated_contact_sensor')
+            def withdraw_support():
+                initial=diagnostic_support.get_world_pose()[0].copy()
+                for i in range(480):
+                    diagnostic_support.set_world_pose(position=initial+np.array([.10*(i+1)/480,0,0]));backend.tick()
+                return dict(actuator='authored linear support withdrawal',travel_m=.10,inspection=inspect_support())
+            scientific_station=MobileScientificStation(physical_measure,inspect=inspect_support if diagnostic_support else None,intervene=withdraw_support if diagnostic_support else None)
             video.provenance_caption='Live facility scheduler | Physical handling and contact weighing | GPU axial assay'
             facility=Facility(scheduler_configuration,backend=physical_backend,providers=PhysicalProviders(physical_backend,scientific_station,network['transfer']['destination']))
             (out/'scheduler-config.json').write_text(json.dumps(facility.c,indent=2)+'\n')
             original_step=facility.step
             def dispatch(action):
                 def persist(phase,feedback=None):
-                    state=dict(phase=phase,action=action,physics_step=backend.physics_steps,observation=facility.observe(),feedback=feedback,controller='external HTTP controller' if args.facility_api_port is not None else 'deterministic reference scheduler')
+                    state=dict(phase=phase,action=action,physics_step=backend.physics_steps,observation=facility.observe(),feedback=feedback,controller='external HTTP controller' if args.facility_api_port is not None else 'reference routing with native visual diagnostic decisions' if args.diagnostic_model_endpoint else 'deterministic reference scheduler')
                     temporary=out/'scheduler-live.tmp';temporary.write_text(json.dumps(state,indent=2)+'\n');temporary.replace(out/'scheduler-live.json')
                 persist('executing')
                 result=original_step(action)
@@ -464,7 +485,23 @@ try:
             facility.step=dispatch
             try:
                 if args.facility_api_port is None:
-                    run_reference(facility)
+                    diagnostic_policy=args.measurement_diagnostic
+                    if args.diagnostic_model_endpoint:
+                        from labenv.mobile_visual_diagnostic import VisualDiagnosticController
+                        def diagnostic_camera():
+                            import io
+                            from PIL import Image
+                            center=np.array(stations[network['transfer']['destination']]['sample_position_m'])
+                            set_camera_view(eye=center+np.array([.13,-.22,.15]),target=center-np.array([0,0,.012]),camera_prim_path='/World/Camera')
+                            camera.set_clipping_range(.001,100.)
+                            for _ in range(60):backend.tick()
+                            raw=camera.get_rgba()
+                            if raw is None or not raw.size:raise RuntimeError('No diagnostic camera observation')
+                            buffer=io.BytesIO();Image.fromarray(raw[:,:,:3].astype(np.uint8)).save(buffer,format='PNG')
+                            return buffer.getvalue()
+                        diagnostic_policy=VisualDiagnosticController(args.diagnostic_model_endpoint,args.diagnostic_model,args.diagnostic_model_revision,out,diagnostic_camera)
+                        report['diagnostic_controller']=dict(model=args.diagnostic_model,revision=args.diagnostic_model_revision,scope='Native visual diagnostic decisions within reference routing')
+                    run_reference(facility,diagnostics=diagnostic_policy)
                 else:
                     from labenv.physical_facility_api import serve_physical_facility
                     report['control_interface']='loopback HTTP /observe /actions /step; no logical-only reset'

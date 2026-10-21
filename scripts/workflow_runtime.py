@@ -67,7 +67,8 @@ class Workflow:
         j=self.jobs[jid]
         if j['state']!='running' or self.clock<j['end']:raise Rejected('job incomplete or already consumed')
         if result.get('sample_id')!=j['sample'] or result.get('job_id')!=jid:raise Rejected('result association mismatch')
-        if result.get('provenance') not in ('synthetic_debug','recorded_data','validated_surrogate','simulated_sensor'):raise Rejected('missing outcome provenance')
+        if result.get('provenance') not in ('synthetic_debug','recorded_data','validated_surrogate','simulated_sensor','simulated_repeat'):raise Rejected('missing outcome provenance')
+        if result['provenance']=='simulated_repeat' and (not isinstance(result.get('preparation_id'),str) or not result['preparation_id'] or not isinstance(result.get('model'),dict) or not result['model'].get('name') or not result.get('limitation')):raise Rejected('simulated repeat requires preparation identity, model and limitations')
         if self.mode!='contract_test' and result['provenance']=='synthetic_debug':raise Rejected('debug outcome forbidden in physical episode')
         try: snapshot=json.loads(json.dumps(result,allow_nan=False))
         except (ValueError,TypeError) as exc:raise Rejected('result must be finite JSON data') from exc

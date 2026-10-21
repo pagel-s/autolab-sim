@@ -105,7 +105,9 @@ class LabEnvironment:
         raw = next(r for r in w.samples[j['sample']].results if r['job_id']==jid)
         # Only completed measurements are released. Reference parameters, source
         # row, hashes, true state, backend paths and fault labels stay evaluator-only.
-        result = {k: deepcopy(raw[k]) for k in ('job_id', 'provenance', 'mass_kg', 'curve_columns', 'curve', 'author_reported_toughness_J', 'wells', 'formulations', 'lysate', 'units', 'programmed_temperature_C', 'programmed_duration_s', 'limitation', 'displacement_m', 'elastic_strain_energy_J', 'max_axial_strain', 'within_declared_small_strain_domain') if k in raw}
+        result = {k: deepcopy(raw[k]) for k in ('job_id', 'provenance', 'preparation_id', 'mass_kg', 'curve_columns', 'curve', 'author_reported_toughness_J', 'wells', 'formulations', 'lysate', 'units', 'programmed_temperature_C', 'programmed_duration_s', 'limitation', 'displacement_m', 'elastic_strain_energy_J', 'max_axial_strain', 'within_declared_small_strain_domain') if k in raw}
+        if raw.get('provenance')=='simulated_repeat':
+            result['model']={k:deepcopy(raw['model'][k]) for k in ('name','batch_cv','noise_floor_cv') if k in raw['model']}
         if 'formulations' in result:
             result['formulations']=[{k:v for k,v in row.items() if k!='source_csv_line'} for row in result['formulations']]
         if 'wells' in result:

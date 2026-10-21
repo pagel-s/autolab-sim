@@ -16,7 +16,7 @@ OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python \
   --output reports/physical-facility-transfer-UNIQUE
 ```
 
-Do not run concurrently with another Isaac application. The first development
+Use the GPU lease for standalone runs; only the guarded parallel coordinator should launch concurrent Isaac applications. The first development
 qualification is `reports/physical-facility-transfer-001/`; inspect its final
 `qualification.json`, not just its process exit code. Native simulator shutdown
 can conceal a Python error.
@@ -37,11 +37,8 @@ odometry; this is not perception-based docking or general obstacle planning.
 The schema checks coordinates, unique stations, route endpoint and the initial
 reverse-undock segment. Passing those checks does not establish route feasibility.
 
-Original qualification boundary: two stations and one declared transfer. The sequential extension below is now qualified for its declared layout. The
-larger facility scheduler is not yet invoking this backend. Next steps are to
-connect physical handoff evidence to scheduler state, support sequential transfer
-jobs and qualify changed layouts and blocked-route recovery. Parallel complete
-laboratories come after that physical workflow is stable.
+Original qualification boundary: two stations and one declared transfer. The sequential extension below is now qualified for its declared layout. The scheduler and two process-isolated complete laboratories are now qualified
+for the layouts described below; arbitrary layouts still need qualification.
 
 ## Qualified development evidence
 
@@ -241,3 +238,26 @@ python3 scripts/audit_physical_integration.py   --output reports/physical-facili
 This accepts the bounded scheduler/recovery/detour/concurrent/API integration.
 It does not close native GPU world batching, useful Cosmos diagnosis, fresh
 independent biological observations or mobile scientific reweighing experiments.
+
+## Scientific recovery extension (qualification in progress)
+
+Add `--measurement-diagnostic` to a scheduler run to instantiate a separate
+support sharing the specimen load with the balance. The reference controller
+requests `diagnose_measurement`, then `repair_measurement` if the contact sensor
+reports external support. Repair physically slides the support away, invalidates
+old mass and dependent jobs, and requires fresh weighing/assay before archive.
+The original measurements remain in the trace as superseded evidence.
+
+`python3 scripts/qualify_visual_mobile.py --output reports/UNIQUE` owns one GPU
+lease across native Cosmos and Isaac. The model sees actual camera images and
+chooses inspection, repair, acceptance or abstention. Routing remains scripted;
+the physical evaluator independently judges the resulting mass and assay.
+No correct answer is substituted for a model failure.
+
+`flock reports/.lab-gpu-owner.lock env OMNI_KIT_ACCEPT_EULA=yes
+vendor/IsaacLab/.venv/bin/python scripts/qualify_biology_repeats.py --output
+reports/UNIQUE --repeats 2` executes a source plate and fresh prepared-plate
+physical episodes. The new endpoint values come from an explicitly unvalidated
+source-conditioned stochastic surrogate. Rereads remain stable; new preparation
+identities generate new draws. This closes a simulation mechanism, not an
+experimental-validation claim. Final JSON reports are authoritative.

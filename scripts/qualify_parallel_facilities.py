@@ -33,7 +33,7 @@ def main():
     if len(suite)!=2:raise ValueError('Exactly two worlds are currently qualified by this coordinator')
     networks=[]
     for row in suite:
-        if set(row)!={'network','plan_transfers','qualification'} or type(row['plan_transfers']) is not bool:raise ValueError('Invalid world specification')
+        if not {'network','plan_transfers','qualification'}<=set(row) or set(row)-{'network','plan_transfers','qualification','measurement_diagnostic'} or type(row['plan_transfers']) is not bool or type(row.get('measurement_diagnostic',False)) is not bool:raise ValueError('Invalid world specification')
         network=(ROOT/row['network']).resolve()
         if not network.is_relative_to(ROOT):raise ValueError('Network must be repository-owned')
         raw=network.read_bytes();validate_station_network(json.loads(raw));networks.append(raw)
@@ -74,6 +74,9 @@ def main():
                 if not proof_path.is_relative_to(ROOT/'reports'):raise ValueError('Qualification must be repository evidence')
                 proof=json.loads(proof_path.read_text())
                 expected=json.loads(networks[i]);expected=plan_network(expected) if row['plan_transfers'] else expected
+                if row.get('measurement_diagnostic'):
+                    from scripts.audit_mobile_diagnostic import audit
+                    if audit(proof)['status']!='passed':raise RuntimeError('Diagnostic workflow needs standalone physical qualification')
                 if audit_handoffs(proof)['status']!='passed' or proof.get('station_network')!=expected:raise RuntimeError('Each layout needs matching successful standalone physical evidence')
             memory=gpu_memory();report['preflight_memory']=memory
             # Measured single-process residency is ~2.3 GiB. Reserve 4 GiB per
@@ -85,6 +88,7 @@ def main():
                 directory=out/f'world-{i}';log=(out/f'world-{i}.log').open('w');logs.append(log)
                 command=[str(ROOT/'vendor/IsaacLab/.venv/bin/python'),str(ROOT/'scripts/qualify_mobile_base.py'),'--arm','--dock','--pickup','--scientific-process','--facility-scheduler','--config',str(inputs/'mobile-config.json'),'--station-network',str(inputs/f'world-{i}.json'),'--output',str(directory)]
                 if row['plan_transfers']:command.append('--plan-transfers')
+                if row.get('measurement_diagnostic'):command.append('--measurement-diagnostic')
                 proc=subprocess.Popen(command,cwd=ROOT,env={**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'},stdout=log,stderr=subprocess.STDOUT,start_new_session=True,pass_fds=(lease.fileno(),))
                 children.append(proc);report['worlds'].append(dict(id=i,pid=proc.pid,output=str(directory.relative_to(ROOT)),started_offset_s=time.monotonic()-started,command=command,network_sha256=hashlib.sha256(networks[i]).hexdigest()))
             while any(p.poll() is None for p in children):
@@ -105,6 +109,10 @@ def main():
                 row.setdefault('finished_offset_s',elapsed);row.setdefault('exit_code',proc.returncode)
                 directory=ROOT/row['output'];result=json.loads((directory/'qualification.json').read_text())
                 audit=audit_handoffs(result)
+                if suite[row['id']].get('measurement_diagnostic'):
+                    from scripts.audit_mobile_diagnostic import audit as audit_diagnostic
+                    diagnostic=audit_diagnostic(result)
+                    if diagnostic['status']!='passed':audit['status']='failed';audit['failures']+=diagnostic['failures']
                 if hashlib.sha256((directory/'source.py').read_bytes()).hexdigest()!=result.get('source_sha256'):
                     audit['status']='failed';audit['failures'].append('Executed source snapshot hash mismatch')
                 (directory/'handoff-audit.json').write_text(json.dumps(audit,indent=2)+'\n')

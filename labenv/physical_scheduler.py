@@ -72,6 +72,12 @@ class PhysicalProviders:
     capture_on_complete=True
     def __init__(self,backend,science,measurement_station):
         self.backend=backend;self.science=science;self.station=measurement_station
+    def diagnostic(self,sample,repair=False):
+        if self.backend.sample_station!=self.station or self.backend.held:raise RuntimeError('Instrument is not physically loaded')
+        action=dict(action='withdraw_support' if repair else 'inspect_support')
+        response=self.science.execute(action)
+        self.science.events.append(dict(command=action,feedback=response))
+        return response
     def result(self,provider,sample,job):
         if self.backend.sample_station!=self.station or self.backend.held:raise RuntimeError('Instrument is not physically loaded')
         action={'physical_contact_mass':dict(action='weigh'),'physical_elastic_assay':dict(action='elastic_test',force_N=-10.)}.get(provider)

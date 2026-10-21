@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from labenv.facility import Facility, load_facility
 
 
-def run_reference(env, recover=True, bindings=None):
+def run_reference(env, recover=True, bindings=None, diagnostics=False):
     def act(action, **kwargs):
         obs, feedback = env.step(dict(action=action, **kwargs))
         if not feedback['accepted']:
@@ -54,6 +54,16 @@ def run_reference(env, recover=True, bindings=None):
         unread = next((j for j, v in obs['jobs'].items() if v['state'] == 'complete' and not v['read']), None)
         if unread is not None:
             act('read', job=unread)
+            job = obs['jobs'][unread]
+            if diagnostics and job['step']=='elastic' and not job.get('superseded'):
+                sid=job['sample']
+                if callable(diagnostics):
+                    diagnostics(env,sid)
+                else:
+                    _, feedback=act('diagnose_measurement',sample=sid)
+                    if feedback['inspection']['support_contact_N']>.001:
+                        if not recover:raise RuntimeError('Measurement support detected; recovery disabled')
+                        act('repair_measurement',sample=sid)
             continue
         progressed = False
         for sid, sample in obs['samples'].items():

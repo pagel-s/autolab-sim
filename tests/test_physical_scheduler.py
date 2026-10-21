@@ -55,3 +55,30 @@ class PhysicalSchedulerTests(unittest.TestCase):
     def test_physical_configuration_cannot_silently_use_replay_provider(self):
         with self.assertRaisesRegex(ValueError,'completion-time'):
             Facility(scheduler_config(self.network))
+
+class DiagnosticSchedulerTests(unittest.TestCase):
+    setUp = PhysicalSchedulerTests.setUp
+    def test_diagnostic_invalidates_jobs_and_reacquires_before_archive(self):
+        calls=[]
+        class DiagnosticScience:
+            events=[]
+            supported=True
+            def execute(self,a):
+                calls.append(a['action'])
+                if a['action']=='inspect_support':return dict(outcome='accepted',inspection=dict(support_contact_N=.03 if self.supported else 0.))
+                if a['action']=='withdraw_support':self.supported=False;return dict(outcome='accepted')
+                return dict(outcome='accepted',measurement=dict(mass_kg=.004 if self.supported else .008))
+        self.env.providers.science=DiagnosticScience()
+        run_reference(self.env,diagnostics=True)
+        self.assertTrue(self.env.success)
+        self.assertEqual(calls.count('weigh'),2)
+        self.assertEqual(calls.count('elastic_test'),2)
+        self.assertEqual(calls.count('withdraw_support'),1)
+        self.assertEqual(sum(j.get('superseded',False) for j in self.env.jobs.values()),2)
+        self.assertFalse(self.env.samples['specimen']['state']['support_contact_detected'])
+    def test_repair_before_inspection_rejected_without_physical_action(self):
+        self.env.step(dict(action='navigate',station='preparation'))
+        self.env.step(dict(action='dock',station='preparation',refine=False))
+        feedback=self.env.step(dict(action='repair_measurement',sample='specimen'))[1]
+        self.assertFalse(feedback['accepted'])
+        self.assertIsNone(self.env.terminal_error)

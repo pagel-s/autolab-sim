@@ -278,6 +278,7 @@ class Facility:
         'read_page': {'handle', 'field', 'offset', 'limit'},
         'archive': {'sample', 'step'},
         'retry_release': {'sample'},
+        'diagnose_measurement': {'sample'}, 'repair_measurement': {'sample'},
         'stow': set(), 'unstow': set(), 'access': {'station', 'mode'},
     }
 
@@ -495,6 +496,32 @@ class Facility:
             self.samples[self.held].update(station=station, slot=a['slot'])
             self.held = None
             self._advance(4.)
+        elif kind in ('diagnose_measurement', 'repair_measurement'):
+            self._require(callable(getattr(self.providers, 'diagnostic', None)), 'measurement diagnostics unavailable')
+            self._require(sample['station'] == self.docked and self.docked is not None, 'dock at sample first')
+            self._require(self.held is None and not sample['handling_lock'], 'sample must be released and unlocked')
+            self._require(not any(j['sample'] == sid and j['state'] == 'running' for j in self.jobs.values()), 'sample processing')
+            repair = kind == 'repair_measurement'
+            if repair:
+                self._require(sample['state'].get('support_contact_detected') is True, 'positive support inspection required')
+            response = self.providers.diagnostic(sample, repair=repair)
+            self._require(response.get('outcome') == 'accepted', 'diagnostic rejected')
+            if repair:
+                invalid = {s['id'] for s in self.steps.values() if s.get('provider') == 'physical_contact_mass'}
+                while True:
+                    more = {s['id'] for s in self.steps.values() if set(s['requires']) & invalid}
+                    if more <= invalid:break
+                    invalid |= more
+                sample['completed'] = [s for s in sample['completed'] if s not in invalid]
+                for job in self.jobs.values():
+                    if job['sample'] == sid and job['step'] in invalid:job['superseded'] = True
+                sample['state'].pop('support_contact_detected', None)
+                sample['state']['measurement_revision'] = sample['state'].get('measurement_revision', 0)+1
+            else:
+                value = response.get('inspection', {}).get('support_contact_N')
+                self._require(number(value), 'invalid support observation')
+                sample['state']['support_contact_detected'] = value > .001
+            return response
         elif kind == 'retry_release':
             self._require(sample['station'] == self.docked and self.docked is not None, 'dock at sample first')
             self._require('detach' in self.c['catalog'][stations[self.docked]['device']]['capabilities'], 'release station required')

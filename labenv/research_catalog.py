@@ -61,6 +61,8 @@ def facility_catalog(root=ROOT):
             final_sample_station=report.get('final_sample_station') if report else None,
             scheduler_success=report.get('facility_scheduler',{}).get('success') if report else None,
             handoffs=report.get('station_handoffs',[]) if report else [],
+            science=report.get('scientific_process') if report else None,
+            diagnostic_audit=read('diagnostic-audit.json'),visual_diagnostics=read('visual-diagnostic-trace.json'),
             route_planning=network.get('route_planning',[]),
             replay_available=bool(report and (base/'execution.mp4').exists())))
     runs.sort(key=lambda r:(root/r['id']/'station-network.json').stat().st_mtime)
