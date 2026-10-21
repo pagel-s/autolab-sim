@@ -1,3 +1,18 @@
+## Verified outcome update — 2026-10-21
+
+Four of five stretch integration gates passed: mobile consequential reweighing,
+parallel diagnostic isolation, independent public-API controllers, and fresh
+physical biology preparations with explicitly simulated endpoint observations.
+Native visual recovery **did not pass**. Attempt 001 accepted a biased mass;
+attempt 002 selected inspection then repair but failed a strict response parser;
+attempt 003 with repaired parser accepted the biased mass. Failed attempts are
+retained. No successful Cosmos recovery or general visual competence is claimed.
+
+The expanded readiness audit therefore has an open stretch gate. The earlier
+29/29 milestone is historical, not current all-stretch completion. Native GPU
+batching, broader room/perception generality and validated biology process models
+also remain beyond these bounded qualifications.
+
 # Full research expansion — execution tracker
 
 Updated 2026-10-21. User authorized all remaining work, including the larger

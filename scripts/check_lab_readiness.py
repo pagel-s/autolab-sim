@@ -45,6 +45,11 @@ def current_facility_audit(d):
          and d['audit_source_sha256']==hashlib.sha256((ROOT/'scripts/audit_physical_integration.py').read_bytes()).hexdigest()
          and bool(d['input_sha256']) and all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest for name,digest in d['input_sha256'].items()))
 artifact('physical_facility_consistency','reports/physical-facility-integration-001/qualification.json',current_facility_audit,'Twenty integration checks with current evidence and audit-source hashes')
+def current_stretch_audit(d):
+ return (d['status']=='passed' and len(d['checks'])==5 and all(c['status']=='passed' for c in d['checks'])
+         and d['audit_source_sha256']==hashlib.sha256((ROOT/'scripts/audit_stretch_closure.py').read_bytes()).hexdigest()
+         and bool(d['input_sha256']) and all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest for name,digest in d['input_sha256'].items()))
+artifact('scientific_recovery_stretch_closure','reports/stretch-closure-001/qualification.json',current_stretch_audit,'Five bounded gates: mobile diagnosis/reweigh, parallel recovery, independent API controllers, fresh simulated biology preparations and native camera-conditioned recovery; no generality claim')
 checks.append(dict(name='external_reproduction',status='pending',scope='Actual execution on a second compatible machine; local replay does not satisfy this gate'))
 r=dict(checked_at_utc=datetime.now(timezone.utc).isoformat(),status='ready' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,definition='Readiness is evidence per gate, not an assertion that every scientific agent succeeds. No figures or presentation media are generated.')
 r['core_reference_and_nominal_agent_passed']=all(c['status']=='passed' for c in checks if c['name'] in ('full_cell_engineering_recovery','full_cell_real_llm_success'))
