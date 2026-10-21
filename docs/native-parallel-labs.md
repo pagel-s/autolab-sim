@@ -158,3 +158,32 @@ results use replaceable linear or reduced nonlinear axial providers, not fractur
 or empirical validation. Successful independent model controllers, a reusable native
 Gym/Arena task interface, broader layouts and scale/throughput qualification remain
 additional development gates.
+
+## Eight complete live-controlled laboratories
+
+[Scale qualification 003](../reports/native-live-control-scale-003/control-audit.json)
+passed **97 independent checks**: eight complete preparation → measurement → archive
+workflows, eight scientifically valid accepted results, zero monitored
+robot/workstation contacts and the bounded world-0 reset probe. The controllers
+are separate public-only references, not eight successful LLMs.
+
+World 3 reproduced the preceding run's unstable weighing: a 3.35% force-window
+span exceeded the unchanged 2% limit. This time the instrument returned refusal
+to its controller. Inspection, physical support withdrawal and a fresh 8.000 g
+acquisition followed. The refused attempt produced no current mass; the simulator
+inserted no recovery command. Other labs advanced and every archive handoff
+completed. The unsuccessful scale run remains in `native-live-control-scale-002`.
+
+```bash
+python3 scripts/run_native_controlled.py --num-envs 8 --stage workflow --cameras \
+  --physical-cases configs/experiments/native-eight-fixtures.json \
+  --output reports/native-live-control-eight-my-run
+python3 scripts/audit_native_controlled.py reports/native-live-control-eight-my-run
+```
+
+This live-feedback profile is CLI-launched; the browser's raw reference presets
+are separate configurations. New layouts or larger batches still need qualification.
+The recorded workflow took 1115.7 seconds after startup/initial settling, including
+camera and evidence IO. Eight bounded GPU samples observed at most 6143 MiB total
+device use, including other GPU users. These are execution observations, not a
+controlled speed comparison, per-process memory claim or whole-run peak.

@@ -47,7 +47,9 @@ def audit(report):
         if masses and assays and len(accepted)==1:
             mass=masses[-1];assay=assays[-1];accept=accepted[0]
             withdrawals=[e['step'] for e in events if e.get('action')=='withdraw']
-            lineage=mass['step']<accept['step'] and assay['step']<accept['step'] and mass['revision']==len(withdrawals)
+            weighing_requests=[e['step'] for e in events if e.get('action')=='weigh']
+            lineage=(bool(weighing_requests) and max(weighing_requests)<mass['step']<accept['step']
+                     and assay['step']<accept['step'] and mass['revision']==len(withdrawals))
             if withdrawals:lineage=lineage and mass['step']>max(withdrawals) and assay['step']>max(withdrawals)
             result=assay.get('result',{});energy=result.get('elastic_strain_energy_J')
             domain=result.get('within_declared_domain',result.get('within_declared_small_strain_domain')) is True

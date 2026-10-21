@@ -124,4 +124,8 @@ Live balance acquisition now reports an unsuccessful stability window to the
 requesting controller without choosing a recovery command or weakening acceptance
 thresholds. A new weighing request clears the previous current mass. Other
 operational precondition errors can still terminate a worker; general multi-agent
-failure isolation is not qualified. Eight-world validation is in progress.
+failure isolation is not qualified. The eight-world reference profile passed
+complete physical workflows and a 97-check independent audit, including a real
+refused acquisition followed by explicit diagnosis, withdrawal and fresh weighing.
+The public action description states that replacement rule, and independent
+scoring rejects reuse of an older mass after a newer refused acquisition.

@@ -1,6 +1,6 @@
 # Autonomous scientific laboratory — overall goal and progress
 
-Updated: 21 October 2026. **Overall status: implemented in bounded scenarios; broader goals remain open.**
+Updated: 22 October 2026. **Overall status: implemented in bounded scenarios; broader goals remain open.**
 
 This is the authoritative, collaborator-facing project tracker. It covers the
 hackathon project: environment development, scientific workflows, infrastructure,
@@ -62,9 +62,9 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 |---|---|---|
 | **Configurable biology/materials labs** | Workflow dependencies, device capabilities, sample tracking, layouts and measurement-provider contracts work; physical three-station scheduler connected | Qualify additional configurations physically; preserve extensibility to new sourced workflows and device providers; arbitrary layouts are not automatically supported |
 | **Mobile laboratory execution** | Preparation → measurement → archive works with actual grasping, secured transport, docking, handoffs and contact checks | Broader room layouts, perception-based docking and more general manipulation; current control uses exact state and IK |
-| **Physical recovery** | Failed-dock wheel correction, a physical detour around a declared obstacle and mobile measurement support withdrawal qualified | Detect unexpected obstacles and replan online; qualify broader recovery cases without resetting sample custody |
+| **Physical recovery** | Failed-dock correction, declared-obstacle detour and mobile support withdrawal qualified. An actual unstable acquisition now returns public refusal, followed by physical inspection/withdrawal and a fresh valid mass | Unexpected-obstacle detection and online replanning; broader custody-preserving recovery and per-world isolation of other command failures |
 | **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases; independent transfer audit passed 52 checks | Agent-authored initial proposal/rehearsal choice, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
-| **Parallel laboratories** | Four complete native labs passed with separate public feedback controllers and different support cases; independent 53-check audit passed. Nonlinear reference and bounded reset isolation also qualified | Scale beyond four complete worlds; successful independent model orchestration, asynchronous episode resets/Gym integration and controlled resource/throughput measurements |
+| **Parallel laboratories** | Eight complete native labs passed with separate public feedback controllers, physical refusal/recovery and a 97-check independent audit; reset isolation passed. Separately, four complete nonlinear reference labs passed | Scale beyond eight; successful independent model orchestration, asynchronous episode resets/Gym integration and controlled resource/throughput comparisons |
 | **GPU scientific simulation** | Warp axial elasticity connected to physically loaded jobs. Nonlinear neo-Hookean provider passed 43 CPU and 43 GPU numerical checks, then four contact-loaded native fixtures and a complete four-world robot-delivered workflow with independent audits | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the new provider is a reduced homogeneous constitutive solve |
 | **Cosmos** | Native per-world three-camera inputs and live Cosmos commands now verified against actual model-service hashes. Paired native instrument cases completed, but only one of two conclusions was valid | Useful visual diagnosis and full-workflow recovery remain unqualified; authentic camera input and operational completion did not ensure scientific validity |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
@@ -99,9 +99,13 @@ successful executable revision, not uniformly correct verbal reasoning. The
 initial proposal and compulsory rehearsal were supplied by the harness; autonomous
 initial planning/rehearsal choice and a comparative benefit remain open.
 
-Separately, [four independent feedback controllers](../reports/native-live-control-workflow-001/control-audit.json)
-passed a **53-check audit** in one native GPU scene. The clear case skipped
-intervention while the three supported cases withdrew support and reweighed.
+Separately, [eight independent feedback controllers](../reports/native-live-control-scale-003/control-audit.json)
+passed a **97-check audit** in one native GPU scene. Two clear cases skipped
+intervention while the six supported cases withdrew support and reweighed.
+One initial reading was physically unstable and refused; the controller inspected,
+withdrew support and obtained 8.000 g before accepting its result. All eight
+completed archive handoffs, zero monitored workstation contacts and the bounded
+reset-isolation probe. The previous eight-world failure is retained separately.
 These are public-only reference controllers, not four successful LLM agents.
 The nonlinear four-world reference workflow remains separately qualified.
 
@@ -126,12 +130,12 @@ The nonlinear four-world reference workflow remains separately qualified.
   No advantage over extra reasoning is established. Four authored cases per
   condition are insufficient for a general performance claim.
 
-The expanded regression [passed 298 tests](../reports/native-labs-software-012/qualification.json), including live control channels, model acquisition, public-evidence exclusion, process ownership, coordinator finalization and recorded-trajectory integrity checks. Software tests,
+The expanded regression [passed 299 tests](../reports/native-labs-software-013/qualification.json), including live control channels, model acquisition, public-evidence exclusion, process ownership, coordinator finalization and recorded-trajectory integrity checks. Software tests,
 physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
 
-## Latest accepted development — 21 October 2026
+## Accepted nonlinear and infrastructure work — 21 October 2026
 
 [Complete native nonlinear run](../reports/native-labs-operator-377890044d0f/qualification.json)
 passed **four of four scientifically valid full mobile workflows** in one GPU scene.
@@ -258,7 +262,13 @@ instead of aborting all laboratories. It clears the current mass on a new weighi
 attempt and inserts no recovery action. The reference controller can explicitly
 inspect the fixture and remeasure; real models still choose their own operations.
 All stability thresholds remain unchanged. Eight-world qualification of this path
-is running in `reports/native-live-control-scale-003`. Other command/precondition
+passed in `reports/native-live-control-scale-003`: eight full workflows, eight valid
+conclusions, zero monitored workstation contact and a 97-check independent audit.
+World 3 reproduced the exact refusal at physics step 28,232, then inspected,
+withdrew support and acquired 8.000 g at step 29,384. All archive handoffs and the
+reset-isolation probe passed. Eight bounded resource samples observed a maximum
+6,143 MiB total device use; this is not a whole-run peak or a speed benchmark.
+Other command/precondition
 errors can still abort the worker; general failure isolation remains open.
 
 The browser can now launch the qualified six-test materials scientist preset.
@@ -301,7 +311,7 @@ their completion must not displace the most consequential demonstrations.
    that decision loop to physical execution and rehearsal. The first reference
    acquisition tool and bounded LLM-selected fixed-cell campaign are qualified;
    native mobile execution, controls and rehearsal-conditioned selection remain open.
-3. **Scale complete laboratories:** extend the qualified four-world scene to
+3. **Scale complete laboratories:** extend the qualified eight-world scene to
    larger batches and broader heterogeneous cases, with independent controllers,
    actual contact custody, independent jobs/reset, measured resources and an
    evidence-bearing live wall. Not merely many rendered rooms or arm trajectories.

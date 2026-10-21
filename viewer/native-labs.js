@@ -6,12 +6,12 @@ function nativeCard(id){
  img.alt='Actual native simulator camera, world '+id;img.decoding='async';
  const metrics=nativeText('div','','stats'),values=[];
  for(const label of ['Mass','Science','Workstation contact']){const m=nativeText('div',label,'stat'),v=nativeText('b','Not assessed');m.append(v);metrics.append(m);values.push(v);}
- const lineage=nativeText('p','','caption'),consequence=nativeText('p','','caption'),agent=nativeText('p','','caption'),milestones=nativeText('div','','milestones'),chips=[];
+ const lineage=nativeText('p','','caption'),acquisition=nativeText('p','','caption'),consequence=nativeText('p','','caption'),agent=nativeText('p','','caption'),milestones=nativeText('div','','milestones'),chips=[];
  const visual=document.createElement('details'),visualGrid=nativeText('div','','camera-inputs');visual.append(nativeText('summary','Recorded agent camera inputs'),visualGrid);visual.hidden=true;
  for(let i=0;i<5;i++){const chip=nativeText('span','','milestone');chips.push(chip);milestones.append(chip);}
  const details=document.createElement('details'),trace=nativeText('pre','');details.append(nativeText('summary','Command, trajectory and measurement evidence'),trace);
- card.append(nativeText('div','WORLD '+id,'label'),phase,img,caption,metrics,lineage,consequence,agent,visual,milestones,details);
- $('nativeWorlds').append(card);return {phase,img,caption,values,lineage,consequence,agent,visual,visualGrid,chips,trace};
+ card.append(nativeText('div','WORLD '+id,'label'),phase,img,caption,metrics,lineage,acquisition,consequence,agent,visual,milestones,details);
+ $('nativeWorlds').append(card);return {phase,img,caption,values,lineage,acquisition,consequence,agent,visual,visualGrid,chips,trace};
 }
 async function pollNativeLabs(){
  if(document.getElementById('nativeLabs').classList.contains('hidden')||nativeBusy)return;
@@ -35,7 +35,8 @@ async function pollNativeLabs(){
   $('nativeStatus').textContent=(run.finalized?'Recorded · '+run.status:'Unfinalized · a progress file does not prove the process is running')+
    ' · independent audit '+(run.independent_audit?.bound_to_qualification?run.independent_audit.status:'not verified')+
    (run.campaign_audit?.bound_to_inputs?' · campaign audit '+run.campaign_audit.status+' ('+run.campaign_audit.checks+' checks)':'');
-  $('nativeSummary').textContent=`${run.num_envs??'?'} worlds · GPU dynamics ${run.gpu_dynamics_enabled===true?'enabled':run.gpu_dynamics_enabled===false?'disabled':'not recorded'} · ${run.progress?.steps??run.steps??'?'} physics steps · ${run.scientific_plan||run.execution_mode==='public_scientific_control'?'custom experiment operations '+(run.operations_completed?'completed':'not completed / not assessed'):'complete workflow qualification '+(run.workflow_qualified?'passed':'not passed / not assessed')}`;
+  const displaySteps=run.finalized?run.steps:(run.progress?.steps??run.steps);
+  $('nativeSummary').textContent=`${run.num_envs??'?'} worlds · GPU dynamics ${run.gpu_dynamics_enabled===true?'enabled':run.gpu_dynamics_enabled===false?'disabled':'not recorded'} · ${displaySteps??'?'} physics steps · ${run.scientific_plan||run.execution_mode==='public_scientific_control'?'custom experiment operations '+(run.operations_completed?'completed':'not completed / not assessed'):'complete workflow qualification '+(run.workflow_qualified?'passed':'not passed / not assessed')}`;
   $('nativeControl').textContent=run.control||'Controller not initialized';
   $('nativeDecision').hidden=!run.model_rationale;
   $('nativeDecision').textContent=run.model_rationale?'Model decision · '+run.model_decision_stage+' · rehearsal '+(run.rehearsal_requested?'requested':'not requested')+': '+run.model_rationale+
@@ -54,6 +55,11 @@ async function pollNativeLabs(){
    card.values.forEach((v,i)=>v.textContent=metricValues[i]);
    card.lineage.hidden=masses.length<2;
    if(masses.length>1){const withdrawn=events.some(e=>e.action==='withdraw')&&masses.at(-1).revision>masses[0].revision;card.lineage.textContent='Initial '+(masses[0].mass_kg*1000).toFixed(3)+' g → '+(withdrawn?'fresh ':'repeat ')+(mass*1000).toFixed(3)+' g'+(withdrawn?' after physical support withdrawal.':'.');}
+   const refusals=events.filter(e=>e.outcome==='measurement_quality_failed'),refusal=refusals.at(-1),quality=refusal?.quality||{};
+   card.acquisition.hidden=!refusal;
+   if(refusal){const span=quality.force_span_fraction,limit=quality.max_force_span_fraction;
+    card.acquisition.textContent='Instrument refused a weighing operation'+(Number.isFinite(span)&&Number.isFinite(limit)&&span>limit?': force-window span '+(span*100).toFixed(2)+'% exceeded '+(limit*100).toFixed(2)+'% limit.': ' under the recorded acquisition checks.')+
+     (masses.some(m=>m.step>refusal.step)?' A later stable reading was acquired.':' No later stable reading recorded.');}
    const initial=masses[0]?.mass_kg,corrected=masses.length>1&&masses.at(-1).revision>masses[0].revision;
    card.consequence.hidden=!(corrected&&initial>0&&mass/initial>1.001);
    if(!card.consequence.hidden)card.consequence.textContent='Scientific consequence: for the same assay energy, using the initial mass would inflate J/kg by '+((mass/initial-1)*100).toFixed(1)+'%. Calculated from the two recorded readings.';
@@ -73,7 +79,7 @@ async function pollNativeLabs(){
    for(const [label,done] of [['Grasp',events.some(e=>e.outcome==='bilateral_grasp')],['Measurement deposit',events.some(e=>e.outcome==='verified_deposit'&&e.station==='measurement')],['Fresh reweigh',masses.some(e=>e.label==='fresh')],['Assay',events.some(e=>e.outcome==='assay')],['Archive',events.some(e=>e.outcome==='verified_deposit'&&e.station==='archive')]]){
     const chip=card.chips[chipIndex++];chip.textContent=(done?'✓ ':run.finalized?'— ':'○ ')+label+(!done&&run.finalized?' (not performed)':'');chip.className='milestone'+(done?' done':'');
    }
-   card.trace.textContent=json({progress:p,controller_commands:run.requested_scientific_plans?.[world.id],model:world.agent,last_events:events.slice(-12),science:world.scientific_evaluation});
+   card.trace.textContent=json({progress:p,controller_commands:run.requested_scientific_plans?.[world.id],model:world.agent,measurement_refusals:refusals,last_events:events.slice(-12),science:world.scientific_evaluation});
   }
   $('nativeAudit').textContent=json({error:run.error,independent_audit:run.independent_audit,campaign_audit:run.campaign_audit,operations_completed:run.operations_completed,scientific_plan:run.scientific_plan,proposal_origin:run.proposal_origin,contact_monitoring:run.contact_monitoring,reset_isolation:run.reset_isolation,environment_steps_per_second:run.environment_steps_per_second});
  }catch(e){$('nativeStatus').textContent=e.message;}finally{nativeBusy=false;}

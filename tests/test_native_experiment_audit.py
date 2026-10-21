@@ -23,6 +23,17 @@ class ExperimentAuditTests(unittest.TestCase):
         self.assertEqual(a['scientific_valid_worlds'],0)
     def test_valid_plan_does_not_need_a_prescribed_recovery(self):
         self.assertEqual(audit(self.evidence())['status'],'passed')
+    def test_refused_new_acquisition_cannot_be_scored_using_an_older_valid_mass(self):
+        report=self.evidence();events=report['worlds'][0]['events']
+        for e in events:
+            if e['step']>=5:e['step']+=5
+        repeat=dict(action='weigh');report['scientific_plan']['commands'].insert(2,repeat)
+        events[-3:-3]=[dict(action='weigh',step=6,command=dict(requested_action=repeat)),
+            dict(outcome='measurement_quality_failed',step=8,quality=dict(force_span_fraction=.033,max_force_span_fraction=.02))]
+        assessed=audit(report)
+        self.assertEqual(assessed['status'],'failed')
+        lineage=next(c for c in assessed['checks'] if c['name']=='world_0_fresh_measurement_lineage')
+        self.assertFalse(lineage['passed'])
     def test_unfinished_operations_are_unscored_not_invalid_accepted_conclusions(self):
         report=self.evidence(.003);world=report['worlds'][0]
         world['events']=world['events'][:5];world.pop('scientific_evaluation');world['operations_completed']=False

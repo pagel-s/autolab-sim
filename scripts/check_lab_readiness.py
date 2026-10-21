@@ -83,6 +83,14 @@ control_sources['audit_native_controlled.py']=ROOT/'scripts/audit_native_control
 artifact('native_independent_live_control','reports/native-live-control-workflow-001/control-audit.json',lambda d:bound_audit(d,ROOT/'reports/native-live-control-workflow-001','control-auditor',control_sources)
          and d.get('scientific_valid_worlds')==4,
          'Four separate public-only feedback controllers, one native full mobile lab per world; reference controllers, not LLMs or Gym/Arena integration')
+def eight_complete_labs(d):
+ folder=ROOT/'reports/native-live-control-scale-003'
+ physical=json.loads((folder/'physical/qualification.json').read_text())
+ return (bound_audit(d,folder,'control-auditor',control_sources) and d.get('scientific_valid_worlds')==8
+         and physical.get('num_envs')==8 and physical.get('requested_stage')=='workflow' and physical.get('operations_completed') is True
+         and any(e.get('outcome')=='measurement_quality_failed' for w in physical.get('worlds',[]) for e in w.get('events',[])))
+artifact('eight_native_complete_labs_and_refused_acquisition','reports/native-live-control-scale-003/control-audit.json',eight_complete_labs,
+         'Eight complete native GPU mobile labs with separate public reference controllers, actual refused acquisition/physical diagnostic recovery, eight valid conclusions, zero monitored workstation contact and a bounded reset probe. Not eight LLM agents, asynchronous episode resets or a controlled speed comparison.')
 artifact('native_live_camera_input_provenance','reports/native-live-visual-fixtures-003/control-audit.json',lambda d:bound_audit(d,ROOT/'reports/native-live-visual-fixtures-003','control-auditor',control_sources,statuses=('passed','invalid_science'))
          and d.get('controller')=='cosmos' and d.get('operation_integrity_passed') is True,
          'Actual native checkpoint, per-world image revisions/physics steps, PNG bytes and returned actions match the owned model service. This gate does not claim useful visual recovery or scientific success.')

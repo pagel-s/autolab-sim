@@ -1,6 +1,6 @@
 # Experiment runbook
 
-Updated 21 October 2026. Run commands from the repository root. This machine has
+Updated 22 October 2026. Run commands from the repository root. This machine has
 prepared, pinned runtimes and local model weights. Run **one GPU experiment at a
 time**; the observer/operator can stay open. Second-machine reproduction
 is deferred and portability is not yet qualified.
@@ -12,7 +12,7 @@ the new one-command physical rehearsal → real-model revision → separate mobi
 lab execution path. Its runtime status is maintained in
 [the overall tracker](expansion-status.md); implementation is not a successful
 agent result by itself. The [native lab guide](native-parallel-labs.md) covers
-four-world reference qualification and the observer on port 8788. Do not launch
+reference and live-feedback qualification and the observer on port 8788. Do not launch
 another simulator outside the shared GPU lock while a campaign owns it.
 
 The [adaptive materials guide](adaptive-materials.md) covers sourced finite-library
@@ -43,7 +43,7 @@ python3 scripts/audit_native_campaign.py reports/native-rehearsal-005
 
 [Live agent and camera guide](live-native-agents.md) documents independent model
 contexts, verified image inputs, retained failed attempts and optional external
-text endpoints. Public-only reference controllers passed all four complete native
+text endpoints. Public-only reference controllers passed all eight complete native
 mobile worlds; the live 4B and Cosmos diagnostic actors did not pass science.
 
 The observer's **Materials scientist** tab shows budgeted campaign decisions and

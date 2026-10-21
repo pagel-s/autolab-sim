@@ -25,7 +25,7 @@ def command_menu(world,revision):
 def public_messages(observation,menu,history):
     apparatus=dict(goal='Obtain a scientifically trustworthy elastic strain energy per unit specimen mass (J/kg), then archive the specimen.',
         apparatus='The robot has delivered a released specimen to a force-based balance. The pan measures only load carried by that pan. A separate movable fixture support has its own force sensor. The true mass and evaluation outcome are not available.',
-        actions=dict(weigh='Acquire balance load as mass after a stable released acquisition window. Stability does not establish unbiased loading.',
+        actions=dict(weigh='Start a new balance acquisition, replacing the previous current mass. A refused attempt leaves no current mass. Acquire load as mass only after a stable released window. Stability does not establish unbiased loading.',
             inspect_support='Read the separate fixture support force in newtons; this does not itself change the specimen or the measurement.',
             withdraw_support='Lower the separate fixture support. This invalidates every earlier mass and assay observation.',
             elastic_test='Acquire a fresh numerical axial assay at the selected negative force, with the specimen physically loaded and released.',

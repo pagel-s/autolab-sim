@@ -46,7 +46,7 @@ def planning_messages(rehearsal=None,previous=None):
         apparatus='A mobile robot deposits a specimen on a force-based balance at the measurement station. The balance measures only load carried by its own pan. A separate movable fixture support is not part of the balance; its sensor reports the load it carries in newtons. The robot later archives the specimen. Physical handling is provided by bounded odometry/IK skills.',
         measurement_roles='A constitutive-model domain flag assesses only the numerical assay, not balance accuracy or experimental validity. Stable repeated readings alone do not establish unbiased measurement.',
         commands={
-            'weigh':'Acquire a fresh balance reading if the specimen is released and stable.',
+            'weigh':'Start a fresh balance acquisition, replacing any previous current mass. A refused acquisition leaves no current mass. A reading requires the specimen to be released and stable.',
             'inspect_support':'Read the external fixture support force sensor.',
             'withdraw_support':'Lower the external fixture support. This invalidates previous mass and assay observations.',
             'elastic_test':'Run the loaded instrument at a specified negative force_N, using bounded axial elasticity. Magnitude affects energy and model-domain validity.',
