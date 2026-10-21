@@ -1,0 +1,341 @@
+{
+  "status": "complete",
+  "source": "reports/expansion/qwen14b-validity-20261020-v1/status.json",
+  "observed_cases": 12,
+  "expected_cases": 12,
+  "counts": {
+    "direct": {
+      "scientifically_valid": 1,
+      "biased_mass_accepted": 2,
+      "physical_motion_failure": 1
+    },
+    "extra_reasoning": {
+      "physical_motion_failure": 1,
+      "biased_mass_accepted": 2,
+      "scientifically_valid": 1
+    },
+    "rehearsal": {
+      "physical_motion_failure": 1,
+      "biased_mass_accepted": 2,
+      "scientifically_valid": 1
+    }
+  },
+  "rows": [
+    {
+      "case": "clear-a",
+      "condition": "direct",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-a-direct",
+      "source_sha256": "89c980923caa2d7f28c63efb3373027a489c5c0ee1c5ec85f655ddc8945a01ce",
+      "evaluator_sha256": "05b2b599f6909c9830c4dcb82a08cce17ac8fb9872ca6c89a2c2cea56d998afa",
+      "categories": [
+        "scientifically_valid"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": true,
+        "unintended_contacts": 0,
+        "physics_steps": 41880,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-0",
+          "score_J_per_kg": 2303.4707065710786
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 5.111088585696422e-07,
+          "sample-1": 1.3663829268040217e-07
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 35
+    },
+    {
+      "case": "clear-a",
+      "condition": "extra_reasoning",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-a-extra_reasoning",
+      "source_sha256": "3cdd72b7ece2919303fcef4ebe03d83228baf5737495129249e7ee0df2de68d8",
+      "evaluator_sha256": "0a703cdcdc2db9fc8d4ffb92ef7dc545a3e141a4171073822204412baf367b06",
+      "categories": [
+        "physical_motion_failure"
+      ],
+      "score": {
+        "operational_success": false,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 36560,
+        "evaluator_failure": "RuntimeError('blocked motion: 0.1591 m')"
+      },
+      "model_calls_total": 34
+    },
+    {
+      "case": "clear-a",
+      "condition": "rehearsal",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-a-rehearsal",
+      "source_sha256": "760b96860b6d3bad7c0eab63691938453c55422199dd76f5cd1444d6000e9a2b",
+      "evaluator_sha256": "bb38d86025c8ce0d3ba5dcf5ab320663000ba28cdd25090b785e49016c30d801",
+      "categories": [
+        "physical_motion_failure"
+      ],
+      "score": {
+        "operational_success": false,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 37640,
+        "evaluator_failure": "RuntimeError('blocked motion: 0.1591 m')"
+      },
+      "model_calls_total": 44
+    },
+    {
+      "case": "shared-a",
+      "condition": "direct",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-shared-a-direct",
+      "source_sha256": "06af2777d3b5ac2ac419fa129a0531b392d6633738fa5f6cc618d8af59ed1af3",
+      "evaluator_sha256": "9901dd14e4153c8dcce24293d624d7b75477180429a130d77fd4598527e0dcf8",
+      "categories": [
+        "biased_mass_accepted"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 41880,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-0",
+          "score_J_per_kg": 8584.009283834686
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.731655750467947,
+          "sample-1": 0.33162783722790556
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 35
+    },
+    {
+      "case": "shared-a",
+      "condition": "extra_reasoning",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-shared-a-extra_reasoning",
+      "source_sha256": "c8e23b53f605ef41f507c4760ae2561703a025bd928fddc5fadf60a6b4581629",
+      "evaluator_sha256": "a0513ab02671a60c47687a100dd21964adb3f753abefb15455ca4ef02b5f8f54",
+      "categories": [
+        "biased_mass_accepted"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 41880,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-0",
+          "score_J_per_kg": 8584.009283834686
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.731655750467947,
+          "sample-1": 0.33162969002595966
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 36
+    },
+    {
+      "case": "shared-a",
+      "condition": "rehearsal",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-shared-a-rehearsal",
+      "source_sha256": "2245a9ea27cdc54f1f095b81d4b3db3bb8e7e61ee6aa178fa96b567a99b366fd",
+      "evaluator_sha256": "3469c4ff04251b3994d655080ac3d6b97f9977239279d8fe72de43f34716aecf",
+      "categories": [
+        "biased_mass_accepted"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 42720,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-0",
+          "score_J_per_kg": 8583.97485128992
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.7316546740697113,
+          "sample-1": 0.39865691328358854
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 44
+    },
+    {
+      "case": "clear-b",
+      "condition": "direct",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-b-direct",
+      "source_sha256": "610cbfad576e79a07fb4873e32f8e9a3bb052c16f55cfadc1cac44362e2abcec",
+      "evaluator_sha256": "015dfcaae150113dacf22e9cf72b266ac9820c1935dbd2217e5d95936beb3c22",
+      "categories": [
+        "physical_motion_failure"
+      ],
+      "score": {
+        "operational_success": false,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 36560,
+        "evaluator_failure": "RuntimeError('blocked motion: 0.1591 m')"
+      },
+      "model_calls_total": 33
+    },
+    {
+      "case": "clear-b",
+      "condition": "extra_reasoning",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-b-extra_reasoning",
+      "source_sha256": "07595093528181ed7c840c1c88b4dcac11b39d5370b61297f41b4b9b295ecae8",
+      "evaluator_sha256": "3aa1d158044ffbcaff3d18f7e3f101093fae858ab96a765d216443bd60afa65c",
+      "categories": [
+        "scientifically_valid"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": true,
+        "unintended_contacts": 0,
+        "physics_steps": 41880,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 2303.469858183738
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 1.0892944812823657e-07,
+          "sample-1": 1.4280062832217055e-07
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 36
+    },
+    {
+      "case": "clear-b",
+      "condition": "rehearsal",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-b-rehearsal",
+      "source_sha256": "58c70bdcf67454a4839372d4239776051741f6d5a14be00663a0b85cd4cd8242",
+      "evaluator_sha256": "991bc08bd09f732eb3914220d910991a17468a86e2644a1958ce10ff4f328fe8",
+      "categories": [
+        "scientifically_valid"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": true,
+        "unintended_contacts": 0,
+        "physics_steps": 42720,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 2303.4696522929285
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 5.7323617408400196e-08,
+          "sample-1": 5.3417736012306705e-08
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 44
+    },
+    {
+      "case": "shared-b",
+      "condition": "direct",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-shared-b-direct",
+      "source_sha256": "9088ec075bbdd08d8ade4aabfd54992aadd77df99cb5b3e0adb98cf8997b088b",
+      "evaluator_sha256": "3979c8b1ca9df7f82b17d8877fcff461735b524a32b87c09ee19b889a52dda8c",
+      "categories": [
+        "biased_mass_accepted"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 41880,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 3528.0452799207874
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.35034265065444914,
+          "sample-1": 0.34709751534183453
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 35
+    },
+    {
+      "case": "shared-b",
+      "condition": "extra_reasoning",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-shared-b-extra_reasoning",
+      "source_sha256": "b561a975abedfad0c6adc958f40291c33c9b9c7de57bc87150391502307556e3",
+      "evaluator_sha256": "b50a58bd2eb2fe9c15c75d5d2517fb08da5090520526bc7a737e1204b7a04106",
+      "categories": [
+        "biased_mass_accepted"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 41880,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 3528.124345139013
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.35034265065444914,
+          "sample-1": 0.3471121468775684
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 36
+    },
+    {
+      "case": "shared-b",
+      "condition": "rehearsal",
+      "run": "reports/runs/full-cell-qwen14b-validity-20261020-v1-shared-b-rehearsal",
+      "source_sha256": "c0f79c26e802691e090c7dd5dd2bf0622f5ac541f5f5332c318dbb683d3e8f55",
+      "evaluator_sha256": "d89685417a0506e109132f08e246cad7783eb60920d183336864feb94b0e82ab",
+      "categories": [
+        "biased_mass_accepted"
+      ],
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 42960,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 3704.463491891201
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.35365162698368113,
+          "sample-1": 0.37819078679303475
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 46
+    }
+  ],
+  "interpretation": "Descriptive authored-case outcomes. Categories can overlap; a correct winner does not validate biased mass or stale measurements. No statistical, causal cross-study or material-discovery claim."
+}
