@@ -42,3 +42,33 @@ class SimulatedRepeatPlate:
         self.result_data['sha256']=hashlib.sha256(json.dumps(self.result_data['formulations'],sort_keys=True).encode()).hexdigest()
     def result(self,sample_id,job_id):
         return dict(deepcopy(self.result_data),sample_id=sample_id,job_id=job_id)
+
+
+def analyze_independent_repeats(plates):
+    """Normalize within each preparation; preparation is the independent unit."""
+    from recorded_biology_controls import normalize
+    ids=[p.get('preparation_id') for p in plates]
+    if len(plates)<2 or any(not isinstance(x,str) or not x for x in ids) or len(set(ids))!=len(ids):
+        raise ValueError('At least two distinct preparations required; rereads are not repeats')
+    if any(p.get('provenance')!='simulated_repeat' for p in plates):raise ValueError('This analysis is for explicitly simulated repeats')
+    groups={}
+    for plate in plates:
+        def values(row):return [r['fluorescence_au'] for r in row['readings'] if r['quality']=='reported']
+        def control(role):
+            rows=[r for r in plate['formulations'] if r['role']==role]
+            if len(rows)!=1:raise ValueError('Exactly one '+role+' control required')
+            return values(rows[0])
+        background,reference=control('background'),control('reference')
+        seen=set()
+        for row in plate['formulations']:
+            if row['role']!='formulation':continue
+            if row['id'] in seen:raise ValueError('Duplicate formulation within preparation')
+            seen.add(row['id'])
+            normalized=normalize(values(row),background,reference)
+            groups.setdefault(row['id'],[]).append(dict(preparation_id=plate['preparation_id'],mean=normalized['mean']))
+    if not groups or any(len(rows)!=len(plates) for rows in groups.values()):raise ValueError('Matched formulations across all preparations required')
+    rows=[]
+    for formulation,preparations in groups.items():
+        means=[r['mean'] for r in preparations]
+        rows.append(dict(formulation=formulation,preparations=preparations,n_independent_preparations=len(means),mean=mean(means),between_preparation_sd=stdev(means),mean_standard_error=stdev(means)/math.sqrt(len(means))))
+    return dict(rows=rows,normalization='Within-preparation reference-minus-background; distinct from global ORI source ranking',independent_unit='prepared plate, not well or reread',limitation='Descriptive statistics from an unvalidated endpoint surrogate; small-n uncertainty and biological validity unestablished')

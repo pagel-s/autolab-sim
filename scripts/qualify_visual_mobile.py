@@ -1,5 +1,5 @@
 """Own one GPU lease across native Cosmos and a physical diagnostic workflow."""
-import argparse,fcntl,json,os,signal,subprocess,sys,time,urllib.request
+import argparse,fcntl,json,os,signal,socket,subprocess,sys,time,urllib.request
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts.qualify_parallel_facilities import gpu_memory
@@ -18,9 +18,10 @@ def main():
     with (ROOT/'reports/.lab-gpu-owner.lock').open('a') as lease:
         try:
             fcntl.flock(lease,fcntl.LOCK_EX)
+            with socket.socket() as probe:probe.bind(('127.0.0.1',a.port))
             memory=gpu_memory();report['initial_memory']=memory
             if memory['free_mib']<13000:raise RuntimeError('Native model plus Isaac requires 13 GiB free headroom')
-            command=[str(ROOT/'.venv-cosmos3/bin/python'),str(ROOT/'scripts/serve_native_visual_agent.py'),'--model-path',str(ROOT/checkpoint['path']),'--model-id',checkpoint['model'],'--revision',checkpoint['revision'],'--port',str(a.port),'--output',str(out/'model')]
+            command=[str(ROOT/'.venv-cosmos3/bin/python'),str(ROOT/'scripts/serve_native_visual_agent.py'),'--thinking','on','--model-path',str(ROOT/checkpoint['path']),'--model-id',checkpoint['model'],'--revision',checkpoint['revision'],'--port',str(a.port),'--output',str(out/'model')]
             log=(out/'model.log').open('w');logs.append(log)
             model=subprocess.Popen(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,pass_fds=(lease.fileno(),));children.append(model)
             deadline=time.monotonic()+300

@@ -8,13 +8,13 @@ import argparse,gzip,hashlib,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'scripts'))
 from labenv import LabEnvironment,load_scenario
-from labenv.biology_repeats import SimulatedRepeatPlate
+from labenv.biology_repeats import SimulatedRepeatPlate,analyze_independent_repeats
 from recorded_biology_controls import ControlledPlate
 from run_multi_episode import policy
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--seed',type=int,default=1301);p.add_argument('--repeats',type=int,default=2);a=p.parse_args()
-    if not 1<=a.repeats<=3:raise ValueError('Repeat budget must be 1..3')
+    if not 2<=a.repeats<=3:raise ValueError('Repeat budget must be 2..3')
     out=a.output;out.mkdir(parents=True,exist_ok=False)
     (out/'source.py').write_bytes(Path(__file__).read_bytes())
     (out/'biology_repeats.py').write_bytes((ROOT/'labenv/biology_repeats.py').read_bytes())
@@ -59,6 +59,9 @@ def main():
             (out/'progress.json').write_text(json.dumps(report,indent=2)+'\n')
         repeats=report['episodes'][1:]
         if len({r['preparation_id'] for r in repeats})!=a.repeats or len({r['measurement_sha256'] for r in report['episodes']})!=a.repeats+1:raise RuntimeError('Repeat independence failed')
+        analysis=analyze_independent_repeats([json.loads((out/f'measurement-{i}.json').read_text()) for i in range(1,a.repeats+1)])
+        (out/'repeat-analysis.json').write_text(json.dumps(analysis,indent=2)+'\n')
+        report['independent_preparations_analyzed']=a.repeats
         report['status']='passed'
     except Exception as exc:
         report.update(status='failed',error=repr(exc))

@@ -36,3 +36,12 @@ class RepeatPublicBoundaryTests(unittest.TestCase):
         self.assertEqual(results[0]['model']['name'],'source_conditioned_lognormal_endpoint_v1')
         self.assertNotIn('source_code_sha256',results[0]['model'])
         self.assertNotIn('parent_source',results[0])
+
+class RepeatAnalysisTests(unittest.TestCase):
+    def test_independence_is_by_preparation_not_well(self):
+        from labenv.biology_repeats import analyze_independent_repeats
+        def plate(identity):
+            return dict(preparation_id=identity,provenance='simulated_repeat',formulations=[dict(id=role,role=role,readings=[dict(quality='reported',fluorescence_au=x+i) for i in range(3)]) for role,x in [('background',1.),('reference',10.),('formulation',20.)]])
+        a,b=plate('a'),plate('b');result=analyze_independent_repeats([a,b])
+        self.assertEqual(result['rows'][0]['n_independent_preparations'],2)
+        with self.assertRaises(ValueError):analyze_independent_repeats([a,a])

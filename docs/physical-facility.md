@@ -261,3 +261,36 @@ physical episodes. The new endpoint values come from an explicitly unvalidated
 source-conditioned stochastic surrogate. Rereads remain stable; new preparation
 identities generate new draws. This closes a simulation mechanism, not an
 experimental-validation claim. Final JSON reports are authoritative.
+
+To drive the diagnostic workflow through the public API, start a new physical
+runner with `--measurement-diagnostic --facility-api-port 8791` in addition to
+`--facility-scheduler`. In another terminal:
+
+```bash
+python3 scripts/run_remote_facility.py --url http://127.0.0.1:8791 \
+  --diagnostics --output reports/UNIQUE/client-transcript.json
+```
+
+The reference client uses the same `diagnose_measurement` and `repair_measurement`
+actions exposed to an external agent. This CLI option has software coverage;
+the original external-control qualification and new diagnostic physical
+qualification are separate evidence, not a new combined HTTP recovery run.
+
+The first native visual diagnostic run accepted a biased mass. The next run uses
+explicit native reasoning with a 1,536-token cap, parsed final JSON and no choice
+substitution. Both attempts remain in the evidence; this is development, not a
+controlled model comparison.
+
+For separate controllers in parallel physical worlds:
+
+```bash
+python3 scripts/qualify_parallel_facilities.py \
+  --suite configs/facilities/parallel-diagnostic-validation.json \
+  --control-port-base 8793 --output reports/UNIQUE
+```
+
+The coordinator starts independent clients on ports 8793 and 8794, compares every
+client action with its world's physical trace, and checks that both complete.
+These are reference clients demonstrating the external-agent boundary; they are
+not an LLM comparison. Only the coordinator holds the GPU lease, inherited by its
+owned child processes. Avoid changing runtime source while qualification runs.

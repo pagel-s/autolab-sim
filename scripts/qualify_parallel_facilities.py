@@ -3,7 +3,7 @@
 This is concurrent complete workflow execution, not native Arena world batching
 or a claim that PhysX itself uses the GPU. Rendering and the Warp assay use CUDA.
 """
-import argparse,fcntl,hashlib,json,os,signal,subprocess,sys,time
+import argparse,fcntl,hashlib,json,os,signal,socket,subprocess,sys,time
 from datetime import datetime,timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
@@ -28,8 +28,10 @@ def main():
     def interrupt(signum,frame):raise KeyboardInterrupt('Coordinator received signal '+str(signum))
     signal.signal(signal.SIGTERM,interrupt)
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--control-port-base',type=int,help='Use distinct HTTP reference clients at base and base+1')
     parser.add_argument('--suite',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args();suite=json.loads(args.suite.read_text())
+    if args.control_port_base is not None and not 1024<=args.control_port_base<=65534:raise ValueError('Invalid base control port')
     if len(suite)!=2:raise ValueError('Exactly two worlds are currently qualified by this coordinator')
     networks=[]
     for row in suite:
@@ -44,25 +46,26 @@ def main():
     for i,raw in enumerate(networks):(inputs/f'world-{i}.json').write_bytes(raw)
     (inputs/'mobile-config.json').write_bytes((ROOT/'benchmarks/mobile-manipulation-v1.json').read_bytes())
     control_paths=['scripts/qualify_mobile_base.py','scripts/run_facility.py','labenv/facility.py','labenv/physical_scheduler.py','labenv/physical_facility.py','labenv/facility_route_planner.py','labenv/mobile_science.py','labenv/elastic_process.py','labenv/physical_handoff_audit.py','labenv/measurement_tools.py']
+    control_paths += ['scripts/run_remote_facility.py','labenv/physical_facility_api.py','labenv/facility_api.py','labenv/http_api.py','scripts/audit_mobile_diagnostic.py']
     control_hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in control_paths}
     source=Path(__file__).read_bytes();(out/'source.py').write_bytes(source)
     (out/'suite.json').write_text(json.dumps(suite,indent=2)+'\n')
     report=dict(status='waiting_for_gpu',scope=__doc__,worlds=[],memory_samples=[],source_sha256=hashlib.sha256(source).hexdigest(),control_source_sha256=control_hashes)
-    children=[];logs=[];started=None
+    children=[];clients=[];logs=[];started=None
     def save():
         tmp=out/'progress.tmp';tmp.write_text(json.dumps(report,indent=2)+'\n');tmp.replace(out/'progress.json')
     def stop_owned():
-        for proc in children:
+        for proc in children+clients:
             if proc.poll() is None:
                 try:os.killpg(proc.pid,signal.SIGTERM)
                 except ProcessLookupError:pass
         deadline=time.monotonic()+15
-        while any(p.poll() is None for p in children) and time.monotonic()<deadline:time.sleep(.2)
-        for proc in children:
+        while any(p.poll() is None for p in children+clients) and time.monotonic()<deadline:time.sleep(.2)
+        for proc in children+clients:
             if proc.poll() is None:
                 try:os.killpg(proc.pid,signal.SIGKILL)
                 except ProcessLookupError:pass
-        for proc in children:proc.wait()
+        for proc in children+clients:proc.wait()
     save()
     with (ROOT/'reports/.lab-gpu-owner.lock').open('a') as lease:
         try:
@@ -78,6 +81,9 @@ def main():
                     from scripts.audit_mobile_diagnostic import audit
                     if audit(proof)['status']!='passed':raise RuntimeError('Diagnostic workflow needs standalone physical qualification')
                 if audit_handoffs(proof)['status']!='passed' or proof.get('station_network')!=expected:raise RuntimeError('Each layout needs matching successful standalone physical evidence')
+            if args.control_port_base is not None:
+                for port in (args.control_port_base,args.control_port_base+1):
+                    with socket.socket() as probe:probe.bind(('127.0.0.1',port))
             memory=gpu_memory();report['preflight_memory']=memory
             # Measured single-process residency is ~2.3 GiB. Reserve 4 GiB per
             # world plus 1 GiB free headroom, then monitor actual total usage.
@@ -87,11 +93,19 @@ def main():
             for i,row in enumerate(suite):
                 directory=out/f'world-{i}';log=(out/f'world-{i}.log').open('w');logs.append(log)
                 command=[str(ROOT/'vendor/IsaacLab/.venv/bin/python'),str(ROOT/'scripts/qualify_mobile_base.py'),'--arm','--dock','--pickup','--scientific-process','--facility-scheduler','--config',str(inputs/'mobile-config.json'),'--station-network',str(inputs/f'world-{i}.json'),'--output',str(directory)]
+                if args.control_port_base is not None:command+=['--facility-api-port',str(args.control_port_base+i)]
                 if row['plan_transfers']:command.append('--plan-transfers')
                 if row.get('measurement_diagnostic'):command.append('--measurement-diagnostic')
                 proc=subprocess.Popen(command,cwd=ROOT,env={**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'},stdout=log,stderr=subprocess.STDOUT,start_new_session=True,pass_fds=(lease.fileno(),))
                 children.append(proc);report['worlds'].append(dict(id=i,pid=proc.pid,output=str(directory.relative_to(ROOT)),started_offset_s=time.monotonic()-started,command=command,network_sha256=hashlib.sha256(networks[i]).hexdigest()))
+                if args.control_port_base is not None:
+                    client_command=[sys.executable,str(ROOT/'scripts/run_remote_facility.py'),'--url',f'http://127.0.0.1:{args.control_port_base+i}','--output',str(directory/'client-transcript.json')]
+                    if row.get('measurement_diagnostic'):client_command.append('--diagnostics')
+                    client_log=(out/f'client-{i}.log').open('w');logs.append(client_log)
+                    client=subprocess.Popen(client_command,cwd=ROOT,stdout=client_log,stderr=subprocess.STDOUT,start_new_session=True,pass_fds=(lease.fileno(),));clients.append(client)
+                    report['worlds'][-1].update(client_pid=client.pid,client_command=client_command,control_url=f'http://127.0.0.1:{args.control_port_base+i}')
             while any(p.poll() is None for p in children):
+                if any(c.poll() not in (None,0) for c in clients):raise RuntimeError('Independent world controller failed')
                 elapsed=time.monotonic()-started;memory=gpu_memory()
                 frames={}
                 for row in report['worlds']:
@@ -109,6 +123,12 @@ def main():
                 row.setdefault('finished_offset_s',elapsed);row.setdefault('exit_code',proc.returncode)
                 directory=ROOT/row['output'];result=json.loads((directory/'qualification.json').read_text())
                 audit=audit_handoffs(result)
+                if clients:
+                    client=clients[row['id']];client.wait(timeout=10)
+                    transcript=json.loads((directory/'client-transcript.json').read_text())
+                    row['client_success']=client.returncode==0 and transcript['success']
+                    row['client_trace_matches_physics']=[t['action'] for t in transcript['trace']]==[t['action'] for t in result['facility_scheduler']['trace']]
+                    if not row['client_success'] or not row['client_trace_matches_physics']:audit['status']='failed';audit['failures'].append('Independent HTTP controller trace mismatch')
                 if suite[row['id']].get('measurement_diagnostic'):
                     from scripts.audit_mobile_diagnostic import audit as audit_diagnostic
                     diagnostic=audit_diagnostic(result)

@@ -14,18 +14,27 @@ new acceptance is determined by the run artifacts, not by code presence.
 
 - `mobile-diagnostic-001`: physical split-support weighing, contact inspection,
   driven support withdrawal, invalidation of old jobs, fresh mass and assay,
-  followed by archive delivery. Qualification running.
+  followed by archive delivery. **Passed**, including independent evidence audit.
+  Contact mass changed from 7.529 g to 8.000 g, correcting a 6.26% specific-energy
+  overestimate in the authored elastic assay.
 - The parallel coordinator can now require diagnostic-specific standalone
   evidence and audit diagnostic recovery in each child world. Diagnostic batch
-  qualification pending. This remains process parallelism, not native batching.
-- `mobile-visual-diagnostic-001`: queued native Cosmos decisions using live camera
-  observations and explicitly requested sensor feedback. No forced repair or
-  model fallback. A failed/abstained model run remains a failed qualification.
-- `biology-fresh-repeats-001`: queued physical source-plate workflow followed by
+  qualification running as `parallel-diagnostic-facilities-001`.
+  `parallel-controlled-facilities-001` additionally qualifies separate public-API
+  controller processes. This remains process parallelism, not native batching.
+- `mobile-visual-diagnostic-001`: native Cosmos accepted the biased measurement
+  without inspection; physical workflow completed but scientific qualification
+  failed. `mobile-visual-diagnostic-002` is queued with disclosed native reasoning
+  and a larger token budget. No forced repair or model fallback.
+- `biology-fresh-repeats-001`: failed at the runtime provenance boundary after
+  the source-plate workflow. Explicit `simulated_repeat` provenance and public
+  preparation identities are now implemented and tested.
+  `biology-fresh-repeats-002` is queued for the source plate followed by
   new prepared-plate episodes. Fresh endpoint draws are explicitly labelled an
   **unvalidated stochastic surrogate**, conditioned on source triplicate moments;
   no new empirical observation, kinetic-model or biological validation claim.
-- Software regression currently passes 196 tests, including stale measurement
+- Software regression passed 201 tests before the latest reasoning-mode and
+  preparation-level analysis additions; final regression is pending, including stale measurement
   invalidation, independent preparation identities, stable rereads and model
   decision dispatch. Physical acceptance remains separate.
 

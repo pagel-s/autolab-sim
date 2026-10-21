@@ -21,6 +21,16 @@ def audit(root=ROOT):
             not any(e['command']['action']=='withdraw_support' for e in b['scientific_process']['events']) and
             a['station_network']!=b['station_network'])
     gate('parallel_diagnostic_isolation',parallel,'Two process-isolated complete labs: diagnostic repair and obstacle detour; not native GPU batching')
+    def controlled():
+        d=read('reports/parallel-controlled-facilities-001/qualification.json')
+        if not (d['status']=='passed' and len(d['worlds'])==2 and d['process_overlap_s']>0):return False
+        if len({w['control_url'] for w in d['worlds']})!=2:return False
+        for world in d['worlds']:
+            result=read(world['output']+'/qualification.json');client=read(world['output']+'/client-transcript.json')
+            if result['status']!='passed' or not client['success']:return False
+            if [r['action'] for r in client['trace']]!=[r['action'] for r in result['facility_scheduler']['trace']]:return False
+        return True
+    gate('independent_parallel_controllers',controlled,'Separate public-API controller processes operate two physical worlds; reference controllers, not a multi-LLM comparison')
     def biology():
         d=read('reports/biology-fresh-repeats-002/qualification.json');rows=d['episodes']
         return (d['status']=='passed' and len(rows)==3 and bool(d['repeat_requests']) and all(r['physical_success'] and r['backend']['contact_monitor_enabled'] and not r['backend']['collision_events'] for r in rows) and
@@ -28,7 +38,7 @@ def audit(root=ROOT):
             len({r['preparation_id'] for r in rows[1:]})==2 and len({r['measurement_sha256'] for r in rows})==3)
     gate('fresh_physical_biology_repeats',biology,'Source plate followed by two physically executed fresh preparations; unvalidated stochastic endpoint surrogate, not empirical repeats')
     def visual():
-        base='reports/mobile-visual-diagnostic-001/'
+        base='reports/mobile-visual-diagnostic-002/'
         d=read(base+'qualification.json');physical=read(base+'world-0/qualification.json');trace=read(base+'world-0/visual-diagnostic-trace.json')
         raw=(root/base/'model/calls.jsonl').read_bytes();hashes[base+'model/calls.jsonl']=hashlib.sha256(raw).hexdigest();calls=[json.loads(line) for line in raw.splitlines()]
         images=[]
@@ -36,7 +46,7 @@ def audit(root=ROOT):
             name=base+'world-0/'+row['image'];digest=hashlib.sha256((root/name).read_bytes()).hexdigest();hashes[name]=digest
             if digest!=row['image_sha256']:return False
             images.append(digest)
-        return (d.get('owned_services_stopped') is True and diagnostic_audit(physical)['status']=='passed' and
+        return (d.get('status')=='passed' and d.get('owned_services_stopped') is True and diagnostic_audit(physical)['status']=='passed' and
             any(r['command']['action']=='repair_measurement' for r in trace) and len(calls)==len(trace) and
             [c['image_sha256'] for c in calls]==[[i] for i in images])
     gate('native_visual_mobile_recovery',visual,'Native Cosmos chooses diagnostic actions from actual images; reference routing; one authored case does not establish general visual competence')
