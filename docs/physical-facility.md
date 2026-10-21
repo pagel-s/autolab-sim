@@ -186,3 +186,58 @@ Each parallel suite entry names its standalone `qualification` artifact. The
 coordinator requires the resolved layout and handoff audit to match before
 launching. Inputs are snapshotted, control-source hashes are checked before and
 after execution, and child processes inherit the GPU lease descriptor.
+
+
+Concurrent qualification `parallel-facilities-001` passed both complete workflows:
+537.01 seconds including startup/shutdown, 494.59 seconds overlapping process
+lifetimes, 326.98 aggregate physics steps/second, and 5,459 MiB peak total GPU
+usage. Each world passed physical execution, scheduler completion, source checks
+and its handoff audit. A separate process failed to acquire the GPU lease during
+execution, as required. No speedup over a matched sequential benchmark is claimed.
+
+## External agent control (physically qualified)
+
+Add `--facility-api-port 8791` to the scheduler command. After the physical
+initialization route to preparation, the simulator exposes only loopback tools:
+
+- `GET /observe`: current public state and capabilities.
+- `GET /actions`: the actual facility action schema.
+- `POST /step`: one schema-valid action as JSON; the response follows actual
+  physical completion and includes updated observations and acceptance feedback.
+
+The tool server runs on the simulator's owning thread. It has no evaluator or
+file route. Browser-origin POST requests are rejected. `/reset` is disabled:
+start a fresh simulator process for a new physical episode, rather than resetting
+logical custody while the specimen remains elsewhere. Idle sessions close after
+900 seconds by default; adjust `--facility-api-idle-timeout` if needed. The service
+closes when the workflow succeeds or terminates. The observer remains available.
+
+A separate engineering reference client can drive exactly these tools:
+
+```bash
+python3 scripts/run_remote_facility.py --url http://127.0.0.1:8791   --output reports/YOUR-RUN/client-transcript.json
+```
+
+This client is not an LLM. An external agent can use the same observation/action
+interface. `physical-api-001` is the end-to-end qualification artifact; protocol
+unit tests alone are not physical acceptance evidence.
+
+Simulation advances during physical actions. Agent thinking/HTTP idle time is not
+silently added to simulated laboratory time. The viewer records controller
+provenance and control-service status, without presenting a reference policy as
+LLM reasoning.
+
+
+`physical-api-001` passed the real physical workflow and handoff audit through
+27 externally submitted HTTP actions. Its source-snapshotted reference client
+used no direct simulator access; the client action list exactly matches the
+physical scheduler trace. All 188 software tests pass. The combined evidence
+audit passes 20/20 checks:
+
+```bash
+python3 scripts/audit_physical_integration.py   --output reports/physical-facility-integration-001/qualification.json
+```
+
+This accepts the bounded scheduler/recovery/detour/concurrent/API integration.
+It does not close native GPU world batching, useful Cosmos diagnosis, fresh
+independent biological observations or mobile scientific reweighing experiments.

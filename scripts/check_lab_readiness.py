@@ -1,5 +1,5 @@
 """Evidence-based readiness audit; failures and unavailable integrations stay open."""
-import argparse,json
+import argparse,json,hashlib
 from pathlib import Path
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
@@ -36,6 +36,15 @@ artifact('compression_pickup_regression','reports/motion-recovery-applied-003/qu
 artifact('final_controller_elastic_coupling','reports/runs/full-cell-elastic-reference-006/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['scientifically_valid'],'Coupled numerical process rerun on the final guarded controller')
 artifact('final_controller_comparison','reports/expansion/final-controller-20261021-v2/status.json',lambda d:d['status']=='completed' and len(d['comparisons'])==12 and any(c['score'].get('scientifically_valid') for c in d['comparisons']),'Fresh complete three-condition study on final source, including real-agent scientific success; earlier studies retained separately')
 artifact('final_controller_physical_reliability','reports/expansion/final-controller-20261021-v2/failure-audit.json',lambda d:d['status']=='complete' and d['observed_cases']==12 and all(not set(r['categories'])&{'physical_motion_failure','execution_error'} and r['score'].get('unintended_contacts',0)==0 for r in d['rows']),'All twelve final authored cases audited for motion failures and unintended contacts; agent stopping/scientific failure remain separate')
+artifact('physical_facility_scheduler_and_recovery','reports/physical-scheduler-002/qualification.json',lambda d:d['status']=='passed' and d['facility_scheduler']['success'] and any(c['refine'] and c['accepted'] for c in d['docking_checks']),'Bounded three-station physical scheduler workflow with actual wheel-driven dock correction')
+artifact('physical_facility_obstructed_aisle','reports/physical-scheduler-detour-002/qualification.json',lambda d:d['status']=='passed' and d['peak_obstacle_contact_N']==0 and bool(d['station_network'].get('route_planning')),'Declared-obstacle transit planning and physical completion; not online perception/replanning')
+artifact('parallel_complete_facilities','reports/parallel-facilities-001/qualification.json',lambda d:d['status']=='passed' and len(d['worlds'])==2 and d['process_overlap_s']>0 and all(w['physical_status']=='passed' and w['scheduler_success'] and w['audit']['status']=='passed' for w in d['worlds']),'Two complete process-isolated physical labs; not native GPU world batching')
+artifact('physical_facility_external_control','reports/physical-api-001/qualification.json',lambda d:d['status']=='passed' and d['facility_scheduler']['success'] and bool(d.get('control_interface')),'Separate HTTP reference client controls actual robot and instrument jobs; not an LLM performance claim')
+def current_facility_audit(d):
+ return (d['status']=='passed' and len(d['checks'])>=20 and all(c['passed'] for c in d['checks'])
+         and d['audit_source_sha256']==hashlib.sha256((ROOT/'scripts/audit_physical_integration.py').read_bytes()).hexdigest()
+         and bool(d['input_sha256']) and all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest for name,digest in d['input_sha256'].items()))
+artifact('physical_facility_consistency','reports/physical-facility-integration-001/qualification.json',current_facility_audit,'Twenty integration checks with current evidence and audit-source hashes')
 checks.append(dict(name='external_reproduction',status='pending',scope='Actual execution on a second compatible machine; local replay does not satisfy this gate'))
 r=dict(checked_at_utc=datetime.now(timezone.utc).isoformat(),status='ready' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,definition='Readiness is evidence per gate, not an assertion that every scientific agent succeeds. No figures or presentation media are generated.')
 r['core_reference_and_nominal_agent_passed']=all(c['status']=='passed' for c in checks if c['name'] in ('full_cell_engineering_recovery','full_cell_real_llm_success'))

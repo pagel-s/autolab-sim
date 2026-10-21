@@ -4,7 +4,7 @@
 
 Use the [execution tracker](docs/expansion-status.md) and [experimental runbook](docs/expansion-runbook.md) for the current work. The goal is **Rehearse before you experiment**: evaluate whether an agent can use independent simulation to protect the scientific validity of its final laboratory experiment.
 
-Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. The [readiness audit](reports/lab-readiness.json) now passes all 24 local integration gates, including mobile scientific handoff and elastic instrument coupling. The final twelve-case study has zero fatal motion errors or unintended contacts; scientific-valid counts are direct 1/4, extra reasoning 2/4 and rehearsal 2/4. Larger-room physical integration, parallel complete laboratories, richer process models and second-machine reproduction remain open in the tracker. No rehearsal advantage or new-material discovery is claimed.
+Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. The [readiness audit](reports/lab-readiness.json) now passes all 29 local integration gates, including mobile scientific handoff and elastic instrument coupling. The final twelve-case study has zero fatal motion errors or unintended contacts; scientific-valid counts are direct 1/4, extra reasoning 2/4 and rehearsal 2/4. A separate physical-facility audit now passes 20/20 checks for three-station scheduler execution, real docking recovery, a declared-obstacle detour, two concurrent complete labs and external HTTP control. General room layouts, native GPU-batched complete labs, richer process models and second-machine reproduction remain open in the tracker. No rehearsal advantage or new-material discovery is claimed.
 
 ```bash
 # Read actual acceptance evidence; nonzero means open gates remain
@@ -19,10 +19,17 @@ The [local research console](http://127.0.0.1:8785/?view=live) shows current phy
 ## Active environment development
 
 Development now prioritizes physical facility features over further agent
-comparisons. The first increment adds a [configurable physical workstation
-network](docs/physical-facility.md): mobile pickup, inter-station travel, docking,
-deposit and a scientific measurement in one persistent Isaac world. Its development
-qualification is tracked separately from the previous 24-gate local milestone.
+comparisons. The [physical facility guide](docs/physical-facility.md) covers
+scheduler-dispatched pickup, secured-grasp transport, docking recovery, contact
+weighing, a bounded elastic assay and archive delivery. Two complete labs passed
+concurrently in 537 seconds using separate Isaac processes; native GPU world
+batching is not claimed. External agents can control the same physical workflow
+through loopback observation/action tools.
+
+[Open the facility observer and both laboratory cameras](http://127.0.0.1:8785/?view=facility&facility=parallel-facilities-001%2Fworld-0&parallel=1).
+The [20-check integration audit](reports/physical-facility-integration-001/qualification.json)
+is separate from the earlier 24-gate local milestone. Software regression: 188
+passing tests. Further stretch acceptance criteria remain in the execution tracker.
 
 ## Earlier preparation and component guides
 

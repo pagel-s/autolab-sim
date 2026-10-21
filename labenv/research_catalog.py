@@ -57,7 +57,7 @@ def facility_catalog(root=ROOT):
         frame=base/'live-frame.png'
         runs.append(dict(id=str(base.relative_to(root)),name=(base.parent.name+'/'+base.name if base.name.startswith('world-') else base.name),status=report.get('status','unfinalized') if report else ('interrupted' if interrupted else 'unfinalized'),
             frame_updated_s=frame.stat().st_mtime if frame.exists() else None,
-            scheduler=live,progress=read('progress.json'),audit=audit,
+            scheduler=live,control_service=read('control-service.json'),progress=read('progress.json'),audit=audit,
             final_sample_station=report.get('final_sample_station') if report else None,
             scheduler_success=report.get('facility_scheduler',{}).get('success') if report else None,
             handoffs=report.get('station_handoffs',[]) if report else [],

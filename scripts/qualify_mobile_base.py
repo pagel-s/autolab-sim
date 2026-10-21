@@ -7,7 +7,9 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--facility-api-port',type=int);parser.add_argument('--facility-api-idle-timeout',type=float,default=900.);parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+if args.facility_api_port is not None and (not args.facility_scheduler or not 1<=args.facility_api_port<=65535):parser.error('Physical API requires scheduler and a valid port')
+if not math.isfinite(args.facility_api_idle_timeout) or args.facility_api_idle_timeout<=0:parser.error('Positive finite API idle timeout required')
 if args.scientific_process and not args.pickup:parser.error('Scientific process requires physical pickup and transfer')
 if not 1<=args.agent_max_calls<=64:parser.error('Agent call cap must be 1..64')
 if args.agent_endpoint and not (args.pickup and args.agent_model and args.agent_revision):parser.error('Agent mode requires pickup, model and revision')
@@ -45,6 +47,8 @@ if network:
     if args.facility_scheduler:
         for name in ('facility.py','physical_scheduler.py'):(out/name).write_bytes((ROOT/'labenv'/name).read_bytes())
         (out/'run_facility.py').write_bytes((ROOT/'scripts/run_facility.py').read_bytes())
+        if args.facility_api_port is not None:
+            for name in ('physical_facility_api.py','facility_api.py','http_api.py'):(out/name).write_bytes((ROOT/'labenv'/name).read_bytes())
 if args.start_docked:goals=[goals[-1]]
 if not goals or any(len(g)!=2 or any(not math.isfinite(v) for v in g) for g in goals):raise ValueError('Finite XY waypoints required')
 from isaacsim import SimulationApp
@@ -451,7 +455,7 @@ try:
             original_step=facility.step
             def dispatch(action):
                 def persist(phase,feedback=None):
-                    state=dict(phase=phase,action=action,physics_step=backend.physics_steps,observation=facility.observe(),feedback=feedback,controller='deterministic reference scheduler')
+                    state=dict(phase=phase,action=action,physics_step=backend.physics_steps,observation=facility.observe(),feedback=feedback,controller='external HTTP controller' if args.facility_api_port is not None else 'deterministic reference scheduler')
                     temporary=out/'scheduler-live.tmp';temporary.write_text(json.dumps(state,indent=2)+'\n');temporary.replace(out/'scheduler-live.json')
                 persist('executing')
                 result=original_step(action)
@@ -459,7 +463,12 @@ try:
                 return result
             facility.step=dispatch
             try:
-                run_reference(facility)
+                if args.facility_api_port is None:
+                    run_reference(facility)
+                else:
+                    from labenv.physical_facility_api import serve_physical_facility
+                    report['control_interface']='loopback HTTP /observe /actions /step; no logical-only reset'
+                    serve_physical_facility(facility,args.facility_api_port,out/'control-service.json',args.facility_api_idle_timeout)
                 command=dict(action='accept_result');feedback=scientific_station.execute(command);scientific_station.events.append(dict(command=command,feedback=feedback))
                 report['scientific_process']=scientific_station.evaluate(.008)
                 if not report['scientific_process']['scientifically_valid']:raise RuntimeError('Scheduler science invalid')

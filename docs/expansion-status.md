@@ -44,8 +44,8 @@ The software regression passes 166 tests; evidence is in
 `reports/physical-facility-archive-software-001/`.
 
 Current development acceptance: scheduler dispatch and physical dock recovery
-passed; declared-obstacle detour passed. Two complete process-isolated labs are
-under concurrent qualification. Online obstacle perception/replanning remains open.
+passed; declared-obstacle detour passed. Two complete process-isolated labs passed
+concurrent qualification. Online obstacle perception/replanning remains open.
 Demo development acceptance, in order:
 1. Dispatch the physical primitives from the existing facility scheduler, with
    live custody updates and explicit secured-grasp transport (not fictional tray
@@ -87,9 +87,20 @@ shows camera frames, requested actions, committed sample custody and jobs at
   online recovery from an unexpected obstacle. Detour physics is qualified for
   this declared layout.
 
-The broad stretch objective is **not complete**. Two complete laboratories are
-under concurrent qualification in `reports/parallel-facilities-001/`; this uses
-separate Isaac processes, not native GPU world batching. Consequential diagnostic
+`physical-api-001` passed actual control through a separate HTTP client: 27
+commands, no direct simulator access, no logical-only reset, and exact agreement
+between the client transcript and physical scheduler actions. The observer is
+read-only; an agent interacts through `/observe`, `/actions`, and `/step` on the
+loopback service. Startup instructions are in `docs/physical-facility.md`.
+All 188 software tests pass. The combined bounded integration audit passes
+20/20 checks in `reports/physical-facility-integration-001/qualification.json`.
+The expanded strict readiness audit now passes **29/29 local gates**; the earlier
+24-gate milestone below is retained as history.
+
+The broad stretch objective is **not complete**. Two complete laboratories passed
+concurrent qualification in `reports/parallel-facilities-001/`: 537.01 s total,
+494.59 s overlap, 5,459 MiB peak total GPU use, both physical/scheduler/handoff
+audits passed. This uses separate Isaac processes, not native GPU world batching. Consequential diagnostic
 reweighing within this mobile workflow, useful evaluated
 Cosmos diagnosis, and fresh independent biology repeats remain open. Existing
 bounded Warp/Arena/Cosmos component evidence must not be relabeled as full-lab
@@ -132,7 +143,7 @@ bounded integration gates above:
 | Flexible laboratory configurations | Workflow dependencies, capabilities, device/sample state, layouts and measurement-provider contracts; larger facility scheduler/API | Qualify new layouts; physically connect the larger facility rooms to the mobile scientific workflow |
 | Room-scale autonomy | Reference-controller transfers between two physical stations qualified at two spacings; real LLM scientific handoff remains qualified at one workstation | Scheduler-driven sequential workflows, collision-aware routing, perception and recovery across rooms |
 | Embodied-control extension | Physical arm skills, contact checks, exact-state IK controller and bounded endpoint recovery | General manipulation or learned policies; arbitrary geometry and layout generalization |
-| Parallel whole laboratories | Native Arena scientific tasks at 16 independent worlds; 16 bounded physical arm trajectories | Complete parallel sample-handling/experiment episodes, isolation and measured end-to-end throughput |
+| Parallel whole laboratories | Two complete process-isolated mobile lab workflows passed concurrently: nominal and obstructed aisle; measured throughput and VRAM. Separately, native Arena tasks at 16 worlds and 16 arm trajectories | Native GPU-batched complete labs, broader scale/layout qualification, per-world agent orchestration |
 | Rich process simulation | Numerically verified Warp axial elasticity coupled to physical instrument loading | Validated nonlinear/deformable models, fracture or fluidics; these are not currently implemented capabilities |
 | Biology experimental closure | Physical plate workflow, sourced controls, numerical interpretation and repeat decisions | Execute independent repeat workflows and produce appropriately modelled new observations, beyond requesting them |
 | Autonomous experimental selection | Existing sourced campaign interfaces and agent scientific decisions | Rehearsal-conditioned adaptive campaigns with budgeted selection, uncertainty, controls and held-out evaluation |
