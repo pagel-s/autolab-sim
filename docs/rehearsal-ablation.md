@@ -11,9 +11,29 @@ separate problems that the episode score mixes together:
 3. **The executor ignores advice.** The extra-reasoning brief described the
    correct procedure, yet its executor never used a diagnostic tool.
 
-Rehearsal still corrected the *second* specimen in both shared-support cases
-(2/4 biased specimens corrected, against 0/4 for extra reasoning). The episode
-score hid this, because the first specimen was already compressed by then.
+Two further observations shaped the controls:
+
+- **The rehearsal brief was wrong but still changed behaviour.** It advised
+  "prioritise specimens measured with zero support force", which is not an
+  available choice. Its executor nonetheless inspected, withdrew and reweighed,
+  so mentioning support interference may matter more than the rehearsal data.
+  `placebo_brief` tests this.
+- **Direct's two failures were early stops.** In `clear-b` and `shared-b` the
+  agent measured everything, then chose `stop` instead of archiving and
+  recommending. That is a protocol failure, now reported separately.
+
+Rehearsal still corrected the *second* specimen in both shared-support cases.
+The episode score hid this, because the first specimen was already compressed by
+then. Re-scored from the retained runs
+(`reports/expansion/final-controller-20261021-v2/specimen-audit.json`):
+
+| Condition | Protocol completed | Scientifically valid | Biased specimens corrected |
+|---|---|---|---|
+| Direct | 2/4 | 1/4 | 0/2 (two runs had no scored masses) |
+| Extra reasoning | 4/4 | 2/4 | 0/4 |
+| Rehearsal | 4/4 | 2/4 | 2/4 |
+
+One planning sample per condition; descriptive only.
 
 ## What changed
 
