@@ -83,5 +83,9 @@ except Exception as exc:
 finally:
     if not report['episodes']:report['episodes']=[dict(condition='deterministic_reference',fixture='elastic_materials_robot_cell',initial_state='shared_support',calls=[],trace=trace,score=dict(operational_success=False,scientifically_valid=False),video=str((out/'execution.mp4').relative_to(ROOT)))]
     if report['status']=='failed':report['episodes'][0]['score']=dict(operational_success=False,scientifically_valid=False)
+    # Preserve the root controller error and contact evidence on failed attempts too.
+    if 'env' in locals():
+        evidence=env.evaluator_report();report['physical_error']=evidence.get('error')
+        with gzip.open(out/'physical-evidence.json.gz','wt') as f:json.dump(evidence,f)
     if video:report['video']=video.close()
     save();publish_progress(out,phase=report['status']);print('REFERENCE',report['status'],flush=True);backend.close()

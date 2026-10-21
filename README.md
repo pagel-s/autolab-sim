@@ -1,6 +1,6 @@
 # Autonomous lab benchmark — materials and biology
 
-## Current experimental work — 20 October 2026
+## Current experimental work — 21 October 2026
 
 Use the [execution tracker](docs/expansion-status.md) and [experimental runbook](docs/expansion-runbook.md) for the current work. The goal is **Rehearse before you experiment**: evaluate whether an agent can use independent simulation to protect the scientific validity of its final laboratory experiment.
 
@@ -8,7 +8,7 @@ Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Aren
 
 ```bash
 # Read actual acceptance evidence; nonzero means open gates remain
-python3 scripts/check_lab_readiness.py --strict
+python3 scripts/check_lab_readiness.py --local --strict
 
 # Inspect a reproducible launch plan without touching the GPU
 python3 scripts/run_lab_experiment.py --scenario materials --thinking --rehearsal full_robot --dry-run

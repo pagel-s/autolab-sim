@@ -16,7 +16,7 @@ API cannot edit that objective. Do not mark it complete to bypass that limit.
 | Parallel robotics | Sixteen physical arms passed bounded joint trajectories. Parallel complete sample-handling laboratories are not established. |
 | Cosmos | Native instrument-only and camera-conditioned full-cell loops both executed. Both stopped after one of two specimens; operational and scientific scores are false. Do not equate working inference integration with task success or visual reasoning benefit. |
 | Biology | Thinking 14B completed physical work and selected the correct top candidate but omitted required repeat requests; scientific score false. New independent repeats are not physically executed by this benchmark. |
-| Operator readiness | Launcher startup/execution/save/shutdown passed: 34 LLM calls, valid scientific result, zero unintended contacts, owned service exited with code 0. GPU ownership checks hardened. 139 regression tests passed. |
+| Operator readiness | Launcher startup/execution/save/shutdown passed: 34 LLM calls, valid scientific result, zero unintended contacts, owned service exited with code 0. GPU ownership checks hardened. 151 regression tests passed after endpoint-servo hardening. |
 | Reproduction | Second-machine execution is explicitly deferred by user. Local continuation retains every failed/interrupted attempt. |
 | Presentation | No new video or paper figure work. Tomorrow's parallel-lab figure concept is recorded below only. |
 
@@ -71,9 +71,30 @@ All three station-local candidate replays passed (maximum tracking error about 3
 
 `motion-recovery-applied-001` fixed the pickup but rejected an approximately 12 mm archive placement error. The retained follow-up `motion-recovery-applied-002` completed with one explicit reference-policy re-pick/place retry, maximum tracking error 3.33 mm, zero unintended contacts and the guarded route actually exercised. This retry is not injected into LLM execution.
 
-148 regression tests passed on the repaired source. The final worker `reports/expansion/final-setup-20261021-v1/status.json` now freezes the implementation and runs:
+148 regression tests passed on the repaired source. The final worker `reports/expansion/final-setup-20261021-v2/status.json` now freezes the implementation and runs:
 1. Real native Cosmos camera execution, verifying provenance survives native shutdown.
 2. Both physical elastic-instrument jobs on the repaired controller.
-3. A fresh full twelve-case thinking-agent comparison, `final-controller-20261021-v1`, and its independent failure audit.
+3. A fresh full twelve-case thinking-agent comparison, `final-controller-20261021-v2`, and its independent failure audit.
 
 Earlier comparison counts describe earlier controller versions; they are not substituted for the final-source study. The latest readiness audit keeps these final checks pending until their artifacts qualify. No new presentation media are in this queue.
+
+
+## Endpoint-servo hardening and final validation v2
+
+Final worker v1 stopped correctly before the agent comparison: elastic attempt
+003 rejected a 3.35 mm balance placement, then its retry failed a 15.3 mm retreat
+tracking check. Diagnostic attempt 004 reproduced the failure and preserved full
+physics evidence. The elastic reference runner now saves evaluator evidence even
+on failure; attempt 003 lacks that additional artifact and is not rewritten.
+
+The controller now sends the exact endpoint to IK after the interpolation when
+needed, bounded to three correction/settle attempts. It still drives the actual
+joint motors and retains the 8 mm failure limit and all contact checks. Three new
+tests cover convergence, persistent failure and no-op correction; all 151 tests
+passed. Elastic attempt 005 then completed both specimens, with scientific and
+operational success, zero unintended contacts and no placement retry.
+
+Worker v2 freezes this source and rechecks native Cosmos, the original pickup
+regression, elastic coupling (006), and all twelve final thinking comparisons.
+Its actual outcomes, not the successful component alone, decide local readiness.
+Earlier v1 and elastic attempts 003/004 remain failed evidence.

@@ -240,7 +240,20 @@ class IsaacBackend:
             self.tick()
         self.settle(80)
         error = float(np.linalg.norm(self.tcp()-target))
-        self.record('motion',target=target.tolist(),tracking_error_m=error,tcp_m=self.tcp().tolist(),joints=self.robot.get_joint_positions().tolist())
+        # The last interpolated IK command precedes the exact endpoint. Give
+        # the physical servo a bounded endpoint correction, never teleporting
+        # joints/specimens or relaxing the motion/contact acceptance limits.
+        corrections = 0
+        while error > .001 and corrections < 3:
+            action, ok = self.ik.compute_inverse_kinematics(target,
+                np.array(self.config['motion']['robot']['tcp_orientation_wxyz']),
+                position_tolerance=.0005, orientation_tolerance=.02)
+            if not ok: raise RuntimeError('endpoint IK failed')
+            self.robot.apply_action(action)
+            self.settle(80)
+            corrections += 1
+            error = float(np.linalg.norm(self.tcp()-target))
+        self.record('motion',target=target.tolist(),tracking_error_m=error,endpoint_corrections=corrections,tcp_m=self.tcp().tolist(),joints=self.robot.get_joint_positions().tolist())
         if error > .008: raise RuntimeError(f'blocked motion: {error:.4f} m')
 
     def grip(self, action):
