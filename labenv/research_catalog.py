@@ -19,7 +19,8 @@ def catalog(root=ROOT):
         try:data=json.loads(path.read_text())
         except (OSError,json.JSONDecodeError):continue
         rows=data.get('episodes',[]);scores=[e.get('score') or {} for e in rows]
-        runs.append(dict(id=str(path.relative_to(root)),status=data.get('status','unknown'),name=path.parent.name,episodes=len(rows),
+        runs.append(dict(id=path.relative_to(root).as_posix(),status=data.get('status','unknown'),name=path.parent.name,episodes=len(rows),
+          started=data.get('started_at_utc') or data.get('finished_at_utc'),
           valid=sum(bool(s.get('scientifically_valid')) for s in scores),scientific_scored=any(s.get('scientifically_valid') is not None for s in scores),
           operational=sum(bool(s.get('operational_success')) for s in scores),operational_scored=any(s.get('operational_success') is not None for s in scores),
           mode=data.get('spec',{}).get('final_execution','measured_contact_replay' if path.parent.name=='contact-agent' else 'unspecified'),
@@ -55,7 +56,7 @@ def facility_catalog(root=ROOT):
         interrupted=read('interruption.json')
         report=read('qualification.json');live=read('scheduler-live.json');audit=read('handoff-audit.json')
         frame=base/'live-frame.png'
-        runs.append(dict(id=str(base.relative_to(root)),name=(base.parent.name+'/'+base.name if base.name.startswith('world-') else base.name),status=report.get('status','unfinalized') if report else ('interrupted' if interrupted else 'unfinalized'),
+        runs.append(dict(id=base.relative_to(root).as_posix(),name=(base.parent.name+'/'+base.name if base.name.startswith('world-') else base.name),status=report.get('status','unfinalized') if report else ('interrupted' if interrupted else 'unfinalized'),
             frame_updated_s=frame.stat().st_mtime if frame.exists() else None,
             scheduler=live,control_service=read('control-service.json'),progress=read('progress.json'),audit=audit,
             final_sample_station=report.get('final_sample_station') if report else None,

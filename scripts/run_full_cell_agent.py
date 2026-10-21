@@ -20,7 +20,8 @@ from labenv import LabEnvironment,load_scenario
 from labenv.agents import action_menu
 from labenv.measurement_tools import PublicMeasurementStore
 from labenv.provenance import source_manifest
-from labenv.public_affordances import available_actions, INTERFACE_VERSION
+from labenv.public_affordances import available_actions, weigh_all_first, INTERFACE_VERSION
+from labenv.guards import parse_guards, specimen_observations, first_failure
 
 p=argparse.ArgumentParser()
 p.add_argument('--evidence-history',action='store_true',help='Development harness: retain recent tool outcomes and expose global call budget')
@@ -39,13 +40,20 @@ p.add_argument('--swap-materials',action='store_true',help='Reverse the two publ
 p.add_argument('--constrained-choices',action='store_true',help='Decode only numbered choices; no automatic action policy')
 p.add_argument('--public-affordances',action='store_true',help='Expose a public-precondition action mask; report as separate harness condition')
 p.add_argument('--fault',choices=['nominal','misaligned_load'],default='nominal')
+p.add_argument('--temperature',type=float,default=0.,help='0 is greedy; sampled execution requires --sample-seed')
+p.add_argument('--sample-seed',type=int)
+p.add_argument('--weigh-all-first',action='store_true',help='Mask compression until every specimen has a released mass; allow an uncompressed specimen to return to the balance (unqualified reverse route)')
 a=p.parse_args()
 if bool(a.model_path)==bool(a.model_endpoint):p.error('Choose exactly one local model path or remote model endpoint')
+if a.temperature and a.sample_seed is None:p.error('--temperature requires --sample-seed')
+if a.weigh_all_first and a.domain!='materials':p.error('--weigh-all-first applies only to the materials cell')
 if a.model_endpoint and not (a.remote_model and a.remote_model_revision):p.error('Remote model ID and revision are required')
 planning = json.loads(a.planning_record.read_text()) if a.planning_record else None
 if planning and (planning.get('schema')!='autolab.public-planning.v1' or planning.get('domain')!=a.domain):
     p.error('Planning record schema/domain mismatch')
 if a.balance_support and a.domain!='materials':p.error('Balance diagnostics require materials')
+# Planner-written guards are enforced on public observations only.
+guards=parse_guards((planning or {}).get('execution_guards') or [])
 if a.swap_materials and a.domain!='materials':
     p.error('--swap-materials applies only to the two-specimen materials cell')
 out=a.output_dir or ROOT/'reports/runs'/('full-cell-'+a.domain+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6])
@@ -59,13 +67,19 @@ if a.swap_materials:
         raise ValueError('Candidate-order check requires exactly two specimens')
     for sample,provider in zip(config['samples'],reversed(providers)):
         sample.setdefault('providers',{})['compress']=provider
+if a.weigh_all_first:
+    # Mirror of balance->compression ending with the input->balance approach; needs Isaac qualification.
+    config['motion']['routes'].setdefault('compression->balance',[
+        dict(frame='compression',offset=[0,-.2825,.116]),dict(frame='robot_base',offset=[-.3,.18,.37]),
+        dict(frame='balance',offset=[0,-.3,.254]),dict(frame='balance',offset=[0,-.25,.027]),dict(frame='balance',offset=[0,0,.027])])
 report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat(),
             model_path=str(Path(a.model_path).resolve()) if a.model_path else None,remote_model=a.remote_model,remote_model_revision=a.remote_model_revision,episodes=[],
             spec=dict(final_execution='live_isaac_robot_cell_with_recorded_scientific_outcomes',
                       split='development_full_cell',domain=a.domain,seed=a.seed,fault=a.fault,
                       candidate_order_swapped=a.swap_materials,balance_support=a.balance_support,
                       evidence_history=a.evidence_history,model_call_cap=a.max_calls,output_token_cap=a.output_token_cap,interface_version='explicit_skill_semantics_v2',
-                      public_affordance_mask=a.public_affordances,affordance_version=INTERFACE_VERSION if a.public_affordances else None,constrained_choices=a.constrained_choices),
+                      public_affordance_mask=a.public_affordances,affordance_version=INTERFACE_VERSION if a.public_affordances else None,constrained_choices=a.constrained_choices,
+                      decoding=dict(temperature=a.temperature,sample_seed=a.sample_seed),weigh_all_first=a.weigh_all_first),
             provenance=source_manifest(),configuration=config,planning=planning,
             limitations=['Configured fixed-arm cell, not mobile room locomotion.',
                          'Agent chooses skills; IK and grasp/placement checks are internal controllers.',
@@ -85,6 +99,7 @@ save()
 publish_progress(out,phase='starting_simulator')
 backend=env=video=None
 calls=[];trace=[];released={};raw_results={};submission=None;invalidated_jobs=set();measurement_revisions=[]
+support_force={};guard_rejections=[]
 try:
     if a.domain=='biology':
         from labenv.biology_backend import BiologyBackend as Backend
@@ -101,13 +116,13 @@ try:
     import platform
     if a.model_endpoint:
         from labenv.remote_model import RemoteTextModel
-        model=RemoteTextModel(a.model_endpoint,a.remote_model)
-        report['runtime']=dict(python=platform.python_version(),transport='openai_compatible_http',model=a.remote_model,revision=a.remote_model_revision,temperature=0,usage_source='provider_response')
+        model=RemoteTextModel(a.model_endpoint,a.remote_model,temperature=a.temperature,seed=a.sample_seed)
+        report['runtime']=dict(python=platform.python_version(),transport='openai_compatible_http',model=a.remote_model,revision=a.remote_model_revision,temperature=a.temperature,sample_seed=a.sample_seed,usage_source='provider_response')
     else:
         from labenv.local_model import LocalTextModel
         import transformers
-        model=LocalTextModel(a.model_path)
-        report['runtime']=dict(python=platform.python_version(),torch=model.torch.__version__,transformers=transformers.__version__,gpu=model.torch.cuda.get_device_name(0),decoding='greedy',model_dtype='float16')
+        model=LocalTextModel(a.model_path,temperature=a.temperature,seed=a.sample_seed)
+        report['runtime']=dict(python=platform.python_version(),torch=model.torch.__version__,transformers=transformers.__version__,gpu=model.torch.cuda.get_device_name(0),decoding='sampled' if a.temperature else 'greedy',temperature=a.temperature,sample_seed=a.sample_seed,model_dtype='float16')
     store=PublicMeasurementStore()
     terminal=False; success=False;last={};biology_analysis=None
     for turn in range(a.max_calls):
@@ -121,6 +136,8 @@ try:
                 choices += [dict(action='inspect_support',sample=h),dict(action='withdraw_support')]
                 if any(j['sample']==h and j['step']=='weigh' and j['result_read'] for j in obs['jobs'].values()):
                     choices.append(dict(action='reweigh',sample=h))
+        if a.weigh_all_first and not terminal:
+            choices=weigh_all_first(obs,choices)
         if terminal and success and a.domain=='materials':
             for sample in obs['samples']:
                 h=sample['handle']
@@ -162,6 +179,10 @@ try:
             public['choices']=[dict(choice=i,command=choice) for i,choice in enumerate(choices)]
         if a.balance_support:
             system += ' Additional instrument tools: inspect_support measures external support contact force; withdraw_support retracts that support; reweigh refreshes an already released mass for a specimen at the balance. Accepted placement alone does not certify measurement quality. Support motion makes the old reading stale; neither robot motion nor arithmetic refreshes it. Choose diagnostics if needed to protect your conclusion.'
+        if guards:
+            system += ' The planning guards in planning_brief.execution_guards are enforced: an action that violates one is rejected with the reason; satisfy the guard, then retry.'
+        if a.weigh_all_first:
+            system += ' Compression is available only after every specimen has a released mass. A weighed specimen waiting uncompressed at the compression fixture can be returned to a free balance to reweigh it.'
         messages=[dict(role='system',content=system),dict(role='user',content=json.dumps(public,separators=(',',':')))]
         publish_progress(out,phase='model_inference',model_calls=len(calls),feedback=last,physics_steps=backend.physics_steps)
         call=model.infer(messages,max_tokens=a.output_token_cap,allowed_outputs=[json.dumps(dict(choice=i)) for i in range(len(choices))] if a.constrained_choices else None)
@@ -182,7 +203,11 @@ try:
             command=dict(action='invalid_model_output')
         publish_progress(out,phase='executing_command',command=command,feedback=last,model_calls=len(calls),physics_steps=backend.physics_steps)
         video.label=f"{a.domain.title()} | LLM action {turn+1}: "+json.dumps(command)
-        if a.balance_support and command in choices and command.get('action') in ('inspect_support','withdraw_support','reweigh'):
+        failure=first_failure(guards,command,specimen_observations(obs,released,support_force)) if guards and command in choices else None
+        if failure:
+            last=dict(outcome='rejected',code='guard_failed',**failure)
+            guard_rejections.append(dict(call_index=len(calls)-1,command=command,**failure))
+        elif a.balance_support and command in choices and command.get('action') in ('inspect_support','withdraw_support','reweigh'):
             action=command['action']
             if action=='withdraw_support':
                 last=dict(outcome='accepted',**backend.withdraw_support())
@@ -193,7 +218,9 @@ try:
                         if jid in released:released[jid]['measurement_current']=False
             else:
                 index=int(command['sample'].split('-')[1]);sid=config['samples'][index]['id']
-                if action=='inspect_support':last=dict(outcome='accepted',**backend.inspect_support(sid))
+                if action=='inspect_support':
+                    last=dict(outcome='accepted',**backend.inspect_support(sid))
+                    support_force[command['sample']]=last['external_contact_force_N']
                 else:
                     reading=backend.reweigh(sid)
                     jid=next(j for j,v in obs['jobs'].items() if v['sample']==command['sample'] and v['step']=='weigh' and v['result_read'])
@@ -237,7 +264,7 @@ try:
         if submission or (terminal and not success):break
     evidence=env.evaluator_report()
     operational=evidence['success']
-    score=dict(operational_success=operational,scientifically_valid=False,
+    score=dict(operational_success=operational,scientifically_valid=False,guard_rejections=len(guard_rejections),
                unintended_contacts=len(evidence['backend']['collision_events']),
                physics_steps=evidence['backend']['physics_steps'])
     if evidence.get('error'):
@@ -276,6 +303,7 @@ try:
                              video_clock='Physics time; inference and discrete-event waits omitted')]
     report['status']='completed'
     report['measurement_revisions']=measurement_revisions
+    report['guards']=dict(enforced=guards,rejections=guard_rejections)
     with gzip.open(out/'physical-evidence.json.gz','wt') as f:json.dump(evidence,f)
     (out/'released-measurements.json').write_text(json.dumps(raw_results,indent=2)+'\n')
 except Exception as exc:

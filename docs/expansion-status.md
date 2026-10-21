@@ -5,6 +5,18 @@ mobile and scientific-process extensions. This is the maintained work tracker;
 the native goal remains an older usage-limited instrument-library goal and its
 API cannot edit that objective. Do not mark it complete to bypass that limit.
 
+## Rehearsal ablation — prepared 2026-10-21, not yet run
+
+See [rehearsal ablation](rehearsal-ablation.md). Trace review of
+`final-controller-20261021-v2` found one effective planning sample per condition,
+agent rehearsals that never tried `withdraw_support`, and an executor that ignored
+a correct brief. Per-specimen re-scoring: rehearsal corrected 2/4 biased
+specimens, extra reasoning 0/4. Prepared: `full-cell-rehearsal-ablation-v1`
+(84 sampled runs, oracle/placebo arms and `rehearsal_guard`, where rehearsal
+writes enforced guards instead of advice) and `full-cell-weigh-all-first-v1`
+(18 runs; its compression->balance route needs physical qualification first).
+Parallel batches use one worker per GPU. Software only; no Isaac evidence yet.
+
 ## Active stretch closure — 2026-10-21
 
 The current authorized sequence is mobile scientific diagnosis/reweighing,

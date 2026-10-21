@@ -6,6 +6,8 @@ Use the [execution tracker](docs/expansion-status.md) and [experimental runbook]
 
 Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. The [readiness audit](reports/lab-readiness.json) now passes all 29 local integration gates, including mobile scientific handoff and elastic instrument coupling. The final twelve-case study has zero fatal motion errors or unintended contacts; scientific-valid counts are direct 1/4, extra reasoning 2/4 and rehearsal 2/4. A separate physical-facility audit now passes 20/20 checks for three-station scheduler execution, real docking recovery, a declared-obstacle detour, two concurrent complete labs and external HTTP control. General room layouts, native GPU-batched complete labs, richer process models and second-machine reproduction remain open in the tracker. No rehearsal advantage or new-material discovery is claimed.
 
+**Follow-up (not yet run on Isaac):** the [rehearsal ablation](docs/rehearsal-ablation.md) re-scores that study per specimen (rehearsal corrected 2/4 biased specimens, extra reasoning 0/4), adds oracle and placebo control arms, a `rehearsal_guard` arm in which rehearsal writes checks the harness enforces, sampled repeats and one-worker-per-GPU parallel batches.
+
 ```bash
 # Read actual acceptance evidence; nonzero means open gates remain
 python3 scripts/check_lab_readiness.py --local --strict

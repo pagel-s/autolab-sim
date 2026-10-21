@@ -3,7 +3,12 @@ import time
 
 
 class LocalTextModel:
-    def __init__(self, path):
+    def __init__(self, path, temperature=0, seed=None):
+        if temperature and seed is None:
+            raise ValueError("Sampled decoding requires an explicit seed")
+        self.temperature = temperature
+        self.seed = seed
+        self.calls = 0
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.torch = torch
@@ -30,11 +35,18 @@ class LocalTextModel:
                     raise RuntimeError("Generated prefix outside constrained action schema")
                 return list(allowed)
             generation["prefix_allowed_tokens_fn"] = allowed_tokens
+        call_seed = None if self.seed is None else self.seed*100000 + self.calls
+        self.calls += 1
+        if self.temperature:
+            self.torch.manual_seed(call_seed)
+            generation.update(do_sample=True, temperature=self.temperature)
+        else:
+            generation["do_sample"] = False
         start = time.monotonic()
         with self.torch.inference_mode():
             tokens = self.model.generate(**inputs, max_new_tokens=max_tokens,
-                                         do_sample=False, pad_token_id=self.tokenizer.eos_token_id, **generation)
+                                         pad_token_id=self.tokenizer.eos_token_id, **generation)
         n = inputs["input_ids"].shape[-1]
         return dict(text=self.tokenizer.decode(tokens[0, n:], skip_special_tokens=True),
                     seconds=time.monotonic()-start, input_tokens=n,
-                    output_tokens=tokens.shape[-1]-n)
+                    output_tokens=tokens.shape[-1]-n, temperature=self.temperature, seed=call_seed)
