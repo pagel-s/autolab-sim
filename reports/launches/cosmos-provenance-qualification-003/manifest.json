@@ -1,0 +1,64 @@
+{
+  "status": "completed",
+  "scenario": "materials",
+  "rehearsal": "none",
+  "seed": 631,
+  "model": "cosmos3-edge-native",
+  "revision": "344d602b128d1bbdacb43b08d0a3626f46343e29",
+  "server": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.venv-cosmos3/bin/python",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_native_visual_agent.py",
+    "--model-path",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/models/models--nvidia--Cosmos3-Edge/snapshots/344d602b128d1bbdacb43b08d0a3626f46343e29",
+    "--model-id",
+    "cosmos3-edge-native",
+    "--revision",
+    "344d602b128d1bbdacb43b08d0a3626f46343e29",
+    "--port",
+    "8792",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/deployments/cosmos-provenance-qualification-003"
+  ],
+  "planner": null,
+  "execution": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_full_cell_visual_agent.py",
+    "--domain",
+    "materials",
+    "--model-endpoint",
+    "http://127.0.0.1:8792/v1",
+    "--remote-model",
+    "cosmos3-edge-native",
+    "--remote-model-revision",
+    "344d602b128d1bbdacb43b08d0a3626f46343e29",
+    "--seed",
+    "631",
+    "--public-affordances",
+    "--constrained-choices",
+    "--evidence-history",
+    "--output-token-cap",
+    "192",
+    "--output-dir",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/runs/cosmos-provenance-qualification-003",
+    "--balance-support",
+    "shared",
+    "--visual"
+  ],
+  "replay": "http://127.0.0.1:8785/?run=cosmos-provenance-qualification-003",
+  "candidate_order_swapped": false,
+  "result": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/runs/cosmos-provenance-qualification-003/results.json",
+  "scores": [
+    {
+      "operational_success": false,
+      "scientifically_valid": false,
+      "unintended_contacts": 0,
+      "physics_steps": 24560
+    }
+  ],
+  "model_shutdown": {
+    "status": "stopped",
+    "returncode": 0
+  }
+}

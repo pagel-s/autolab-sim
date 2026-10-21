@@ -7,14 +7,15 @@ is deferred and portability is not yet qualified.
 
 ## Current validation
 
-The final worker is `reports/expansion/final-setup-20261021-v2/status.json`.
-It runs native Cosmos provenance, the elastic instrument with the repaired robot
-controller, then a fresh twelve-case thinking-agent comparison. Its source hashes
-are frozen: do not edit runtime Python, benchmarks or configurations while active.
-Worker v1 stopped on a physical handling regression; its failed artifacts remain.
-Bounded exact-endpoint servo correction passed the subsequent two-specimen elastic
-qualification. The fresh study is `reports/expansion/final-controller-20261021-v2/status.json`.
-Earlier studies remain separate evidence, with their failures preserved.
+Final worker `reports/expansion/final-setup-20261021-v2/status.json` completed
+successfully at 05:58:58 UTC on 21 October. Native Cosmos provenance, pickup
+regression, elastic coupling and the fresh twelve-case comparison are qualified.
+The owned model stopped cleanly. The GPU is available for a new experiment.
+
+Final study: `reports/expansion/final-controller-20261021-v2/status.json`.
+Scientific-valid counts: direct 1/4, extra reasoning 2/4, rehearsal 2/4; no
+advantage over extra reasoning demonstrated. No fatal motion errors or unintended
+contacts occurred. Earlier failed workers and studies remain separate evidence.
 
 Check local acceptance:
 
@@ -42,7 +43,7 @@ session. Use the run catalog at **http://127.0.0.1:8785/** for saved execution a
 rehearsal trials. Replay accepts a unique run name or complete report path.
 Recordings show physics time; they omit model latency and event-level waits.
 
-After the validation worker releases the GPU, launch one experiment:
+Launch one experiment:
 
 ```bash
 # Nominal two-specimen materials workflow
@@ -151,7 +152,7 @@ The earlier non-thinking 14B comparison scored 1/4 scientifically valid in each
 condition. The completed earlier thinking study scored direct 1/4, extra reasoning
 2/4, rehearsal 1/4. These four-case development results show no rehearsal advantage;
 they are neither powered generalization studies nor new material discoveries.
-The final repaired-controller study is separate and must be reported separately.
+The final repaired-controller study is separate: direct 1/4, extra reasoning 2/4, rehearsal 2/4 scientifically valid. Keep it distinct from earlier studies.
 
 Original interrupted workers are labelled interrupted, not silently resumed or
 overwritten. Recovery provenance and exact source deltas are in

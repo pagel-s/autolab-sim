@@ -5,16 +5,65 @@ mobile and scientific-process extensions. This is the maintained work tracker;
 the native goal remains an older usage-limited instrument-library goal and its
 API cannot edit that objective. Do not mark it complete to bypass that limit.
 
+## Current milestone: local integrated platform qualified
+
+Completed 2026-10-21 at 05:58:58 UTC. The strict local readiness audit passes
+**24/24 local gates**. Second-machine reproduction remains deferred. This closes
+the bounded local integration/validation milestone, **not the broader ambition of
+an extensible, room-scale autonomous scientific laboratory**.
+
+The final twelve-case study on repaired source completed with no fatal physical
+motion errors and no unintended contacts:
+
+| Condition | Operational completion | Scientifically valid |
+|---|---:|---:|
+| Direct execution | 2/4 | 1/4 |
+| Extra reasoning | 4/4 | 2/4 |
+| GPU rehearsal | 4/4 | 2/4 |
+
+Independent audit: five scientifically valid episodes, five completed episodes
+accepting biased masses, two agent early stops. Rehearsal corrected the second
+specimen in one shared-support episode but left the first biased. No advantage
+over extra reasoning is demonstrated; four authored development cases per
+condition do not establish statistical generalization.
+
+Evidence: `reports/expansion/final-controller-20261021-v2/` and
+`reports/expansion/final-setup-20261021-v2/`. The owned model stopped with code 0.
+151 regression tests passed. The previous studies and failed engineering attempts
+remain preserved, not overwritten by these results.
+
+### Environment, features and stretch goals: what remains open
+
+The next work is not simply more agent comparisons. Keep these distinct from the
+bounded integration gates above:
+
+| Goal | Current implementation | Open development/validation |
+|---|---|---|
+| Flexible laboratory configurations | Workflow dependencies, capabilities, device/sample state, layouts and measurement-provider contracts; larger facility scheduler/API | Qualify new layouts; physically connect the larger facility rooms to the mobile scientific workflow |
+| Room-scale autonomy | Actual mobile navigation, docking, contact transfer and assay at one authored workstation | Multiple physical workstations, collision-aware routing, docking variation, perception and recovery across rooms |
+| Embodied-control extension | Physical arm skills, contact checks, exact-state IK controller and bounded endpoint recovery | General manipulation or learned policies; arbitrary geometry and layout generalization |
+| Parallel whole laboratories | Native Arena scientific tasks at 16 independent worlds; 16 bounded physical arm trajectories | Complete parallel sample-handling/experiment episodes, isolation and measured end-to-end throughput |
+| Rich process simulation | Numerically verified Warp axial elasticity coupled to physical instrument loading | Validated nonlinear/deformable models, fracture or fluidics; these are not currently implemented capabilities |
+| Biology experimental closure | Physical plate workflow, sourced controls, numerical interpretation and repeat decisions | Execute independent repeat workflows and produce appropriately modelled new observations, beyond requesting them |
+| Autonomous experimental selection | Existing sourced campaign interfaces and agent scientific decisions | Rehearsal-conditioned adaptive campaigns with budgeted selection, uncertainty, controls and held-out evaluation |
+| Visual scientific diagnosis | Native Cosmos camera/action loop with verified inputs and source provenance | Demonstrate useful diagnosis/recovery against independent evidence; current task failures are retained |
+| Scientific decision flexibility | Measurement inspection/intervention/reweigh and constrained final ranking | Late abstention, reopening archived samples and revising completed experimental plans |
+| Generalization and portability | Reproducible local commands, frozen sources, independent audits | New workflows/held-out cases, repetitions and second-machine reproduction |
+
+These remain open goals, not silently covered by “integration passed.” Do not
+claim a general-purpose digital twin, learned laboratory robot, experimental
+material validation or a new scientific discovery from the current evidence.
+
 | Work package | Current evidence / remaining acceptance |
 |---|---|
-| Core full-cell operation | Real LLM success on a nominal case; independent scripted support diagnosis/recovery passed. Robot skill failures remain in development results and must not be attributed to reasoning alone. |
+| Core full-cell operation | Real LLM success on a nominal case; independent scripted support diagnosis/recovery passed. Earlier robot skill failures remain retained; the final twelve-case controller audit has no fatal motion errors. |
 | Comparative science | Complete non-thinking 14B study: 1/4 scientifically valid in each of direct, extra reasoning and rehearsal. No benefit established. Thinking study completed through explicit continuation: direct 1/4, extra reasoning 2/4, rehearsal 1/4 scientifically valid. No rehearsal advantage established. Original interrupted attempt remains retained. |
 | Whole-workflow rehearsal | Four agent-selected full physical reference rollouts completed in separate worlds. Independent final LLM execution ran but stopped before completing archival; integration works, successful scientific transfer is not established. |
 | Mobile science | Both scripted and real 14B LLM runs passed navigation, docking, contact grasp/deposit, weighing and elastic assay within the same world. Authored workstation, exact odometry and privileged IK; not general room navigation. |
-| Elastic device integration | `full-cell-elastic-reference-002` passed both physical specimen workflows and independent numerical scoring, zero unintended contacts. Attempt 001 exposed a missing public readout field and is retained. Authored event-level small-strain solver, no fracture/deforming robot-contact claim. |
+| Elastic device integration | `full-cell-elastic-reference-006` passed both physical specimen workflows on the final controller with independent numerical scoring and zero unintended contacts. Attempts 001, 003 and 004 are retained failures. Authored event-level small-strain solver, no fracture/deforming robot-contact claim. |
 | Native Arena | Independent commands/reset isolation passed at 16 worlds. Standard native policy runner passed 32 episodes across 16 worlds with scientific success rate 1.0 using a transparent sensor-based reference policy. High-level instrument actions, not robot motor policy training. |
 | Parallel robotics | Sixteen physical arms passed bounded joint trajectories. Parallel complete sample-handling laboratories are not established. |
-| Cosmos | Native instrument-only and camera-conditioned full-cell loops both executed. Both stopped after one of two specimens; operational and scientific scores are false. Do not equate working inference integration with task success or visual reasoning benefit. |
+| Cosmos | Native instrument-only and camera-conditioned full-cell loops both executed. Final camera rerun 003 passed input/provenance audit (14 image-bearing calls, 11 distinct raw frames). Models stopped after one of two specimens; operational and scientific scores are false. Do not equate working inference integration with task success or visual reasoning benefit. |
 | Biology | Thinking 14B completed physical work and selected the correct top candidate but omitted required repeat requests; scientific score false. New independent repeats are not physically executed by this benchmark. |
 | Operator readiness | Launcher startup/execution/save/shutdown passed: 34 LLM calls, valid scientific result, zero unintended contacts, owned service exited with code 0. GPU ownership checks hardened. 151 regression tests passed after endpoint-servo hardening. |
 | Reproduction | Second-machine execution is explicitly deferred by user. Local continuation retains every failed/interrupted attempt. |
@@ -76,7 +125,7 @@ All three station-local candidate replays passed (maximum tracking error about 3
 2. Both physical elastic-instrument jobs on the repaired controller.
 3. A fresh full twelve-case thinking-agent comparison, `final-controller-20261021-v2`, and its independent failure audit.
 
-Earlier comparison counts describe earlier controller versions; they are not substituted for the final-source study. The latest readiness audit keeps these final checks pending until their artifacts qualify. No new presentation media are in this queue.
+Earlier comparison counts describe earlier controller versions; they are not substituted for the final-source study. These final checks subsequently qualified in worker v2; see the current milestone above. No new presentation media are in this queue.
 
 
 ## Endpoint-servo hardening and final validation v2
@@ -98,3 +147,5 @@ Worker v2 freezes this source and rechecks native Cosmos, the original pickup
 regression, elastic coupling (006), and all twelve final thinking comparisons.
 Its actual outcomes, not the successful component alone, decide local readiness.
 Earlier v1 and elastic attempts 003/004 remain failed evidence.
+
+Final v2 prerequisites completed: native Cosmos provenance, pickup regression 003 (no retry, maximum tracking error 3.14 mm, zero unintended contacts), and elastic coupling 006 (both specimens scientifically valid, zero unintended contacts). The twelve-case final controller comparison is now executing.

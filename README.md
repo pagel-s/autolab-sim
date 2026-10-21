@@ -4,7 +4,7 @@
 
 Use the [execution tracker](docs/expansion-status.md) and [experimental runbook](docs/expansion-runbook.md) for the current work. The goal is **Rehearse before you experiment**: evaluate whether an agent can use independent simulation to protect the scientific validity of its final laboratory experiment.
 
-Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. Integrated stretch extensions are under validation; the [readiness audit](reports/lab-readiness.json) explicitly separates passed component checks from pending full-lab gates. No rehearsal advantage or new-material discovery is claimed.
+Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. The [readiness audit](reports/lab-readiness.json) now passes all 24 local integration gates, including mobile scientific handoff and elastic instrument coupling. The final twelve-case study has zero fatal motion errors or unintended contacts; scientific-valid counts are direct 1/4, extra reasoning 2/4 and rehearsal 2/4. Larger-room physical integration, parallel complete laboratories, richer process models and second-machine reproduction remain open in the tracker. No rehearsal advantage or new-material discovery is claimed.
 
 ```bash
 # Read actual acceptance evidence; nonzero means open gates remain
