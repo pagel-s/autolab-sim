@@ -73,7 +73,7 @@ report=dict(status='running',started_at_utc=datetime.now(timezone.utc).isoformat
                          'Video records actual physics frames, omitting inference and discrete-event instrument waits.',
                          'Single exploratory run; no comparative rehearsal claim.'])
 (out/'source').mkdir()
-for path in [Path(__file__), ROOT/'labenv/episode_video.py', ROOT/'labenv/isaac_backend.py',
+for path in [Path(__file__), ROOT/'labenv/episode_video.py', ROOT/'labenv/isaac_backend.py',ROOT/'labenv/pick_approach.py',
              ROOT/'labenv/biology_backend.py',ROOT/'labenv/environment.py',ROOT/'labenv/local_model.py',ROOT/'labenv/public_affordances.py',ROOT/'labenv/run_events.py',ROOT/'labenv/biology_analysis.py',ROOT/'labenv/balance_diagnostic_backend.py',ROOT/'labenv/remote_model.py']:
     (out/'source'/path.name).write_bytes(path.read_bytes())
 

@@ -83,7 +83,7 @@ $('imageSelect').onchange=showImage;function imageMove(d){$('imageSelect').selec
 $('imagePrev').onclick=()=>imageMove(-1);$('imageNext').onclick=()=>imageMove(1);
 async function init(){registry=await request('/api/catalog');for(const r of registry.runs){option($('runSelect'),r.name,r.id);const tr=document.createElement('tr');for(const v of [r.name,r.mode,r.episodes,r.operational_scored?r.operational:"—",r.scientific_scored===false?"—":r.valid,r.status]){const td=document.createElement('td');td.textContent=v;tr.append(td)}const td=document.createElement('td'),b=document.createElement('button');b.textContent='Replay';b.onclick=()=>{loadRun(r.id).then(()=>tab('replay')).catch(fail)};td.append(b);tr.append(td);$('runs').append(tr)}
 for(const [n,v] of [['Recorded runs',registry.runs.length],['Episodes',registry.runs.reduce((a,r)=>a+r.episodes,0)],['Camera observations',registry.images.length]]){const d=document.createElement('div');d.className='stat';const b=document.createElement('b');b.textContent=v;d.append(b,document.createTextNode(n));$('stats').append(d)}
-registry.images.forEach((o,i)=>option($('imageSelect'),`${i+1} · ${o.split} · ${o.phase} · ${o.view}`,i));if(registry.images.length)showImage();if(registry.runs.length){const requested=new URLSearchParams(location.search).get('run');const selected=registry.runs.find(r=>r.name===requested)||(registry.runs.filter(r=>r.episodes>0).at(-1))||registry.runs.at(-1);await loadRun(selected.id);if(requested)tab('replay')}await refresh()}
+registry.images.forEach((o,i)=>option($('imageSelect'),`${i+1} · ${o.split} · ${o.phase} · ${o.view}`,i));if(registry.images.length)showImage();if(registry.runs.length){const requested=new URLSearchParams(location.search).get('run');const selected=registry.runs.find(r=>r.id===requested||r.name===requested)||(registry.runs.filter(r=>r.episodes>0).at(-1))||registry.runs.at(-1);await loadRun(selected.id);if(requested)tab('replay')}await refresh()}
 async function pollAgent(){
  if($('live').classList.contains('hidden'))return;
  try{
@@ -92,7 +92,7 @@ async function pollAgent(){
  $('livePhase').textContent=status.phase.replaceAll('_',' ');$('liveStamp').textContent=latest.name+' · '+status.updated_at_utc;
  $('liveCommand').textContent=status.command?json(status.command):'No command executing';$('liveFeedback').textContent=json(status.feedback);
  $('agentFrame').src=base+'live-frame.png?t='+Date.now();$('frameStatus').textContent=['completed','failed'].includes(status.phase)?'Run ended. Showing its last captured frame.':'Camera refreshed every second; model inference does not advance physics.';
- $('liveReplay').href='/?run='+encodeURIComponent(latest.name);
+ $('liveReplay').href='/?run='+encodeURIComponent(latest.id);
  }catch(e){$('livePhase').textContent='No live progress available yet';}
 }
 setInterval(pollAgent,1000);

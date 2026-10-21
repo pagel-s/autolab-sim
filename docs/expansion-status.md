@@ -63,3 +63,17 @@ All original local integration gates passed, including the actual one-command la
 - Cosmos adapter provenance previously relied on a wrapper `finally` that native simulator shutdown can bypass. The adapter now persists before inference; an abrupt-exit subprocess test passes. A real camera-mode rerun must write `reports/runs/cosmos-provenance-qualification-002/visual-adapter.json` before this gate closes. Original image inputs were independently hash-audited and the original adapter reconstructed against its pre-run queue hash.
 
 `python3 scripts/check_lab_readiness.py --local --strict` checks the accepted local scope while retaining second-machine reproduction as visibly deferred. No paper figure or edited video is being produced.
+
+
+## Applied controller and final-source validation
+
+All three station-local candidate replays passed (maximum tracking error about 3.1 mm). The original route independently reproduced the 0.1591 m blocked motion. Production now opts only the compression station into direct pickup from its already-reached retreat position; other positions keep their configured transit.
+
+`motion-recovery-applied-001` fixed the pickup but rejected an approximately 12 mm archive placement error. The retained follow-up `motion-recovery-applied-002` completed with one explicit reference-policy re-pick/place retry, maximum tracking error 3.33 mm, zero unintended contacts and the guarded route actually exercised. This retry is not injected into LLM execution.
+
+148 regression tests passed on the repaired source. The final worker `reports/expansion/final-setup-20261021-v1/status.json` now freezes the implementation and runs:
+1. Real native Cosmos camera execution, verifying provenance survives native shutdown.
+2. Both physical elastic-instrument jobs on the repaired controller.
+3. A fresh full twelve-case thinking-agent comparison, `final-controller-20261021-v1`, and its independent failure audit.
+
+Earlier comparison counts describe earlier controller versions; they are not substituted for the final-source study. The latest readiness audit keeps these final checks pending until their artifacts qualify. No new presentation media are in this queue.

@@ -30,7 +30,7 @@ try:
    if local:command.append('--local-approach')
    with (a.output/(trial.name+'.log')).open('w') as log:r=subprocess.run(command,cwd=ROOT,env={**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'},stdout=log,stderr=subprocess.STDOUT,timeout=1200)
    artifact=trial/'qualification.json';data=json.loads(artifact.read_text()) if artifact.exists() else {}
-   job.update(status=data.get('status','missing'),returncode=r.returncode,error=data.get('error'),max_tracking_error_m=data.get('max_tracking_error_m'));save()
+   job.update(status=data.get('status','missing'),returncode=r.returncode,error=data.get('physical_error') or data.get('error'),max_tracking_error_m=data.get('max_tracking_error_m'));save()
   candidate=[j for j in report['jobs'] if j['local_approach']]
   report['original_failure_reproduced']='blocked motion' in str(report['jobs'][0].get('error'))
   report['status']='candidate_qualified' if all(j['status']=='passed' and j['returncode']==0 for j in candidate) else 'candidate_failed'

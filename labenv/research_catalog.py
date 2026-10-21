@@ -9,7 +9,10 @@ from urllib.parse import unquote,urlparse
 from .research_viewer import ROOT,handler_for as legacy_handler_for
 
 def catalog(root=ROOT):
-    paths=[root/'reports/contact-agent/results.json',root/'reports/contact-agent-live/results.json',*sorted((root/'reports/runs').glob('*/results.json'))]
+    paths=[root/'reports/contact-agent/results.json',root/'reports/contact-agent-live/results.json',
+           *sorted((root/'reports/runs').glob('*/results.json')),
+           *sorted((root/'reports/planning').glob('**/results.json')),
+           *sorted((root/'reports/launches').glob('*/planning/**/results.json'))]
     runs=[]
     for path in paths:
         if not path.exists():continue

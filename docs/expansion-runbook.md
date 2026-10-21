@@ -334,3 +334,18 @@ python3 scripts/check_lab_readiness.py --local --strict
 ```
 
 A nonzero exit currently also includes pending controller-regression and actual Cosmos metadata-persistence checks. Second-machine reproduction remains recorded but is excluded by `--local`.
+
+
+## Final controller run
+
+The guarded compression pickup is applied. It skips the global detour only within 8 mm of the station's retreat and only for an explicitly opted-in station. Configured transits remain active elsewhere. Contact, lift, collision and placement checks are unchanged. A fresh physical regression completed with one explicitly recorded placement retry; the real LLM runner has no automatic recovery policy.
+
+Current validation worker: `reports/expansion/final-setup-20261021-v1/status.json`. Final fresh comparison: `reports/expansion/final-controller-20261021-v1/status.json`. Do not edit runtime Python or configuration files while this worker is active: hashes are checked before every job.
+
+The launcher now exposes the specimen-order variation used in the benchmark:
+
+```bash
+python3 scripts/run_lab_experiment.py --scenario materials --seed 623 --support clear --swap-materials --thinking --rehearsal contact
+```
+
+All full-workflow rehearsal trial reports are included in the research console. Replay accepts either a unique run name or its complete report path, so repeated trial names across plans remain distinguishable.

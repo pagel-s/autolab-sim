@@ -8,7 +8,7 @@ from labenv.run_events import publish_progress
 p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
 out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
 (out/'source').mkdir()
-for path in [Path(__file__),ROOT/'labenv/elastic_instrument_backend.py',ROOT/'labenv/elastic_process.py',ROOT/'labenv/balance_diagnostic_backend.py',ROOT/'labenv/isaac_backend.py',ROOT/'labenv/environment.py']:
+for path in [Path(__file__),ROOT/'labenv/elastic_instrument_backend.py',ROOT/'labenv/elastic_process.py',ROOT/'labenv/balance_diagnostic_backend.py',ROOT/'labenv/isaac_backend.py',ROOT/'labenv/pick_approach.py',ROOT/'labenv/environment.py']:
     (out/'source'/path.name).write_bytes(path.read_bytes())
 config=load_scenario(ROOT/'configs/materials.multi.environment.json')
 from recorded_materials import RecordedCompression

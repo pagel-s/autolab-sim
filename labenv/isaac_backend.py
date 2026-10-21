@@ -259,7 +259,13 @@ class IsaacBackend:
         self.select_sample(sid)
         self.allowed_finger_sample = sid
         profile = self.config['motion']['stations'][station]
-        for point in profile.get('pick_transit',self.config['motion'].get('pick_transit',[])):
+        from .pick_approach import pick_transit
+        retreat=self.frame(station)+profile['retreat'][-1] if profile.get('retreat') else None
+        configured=profile.get('pick_transit',self.config['motion'].get('pick_transit',[]))
+        transit=pick_transit(profile,self.config['motion'].get('pick_transit',[]),self.tcp(),retreat)
+        self.record('pickup_route',station=station,direct_from_retreat=bool(configured) and not transit,
+                    transit_waypoints=len(transit))
+        for point in transit:
             self.move_tcp(self.frame(point['frame'])+point['offset'])
         p = self.sample_pos().copy()
         self.move_tcp(self.frame(station)+profile['pick_approach'])
