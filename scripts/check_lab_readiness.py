@@ -3,7 +3,7 @@ import argparse,json,hashlib
 from pathlib import Path
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json');p.add_argument('--strict',action='store_true');p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json');p.add_argument('--stretch-audit',default='reports/stretch-closure-006/qualification.json',help='Explicit bounded stretch audit artifact, relative to repository root');p.add_argument('--strict',action='store_true');p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate');a=p.parse_args()
 checks=[]
 def artifact(name,path,predicate,scope):
  file=ROOT/path
@@ -49,7 +49,7 @@ def current_stretch_audit(d):
  return (d['status']=='passed' and len(d['checks'])==5 and all(c['status']=='passed' for c in d['checks'])
          and d['audit_source_sha256']==hashlib.sha256((ROOT/'scripts/audit_stretch_closure.py').read_bytes()).hexdigest()
          and bool(d['input_sha256']) and all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest for name,digest in d['input_sha256'].items()))
-artifact('scientific_recovery_stretch_closure','reports/stretch-closure-001/qualification.json',current_stretch_audit,'Five bounded gates: mobile diagnosis/reweigh, parallel recovery, independent API controllers, fresh simulated biology preparations and native camera-conditioned recovery; no generality claim')
+artifact('scientific_recovery_stretch_closure',a.stretch_audit,current_stretch_audit,'Five bounded gates: mobile diagnosis/reweigh, parallel recovery, independent API controllers, fresh simulated biology preparations and native camera-conditioned recovery; no generality claim')
 checks.append(dict(name='external_reproduction',status='pending',scope='Actual execution on a second compatible machine; local replay does not satisfy this gate'))
 r=dict(checked_at_utc=datetime.now(timezone.utc).isoformat(),status='ready' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,definition='Readiness is evidence per gate, not an assertion that every scientific agent succeeds. No figures or presentation media are generated.')
 r['core_reference_and_nominal_agent_passed']=all(c['status']=='passed' for c in checks if c['name'] in ('full_cell_engineering_recovery','full_cell_real_llm_success'))

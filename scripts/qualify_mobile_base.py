@@ -597,6 +597,9 @@ try:
 except Exception as exc:
     report.update(status='failed',error=repr(exc));raise
 finally:
+    from labenv.mobile_run_evidence import preserve_motion_evidence
+    preserve_motion_evidence(report,locals())
+    (out/'mobile_run_evidence.py').write_bytes((ROOT/'labenv/mobile_run_evidence.py').read_bytes())
     if 'video' in locals():report['video']=video.close()
     (out/'source.py').write_bytes(SOURCE_BYTES)
     if args.scientific_process:

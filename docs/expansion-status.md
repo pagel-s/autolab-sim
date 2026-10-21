@@ -94,7 +94,7 @@ cases concurrently.
 
 - [Current readiness audit](../reports/lab-readiness.json): open gates remain;
   earlier 24/24 and 29/29 milestones are historical scopes.
-- [Five-check stretch audit](../reports/stretch-closure-001/qualification.json):
+- [Latest five-check stretch audit](../reports/stretch-closure-006/qualification.json):
   **four passed, one not passed**. Passed: mobile diagnostic reweighing, parallel
   diagnostic isolation, independent controllers and fresh physical biology
   preparations. Not passed: native visual mobile recovery.
@@ -103,7 +103,7 @@ cases concurrently.
 - [Independent parallel controllers](../reports/parallel-controlled-facilities-001/qualification.json).
 - [Fresh biology repeats](../reports/biology-fresh-repeats-002/qualification.json):
   endpoint data are an **unvalidated stochastic surrogate**, not new empirical data.
-- [Latest visual recovery attempt](../reports/mobile-visual-diagnostic-003/qualification.json):
+- [Latest visual recovery attempt](../reports/mobile-visual-diagnostic-006/qualification.json):
   biased mass accepted. Earlier attempt 002 selected inspection/repair but failed
   response parsing; parser repair did not establish successful recovery.
 - [Final controller comparison](../reports/expansion/final-controller-20261021-v2/status.json):
@@ -111,7 +111,7 @@ cases concurrently.
   No advantage over extra reasoning is established. Four authored cases per
   condition are insufficient for a general performance claim.
 
-The latest recorded software regression is [208 passing tests](../reports/readiness-software-20261021-multiview-final/qualification.json). Software tests,
+The latest recorded software regression is [210 passing tests](../reports/readiness-software-20261021-evidence-final/qualification.json). Software tests,
 physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
@@ -122,16 +122,26 @@ The visual diagnostic interface supports three fixed named camera views with
 per-image hashes, recorded public requests and the model's actual selected action.
 Attempt 004 reached the physical diagnostic but failed response formatting;
 attempt 005 completed the scheduler workflow but accepted a biased 7.529 g mass,
-so scientific qualification failed. Both are retained. Attempt 006 is running with
+so scientific qualification failed. Both are retained. Attempt 006 used
 disclosed constrained-choice decoding, uniform render illumination and a repeated
-post-image action menu. No successful visual recovery is claimed.
+post-image action menu. It again accepted the biased mass; scheduler completion
+was true, scientific validity was false, and qualification failed. All three
+image hashes matched the native service input log. Its owned services stopped.
+No successful visual recovery is claimed.
 
-The observer now separates scheduler workflow completion from scientific validity,
-shows measured mass lineage and explicitly scoped navigation-contact evidence,
+The [browser-reviewed observer increment](../reports/hackathon-observer-review-20261021/qualification.json) now separates scheduler workflow completion from scientific validity,
+shows measured mass lineage, current recorded workflow milestones and explicitly
+scoped navigation-contact evidence,
 and displays diagnostic cameras even when inference fails. Browser checks verified
 the reference recovery (7.529 g → 8.000 g), the completed-but-invalid attempt 005,
-and loading of all three captured diagnostic views. General progress curves and
+and loading of all three captured diagnostic views. The milestone strip can show
+4/4 completed beside an invalid scientific result. General progress curves and
 comprehensive trajectory-safety coverage remain frontend/backend development work.
+
+A failure-path evidence fix now preserves measured motion/contact/custody metadata
+even when scientific qualification fails; early missing evidence stays absent.
+It has CPU regression coverage but has not yet been exercised by a fresh physical
+run. Existing failed reports are retained unchanged.
 
 [Frontend demo guideline](frontend-demo-guideline.md) specifies the proposed
 interactive control room, parallel laboratory wall, decision/evidence timeline,

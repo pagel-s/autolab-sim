@@ -1,5 +1,27 @@
 # Autonomous lab benchmark — materials and biology
 
+## Hackathon demo and evaluation
+
+The [ten-workstream hackathon tracker](docs/expansion-status.md) is the authoritative
+scope. The [frontend demo guideline](docs/frontend-demo-guideline.md) now includes
+AgentBoard/SafeLab research grounding and this principle: **Make invisible AI
+behaviour observable. Make scientific evaluation intuitive. Make every visual
+element carry evidence.**
+
+The observer displays recorded workflow milestones, completion, scientific
+validity and explicitly scoped contact evidence separately. Browser review verified
+both the reference recovery and a real native-model run that completed 4/4 workflow
+milestones while accepting a biased mass. Three-view Cosmos attempts 004–006
+remain unsuccessful recovery evidence; better illumination and valid response
+formatting did not establish useful diagnosis. The [current five-gate stretch
+audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
+
+Software regression: [210 tests passed](reports/readiness-software-20261021-evidence-final/qualification.json).
+A new failure-path reporting fix preserves observed motion facts when scientific
+scoring fails; that fix has software coverage and awaits a fresh physical run.
+The full proposed frontend, native GPU-batched complete labs, broader physical
+recovery and adaptive experimentation remain open in the tracker.
+
 ## Current experimental work — 21 October 2026
 
 Use the [execution tracker](docs/expansion-status.md) and [experimental runbook](docs/expansion-runbook.md) for the current work. The goal is **Rehearse before you experiment**: evaluate whether an agent can use independent simulation to protect the scientific validity of its final laboratory experiment.

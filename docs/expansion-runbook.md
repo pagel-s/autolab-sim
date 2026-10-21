@@ -205,7 +205,9 @@ python3 scripts/audit_stretch_closure.py \
   --output reports/stretch-closure-005-RECHECK/qualification.json
 ```
 
-A nonzero audit exit is expected for unsuccessful recovery. Attempts 004 and 005
-failed qualification and remain preserved. The observer displays workflow
+A nonzero audit exit is expected for unsuccessful recovery. Attempts 004, 005 and 006
+failed qualification and remain preserved. Readiness uses the explicit bounded
+stretch artifact selected by `check_lab_readiness.py --stretch-audit`; the default
+is the retained attempt-006 audit. The observer displays workflow
 completion separately from scientific validity; limited navigation-contact
 evidence must not be read as comprehensive laboratory safety certification.
