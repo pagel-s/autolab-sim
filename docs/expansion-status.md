@@ -32,9 +32,29 @@ This extends physical execution beyond the original single station, but does not
 yet connect the larger room scheduler to these primitives. It is a reference
 controller with exact odometry/IK, not perception-based autonomy.
 
+Current development increment: a continuous preparation → measurement → archive
+route, with physical re-grasp after measurement, separate contact pads and
+sequential custody validation. `physical-facility-archive-001` is the new real
+Isaac qualification; both its final report and handoff audit passed. Two physical
+transfers completed; archive deposit error was 2.18 mm and detected workstation
+contact was zero. Final dock yaw error was 0.985° against a 1° limit, so robustness
+across more layouts remains unproven.
+The software regression passes 166 tests; evidence is in
+`reports/physical-facility-archive-software-001/`.
+
 Next development acceptance: scheduler-dispatched physical transfer jobs and
-sample-state updates; sequential multi-station workflows; blocked-route planning
-and recovery. Then replicate complete workflows into independent parallel worlds.
+sample-state updates; blocked-route planning and recovery. Then replicate complete workflows into independent parallel worlds.
+Demo development acceptance, in order:
+1. Dispatch the physical primitives from the existing facility scheduler, with
+   live custody updates and explicit secured-grasp transport (not fictional tray
+   support). A failed physical operation must leave the logical task incomplete.
+2. Add an obstruction-and-recovery case: stop before contact, select a feasible
+   alternate route, and finish the same instrument job without resetting custody.
+3. Connect a consequential weighing diagnostic to this continuous workflow so
+   the agent can challenge a measurement and physically remeasure the specimen.
+4. Replicate the complete qualified workflow into isolated worlds, checking
+   sample/contact/job isolation and measuring actual throughput.
+
 No additional agent comparison is queued by default. Commands and limits:
 [physical facility guide](physical-facility.md).
 

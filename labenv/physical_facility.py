@@ -17,13 +17,17 @@ def validate_station_network(config):
         for k in ('bench_center_m','bench_size_m','sample_position_m'):vector(s[k],3)
         vector(s['dock_xy_m'],2)
         if min(s['bench_size_m'])<=0:raise ValueError('Positive bench dimensions required')
-    route=c['transfer']
     by_id={s['id']:s for s in stations}
-    if route['source'] not in by_id or route['destination'] not in by_id or route['source']==route['destination']:raise ValueError('Transfer must connect different stations')
-    if not route['waypoints_m']:raise ValueError('Transfer route required')
-    for g in route['waypoints_m']:vector(g,2)
-    if route['waypoints_m'][-1]!=by_id[route['destination']]['dock_xy_m']:raise ValueError('Route must terminate at destination dock')
-    source=by_id[route['source']]
-    if route['waypoints_m'][0][0]>=source['dock_xy_m'][0] or route['waypoints_m'][0][1]!=source['dock_xy_m'][1]:raise ValueError('First transfer segment must reverse straight from the source dock')
+    routes=[c['transfer']]+c.get('subsequent_transfers',[])
+    previous=None
+    for route in routes:
+        if route['source'] not in by_id or route['destination'] not in by_id or route['source']==route['destination']:raise ValueError('Transfer must connect different stations')
+        if previous is not None and route['source']!=previous:raise ValueError('Sequential transfers must preserve sample custody')
+        if not route['waypoints_m']:raise ValueError('Transfer route required')
+        for g in route['waypoints_m']:vector(g,2)
+        if route['waypoints_m'][-1]!=by_id[route['destination']]['dock_xy_m']:raise ValueError('Route must terminate at destination dock')
+        source=by_id[route['source']]
+        if route['waypoints_m'][0][0]>=source['dock_xy_m'][0] or route['waypoints_m'][0][1]!=source['dock_xy_m'][1]:raise ValueError('First transfer segment must reverse straight from the source dock')
+        previous=route['destination']
     vector(c['transport_tcp_offset_m'],3)
     return c

@@ -141,7 +141,16 @@ try:
     if args.pickup:
         pick_sample=world.scene.add(DynamicCuboid('/World/PickSample',name='pick_sample',position=np.array(source_station['sample_position_m'] if network else [2.35,.9,.62]),scale=np.array([.035,.03,.04]),mass=.008,color=np.array([.85,.45,.08])))
         world.scene.add(FixedCuboid('/World/TargetTray',name='target_tray',position=np.array(destination_station['sample_position_m'])-np.array([0,0,.025]) if network else np.array([2.35,1.2,.605]),scale=np.array([.12,.12,.01]),color=np.array([.2,.5,.6])))
-        grasp_view=RigidContactView('/World/PickSample',filter_paths_expr=['/World/Arm/panda_leftfinger','/World/Arm/panda_rightfinger','/World/TargetTray'],max_contact_count=128)
+        pad_paths=['/World/TargetTray']
+        pad_indices={destination_station['id']:2} if network else {}
+        if network:
+            for route in network.get('subsequent_transfers',[]):
+                station=stations[route['destination']]
+                if station['id'] in pad_indices:continue
+                path='/World/TransferPad'+str(len(pad_paths))
+                world.scene.add(FixedCuboid(path,name='transfer_pad_'+station['id'],position=np.array(station['sample_position_m'])-np.array([0,0,.025]),scale=np.array([.12,.12,.01]),color=np.array([.3,.6,.4])))
+                pad_indices[station['id']]=2+len(pad_paths);pad_paths.append(path)
+        grasp_view=RigidContactView('/World/PickSample',filter_paths_expr=['/World/Arm/panda_leftfinger','/World/Arm/panda_rightfinger']+pad_paths,max_contact_count=256)
     camera=world.scene.add(Camera('/World/Camera',position=np.array([3.,-4.,3.]),orientation=euler_angles_to_quat(np.array([0.,30.,130.]),degrees=True),resolution=(960,720),frequency=30))
     camera.set_focal_length(1.6)
     views=[RigidContactView('/World/Mobile/'+name,filter_paths_expr=bench_paths,max_contact_count=128) for name in ('chassis','left','right','caster0','caster1')]
@@ -357,8 +366,7 @@ try:
         if mobile_agent:mobile_agent.finish(dict(outcome='accepted',measured_lift_m=float(lifted[2]-original[2]),bilateral_contact=True))
         agent_stage='holding'
         if mobile_agent:mobile_agent.choose([dict(action='deposit',destination='target_tray')])
-        if network:
-            report['station_handoffs'].append(dict(station=source_station['id'],event='contact_grasp',physics_step=backend.physics_steps,sample_position_m=lifted.tolist()))
+        def transport_loaded(route,destination_station):
             # Retract over the mobile platform before releasing the stabilizers.
             base_position=chassis.get_world_pose()[0]
             transport_target=np.array([base_position[0],base_position[1],0.])+network['transport_tcp_offset_m']
@@ -366,10 +374,11 @@ try:
             for d in stabilizers:d.GetTargetPositionAttr().Set(0.)
             for _ in range(480):backend.tick()
             for d in drives:d.GetDampingAttr().Set(100.)
-            report['transport_start_sample_m']=pick_sample.get_world_pose()[0].tolist()
+            transport_start=pick_sample.get_world_pose()[0].tolist()
+            report['transport_start_sample_m']=transport_start
             video.label='Physical station transfer | grasped specimen | wheel drives'
             set_camera_view(eye=np.array([4.,-3.,4.]),target=np.array([1.8,2.,.4]),camera_prim_path='/World/Camera')
-            transfer_goals=network['transfer']['waypoints_m']
+            transfer_goals=route['waypoints_m']
             for index,goal in enumerate(transfer_goals):
                 navigate(index,goal,force_docking=index==len(transfer_goals)-1,reverse=index==0,carrying=True)
             for d in drives:d.GetTargetVelocityAttr().Set(0.);d.GetDampingAttr().Set(200.)
@@ -377,8 +386,12 @@ try:
                 for d in stabilizers:d.GetTargetPositionAttr().Set(-.03*min(1.,(step+1)/240))
                 backend.tick()
             report['transport_end_sample_m']=pick_sample.get_world_pose()[0].tolist()
+            report.setdefault('physical_transfers',[]).append(dict(source=route['source'],destination=route['destination'],start_sample_m=transport_start,end_sample_m=report['transport_end_sample_m'],physics_step=backend.physics_steps))
             report['station_handoffs'].append(dict(station=destination_station['id'],event='docked_with_specimen',physics_step=backend.physics_steps,base_position_m=chassis.get_world_pose()[0].tolist()))
             set_camera_view(eye=np.array(destination_station['bench_center_m'])+[1.,-2.,1.8],target=np.array(destination_station['sample_position_m']),camera_prim_path='/World/Camera')
+        if network:
+            report['station_handoffs'].append(dict(station=source_station['id'],event='contact_grasp',physics_step=backend.physics_steps,sample_position_m=lifted.tolist()))
+            transport_loaded(network['transfer'],destination_station)
         destination=np.array(destination_station['sample_position_m'] if network else [2.35,1.2,.63])
         move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
         for _ in range(240):backend.tick()
@@ -403,6 +416,28 @@ try:
         report['scientific_process']=scientific_station.evaluate(.008)
         if not report['scientific_process']['scientifically_valid']:raise RuntimeError('Integrated mobile scientific validity failed')
         agent_stage='scientific_complete'
+    # Continue in the same world after the measurement. Every leg re-establishes
+    # a physical grasp; successful prior measurement cannot stand in for custody.
+    if network:
+        for route in network.get('subsequent_transfers',[]):
+            original=pick_sample.get_world_pose()[0].copy()
+            fingers(.04);move_tcp(original+np.array([0,0,.18]));move_tcp(original+np.array([0,0,.021]));fingers(0.)
+            forces=np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,:2],axis=1)
+            if not np.all(forces>.01):raise RuntimeError('Sequential pickup lacks bilateral contact')
+            move_tcp(original+np.array([0,0,.121]))
+            lift=float(pick_sample.get_world_pose()[0][2]-original[2])
+            if lift<.07:raise RuntimeError('Sequential pickup failed measured lift')
+            report['station_handoffs'].append(dict(station=route['source'],event='contact_grasp',physics_step=backend.physics_steps,measured_lift_m=lift,bilateral_contact_N=forces.tolist()))
+            destination_station=stations[route['destination']]
+            transport_loaded(route,destination_station)
+            destination=np.array(destination_station['sample_position_m'])
+            move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
+            for _ in range(240):backend.tick()
+            error=float(np.linalg.norm(pick_sample.get_world_pose()[0]-destination))
+            support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,pad_indices[route['destination']]]))
+            if error>.01 or support<.04:raise RuntimeError('Sequential deposit verification failed')
+            report['station_handoffs'].append(dict(station=route['destination'],event='verified_deposit',physics_step=backend.physics_steps,destination_error_m=error,support_force_N=support))
+        report['final_sample_station']=destination_station['id']
     dock_result=None
     if args.dock:
         pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))

@@ -37,7 +37,7 @@ odometry; this is not perception-based docking or general obstacle planning.
 The schema checks coordinates, unique stations, route endpoint and the initial
 reverse-undock segment. Passing those checks does not establish route feasibility.
 
-Current boundary: two stations and one declared transfer per qualification. The
+Original qualification boundary: two stations and one declared transfer. The sequential extension below is now qualified for its declared layout. The
 larger facility scheduler is not yet invoking this backend. Next steps are to
 connect physical handoff evidence to scheduler state, support sequential transfer
 jobs and qualify changed layouts and blocked-route recovery. Parallel complete
@@ -59,3 +59,45 @@ The aggregate qualification is
 `reports/physical-facility-development-001/qualification.json`.
 All three runs snapshot the same executed runner source. Software regression:
 157 passing tests in `reports/physical-facility-software-001/`.
+
+## Sequential preparation → measurement → archive development
+
+`materials.physical-network-archive.json` extends the same schema with
+`subsequent_transfers`. Each transfer must start at the preceding destination;
+each route must reverse straight out of its source dock and finish at its own
+specified destination dock. All destinations receive separate physical support
+pads and contact filters. The robot re-grasps the measured specimen, verifies
+bilateral contact and lift, and carries it to the archive without a scene reset.
+
+Use the command above with the archive configuration and a unique output directory.
+After completion, independently check the recorded custody and sensor evidence:
+
+```bash
+python3 scripts/audit_physical_handoffs.py reports/physical-facility-archive-001
+```
+
+The audit checks ordered handoffs, positive bilateral grasp forces, measured lift,
+deposit error and support force at every destination, final custody, obstacle
+contact, and a settled, released weighing observation recorded between delivery
+to measurement and the next pickup. It also checks the executed runner snapshot
+hash. It is an evidence-consistency audit, not an independent physics replay.
+
+This increment adds continuous sequential physical transfers. It does **not** yet
+make the facility scheduler dispatch those primitives, qualify arbitrary routes,
+or demonstrate an agent choosing the sequence. Those remain separate acceptance
+criteria. The elastic assay remains the bounded numerical axial solver; the
+specimen is not undergoing a resolved deformable compression test.
+
+
+Qualification `physical-facility-archive-001` passed on 2026-10-21. Both physical
+transfers completed (2.001 m and 2.009 m start-to-end specimen displacement).
+Measurement deposit error was 4.30 mm; archive deposit error was 2.18 mm.
+The second grasp lifted the specimen 107.25 mm. Archive support measured
+0.078480 N; peak detected workstation contact was zero. Contact weighing and the
+bounded elastic assay passed, as did the independent handoff audit. Final dock
+error was 4.36 mm and 0.985 degrees: within the declared 5 mm / 1 degree limits,
+but with little angular margin. This is one successful three-station run, not a
+robustness estimate. Software regression: 166 tests passed.
+
+The local viewer at `http://127.0.0.1:8785/` links directly to the raw execution
+replay and handoff audit. No presentation video was produced.

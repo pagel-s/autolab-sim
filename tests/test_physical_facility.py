@@ -25,3 +25,22 @@ class StationNetworkTests(unittest.TestCase):
     def test_self_transfer_rejected(self):
         self.c['transfer']['destination']='preparation'
         with self.assertRaises(ValueError):validate_station_network(self.c)
+
+    def test_archive_chain_preserves_custody(self):
+        path=Path(__file__).resolve().parents[1]/'configs/facilities/materials.physical-network-archive.json'
+        config=validate_station_network(json.loads(path.read_text()))
+        self.assertEqual(config['subsequent_transfers'][0]['source'],config['transfer']['destination'])
+        self.assertEqual(config['subsequent_transfers'][0]['destination'],'archive')
+
+    def test_discontinuous_transfer_rejected(self):
+        self.c['subsequent_transfers']=[dict(source='preparation',destination='measurement',waypoints_m=[[1.5,1.],[1.8,3.]])]
+        with self.assertRaisesRegex(ValueError,'custody'):validate_station_network(self.c)
+
+    def test_subsequent_transfer_checks_undock_and_endpoint(self):
+        path=Path(__file__).resolve().parents[1]/'configs/facilities/materials.physical-network-archive.json'
+        config=json.loads(path.read_text())
+        config['subsequent_transfers'][0]['waypoints_m'][0]=[1.5,3.1]
+        with self.assertRaisesRegex(ValueError,'reverse'):validate_station_network(config)
+        config['subsequent_transfers'][0]['waypoints_m'][0]=[1.5,3.]
+        config['subsequent_transfers'][0]['waypoints_m'][-1]=[1.8,4.9]
+        with self.assertRaisesRegex(ValueError,'terminate'):validate_station_network(config)
