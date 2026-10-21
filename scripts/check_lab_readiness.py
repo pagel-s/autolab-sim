@@ -91,6 +91,28 @@ def eight_complete_labs(d):
          and any(e.get('outcome')=='measurement_quality_failed' for w in physical.get('worlds',[]) for e in w.get('events',[])))
 artifact('eight_native_complete_labs_and_refused_acquisition','reports/native-live-control-scale-003/control-audit.json',eight_complete_labs,
          'Eight complete native GPU mobile labs with separate public reference controllers, actual refused acquisition/physical diagnostic recovery, eight valid conclusions, zero monitored workstation contact and a bounded reset probe. Not eight LLM agents, asynchronous episode resets or a controlled speed comparison.')
+def native_session_bound(d,name):
+ folder=ROOT/'reports'/name
+ inputs=d.get('input_sha256',{})
+ return (d.get('execution_integrity_passed') is True and bool(d.get('checks')) and all(c.get('passed') is True for c in d['checks'])
+         and bool(inputs) and all((folder/path).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/path).read_bytes()).hexdigest()==sha for path,sha in inputs.items())
+         and inputs.get('session-auditor/native_session_audit.py')==hashlib.sha256((ROOT/'labenv/native_session_audit.py').read_bytes()).hexdigest())
+artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
+         lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
+         'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')
+artifact('native_mobile_independent_episode_resets','reports/native-session-mobile-001/session-audit.json',
+         lambda d:native_session_bound(d,'native-session-mobile-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1
+             and json.loads((ROOT/'reports/native-session-mobile-001/session/physical/qualification.json').read_text()).get('requested_stage')=='workflow',
+         'Two complete native mobile labs with separate Gym clients and two epochs each, including one deliberately truncated experiment, active-sibling reset and three valid archive completions. Not four successful agent episodes.')
+artifact('native_arena_policy_session','reports/native-session-arena-fixture-001/session-audit.json',
+         lambda d:native_session_bound(d,'native-session-arena-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
+         'Actual upstream PolicyBase drives typed Gym scientific observations/actions in shared native physics with asynchronous resets. This is a high-level policy interface, not the full Arena manager/stock-runner mobile task.')
+artifact('native_local_model_episode_control','reports/native-session-local-agents-001/session-audit.json',
+         lambda d:native_session_bound(d,'native-session-local-agents-001'),
+         'Actual cached local checkpoint selects every native instrument action through its own public world context. Provenance/delivery gate, separate from scientific success; no fallback or scripted repair.')
+artifact('native_local_model_scientific_completion','reports/native-session-local-agents-001/session-audit.json',
+         lambda d:native_session_bound(d,'native-session-local-agents-001') and d.get('scientific_valid_episodes')==2 and d.get('scientific_invalid_episodes')==0 and d.get('scientific_unscored_episodes')==0,
+         'Both local-model-controlled full mobile episodes must complete with scientifically valid measurements on the two declared development fixtures. No held-out or comparative benefit claim.')
 artifact('native_live_camera_input_provenance','reports/native-live-visual-fixtures-003/control-audit.json',lambda d:bound_audit(d,ROOT/'reports/native-live-visual-fixtures-003','control-auditor',control_sources,statuses=('passed','invalid_science'))
          and d.get('controller')=='cosmos' and d.get('operation_integrity_passed') is True,
          'Actual native checkpoint, per-world image revisions/physics steps, PNG bytes and returned actions match the owned model service. This gate does not claim useful visual recovery or scientific success.')
