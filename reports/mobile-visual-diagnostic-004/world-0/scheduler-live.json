@@ -1,0 +1,178 @@
+{
+  "phase": "completed",
+  "action": {
+    "action": "read",
+    "job": "job-1"
+  },
+  "physics_step": 47439,
+  "observation": {
+    "evidence_mode": "live_isaac_physical_dispatch",
+    "workflow": {
+      "id": "physical-contact-and-elastic",
+      "steps": [
+        {
+          "id": "identify",
+          "kind": "identify",
+          "requires": []
+        },
+        {
+          "id": "weigh",
+          "kind": "process",
+          "requires": [
+            "identify"
+          ],
+          "capability": "weigh",
+          "duration_s": 1.0,
+          "provider": "physical_contact_mass"
+        },
+        {
+          "id": "elastic",
+          "kind": "process",
+          "requires": [
+            "weigh"
+          ],
+          "capability": "elastic",
+          "duration_s": 1.0,
+          "provider": "physical_elastic_assay"
+        },
+        {
+          "id": "archive",
+          "kind": "archive",
+          "requires": [
+            "elastic"
+          ],
+          "destination_role": "archive"
+        }
+      ]
+    },
+    "elapsed_s": 46.72015325445528,
+    "robot": {
+      "node": "measurement",
+      "docked": "measurement",
+      "holding": null,
+      "secured_load": null
+    },
+    "retained_carriers": {},
+    "resources": {},
+    "stations": {
+      "preparation": {
+        "role": "preparation",
+        "capabilities": [],
+        "accepts": [
+          "specimen"
+        ],
+        "slots": [
+          "pad"
+        ],
+        "occupancy": {},
+        "busy": false,
+        "access": "open",
+        "guarded": false,
+        "retained_carrier_slots": [],
+        "unavailable": false,
+        "downtime_s": []
+      },
+      "measurement": {
+        "role": "preparation",
+        "capabilities": [
+          "weigh",
+          "elastic"
+        ],
+        "accepts": [
+          "specimen"
+        ],
+        "slots": [
+          "pad"
+        ],
+        "occupancy": {
+          "pad": "specimen"
+        },
+        "busy": false,
+        "access": "open",
+        "guarded": false,
+        "retained_carrier_slots": [],
+        "unavailable": false,
+        "downtime_s": []
+      },
+      "archive": {
+        "role": "archive",
+        "capabilities": [],
+        "accepts": [
+          "specimen"
+        ],
+        "slots": [
+          "pad"
+        ],
+        "occupancy": {},
+        "busy": false,
+        "access": "open",
+        "guarded": false,
+        "retained_carrier_slots": [],
+        "unavailable": false,
+        "downtime_s": []
+      }
+    },
+    "samples": {
+      "specimen": {
+        "station": "measurement",
+        "slot": "pad",
+        "carrier": "specimen",
+        "carrier_id": "specimen-carrier",
+        "completed": [
+          "identify",
+          "weigh",
+          "elastic"
+        ],
+        "identified": true,
+        "handling_lock": null,
+        "state": {},
+        "inspection": null,
+        "release_retries": 0
+      }
+    },
+    "jobs": {
+      "job-0": {
+        "sample": "specimen",
+        "station": "measurement",
+        "step": "weigh",
+        "state": "complete",
+        "start_s": 44.72015325445528,
+        "end_s": 45.72015325445528,
+        "read": true
+      },
+      "job-1": {
+        "sample": "specimen",
+        "station": "measurement",
+        "step": "elastic",
+        "state": "complete",
+        "start_s": 45.72015325445528,
+        "end_s": 46.72015325445528,
+        "read": true
+      }
+    },
+    "actions_remaining": 83,
+    "success": false,
+    "terminated": false,
+    "truncated": false
+  },
+  "feedback": {
+    "accepted": true,
+    "result": {
+      "sample_id": "specimen",
+      "job_id": "job-1",
+      "outcome": "accepted",
+      "assay": {
+        "displacement_m": -1.9047619047619043e-07,
+        "elastic_strain_energy_J": 9.523809523809538e-07,
+        "max_axial_strain": 4.761904761904761e-06,
+        "within_declared_small_strain_domain": true,
+        "elements": 64,
+        "device": "cuda:0",
+        "provider": "warp_linear_axial_fem_v1",
+        "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction",
+        "force_N": -10.0
+      }
+    }
+  },
+  "controller": "reference routing with native visual diagnostic decisions"
+}

@@ -7,7 +7,7 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--diagnostic-model-endpoint');parser.add_argument('--diagnostic-model');parser.add_argument('--diagnostic-model-revision');parser.add_argument('--measurement-diagnostic',action='store_true');parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--facility-api-port',type=int);parser.add_argument('--facility-api-idle-timeout',type=float,default=900.);parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--diagnostic-model-endpoint');parser.add_argument('--diagnostic-model');parser.add_argument('--diagnostic-model-revision');parser.add_argument('--measurement-diagnostic',action='store_true');parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--facility-api-port',type=int);parser.add_argument('--facility-api-idle-timeout',type=float,default=900.);parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');parser.add_argument('--diagnostic-model-token-cap',type=int,default=1536);parser.add_argument('--diagnostic-lighting',choices=['original','soft_fill'],default='original');args=parser.parse_args()
 if args.facility_api_port is not None and (not args.facility_scheduler or not 1<=args.facility_api_port<=65535):parser.error('Physical API requires scheduler and a valid port')
 if not math.isfinite(args.facility_api_idle_timeout) or args.facility_api_idle_timeout<=0:parser.error('Positive finite API idle timeout required')
 if args.scientific_process and not args.pickup:parser.error('Scientific process requires physical pickup and transfer')
@@ -59,7 +59,7 @@ report=dict(status='running',control='privileged-pose waypoint controller, wheel
             initialization='docked_reset_for_manipulation_debug' if args.start_docked else 'origin_reset_then_wheel_navigation',scope=('Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner' if args.pickup else 'Mounted arm transport and small joint motion; no specimen transfer or general obstacle planner' if args.arm else 'Mobile-base navigation only; no arm manipulation, specimen transfer or general obstacle planner'),configuration=configuration,trace=[])
 try:
     import numpy as np
-    from pxr import UsdGeom,UsdPhysics,PhysxSchema,Gf
+    from pxr import UsdGeom,UsdPhysics,PhysxSchema,Gf,UsdLux
     from isaacsim.core.api import World
     from isaacsim.core.api.objects import DynamicCuboid,FixedCuboid
     from isaacsim.core.api.sensors import RigidContactView
@@ -69,6 +69,10 @@ try:
     world=World(stage_units_in_meters=1.,physics_dt=1/240,rendering_dt=1/30)
     world.scene.add_default_ground_plane()
     stage=world.stage
+    if args.diagnostic_lighting=='soft_fill':
+        observation_light=UsdLux.DomeLight.Define(stage,'/World/ObservationFill')
+        observation_light.CreateIntensityAttr(900.)
+        report['observation_lighting']=dict(mode='soft_fill',intensity=900.,scope='Uniform render illumination; no physical state or evaluator-dependent changes')
     light=UsdGeom.Xform.Define(stage,'/World/Mobile')
     if args.start_docked:light.AddTranslateOp().Set(Gf.Vec3d(goals[-1][0],goals[-1][1],0.))
     UsdPhysics.ArticulationRootAPI.Apply(light.GetPrim())
@@ -492,14 +496,20 @@ try:
                             import io
                             from PIL import Image
                             center=np.array(stations[network['transfer']['destination']]['sample_position_m'])
-                            set_camera_view(eye=center+np.array([.13,-.22,.15]),target=center-np.array([0,0,.012]),camera_prim_path='/World/Camera')
                             camera.set_clipping_range(.001,100.)
-                            for _ in range(60):backend.tick()
-                            raw=camera.get_rgba()
-                            if raw is None or not raw.size:raise RuntimeError('No diagnostic camera observation')
-                            buffer=io.BytesIO();Image.fromarray(raw[:,:,:3].astype(np.uint8)).save(buffer,format='PNG')
-                            return buffer.getvalue()
-                        diagnostic_policy=VisualDiagnosticController(args.diagnostic_model_endpoint,args.diagnostic_model,args.diagnostic_model_revision,out,diagnostic_camera)
+                            views={}
+                            # Fixed apparatus-relative cameras: no contact forces,
+                            # mass truth or fault state choose the viewpoint.
+                            poses=(('front_oblique',[.13,-.22,.15]),('opposite_oblique',[-.13,.22,.12]),('support_side',[.22,0,.055]))
+                            for name,offset in poses:
+                                set_camera_view(eye=center+np.array(offset),target=center-np.array([0,0,.012]),camera_prim_path='/World/Camera')
+                                for _ in range(60):backend.tick()
+                                raw=camera.get_rgba()
+                                if raw is None or not raw.size:raise RuntimeError('No diagnostic camera observation')
+                                buffer=io.BytesIO();Image.fromarray(raw[:,:,:3].astype(np.uint8)).save(buffer,format='PNG')
+                                views[name]=buffer.getvalue()
+                            return views
+                        diagnostic_policy=VisualDiagnosticController(args.diagnostic_model_endpoint,args.diagnostic_model,args.diagnostic_model_revision,out,diagnostic_camera,max_tokens=args.diagnostic_model_token_cap)
                         report['diagnostic_controller']=dict(model=args.diagnostic_model,revision=args.diagnostic_model_revision,scope='Native visual diagnostic decisions within reference routing')
                     run_reference(facility,diagnostics=diagnostic_policy)
                 else:

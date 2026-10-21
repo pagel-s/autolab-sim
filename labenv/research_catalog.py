@@ -65,7 +65,9 @@ def facility_catalog(root=ROOT):
             scheduler_success=report.get('facility_scheduler',{}).get('success') if report else None,
             handoffs=report.get('station_handoffs',[]) if report else [],
             science=report.get('scientific_process') if report else None,
+            navigation_contact=dict(peak_N=report.get('peak_obstacle_contact_N'),threshold_N=report.get('configuration',{}).get('unintended_contact_threshold_N'),collision=report.get('collision'),scope='Navigation obstacle contacts only; other hazards are not assessed') if report else None,
             diagnostic_audit=read('diagnostic-audit.json'),visual_diagnostics=read('visual-diagnostic-trace.json'),
+            diagnostic_frames=[p.name for p in sorted(base.glob('diagnostic-camera-*.png'))],
             route_planning=network.get('route_planning',[]),
             replay_available=bool(report and (base/'execution.mp4').exists())))
     runs.sort(key=lambda r:(root/r['id']/'station-network.json').stat().st_mtime)

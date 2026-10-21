@@ -1,10 +1,11 @@
-"""Bounded four-feature integration audit. No claim of general lab autonomy."""
-import argparse,hashlib,json,sys
+"""Bounded five-gate integration audit. No claim of general lab autonomy."""
+import argparse,hashlib,json,re,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts.audit_mobile_diagnostic import audit as diagnostic_audit
 
-def audit(root=ROOT):
+def audit(root=ROOT,visual_run='mobile-visual-diagnostic-003'):
+    if not re.fullmatch(r'mobile-visual-diagnostic-[0-9]{3}',visual_run):raise ValueError('An explicit visual qualification run ID is required')
     checks=[];hashes={}
     def read(relative):
         raw=(root/relative).read_bytes();hashes[relative]=hashlib.sha256(raw).hexdigest();return json.loads(raw)
@@ -38,12 +39,17 @@ def audit(root=ROOT):
             len({r['preparation_id'] for r in rows[1:]})==2 and len({r['measurement_sha256'] for r in rows})==3)
     gate('fresh_physical_biology_repeats',biology,'Source plate followed by two physically executed fresh preparations; unvalidated stochastic endpoint surrogate, not empirical repeats')
     def visual():
-        base='reports/mobile-visual-diagnostic-003/'
-        d=read(base+'qualification.json');physical=read(base+'world-0/qualification.json');trace=read(base+'world-0/visual-diagnostic-trace.json')
+        base='reports/'+visual_run+'/'
+        d=read(base+'qualification.json')
+        # A terminal failed attempt is a failed gate even if inference failed
+        # before a valid decision trace could be produced.
+        if d.get('status')=='failed':return False
+        physical=read(base+'world-0/qualification.json');trace=read(base+'world-0/visual-diagnostic-trace.json')
         raw=(root/base/'model/calls.jsonl').read_bytes();hashes[base+'model/calls.jsonl']=hashlib.sha256(raw).hexdigest();calls=[json.loads(line) for line in raw.splitlines()]
         runtime=read(base+'model/runtime.json')
         parser_name=base+'model/model_choice.py';parser_digest=hashlib.sha256((root/parser_name).read_bytes()).hexdigest();hashes[parser_name]=parser_digest
-        if runtime.get('choice_parser_sha256')!=parser_digest or runtime.get('thinking') is not True:return False
+        if runtime.get('choice_parser_sha256')!=parser_digest or type(runtime.get('thinking')) is not bool:return False
+        if 'thinking' in d and d['thinking']!=runtime['thinking']:return False
         if runtime['model']!=d['checkpoint']['model'] or runtime['revision']!=d['checkpoint']['revision']:return False
         if len(calls)!=len(trace):return False
         for call,row in zip(calls,trace):
@@ -52,13 +58,18 @@ def audit(root=ROOT):
             if row['model_revision']!=runtime['revision']:return False
         images=[]
         for row in trace:
-            name=base+'world-0/'+row['image'];digest=hashlib.sha256((root/name).read_bytes()).hexdigest();hashes[name]=digest
-            if digest!=row['image_sha256']:return False
-            images.append(digest)
+            views=row.get('images') or [row]
+            if not 1<=len(views)<=4:return False
+            digests=[]
+            for view in views:
+                name=base+'world-0/'+view['image'];digest=hashlib.sha256((root/name).read_bytes()).hexdigest();hashes[name]=digest
+                if digest!=view['image_sha256']:return False
+                digests.append(digest)
+            images.append(digests)
         return (d.get('status')=='passed' and d.get('owned_services_stopped') is True and diagnostic_audit(physical)['status']=='passed' and
             any(r['command']['action']=='repair_measurement' for r in trace) and len(calls)==len(trace) and
-            [c['image_sha256'] for c in calls]==[[i] for i in images])
+            [c['image_sha256'] for c in calls]==images)
     gate('native_visual_mobile_recovery',visual,'Native Cosmos chooses diagnostic actions from actual images; reference routing; one authored case does not establish general visual competence')
-    return dict(status='passed' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,input_sha256=hashes,scope=__doc__,audit_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    return dict(status='passed' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,input_sha256=hashes,visual_run=visual_run,scope=__doc__,audit_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();r=audit();a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n');print(r['status'],r['checks']);sys.exit(r['status']!='passed')
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--visual-run',default='mobile-visual-diagnostic-003');a=p.parse_args();r=audit(visual_run=a.visual_run);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n');print(r['status'],r['checks']);sys.exit(r['status']!='passed')

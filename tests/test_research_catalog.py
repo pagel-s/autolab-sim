@@ -37,8 +37,11 @@ class FacilityCatalogTests(unittest.TestCase):
    root=Path(tmp);p=root/'reports/physical';p.mkdir(parents=True)
    (p/'station-network.json').write_text(json.dumps(dict(id='test')))
    (p/'qualification.json').write_text(json.dumps(dict(status='failed',facility_scheduler=dict(success=True))))
+   (p/'diagnostic-camera-0-view-0.png').write_bytes(b'captured')
    row=facility_catalog(root)['runs'][0]
    self.assertEqual(row['status'],'failed');self.assertTrue(row['scheduler_success'])
+   self.assertEqual(row['diagnostic_frames'],['diagnostic-camera-0-view-0.png']);self.assertIsNone(row['visual_diagnostics'])
+   self.assertIsNone(row['navigation_contact']['peak_N']);self.assertIsNone(row['navigation_contact']['threshold_N'])
  def test_parallel_worlds_keep_separate_paths(self):
   from labenv.research_catalog import facility_catalog
   with tempfile.TemporaryDirectory() as tmp:
