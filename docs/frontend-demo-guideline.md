@@ -18,6 +18,81 @@ The interface should communicate the experiment's question and its changing
 evidence before exposing implementation details. A viewer should understand the
 goal within ten seconds and find the underlying evidence within two clicks.
 
+## Design philosophy and research grounding
+
+**Make invisible AI behaviour observable. Make scientific evaluation intuitive.
+Make every visual element carry evidence.**
+
+This means exposing released observations, selected actions, state transitions,
+measurement lineage and evaluation evidence. It does not mean inventing or
+revealing a private internal monologue.
+
+Two research foundations inform this design:
+
+- **AgentBoard (NeurIPS 2024)** combines success with intermediate progress and
+  analytical trajectory visualization. Its progress definition tracks the best
+  state/subgoal match reached so far; that differs from current valid laboratory
+  state after a measurement is invalidated. See the [paper, §2.2 and analytical
+  evaluation](https://proceedings.neurips.cc/paper_files/paper/2024/file/877b40688e330a0e2a3fc24084208dfa-Paper-Datasets_and_Benchmarks_Track.pdf)
+  and [proceedings record](https://proceedings.neurips.cc/paper_files/paper/2024/hash/877b40688e330a0e2a3fc24084208dfa-Abstract-Datasets_and_Benchmarks_Track.html).
+- **SafeLab (ICML 2026)** evaluates safe success over the whole trajectory, so
+  reaching the endpoint cannot erase an earlier safety violation. Its safety
+  diagnostics are domain-specific and do not certify every laboratory hazard.
+  See the [proceedings and paper](https://proceedings.mlr.press/v306/bai26e.html).
+
+The following are **our implementation requirements inspired by those findings**,
+not claims that the current backend implements either benchmark or reproduces its
+results.
+
+### Four independent evaluation dimensions
+
+| Dimension | What the visitor should see | Evidence rule |
+|---|---|---|
+| Progress | Declared workflow milestones, current valid progress and best historical progress | Use versioned task predicates and observations; never equate action count with progress |
+| Operational completion | Whether the specimen/workflow reached its required terminal state | Separate scheduler completion, handoff checks and overall run qualification |
+| Monitored safety | Violations, their times, relevant thresholds and monitoring coverage | An unmonitored hazard is unknown, not safe; recovery does not remove earlier violations |
+| Scientific validity | Whether measurements, controls and the conclusion satisfy the task's scientific criteria | Use independent evaluation with provenance, freshness and dependent-result invalidation |
+
+Do not collapse these dimensions into one “success” badge. The audience should be
+able to recognize **completed but scientifically invalid**, **completed with a
+monitored safety violation**, **partially completed with useful diagnostics**, and
+**completed with valid evidence under the declared safety checks**.
+
+Current evidence is strongest for contact checks, custody, docking, stale
+measurement handling and scientific scoring. Spillage, fragile-glass damage,
+biological contamination, thermal safety and universal force-limit validation are
+not comprehensively modeled. Do not label the whole laboratory “SafeLab-safe” or
+reuse that paper's numerical thresholds without task-specific qualification.
+
+### Evidence-bearing visual components
+
+- A workflow graph with **pending / executing / completed / invalidated / failed**
+  milestone states. Inspection, recovery and rereads should appear as branches or
+  loops, making non-progress and meaningful recovery distinguishable.
+- A synchronized trajectory with navigation, manipulation, jobs, released
+  observations, decisions, rejections, interventions and evaluator events.
+- A progress curve that can show current validity decreasing after an intervention;
+  label a separate historical-best curve if provided. Freeze predicate/weight
+  definitions before evaluated comparisons. Alternative valid plans remain allowed.
+- A safety lane with the actual recorded signal, units, threshold/version,
+  violation time and coverage gaps. Threshold crossings persist in episode history.
+- A scientific-evidence lane linking each conclusion to its specific measurements,
+  controls, preparations and subsequent invalidations.
+- Comparative tiles that show progress, completion, monitored violations, scientific
+  validity and cost together. Missing values stay explicitly missing.
+
+For an aggregate **safe completion rate under declared monitors**, define the
+population, terminal-completion predicate, monitor coverage and violation rule
+before running. Episodes with incomplete monitoring must not be silently counted
+as safe. This local metric is not automatically SafeLab's published SSR. Likewise,
+our workflow progress display is not an AgentBoard reproduction without matching
+its task annotations and definition.
+
+Every plotted point, milestone and alert should support **Inspect evidence**:
+run/world ID, action or observation ID, physics step/time, provider or sensor,
+threshold/configuration version and source artifact. A graphic without supporting
+evidence should be omitted or clearly marked as a schematic/proposed feature.
+
 ## Current foundation and integration boundaries
 
 Reuse the working console and backend contracts. A framework migration is not
@@ -283,6 +358,8 @@ Acceptance checks:
 
 - A new visitor can identify the scientific question, selected controller and
   live/replay mode immediately.
+- Progress, operational completion, monitored safety and scientific validity remain
+  distinct. A successful endpoint cannot hide an earlier recorded violation.
 - The weighing-bias example can be traced from physical state through released
   observation, decision, intervention and independent score.
 - Two selected worlds have different identities and correctly bound frames/state;

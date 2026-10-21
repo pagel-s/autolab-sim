@@ -176,3 +176,36 @@ Dated evidence is indexed in `reports/expansion-milestones.json`; file timestamp
 are identified as such. No presentation video or paper figure production is part
 of this validation. Tomorrow's parallel-lab figure concept is recorded in the
 tracker only.
+
+
+## Multi-view native visual diagnostic development
+
+The physical diagnostic can use three fixed apparatus-relative camera angles.
+Each image and public request is retained before inference; valid decisions retain
+the exact selected action and native-service image hashes.
+
+```bash
+# Choose a fresh output directory. This command owns the GPU lease.
+python3 scripts/qualify_visual_mobile.py \
+  --thinking off --lighting soft_fill \
+  --output reports/mobile-visual-diagnostic-UNIQUE
+```
+
+`off` uses disclosed constrained numbered-choice decoding. `on` permits native
+reasoning and can fail response formatting. Neither mode supplies a reference
+recovery action. Uniform illumination changes rendered observations, not physical
+contact states or evaluator truth. Original lighting remains selectable.
+
+After a numbered attempt is terminal, audit it explicitly rather than selecting
+a convenient successful run automatically:
+
+```bash
+python3 scripts/audit_stretch_closure.py \
+  --visual-run mobile-visual-diagnostic-005 \
+  --output reports/stretch-closure-005-RECHECK/qualification.json
+```
+
+A nonzero audit exit is expected for unsuccessful recovery. Attempts 004 and 005
+failed qualification and remain preserved. The observer displays workflow
+completion separately from scientific validity; limited navigation-contact
+evidence must not be read as comprehensive laboratory safety certification.

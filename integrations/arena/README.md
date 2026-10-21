@@ -1,4 +1,4 @@
-# Balance-support Arena task — basic runtime qualified
+# Balance-support Arena integration — current qualification
 
 Pinned upstream: `dc775643623c501a755fa372613051a06733ee0b`.
 The native `uv` route runs in `vendor/IsaacLab-Arena/.venv`, isolated from the
@@ -23,12 +23,11 @@ The measured 16/64-environment rates are about 1,087/2,562 environment steps/s,
 including two resets and stepping but excluding startup/build. This primitive
 fixture benchmark is not a throughput claim about robot laboratories.
 
-Still required for the broader scientific-agent integration:
-
-1. A reusable public observation/action interface and robot embodiment.
-2. Standard policy-runner registration and archived episode metrics.
-3. Measurement freshness and scientific-conclusion scoring.
-4. Full-robot trajectory rehearsal and cross-machine reproduction.
+Current bounded capabilities include a public instrument observation/action
+interface, per-world command/reset isolation, measurement freshness and scientific
+termination, and the upstream reference-policy runner. Runtime evidence is linked
+below. Robot embodiment, complete GPU-batched laboratories, independent LLM agents
+and cross-machine reproduction remain open for this integration.
 
 Run with the isolated Arena Python and `OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y`:
 `integrations/arena/qualify_balance.py --output <new-directory> --num-envs 4`.
@@ -55,12 +54,12 @@ OMNI_KIT_ACCEPT_EULA=yes ACCEPT_EULA=Y vendor/IsaacLab-Arena/.venv/bin/python \
 Remaining: robot embodiment connected to these commands, per-environment agent
 policies, standard evaluation CLI packaging, and complete laboratory rollouts.
 
-## Independent environment commands (validation pending)
+## Independent environment commands — qualified at 16 worlds
 
-`command(action, env_ids=[...])` targets selected worlds, preserving all others' measurement and acceptance histories. CPU tests cover isolation and invalid-index rejection. `qualify_balance.py --scientific-interface --isolation --num-envs 16 --output <new-directory>` adds two physical tests: withdraw support only in alternating environments, verify selective scientific termination, and reset only those histories. This is queued as `arena-scientific-isolation-001`; do not call it physically qualified before that artifact passes.
+`command(action, env_ids=[...])` targets selected worlds, preserving all others' measurement and acceptance histories. CPU tests cover isolation and invalid-index rejection. `qualify_balance.py --scientific-interface --isolation --num-envs 16 --output <new-directory>` adds two physical tests: withdraw support only in alternating environments, verify selective scientific termination, and reset only those histories. The [physical qualification](../../reports/arena-scientific-isolation-001/qualification.json) passed at 16 worlds. This qualifies the bounded instrument fixture, not complete laboratory isolation.
 
-## Native policy-runner integration (runtime qualification queued)
+## Native policy-runner integration — 32 episodes qualified
 
 `instrument_actions.py` supplies an actual action-manager term (wait / inspect / withdraw / reweigh / accept) and public instrument observations. Commands are routed independently per environment. `instrument_policy.py` is a transparent sensor-based reference policy implementing upstream `PolicyBase`; it is not an LLM or learned robot policy.
 
-`qualify_policy_runner.py --num-envs 16 --output <fresh-directory>` uses upstream `rollout_policy`, alternating clear/shared support fixtures, full physical reset events and scientific termination. It requires 32 episodes and the native scientific success metric of 1.0. This qualifies the standard instrument-policy path, not robot-motor control through Arena. Its intended result is `reports/arena-policy-runner-001/qualification.json`; inspect that report before calling it passed.
+`qualify_policy_runner.py --num-envs 16 --output <fresh-directory>` uses upstream `rollout_policy`, alternating clear/shared support fixtures, full physical reset events and scientific termination. It requires 32 episodes and the native scientific success metric of 1.0. This qualifies the standard instrument-policy path, not robot-motor control through Arena. The [recorded qualification](../../reports/arena-policy-runner-001/qualification.json) passed 32 episodes across 16 worlds with native scientific success rate 1.0. This is a transparent reference-policy result; it is not an LLM or whole-laboratory throughput result.

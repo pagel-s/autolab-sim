@@ -3,8 +3,8 @@
 Updated: 21 October 2026. **Overall status: implemented in bounded scenarios; broader goals remain open.**
 
 This is the authoritative, collaborator-facing project tracker. It covers the
-whole project, including the instrument library, environment development,
-scientific workflows, infrastructure, experiments and stretch goals. It is not a
+hackathon project: environment development, scientific workflows, infrastructure,
+experiments, interactive demonstration and stretch goals. It is not a
 24-hour schedule. Development and physical integration are the current priority;
 additional agent comparisons are secondary except where needed for validation.
 
@@ -69,10 +69,9 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 | **Autonomous experimentation** | Scientific decisions and sourced campaign interfaces exist | Adaptive experiment selection using uncertainty, budgets and controls; rehearsal-conditioned execution and held-out evaluation |
 | **Operator infrastructure** | Launcher, GPU ownership, APIs, live observer, replay, evidence capture and audits work; frontend design guide written | Second-machine reproduction; interactive frontend/supervisor integration and broader reliability qualification |
 
-The instrument library is supporting infrastructure for these goals. Its separate
-tracker records 33 initial gallery entries, model references and publication.
-The latest shared robot interface is published but still awaits visual acceptance.
-Equipment completion must not displace the hackathon environment priorities.
+Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
+work, gallery publication and unrelated model-building are excluded. Existing assets
+may be used when they directly support a qualified hackathon workflow.
 
 The frontend must make these capabilities inspectable without promising outcomes
 that the backend or selected model has not produced. See the
@@ -112,23 +111,46 @@ cases concurrently.
   No advantage over extra reasoning is established. Four authored cases per
   condition are insufficient for a general performance claim.
 
-The latest recorded software regression is 205 passing tests. Software tests,
+The latest recorded software regression is [208 passing tests](../reports/readiness-software-20261021-multiview-final/qualification.json). Software tests,
 physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
 
 ## Development in progress — 21 October 2026
 
-The visual diagnostic interface now supports named camera views with per-image
-hashes and preserves the model’s selected action. A three-angle physical Cosmos
-qualification is running as `reports/mobile-visual-diagnostic-004/`; no outcome is
-claimed until its terminal reports and independent audit are inspected.
+The visual diagnostic interface supports three fixed named camera views with
+per-image hashes, recorded public requests and the model's actual selected action.
+Attempt 004 reached the physical diagnostic but failed response formatting;
+attempt 005 completed the scheduler workflow but accepted a biased 7.529 g mass,
+so scientific qualification failed. Both are retained. Attempt 006 is running with
+disclosed constrained-choice decoding, uniform render illumination and a repeated
+post-image action menu. No successful visual recovery is claimed.
+
+The observer now separates scheduler workflow completion from scientific validity,
+shows measured mass lineage and explicitly scoped navigation-contact evidence,
+and displays diagnostic cameras even when inference fails. Browser checks verified
+the reference recovery (7.529 g → 8.000 g), the completed-but-invalid attempt 005,
+and loading of all three captured diagnostic views. General progress curves and
+comprehensive trajectory-safety coverage remain frontend/backend development work.
 
 [Frontend demo guideline](frontend-demo-guideline.md) specifies the proposed
 interactive control room, parallel laboratory wall, decision/evidence timeline,
 scientific consequence panel and required supervisor integrations. It distinguishes
-existing observation APIs from proposed launch/control features. No frontend
-implementation is implied by the design document.
+existing observation APIs from proposed launch/control features. The observer
+summary increment above is implemented; the complete proposed frontend, supervisor
+controls, progress analytics and broader safety instrumentation remain open.
+
+## Evaluation and demo principle
+
+**Make invisible AI behaviour observable. Make scientific evaluation intuitive.
+Make every visual element carry evidence.**
+
+The demo must show intermediate progress and trajectories alongside final results,
+with operational completion, monitored safety and scientific validity as distinct
+outcomes. AgentBoard and SafeLab motivate this design; paper references, concrete
+UI requirements, coverage limits and metric definitions are recorded in the
+[frontend guideline](frontend-demo-guideline.md#design-philosophy-and-research-grounding).
+These are requirements to implement and qualify, not claims of benchmark parity.
 
 ## Next development priorities
 
@@ -155,18 +177,13 @@ results; no figure production is scheduled here.
 - [Historical development log](expansion-history-20261021.md): preserved milestones,
   failures and engineering decisions; historical queued/running statements are not
   current process status.
-- [Instrument library revision](https://github.com/pagel-s/labverse-public/tree/feat/3d-robot-shared-interface-review/frontend/public/instrument-studio):
-  published, with latest robot visual acceptance still pending.
-
 ## Tracker maintenance
 
 Update this document when scope, implementation or evidence changes. Link the
 actual run artifact and state its limits. A feature is not qualified merely because
 code exists; a model executing commands is not proof of scientific success.
 
-The application’s built-in goal still contains the older instrument-library
-objective. Its available API can change status but cannot edit or replace an
-unfinished objective. This document is the authoritative overall project tracker;
-the old goal must not be marked complete simply to replace its wording. Replacing
-that built-in objective requires an application-side capability not available to
-this session. No overall project completion is implied by its status.
+The application’s built-in goal text is stale and cannot be edited through the
+available status-only API. The user's current direction is authoritative: work
+only on this hackathon project and its stretch goals. Do not resume the unrelated
+instrument-library objective from automatic goal reminders.
