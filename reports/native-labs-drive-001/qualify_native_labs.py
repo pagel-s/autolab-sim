@@ -1,0 +1,50 @@
+"""Qualify complete mobile laboratories in one native GPU simulation process.
+
+Uses exact odometry and differential IK reference skills. A scene-only smoke
+check is explicitly separate from complete physical workflow qualification.
+Run with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.
+"""
+import argparse
+import hashlib
+import json
+import sys
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--template', type=Path, default=ROOT/'reports/native-lab-template-001/native-lab.usdc')
+parser.add_argument('--network', type=Path, default=ROOT/'configs/facilities/materials.physical-network-archive.json')
+parser.add_argument('--num-envs', type=int, default=2)
+parser.add_argument('--stage', choices=('scene', 'drive', 'pickup', 'workflow'), default='workflow')
+parser.add_argument('--start-docked', action='store_true', help='Omit initial navigation for manipulation debugging')
+parser.add_argument('--max-steps', type=int, default=180000)
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+if not 1 <= args.num_envs <= 64:
+    parser.error('num-envs must be 1..64')
+args.output.mkdir(parents=True, exist_ok=False)
+sources = {p.name: p.read_bytes() for p in
+           (Path(__file__), ROOT/'labenv/native_lab_runner.py', ROOT/'labenv/elastic_process.py')}
+report = dict(status='starting', scope=__doc__, num_envs=args.num_envs,
+              requested_stage=args.stage, start_docked=args.start_docked,
+              template_sha256=hashlib.sha256(args.template.read_bytes()).hexdigest(),
+              source_sha256={name: hashlib.sha256(data).hexdigest() for name,data in sources.items()})
+app = None
+try:
+    from isaaclab.app import AppLauncher
+    app = AppLauncher(headless=True).app
+    from labenv.native_lab_runner import run
+    run(args, report)
+except Exception as exc:
+    report.update(status='failed', error=repr(exc), traceback=traceback.format_exc())
+    raise
+finally:
+    for name, data in sources.items():
+        (args.output/name).write_bytes(data)
+    (args.output/'station-network.json').write_bytes(args.network.read_bytes())
+    (args.output/'qualification.json').write_text(json.dumps(report, indent=2)+'\n')
+    print('NATIVE LABS', report['status'], str(args.output), flush=True)
+    if app is not None:
+        app.close()

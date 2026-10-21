@@ -1,0 +1,199 @@
+{
+  "status": "template_exported",
+  "control": "privileged-pose waypoint controller, wheel velocity drives",
+  "initialization": "origin_reset_then_wheel_navigation",
+  "scope": "Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner",
+  "configuration": {
+    "id": "mobile-manipulation-v1",
+    "scope": "Engineering qualification of a physical differential-drive carrier before arm integration",
+    "controller": "privileged-pose waypoint control",
+    "nominal_waypoints_m": [
+      [
+        0.8,
+        0.2
+      ],
+      [
+        1.6,
+        0.2
+      ],
+      [
+        1.65,
+        1.0
+      ],
+      [
+        1.8,
+        1.0
+      ]
+    ],
+    "waypoint_tolerance_m": 0.005,
+    "unintended_contact_threshold_N": 1.0,
+    "required_next_gates": [
+      "payload support retained during transport",
+      "docking precision and repeatability",
+      "arm-mounted stability and reach",
+      "physical pick/place after docking",
+      "reset isolation",
+      "obstacle variation and failed docking recovery"
+    ],
+    "not_established": [
+      "learned navigation",
+      "general motion planning",
+      "mobile manipulation",
+      "full-room workflow"
+    ],
+    "route_design": "Authored workstation-normal docking approach: align at the 1.65 m staging point before moving to the 1.8 m dock. Not a general collision planner."
+  },
+  "trace": [],
+  "cosmetic_mounts": "Caster stems and stabilizer legs/brackets are visual geometry; rigid-joint forces connect the bodies",
+  "base_geometry": {
+    "chassis_size_m": [
+      0.9,
+      0.65,
+      0.12
+    ],
+    "chassis_mass_kg": 135.0,
+    "wheel_track_m": 0.75,
+    "reference": "Ridgeback mass/footprint scale only; authored differential-drive base, not a replica"
+  },
+  "station_network": {
+    "schema_version": "physical-station-network-1",
+    "id": "materials-preparation-measurement-archive-v1",
+    "scope": "Same-world physical transfer qualification; authored +X-facing docks, privileged odometry and IK",
+    "stations": [
+      {
+        "id": "preparation",
+        "bench_center_m": [
+          2.6,
+          1.0,
+          0.3
+        ],
+        "bench_size_m": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "sample_position_m": [
+          2.35,
+          0.9,
+          0.62
+        ],
+        "dock_xy_m": [
+          1.8,
+          1.0
+        ]
+      },
+      {
+        "id": "measurement",
+        "bench_center_m": [
+          2.6,
+          3.0,
+          0.3
+        ],
+        "bench_size_m": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "sample_position_m": [
+          2.35,
+          3.2,
+          0.63
+        ],
+        "dock_xy_m": [
+          1.8,
+          3.0
+        ]
+      },
+      {
+        "id": "archive",
+        "bench_center_m": [
+          2.6,
+          5.0,
+          0.3
+        ],
+        "bench_size_m": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "sample_position_m": [
+          2.35,
+          5.2,
+          0.63
+        ],
+        "dock_xy_m": [
+          1.8,
+          5.0
+        ]
+      }
+    ],
+    "transfer": {
+      "source": "preparation",
+      "destination": "measurement",
+      "waypoints_m": [
+        [
+          1.5,
+          1.0
+        ],
+        [
+          1.5,
+          2.5
+        ],
+        [
+          1.65,
+          3.0
+        ],
+        [
+          1.8,
+          3.0
+        ]
+      ]
+    },
+    "transport_tcp_offset_m": [
+      0.3,
+      0.0,
+      0.55
+    ],
+    "limitations": [
+      "Authored routes, not general path planning",
+      "Physical finger grasp during transport, not a welded payload",
+      "No perception-based docking",
+      "Workstation dimensions are engineering assumptions"
+    ],
+    "subsequent_transfers": [
+      {
+        "source": "measurement",
+        "destination": "archive",
+        "waypoints_m": [
+          [
+            1.5,
+            3.0
+          ],
+          [
+            1.5,
+            4.5
+          ],
+          [
+            1.65,
+            5.0
+          ],
+          [
+            1.8,
+            5.0
+          ]
+        ]
+      }
+    ]
+  },
+  "station_handoffs": [],
+  "native_template": {
+    "path": "reports/native-lab-template-001/native-lab.usdc",
+    "sha256": "c8dcb3b82e12f1ca3992ed9df0124a434e58585e43f4fc3a7dd5b367a0f865e3",
+    "changes": [
+      "Global ground, camera and simulation settings supplied by native runner",
+      "External diagnostic support converted to an independently driven kinematic rigid body"
+    ],
+    "scope": "Export the authored mobile laboratory for native Isaac Lab scene cloning.\n\nCalled inside the existing simulator only. Export is a topology bridge, not\nqualification of manipulation or of the new batched physics backend.\n"
+  },
+  "source_sha256": "9015674ab09d060cb8024c190fe60a8d83b0ee737e3684991bbbb43664b97f89"
+}

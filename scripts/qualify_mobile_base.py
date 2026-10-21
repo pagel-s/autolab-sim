@@ -7,7 +7,7 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--diagnostic-model-endpoint');parser.add_argument('--diagnostic-model');parser.add_argument('--diagnostic-model-revision');parser.add_argument('--measurement-diagnostic',action='store_true');parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--facility-api-port',type=int);parser.add_argument('--facility-api-idle-timeout',type=float,default=900.);parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');parser.add_argument('--diagnostic-model-token-cap',type=int,default=1536);parser.add_argument('--diagnostic-lighting',choices=['original','soft_fill'],default='original');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--diagnostic-model-endpoint');parser.add_argument('--diagnostic-model');parser.add_argument('--diagnostic-model-revision');parser.add_argument('--measurement-diagnostic',action='store_true');parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--facility-api-port',type=int);parser.add_argument('--facility-api-idle-timeout',type=float,default=900.);parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');parser.add_argument('--diagnostic-model-token-cap',type=int,default=1536);parser.add_argument('--diagnostic-lighting',choices=['original','soft_fill'],default='original');parser.add_argument('--export-native-template',action='store_true');args=parser.parse_args()
 if args.facility_api_port is not None and (not args.facility_scheduler or not 1<=args.facility_api_port<=65535):parser.error('Physical API requires scheduler and a valid port')
 if not math.isfinite(args.facility_api_idle_timeout) or args.facility_api_idle_timeout<=0:parser.error('Positive finite API idle timeout required')
 if args.scientific_process and not args.pickup:parser.error('Scientific process requires physical pickup and transfer')
@@ -22,6 +22,7 @@ if args.facility_scheduler and not (args.station_network and args.scientific_pro
 if args.plan_transfers and not args.station_network:parser.error('Transfer planning requires a station network')
 if args.diagnostic_model_endpoint and not (args.measurement_diagnostic and args.diagnostic_model and args.diagnostic_model_revision):parser.error('Visual diagnostic model requires diagnostic fixture and pinned model identity')
 if args.measurement_diagnostic and not args.facility_scheduler:parser.error('Measurement diagnostic requires physical scheduler')
+if args.export_native_template and not (args.station_network and args.pickup):parser.error('Native template requires the complete mobile station topology')
 network=None
 if args.station_network:
     from labenv.physical_facility import validate_station_network
@@ -203,6 +204,12 @@ try:
     for prim in stage.Traverse():
         if prim.HasAPI(UsdPhysics.CollisionAPI):
             contact_api=PhysxSchema.PhysxCollisionAPI.Apply(prim);contact_api.CreateContactOffsetAttr(.001);contact_api.CreateRestOffsetAttr(0.)
+    if args.export_native_template:
+        from labenv.native_lab_template import export_template
+        report['native_template']=export_template(stage,out/'native-lab.usdc')
+        (out/'native_lab_template.py').write_bytes((ROOT/'labenv/native_lab_template.py').read_bytes())
+        report['status']='template_exported'
+        raise SystemExit(0)
     world.reset();camera.initialize()
     if arm:
         arm_root_view.initialize(world.physics_sim_view)

@@ -1,0 +1,87 @@
+"""Qualify complete mobile laboratories in one native GPU simulation process.
+
+Uses exact odometry and differential IK reference skills. A scene-only smoke
+check is explicitly separate from complete physical workflow qualification.
+Run with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.
+"""
+import argparse
+import hashlib
+import json
+import sys
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--template', type=Path, default=ROOT/'reports/native-lab-template-001/native-lab.usdc')
+parser.add_argument('--network', type=Path, default=ROOT/'configs/facilities/materials.physical-network-archive.json')
+parser.add_argument('--backend-config', type=Path, default=ROOT/'configs/facilities/native-mobile-backend.json')
+parser.add_argument('--num-envs', type=int, default=2)
+parser.add_argument('--stage', choices=('scene', 'drive', 'balance', 'pickup', 'workflow'), default='workflow')
+parser.add_argument('--start-docked', action='store_true', help='Omit initial navigation for manipulation debugging')
+parser.add_argument('--cameras', action='store_true', help='Capture actual native camera snapshots; no video production')
+parser.add_argument('--science-plan', type=Path, help='Agent-authored measurement commands; syntax validation does not enforce scientific validity')
+parser.add_argument('--physical-cases', type=Path, help='Frozen per-world fixture variations; private evaluator/scene input')
+parser.add_argument('--process-provider', choices=('linear','hyperelastic'),default='linear',help='Event-level numerical instrument provider; not deformable contact')
+parser.add_argument('--max-steps', type=int, default=180000)
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+if not 1 <= args.num_envs <= 64:
+    parser.error('num-envs must be 1..64')
+if args.science_plan:
+    from labenv.native_scientific_plan import compile_plan
+    args.science_plan_data = json.loads(args.science_plan.read_text())
+    compile_plan(args.science_plan_data)
+    if args.stage not in ('balance', 'workflow'):
+        parser.error('science-plan requires balance or workflow stage')
+else:
+    args.science_plan_data = None
+if args.physical_cases:
+    from labenv.native_scientific_plan import validate_physical_cases
+    args.physical_cases_data=json.loads(args.physical_cases.read_text())
+    validate_physical_cases(args.physical_cases_data,args.num_envs)
+else:
+    args.physical_cases_data=None
+args.output.mkdir(parents=True, exist_ok=False)
+sources = {p.name: p.read_bytes() for p in
+           (Path(__file__), ROOT/'labenv/native_lab_runner.py', ROOT/'labenv/native_jobs.py',
+            ROOT/'labenv/elastic_process.py', ROOT/'labenv/mobile_science.py',
+            ROOT/'labenv/native_scientific_plan.py', ROOT/'labenv/balance_acquisition.py',
+            ROOT/'labenv/native_process.py',ROOT/'labenv/hyperelastic_process.py')}
+report = dict(status='starting', scope=__doc__, num_envs=args.num_envs,
+              process_provider=args.process_provider,
+              requested_stage=args.stage, start_docked=args.start_docked,
+              template_sha256=hashlib.sha256(args.template.read_bytes()).hexdigest(),
+              backend_config=json.loads(args.backend_config.read_text()),
+              source_sha256={name: hashlib.sha256(data).hexdigest() for name,data in sources.items()})
+if args.science_plan_data is not None:
+    plan_bytes=json.dumps(args.science_plan_data,sort_keys=True).encode()
+    report.update(scientific_plan=args.science_plan_data,scientific_plan_sha256=hashlib.sha256(plan_bytes).hexdigest(),
+                  execution_mode='custom_plan_evaluation')
+    (args.output/'scientific-plan.json').write_text(json.dumps(args.science_plan_data,indent=2)+'\n')
+if args.physical_cases_data is not None:
+    report['physical_cases']=args.physical_cases_data
+    (args.output/'physical-cases.json').write_text(json.dumps(args.physical_cases_data,indent=2)+'\n')
+app = None
+try:
+    from isaaclab.app import AppLauncher
+    app = AppLauncher(headless=True, enable_cameras=args.cameras).app
+    from labenv.native_lab_runner import run
+    run(args, report)
+except BaseException as exc:
+    report.update(status='failed', error=repr(exc), traceback=traceback.format_exc())
+    raise
+finally:
+    for name, data in sources.items():
+        (args.output/name).write_bytes(data)
+    (args.output/'station-network.json').write_bytes(args.network.read_bytes())
+    (args.output/'backend-config.json').write_bytes(args.backend_config.read_bytes())
+    (args.output/'qualification.json').write_text(json.dumps(report, indent=2)+'\n')
+    from labenv.native_scientific_plan import public_rehearsal_evidence
+    (args.output/'public-observations.json').write_text(json.dumps(public_rehearsal_evidence(report),indent=2)+'\n')
+    print('NATIVE LABS', report['status'], str(args.output), flush=True)
+    if app is not None:
+        # Isaac Sim terminates via os._exit; preserve the qualification outcome
+        # rather than its default zero exit code on an exception path.
+        app.close(exit_code=1 if report['status']=='failed' else 0)

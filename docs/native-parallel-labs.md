@@ -1,0 +1,116 @@
+# Native parallel mobile laboratories
+
+This is the native Isaac Lab implementation path for the hackathon. It runs
+multiple three-station mobile labs in **one GPU PhysX scene and one process**.
+It is distinct from the previously qualified pair of process-isolated labs and
+from the existing Arena balance fixture. It is not yet a full Arena task adapter.
+
+## Physical execution and current qualification
+
+Each world has a floating differential-drive platform, mounted Franka, physical
+parallel fingers, stabilizer feet, specimen, preparation station, split load pad,
+independently actuated support and archive station. Navigation uses exact odometry;
+manipulation uses differential IK and arm-only gravity compensation. No sample weld
+or pose injection is used for handling. Root/sample writes are used at episode
+initialization and in the explicitly recorded episode-boundary reset probe.
+
+Qualification proceeds through scene loading, wheel traction, physical pickup,
+complete workflow and an independent audit. A scene or pickup pass is not a
+complete-laboratory pass. Runtime failures and earlier source snapshots are kept.
+
+- Two native worlds passed bilateral contact pickup and measured 100 mm lifts:
+  [pickup 003](../reports/native-labs-pickup-003/qualification.json).
+- Native wheel traction was diagnosed and corrected physically:
+  [drive 003](../reports/native-labs-drive-003/qualification.json).
+- The full workflow and reset isolation are undergoing qualification. Consult
+  [the overall tracker](expansion-status.md) for the current accepted evidence.
+- Four robots passed actual measurement-station pickup, secured transport,
+  heading-first archive docking and supported deposit with zero monitored
+  workstation contacts: [archive probe](../reports/native-labs-archive-001/qualification.json).
+- Four native balance fixtures passed physical support withdrawal and fresh
+  contact weighing, with distinct loads dispatched in two GPU microbatches:
+  [balance 001](../reports/native-labs-balance-001/qualification.json).
+
+The original rigid wheel/caster coplanarity left the driven wheels unloaded in
+native GPU contact. The native backend uses a documented **102 mm wheel radius**
+with a 100 mm nominal axle height, retaining caster pitch support. The correction
+is configured in [native-mobile-backend.json](../configs/facilities/native-mobile-backend.json).
+Drive 003 measured wheel load and about 0.32 m of wheel-driven displacement over
+four simulated seconds. It does not establish arbitrary terrain performance.
+
+The pan now supports the specimen's centre of mass with 10 mm margin while its
+outer strip can still rest on the external support. That support starts 0.2 mm
+above the pan. The earlier centre-on-edge geometry tipped the specimen off during
+withdrawal; its refused assay is retained in workflow attempt 002. These are
+explicit engineering fixture dimensions, not a fit to experimental hardware.
+
+## Launch and inspect
+
+Use the existing pinned `vendor/IsaacLab-Arena` installation. Run from repository
+root and choose a fresh output directory. The GPU lease prevents overlap with
+owned model/simulator jobs. First camera startup may compile RTX shaders.
+
+```bash
+flock -x reports/.lab-gpu-owner.lock env OMNI_KIT_ACCEPT_EULA=yes \
+  vendor/IsaacLab-Arena/.venv/bin/python scripts/qualify_native_labs.py \
+  --num-envs 2 --stage workflow --start-docked --cameras \
+  --output reports/native-labs-my-run
+
+python3 scripts/audit_native_labs.py reports/native-labs-my-run
+
+python3 scripts/serve_research.py --port 8788
+```
+
+Open `http://127.0.0.1:8788/?view=nativeLabs` and select the run. The observer reads
+actual camera snapshots, command queues, physical handoffs, mass acquisitions,
+instrument jobs and evaluator results. It is not a synthetic animation or video
+generator. Snapshots update periodically; an unfinalized directory does not prove
+that its process is still alive. Agent and operator/report boundaries remain
+separate. This observer does not send robot commands.
+
+`--start-docked` omits initial travel to preparation. Physical navigation between
+preparation, measurement and archive remains included. Omit it to exercise the
+initial route too. `--stage scene`, `--stage drive` and `--stage pickup` are debugging
+checks; their reports explicitly do not qualify the complete workflow.
+
+`--stage archive --start-docked` is a partial probe initialized at the measurement
+station. It cannot qualify preparation transfer, science or complete-lab reset.
+The heading-first final approach prevents chasing small lateral errors through
+large turns beside the workstation. Full attempt 006's archive contact remains
+recorded as a failure with unchanged contact limits.
+
+The balance acquisition gate checks released custody, observed position motion
+at 30 Hz and a contiguous 15-reading force window with at most 2% force span.
+Raw solver velocities remain recorded. Attempt 005 retained a residual solver
+velocity despite a fixed observed pose; turning off sleep did not resolve it.
+Motion and force stability do not establish unbiased loading; external support
+can still produce a stable, scientifically invalid mass.
+
+## Template and extensibility
+
+The geometry template comes from the existing authored mobile lab. Exporting it
+does not qualify a new physics backend. To rebuild it:
+
+```bash
+flock -x reports/.lab-gpu-owner.lock env OMNI_KIT_ACCEPT_EULA=yes \
+  vendor/IsaacLab/.venv/bin/python scripts/qualify_mobile_base.py \
+  --arm --dock --pickup --scientific-process --facility-scheduler \
+  --measurement-diagnostic \
+  --station-network configs/facilities/materials.physical-network-archive.json \
+  --config benchmarks/mobile-manipulation-v1.json \
+  --export-native-template --output reports/native-lab-new-template
+```
+
+Pass the new `.usdc` using `--template`. Geometry and control source hashes are
+recorded. The native support is an independently driven kinematic rigid body;
+the specimen remains dynamic. Changing dimensions, layouts or port positions
+requires fresh physical qualification. Arbitrary layouts are not automatically
+supported. The current reference runner uses the authored three-station topology.
+
+The independent instrument queue supports bounded asynchronous GPU microbatches,
+per-world job ownership and reset epochs. A slow lab need not block another lab's
+instrument. Physical loading remains a caller-side prerequisite. Numerical
+results remain bounded linear axial elasticity, not nonlinear material failure
+or empirical validation. Independent external agent control, a reusable native
+Gym/Arena task interface, broader layouts, and scale/throughput qualification
+remain additional development gates.

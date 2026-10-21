@@ -7,6 +7,8 @@ hackathon project: environment development, scientific workflows, infrastructure
 experiments, interactive demonstration and stretch goals. It is not a
 24-hour schedule. Development and physical integration are the current priority;
 additional agent comparisons are secondary except where needed for validation.
+The built-in goal tracker now carries this broader hackathon objective as well;
+it no longer targets the standalone instrument library.
 
 ## Goal
 
@@ -63,10 +65,10 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 | **Physical recovery** | Failed-dock wheel correction, a physical detour around a declared obstacle and mobile measurement support withdrawal qualified | Detect unexpected obstacles and replan online; qualify broader recovery cases without resetting sample custody |
 | **“Rehearse before you experiment”** | Real LLMs can request independent physical rehearsals and execute afterward. Consequential diagnosis/fresh reweighing is now connected to the larger mobile workflow with a qualified reference controller | Agent-selected mobile diagnostic recovery and revised-plan transfer across unseen final cases; broader uncertainty distributions; no rehearsal advantage established by current comparisons |
 | **Parallel laboratories** | Two complete process-isolated labs ran concurrently and passed; separate public-API controllers qualified. Separately, native Arena tasks ran across 16 worlds | Complete labs in native GPU-batched worlds, larger scale, independent agent orchestration and measured isolation/throughput |
-| **GPU scientific simulation** | Numerically verified Warp axial elasticity connected to physically loaded instrument jobs | Nonlinear deformation, fracture/fluidics and experimental validation; select explicit model/task acceptance before claiming a new capability |
+| **GPU scientific simulation** | Warp axial elasticity connected to physically loaded jobs. Nonlinear neo-Hookean provider passed 43 CPU and 43 GPU numerical checks, then four contact-loaded native fixtures and an independent 17-check coupling audit | Robot-delivered nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the new provider is a reduced homogeneous constitutive solve |
 | **Cosmos** | Native camera-conditioned inference and action integration work; image provenance verified. Three-angle diagnostics with improved illumination ran in the physical lab; latest model decisions still accepted biased measurements | Demonstrate useful visual diagnosis and successful physical recovery; current completed recovery attempts did not pass |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
-| **Autonomous experimentation** | Scientific decisions and sourced campaign interfaces exist | Adaptive experiment selection using uncertainty, budgets and controls; rehearsal-conditioned execution and held-out evaluation |
+| **Autonomous experimentation** | Scientific decisions and sourced campaign interfaces work. A public-only GP-UCB reference now selected six experiments from each of two 12-candidate published-data catalogs and found each catalog optimum | LLM-directed acquisition, calibrated uncertainty and controls; native physical campaign execution, rehearsal-conditioned selection and broader held-out evaluation. Current adaptive runs use recorded-data contracts |
 | **Operator infrastructure** | Launcher, GPU ownership, APIs, live observer, replay, evidence capture and audits work; frontend design guide written | Second-machine reproduction; interactive frontend/supervisor integration and broader reliability qualification |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
@@ -111,7 +113,7 @@ cases concurrently.
   No advantage over extra reasoning is established. Four authored cases per
   condition are insufficient for a general performance claim.
 
-The latest recorded software regression is [210 passing tests](../reports/readiness-software-20261021-evidence-final/qualification.json). Software tests,
+The latest recorded software regression is [242 passing tests](../reports/native-labs-software-005/qualification.json). Software tests,
 physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
@@ -164,15 +166,90 @@ These are requirements to implement and qualify, not claims of benchmark parity.
 
 ## Next development priorities
 
-1. Improve and qualify visual scientific diagnosis; distinguish camera visibility,
-   interface/parser problems and model decisions. Preserve unsuccessful trials.
-2. Extend the complete laboratory execution path toward native parallel worlds;
-   test contact/sample/job/reset isolation and measure throughput and GPU memory.
-3. Broaden facility layouts and physical recovery without weakening custody,
-   collision, docking or measurement-validity checks.
-4. Complete second-machine reproduction when compatible hardware is available.
-5. Extend biology and materials process fidelity and adaptive campaigns through
-   explicit, separately validated providers rather than unsupported realism claims.
+The user has confirmed **highest impact first, all ten workstreams and stretch
+goals in scope**. Environment plumbing and graphics serve scientific capabilities;
+their completion must not displace the most consequential demonstrations.
+
+1. **Protect the conclusion:** actual model-authored diagnosis/revision from
+   physical rehearsal observations, followed by separate complete mobile-lab
+   execution on frozen variations. Preserve operationally complete but invalid
+   results. Never substitute a scripted repair for the model's chosen plan.
+2. **Make experimentation adaptive:** uncertain predictions, experiment budgets,
+   controls and specimen selection through public measurement interfaces; connect
+   that decision loop to physical execution and rehearsal. The first reference
+   acquisition tool is implemented; it is not yet an LLM physical campaign.
+3. **Scale complete laboratories:** native GPU worlds with actual contact
+   custody, independent jobs/reset, distinct cases, measured resources and an
+   evidence-bearing live wall. Not merely many rendered rooms or arm trajectories.
+4. **Useful visual scientific recovery:** demonstrate that camera-conditioned
+   diagnosis changes physical action and scientific validity. Cosmos remains an
+   important open gate; an input-provenance pass is insufficient.
+5. **Richer scientific processes and biology:** nonlinear material providers,
+   independent biological preparations and appropriate observations, explicit
+   domains, controls and separate numerical/physical/empirical validation layers.
+6. **Broader embodied environments:** additional qualified layouts, unexpected
+   obstacle sensing and online replanning, perception-based docking, more general
+   manipulation, and a reusable native Gym/Arena interface.
+7. **Make evidence usable:** interactive supervision, progress/trajectory and
+   monitored-safety evidence, owned-service reliability and actual second-machine
+   reproduction when compatible hardware is available.
+
+Additional large agent comparisons remain secondary to development and necessary
+capability validation. No item above is removed from the hackathon scope.
+
+Native batching development is underway. A reusable USD template, native scene,
+independent reference command queues, asynchronous GPU instrument microbatches,
+reset epochs, source snapshots and a fail-closed audit are implemented. Two worlds
+passed actual bilateral contact pickup and 100 mm lifts. A wheel-loading failure
+was diagnosed with real wheel/ground forces and corrected through documented
+contact clearance. The first complete run then exposed an unstable split-pan
+fixture: the assay refused a specimen that tipped off the pan after support
+withdrawal. Both failures are retained.
+
+The corrected balance fixture passed in **four native worlds**, including fresh
+contact-based mass acquisition and two GPU microbatches with distinct assay loads.
+Complete attempt 006 then passed fresh mass and assay in all four worlds but
+stopped on a robot/workstation contact during the archive approach. It remains a
+failed complete workflow. A heading-first archive approach then passed a
+separate four-world pickup/transport/dock/deposit probe with zero monitored
+workstation contacts. Complete qualification still requires both
+station transfers and an independent-world reset probe. The observer has a native
+laboratory wall with actual per-world camera images, commands and measurement
+lineage. [Native implementation and commands](native-parallel-labs.md).
+
+The scientific-plan interface now accepts arbitrary bounded command sequences,
+including scientifically flawed sequences. It exposes only recorded instrument
+observations to the planner, separates operation completion from evaluator
+validity, and preserves exact requested commands and job lineage. The real-model
+rehearsal/revision pipeline and frozen final fixture variations are implemented;
+runtime qualification is in progress. In attempt 001, the supplied protocol
+completed all four development fixtures with **0/4 scientifically valid results**.
+The real model incorrectly treated constitutive-domain validity as overall
+measurement validity and kept the flawed protocol. Its final physical run was
+explicitly interrupted to avoid repeating attempt 006's unqualified archive
+approach; the decision, physical evidence and operator-abort reason are retained.
+Attempt 002 used bounded reasoning and clearer numerical-domain semantics but
+again kept the flawed protocol despite acknowledging unverified mass accuracy.
+Its separate four-world final execution is running on frozen fixture variations.
+The public support diagnostic now adds a comparison of measured balance and
+external vertical loads, including the fraction carried outside the balance;
+it contains no hidden mass or prescribed recovery. A fresh attempt 003 is queued
+after complete reference qualification. All prompt/tool changes are separate
+development attempts, not matched agent-comparison evidence.
+[Scientific rehearsal guide](native-scientific-rehearsal.md).
+
+The nonlinear uniaxial neo-Hookean Warp provider passed **43 independent checks
+on CPU and 43 on GPU**. Four contact-loaded native fixtures then passed two
+nonlinear GPU microbatches and the independent **17-check coupling audit**. A
+replaceable process-provider interface is implemented. This is fixture coupling,
+not a robot-delivered nonlinear campaign. The provider remains
+a reduced constitutive solve, not a 3D deformable-contact/fracture simulator or an
+empirically validated material model. [Provider and evidence](nonlinear-material-provider.md).
+
+Two adaptive materials campaigns completed six sourced-data experiments each,
+with explicit budgets, public-only posterior updates, curve analysis and a correct
+catalog recommendation. This is reference GP-UCB on recorded data, not an LLM
+discovery result or native physical campaign. [Acquisition guide and evidence](adaptive-materials.md).
 
 Repeated validation is needed before describing these capabilities as robust.
 Presentation videos and paper figures remain deferred. The requested future figure

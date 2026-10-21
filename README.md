@@ -2,6 +2,28 @@
 
 ## Hackathon demo and evaluation
 
+New development and qualification:
+
+- [Native parallel mobile labs](docs/native-parallel-labs.md): four contact-based
+  measurement fixtures and four robot archive transfers qualified in one GPU
+  scene. Complete end-to-end native qualification is still running after a
+  failed archive approach exposed a docking-controller issue.
+- [Scientific rehearsal](docs/native-scientific-rehearsal.md): flexible plans,
+  real local-model revision, private evaluator separation, frozen final fixture
+  variations and one-command execution. Early model attempts retained flawed
+  protocols; successful native agent recovery is still an open gate.
+- [Nonlinear Warp instruments](docs/nonlinear-material-provider.md): 43 CPU and
+  43 GPU numerical checks, followed by four contact-loaded fixtures and a
+  17-check coupling audit. Scope is reduced uniaxial constitutive response.
+- [Adaptive sourced materials](docs/adaptive-materials.md): two budgeted
+  six-experiment contract campaigns selected each 12-candidate catalog's best
+  recorded candidate. Native physical and LLM-directed acquisition remain open.
+
+Open the [native lab wall](http://127.0.0.1:8788/?view=nativeLabs) while the
+observer is running to inspect actual cameras, commands, mass lineage, model
+decisions and separate scientific outcomes. The current detailed status is in
+the tracker below; partial checks do not imply complete-lab qualification.
+
 The [ten-workstream hackathon tracker](docs/expansion-status.md) is the authoritative
 scope. The [frontend demo guideline](docs/frontend-demo-guideline.md) now includes
 AgentBoard/SafeLab research grounding and this principle: **Make invisible AI
@@ -16,7 +38,7 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [210 tests passed](reports/readiness-software-20261021-evidence-final/qualification.json).
+Software regression: [242 tests passed](reports/native-labs-software-005/qualification.json).
 A new failure-path reporting fix preserves observed motion facts when scientific
 scoring fails; that fix has software coverage and awaits a fresh physical run.
 The full proposed frontend, native GPU-batched complete labs, broader physical

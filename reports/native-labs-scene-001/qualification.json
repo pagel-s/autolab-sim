@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 2,
+  "requested_stage": "scene",
+  "start_docked": false,
+  "template_sha256": "c8dcb3b82e12f1ca3992ed9df0124a434e58585e43f4fc3a7dd5b367a0f865e3",
+  "error": "RuntimeError('No CUDA GPUs are available')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py\", line 34, in <module>\n    app = AppLauncher(headless=True).app\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab/isaaclab/app/app_launcher.py\", line 339, in __init__\n    self._set_deferred_cuda_device()\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab/isaaclab/app/app_launcher.py\", line 1178, in _set_deferred_cuda_device\n    set_cuda_device(self._deferred_cuda_device_id)\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab/isaaclab/utils/_device.py\", line 22, in set_cuda_device\n    torch.cuda.set_device(device)\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py\", line 638, in set_device\n    torch._C._cuda_setDevice(device)\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py\", line 478, in _lazy_init\n    torch._C._cuda_init()\nRuntimeError: No CUDA GPUs are available\n"
+}

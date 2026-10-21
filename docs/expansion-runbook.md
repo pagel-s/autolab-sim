@@ -5,12 +5,27 @@ prepared, pinned runtimes and local model weights. Run **one GPU experiment at a
 time**; the read-only research viewer can stay open. Second-machine reproduction
 is deferred and portability is not yet qualified.
 
+## Highest-impact native demonstration
+
+The [native scientific rehearsal guide](native-scientific-rehearsal.md) describes
+the new one-command physical rehearsal → real-model revision → separate mobile
+lab execution path. Its runtime status is maintained in
+[the overall tracker](expansion-status.md); implementation is not a successful
+agent result by itself. The [native lab guide](native-parallel-labs.md) covers
+four-world reference qualification and the observer on port 8788. Do not launch
+another simulator outside the shared GPU lock while a campaign owns it.
+
+The [adaptive materials guide](adaptive-materials.md) covers sourced finite-library
+selection with uncertainty and budgets. Those newly qualified campaigns use the
+recorded-data contract backend; their optional physical path remains unqualified.
+
 ## Current validation
 
 Final worker `reports/expansion/final-setup-20261021-v2/status.json` completed
 successfully at 05:58:58 UTC on 21 October. Native Cosmos provenance, pickup
 regression, elastic coupling and the fresh twelve-case comparison are qualified.
-The owned model stopped cleanly. The GPU is available for a new experiment.
+The owned model stopped cleanly. This is historical worker evidence; check the
+current GPU lease before starting another experiment.
 
 Final study: `reports/expansion/final-controller-20261021-v2/status.json`.
 Scientific-valid counts: direct 1/4, extra reasoning 2/4, rehearsal 2/4; no

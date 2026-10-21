@@ -1,0 +1,93 @@
+{
+  "status": "failed",
+  "started_utc": "2026-10-21T18:52:49.952561+00:00",
+  "phases": [
+    {
+      "name": "development-rehearsal",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py",
+        "--num-envs",
+        "4",
+        "--stage",
+        "balance",
+        "--start-docked",
+        "--science-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-001/initial-plan.json",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-001/development-rehearsal",
+        "--cameras"
+      ],
+      "started_utc": "2026-10-21T18:52:49.952764+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-10-21T18:53:10.922335+00:00"
+    },
+    {
+      "name": "revised-planning",
+      "command": [
+        "/usr/bin/python3",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/plan_native_experiment.py",
+        "--model-endpoint",
+        "http://127.0.0.1:8790/v1",
+        "--model",
+        "qwen3-14b-nf4",
+        "--model-revision",
+        "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-001/revised-planning",
+        "--public-rehearsal",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-001/development-rehearsal/public-observations.json",
+        "--previous-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-001/initial-plan.json"
+      ],
+      "started_utc": "2026-10-21T18:53:24.943941+00:00",
+      "returncode": 0,
+      "finished_utc": "2026-10-21T18:53:29.410096+00:00"
+    },
+    {
+      "name": "final-execution",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py",
+        "--num-envs",
+        "4",
+        "--stage",
+        "workflow",
+        "--start-docked",
+        "--science-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-001/revised-planning/plan.json",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-001/final-execution",
+        "--cameras",
+        "--physical-cases",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-001/frozen-final-cases.json"
+      ],
+      "started_utc": "2026-10-21T18:53:30.486073+00:00",
+      "returncode": 1,
+      "finished_utc": "2026-10-21T18:55:06.682383+00:00"
+    }
+  ],
+  "proposal_origin": "supplied protocol; not model authored",
+  "scope": "One bounded scientific-plan transfer; no comparative benefit or broad autonomy claim",
+  "final_cases_sha256": "bae0d53c732c0de87ebe6062d28c6efb38829fd953d1e90eb5711c3610a8158a",
+  "rehearsal_requested": true,
+  "development_summary": {
+    "operations_completed": true,
+    "scientific_valid_worlds": 0,
+    "scientific_invalid_worlds": 4
+  },
+  "owned_model_pids": [
+    48778
+  ],
+  "owned_model_shutdowns": [
+    {
+      "pid": 48778,
+      "returncode": 0,
+      "stopped": true
+    }
+  ],
+  "model_rationale": "The observations from the rehearsal show consistent energy_J values of 8.571428571428571e-06 across all worlds, and the 'within_declared_domain' flag is true, indicating the measurements are valid. The mass_kg values are slightly different but stable, and the external support sensor readings are within acceptable ranges. This suggests the protocol is reliable and the results are trustworthy.",
+  "error": "RuntimeError('final-execution failed; inspect its retained log and artifacts')",
+  "harness_sha256": "5f25b78ad0c58ec79ade8d2b0fad1952acdc7fd64ea9197c3359986794aec008",
+  "finished_utc": "2026-10-21T18:55:06.682681+00:00"
+}

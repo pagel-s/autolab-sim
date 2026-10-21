@@ -31,6 +31,12 @@ def catalog(root=ROOT):
 def handler_for(console):
     class CatalogHandler(legacy_handler_for(console)):
         def do_GET(self):
+            if unquote(urlparse(self.path).path)=='/native-labs.js':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply((ROOT/'viewer/native-labs.js').read_bytes(),content_type='text/javascript; charset=utf-8')
+            if unquote(urlparse(self.path).path)=='/api/native-labs':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply(native_lab_catalog())
             if unquote(urlparse(self.path).path)=='/api/biology-repeats':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(biology_repeat_catalog())
@@ -50,6 +56,7 @@ def facility_catalog(root=ROOT):
     configs=list((root/'reports').glob('*/station-network.json'))+list((root/'reports').glob('*/world-*/station-network.json'))
     for config in configs:
         base=config.parent
+        if base.name.startswith('native-labs-'):continue
         def read(name):
             try:return json.loads((base/name).read_text())
             except (OSError,json.JSONDecodeError):return None
@@ -71,6 +78,42 @@ def facility_catalog(root=ROOT):
             route_planning=network.get('route_planning',[]),
             replay_available=bool(report and (base/'execution.mp4').exists())))
     runs.sort(key=lambda r:(root/r['id']/'station-network.json').stat().st_mtime)
+    return dict(runs=runs)
+
+
+def native_lab_catalog(root=ROOT):
+    """Read-only native-world evidence. A progress file does not prove liveness."""
+    runs=[]
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))
+    for base in sorted(bases):
+        def read(name):
+            try:return json.loads((base/name).read_text())
+            except (OSError,ValueError):return None
+        final=read('qualification.json')
+        data=final or read('live.json') or read('scene.json')
+        if not data or data.get('requested_stage') not in ('scene','drive','balance','pickup','archive','workflow'):continue
+        progress=read('progress.json')
+        frames=[]
+        for frame in sorted(base.glob('world-*/live-frame.png')):
+            frames.append(dict(world=int(frame.parent.name.split('-')[-1]),
+                               path=str(frame.relative_to(root)),updated_s=frame.stat().st_mtime))
+        campaign=None
+        if base.parent.name.startswith('native-rehearsal-'):
+            try:campaign=json.loads((base.parent/'campaign.json').read_text())
+            except (OSError,ValueError):pass
+        runs.append(dict(id=str(base.relative_to(root)),name=base.parent.name+'/'+base.name if campaign else base.name,
+            status=data.get('status','unfinalized') if final else 'unfinalized',
+            finalized=bool(final),requested_stage=data.get('requested_stage'),
+            workflow_qualified=data.get('workflow_qualified',False),num_envs=data.get('num_envs'),
+            gpu_dynamics_enabled=data.get('gpu_dynamics_enabled'),steps=data.get('steps'),
+            control=data.get('control'),error=data.get('error'),worlds=data.get('worlds',[]),
+            contact_monitoring=data.get('contact_monitoring'),peak_workstation_contact_N=data.get('peak_workstation_contact_N'),
+            progress=progress,frames=frames,reset_isolation=data.get('reset_isolation'),
+            operations_completed=data.get('operations_completed'),scientific_plan=data.get('scientific_plan'),
+            model_rationale=campaign.get('model_rationale') if campaign else None,
+            proposal_origin=campaign.get('proposal_origin') if campaign else None,
+            environment_steps_per_second=data.get('environment_steps_per_second')))
+    runs.sort(key=lambda r:(root/r['id']).stat().st_mtime)
     return dict(runs=runs)
 
 

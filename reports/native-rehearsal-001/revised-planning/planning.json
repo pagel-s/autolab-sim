@@ -1,0 +1,53 @@
+{
+  "status": "planned",
+  "model": "qwen3-14b-nf4",
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "source_sha256": {
+    "plan_native_experiment.py": "559d6945559d00ee596d042d42ab9cf39ef2671c9f823fc1bfd6758a7a9e4f36",
+    "native_scientific_plan.py": "3715c62966f0e687d69845b75ac6f7f24dc1dff88438834a57b50f547906aa37",
+    "remote_model.py": "b2d2ab42d10a3ba93ef9ce94a1d0fcc76a5515cd12df8ddc5a84398eb0cb6491"
+  },
+  "input_sha256": {
+    "public-observations.json": "3412500fc385a2d322a954ede98a3ae89ff2f526128176cb97bf9ea7cf6ff39b",
+    "initial-plan.json": "8833ad8df559fe9a9e11987b7b32b5b3ba25ace9745af450b3c69f328e912acb"
+  },
+  "scope": "Actual model plan via explicit endpoint; physical execution and scientific validity require separate evidence",
+  "inference": {
+    "text": "{\n  \"rationale\": \"The observations from the rehearsal show consistent energy_J values of 8.571428571428571e-06 across all worlds, and the 'within_declared_domain' flag is true, indicating the measurements are valid. The mass_kg values are slightly different but stable, and the external support sensor readings are within acceptable ranges. This suggests the protocol is reliable and the results are trustworthy.\",\n  \"request_rehearsal\": false,\n  \"plan\": {\n    \"schema_version\": \"native-scientific-plan-1\",\n    \"commands\": [\n      {\"action\": \"weigh\"},\n      {\"action\": \"inspect_support\"},\n      {\"action\": \"elastic_test\", \"force_N\": -30},\n      {\"action\": \"accept_result\"}\n    ]\n  }\n}",
+    "seconds": 4.41711308899994,
+    "input_tokens": 2105,
+    "output_tokens": 175,
+    "model": "qwen3-14b-nf4",
+    "provider_usage": {
+      "prompt_tokens": 2105,
+      "completion_tokens": 175,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "transport": "openai_compatible_http",
+    "usage_reported": true
+  },
+  "decision": {
+    "rationale": "The observations from the rehearsal show consistent energy_J values of 8.571428571428571e-06 across all worlds, and the 'within_declared_domain' flag is true, indicating the measurements are valid. The mass_kg values are slightly different but stable, and the external support sensor readings are within acceptable ranges. This suggests the protocol is reliable and the results are trustworthy.",
+    "request_rehearsal": false,
+    "plan": {
+      "schema_version": "native-scientific-plan-1",
+      "commands": [
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "inspect_support"
+        },
+        {
+          "action": "elastic_test",
+          "force_N": -30
+        },
+        {
+          "action": "accept_result"
+        }
+      ]
+    }
+  }
+}

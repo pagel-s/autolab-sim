@@ -1,0 +1,79 @@
+"""Flexible public scientific plans for native mobile experiment execution.
+
+Validates syntax/budgets only. It deliberately accepts scientifically unsafe
+sequences: device preconditions and independent evaluation decide their outcome.
+No prescribed diagnostic recipe or evaluator state is supplied to a planner.
+"""
+import math
+from copy import deepcopy
+
+
+def validate_physical_cases(data,count):
+    if (not isinstance(data,dict) or set(data)!={'schema_version','split','cases'}
+            or data['schema_version']!='native-physical-cases-1' or data['split'] not in ('development','evaluation')
+            or not isinstance(data['cases'],list) or len(data['cases'])!=count):
+        raise ValueError('Expected one frozen native physical case per world')
+    ids=[]
+    for case in data['cases']:
+        if not isinstance(case,dict) or set(case)!={'id','support_height_delta_m'} or not isinstance(case['id'],str):
+            raise ValueError('Case id and support_height_delta_m required')
+        height=case['support_height_delta_m']
+        if type(height) not in (int,float) or not math.isfinite(height) or not -.002<=height<=.0005:
+            raise ValueError('Support height variation must be finite and within -2..0.5 mm')
+        ids.append(case['id'])
+    if len(set(ids))!=count:raise ValueError('Case ids must be unique')
+
+
+def compile_plan(plan):
+    if not isinstance(plan,dict) or set(plan)!={'schema_version','commands'} or plan['schema_version']!='native-scientific-plan-1':
+        raise ValueError('Expected native-scientific-plan-1 and commands only')
+    commands=plan['commands']
+    if not isinstance(commands,list) or not 1<=len(commands)<=20:
+        raise ValueError('Scientific plans need 1..20 commands')
+    kinds={'weigh':'weigh','inspect_support':'inspect','withdraw_support':'withdraw',
+           'elastic_test':'assay','accept_result':'accept'}
+    result=[];weighs=0;interventions=0
+    for command in commands:
+        if not isinstance(command,dict) or command.get('action') not in kinds:
+            raise ValueError('Unknown scientific action')
+        action=command['action']
+        expected={'action','force_N'} if action=='elastic_test' else {'action'}
+        if set(command)!=expected:raise ValueError('Unexpected or missing scientific command fields')
+        compiled=dict(kind=kinds[action],requested_action=deepcopy(command))
+        if action=='elastic_test':
+            force=command['force_N']
+            if type(force) not in (int,float) or not math.isfinite(force) or not -100000<=force<0:
+                raise ValueError('Finite compressive force in [-100000,0) N required')
+            compiled['force_N']=force
+        if action=='weigh':
+            weighs+=1;compiled['label']='initial' if weighs==1 else 'fresh' if interventions else 'repeat'
+        if action=='withdraw_support':interventions+=1
+        result.append(compiled)
+    if commands[-1]['action']!='accept_result' or sum(c['action']=='accept_result' for c in commands)!=1:
+        raise ValueError('One terminal accept_result command required')
+    return result
+
+
+def public_rehearsal_evidence(report):
+    """Sensor/operation evidence only; never leak hidden mass or final score."""
+    worlds=[]
+    for world in report.get('worlds',[]):
+        observations=[]
+        for e in world.get('events',[]):
+            if e.get('outcome')=='mass':
+                observations.append(dict(type='balance',step=e['step'],mass_kg=e['mass_kg'],
+                                         revision=e['revision'],quality=deepcopy(e.get('quality'))))
+            elif e.get('outcome')=='support_observation':
+                observations.append(dict(type='external_support_sensor',step=e['step'],force_N=e['external_support_force_N']))
+            elif e.get('outcome')=='verified_deposit':
+                observations.append(dict(type='deposit',station=e['station'],error_m=e['error_m'],support_force_N=e['support_force_N']))
+            elif e.get('outcome')=='assay':
+                result=e['result']
+                observations.append(dict(type='assay',job_id=e['job_id'],energy_J=result['elastic_strain_energy_J'],
+                                         within_declared_domain=result['within_declared_small_strain_domain']))
+            elif e.get('outcome')=='measurement_quality_failed':
+                observations.append(dict(type='measurement_refused',quality=deepcopy(e['quality'])))
+        worlds.append(dict(id=world['id'],observations=observations,
+            completed=any(e.get('outcome') in ('workflow_complete','balance_complete') for e in world.get('events',[]))))
+    return dict(schema_version='native-rehearsal-evidence-1',scope='Independent simulated development worlds; not the eventual final world',
+                worlds=worlds,execution_error=report.get('error'),physics_steps=report.get('steps'))
