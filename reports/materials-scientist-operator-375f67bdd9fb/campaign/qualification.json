@@ -1,0 +1,69 @@
+{
+  "status": "running",
+  "scope": "Budgeted adaptive sourced-data campaign through the existing laboratory API.\n\nDefault execution is the recorded-data contract backend, not physical simulation.\n--physics uses the existing fixed-cell Isaac executor, not native mobile worlds.\nNo hidden catalog outcomes reach the acquisition tool. No improvement is assumed.\n",
+  "decisions": [
+    {
+      "experiments_remaining": 6,
+      "candidate": "candidate-03",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 0,
+      "predictions": [],
+      "rationale": "I select candidate-03 (n=12, \u03b8=175\u00b0, r=1.6, t=1.4) next because its high n and optimized \u03b8 suggest enhanced energy absorption, and it lies in a promising region near the high-performance candidates (e.g., candidate-09) with moderate r and t. This choice balances exploration of the high-n, high-\u03b8 regime with minimal risk, as it shares geometry with already tested candidates, reducing uncertainty while expanding the design space."
+    },
+    {
+      "experiments_remaining": 5,
+      "candidate": "candidate-01",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 1,
+      "predictions": [],
+      "rationale": "I select candidate-00 (n=10, \u03b8=75\u00b0, r=1.6, t=1.4) next because it lies in a promising region near candidate-03 and candidate-09, with high n and moderate \u03b8, suggesting strong energy absorption potential. This choice balances exploration with low risk\u2014sharing geometry with previously tested candidates\u2014while expanding the design space toward higher n and optimized \u03b8 without increasing r or t, which are known to be performance-limiting."
+    }
+  ],
+  "result": null,
+  "source_sha256": {
+    "run_adaptive_materials.py": "b7cb1ea3f9b3797a4d525645709c3ba61ae44eedc182c111b45acddca29694bf",
+    "materials_acquisition.py": "96ada74fcd71d88f37266a08a381fa135f8a0cec90a1f04e6594b2091e829833",
+    "materials_campaign.py": "770e2fbc03615ec242d70c28433cc71dca9866cd921c64e82c5bfdcda3f5c122",
+    "isaac_backend.py": "c61fccaa5e2b895b8ec0b1b874adf06b137eb606c2ccc81fde0f9556d6f03e75",
+    "baseline.py": "6a0195ce9a9649211a504ba13697608bbd7ae6cadd1c9de5236199f1025110ad",
+    "scenario.py": "d4294e39525b01c4ac3cc2fc86a4c81dcbf855c470af7b6dfd4627935ac8380a",
+    "environment.py": "6089d2376e0d8f5810abea303260e3359c49bc4b1fdfe5f493a15313eef30ca4",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "materials_scientist.py": "2c8586e9d5a07d38e8865379c45ded5def617ed54d47e9a438b545d35bc440ca",
+    "remote_model.py": "80741ffcc622337d7f035bd1c00b68be29acd5d5127bdefd5519a1427d74a5e7",
+    "model_choice.py": "e8da73c2d97d4b6cf3b451daaeb482edc4a8f89d86bcf4b09319dec61044ed74",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136"
+  },
+  "split": "validation",
+  "seed": 403,
+  "budget": 6,
+  "candidate_count": 12,
+  "physical_execution_requested": true,
+  "acquisition": "actual LLM selects specimens; reference handling and analysis",
+  "model": "qwen3-4b-instruct-nf4",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "model_revision_verified": false,
+  "completed_trials": [
+    {
+      "candidate": "candidate-03",
+      "success": true,
+      "physics_steps": 24960,
+      "peak_monitored_contact_N": 0.0,
+      "mass_kg": 0.0042761005227040395,
+      "author_reported_energy_J": 38.70371517,
+      "score_J_per_kg": 9051.1705617073
+    }
+  ],
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 156156,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "backend": "isaac",
+  "active_candidate": "candidate-01",
+  "released_scores": {
+    "candidate-03": 9051.1705617073
+  }
+}

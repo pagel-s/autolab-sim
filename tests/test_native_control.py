@@ -55,10 +55,27 @@ class NativeControlTests(unittest.TestCase):
 
     def test_reference_response_depends_on_released_sensor_not_private_mass(self):
         public=dict(id=2,commands=[dict(action='weigh'),dict(action='inspect_support')],
-            observations=[dict(type='external_support_sensor',force_N=.04)])
+            observations=[dict(type='external_support_sensor',force_N=.04),dict(type='balance',step=1,revision=0,mass_kg=.003)])
         self.assertEqual(decide(public),dict(action='withdraw_support'))
         public['observations'][0]['force_N']=0
         self.assertEqual(decide(public),dict(action='elastic_test',force_N=-30))
+
+    def test_refused_acquisition_returns_own_public_feedback_and_cannot_reuse_old_mass(self):
+        control=NativeScientificControl(2)
+        control.ready(0,[]);control.ready(1,[]);other=control.observe(1)
+        control.submit(0,1,dict(action='weigh'));control.take(0)
+        events=[dict(step=1,outcome='mass',mass_kg=.003,revision=0),
+                dict(step=2,outcome='measurement_quality_failed',quality=dict(force_span_fraction=.033,max_force_span_fraction=.02))]
+        control.ready(0,events);public=control.observe(0)
+        self.assertEqual(public['revision'],2)
+        self.assertEqual(public['observations'][-1]['type'],'measurement_refused')
+        self.assertEqual(control.observe(1),other)
+        self.assertEqual(decide(public),dict(action='inspect_support'))
+        public['commands'].append(dict(action='inspect_support'))
+        public['observations'].append(dict(type='external_support_sensor',force_N=.05))
+        self.assertEqual(decide(public),dict(action='withdraw_support'))
+        public['observations'][-1]['force_N']=0
+        self.assertEqual(decide(public),dict(action='weigh'))
 
     def test_independent_http_channels_and_browser_rejection(self):
         control=NativeScientificControl(2);port=control.serve(0)

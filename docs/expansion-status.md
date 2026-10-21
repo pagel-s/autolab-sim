@@ -126,7 +126,7 @@ The nonlinear four-world reference workflow remains separately qualified.
   No advantage over extra reasoning is established. Four authored cases per
   condition are insufficient for a general performance claim.
 
-The expanded regression [passed 293 tests](../reports/native-labs-software-011/qualification.json), including live control channels, model acquisition, public-evidence exclusion, process ownership, coordinator finalization and recorded-trajectory integrity checks. Software tests,
+The expanded regression [passed 298 tests](../reports/native-labs-software-012/qualification.json), including live control channels, model acquisition, public-evidence exclusion, process ownership, coordinator finalization and recorded-trajectory integrity checks. Software tests,
 physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
@@ -241,12 +241,31 @@ invented prior testing when none had occurred. Do not treat provenance checks as
 explanation correctness. The selected catalog optimum was candidate-09, about
 9976.5 J/kg; this is not new scientific discovery or an acquisition-benefit study.
 Twelve actual model calls used 26,129 input and 651 output tokens. Eight complete feedback-controlled
-native labs are running in `reports/native-live-control-scale-002`; the first scale
+native labs failed in `reports/native-live-control-scale-002` because one world
+could not obtain a stable initial balance window. Its observed force span was
+3.35%, above the unchanged 2% acceptance limit; the coordinator then stopped the
+unfinished worlds. The first scale
 launch failed before physics because its configuration was absent. Its log is
 retained, and argument validation now rejects bad cases before creating a job.
-The new image-only visual-description → scientific-action Cosmos profile is queued
-in `reports/native-live-visual-fixtures-004`. Its first call receives no sensor
-readings or action menu. Runtime visual recovery remains unqualified.
+The new image-only visual-description → scientific-action Cosmos profile in
+`reports/native-live-visual-fixtures-004` also failed: a model accepted before
+acquiring valid measurement lineage. Native image/input and two-call integration
+worked, but its spatial description was incorrect. Its first call received no
+sensor readings or action menu. Useful visual recovery remains unqualified.
+
+Live control now returns a refused balance acquisition as public per-world feedback
+instead of aborting all laboratories. It clears the current mass on a new weighing
+attempt and inserts no recovery action. The reference controller can explicitly
+inspect the fixture and remeasure; real models still choose their own operations.
+All stability thresholds remain unchanged. Eight-world qualification of this path
+is running in `reports/native-live-control-scale-003`. Other command/precondition
+errors can still abort the worker; general failure isolation remains open.
+
+The browser can now launch the qualified six-test materials scientist preset.
+Its actual launch, observer restart, owned active stop and model/simulator cleanup
+passed nine checks in `reports/materials-operator-001`. A deliberate stop preserves
+an interrupted/failed worker report, not a second completed campaign. The real
+completed campaign was also re-audited through the supervisor's finalizer.
 
 The operator now includes a read-only materials scientist panel with actual
 selection history, budget, best-observed curve, physical mass/published-energy

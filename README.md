@@ -52,7 +52,7 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [293 tests passed](reports/native-labs-software-011/qualification.json).
+Software regression: [298 tests passed](reports/native-labs-software-012/qualification.json).
 A real GPU parent-death test passed all five lifecycle checks. Browser launch,
 stop and observer restart have runtime evidence. Four independent reference controllers passed complete native mobile workflows
 and a 53-check transcript/physics audit. Live model/camera channels and external

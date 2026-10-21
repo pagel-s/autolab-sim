@@ -93,7 +93,8 @@ and camera inputs. Model choice and device execution are distinct events.
 The recorded-position scrubber never reconstructs unrecorded camera pixels.
 The observer/evaluator routes are for humans and are excluded from agent inputs.
 
-Existing browser launch/stop presets cover reference and static-plan campaigns.
+Existing browser launch/stop presets cover reference, static-plan and the fixed-cell
+model-selected materials campaign.
 Live-controller workflows currently use the CLI above; adding them to the
 persistent operator supervisor remains frontend work.
 
@@ -114,6 +115,13 @@ python3 scripts/run_native_controlled.py --controller cosmos --visual-descriptio
 
 The service records free-form description calls separately from constrained
 action calls, including actual image hashes, decoding seeds and token cost.
-`native-live-visual-fixtures-004` is queued for physical qualification. It is not
-a passed visual-recovery result. A new prompt profile is a development change,
+`native-live-visual-fixtures-004` failed physical qualification: the model selected
+acceptance without current measurements and its spatial description was incorrect.
+It is not a passed visual-recovery result. A new prompt profile is a development change,
 not evidence of improvement over an earlier profile.
+
+Live balance acquisition now reports an unsuccessful stability window to the
+requesting controller without choosing a recovery command or weakening acceptance
+thresholds. A new weighing request clears the previous current mass. Other
+operational precondition errors can still terminate a worker; general multi-agent
+failure isolation is not qualified. Eight-world validation is in progress.

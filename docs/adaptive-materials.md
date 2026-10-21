@@ -100,6 +100,14 @@ published energy versus physical weighing, real station images and bound audits.
 The plotted line is best observed performance, not expected improvement or a
 confidence bound. A progress file alone does not establish process liveness.
 
+To launch the qualified local preset in the browser, open **Native lab wall →
+Launch and manage physical experiments → Materials scientist**. It fixes the
+qualified one-cell, six-of-twelve published-library configuration. **Inspect**
+opens the materials view; **Stop** targets only the verified owned coordinator,
+which stops its model and physical worker. A browser launch/restart/active-stop
+check passed; that intentionally interrupted job is separate from the completed
+campaign above. Terminal scientific qualification runs both independent auditors.
+
 Audit a completed physical campaign with the pinned runtime:
 
 ```bash

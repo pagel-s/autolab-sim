@@ -50,6 +50,14 @@ The observer's **Materials scientist** tab shows budgeted campaign decisions and
 measured performance. It distinguishes published compression records from actual
 simulated weighing and never labels a progress file as verified process liveness.
 
+The native operator panel also offers **Materials scientist · select and physically
+test specimens**. It fixes one cell and the recorded compression provider; six
+experiments are selected from twelve candidates. **Inspect** opens the dedicated
+materials view. The actual browser launch, observer restart and owned active stop
+passed nine checks, including model/physical-worker cleanup. That deliberately
+stopped run is interruption evidence, separate from the completed six-test result.
+Terminal completion invokes both independent campaign auditors.
+
 ## Native operator and current accepted run
 
 ```bash

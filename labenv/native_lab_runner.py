@@ -378,6 +378,9 @@ def run(args, report):
                 if kind == 'weigh':
                     from labenv.balance_acquisition import BalanceAcquisition
                     s['acquisition'] = BalanceAcquisition()
+                    # A new acquisition replaces the current mass. A refused
+                    # reading must not silently leave an older value current.
+                    s['mass'] = None
                 if kind == 'withdraw':
                     s['support_start'] = support.data.root_pose_w.torch[i].clone()
                     s['mass'] = s['assay'] = None
@@ -494,7 +497,13 @@ def run(args, report):
                     finished=True
                 elif age>=2400:
                     event(i,outcome='measurement_quality_failed',quality=quality)
-                    raise RuntimeError(f'World {i} weighing exhausted settling budget without a stable acquisition window')
+                    if controlled:
+                        # Return this measured refusal to this world's agent.
+                        # Preserve the acceptance limits; choose no recovery
+                        # command here. Other laboratories continue normally.
+                        finished=True
+                    else:
+                        raise RuntimeError(f'World {i} weighing exhausted settling budget without a stable acquisition window')
             elif kind == 'inspect':
                 event(i,outcome='support_observation',external_support_force_N=float(torch.linalg.vector_norm(contact[i,4])),
                       external_vertical_force_N=abs(float(contact[i,4,2])))

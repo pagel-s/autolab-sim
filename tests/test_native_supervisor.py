@@ -9,6 +9,7 @@ from unittest.mock import patch
 from http.server import HTTPServer
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
+from types import SimpleNamespace
 from labenv.native_supervisor import NativeSupervisor,validate_spec,build_command
 from labenv.research_catalog import handler_for
 from labenv.research_viewer import Console
@@ -54,6 +55,52 @@ class SupervisorTests(unittest.TestCase):
         (out/'final-execution/qualification.json').write_text(json.dumps(dict(status='evaluated',operations_completed=True)))
         self.supervisor.refresh();record=self.supervisor.snapshot()['jobs'][0]
         self.assertEqual(record['status'],'failed');self.assertEqual(record['error'],'coordinator lost');self.assertIsNone(record['audit_status'])
+
+    def test_materials_preset_uses_qualified_fixed_cell_command_and_no_native_provider(self):
+        spec=dict(kind='materials_scientist',worlds=1,provider='recorded')
+        self.assertEqual(validate_spec(spec),spec)
+        cmd=build_command(self.root,spec,self.root/'out')
+        self.assertIn(str(self.root/'scripts/run_materials_scientist.py'),cmd)
+        self.assertEqual(cmd[cmd.index('--budget')+1],'6')
+        self.assertNotIn('--num-envs',cmd)
+        for bad in (dict(spec,worlds=True),dict(spec,worlds=4),dict(spec,provider='linear')):
+            with self.assertRaises(ValueError):validate_spec(bad)
+
+    def test_materials_queue_and_viewer_survive_observer_restart(self):
+        with patch('labenv.native_supervisor.build_command',self.benign):
+            job=self.supervisor.launch(dict(kind='materials_scientist',worlds=1,provider='recorded'))
+        out=self.root/job['output'];out.mkdir(parents=True)
+        (out/'qualification.json').write_text(json.dumps(dict(status='waiting_for_gpu_lease')))
+        restored=NativeSupervisor(self.root);restored.refresh();row=restored.snapshot()['jobs'][0]
+        self.assertEqual(row['status'],'queued');self.assertIn('view=materialsSearch',row['viewer_url'])
+        self.assertTrue(row['output'].startswith('reports/materials-scientist-operator-'))
+        restored.stop(job['id']);self.supervisor.children[job['id']].wait(timeout=5);restored.refresh()
+        self.assertEqual(restored.snapshot()['jobs'][0]['status'],'stopped')
+
+    def test_failed_scientist_cannot_be_promoted_by_child_or_audit_artifacts(self):
+        with patch('labenv.native_supervisor.build_command',self.benign):
+            job=self.supervisor.launch(dict(kind='materials_scientist',worlds=1,provider='recorded'))
+        process=self.supervisor.children[job['id']];process.terminate();process.wait(timeout=5)
+        out=self.root/job['output'];(out/'campaign').mkdir(parents=True)
+        (out/'qualification.json').write_text(json.dumps(dict(status='failed',error='Model acquisition interrupted')))
+        (out/'campaign/qualification.json').write_text(json.dumps(dict(status='completed')))
+        (out/'scientist-audit.json').write_text(json.dumps(dict(status='passed')))
+        self.supervisor.refresh();row=self.supervisor.snapshot()['jobs'][0]
+        self.assertEqual(row['status'],'failed');self.assertEqual(row['error'],'Model acquisition interrupted')
+        self.assertIsNone(row['audit_status'])
+
+    def test_materials_finalization_requires_both_actual_auditor_processes(self):
+        out=self.root/'completed';out.mkdir()
+        (out/'qualification.json').write_text(json.dumps(dict(status='completed',model_shutdown=dict(stopped=True),worker_shutdown=dict(stopped=True))))
+        (out/'scientist-audit.json').write_text(json.dumps(dict(status='passed')))
+        with patch('labenv.native_supervisor.subprocess.run',return_value=SimpleNamespace(returncode=0,stdout='Audited')) as ran:
+            self.assertEqual(self.supervisor._finalize_materials(out),'passed')
+            self.assertEqual(ran.call_count,2)
+            self.assertIn('audit_adaptive_materials.py',str(ran.call_args_list[0]))
+            self.assertIn('audit_materials_scientist.py',str(ran.call_args_list[1]))
+        with patch('labenv.native_supervisor.subprocess.run',return_value=SimpleNamespace(returncode=1,stdout='Rejected')) as ran:
+            with self.assertRaises(ValueError):self.supervisor._finalize_materials(out)
+            self.assertEqual(ran.call_count,1)
 
 
 class OperatorHttpTests(unittest.TestCase):

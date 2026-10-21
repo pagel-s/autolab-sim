@@ -38,11 +38,16 @@ def assert_unused_port(port):
 
 def decide(observation):
     actions=[c['action'] for c in observation['commands']]
+    masses=[k for k,o in enumerate(observation['observations']) if o['type']=='balance' and o['revision']==actions.count('withdraw_support')]
+    refusals=[k for k,o in enumerate(observation['observations']) if o['type']=='measurement_refused']
+    current_mass=bool(masses) and (not refusals or masses[-1]>refusals[-1])
     if not actions:return dict(action='weigh')
+    if actions[-1]=='weigh' and not current_mass:return dict(action='inspect_support')
     if actions[-1]=='weigh' and 'inspect_support' not in actions:return dict(action='inspect_support')
     if actions[-1]=='inspect_support':
         sensor=[o for o in observation['observations'] if o['type']=='external_support_sensor'][-1]
         if sensor['force_N']>.001:return dict(action='withdraw_support')
+        if not current_mass:return dict(action='weigh')
     if actions[-1]=='withdraw_support':return dict(action='weigh')
     if 'elastic_test' not in actions:return dict(action='elastic_test',force_N=-10.*(observation['id']+1))
     return dict(action='accept_result')

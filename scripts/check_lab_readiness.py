@@ -107,6 +107,14 @@ scientist_sources['audit_materials_scientist.py']=ROOT/'scripts/audit_materials_
 artifact('model_selected_physical_materials','reports/materials-scientist-physical-001/scientist-audit.json',
          lambda d:bound_audit(d,ROOT/'reports/materials-scientist-physical-001','scientist-auditor',scientist_sources),
          'Real checkpoint selects unconsumed specimens using only public geometry, prior retrieved scores and declared GP estimates; reference skills execute fixed-cell physics and analysis. Audits exact choices and calls, not explanation correctness, acquisition benefit, calibrated uncertainty or native mobile discovery.')
+def materials_operator(d):
+ return (d.get('status')=='passed' and len(d.get('checks',[]))==9 and all(c['passed'] for c in d['checks'])
+         and d.get('source_sha256',{}).get('labenv/native_supervisor.py')==hashlib.sha256((ROOT/'labenv/native_supervisor.py').read_bytes()).hexdigest()
+         and bool(d.get('input_sha256')) and all((ROOT/name).resolve().is_relative_to(ROOT)
+             and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items())
+         and all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d.get('browser_review_sources_sha256',{}).items()))
+artifact('materials_browser_operator','reports/materials-operator-001/qualification.json',materials_operator,
+         'Actual browser launch, observer restart, owned active stop and model/physics cleanup; completed campaign re-audited through the supervisor. The deliberately stopped job is interrupted evidence, not another completed scientific campaign.')
 def native_scientific_campaign(d):
  if d.get('status')!='completed':return False
  run=ROOT/a.native_campaign
@@ -130,7 +138,8 @@ def current_stretch_audit(d):
          and bool(d['input_sha256']) and all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest for name,digest in d['input_sha256'].items()))
 artifact('scientific_recovery_stretch_closure',a.stretch_audit,current_stretch_audit,'Five bounded gates: mobile diagnosis/reweigh, parallel recovery, independent API controllers, fresh simulated biology preparations and native camera-conditioned recovery; no generality claim')
 checks.append(dict(name='external_reproduction',status='pending',scope='Actual execution on a second compatible machine; local replay does not satisfy this gate'))
-r=dict(checked_at_utc=datetime.now(timezone.utc).isoformat(),status='ready' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,definition='Readiness is evidence per gate, not an assertion that every scientific agent succeeds. No figures or presentation media are generated.')
+r=dict(checked_at_utc=datetime.now(timezone.utc).isoformat(),status='ready' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,
+       definition='Named bounded integration gates, not completion of all ten project workstreams or an assertion every agent succeeds. Broader requirements remain in docs/expansion-status.md. No presentation media are generated.')
 r['core_reference_and_nominal_agent_passed']=all(c['status']=='passed' for c in checks if c['name'] in ('full_cell_engineering_recovery','full_cell_real_llm_success'))
 r['all_local_integration_gates_passed']=all(c['status']=='passed' for c in checks if c['name']!='external_reproduction')
 r['acceptance_scope']='local' if a.local else 'including_external_reproduction'
