@@ -1,0 +1,34 @@
+[
+  {
+    "command": {
+      "action": "diagnose_measurement",
+      "sample": "specimen"
+    },
+    "inference": {
+      "text": "{\"choice\": 1}",
+      "seconds": 1.6236209189519286,
+      "input_tokens": 949,
+      "output_tokens": 158,
+      "model": "nvidia/Cosmos3-Edge",
+      "provider_usage": {
+        "prompt_tokens": 949,
+        "completion_tokens": 158
+      },
+      "transport": "openai_compatible_http",
+      "usage_reported": true
+    },
+    "model_revision": "344d602b128d1bbdacb43b08d0a3626f46343e29",
+    "image": "diagnostic-camera-0.png",
+    "image_sha256": "e5e97656b5e106572c5afea0a00150aab70a7c344c9c5778b3523a32d14474c5",
+    "prompt": "You control scientific measurement validation in a simulated laboratory. The orange cuboid is the specimen; the teal pad is the balance. The red block is a separate movable support, not part of the balance. A specimen partly supported outside the balance can yield a biased mass and specific elastic energy. Use the camera and, if needed, request contact inspection before accepting. A support repair invalidates old observations and triggers fresh physical weighing and assay. The apparatus may already be clear. Decide from the evidence; do not assume a fault. Choose one numbered action.\n{\"choices\": {\"0\": {\"action\": \"accept_current_measurement\"}, \"1\": {\"action\": \"diagnose_measurement\", \"sample\": \"specimen\"}, \"2\": {\"action\": \"abstain\"}}, \"sample\": {\"station\": \"measurement\", \"slot\": \"pad\", \"carrier\": \"specimen\", \"carrier_id\": \"specimen-carrier\", \"completed\": [\"identify\", \"weigh\", \"elastic\"], \"identified\": true, \"handling_lock\": null, \"state\": {}, \"inspection\": null, \"release_retries\": 0}, \"history\": []}",
+    "feedback": {
+      "accepted": true,
+      "outcome": "accepted",
+      "inspection": {
+        "support_contact_N": 0.004619696290077021,
+        "physics_step": 47739,
+        "provenance": "simulated_contact_sensor"
+      }
+    }
+  }
+]

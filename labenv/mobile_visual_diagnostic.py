@@ -7,6 +7,7 @@ import base64,hashlib,json
 from pathlib import Path
 from urllib.parse import urlparse
 from .remote_model import RemoteTextModel
+from .model_choice import parse_model_choice,selected_command
 
 class VisualDiagnosticController:
     def __init__(self,endpoint,model,revision,output,capture,max_calls=8):
@@ -29,9 +30,8 @@ class VisualDiagnosticController:
                     json.dumps(dict(choices={i:c for i,c in enumerate(choices)},sample=observation['samples'][sample],history=history)))
             messages=[dict(role='user',content=[dict(type='text',text=prompt),dict(type='image_url',image_url=dict(url='data:image/png;base64,'+base64.b64encode(raw).decode()))])]
             response=self.model.infer(messages,max_tokens=1536,allowed_outputs=[json.dumps(dict(choice=i)) for i in range(len(choices))])
-            value=json.loads(response['text']);index=value.get('choice')
-            if type(index)is not int or not 0<=index<len(choices):raise ValueError('Invalid diagnostic choice')
-            command=choices[index];row=dict(command=command,inference=response,model_revision=self.revision,image=image_path.name,image_sha256=hashlib.sha256(raw).hexdigest(),prompt=prompt)
+            value=parse_model_choice(response['text'],range(len(choices)))
+            command=selected_command(value,choices);row=dict(command=command,inference=response,model_revision=self.revision,image=image_path.name,image_sha256=hashlib.sha256(raw).hexdigest(),prompt=prompt)
             self.trace.append(row)
             try:
                 if command['action']=='abstain':raise RuntimeError('Visual model abstained; no accepted scientific result')

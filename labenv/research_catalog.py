@@ -31,6 +31,9 @@ def catalog(root=ROOT):
 def handler_for(console):
     class CatalogHandler(legacy_handler_for(console)):
         def do_GET(self):
+            if unquote(urlparse(self.path).path)=='/api/biology-repeats':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply(biology_repeat_catalog())
             if unquote(urlparse(self.path).path)=='/api/facilities':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(facility_catalog())
@@ -66,4 +69,19 @@ def facility_catalog(root=ROOT):
             route_planning=network.get('route_planning',[]),
             replay_available=bool(report and (base/'execution.mp4').exists())))
     runs.sort(key=lambda r:(root/r['id']/'station-network.json').stat().st_mtime)
+    return dict(runs=runs)
+
+
+def biology_repeat_catalog(root=ROOT):
+    runs=[]
+    for base in sorted((root/'reports').glob('biology-fresh-repeats-*')):
+        path=base/'qualification.json'
+        if not path.exists():path=base/'progress.json'
+        try:data=json.loads(path.read_text())
+        except (OSError,ValueError):continue
+        frames=sorted((base/'frames').glob('*.png'),key=lambda p:p.stat().st_mtime)
+        runs.append(dict(id=str(base.relative_to(root)),name=base.name,status=data.get('status','unfinalized'),error=data.get('error'),
+            repeat_requests=data.get('repeat_requests',[]),independent_preparations_analyzed=data.get('independent_preparations_analyzed'),
+            episodes=[dict(index=e['index'],provenance=e['provenance'],preparation_id=e['preparation_id'],physical_success=e['physical_success'],physics_steps=e['backend'].get('physics_steps'),peak_contact_N=e['backend'].get('peak_unintended_contact_N')) for e in data.get('episodes',[])],
+            frames=[str(p.relative_to(root)) for p in frames[-4:]],analysis_available=(base/'repeat-analysis.json').exists()))
     return dict(runs=runs)

@@ -49,3 +49,14 @@ class FacilityCatalogTests(unittest.TestCase):
    rows=facility_catalog(root)['runs']
    self.assertEqual(len(rows),2);self.assertEqual(len({r['id'] for r in rows}),2)
    self.assertTrue(all('parallel-facilities-test/world-' in r['name'] for r in rows))
+
+class BiologyRepeatCatalogTests(unittest.TestCase):
+ def test_source_and_simulated_repeats_remain_distinct(self):
+  from labenv.research_catalog import biology_repeat_catalog
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);p=root/'reports/biology-fresh-repeats-test';p.mkdir(parents=True)
+   episodes=[dict(index=i,provenance='recorded_data' if i==0 else 'simulated_repeat',preparation_id=None if i==0 else str(i),physical_success=True,backend=dict(physics_steps=100,peak_unintended_contact_N=0.)) for i in range(3)]
+   (p/'qualification.json').write_text(json.dumps(dict(status='passed',episodes=episodes,independent_preparations_analyzed=2)))
+   row=biology_repeat_catalog(root)['runs'][0]
+   self.assertEqual(row['independent_preparations_analyzed'],2)
+   self.assertEqual([e['provenance'] for e in row['episodes']],['recorded_data','simulated_repeat','simulated_repeat'])

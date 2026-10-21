@@ -1,10 +1,13 @@
 """Local native Cosmos/Qwen visual action service, with disclosed choice grammar."""
-import argparse,base64,hashlib,io,json,time
+import argparse,base64,hashlib,io,json,time,sys
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,HTTPServer
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from labenv.model_choice import parse_model_choice
 p=argparse.ArgumentParser();p.add_argument('--thinking',choices=['on','off'],default='off');p.add_argument('--model-path',required=True);p.add_argument('--model-id',required=True);p.add_argument('--revision',required=True);p.add_argument('--port',type=int,default=8792);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
 a.output.mkdir(parents=True,exist_ok=False);source=Path(__file__).read_bytes();(a.output/'source.py').write_bytes(source)
-r=dict(status='loading',model=a.model_id,revision=a.revision,source_sha256=hashlib.sha256(source).hexdigest(),thinking=a.thinking=='on',quantization=None,calls=0)
+parser_source=(Path(__file__).resolve().parents[1]/'labenv/model_choice.py').read_bytes();(a.output/'model_choice.py').write_bytes(parser_source)
+r=dict(choice_parser_sha256=hashlib.sha256(parser_source).hexdigest(),choice_parsing='Explicit integer choice; optional auxiliary action is preserved and checked by the controller',status='loading',model=a.model_id,revision=a.revision,source_sha256=hashlib.sha256(source).hexdigest(),thinking=a.thinking=='on',quantization=None,calls=0)
 def save():
  t=a.output/'runtime.tmp';t.write_text(json.dumps(r,indent=2)+'\n');t.replace(a.output/'runtime.json')
 save()
@@ -60,8 +63,7 @@ try:
     if a.thinking=='on':
      text=raw_text.rsplit('</think>',1)[-1].strip()
      if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0].strip()
-     value=json.loads(text)
-     if set(value)!={'choice'} or type(value['choice']) is not int or value['choice'] not in choices:raise ValueError('Reasoning model returned invalid choice')
+     parse_model_choice(text,choices)
     usage=dict(prompt_tokens=promptlen,completion_tokens=int(output.shape[-1]-promptlen));r['calls']+=1;save()
     with (a.output/'calls.jsonl').open('a') as f:f.write(json.dumps(dict(call=r['calls'],image_sha256=images,text=text,usage=usage,seconds=time.perf_counter()-start,thinking=a.thinking=='on',choice_grammar=a.thinking=='off',raw_text=raw_text))+'\n')
     self.reply(200,dict(model=a.model_id,choices=[dict(message=dict(role='assistant',content=text))],usage=usage))

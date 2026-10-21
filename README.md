@@ -16,6 +16,26 @@ python3 scripts/run_lab_experiment.py --scenario materials --thinking --rehearsa
 
 The [local research console](http://127.0.0.1:8785/?view=live) shows current physical observations and commands while the service is running. The single-command launcher and validation queue serialize GPU ownership; their commands and limitations are in the experimental runbook. Presentation video and paper-figure work are deferred. Tomorrow's parallel-lab figure concept is recorded in the tracker only.
 
+## Scientific recovery and fresh repeats
+
+The mobile workflow now physically diagnoses load sharing, withdraws the separate
+support, invalidates old observations and acquires a fresh mass and assay before
+archive delivery. The qualified run corrected 7.529 g to 8.000 g. Two complete
+labs also passed concurrently with different requirements: support recovery and
+an obstacle detour.
+
+The biology extension executed a source plate and two independent prepared-plate
+repeats. New endpoint observations are explicitly an **unvalidated stochastic
+surrogate**, with stable rereads and preparation-level analysis; this is not new
+empirical biology data.
+
+[Inspect mobile recovery](http://127.0.0.1:8785/?view=facility&facility=mobile-diagnostic-001)
+· [Inspect biology repeats](http://127.0.0.1:8785/?view=biologyRepeats)
+· [Current five-check stretch audit](reports/stretch-closure-001/qualification.json).
+Native reasoning-mode Cosmos recovery and independently controlled parallel
+worlds are currently being physically qualified. The initial constrained Cosmos
+attempt accepted the biased measurement and remains preserved as a failure.
+
 ## Active environment development
 
 Development now prioritizes physical facility features over further agent

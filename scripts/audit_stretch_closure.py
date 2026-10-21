@@ -38,9 +38,18 @@ def audit(root=ROOT):
             len({r['preparation_id'] for r in rows[1:]})==2 and len({r['measurement_sha256'] for r in rows})==3)
     gate('fresh_physical_biology_repeats',biology,'Source plate followed by two physically executed fresh preparations; unvalidated stochastic endpoint surrogate, not empirical repeats')
     def visual():
-        base='reports/mobile-visual-diagnostic-002/'
+        base='reports/mobile-visual-diagnostic-003/'
         d=read(base+'qualification.json');physical=read(base+'world-0/qualification.json');trace=read(base+'world-0/visual-diagnostic-trace.json')
         raw=(root/base/'model/calls.jsonl').read_bytes();hashes[base+'model/calls.jsonl']=hashlib.sha256(raw).hexdigest();calls=[json.loads(line) for line in raw.splitlines()]
+        runtime=read(base+'model/runtime.json')
+        parser_name=base+'model/model_choice.py';parser_digest=hashlib.sha256((root/parser_name).read_bytes()).hexdigest();hashes[parser_name]=parser_digest
+        if runtime.get('choice_parser_sha256')!=parser_digest or runtime.get('thinking') is not True:return False
+        if runtime['model']!=d['checkpoint']['model'] or runtime['revision']!=d['checkpoint']['revision']:return False
+        if len(calls)!=len(trace):return False
+        for call,row in zip(calls,trace):
+            value=json.loads(call['text']);menu=json.loads(row['prompt'].rsplit('\n',1)[-1])['choices']
+            if call['text']!=row['inference']['text'] or menu[str(value['choice'])]!=row['command']:return False
+            if row['model_revision']!=runtime['revision']:return False
         images=[]
         for row in trace:
             name=base+'world-0/'+row['image'];digest=hashlib.sha256((root/name).read_bytes()).hexdigest();hashes[name]=digest

@@ -19,22 +19,25 @@ new acceptance is determined by the run artifacts, not by code presence.
   overestimate in the authored elastic assay.
 - The parallel coordinator can now require diagnostic-specific standalone
   evidence and audit diagnostic recovery in each child world. Diagnostic batch
-  qualification running as `parallel-diagnostic-facilities-001`.
+  qualification **passed** as `parallel-diagnostic-facilities-001`: 524.97 s
+  elapsed, 492.66 s process overlap, 5,367 MiB peak GPU memory.
   `parallel-controlled-facilities-001` additionally qualifies separate public-API
   controller processes. This remains process parallelism, not native batching.
 - `mobile-visual-diagnostic-001`: native Cosmos accepted the biased measurement
   without inspection; physical workflow completed but scientific qualification
   failed. `mobile-visual-diagnostic-002` is queued with disclosed native reasoning
-  and a larger token budget. No forced repair or model fallback.
+  and a larger token budget. It chose inspection and repair, but its redundant
+  action field was rejected by the parser before repair executed. Attempt 003
+  preserves the explicit numeric choice and checks any auxiliary action name for
+  agreement. The failed attempts remain preserved; no forced repair or fallback.
 - `biology-fresh-repeats-001`: failed at the runtime provenance boundary after
   the source-plate workflow. Explicit `simulated_repeat` provenance and public
   preparation identities are now implemented and tested.
-  `biology-fresh-repeats-002` is queued for the source plate followed by
-  new prepared-plate episodes. Fresh endpoint draws are explicitly labelled an
+  `biology-fresh-repeats-002` **passed** the source plate followed by two
+  new prepared-plate episodes, each with physical handling/contact checks. Fresh endpoint draws are explicitly labelled an
   **unvalidated stochastic surrogate**, conditioned on source triplicate moments;
   no new empirical observation, kinetic-model or biological validation claim.
-- Software regression passed 201 tests before the latest reasoning-mode and
-  preparation-level analysis additions; final regression is pending, including stale measurement
+- Software regression now passes 205 tests, including stale measurement
   invalidation, independent preparation identities, stable rereads and model
   decision dispatch. Physical acceptance remains separate.
 
@@ -174,14 +177,14 @@ bounded integration gates above:
 | Goal | Current implementation | Open development/validation |
 |---|---|---|
 | Flexible laboratory configurations | Workflow dependencies, capabilities, device/sample state, layouts and measurement-provider contracts; larger facility scheduler/API | Qualify new layouts; physically connect the larger facility rooms to the mobile scientific workflow |
-| Room-scale autonomy | Reference-controller transfers between two physical stations qualified at two spacings; real LLM scientific handoff remains qualified at one workstation | Scheduler-driven sequential workflows, collision-aware routing, perception and recovery across rooms |
+| Room-scale autonomy | Three-station scheduler-driven execution, physical docking correction and declared-obstacle detour qualified | Online perception/replanning, general room layouts and robustness across more placements |
 | Embodied-control extension | Physical arm skills, contact checks, exact-state IK controller and bounded endpoint recovery | General manipulation or learned policies; arbitrary geometry and layout generalization |
 | Parallel whole laboratories | Two complete process-isolated mobile lab workflows passed concurrently: nominal and obstructed aisle; measured throughput and VRAM. Separately, native Arena tasks at 16 worlds and 16 arm trajectories | Native GPU-batched complete labs, broader scale/layout qualification, per-world agent orchestration |
 | Rich process simulation | Numerically verified Warp axial elasticity coupled to physical instrument loading | Validated nonlinear/deformable models, fracture or fluidics; these are not currently implemented capabilities |
-| Biology experimental closure | Physical plate workflow, sourced controls, numerical interpretation and repeat decisions | Execute independent repeat workflows and produce appropriately modelled new observations, beyond requesting them |
+| Biology experimental closure | Source plate plus two physically executed fresh prepared-plate repeats; distinct stochastic endpoint observations and preparation-level analysis | Validate the endpoint surrogate; general agent-selected repeat campaigns, preparation/liquid handling and kinetics |
 | Autonomous experimental selection | Existing sourced campaign interfaces and agent scientific decisions | Rehearsal-conditioned adaptive campaigns with budgeted selection, uncertainty, controls and held-out evaluation |
 | Visual scientific diagnosis | Native Cosmos camera/action loop with verified inputs and source provenance | Demonstrate useful diagnosis/recovery against independent evidence; current task failures are retained |
-| Scientific decision flexibility | Measurement inspection/intervention/reweigh and constrained final ranking | Late abstention, reopening archived samples and revising completed experimental plans |
+| Scientific decision flexibility | Fixed-arm and mobile contact inspection/intervention/fresh reweigh, with old dependent jobs invalidated | Late abstention, reopening archived samples and revising completed experimental plans |
 | Generalization and portability | Reproducible local commands, frozen sources, independent audits | New workflows/held-out cases, repetitions and second-machine reproduction |
 
 These remain open goals, not silently covered by “integration passed.” Do not
