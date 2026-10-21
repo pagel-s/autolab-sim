@@ -23,6 +23,13 @@ class ExperimentAuditTests(unittest.TestCase):
         self.assertEqual(a['scientific_valid_worlds'],0)
     def test_valid_plan_does_not_need_a_prescribed_recovery(self):
         self.assertEqual(audit(self.evidence())['status'],'passed')
+    def test_unfinished_operations_are_unscored_not_invalid_accepted_conclusions(self):
+        report=self.evidence(.003);world=report['worlds'][0]
+        world['events']=world['events'][:5];world.pop('scientific_evaluation');world['operations_completed']=False
+        report.update(status='failed',operations_completed=False)
+        assessed=audit(report)
+        self.assertEqual(assessed['status'],'failed');self.assertEqual(assessed['scientific_invalid_worlds'],0)
+        self.assertEqual(assessed['scientific_unscored_worlds'],1)
     def test_unrequested_recovery_stale_mass_or_swapped_job_fails(self):
         good=self.evidence()
         bad=deepcopy(good);bad['worlds'][0]['events'].insert(2,dict(action='withdraw',step=2,command=dict(requested_action=dict(action='withdraw_support'))))

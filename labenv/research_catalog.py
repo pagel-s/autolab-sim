@@ -117,7 +117,7 @@ def facility_catalog(root=ROOT):
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
-    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-live-control-*/physical'))
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-live-*/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -145,14 +145,27 @@ def native_lab_catalog(root=ROOT):
                 bound_to_qualification=bound and intact,executed_source_snapshots_intact=intact,
                 scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
             break
-        nested=base.parent.name.startswith(('native-rehearsal-','native-live-control-'))
+        campaign_audit=None
+        audit_name='transfer-audit.json' if base.name=='final-execution' else 'control-audit.json' if base.name=='physical' else None
+        if audit_name:
+            try:
+                assessed=json.loads((base.parent/audit_name).read_text());inputs=assessed.get('input_sha256',{})
+                bound=bool(inputs) and all((base.parent/name).resolve().is_relative_to(base.parent.resolve()) and hashlib.sha256((base.parent/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
+                campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),
+                    artifact=str((base.parent/audit_name).relative_to(root)))
+            except (OSError,ValueError,TypeError):pass
+        worlds=data.get('worlds',[])
+        for world in worlds:
+            world['agent']=native_agent_summary(base.parent,world.get('id'),root)
+        nested=base.parent.name.startswith(('native-rehearsal-','native-live-'))
         runs.append(dict(id=str(base.relative_to(root)),name=base.parent.name+'/'+base.name if nested else base.name,
             status=data.get('status','unfinalized') if final else 'unfinalized',
             finalized=bool(final),requested_stage=data.get('requested_stage'),
             independent_audit=independent,
+            campaign_audit=campaign_audit,
             workflow_qualified=data.get('workflow_qualified',False),num_envs=data.get('num_envs'),
             gpu_dynamics_enabled=data.get('gpu_dynamics_enabled'),steps=data.get('steps'),
-            control=data.get('control'),error=data.get('error'),worlds=data.get('worlds',[]),
+            control=data.get('control'),error=data.get('error'),worlds=worlds,
             contact_monitoring=data.get('contact_monitoring'),peak_workstation_contact_N=data.get('peak_workstation_contact_N'),
             progress=progress,frames=frames,reset_isolation=data.get('reset_isolation'),
             operations_completed=data.get('operations_completed'),scientific_plan=data.get('scientific_plan'),
@@ -168,7 +181,7 @@ def native_trajectory(root,run):
     """Human-only recorded poses; no interpolation or replay of camera pixels."""
     import math
     root=Path(root).resolve();base=(root/run).resolve()
-    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-live-control-')) for p in base.relative_to(root/'reports').parts):
+    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-live-')) for p in base.relative_to(root/'reports').parts):
         raise ValueError('Expected a native run inside repository reports')
     file=(base/'trajectory.jsonl').resolve()
     if not file.is_relative_to(root/'reports'):raise ValueError('Trajectory cannot leave reports')
@@ -194,6 +207,31 @@ def native_trajectory(root,run):
     return dict(run=run,frames=frames,dropped_records=dropped,trajectory_sha256=hashlib.sha256(raw).hexdigest(),
         stations=[dict(id=s['id'],position_m=s['sample_position_m']) for s in network.get('stations',[])],
         scope='Actual sampled simulator positions at recorded physics steps. Lines join samples; intervening motion and camera frames are not reconstructed. Contact peaks have their separately declared monitoring scope.')
+
+
+_agent_summary_cache={}
+def native_agent_summary(parent,world,root=ROOT):
+    path=parent/f'agent-world-{world}.json'
+    try:
+        stat=path.stat();key=(str(path),stat.st_mtime_ns,stat.st_size)
+        if key in _agent_summary_cache:return _agent_summary_cache[key]
+        if stat.st_size>32*1024*1024:return dict(error='Raw agent evidence exceeds inline observer budget; inspect its artifact')
+        raw=json.loads(path.read_text());decisions=[]
+        for row in raw.get('decisions',[]):
+            images=[]
+            for image in row.get('images',[]):
+                file=(parent/image['image']).resolve()
+                if file.is_relative_to(root.resolve()/'reports') and file.suffix=='.png':
+                    images.append({**image,'path':str(file.relative_to(root.resolve()))})
+            decisions.append(dict(revision=row.get('observation',{}).get('revision'),status=row.get('status'),command=row.get('command'),
+                explanation=row.get('explanation'),error=row.get('error'),images=images,
+                calls=[dict(status=c.get('status'),seconds=c.get('wall_seconds'),usage=c.get('inference',{}).get('provider_usage')) for c in row.get('calls',[])]))
+        result=dict(controller=raw.get('controller'),model_revision=raw.get('model_revision'),cost=raw.get('cost'),decisions=decisions)
+        # Keep one sanitized state per file, never the raw prompts/image data.
+        for old in [k for k in _agent_summary_cache if k[0]==str(path)]:del _agent_summary_cache[old]
+        _agent_summary_cache[key]=result
+        return result
+    except (OSError,ValueError,KeyError,TypeError):return None
 
 
 def biology_repeat_catalog(root=ROOT):

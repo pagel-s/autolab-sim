@@ -82,7 +82,7 @@ The preferred accepted run is `reports/native-labs-operator-377890044d0f`.
 Its numerical provider is reduced uniaxial neo-Hookean elasticity at −100 to
 −400 N. Constitutive verification does not establish empirical material fidelity.
 
-## Live scientific control — fixture qualified, full workflow in progress
+## Live scientific control — complete reference workflow qualified
 
 `--control-port 8794` replaces the fixed scientific plan with independent public
 channels. Each world waits at the instrument boundary, publishes released sensor
@@ -100,8 +100,9 @@ python3 scripts/run_native_controlled.py --num-envs 4 --stage workflow --cameras
 ```
 
 The [four-world fixture qualification](../reports/native-live-control-fixtures-001/qualification.json)
-passed with an independent audit. The complete heterogeneous-support workflow is
-running separately and is not yet accepted evidence.
+passed with an independent audit. The [complete heterogeneous-support workflow](../reports/native-live-control-workflow-001/control-audit.json)
+passed four worlds and 53 independent audit checks, including actual public
+contexts, command delivery and reset isolation.
 
 This harness starts four separate public-only reference controllers. Their
 decisions depend on their own measured external support and distinct assay loads;
@@ -154,6 +155,6 @@ The independent instrument queue supports bounded asynchronous GPU microbatches,
 per-world job ownership and reset epochs. A slow lab need not block another lab's
 instrument. Physical loading remains a caller-side prerequisite. Numerical
 results use replaceable linear or reduced nonlinear axial providers, not fracture
-or empirical validation. Live external control qualification, a reusable native
+or empirical validation. Successful independent model controllers, a reusable native
 Gym/Arena task interface, broader layouts and scale/throughput qualification remain
 additional development gates.

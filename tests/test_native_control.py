@@ -1,4 +1,5 @@
 import json
+import hashlib
 import threading
 import unittest
 from urllib.request import Request,urlopen
@@ -8,6 +9,21 @@ from scripts.run_native_controlled import decide
 
 
 class NativeControlTests(unittest.TestCase):
+    def test_camera_bytes_are_bound_to_own_world_revision_and_physics_step(self):
+        control=NativeScientificControl(2);port=control.serve(0)
+        try:
+            raw=b'captured PNG bytes';control.ready(0,[],dict(side=dict(png=raw,step=240)))
+            endpoint=f'http://127.0.0.1:{port}'
+            with urlopen(endpoint+'/world/0/camera/side?revision=1') as response:
+                self.assertEqual(response.read(),raw);self.assertEqual(response.headers['X-Physics-Step'],'240')
+                self.assertEqual(response.headers['X-Image-SHA256'],hashlib.sha256(raw).hexdigest())
+            self.assertNotIn('cameras',control.observe(0))
+            for path in ('/world/1/camera/side?revision=1','/world/0/camera/side?revision=0','/world/0/camera/unknown?revision=1'):
+                with self.assertRaises(HTTPError) as caught:urlopen(endpoint+path)
+                caught.exception.close()
+            control.submit(0,1,dict(action='weigh'))
+            with self.assertRaises(ValueError):control.camera(0,'side',1)
+        finally:control.close()
     def test_sensor_release_is_per_world_and_excludes_private_evidence(self):
         control=NativeScientificControl(2)
         control.ready(0,[dict(outcome='mass',step=1,mass_kg=.003,revision=0,hidden_true_mass=.008),

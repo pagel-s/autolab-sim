@@ -21,6 +21,10 @@ class RemoteModelTests(unittest.TestCase):
             self.assertEqual(result['output_tokens'],5)
             self.assertEqual(received[0]['response_format']['json_schema']['schema']['properties']['choice']['enum'],[0,2])
             self.assertNotIn('api_key',received[0])
+            sampled=RemoteTextModel(f'http://127.0.0.1:{server.server_port}/v1','test-model',temperature=.6)
+            result=sampled.infer([dict(role='user',content='Choose')])
+            self.assertEqual(received[-1]['temperature'],.6)
+            self.assertEqual(result['requested_temperature'],.6)
             with self.assertRaises(ValueError):client.infer([],allowed_outputs=['{"action":"pick"}'])
         finally:server.shutdown();server.server_close();thread.join()
 

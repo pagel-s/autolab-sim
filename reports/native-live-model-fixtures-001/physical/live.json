@@ -1,0 +1,2462 @@
+{
+  "status": "running",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 4,
+  "process_provider": "linear",
+  "requested_stage": "balance",
+  "start_docked": true,
+  "template_sha256": "c8dcb3b82e12f1ca3992ed9df0124a434e58585e43f4fc3a7dd5b367a0f865e3",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "945f009b13ebc43167fea5d600858d5139fe4890ae299b5a835f5bba2516dd05",
+    "native_lab_runner.py": "1144260cabf7ac80a5844a5dabecd17837dea3cf8e14a36f8890518e0d4961d1",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "6489371d06db25c1c4be4227c9c951a5d99daffe3cdcaeaa65b1208c82d7e454",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "e1a452d5324a258036b69099191876946eee68331166f9707297ee166bd1d42f",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "e60832619fcfaaaaf7e70ea32babb67158ed56e8e5e8aa2ca0eaea36b35069b9",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "d11a3b3f1c2c8cc413a83441518844a9715ad7334613f2d13850a15dfa6685cc"
+  },
+  "execution_mode": "public_scientific_control",
+  "requested_scientific_plans": {
+    "0": [
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      }
+    ],
+    "1": [
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -10
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -10
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -10
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -10
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -10
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -10
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -10
+      }
+    ],
+    "2": [
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      }
+    ],
+    "3": [
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "withdraw_support"
+      }
+    ]
+  },
+  "physical_cases": {
+    "schema_version": "native-physical-cases-1",
+    "split": "evaluation",
+    "cases": [
+      {
+        "id": "clearance-1mm",
+        "support_height_delta_m": -0.0012
+      },
+      {
+        "id": "support-100um",
+        "support_height_delta_m": -0.0001
+      },
+      {
+        "id": "support-250um",
+        "support_height_delta_m": 5e-05
+      },
+      {
+        "id": "support-350um",
+        "support_height_delta_m": 0.00015
+      }
+    ]
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 87908,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      4.0,
+      -4.0,
+      0.0
+    ],
+    [
+      4.0,
+      4.0,
+      0.0
+    ],
+    [
+      -4.0,
+      -4.0,
+      0.0
+    ],
+    [
+      -4.0,
+      4.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; live independent public scientific controllers; no learned robot policy",
+  "steps": 3120,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 0
+          }
+        },
+        {
+          "step": 248,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 304,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial"
+          }
+        },
+        {
+          "step": 656,
+          "outcome": "mass",
+          "label": "initial",
+          "mass_kg": 0.008000000435358968,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3499999046325684,
+              3.200000047683716,
+              0.6299999952316284
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 5.2693056204589084e-05,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 9.493603709816788e-08,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 664,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 704,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 704,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.0,
+          "external_vertical_force_N": 0.0
+        },
+        {
+          "step": 712,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 752,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 752,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.0,
+          "external_vertical_force_N": 0.0
+        },
+        {
+          "step": 760,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 816,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 816,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-1",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 888,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-1",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 896,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 976,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 976,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-2",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1048,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-2",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 1056,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1096,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1096,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-3",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1168,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-3",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 1176,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1240,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1240,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-4",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1312,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-4",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 1320,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1392,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1392,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-5",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1464,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-5",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 1472,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1520,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1520,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-6",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1592,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-6",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 1600,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1656,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1656,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-7",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1728,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-7",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 1736,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1800,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1800,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-8",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1872,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-8",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 1880,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1928,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 1928,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-9",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2000,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-9",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2008,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2080,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2080,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-10",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2152,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-10",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2160,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2256,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2256,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-11",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2328,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-11",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2336,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2408,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2408,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-12",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2480,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-12",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2488,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2560,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2560,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-13",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2632,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-13",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2640,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2712,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2712,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-14",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2784,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-14",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2792,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2856,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2856,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-15",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 2928,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-15",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2936,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 3000,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 3000,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-16",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 3072,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-16",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 3080,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -50000,
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.3499999046325684,
+          3.200000047683716,
+          0.6299999952316284
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 5.2693056204589084e-05,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 9.493603709816788e-08,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      },
+      "instrument_job_id": "world-0-epoch-0-job-16",
+      "instrument_job_ids": [
+        "world-0-epoch-0-job-1",
+        "world-0-epoch-0-job-2",
+        "world-0-epoch-0-job-3",
+        "world-0-epoch-0-job-4",
+        "world-0-epoch-0-job-5",
+        "world-0-epoch-0-job-6",
+        "world-0-epoch-0-job-7",
+        "world-0-epoch-0-job-8",
+        "world-0-epoch-0-job-9",
+        "world-0-epoch-0-job-10",
+        "world-0-epoch-0-job-11",
+        "world-0-epoch-0-job-12",
+        "world-0-epoch-0-job-13",
+        "world-0-epoch-0-job-14",
+        "world-0-epoch-0-job-15",
+        "world-0-epoch-0-job-16"
+      ]
+    },
+    {
+      "id": 1,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 48
+          }
+        },
+        {
+          "step": 296,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 336,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 336,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.04973951727151871,
+          "external_vertical_force_N": 0.04973918944597244
+        },
+        {
+          "step": 344,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 392,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial"
+          }
+        },
+        {
+          "step": 744,
+          "outcome": "mass",
+          "label": "initial",
+          "mass_kg": 0.0029308073199852524,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3499269485473633,
+              3.1999998092651367,
+              0.630063533782959
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00019600099767558277,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2956981732262425e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 752,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 816,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat"
+          }
+        },
+        {
+          "step": 1168,
+          "outcome": "mass",
+          "label": "repeat",
+          "mass_kg": 0.0029308073706178083,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3499269485473633,
+              3.1999998092651367,
+              0.630063533782959
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00019599986262619495,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2956981508417925e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 1176,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1248,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat"
+          }
+        },
+        {
+          "step": 1600,
+          "outcome": "mass",
+          "label": "repeat",
+          "mass_kg": 0.0029308073706178083,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3499269485473633,
+              3.1999998092651367,
+              0.630063533782959
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0001960001973202452,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2956981508417925e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 1608,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1664,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat"
+          }
+        },
+        {
+          "step": 2016,
+          "outcome": "mass",
+          "label": "repeat",
+          "mass_kg": 0.0029308073706178083,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3499269485473633,
+              3.1999998092651367,
+              0.630063533782959
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00019600041559897363,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2956981508417925e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 2024,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2080,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -10
+            },
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2080,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-1",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2152,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-1",
+          "result": {
+            "displacement_m": -1.9047619047619043e-07,
+            "elastic_strain_energy_J": 9.523809523809538e-07,
+            "max_axial_strain": 4.761904761904761e-06,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2160,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2256,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -10
+            },
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2256,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-2",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2328,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-2",
+          "result": {
+            "displacement_m": -1.9047619047619043e-07,
+            "elastic_strain_energy_J": 9.523809523809538e-07,
+            "max_axial_strain": 4.761904761904761e-06,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2336,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2408,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -10
+            },
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2408,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-3",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2480,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-3",
+          "result": {
+            "displacement_m": -1.9047619047619043e-07,
+            "elastic_strain_energy_J": 9.523809523809538e-07,
+            "max_axial_strain": 4.761904761904761e-06,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2488,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2560,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -10
+            },
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2560,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-4",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2632,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-4",
+          "result": {
+            "displacement_m": -1.9047619047619043e-07,
+            "elastic_strain_energy_J": 9.523809523809538e-07,
+            "max_axial_strain": 4.761904761904761e-06,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2640,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2712,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -10
+            },
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2712,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-5",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2784,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-5",
+          "result": {
+            "displacement_m": -1.9047619047619043e-07,
+            "elastic_strain_energy_J": 9.523809523809538e-07,
+            "max_axial_strain": 4.761904761904761e-06,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2792,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2856,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -10
+            },
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2856,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-6",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -10
+          }
+        },
+        {
+          "step": 2928,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-6",
+          "result": {
+            "displacement_m": -1.9047619047619043e-07,
+            "elastic_strain_energy_J": 9.523809523809538e-07,
+            "max_axial_strain": 4.761904761904761e-06,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 2936,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 3000,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -10
+            },
+            "force_N": -10
+          }
+        },
+        {
+          "step": 3000,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-7",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -10
+          }
+        },
+        {
+          "step": 3072,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-7",
+          "result": {
+            "displacement_m": -1.9047619047619043e-07,
+            "elastic_strain_energy_J": 9.523809523809538e-07,
+            "max_axial_strain": 4.761904761904761e-06,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 3080,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -10,
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.3499269485473633,
+          3.1999998092651367,
+          0.630063533782959
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 0.00019600041559897363,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 1.2956981508417925e-07,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      },
+      "instrument_job_id": "world-1-epoch-0-job-7",
+      "instrument_job_ids": [
+        "world-1-epoch-0-job-1",
+        "world-1-epoch-0-job-2",
+        "world-1-epoch-0-job-3",
+        "world-1-epoch-0-job-4",
+        "world-1-epoch-0-job-5",
+        "world-1-epoch-0-job-6",
+        "world-1-epoch-0-job-7"
+      ]
+    },
+    {
+      "id": 2,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 96
+          }
+        },
+        {
+          "step": 344,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 392,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 392,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.04944683611392975,
+          "external_vertical_force_N": 0.04944479092955589
+        },
+        {
+          "step": 400,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 464,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 464,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.04944682866334915,
+          "external_vertical_force_N": 0.049444783478975296
+        },
+        {
+          "step": 472,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 528,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial"
+          }
+        },
+        {
+          "step": 880,
+          "outcome": "mass",
+          "label": "initial",
+          "mass_kg": 0.0029640212386714895,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498167991638184,
+              3.200000047683716,
+              0.6301582455635071
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0002010370371863246,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.9217684615605437e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 888,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 976,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat"
+          }
+        },
+        {
+          "step": 1328,
+          "outcome": "mass",
+          "label": "repeat",
+          "mass_kg": 0.0029640212386714895,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498167991638184,
+              3.200000047683716,
+              0.6301582455635071
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0002010362222790718,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.9217684615605437e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 1336,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1392,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat"
+          }
+        },
+        {
+          "step": 1744,
+          "outcome": "mass",
+          "label": "repeat",
+          "mass_kg": 0.0029640212639877677,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498167991638184,
+              3.200000047683716,
+              0.6301582455635071
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00020103716815356165,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2811789634308988e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 1752,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1824,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat"
+          }
+        },
+        {
+          "step": 2176,
+          "outcome": "mass",
+          "label": "repeat",
+          "mass_kg": 0.0029640213146203236,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498167991638184,
+              3.200000047683716,
+              0.6301582455635071
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00020103644055780023,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2811789415453054e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 2184,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2256,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat"
+          }
+        },
+        {
+          "step": 2608,
+          "outcome": "mass",
+          "label": "repeat",
+          "mass_kg": 0.0029640212639877677,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498167991638184,
+              3.200000047683716,
+              0.6301582455635071
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00020103660062886775,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2811789634308988e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 2616,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2704,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat"
+          }
+        },
+        {
+          "step": 3056,
+          "outcome": "mass",
+          "label": "repeat",
+          "mass_kg": 0.0029640212386714895,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498167991638184,
+              3.200000047683716,
+              0.6301582455635071
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00020103712449781597,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 2.562357948747392e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 3064,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -30.0,
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.3498167991638184,
+          3.200000047683716,
+          0.6301582455635071
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 0.00020103712449781597,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 2.562357948747392e-07,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      }
+    },
+    {
+      "id": 3,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 144
+          }
+        },
+        {
+          "step": 392,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 456,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial"
+          }
+        },
+        {
+          "step": 808,
+          "outcome": "mass",
+          "label": "initial",
+          "mass_kg": 0.00298553954327629,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.349743127822876,
+              3.1999998092651367,
+              0.6302211284637451
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00020816504547838122,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2719448647515587e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 816,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 864,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 864,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.04922979325056076,
+          "external_vertical_force_N": 0.049225807189941406
+        },
+        {
+          "step": 872,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 976,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 976,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.04922978952527046,
+          "external_vertical_force_N": 0.04922580346465111
+        },
+        {
+          "step": 984,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1032,
+          "action": "withdraw",
+          "command": {
+            "kind": "withdraw",
+            "requested_action": {
+              "action": "withdraw_support"
+            }
+          }
+        },
+        {
+          "step": 1760,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1832,
+          "action": "withdraw",
+          "command": {
+            "kind": "withdraw",
+            "requested_action": {
+              "action": "withdraw_support"
+            }
+          }
+        },
+        {
+          "step": 2560,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2616,
+          "action": "withdraw",
+          "command": {
+            "kind": "withdraw",
+            "requested_action": {
+              "action": "withdraw_support"
+            }
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -40.0,
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.349743127822876,
+          3.1999998092651367,
+          0.6302211284637451
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 0.00020816504547838122,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 1.2719448647515587e-07,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      }
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  },
+  "peak_workstation_contact_N": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_sample_positions_m": [
+    [
+      2.3499999046325684,
+      3.200000047683716,
+      0.6299999952316284
+    ],
+    [
+      2.3499269485473633,
+      3.1999998092651367,
+      0.630063533782959
+    ],
+    [
+      2.3498167991638184,
+      3.200000047683716,
+      0.6301582455635071
+    ],
+    [
+      2.349743127822876,
+      3.1999998092651367,
+      0.6302211284637451
+    ]
+  ],
+  "contact_matrix_shape": [
+    4,
+    1,
+    5,
+    3
+  ],
+  "public_control": {
+    "endpoint": "http://127.0.0.1:8794",
+    "worlds": 4,
+    "scope": "Released per-world instrument events only. Independent asynchronous scientific commands; privileged odometry/IK transport skills."
+  },
+  "instrument_batches": [
+    {
+      "step": 880,
+      "job_ids": [
+        "world-0-epoch-0-job-1"
+      ],
+      "size": 1
+    },
+    {
+      "step": 1040,
+      "job_ids": [
+        "world-0-epoch-0-job-2"
+      ],
+      "size": 1
+    },
+    {
+      "step": 1160,
+      "job_ids": [
+        "world-0-epoch-0-job-3"
+      ],
+      "size": 1
+    },
+    {
+      "step": 1304,
+      "job_ids": [
+        "world-0-epoch-0-job-4"
+      ],
+      "size": 1
+    },
+    {
+      "step": 1456,
+      "job_ids": [
+        "world-0-epoch-0-job-5"
+      ],
+      "size": 1
+    },
+    {
+      "step": 1584,
+      "job_ids": [
+        "world-0-epoch-0-job-6"
+      ],
+      "size": 1
+    },
+    {
+      "step": 1720,
+      "job_ids": [
+        "world-0-epoch-0-job-7"
+      ],
+      "size": 1
+    },
+    {
+      "step": 1864,
+      "job_ids": [
+        "world-0-epoch-0-job-8"
+      ],
+      "size": 1
+    },
+    {
+      "step": 1992,
+      "job_ids": [
+        "world-0-epoch-0-job-9"
+      ],
+      "size": 1
+    },
+    {
+      "step": 2144,
+      "job_ids": [
+        "world-0-epoch-0-job-10",
+        "world-1-epoch-0-job-1"
+      ],
+      "size": 2
+    },
+    {
+      "step": 2320,
+      "job_ids": [
+        "world-0-epoch-0-job-11",
+        "world-1-epoch-0-job-2"
+      ],
+      "size": 2
+    },
+    {
+      "step": 2472,
+      "job_ids": [
+        "world-0-epoch-0-job-12",
+        "world-1-epoch-0-job-3"
+      ],
+      "size": 2
+    },
+    {
+      "step": 2624,
+      "job_ids": [
+        "world-0-epoch-0-job-13",
+        "world-1-epoch-0-job-4"
+      ],
+      "size": 2
+    },
+    {
+      "step": 2776,
+      "job_ids": [
+        "world-0-epoch-0-job-14",
+        "world-1-epoch-0-job-5"
+      ],
+      "size": 2
+    },
+    {
+      "step": 2920,
+      "job_ids": [
+        "world-0-epoch-0-job-15",
+        "world-1-epoch-0-job-6"
+      ],
+      "size": 2
+    },
+    {
+      "step": 3064,
+      "job_ids": [
+        "world-0-epoch-0-job-16",
+        "world-1-epoch-0-job-7"
+      ],
+      "size": 2
+    }
+  ]
+}

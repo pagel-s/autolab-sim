@@ -1,0 +1,995 @@
+{
+  "status": "failed",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 2,
+  "process_provider": "linear",
+  "requested_stage": "balance",
+  "start_docked": true,
+  "template_sha256": "c8dcb3b82e12f1ca3992ed9df0124a434e58585e43f4fc3a7dd5b367a0f865e3",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "945f009b13ebc43167fea5d600858d5139fe4890ae299b5a835f5bba2516dd05",
+    "native_lab_runner.py": "1144260cabf7ac80a5844a5dabecd17837dea3cf8e14a36f8890518e0d4961d1",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "6489371d06db25c1c4be4227c9c951a5d99daffe3cdcaeaa65b1208c82d7e454",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "e1a452d5324a258036b69099191876946eee68331166f9707297ee166bd1d42f",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "e60832619fcfaaaaf7e70ea32babb67158ed56e8e5e8aa2ca0eaea36b35069b9",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "d11a3b3f1c2c8cc413a83441518844a9715ad7334613f2d13850a15dfa6685cc"
+  },
+  "execution_mode": "public_scientific_control",
+  "requested_scientific_plans": {
+    "0": [
+      {
+        "action": "elastic_test",
+        "force_N": -30
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -1000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "withdraw_support"
+      }
+    ],
+    "1": [
+      {
+        "action": "elastic_test",
+        "force_N": -1000
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -50000
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "accept_result"
+      }
+    ]
+  },
+  "physical_cases": {
+    "schema_version": "native-physical-cases-1",
+    "split": "development",
+    "cases": [
+      {
+        "id": "visual-control-clearance",
+        "support_height_delta_m": -0.002
+      },
+      {
+        "id": "visual-control-support",
+        "support_height_delta_m": 0.0
+      }
+    ]
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 91498,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      4.0,
+      0.0,
+      0.0
+    ],
+    [
+      -4.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; live independent public scientific controllers; no learned robot policy",
+  "steps": 2000,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 0
+          }
+        },
+        {
+          "step": 248,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 344,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -30
+            },
+            "force_N": -30
+          }
+        },
+        {
+          "step": 344,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-1",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -30
+          }
+        },
+        {
+          "step": 400,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-1",
+          "result": {
+            "displacement_m": -5.714285714285718e-07,
+            "elastic_strain_energy_J": 8.571428571428571e-06,
+            "max_axial_strain": 1.4285714285714282e-05,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 408,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 480,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -1000
+            },
+            "force_N": -1000
+          }
+        },
+        {
+          "step": 480,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-2",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -1000
+          }
+        },
+        {
+          "step": 544,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-2",
+          "result": {
+            "displacement_m": -1.9047619047619053e-05,
+            "elastic_strain_energy_J": 0.009523809523809525,
+            "max_axial_strain": 0.0004761904761904761,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 552,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 680,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 680,
+          "outcome": "assay_submitted",
+          "job_id": "world-0-epoch-0-job-3",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 752,
+          "outcome": "assay",
+          "job_id": "world-0-epoch-0-job-3",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 760,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 832,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 832,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.0,
+          "external_vertical_force_N": 0.0
+        },
+        {
+          "step": 840,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 920,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial"
+          }
+        },
+        {
+          "step": 1272,
+          "outcome": "mass",
+          "label": "initial",
+          "mass_kg": 0.008000000637889191,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3499999046325684,
+              3.200000047683716,
+              0.6299999952316284
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 5.269254688755609e-05,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 9.493603469474096e-08,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 1280,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1360,
+          "action": "withdraw",
+          "command": {
+            "kind": "withdraw",
+            "requested_action": {
+              "action": "withdraw_support"
+            }
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -50000,
+      "diagnostic_camera_records": [
+        {
+          "view": "oblique",
+          "path": "world-0/diagnostic-revision-1-oblique.png",
+          "step": 248,
+          "revision": 1,
+          "image_sha256": "022bc1807e31fb0b86c602fde761d7cdff543d442da00eed9236b3774ac31f8f"
+        },
+        {
+          "view": "side",
+          "path": "world-0/diagnostic-revision-1-side.png",
+          "step": 248,
+          "revision": 1,
+          "image_sha256": "828d1761d50f799be824f521aed2942e7b234612c87a6a4ca32de25b8ee563b5"
+        },
+        {
+          "view": "overhead",
+          "path": "world-0/diagnostic-revision-1-overhead.png",
+          "step": 248,
+          "revision": 1,
+          "image_sha256": "f444be1ff72740772261dcbaf38a704b620385902663f725f8fede301549085f"
+        },
+        {
+          "view": "oblique",
+          "path": "world-0/diagnostic-revision-2-oblique.png",
+          "step": 408,
+          "revision": 2,
+          "image_sha256": "bfa199ae87386329e6c4574d9114e0db0915f4fa99e8ff156ab844a41c81950d"
+        },
+        {
+          "view": "side",
+          "path": "world-0/diagnostic-revision-2-side.png",
+          "step": 408,
+          "revision": 2,
+          "image_sha256": "d5c5af6eed68ad4e2130139cdc72033f8c6e07b44f604767e43558a6f22f1c89"
+        },
+        {
+          "view": "overhead",
+          "path": "world-0/diagnostic-revision-2-overhead.png",
+          "step": 408,
+          "revision": 2,
+          "image_sha256": "b1c9d0826975bce0718cfdfec6fa6eff92f9817a0481e69b08df06e35c274e9f"
+        },
+        {
+          "view": "oblique",
+          "path": "world-0/diagnostic-revision-3-oblique.png",
+          "step": 552,
+          "revision": 3,
+          "image_sha256": "58cbbb2f56e35c67bf5aeddb1e1f5a92f406e524f8d77d9f0fd7527974d55ba9"
+        },
+        {
+          "view": "side",
+          "path": "world-0/diagnostic-revision-3-side.png",
+          "step": 552,
+          "revision": 3,
+          "image_sha256": "f18cc1467f882f312da654b999c0bd08d41899960ddd249b23c47a066c137843"
+        },
+        {
+          "view": "overhead",
+          "path": "world-0/diagnostic-revision-3-overhead.png",
+          "step": 552,
+          "revision": 3,
+          "image_sha256": "b5671df839b65050332f409e161c2b67de26846c662e2f0da57918ca2512ca70"
+        },
+        {
+          "view": "oblique",
+          "path": "world-0/diagnostic-revision-4-oblique.png",
+          "step": 760,
+          "revision": 4,
+          "image_sha256": "137b063e4edc7aee90cdcc70eda606d491305f20e615702a2e039a783d9b9023"
+        },
+        {
+          "view": "side",
+          "path": "world-0/diagnostic-revision-4-side.png",
+          "step": 760,
+          "revision": 4,
+          "image_sha256": "516ae44c3a846be9166ac83f0e1c314fcce7c3691eef0806087789a55ad85089"
+        },
+        {
+          "view": "overhead",
+          "path": "world-0/diagnostic-revision-4-overhead.png",
+          "step": 760,
+          "revision": 4,
+          "image_sha256": "8b4ed6be499a04915c6092f5c8c7e829ea0fe7fd0be9785bc9c2d0ba82bf7f00"
+        },
+        {
+          "view": "oblique",
+          "path": "world-0/diagnostic-revision-5-oblique.png",
+          "step": 840,
+          "revision": 5,
+          "image_sha256": "b6987a032b72d0e090e57b2b139059d59bfdb0672af3321eba27471f1f192952"
+        },
+        {
+          "view": "side",
+          "path": "world-0/diagnostic-revision-5-side.png",
+          "step": 840,
+          "revision": 5,
+          "image_sha256": "85ffd91755a0a052f1e4ba3105cdaf7b3dbef1c5988fbdd5ad93018504657111"
+        },
+        {
+          "view": "overhead",
+          "path": "world-0/diagnostic-revision-5-overhead.png",
+          "step": 840,
+          "revision": 5,
+          "image_sha256": "05b986d291e701969850b66b5058cd4d6911b43cc7f75c14d47576e8a6b2c3a4"
+        },
+        {
+          "view": "oblique",
+          "path": "world-0/diagnostic-revision-6-oblique.png",
+          "step": 1280,
+          "revision": 6,
+          "image_sha256": "d63694ce4f36b62be0289d8668f6848202cd0750246b6c566c5eac5d941134c6"
+        },
+        {
+          "view": "side",
+          "path": "world-0/diagnostic-revision-6-side.png",
+          "step": 1280,
+          "revision": 6,
+          "image_sha256": "953ad718bbf438d0f4e8aedbb1adb920edb16cb1db72a63503f6e455353a7f3a"
+        },
+        {
+          "view": "overhead",
+          "path": "world-0/diagnostic-revision-6-overhead.png",
+          "step": 1280,
+          "revision": 6,
+          "image_sha256": "6f21cd8ec1741b1a6676a661e1276c5c25a365eaae95b3574de580aca01d18ba"
+        }
+      ],
+      "instrument_job_id": "world-0-epoch-0-job-3",
+      "instrument_job_ids": [
+        "world-0-epoch-0-job-1",
+        "world-0-epoch-0-job-2",
+        "world-0-epoch-0-job-3"
+      ],
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.3499999046325684,
+          3.200000047683716,
+          0.6299999952316284
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 5.269254688755609e-05,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 9.493603469474096e-08,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      }
+    },
+    {
+      "id": 1,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 48
+          }
+        },
+        {
+          "step": 296,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 392,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -1000
+            },
+            "force_N": -1000
+          }
+        },
+        {
+          "step": 392,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-1",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -1000
+          }
+        },
+        {
+          "step": 400,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-1",
+          "result": {
+            "displacement_m": -1.9047619047619053e-05,
+            "elastic_strain_energy_J": 0.009523809523809525,
+            "max_axial_strain": 0.0004761904761904761,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 408,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 536,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "elastic_test",
+              "force_N": -50000
+            },
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 536,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-2",
+          "parameters": {
+            "young_Pa": 2000000000.0,
+            "area_m2": 0.0010500000000000002,
+            "length_m": 0.04,
+            "area_taper": 0.0,
+            "force_N": -50000
+          }
+        },
+        {
+          "step": 544,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-2",
+          "result": {
+            "displacement_m": -0.0009523809523809531,
+            "elastic_strain_energy_J": 23.809523809523835,
+            "max_axial_strain": 0.023809523809523805,
+            "within_declared_small_strain_domain": false,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction"
+          }
+        },
+        {
+          "step": 552,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 624,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            }
+          }
+        },
+        {
+          "step": 624,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.04952946677803993,
+          "external_vertical_force_N": 0.04952815920114517
+        },
+        {
+          "step": 632,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 752,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial"
+          }
+        },
+        {
+          "step": 1104,
+          "outcome": "mass",
+          "label": "initial",
+          "mass_kg": 0.0029526080529867203,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498528003692627,
+              3.200000047683716,
+              0.6301267147064209
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00020517007214948535,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.2861313193065624e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 1112,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 1192,
+          "action": "withdraw",
+          "command": {
+            "kind": "withdraw",
+            "requested_action": {
+              "action": "withdraw_support"
+            }
+          }
+        },
+        {
+          "step": 1920,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 2000,
+          "action": "accept",
+          "command": {
+            "kind": "accept",
+            "requested_action": {
+              "action": "accept_result"
+            }
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -50000,
+      "diagnostic_camera_records": [
+        {
+          "view": "oblique",
+          "path": "world-1/diagnostic-revision-1-oblique.png",
+          "step": 296,
+          "revision": 1,
+          "image_sha256": "f6661ad493e43d2fc092598c777a7a54a4bee8c685e77bf55d9e6c7b31eb4a33"
+        },
+        {
+          "view": "side",
+          "path": "world-1/diagnostic-revision-1-side.png",
+          "step": 296,
+          "revision": 1,
+          "image_sha256": "09ead90804f1133686499bad433edb971049377a29a92910fd53e85f9efbfa7f"
+        },
+        {
+          "view": "overhead",
+          "path": "world-1/diagnostic-revision-1-overhead.png",
+          "step": 296,
+          "revision": 1,
+          "image_sha256": "082972f3a42b4c1117654e3c59e7b48df3570d95620b281831c63d6ad1452758"
+        },
+        {
+          "view": "oblique",
+          "path": "world-1/diagnostic-revision-2-oblique.png",
+          "step": 408,
+          "revision": 2,
+          "image_sha256": "a153aa93ff36527286d529408fe7758409cdd23ab949b221b727049dd89c55b4"
+        },
+        {
+          "view": "side",
+          "path": "world-1/diagnostic-revision-2-side.png",
+          "step": 408,
+          "revision": 2,
+          "image_sha256": "9c3b2057aed832ee921db95bc651655068786c9567b3ee3ff11b46c51018162a"
+        },
+        {
+          "view": "overhead",
+          "path": "world-1/diagnostic-revision-2-overhead.png",
+          "step": 408,
+          "revision": 2,
+          "image_sha256": "42ae6fae6addb8b68b8162b92528f64f2c10aedb099ba36a8a301138e33547b3"
+        },
+        {
+          "view": "oblique",
+          "path": "world-1/diagnostic-revision-3-oblique.png",
+          "step": 552,
+          "revision": 3,
+          "image_sha256": "37133b1b385380b492b50d2e9f60936b6e24f2e717cc83f940833ad3f0caa09c"
+        },
+        {
+          "view": "side",
+          "path": "world-1/diagnostic-revision-3-side.png",
+          "step": 552,
+          "revision": 3,
+          "image_sha256": "4a9dd466083f57bcb208ef63b854e1870e86f0c5cd378e41833bacfe18200b2f"
+        },
+        {
+          "view": "overhead",
+          "path": "world-1/diagnostic-revision-3-overhead.png",
+          "step": 552,
+          "revision": 3,
+          "image_sha256": "58f9bf700872c34ccd091b49825bda7637ed3d3280cae6714d3531a6bc0e5a2a"
+        },
+        {
+          "view": "oblique",
+          "path": "world-1/diagnostic-revision-4-oblique.png",
+          "step": 632,
+          "revision": 4,
+          "image_sha256": "ba6c9b7391868de02e648e1700a628421d988fc24adba678ead7c29784f1a08e"
+        },
+        {
+          "view": "side",
+          "path": "world-1/diagnostic-revision-4-side.png",
+          "step": 632,
+          "revision": 4,
+          "image_sha256": "bd1c0685b86620ccc05c43083b8946d0cab2039a62f5432e33cd62634d07c9c2"
+        },
+        {
+          "view": "overhead",
+          "path": "world-1/diagnostic-revision-4-overhead.png",
+          "step": 632,
+          "revision": 4,
+          "image_sha256": "064c167ae3864a3f89196f7eac7ee09bc9c2e7cb6a3691515bbb335796ea449c"
+        },
+        {
+          "view": "oblique",
+          "path": "world-1/diagnostic-revision-5-oblique.png",
+          "step": 1112,
+          "revision": 5,
+          "image_sha256": "c6c0dedad815500cfc2657792c3ca07fd9258fa3015daff4ce7a6df30e5e87d8"
+        },
+        {
+          "view": "side",
+          "path": "world-1/diagnostic-revision-5-side.png",
+          "step": 1112,
+          "revision": 5,
+          "image_sha256": "83d72dab90baec4e4a45c841f3b0954dcbf6c4f50f5f02d1e26c07ca812db149"
+        },
+        {
+          "view": "overhead",
+          "path": "world-1/diagnostic-revision-5-overhead.png",
+          "step": 1112,
+          "revision": 5,
+          "image_sha256": "3791272643b68100ff73d1d5e13a6eeae617c0d135fcf1785ecfb4c8c9e0d5f5"
+        },
+        {
+          "view": "oblique",
+          "path": "world-1/diagnostic-revision-6-oblique.png",
+          "step": 1920,
+          "revision": 6,
+          "image_sha256": "93fd157d50960e890e032be39f091347b1b3a6c4f0e7d17fc0eca389a895ad0a"
+        },
+        {
+          "view": "side",
+          "path": "world-1/diagnostic-revision-6-side.png",
+          "step": 1920,
+          "revision": 6,
+          "image_sha256": "1b4507d0030c092001ec7367800d0edaf4a877ed99c742317accb323b8a33ba0"
+        },
+        {
+          "view": "overhead",
+          "path": "world-1/diagnostic-revision-6-overhead.png",
+          "step": 1920,
+          "revision": 6,
+          "image_sha256": "f950a1aa00e019151c79f13bc2428fb82728752de7b3023ab916951df3aa53a0"
+        }
+      ],
+      "instrument_job_id": "world-1-epoch-0-job-2",
+      "instrument_job_ids": [
+        "world-1-epoch-0-job-1",
+        "world-1-epoch-0-job-2"
+      ],
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.3498528003692627,
+          3.200000047683716,
+          0.6301267147064209
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 0.00020517007214948535,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 1.2861313193065624e-07,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      }
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  },
+  "peak_workstation_contact_N": [
+    0.0,
+    0.0
+  ],
+  "initial_sample_positions_m": [
+    [
+      2.3499999046325684,
+      3.200000047683716,
+      0.6299999952316284
+    ],
+    [
+      2.3498528003692627,
+      3.200000047683716,
+      0.6301267147064209
+    ]
+  ],
+  "contact_matrix_shape": [
+    2,
+    1,
+    5,
+    3
+  ],
+  "public_control": {
+    "endpoint": "http://127.0.0.1:8794",
+    "worlds": 2,
+    "scope": "Released per-world instrument events only. Independent asynchronous scientific commands; privileged odometry/IK transport skills."
+  },
+  "instrument_batches": [
+    {
+      "step": 392,
+      "job_ids": [
+        "world-0-epoch-0-job-1",
+        "world-1-epoch-0-job-1"
+      ],
+      "size": 2
+    },
+    {
+      "step": 536,
+      "job_ids": [
+        "world-0-epoch-0-job-2",
+        "world-1-epoch-0-job-2"
+      ],
+      "size": 2
+    },
+    {
+      "step": 744,
+      "job_ids": [
+        "world-0-epoch-0-job-3"
+      ],
+      "size": 1
+    }
+  ],
+  "error": "RuntimeError('World 1 invalid measurement lineage')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py\", line 102, in <module>\n    run(args, report)\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/native_lab_runner.py\", line 529, in run\n    raise RuntimeError(f'World {i} invalid measurement lineage')\nRuntimeError: World 1 invalid measurement lineage\n"
+}

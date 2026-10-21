@@ -306,6 +306,33 @@ def run(args, report):
         report['worlds'][i]['events'].append(dict(step=report['steps'], **data))
         print('NATIVE', i, data, flush=True)
 
+    diagnostic_cache={}
+    def diagnostic_views(i):
+        if not getattr(args,'diagnostic_views',False):return None
+        import io,hashlib
+        from PIL import Image
+        step=report['steps']
+        if diagnostic_cache.get('step')!=step:
+            diagnostic_cache.clear();diagnostic_cache.update(step=step,worlds=[{} for _ in range(n)])
+            center=origins+torch.tensor(measurement['sample_position_m'],device=device)
+            for name,eye in {'oblique':(.18,-.20,.16),'side':(-.16,-.16,.05),'overhead':(.03,-.015,.28)}.items():
+                camera.set_world_poses_from_view(center+torch.tensor(eye,device=device),center-torch.tensor([0.,0.,.008],device=device))
+                sim.render();camera.update(dt,force_recompute=True)
+                rgb=camera.data.output['rgb']
+                if hasattr(rgb,'torch'):rgb=rgb.torch
+                for world,pixels in enumerate(rgb[:,:,:,:3].cpu().numpy()):
+                    buffer=io.BytesIO();Image.fromarray(pixels.astype('uint8')).save(buffer,format='PNG')
+                    diagnostic_cache['worlds'][world][name]=dict(png=buffer.getvalue(),step=step)
+        views=diagnostic_cache['worlds'][i];revision=bridge.observe(i)['revision']+1
+        records=[]
+        folder=args.output/f'world-{i}';folder.mkdir(exist_ok=True)
+        for name,view in views.items():
+            file=folder/f'diagnostic-revision-{revision}-{name}.png';file.write_bytes(view['png'])
+            records.append(dict(view=name,path=str(file.relative_to(args.output)),step=step,revision=revision,
+                image_sha256=hashlib.sha256(view['png']).hexdigest()))
+        report['worlds'][i].setdefault('diagnostic_camera_records',[]).extend(records)
+        return views
+
     while report['steps'] < args.max_steps and not all(s['done'] for s in states):
         hand_pose = robot.data.body_pose_w.torch[:, hand_id]
         hand_pos = hand_pose[:, :3] + quat_apply(hand_pose[:, 3:], offset)
@@ -362,7 +389,7 @@ def run(args, report):
                 if kind=='navigate' and q.get('dock'):
                     from labenv.native_navigation import NativeDockController
                     s['dock_controller']=NativeDockController(q['goal'])
-                if kind=='await_scientific_action':bridge.ready(i,report['worlds'][i]['events'])
+                if kind=='await_scientific_action':bridge.ready(i,report['worlds'][i]['events'],diagnostic_views(i))
             finished = False
             age = s['age']
             if kind == 'wait':

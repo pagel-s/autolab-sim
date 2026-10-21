@@ -24,6 +24,7 @@ parser.add_argument('--num-envs', type=int, default=2)
 parser.add_argument('--stage', choices=('scene', 'drive', 'balance', 'pickup', 'archive', 'workflow'), default='workflow')
 parser.add_argument('--start-docked', action='store_true', help='Omit initial navigation for manipulation debugging')
 parser.add_argument('--cameras', action='store_true', help='Capture actual native camera snapshots; no video production')
+parser.add_argument('--diagnostic-views',action='store_true',help='Freeze three actual station-relative camera views at public scientific action boundaries')
 parser.add_argument('--science-plan', type=Path, help='Agent-authored measurement commands; syntax validation does not enforce scientific validity')
 parser.add_argument('--control-port',type=int,help='Local public scientific control, with one independent asynchronous channel per world')
 parser.add_argument('--physical-cases', type=Path, help='Frozen per-world fixture variations; private evaluator/scene input')
@@ -35,6 +36,7 @@ args.cancelled=threading.Event()
 args.control_bridge=None
 if args.control_port is not None and (args.science_plan or args.stage not in ('balance','workflow') or not 0<=args.control_port<=65535):
     parser.error('control-port requires balance/workflow, valid local port and no fixed science-plan')
+if args.diagnostic_views and (not args.cameras or args.control_port is None):parser.error('diagnostic-views requires cameras and public control')
 if not 1 <= args.num_envs <= 64:
     parser.error('num-envs must be 1..64')
 if args.science_plan:

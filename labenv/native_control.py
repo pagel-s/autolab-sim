@@ -7,8 +7,9 @@ The simulator thread alone changes physics and queues. No reset or teleport API.
 from copy import deepcopy
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
+import hashlib
 import threading
-from urllib.parse import urlparse
+from urllib.parse import urlparse,parse_qs
 from .native_scientific_plan import compile_plan,public_rehearsal_evidence
 
 
@@ -27,12 +28,20 @@ class NativeScientificControl:
             w=self._world(world)
             return deepcopy({k:w[k] for k in ('id','revision','status','observations','commands')})
 
-    def ready(self,world,events):
+    def ready(self,world,events,cameras=None):
         public=public_rehearsal_evidence(dict(worlds=[dict(id=world,events=events)]))['worlds'][0]['observations']
         with self.lock:
             w=self._world(world)
             if w['status'] in ('transporting','executing'):
-                w.update(status='awaiting_action',revision=w['revision']+1,observations=public)
+                w.update(status='awaiting_action',revision=w['revision']+1,observations=public,cameras=deepcopy(cameras or {}))
+
+    def camera(self,world,name,revision):
+        with self.lock:
+            w=self._world(world)
+            if w['status']!='awaiting_action' or type(revision)is not int or revision!=w['revision']:
+                raise ValueError('Camera requires the current awaiting-action observation revision')
+            if name not in w.get('cameras',{}):raise ValueError('No captured public view with that name')
+            return deepcopy(w['cameras'][name])
 
     def submit(self,world,revision,command):
         # Validate syntax only. An unsafe but syntactically valid plan remains
@@ -75,6 +84,13 @@ class NativeScientificControl:
                 path=urlparse(self.path).path
                 try:
                     if path=='/health':return self.reply(dict(status='ready',worlds=len(control.worlds),scope=__doc__))
+                    parts=path.strip('/').split('/')
+                    if len(parts)==4 and parts[0]=='world' and parts[1].isdigit() and parts[2]=='camera':
+                        revision=int(parse_qs(urlparse(self.path).query).get('revision',[''])[0])
+                        captured=control.camera(int(parts[1]),parts[3],revision);raw=captured['png']
+                        self.send_response(200);self.send_header('Content-Type','image/png');self.send_header('Content-Length',str(len(raw)))
+                        for key,value in {'X-Observation-Revision':revision,'X-Physics-Step':captured['step'],'X-Image-SHA256':hashlib.sha256(raw).hexdigest()}.items():self.send_header(key,str(value))
+                        self.end_headers();self.wfile.write(raw);return
                     if path.startswith('/world/') and path[7:].isdigit():return self.reply(control.observe(int(path[7:])))
                     self.reply(dict(error='Unknown endpoint'),404)
                 except ValueError as exc:self.reply(dict(error=str(exc)),400)

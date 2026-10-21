@@ -43,7 +43,7 @@ def audit(report):
         accepted=[e for e in events if e.get('outcome')=='result_accepted']
         check(f'world_{i}_completed',w.get('operations_completed') is True and len(accepted)==1
               and any(e.get('outcome')==report.get('requested_stage')+'_complete' for e in events))
-        lineage=False;valid=False
+        lineage=False;valid=False if accepted else None
         if masses and assays and len(accepted)==1:
             mass=masses[-1];assay=assays[-1];accept=accepted[0]
             withdrawals=[e['step'] for e in events if e.get('action')=='withdraw']
@@ -76,5 +76,6 @@ def audit(report):
         check('reset_isolation',reset.get('passed') is True and reset.get('commands_unchanged') is True and reset.get('results_unchanged') is True)
     integrity=all(c['passed'] for c in checks)
     return dict(status='passed' if integrity and all(w['scientifically_valid'] for w in scientifically_valid) else 'invalid_science' if integrity else 'failed',
-        operation_integrity_passed=integrity,scientific_valid_worlds=sum(w['scientifically_valid'] for w in scientifically_valid),
-        scientific_invalid_worlds=sum(not w['scientifically_valid'] for w in scientifically_valid),checks=checks,worlds=scientifically_valid,scope=__doc__)
+        operation_integrity_passed=integrity,scientific_valid_worlds=sum(w['scientifically_valid'] is True for w in scientifically_valid),
+        scientific_invalid_worlds=sum(w['scientifically_valid'] is False for w in scientifically_valid),
+        scientific_unscored_worlds=sum(w['scientifically_valid'] is None for w in scientifically_valid),checks=checks,worlds=scientifically_valid,scope=__doc__)

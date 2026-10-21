@@ -28,9 +28,32 @@ two small recorded-data contract executions, **not native physical campaigns**,
 an LLM acquisition result, an improvement study or a new-material discovery.
 No policy tuning occurred between the two runs.
 
-`--physics` connects the existing fixed-cell executor and requires GPU ownership;
-that new adaptive path has not yet been physically qualified. Specimens are
+`--physics` connects the existing fixed-cell executor and now acquires its own
+GPU lease, publishes per-trial progress and saves actual station PNGs. The
+[three-trial physical pilot](../reports/adaptive-materials-physics-pilot-001/campaign-audit.json)
+passed 24 independent checks: actual force weighing, physical completion and
+public retrieval of the checksum-pinned published curves. A separate six-trial,
+twelve-candidate test campaign is running; its result is not yet qualified. Specimens are
 provisioned through explicit external-library resets, not in-scene fabrication.
 Next integration targets are LLM selection among uncertainty/budget tradeoffs,
 rehearsal-conditioned experiment choice, controls, native mobile handling and
 larger held-out evaluations with calibrated predictive uncertainty.
+
+```bash
+vendor/IsaacLab/.venv/bin/python scripts/run_adaptive_materials.py --physics \
+  --split development --seed 402 --budget 3 --candidate-count 4 \
+  --output reports/adaptive-materials-physics-my-pilot
+```
+
+Use the pinned runtime above for both contract and physical acquisition; the
+system Python need not contain NumPy. The physical pilot is a coupled
+recorded-materials workflow, not a deformation/fracture model. Its acquisition
+receives only completed public retrievals; full source curves and private
+evaluation remain in the separate campaign evidence archive.
+
+Audit a completed physical campaign with the pinned runtime:
+
+```bash
+vendor/IsaacLab/.venv/bin/python scripts/audit_adaptive_materials.py \
+  reports/adaptive-materials-physics-pilot-001
+```

@@ -1,0 +1,145 @@
+{
+  "status": "completed",
+  "started_utc": "2026-10-21T21:18:15.243490+00:00",
+  "phases": [
+    {
+      "name": "development-rehearsal",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py",
+        "--num-envs",
+        "4",
+        "--stage",
+        "balance",
+        "--start-docked",
+        "--science-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-005/initial-plan.json",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-005/development-rehearsal",
+        "--cameras"
+      ],
+      "started_utc": "2026-10-21T21:20:04.329099+00:00",
+      "owned_pid": 97557,
+      "returncode": 0,
+      "finished_utc": "2026-10-21T21:20:24.519118+00:00"
+    },
+    {
+      "name": "revised-planning",
+      "command": [
+        "/usr/bin/python3",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/plan_native_experiment.py",
+        "--model-endpoint",
+        "http://127.0.0.1:8790/v1",
+        "--model",
+        "qwen3-14b-nf4",
+        "--model-revision",
+        "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-005/revised-planning",
+        "--output-token-cap",
+        "2048",
+        "--review-rounds",
+        "1",
+        "--public-rehearsal",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-005/development-rehearsal/public-observations.json",
+        "--previous-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-005/initial-plan.json"
+      ],
+      "started_utc": "2026-10-21T21:20:29.537204+00:00",
+      "owned_pid": 97931,
+      "returncode": 0,
+      "finished_utc": "2026-10-21T21:21:19.617250+00:00"
+    },
+    {
+      "name": "final-execution",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py",
+        "--num-envs",
+        "4",
+        "--stage",
+        "workflow",
+        "--start-docked",
+        "--science-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-005/revised-planning/plan.json",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-005/final-execution",
+        "--cameras",
+        "--physical-cases",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-005/frozen-final-cases.json"
+      ],
+      "started_utc": "2026-10-21T21:21:20.241466+00:00",
+      "owned_pid": 98049,
+      "returncode": 0,
+      "finished_utc": "2026-10-21T21:38:03.614861+00:00"
+    }
+  ],
+  "proposal_origin": "supplied protocol; not model authored",
+  "scope": "One bounded scientific-plan transfer; no comparative benefit or broad autonomy claim",
+  "final_cases_sha256": "bae0d53c732c0de87ebe6062d28c6efb38829fd953d1e90eb5711c3610a8158a",
+  "thinking": true,
+  "development_stage": "balance",
+  "coordinator_pid": 95893,
+  "thought_token_cap": 1024,
+  "output_token_cap": 2048,
+  "review_rounds": 1,
+  "harness_sha256": "c92691531b5e5433fb2a07f034a79e613f11d71939e6d351164dd2ae9b7a6be7",
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 95893,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "physical_approach_gate": {
+    "path": "reports/native-labs-archive-002/qualification.json",
+    "sha256": "efb03c93860472cd6611cd2d3576dc8ebf1119784993881d08750b8123346ffd"
+  },
+  "rehearsal_requested": true,
+  "development_summary": {
+    "operations_completed": true,
+    "scientific_valid_worlds": 0,
+    "scientific_invalid_worlds": 4
+  },
+  "owned_model_pids": [
+    97888
+  ],
+  "owned_model_shutdowns": [
+    {
+      "pid": 97888,
+      "returncode": 0,
+      "stopped": true
+    }
+  ],
+  "model_rationale": "The current plan fails to reconcile the balance's partial mass measurement with the external support's load, which contributes ~0.63 of the total vertical load. Energy per unit mass requires the full specimen mass, but the balance excludes external support forces. Without a command to combine these measurements (e.g., recalibrate the balance with external support data), the result remains invalid. The existing sequence cannot resolve this gap.",
+  "final_summary": {
+    "operations_completed": true,
+    "scientific_valid_worlds": 4,
+    "scientific_invalid_worlds": 0,
+    "reset_isolation": {
+      "passed": true,
+      "reset_world": 0,
+      "untouched_worlds": [
+        1,
+        2,
+        3
+      ],
+      "specimen_drift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_drift_m": [
+        2.9802322387695312e-08,
+        2.682209014892578e-07,
+        1.4901161193847656e-08
+      ],
+      "commands_unchanged": true,
+      "results_unchanged": true,
+      "reset_world_measurements_and_jobs_cleared": true,
+      "scope": "One bounded episode-boundary reset; not arbitrary multi-agent isolation"
+    }
+  },
+  "final_plan_sha256": "f9ddbc1e188b9722b030736d2cb819c97450566fd6b37cf32b3c31e2a9d56983",
+  "finished_utc": "2026-10-21T21:38:03.617201+00:00"
+}

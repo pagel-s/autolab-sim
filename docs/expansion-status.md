@@ -63,12 +63,12 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 | **Configurable biology/materials labs** | Workflow dependencies, device capabilities, sample tracking, layouts and measurement-provider contracts work; physical three-station scheduler connected | Qualify additional configurations physically; preserve extensibility to new sourced workflows and device providers; arbitrary layouts are not automatically supported |
 | **Mobile laboratory execution** | Preparation → measurement → archive works with actual grasping, secured transport, docking, handoffs and contact checks | Broader room layouts, perception-based docking and more general manipulation; current control uses exact state and IK |
 | **Physical recovery** | Failed-dock wheel correction, a physical detour around a declared obstacle and mobile measurement support withdrawal qualified | Detect unexpected obstacles and replan online; qualify broader recovery cases without resetting sample custody |
-| **“Rehearse before you experiment”** | Real LLMs can request independent physical rehearsals and execute afterward. Consequential diagnosis/fresh reweighing is now connected to the larger mobile workflow with a qualified reference controller | Agent-selected mobile diagnostic recovery and revised-plan transfer across unseen final cases; broader uncertainty distributions; no rehearsal advantage established by current comparisons |
-| **Parallel laboratories** | Four complete mobile labs passed in one native GPU PhysX scene, including nonlinear jobs and bounded reset isolation; earlier two-process and 16-world Arena component evidence retained | Scale complete labs beyond four worlds; qualify live independent native controllers and agent orchestration; controlled resource/throughput measurements |
+| **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases; independent transfer audit passed 52 checks | Agent-authored initial proposal/rehearsal choice, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
+| **Parallel laboratories** | Four complete native labs passed with separate public feedback controllers and different support cases; independent 53-check audit passed. Nonlinear reference and bounded reset isolation also qualified | Scale beyond four complete worlds; successful independent model orchestration, asynchronous episode resets/Gym integration and controlled resource/throughput measurements |
 | **GPU scientific simulation** | Warp axial elasticity connected to physically loaded jobs. Nonlinear neo-Hookean provider passed 43 CPU and 43 GPU numerical checks, then four contact-loaded native fixtures and a complete four-world robot-delivered workflow with independent audits | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the new provider is a reduced homogeneous constitutive solve |
-| **Cosmos** | Native camera-conditioned inference and action integration work; image provenance verified. Three-angle diagnostics with improved illumination ran in the physical lab; latest model decisions still accepted biased measurements | Demonstrate useful visual diagnosis and successful physical recovery; current completed recovery attempts did not pass |
+| **Cosmos** | Native per-world three-camera inputs and live Cosmos commands now verified against actual model-service hashes. Paired native instrument cases completed, but only one of two conclusions was valid | Useful visual diagnosis and full-workflow recovery remain unqualified; authentic camera input and operational completion did not ensure scientific validity |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
-| **Autonomous experimentation** | Scientific decisions and sourced campaign interfaces work. A public-only GP-UCB reference now selected six experiments from each of two 12-candidate published-data catalogs and found each catalog optimum | LLM-directed acquisition, calibrated uncertainty and controls; native physical campaign execution, rehearsal-conditioned selection and broader held-out evaluation. Current adaptive runs use recorded-data contracts |
+| **Autonomous experimentation** | Public-only GP-UCB completed two six-experiment recorded-data catalogs; a separate three-trial fixed-cell physical pilot passed 24 audit checks, coupling actual force weighing to published curves | LLM-directed acquisition, calibrated uncertainty and controls; native mobile campaigns, rehearsal-conditioned selection and broader held-out evaluation. A six-trial physical test campaign is running |
 | **Operator infrastructure** | Browser launch/owned stop, persistent PID identity, observer restart, inherited GPU leases and real parent-death cleanup qualified. Native wall shows cameras, commands, mass lineage and bound independent audits | Full control-room integration and broader trajectory analytics, broader reliability qualification; second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
@@ -81,19 +81,29 @@ that the backend or selected model has not produced. See the
 
 ## Strongest current integrated demonstration
 
-Four mobile robots each carry a specimen through preparation, weighing, a nonlinear
-elastic assay and archival in one native GPU scene. Partial external support
-produces a real contact-based mass error. The reference controller inspects that
-support, physically withdraws it, invalidates dependent observations, then weighs
-and assays again before archival. All four complete workflows passed independent
-audit with zero monitored robot/workstation contact.
+[Native rehearsal campaign 005](../reports/native-rehearsal-005/campaign.json)
+now demonstrates **real-model procedure revision and separate physical transfer**.
+The supplied flawed protocol failed scientific scoring in all four development
+fixtures. From public observations, the local model added support withdrawal and
+fresh weighing. Four separate full mobile workflows then executed those exact
+model-authored commands on frozen support variations: **four scientifically valid
+completions**, with zero monitored workstation contact and a passed reset probe.
+The [independent transfer audit](../reports/native-rehearsal-005/transfer-audit.json)
+passed **52 checks**, including raw model replies, source snapshots, public-only
+inputs, frozen cases and owned model shutdown. No reference repair was inserted.
 
-In world 0, the reading changed from **2.944 g to 8.000 g**. For a fixed assay
-energy, using that initial denominator would inflate J/kg by **171.7%**. This is
-calculated from the two actual readings; it is not a materials ranking or a new
-material discovery. The older classic reference corrected 7.529 g to 8.000 g.
-Successful autonomous model-selected recovery in the native mobile workflow is
-still an open gate.
+One final case was already clear; the other three corrected approximately
+**2.934–2.976 g to 8.000 g**. The model's accompanying explanation was inconsistent
+with its corrective commands. Preserve that discrepancy: this demonstrates a
+successful executable revision, not uniformly correct verbal reasoning. The
+initial proposal and compulsory rehearsal were supplied by the harness; autonomous
+initial planning/rehearsal choice and a comparative benefit remain open.
+
+Separately, [four independent feedback controllers](../reports/native-live-control-workflow-001/control-audit.json)
+passed a **53-check audit** in one native GPU scene. The clear case skipped
+intervention while the three supported cases withdrew support and reweighed.
+These are public-only reference controllers, not four successful LLM agents.
+The nonlinear four-world reference workflow remains separately qualified.
 
 ## Evidence and scientific results
 
@@ -116,7 +126,7 @@ still an open gate.
   No advantage over extra reasoning is established. Four authored cases per
   condition are insufficient for a general performance claim.
 
-The final expanded regression [passed 268 tests](../reports/native-labs-software-008/qualification.json), including live control channels, process ownership, coordinator finalization and recorded-trajectory integrity checks. Software tests,
+The final expanded regression [passed 283 tests](../reports/native-labs-software-009/qualification.json), including live control channels, process ownership, coordinator finalization and recorded-trajectory integrity checks. Software tests,
 physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
@@ -167,9 +177,10 @@ budgets and separate command histories. Different controllers can react to their
 own measurement while other worlds advance. The [four-world instrument-fixture
 qualification](../reports/native-live-control-fixtures-001/qualification.json)
 passed with six public, feedback-selected commands per controller and an independent
-physical/scientific audit. **Full live-controlled mobile execution is running**
-in `reports/native-live-control-workflow-001`, using frozen different support
-conditions. It is not yet accepted evidence.
+physical/scientific audit. [Full live-controlled mobile execution](../reports/native-live-control-workflow-001/control-audit.json)
+now passed all four frozen different-support cases and the independent 53-check
+audit. Source bytes, controller-to-physics commands and own-world public contexts
+are bound to the accepted audit.
 This is not yet a Gym/Arena adapter or independent LLM orchestration.
 
 The native observer also refuses to substitute another lab when a requested run
@@ -178,6 +189,44 @@ executed source snapshots. An interactive recorded-position scrubber is implemen
 across different worlds and intermediate steps. It uses real sampled base, specimen
 and tool positions, a metric scale and source hash; latest camera images remain
 explicitly separate. It does not reconstruct unrecorded motion or camera frames.
+
+## Live model/camera development and next physical campaign
+
+The live scientific interface now supports independent local model contexts,
+explicitly costed public explanations, unconcealed finite command menus and an
+optional external text endpoint. A cached 4B model and the native simulator ran
+concurrently under one inherited GPU lease. That model repeated operations and
+exhausted its budget; it did not produce accepted conclusions. The scorer now
+reports unfinished experiments as **unscored**, separately from accepted invalid
+measurements.
+
+Cosmos is connected to three actual station-relative views at each scientific
+action boundary. Image bytes, physics step, observation revision and the native
+service's actual received-image hashes are audited. Attempt 001 failed before
+launch because of socket reuse; the repaired guard refuses live listeners while
+allowing recent HTTP sockets. Attempt 002 selected invalid measurement lineage.
+Attempt 003 used media-first layout, explicit reasoning and declared seeded
+sampling following the vendored NVIDIA prompt guide. It completed both instrument
+cases but accepted the supported specimen's biased mass: **one valid / one invalid**.
+Its [57-check audit](../reports/native-live-visual-fixtures-003/control-audit.json)
+verifies operation/input integrity; its status remains `invalid_science`.
+This is authentic model integration, not successful visual recovery.
+
+The public-only GP-UCB campaign now owns its GPU lease, publishes live progress,
+preserves per-candidate physical evidence and captures actual station PNGs.
+A fresh three-trial contract run passed. The corresponding physical fixed-cell
+pilot in `reports/adaptive-materials-physics-pilot-001` completed all three trials
+and passed 24 independent audit checks. Each trial used actual force weighing,
+24,960 physics steps, zero monitored contact and retrieved published curve data.
+This is a reference acquisition controller over published records, not LLM-led
+material discovery or native mobile campaign execution. A larger held-out physical
+campaign is running in `reports/adaptive-materials-physics-test-001` (six tests
+from twelve candidates); its final result remains unqualified. A separate native
+campaign in `reports/native-autonomous-planning-001` is queued under the same
+GPU lease to qualify model-authored initial planning and an optional rehearsal
+decision. Neither queued nor running work counts as a pass.
+
+[Live model controls and run commands](live-native-agents.md).
 
 ## Evaluation and demo principle
 
@@ -232,7 +281,8 @@ The [native lab guide](native-parallel-labs.md),
 and explicit scope limits. Three-angle Cosmos attempts 004–006 still accepted
 biased mass or failed formatting; useful camera-conditioned recovery remains open.
 Two six-experiment GP-UCB campaigns on published-data catalogs passed their recorded
-contract workflows; native physical and LLM-directed acquisition remain open.
+contract workflows; a three-trial fixed-cell physical pilot also passed. Native
+mobile and LLM-directed acquisition remain open.
 
 Repeated validation is needed before describing these capabilities as robust.
 Presentation videos and paper figures remain deferred. The requested future figure

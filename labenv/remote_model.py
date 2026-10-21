@@ -4,19 +4,22 @@ No implicit provider, credentials, model fallback or automatic retry. A later
 comparison must freeze its endpoint/model/decoding separately from local runs.
 """
 import json
+import math
 import os
 import time
 import urllib.request
 
 class RemoteTextModel:
-    def __init__(self, endpoint, model, *, key_environment='AUTOLAB_AGENT_API_KEY', timeout=300):
+    def __init__(self, endpoint, model, *, key_environment='AUTOLAB_AGENT_API_KEY', timeout=300,temperature=0):
+        if type(temperature)not in(int,float) or not math.isfinite(temperature) or not 0<=temperature<=2:raise ValueError('Finite temperature in 0..2 required')
         self.endpoint=endpoint.rstrip('/')+'/chat/completions'
         self.model_id=model
         self.key_environment=key_environment
         self.timeout=timeout
+        self.temperature=temperature
 
     def infer(self,messages,max_tokens=384,allowed_outputs=None):
-        payload=dict(model=self.model_id,messages=messages,temperature=0,max_tokens=max_tokens)
+        payload=dict(model=self.model_id,messages=messages,temperature=self.temperature,max_tokens=max_tokens)
         if allowed_outputs is not None:
             values=[json.loads(v) for v in allowed_outputs]
             if not values or any(set(v)!={'choice'} or type(v['choice']) is not int for v in values):
@@ -31,4 +34,4 @@ class RemoteTextModel:
         text=data['choices'][0]['message']['content']
         if not isinstance(text,str):raise ValueError('Server returned no text content')
         usage=data.get('usage',{})
-        return dict(text=text,seconds=time.monotonic()-start,input_tokens=usage.get('prompt_tokens'),output_tokens=usage.get('completion_tokens'),model=data.get('model',self.model_id),provider_usage=usage,transport='openai_compatible_http',usage_reported=bool(usage))
+        return dict(text=text,seconds=time.monotonic()-start,input_tokens=usage.get('prompt_tokens'),output_tokens=usage.get('completion_tokens'),model=data.get('model',self.model_id),provider_usage=usage,transport='openai_compatible_http',usage_reported=bool(usage),requested_temperature=self.temperature)

@@ -1,0 +1,98 @@
+# Live scientific agents in native laboratories
+
+The public loop exposes only a world's released sensor events and accepted
+command history. One action can be outstanding at a time; observation revisions
+reject stale or duplicate delivery. Transport uses the qualified odometry/IK
+skills. A device precondition failure can still stop the shared qualification;
+arbitrary fault isolation and asynchronous repeated episodes remain open.
+
+## Accepted evidence
+
+- [Four complete public-feedback labs](../reports/native-live-control-workflow-001/control-audit.json):
+  53 checks passed. The clear case skipped withdrawal; three support cases
+  physically withdrew support, reweighed, assayed and archived. Reference policies.
+- [Model revision and separate execution](../reports/native-rehearsal-005/transfer-audit.json):
+  52 checks passed, four valid final mobile workflows. The model explanation was
+  inconsistent with its corrective commands. The initial protocol was supplied.
+- [Native Cosmos input/operation audit](../reports/native-live-visual-fixtures-003/control-audit.json):
+  actual image inputs verified, one valid and one invalid conclusion. No useful
+  visual recovery is claimed. Earlier failed attempts remain separate artifacts.
+- The live 4B text actor repeated operations until its budget was exhausted.
+  Unfinished runs are unscored, rather than counted as invalid accepted results.
+
+## Run a fresh workflow
+
+Run from repository root with a fresh output directory. Each launcher owns the
+shared kernel GPU lease; do not bypass it. No presentation video is generated.
+
+```bash
+python3 scripts/run_native_controlled.py --controller reference --num-envs 4 \
+  --stage workflow --cameras \
+  --physical-cases configs/experiments/native-heldout-fixtures.json \
+  --output reports/native-live-control-my-run
+
+# Local cached text model; independent contexts, explicit two-call decisions.
+python3 scripts/run_native_controlled.py --controller model --num-envs 4 \
+  --stage workflow --cameras \
+  --physical-cases configs/experiments/native-heldout-fixtures.json \
+  --output reports/native-live-model-my-run
+
+# Actual Cosmos, three frozen camera views per observation, seeded sampling.
+# This paired fixture has runtime evidence; successful full visual recovery is open.
+python3 scripts/run_native_controlled.py --controller cosmos --num-envs 2 \
+  --stage balance --cameras \
+  --physical-cases configs/experiments/native-visual-pair.json \
+  --output reports/native-live-visual-my-run
+
+python3 scripts/audit_native_controlled.py reports/native-live-control-my-run
+```
+
+The finite menu contains every scientific operation, including unsafe ordering
+and an out-of-domain force. Numbering rotates independently of measurements.
+There is no scientific recovery mask or fallback policy. A public explanation
+costs a separate text-model call. Cosmos instead uses explicitly capped reasoning
+followed by the disclosed choice grammar. These configurations are not a matched
+performance comparison.
+
+Cosmos requests place native media before task text and use the reasoning/sampling
+settings described in `vendor/cosmos/cookbooks/cosmos3/reasoner/reasoner_prompt_guide.md`.
+The actual service source, decoding settings and per-request seeds are preserved.
+Camera snapshots share a physics step and observation revision; old revisions
+cannot be requested after a new action. The independent auditor checks PNG bytes
+against both the native renderer record and actual model-service input hashes.
+
+## Use an explicitly configured external text model
+
+An OpenAI-compatible text endpoint can replace the local model without changing
+the physical workflow or observation interface. Configure its key in
+`AUTOLAB_AGENT_API_KEY`; never include a key in an endpoint URL or command file.
+
+```bash
+python3 scripts/run_native_controlled.py --controller model --num-envs 4 \
+  --model-endpoint https://YOUR-ENDPOINT/v1 --model YOUR-MODEL \
+  --model-revision YOUR-DECLARED-VERSION --stage workflow --cameras \
+  --physical-cases configs/experiments/native-heldout-fixtures.json \
+  --output reports/native-live-model-external-my-run
+```
+
+No external provider is contacted by default. The client records requests,
+returned model identifiers, token usage and actual choices. External checkpoint
+identity is operator declared and explicitly unverified; it is not presented as
+a locally inspected model. Provider-specific compatibility and a physical run
+must be validated before using a new endpoint in an evaluation.
+
+## View evidence
+
+```bash
+python3 scripts/serve_research.py --port 8788 --operator
+```
+
+Open `http://127.0.0.1:8788/?view=nativeLabs`, select the run's `physical` scene,
+and inspect each world's actual decisions, public explanations, sensor lineage
+and camera inputs. Model choice and device execution are distinct events.
+The recorded-position scrubber never reconstructs unrecorded camera pixels.
+The observer/evaluator routes are for humans and are excluded from agent inputs.
+
+Existing browser launch/stop presets cover reference and static-plan campaigns.
+Live-controller workflows currently use the CLI above; adding them to the
+persistent operator supervisor remains frontend work.

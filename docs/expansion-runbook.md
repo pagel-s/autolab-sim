@@ -2,7 +2,7 @@
 
 Updated 21 October 2026. Run commands from the repository root. This machine has
 prepared, pinned runtimes and local model weights. Run **one GPU experiment at a
-time**; the read-only research viewer can stay open. Second-machine reproduction
+time**; the observer/operator can stay open. Second-machine reproduction
 is deferred and portability is not yet qualified.
 
 ## Highest-impact native demonstration
@@ -16,8 +16,26 @@ four-world reference qualification and the observer on port 8788. Do not launch
 another simulator outside the shared GPU lock while a campaign owns it.
 
 The [adaptive materials guide](adaptive-materials.md) covers sourced finite-library
-selection with uncertainty and budgets. Those newly qualified campaigns use the
-recorded-data contract backend; their optional physical path remains unqualified.
+selection with uncertainty and budgets. The three-trial fixed-cell physical pilot
+passed 24 checks; the two six-trial catalog results use recorded-data contracts.
+Native mobile and LLM-directed adaptive campaigns remain unqualified.
+
+## Latest model-transfer qualification
+
+[Campaign 005](../reports/native-rehearsal-005/transfer-audit.json) passed 52
+independent checks and four valid final mobile workflows after actual model
+revision. Its supplied initial protocol and mandatory rehearsal must remain
+explicit. The model explanation was inconsistent with its corrective commands;
+no comparative rehearsal advantage is established.
+
+```bash
+python3 scripts/audit_native_transfer.py reports/native-rehearsal-005
+```
+
+[Live agent and camera guide](live-native-agents.md) documents independent model
+contexts, verified image inputs, retained failed attempts and optional external
+text endpoints. Public-only reference controllers passed all four complete native
+mobile worlds; the live 4B and Cosmos diagnostic actors did not pass science.
 
 ## Native operator and current accepted run
 
@@ -45,7 +63,7 @@ Agent modes currently use four worlds and the linear provider, with one declared
 self-review and 1024 reasoning / 2048 output-token caps per call. These are
 new development budgets, not matched comparison results. Keep unsuccessful plans.
 
-The [native guide](native-parallel-labs.md#live-scientific-control--fixture-qualified-full-workflow-in-progress)
+The [native guide](native-parallel-labs.md#live-scientific-control--complete-reference-workflow-qualified)
 also documents live per-world public scientific channels and their reference
 qualification harness. A fixture pass does not qualify complete mobile execution.
 

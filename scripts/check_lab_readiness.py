@@ -7,7 +7,7 @@ p=argparse.ArgumentParser()
 p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json')
 p.add_argument('--stretch-audit',default='reports/stretch-closure-006/qualification.json',help='Explicit bounded stretch audit artifact, relative to repository root')
 p.add_argument('--native-run',default='reports/native-labs-operator-377890044d0f',help='Explicit native complete-lab run, relative to repository root')
-p.add_argument('--native-campaign',default='reports/native-rehearsal-operator-7b584fcc238f',help='Explicit native model-revision campaign, relative to repository root')
+p.add_argument('--native-campaign',default='reports/native-rehearsal-005',help='Explicit native model-revision campaign, relative to repository root')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -71,9 +71,21 @@ artifact('native_operator_restart_ownership','reports/operator-jobs/observer-res
 artifact('native_operator_stop','reports/operator-jobs/41cad92eed69.json',lambda d:d.get('status')=='stopped'
          and bool(d.get('stop_requested_utc')) and json.loads((ROOT/d['output']/'qualification.json').read_text()).get('cancellation_reason')=='signal_15',
          'Browser-requested stop terminated its owned native worker with interruption evidence; not scientific success')
-artifact('native_independent_live_control','reports/native-live-control-workflow-001/qualification.json',lambda d:d.get('status')=='passed'
-         and len(d.get('controllers',[]))==4 and d.get('audit',{}).get('status')=='passed',
+def bound_audit(d,folder,subdir,required,statuses=('passed',)):
+ sources=d.get('audit_sources_sha256',{})
+ return (d.get('status') in statuses and bool(d.get('checks')) and all(c['passed'] for c in d['checks'])
+         and set(sources)==set(required) and all(hashlib.sha256(path.read_bytes()).hexdigest()==sources[name]
+             and hashlib.sha256((folder/subdir/name).read_bytes()).hexdigest()==sources[name] for name,path in required.items())
+         and bool(d.get('input_sha256')) and all((folder/name).resolve().is_relative_to(folder.resolve())
+             and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items()))
+control_sources={name:ROOT/'labenv'/name for name in ('native_control_audit.py','native_experiment_audit.py','native_numeric_audit.py','native_scientific_plan.py')}
+control_sources['audit_native_controlled.py']=ROOT/'scripts/audit_native_controlled.py'
+artifact('native_independent_live_control','reports/native-live-control-workflow-001/control-audit.json',lambda d:bound_audit(d,ROOT/'reports/native-live-control-workflow-001','control-auditor',control_sources)
+         and d.get('scientific_valid_worlds')==4,
          'Four separate public-only feedback controllers, one native full mobile lab per world; reference controllers, not LLMs or Gym/Arena integration')
+artifact('native_live_camera_input_provenance','reports/native-live-visual-fixtures-003/control-audit.json',lambda d:bound_audit(d,ROOT/'reports/native-live-visual-fixtures-003','control-auditor',control_sources,statuses=('passed','invalid_science'))
+         and d.get('controller')=='cosmos' and d.get('operation_integrity_passed') is True,
+         'Actual native checkpoint, per-world image revisions/physics steps, PNG bytes and returned actions match the owned model service. This gate does not claim useful visual recovery or scientific success.')
 for device in ('cpu','gpu'):
  artifact('nonlinear_numerical_'+device,'reports/hyperelastic-'+device+'-001/qualification.json',lambda d:d['status']=='passed' and len(d.get('checks',[]))==43 and all(c['passed'] for c in d['checks']),'Reduced uniaxial neo-Hookean constitutive solve: independent roots, work integral, force/volume balance and domain tests; not 3D deformable contact or empirical validation')
 def nonlinear_coupling(d):
@@ -86,15 +98,14 @@ for split in ('validation','test'):
  artifact('adaptive_sourced_materials_'+split,'reports/adaptive-materials-'+split+'-001/qualification.json',lambda d:d['status']=='completed' and d['budget']==6 and d['result']['experiments_used']==6 and d['result']['operational_completions']==6 and d['result']['analysis_correct'] and d['result']['best_tested_selected'],'Budgeted GP-UCB reference selection through completed public measurement retrievals; recorded-data contract execution, not native physics or LLM acquisition')
 def native_scientific_campaign(d):
  if d.get('status')!='completed':return False
- run=ROOT/a.native_campaign/'final-execution'
- audit=json.loads((run/'experiment-audit.json').read_text())
- qualification=run/'qualification.json'
- return (d.get('status')=='completed' and d.get('final_summary',{}).get('scientific_valid_worlds')==4
+ run=ROOT/a.native_campaign
+ audit=json.loads((run/'transfer-audit.json').read_text())
+ sources={name:ROOT/'labenv'/name for name in ('native_experiment_audit.py','native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py')}
+ sources['audit_native_transfer.py']=ROOT/'scripts/audit_native_transfer.py'
+ return (d.get('final_summary',{}).get('scientific_valid_worlds')==4
          and d['final_summary'].get('operations_completed') is True and d.get('owned_model_shutdowns')
          and all(s.get('stopped') is True for s in d['owned_model_shutdowns'])
-         and audit.get('status')=='passed' and audit.get('operation_integrity_passed') is True
-         and audit.get('qualification_sha256')==hashlib.sha256(qualification.read_bytes()).hexdigest()
-         and audit.get('audit_source_sha256')==hashlib.sha256((ROOT/'labenv/native_experiment_audit.py').read_bytes()).hexdigest())
+         and audit.get('scientific_valid_worlds')==4 and bound_audit(audit,run,'transfer-auditor',sources))
 artifact('native_model_scientific_plan_transfer',a.native_campaign+'/campaign.json',native_scientific_campaign,'Supplied proposal physically rehearsed; real model chooses its final plan from public observations; separate four-world mobile execution on frozen fixture variations. All four must be scientifically valid. Not an agent-chosen initial proposal or comparative benefit claim')
 artifact('physical_facility_external_control','reports/physical-api-001/qualification.json',lambda d:d['status']=='passed' and d['facility_scheduler']['success'] and bool(d.get('control_interface')),'Separate HTTP reference client controls actual robot and instrument jobs; not an LLM performance claim')
 def current_facility_audit(d):

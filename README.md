@@ -9,15 +9,19 @@ New development and qualification:
   Warp jobs and bounded reset isolation. Independent audits passed.
 - [Scientific rehearsal](docs/native-scientific-rehearsal.md): flexible plans,
   real local-model revision, private evaluator separation, frozen final fixture
-  variations and one-command execution. Early model attempts retained flawed
-  protocols; successful native agent recovery is still an open gate.
+  variations and one-command execution. A real model
+  now added support withdrawal/fresh weighing and passed four separate final
+  mobile cases, with a 52-check independent audit. Initial planning autonomy,
+  explanation consistency and comparative benefit remain open.
 - [Nonlinear Warp instruments](docs/nonlinear-material-provider.md): 43 CPU and
   43 GPU numerical checks, fixture coupling and a complete four-world
   robot-delivered nonlinear workflow. Scope is reduced uniaxial response,
   not deformable contact, fracture or experimental calibration.
 - [Adaptive sourced materials](docs/adaptive-materials.md): two budgeted
   six-experiment contract campaigns selected each 12-candidate catalog's best
-  recorded candidate. Native physical and LLM-directed acquisition remain open.
+  recorded candidate. A three-trial fixed-cell physical pilot passed 24 checks,
+  coupling force weighing to published compression curves. Native mobile and
+  LLM-directed acquisition remain open.
 
 Open the [native lab wall](http://127.0.0.1:8788/?view=nativeLabs) while the
 observer is running to inspect actual cameras, commands, mass lineage, model
@@ -41,11 +45,13 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [268 tests passed](reports/native-labs-software-008/qualification.json).
+Software regression: [283 tests passed](reports/native-labs-software-009/qualification.json).
 A real GPU parent-death test passed all five lifecycle checks. Browser launch,
-stop and observer restart have runtime evidence. Live independent native
-scientific channels are implemented and undergoing physical qualification.
-Useful native agent recovery, adaptive physical campaigns, Cosmos diagnosis,
+stop and observer restart have runtime evidence. Four independent reference controllers passed complete native mobile workflows
+and a 53-check transcript/physics audit. Live model/camera channels and external
+text endpoints are implemented; the 4B actor failed its budget and Cosmos accepted
+a biased result in its paired test.
+Broader native agent autonomy, adaptive physical campaigns, useful Cosmos diagnosis,
 broader embodied recovery and the full control-room frontend remain open.
 
 ## Current experimental work — 21 October 2026
