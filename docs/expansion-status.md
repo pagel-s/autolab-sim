@@ -49,29 +49,34 @@ execution, Arena for reusable task evaluation, Warp for numerical process models
 and Cosmos for evaluated visual scientific diagnosis. Their presence alone does
 not establish scientific success or novelty.
 
-## Current goals and acceptance
+## Hackathon goal tracker — all ten workstreams
 
-“Qualified” below means the stated bounded case has recorded runtime evidence.
-It does not imply generalization to arbitrary layouts, specimens or workflows.
+These ten workstreams are the hackathon scope, including the ambitious extensions.
+They are not a separate post-hackathon project. Open items remain open until their
+implementation and qualification are recorded. “Qualified” means the stated
+bounded case has runtime evidence, not arbitrary-layout or workflow generalization.
 
-| Workstream | Verified position | Remaining goal / acceptance |
+| Goal | Where we are | What remains |
 |---|---|---|
-| Configurable environments | Workflow/device/sample contracts and a physical three-station scheduler operate | Qualify additional room layouts and workflows end to end; preserve reusable interfaces |
-| Reference-grounded equipment | Library records 33 gallery entries covering 17 core types, 7 optional categories and supporting assets; latest modular robot revision has 24 passing test files and is published for review | Visually accept the latest robot revision; audit shared interfaces; qualify collision/loading geometry where used physically |
-| Physical manipulation | Actual grasp, transport, release/contact checks and endpoint recovery | Broader object/layout robustness and learned or perception-driven control; current skills use exact state and IK |
-| Mobile laboratory | Preparation → measurement → archive, wheel-driven docking correction and a declared-obstacle detour qualified | Larger workstation networks, unexpected-obstacle perception/replanning and perception-based docking |
-| Scientific validity and recovery | Physical split-support weighing bias, inspection, support withdrawal, invalidation of stale jobs and fresh weighing qualified | Additional meaningful failure mechanisms, agent-selected flexible recovery, late abstention and reopening archived samples |
-| Rehearsal | Agent-selected diagnostics and independent full-robot rehearsal rollouts execute | Reliable transfer to unseen final cases; broader uncertainty distributions and parallel complete-workflow rehearsal |
-| Parallel labs / Arena stretch | Two process-isolated complete labs run concurrently with separate public-API controllers; native Arena separately qualified at 16 worlds | Native GPU-batched complete labs, per-world agent orchestration and measured scaling/isolation of complete workflows |
-| GPU scientific simulation stretch | Numerically verified bounded axial elasticity connected to physically loaded instrument jobs | Richer process models with explicit qualification; nonlinear deformation, fracture and fluidics are not implemented capabilities |
-| Cosmos visual stretch | Native camera-conditioned actions and image/provenance capture work | Useful visual diagnosis and successful recovery against independent physical evidence; latest recovery attempts did not pass |
-| Biology closure | Source plate plus two fresh physically handled preparations, stable preparation-specific endpoint observations | Validate the stochastic endpoint surrogate; general agent-selected repeats, preparation/liquid handling and kinetics |
-| Autonomous experimentation | Sourced campaign interfaces and agent scientific decisions exist | Budgeted adaptive selection using uncertainty, controls and rehearsal, evaluated on held-out campaigns |
-| Infrastructure and portability | Launcher, external control API, service ownership/cleanup, live observer, replay and independent audits | Second-machine reproduction and additional robustness qualification; no currently running service is implied |
+| **Configurable biology/materials labs** | Workflow dependencies, device capabilities, sample tracking, layouts and measurement-provider contracts work; physical three-station scheduler connected | Qualify additional configurations physically; preserve extensibility to new sourced workflows and device providers; arbitrary layouts are not automatically supported |
+| **Mobile laboratory execution** | Preparation → measurement → archive works with actual grasping, secured transport, docking, handoffs and contact checks | Broader room layouts, perception-based docking and more general manipulation; current control uses exact state and IK |
+| **Physical recovery** | Failed-dock wheel correction, a physical detour around a declared obstacle and mobile measurement support withdrawal qualified | Detect unexpected obstacles and replan online; qualify broader recovery cases without resetting sample custody |
+| **“Rehearse before you experiment”** | Real LLMs can request independent physical rehearsals and execute afterward. Consequential diagnosis/fresh reweighing is now connected to the larger mobile workflow with a qualified reference controller | Agent-selected mobile diagnostic recovery and revised-plan transfer across unseen final cases; broader uncertainty distributions; no rehearsal advantage established by current comparisons |
+| **Parallel laboratories** | Two complete process-isolated labs ran concurrently and passed; separate public-API controllers qualified. Separately, native Arena tasks ran across 16 worlds | Complete labs in native GPU-batched worlds, larger scale, independent agent orchestration and measured isolation/throughput |
+| **GPU scientific simulation** | Numerically verified Warp axial elasticity connected to physically loaded instrument jobs | Nonlinear deformation, fracture/fluidics and experimental validation; select explicit model/task acceptance before claiming a new capability |
+| **Cosmos** | Native camera-conditioned inference and action integration work; image provenance verified. Three-angle diagnostic extension is undergoing physical qualification | Demonstrate useful visual diagnosis and successful physical recovery; current completed recovery attempts did not pass |
+| **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
+| **Autonomous experimentation** | Scientific decisions and sourced campaign interfaces exist | Adaptive experiment selection using uncertainty, budgets and controls; rehearsal-conditioned execution and held-out evaluation |
+| **Operator infrastructure** | Launcher, GPU ownership, APIs, live observer, replay, evidence capture and audits work; frontend design guide written | Second-machine reproduction; interactive frontend/supervisor integration and broader reliability qualification |
 
-These are overall goals, not a claim that every ambitious extension is already
-implemented. The choice and acceptance criteria for a new process model should be
-specified before reporting it as an achieved stretch feature.
+The instrument library is supporting infrastructure for these goals. Its separate
+tracker records 33 initial gallery entries, model references and publication.
+The latest shared robot interface is published but still awaits visual acceptance.
+Equipment completion must not displace the hackathon environment priorities.
+
+The frontend must make these capabilities inspectable without promising outcomes
+that the backend or selected model has not produced. See the
+[frontend demo guideline](frontend-demo-guideline.md).
 
 ## Strongest current integrated demonstration
 
