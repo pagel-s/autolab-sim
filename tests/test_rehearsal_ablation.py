@@ -70,4 +70,15 @@ class SampledDecodingTests(unittest.TestCase):
         with mock.patch('urllib.request.urlopen',reply):RemoteTextModel('http://127.0.0.1:1/v1','m').infer([])
         self.assertEqual(sent[0]['temperature'],0);self.assertNotIn('seed',sent[0])
 
+class IsaacGPUPinningTests(unittest.TestCase):
+    def test_unassigned_process_keeps_its_configuration(self):
+        from labenv.isaac_gpu import simulation_app_config
+        with mock.patch.dict('os.environ',{},clear=True):
+            self.assertEqual(simulation_app_config({'headless':True}),{'headless':True})
+    def test_worker_renders_on_its_physical_gpu_and_simulates_on_visible_device_zero(self):
+        from labenv.isaac_gpu import simulation_app_config
+        with mock.patch.dict('os.environ',{'AUTOLAB_GPU':'4'}):
+            self.assertEqual(simulation_app_config({'headless':True}),
+                             {'headless':True,'active_gpu':4,'physics_gpu':0,'multi_gpu':False})
+
 if __name__=='__main__':unittest.main()

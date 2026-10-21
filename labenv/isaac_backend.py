@@ -17,7 +17,8 @@ class IsaacBackend:
 
     def __init__(self, *, headless=True, render_dir=None):
         from isaacsim import SimulationApp
-        self.app = SimulationApp({'headless': headless, 'width': 960, 'height': 720})
+        from labenv.isaac_gpu import simulation_app_config
+        self.app = SimulationApp(simulation_app_config({'headless': headless, 'width': 960, 'height': 720}))
         global np
         import numpy as np
         from isaacsim.core.utils.extensions import enable_extension

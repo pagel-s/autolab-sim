@@ -40,15 +40,30 @@ execution agent reads the planning record.
 ## Running (GPU host)
 
 Both specs sample at temperature 0.7 with seeds 1–3. The ablation is 72 runs
-(roughly 10 hours at the previous ~8 minutes per run); weigh-all-first is 18.
+(about 10 hours sequentially at ~8 minutes per run); weigh-all-first is 18.
+
+### Parallel, one worker per GPU
+
+Each worker owns one GPU running its own model server and one Isaac process at a
+time (the pair used ~13 GB on a 16 GB card). Separate servers matter: inference
+is 40–50% of each run, and per-process seeding keeps sampled runs reproducible.
+With six GPUs the ablation should take roughly 1.5–2 hours.
 
 ```sh
-python3 scripts/run_expansion_batch.py --model-endpoint http://127.0.0.1:8790/v1 \
+# Starts servers on ports 8790+GPU and prints the --worker flags
+workers=$(scripts/serve_agent_pool.sh pool-001 0 1 2 3 4 5)
+python3 scripts/run_expansion_batch.py $workers \
   --remote-model qwen3-14b-nf4-thinking --remote-model-revision 40c069824f4251a91eefaf281ebe4c544efd3e18 \
   --spec benchmarks/full-cell-rehearsal-ablation-v1.json --batch-id rehearsal-ablation-v1 --skip-qualifications
 python3 scripts/audit_study_outcomes.py reports/expansion/rehearsal-ablation-v1/status.json \
   --output reports/expansion/rehearsal-ablation-v1/specimen-audit.json
+kill $(cat reports/agent-pool/pool-001/pids)
 ```
+
+Workers set `CUDA_VISIBLE_DEVICES` and `AUTOLAB_GPU`; `labenv/isaac_gpu.py` pins
+Kit rendering to that physical GPU and disables multi-GPU rendering. During the
+first batch, check with `nvidia-smi` that each GPU hosts exactly one server and
+one Isaac process. Without `--worker` the runner behaves exactly as before.
 
 ## Not yet validated
 
@@ -57,5 +72,9 @@ python3 scripts/audit_study_outcomes.py reports/expansion/rehearsal-ablation-v1/
 - `--weigh-all-first` adds an unqualified `compression->balance` route (mirror of
   the existing approach). Qualify it physically with a scripted pick/place before
   running `full-cell-weigh-all-first-v1`.
+- Parallel scheduling was tested on a laptop with stub jobs (72 tasks, three
+  workers, correct GPU environment per job, results in specification order), not
+  on Isaac. Isaac's GPU selection keys (`active_gpu`, `physics_gpu`, `multi_gpu`)
+  follow the SimulationApp configuration and need confirming on the host.
 - The model server now accepts `temperature` and `seed`; a greedy request is
   unchanged, so earlier studies reproduce as before.

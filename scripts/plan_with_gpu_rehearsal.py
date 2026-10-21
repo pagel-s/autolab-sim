@@ -53,7 +53,8 @@ try:
     elif a.condition!='direct':
         if a.condition in REHEARSAL_CONDITIONS:
             from isaacsim import SimulationApp
-            app=SimulationApp({'headless':True})
+            from labenv.isaac_gpu import simulation_app_config
+            app=SimulationApp(simulation_app_config({'headless':True}))
             from labenv.gpu_rehearsal import GPUContactRehearsal
             # Authored development distribution, fixed independently of evaluation.
             rehearsal=GPUContactRehearsal([dict(offset_m=o,mass_kg=.008,supported=s)
