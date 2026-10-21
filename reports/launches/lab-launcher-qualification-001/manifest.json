@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "scenario": "materials",
+  "rehearsal": "none",
+  "seed": 621,
+  "model": "qwen3-14b-nf4",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "server": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.venv-cosmos3/bin/python",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_local_quantized_agent.py",
+    "--model-path",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/models/models--Qwen--Qwen3-14B/snapshots/40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "--model-id",
+    "qwen3-14b-nf4",
+    "--revision",
+    "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "--port",
+    "8790",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/deployments/lab-launcher-qualification-001"
+  ],
+  "planner": null,
+  "execution": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_full_cell_agent.py",
+    "--domain",
+    "materials",
+    "--model-endpoint",
+    "http://127.0.0.1:8790/v1",
+    "--remote-model",
+    "qwen3-14b-nf4",
+    "--remote-model-revision",
+    "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "--seed",
+    "621",
+    "--public-affordances",
+    "--constrained-choices",
+    "--evidence-history",
+    "--output-token-cap",
+    "384",
+    "--output-dir",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/runs/lab-launcher-qualification-001",
+    "--balance-support",
+    "clear"
+  ],
+  "replay": "http://127.0.0.1:8785/?run=lab-launcher-qualification-001",
+  "result": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/runs/lab-launcher-qualification-001/results.json",
+  "scores": [
+    {
+      "operational_success": true,
+      "scientifically_valid": true,
+      "unintended_contacts": 0,
+      "physics_steps": 41760,
+      "recommendation": {
+        "action": "recommend",
+        "sample": "sample-0",
+        "score_J_per_kg": 2303.4694610043375
+      },
+      "correct_released_data_ranking": true,
+      "correct_source_ranking": true,
+      "relative_mass_errors": {
+        "sample-0": 2.9625944142352978e-08,
+        "sample-1": 4.0580965698922e-08
+      },
+      "stale_measurement_jobs": []
+    }
+  ],
+  "model_shutdown": {
+    "status": "stopped",
+    "returncode": 0
+  }
+}

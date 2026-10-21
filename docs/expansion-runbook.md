@@ -318,3 +318,8 @@ python3 scripts/run_lab_experiment.py --scenario materials --cosmos
 These are experiments, not promises of model success. Inspect operational and scientific scores separately. Biology repeat selection and Cosmos/whole-workflow final execution currently include agent failures. Do not replace them with reference-policy success in reporting.
 
 Read-only live inspection: `http://127.0.0.1:8785/?view=live`. Launcher manifests supply a run-specific replay URL. This console does not require a second Isaac application. Interactive manual physics control should wait until the experiment owns no GPU resources.
+
+
+The launcher qualification completed successfully (`lab-launcher-qualification-001`): 34 model calls, both specimens archived, correct source ranking, contact masses within 0.000005%, zero unintended contacts, and owned model service stopped with return code 0. The live console catalog was checked through its actual HTTP endpoint.
+
+A separate pending controller regression, `reports/motion-recovery-20261021/status.json`, waits until the thinking comparison releases the GPU. It replays a retained blocked pickup with the original route, then tests omitting the global transit for compression-station pickup on all three affected traces. This candidate is not yet applied to the environment and does not alter the frozen study.

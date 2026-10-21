@@ -16,7 +16,7 @@ API cannot edit that objective. Do not mark it complete to bypass that limit.
 | Parallel robotics | Sixteen physical arms passed bounded joint trajectories. Parallel complete sample-handling laboratories are not established. |
 | Cosmos | Native instrument-only and camera-conditioned full-cell loops both executed. Both stopped after one of two specimens; operational and scientific scores are false. Do not equate working inference integration with task success or visual reasoning benefit. |
 | Biology | Thinking 14B completed physical work and selected the correct top candidate but omitted required repeat requests; scientific score false. New independent repeats are not physically executed by this benchmark. |
-| Operator readiness | Launcher startup/execution/save/shutdown qualification is running. GPU ownership checks hardened; owned-service shutdown is now recorded and separately checked. 139 regression tests passed. |
+| Operator readiness | Launcher startup/execution/save/shutdown passed: 34 LLM calls, valid scientific result, zero unintended contacts, owned service exited with code 0. GPU ownership checks hardened. 139 regression tests passed. |
 | Reproduction | Second-machine execution is explicitly deferred by user. Local continuation retains every failed/interrupted attempt. |
 | Presentation | No new video or paper figure work. Tomorrow's parallel-lab figure concept is recorded below only. |
 
