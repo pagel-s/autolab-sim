@@ -16,6 +16,14 @@ python3 scripts/run_lab_experiment.py --scenario materials --thinking --rehearsa
 
 The [local research console](http://127.0.0.1:8785/?view=live) shows current physical observations and commands while the service is running. The single-command launcher and validation queue serialize GPU ownership; their commands and limitations are in the experimental runbook. Presentation video and paper-figure work are deferred. Tomorrow's parallel-lab figure concept is recorded in the tracker only.
 
+## Active environment development
+
+Development now prioritizes physical facility features over further agent
+comparisons. The first increment adds a [configurable physical workstation
+network](docs/physical-facility.md): mobile pickup, inter-station travel, docking,
+deposit and a scientific measurement in one persistent Isaac world. Its development
+qualification is tracked separately from the previous 24-gate local milestone.
+
 ## Earlier preparation and component guides
 
 The sections below retain the preparation history and individual component commands. Prefer the dated execution tracker for current completion status.

@@ -5,6 +5,39 @@ mobile and scientific-process extensions. This is the maintained work tracker;
 the native goal remains an older usage-limited instrument-library goal and its
 API cannot edit that objective. Do not mark it complete to bypass that limit.
 
+## Active priority: environment development first
+
+User direction: agent comparisons are secondary beyond validation. Do not queue
+another comparative study as the default next action. Develop the environment,
+features, integration infrastructure and stretch capabilities.
+
+Completed development increment: configurable physical workstation networks in
+the mobile runner. Two separate workstations now support same-world physical
+pickup, arm retraction, stabilizer retraction, reverse undocking, wheel-driven
+specimen transport, docking, verified deposit and scientific measurement.
+
+- `physical-facility-transfer-001`: 2.001 m measured specimen travel, 4.30 mm
+  deposit error, 4.83 mm settled docking error, valid contact mass and elastic assay.
+- `physical-facility-transfer-002`: changed station spacing; 2.501 m measured
+  travel, 2.81 mm deposit error, 4.88 mm docking error, valid measurement/assay.
+- Both successful routes had zero detected workstation obstacle contact. Physical
+  finger grasp is maintained in transit; no specimen teleport or grasp weld.
+- `physical-facility-blocked-001`: an added workbench obstructed the route and
+  triggered contact termination. This validates detection, **not avoidance or
+  replanning**. The failed run is retained as expected negative evidence.
+- 157 software tests pass. Aggregate evidence is
+  `reports/physical-facility-development-001/qualification.json`.
+
+This extends physical execution beyond the original single station, but does not
+yet connect the larger room scheduler to these primitives. It is a reference
+controller with exact odometry/IK, not perception-based autonomy.
+
+Next development acceptance: scheduler-dispatched physical transfer jobs and
+sample-state updates; sequential multi-station workflows; blocked-route planning
+and recovery. Then replicate complete workflows into independent parallel worlds.
+No additional agent comparison is queued by default. Commands and limits:
+[physical facility guide](physical-facility.md).
+
 ## Current milestone: local integrated platform qualified
 
 Completed 2026-10-21 at 05:58:58 UTC. The strict local readiness audit passes
@@ -40,7 +73,7 @@ bounded integration gates above:
 | Goal | Current implementation | Open development/validation |
 |---|---|---|
 | Flexible laboratory configurations | Workflow dependencies, capabilities, device/sample state, layouts and measurement-provider contracts; larger facility scheduler/API | Qualify new layouts; physically connect the larger facility rooms to the mobile scientific workflow |
-| Room-scale autonomy | Actual mobile navigation, docking, contact transfer and assay at one authored workstation | Multiple physical workstations, collision-aware routing, docking variation, perception and recovery across rooms |
+| Room-scale autonomy | Reference-controller transfers between two physical stations qualified at two spacings; real LLM scientific handoff remains qualified at one workstation | Scheduler-driven sequential workflows, collision-aware routing, perception and recovery across rooms |
 | Embodied-control extension | Physical arm skills, contact checks, exact-state IK controller and bounded endpoint recovery | General manipulation or learned policies; arbitrary geometry and layout generalization |
 | Parallel whole laboratories | Native Arena scientific tasks at 16 independent worlds; 16 bounded physical arm trajectories | Complete parallel sample-handling/experiment episodes, isolation and measured end-to-end throughput |
 | Rich process simulation | Numerically verified Warp axial elasticity coupled to physical instrument loading | Validated nonlinear/deformable models, fracture or fluidics; these are not currently implemented capabilities |

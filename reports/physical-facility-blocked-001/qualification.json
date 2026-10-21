@@ -1,0 +1,420 @@
+{
+  "status": "failed",
+  "control": "privileged-pose waypoint controller, wheel velocity drives",
+  "initialization": "origin_reset_then_wheel_navigation",
+  "scope": "Dock, physical contact grasp and deposit using privileged IK; no learned policy or general obstacle planner",
+  "configuration": {
+    "id": "mobile-manipulation-v1",
+    "scope": "Engineering qualification of a physical differential-drive carrier before arm integration",
+    "controller": "privileged-pose waypoint control",
+    "nominal_waypoints_m": [
+      [
+        0.8,
+        0.2
+      ],
+      [
+        1.6,
+        0.2
+      ],
+      [
+        1.65,
+        1.0
+      ],
+      [
+        1.8,
+        1.0
+      ]
+    ],
+    "waypoint_tolerance_m": 0.005,
+    "unintended_contact_threshold_N": 1.0,
+    "required_next_gates": [
+      "payload support retained during transport",
+      "docking precision and repeatability",
+      "arm-mounted stability and reach",
+      "physical pick/place after docking",
+      "reset isolation",
+      "obstacle variation and failed docking recovery"
+    ],
+    "not_established": [
+      "learned navigation",
+      "general motion planning",
+      "mobile manipulation",
+      "full-room workflow"
+    ],
+    "route_design": "Authored workstation-normal docking approach: align at the 1.65 m staging point before moving to the 1.8 m dock. Not a general collision planner."
+  },
+  "trace": [
+    {
+      "step": 241,
+      "goal": [
+        0.8,
+        0.2
+      ],
+      "position": [
+        8.415006050199736e-06,
+        -7.405697033391334e-08,
+        0.17999985814094543
+      ],
+      "yaw": 2.8398913443083977e-08,
+      "linear_command_m_s": 0.0,
+      "angular_command_rad_s": 0.3,
+      "obstacle_contact_N": 0.0
+    },
+    {
+      "step": 361,
+      "goal": [
+        0.8,
+        0.2
+      ],
+      "position": [
+        0.04613880440592766,
+        0.007038444746285677,
+        0.1800001859664917
+      ],
+      "yaw": 0.18931637596775114,
+      "linear_command_m_s": 0.09981237135679646,
+      "angular_command_rad_s": 0.12253565905745302,
+      "obstacle_contact_N": 0.0
+    },
+    {
+      "step": 481,
+      "goal": [
+        0.8,
+        0.2
+      ],
+      "position": [
+        0.12309714406728745,
+        0.024274280294775963,
+        0.1799999326467514
+      ],
+      "yaw": 0.24051931457875025,
+      "linear_command_m_s": 0.09999091941465332,
+      "angular_command_rad_s": 0.02695288152075459,
+      "obstacle_contact_N": 0.0
+    },
+    {
+      "step": 601,
+      "goal": [
+        0.8,
+        0.2
+      ],
+      "position": [
+        0.19856365025043488,
+        0.04329506307840347,
+        0.1799999326467514
+      ],
+      "yaw": 0.25099663389490323,
+      "linear_command_m_s": 0.09999924433095375,
+      "angular_command_rad_s": 0.0077751913055413855,
+      "obstacle_contact_N": 0.0
+    },
+    {
+      "step": 721,
+      "goal": [
+        0.8,
+        0.2
+      ],
+      "position": [
+        0.2717128396034241,
+        0.06218237429857254,
+        0.18000006675720215
+      ],
+      "yaw": 0.25383065831579493,
+      "linear_command_m_s": 0.09999990778223566,
+      "angular_command_rad_s": 0.002716141064222022,
+      "obstacle_contact_N": 0.0
+    },
+    {
+      "step": 841,
+      "goal": [
+        0.8,
+        0.2
+      ],
+      "position": [
+        0.3449564278125763,
+        0.08123145252466202,
+        0.17999997735023499
+      ],
+      "yaw": 0.25493364684018005,
+      "linear_command_m_s": 0.09999999295604271,
+      "angular_command_rad_s": 0.0007506774207181044,
+      "obstacle_contact_N": 0.0
+    }
+  ],
+  "cosmetic_mounts": "Caster stems and stabilizer legs/brackets are visual geometry; rigid-joint forces connect the bodies",
+  "base_geometry": {
+    "chassis_size_m": [
+      0.9,
+      0.65,
+      0.12
+    ],
+    "chassis_mass_kg": 135.0,
+    "wheel_track_m": 0.75,
+    "reference": "Ridgeback mass/footprint scale only; authored differential-drive base, not a replica"
+  },
+  "station_network": {
+    "schema_version": "physical-station-network-1",
+    "id": "materials-two-workstation-obstruction-negative-v1",
+    "scope": "Same-world physical transfer qualification; authored +X-facing docks, privileged odometry and IK",
+    "stations": [
+      {
+        "id": "preparation",
+        "bench_center_m": [
+          2.6,
+          1.0,
+          0.3
+        ],
+        "bench_size_m": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "sample_position_m": [
+          2.35,
+          0.9,
+          0.62
+        ],
+        "dock_xy_m": [
+          1.8,
+          1.0
+        ]
+      },
+      {
+        "id": "measurement",
+        "bench_center_m": [
+          2.6,
+          3.0,
+          0.3
+        ],
+        "bench_size_m": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "sample_position_m": [
+          2.35,
+          3.2,
+          0.63
+        ],
+        "dock_xy_m": [
+          1.8,
+          3.0
+        ]
+      },
+      {
+        "id": "blocking_workbench",
+        "bench_center_m": [
+          1.2,
+          0.2,
+          0.3
+        ],
+        "bench_size_m": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "sample_position_m": [
+          1.2,
+          0.2,
+          0.62
+        ],
+        "dock_xy_m": [
+          0.4,
+          0.2
+        ]
+      }
+    ],
+    "transfer": {
+      "source": "preparation",
+      "destination": "measurement",
+      "waypoints_m": [
+        [
+          1.5,
+          1.0
+        ],
+        [
+          1.5,
+          2.5
+        ],
+        [
+          1.65,
+          3.0
+        ],
+        [
+          1.8,
+          3.0
+        ]
+      ]
+    },
+    "transport_tcp_offset_m": [
+      0.3,
+      0.0,
+      0.55
+    ],
+    "limitations": [
+      "Authored routes, not general path planning",
+      "Physical finger grasp during transport, not a welded payload",
+      "No perception-based docking",
+      "Workstation dimensions are engineering assumptions"
+    ],
+    "expected_outcome": "Contact guard must terminate the route; this is detection, not collision avoidance or replanning."
+  },
+  "station_handoffs": [],
+  "joint_limits": {
+    "leftJoint": {
+      "lower": -3.4028234663852886e+38,
+      "upper": 3.4028234663852886e+38,
+      "max_effort": 40.0
+    },
+    "rightJoint": {
+      "lower": -3.4028234663852886e+38,
+      "upper": 3.4028234663852886e+38,
+      "max_effort": 40.0
+    },
+    "stabilizerJoint0": {
+      "lower": -0.03999999910593033,
+      "upper": 0.0,
+      "max_effort": 500.0
+    },
+    "stabilizerJoint1": {
+      "lower": -0.03999999910593033,
+      "upper": 0.0,
+      "max_effort": 500.0
+    },
+    "stabilizerJoint2": {
+      "lower": -0.03999999910593033,
+      "upper": 0.0,
+      "max_effort": 500.0
+    },
+    "stabilizerJoint3": {
+      "lower": -0.03999999910593033,
+      "upper": 0.0,
+      "max_effort": 500.0
+    },
+    "panda_joint1": {
+      "lower": -2.8973000049591064,
+      "upper": 2.8973000049591064,
+      "max_effort": 87.0
+    },
+    "panda_joint2": {
+      "lower": -1.7627999782562256,
+      "upper": 1.7627999782562256,
+      "max_effort": 87.0
+    },
+    "panda_joint3": {
+      "lower": -2.8973000049591064,
+      "upper": 2.8973000049591064,
+      "max_effort": 87.0
+    },
+    "panda_joint4": {
+      "lower": -3.0717999935150146,
+      "upper": -0.0697999969124794,
+      "max_effort": 87.0
+    },
+    "panda_joint5": {
+      "lower": -2.8973000049591064,
+      "upper": 2.8973000049591064,
+      "max_effort": 12.0
+    },
+    "panda_joint6": {
+      "lower": -0.017500000074505806,
+      "upper": 3.752500057220459,
+      "max_effort": 12.0
+    },
+    "panda_joint7": {
+      "lower": -2.8973000049591064,
+      "upper": 2.8973000049591064,
+      "max_effort": 12.0
+    },
+    "panda_finger_joint1": {
+      "lower": 0.0,
+      "upper": 0.03999999910593033,
+      "max_effort": 7.199999809265137
+    },
+    "panda_finger_joint2": {
+      "lower": 0.0,
+      "upper": 0.03999999910593033,
+      "max_effort": 0.0
+    }
+  },
+  "controller_gains": [
+    [
+      0.0,
+      0.0,
+      100000.0,
+      100000.0,
+      100000.0,
+      100000.0,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      22918.3125,
+      400.0,
+      0.0
+    ],
+    [
+      5729.578125,
+      5729.578125,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      4583.66259765625,
+      80.0,
+      0.0
+    ]
+  ],
+  "qualified_controller_candidate": {
+    "arm_stiffness_Nm_rad": 4000.0,
+    "arm_damping_Nm_s_rad": 80.0,
+    "effort_limits_preserved": true
+  },
+  "collision": {
+    "physics_step": 910,
+    "chassis_position_m": [
+      0.3852303922176361,
+      0.0917372778058052,
+      0.17999997735023499
+    ],
+    "force_by_view_N": [
+      2903.340087890625,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "error": "RuntimeError('Obstacle contact exceeded configured threshold')",
+  "video": {
+    "path": "reports/physical-facility-blocked-001/execution.mp4",
+    "frames": 28,
+    "fps": 10,
+    "duration_s": 2.8,
+    "captured_every_physics_steps": 24,
+    "clock": "Physics time only; inference and discrete-event instrument waits omitted"
+  },
+  "source_sha256": "7d1b6d8e3190d1dae24901a0f27440fd2de3e1189178aa7f7f8ebfdc84a710dc"
+}

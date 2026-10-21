@@ -1,0 +1,12 @@
+{
+  "schema_version": "physical-station-network-1",
+  "id": "materials-two-workstation-physical-v1",
+  "scope": "Same-world physical transfer qualification; authored +X-facing docks, privileged odometry and IK",
+  "stations": [
+    {"id":"preparation","bench_center_m":[2.6,1.0,0.3],"bench_size_m":[0.6,0.6,0.6],"sample_position_m":[2.35,0.9,0.62],"dock_xy_m":[1.8,1.0]},
+    {"id":"measurement","bench_center_m":[2.6,3.0,0.3],"bench_size_m":[0.6,0.6,0.6],"sample_position_m":[2.35,3.2,0.63],"dock_xy_m":[1.8,3.0]}
+  ],
+  "transfer":{"source":"preparation","destination":"measurement","waypoints_m":[[1.5,1.0],[1.5,2.5],[1.65,3.0],[1.8,3.0]]},
+  "transport_tcp_offset_m":[0.3,0.0,0.55],
+  "limitations":["Authored routes, not general path planning", "Physical finger grasp during transport, not a welded payload", "No perception-based docking", "Workstation dimensions are engineering assumptions"]
+}

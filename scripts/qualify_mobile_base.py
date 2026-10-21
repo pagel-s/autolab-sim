@@ -7,7 +7,7 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
 if args.scientific_process and not args.pickup:parser.error('Scientific process requires physical pickup and transfer')
 if not 1<=args.agent_max_calls<=64:parser.error('Agent call cap must be 1..64')
 if args.agent_endpoint and not (args.pickup and args.agent_model and args.agent_revision):parser.error('Agent mode requires pickup, model and revision')
@@ -15,12 +15,24 @@ if args.agent_endpoint and args.start_docked:parser.error('Agent mode must start
 if args.agent_endpoint and not args.output.resolve().is_relative_to(ROOT):parser.error('Agent replay output must be inside this repository')
 if args.start_docked and not args.pickup:parser.error('--start-docked is only a manipulation development reset')
 if args.pickup and not (args.arm and args.dock):parser.error('--pickup requires --arm --dock')
+if args.station_network and (not args.pickup or args.agent_endpoint or args.start_docked):parser.error('Station network currently requires a full-route reference pickup run, without an agent')
+network=None
+if args.station_network:
+    from labenv.physical_facility import validate_station_network
+    network=validate_station_network(json.loads(args.station_network.read_text()))
 out=args.output;out.mkdir(parents=True,exist_ok=False)
 SOURCE_BYTES=Path(__file__).read_bytes()
 (out/'source.py').write_bytes(SOURCE_BYTES)
 if args.scientific_process:
     for name in ('mobile_science.py','elastic_process.py'):(out/name).write_bytes((ROOT/'labenv'/name).read_bytes())
 configuration=json.loads(args.config.read_text());goals=configuration['nominal_waypoints_m']
+if network:
+    stations={s['id']:s for s in network['stations']}
+    source_station=stations[network['transfer']['source']]
+    destination_station=stations[network['transfer']['destination']]
+    if goals[-1]!=source_station['dock_xy_m']:raise ValueError('Initial route must end at source station')
+    (out/'station-network.json').write_text(json.dumps(network,indent=2)+'\n')
+    (out/'physical_facility.py').write_bytes((ROOT/'labenv/physical_facility.py').read_bytes())
 if args.start_docked:goals=[goals[-1]]
 if not goals or any(len(g)!=2 or any(not math.isfinite(v) for v in g) for g in goals):raise ValueError('Finite XY waypoints required')
 from isaacsim import SimulationApp
@@ -115,26 +127,35 @@ try:
     payload=None
     if args.payload:
         payload=world.scene.add(DynamicCuboid('/World/Payload',name='payload',position=np.array([0.,0.,.255]),scale=np.array([.06,.04,.02]),mass=.075,color=np.array([.8,.5,.05])))
-    world.scene.add(FixedCuboid('/World/Bench',name='bench',position=np.array([2.6,1.,.3] if args.pickup else [1.,1.,.4]),scale=np.array([.6,.6,.6] if args.pickup else [.6,.6,.8]),color=np.array([.7,.7,.65])))
+    bench_paths=[]
+    if network:
+        for index,station in enumerate(network['stations']):
+            path='/World/Bench'+str(index);bench_paths.append(path)
+            world.scene.add(FixedCuboid(path,name='bench_'+station['id'],position=np.array(station['bench_center_m']),scale=np.array(station['bench_size_m']),color=np.array([.7,.7,.65])))
+        report['station_network']=network
+        report['station_handoffs']=[]
+    else:
+        bench_paths=['/World/Bench']
+        world.scene.add(FixedCuboid('/World/Bench',name='bench',position=np.array([2.6,1.,.3] if args.pickup else [1.,1.,.4]),scale=np.array([.6,.6,.6] if args.pickup else [.6,.6,.8]),color=np.array([.7,.7,.65])))
     pick_sample=None
     if args.pickup:
-        pick_sample=world.scene.add(DynamicCuboid('/World/PickSample',name='pick_sample',position=np.array([2.35,.9,.62]),scale=np.array([.035,.03,.04]),mass=.008,color=np.array([.85,.45,.08])))
-        world.scene.add(FixedCuboid('/World/TargetTray',name='target_tray',position=np.array([2.35,1.2,.605]),scale=np.array([.12,.12,.01]),color=np.array([.2,.5,.6])))
+        pick_sample=world.scene.add(DynamicCuboid('/World/PickSample',name='pick_sample',position=np.array(source_station['sample_position_m'] if network else [2.35,.9,.62]),scale=np.array([.035,.03,.04]),mass=.008,color=np.array([.85,.45,.08])))
+        world.scene.add(FixedCuboid('/World/TargetTray',name='target_tray',position=np.array(destination_station['sample_position_m'])-np.array([0,0,.025]) if network else np.array([2.35,1.2,.605]),scale=np.array([.12,.12,.01]),color=np.array([.2,.5,.6])))
         grasp_view=RigidContactView('/World/PickSample',filter_paths_expr=['/World/Arm/panda_leftfinger','/World/Arm/panda_rightfinger','/World/TargetTray'],max_contact_count=128)
     camera=world.scene.add(Camera('/World/Camera',position=np.array([3.,-4.,3.]),orientation=euler_angles_to_quat(np.array([0.,30.,130.]),degrees=True),resolution=(960,720),frequency=30))
     camera.set_focal_length(1.6)
-    views=[RigidContactView('/World/Mobile/'+name,filter_paths_expr=['/World/Bench'],max_contact_count=128) for name in ('chassis','left','right','caster0','caster1')]
+    views=[RigidContactView('/World/Mobile/'+name,filter_paths_expr=bench_paths,max_contact_count=128) for name in ('chassis','left','right','caster0','caster1')]
     if arm:
         if args.pickup:physical_hand=world.scene.add(SingleRigidPrim('/World/Arm/panda_hand',name='physical_hand'))
         for name in ['panda_link'+str(i) for i in range(1,8)]+['panda_hand','panda_leftfinger','panda_rightfinger']:
-            views.append(RigidContactView('/World/Arm/'+name,filter_paths_expr=['/World/Bench'],max_contact_count=128))
+            views.append(RigidContactView('/World/Arm/'+name,filter_paths_expr=bench_paths,max_contact_count=128))
     if args.pickup:
         link_paths=['/World/Arm/panda_link'+str(i) for i in range(1,8)]+['/World/Arm/panda_hand','/World/Arm/panda_leftfinger','/World/Arm/panda_rightfinger']
         mount_contacts=RigidContactView(link_paths,filter_paths_expr=[['/World/Mobile/chassis'] for _ in link_paths],max_contact_count=2048)
         self_contact=RigidContactView(link_paths,filter_paths_expr=[link_paths for _ in link_paths],max_contact_count=2048)
     if args.pickup:
-        views += [RigidContactView(f'/World/Mobile/stabilizer{i}',filter_paths_expr=['/World/Bench'],max_contact_count=128) for i in range(4)]
-    if payload:views.append(RigidContactView('/World/Payload',filter_paths_expr=['/World/Bench'],max_contact_count=128))
+        views += [RigidContactView(f'/World/Mobile/stabilizer{i}',filter_paths_expr=bench_paths,max_contact_count=128) for i in range(4)]
+    if payload:views.append(RigidContactView('/World/Payload',filter_paths_expr=bench_paths,max_contact_count=128))
     foot_views=[]
     if args.pickup:
         foot_views=[world.scene.add(SingleRigidPrim(f'/World/Mobile/stabilizer{i}',name=f'foot_view_{i}')) for i in range(4)]
@@ -191,18 +212,22 @@ try:
                 i=command['waypoint'];yield i,goals[i]
                 if i==len(goals)-1:break
                 mobile_agent.finish(dict(outcome='accepted',reached_waypoint=i,odometry=observe_mobile()))
-    for goal_index,goal in navigation_goals():
+    def navigate(goal_index,goal,*,force_docking=None,reverse=False,carrying=False):
+        global peak,payload_peak_offset
         yaw_integral=0.
         for step in range(9600):
             pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))
             dx,dy=goal[0]-pos[0],goal[1]-pos[1];dist=math.hypot(dx,dy)
             error=math.atan2(math.sin(math.atan2(dy,dx)-yaw),math.cos(math.atan2(dy,dx)-yaw))
-            docking=args.dock and goal_index==len(goals)-1
+            docking=(args.dock and goal_index==len(goals)-1) if force_docking is None else force_docking
             tolerance=.005 if docking else configuration['waypoint_tolerance_m']
             if dist<tolerance:
                 if not docking or abs(yaw)<math.radians(1.):break
                 error=math.atan2(math.sin(-yaw),math.cos(-yaw));v=0.
             else:v=min(.10 if arm else .30,max(.025 if arm else 0.,dist))*max(0.,math.cos(error))
+            if reverse:
+                error=math.atan2(math.sin(-yaw),math.cos(-yaw))
+                v=-min(.08,max(.02,dist))
             # Align before translating: wide turning arcs can strike the bench
             # with the larger mobile-manipulator footprint.
             if arm and abs(error)>.15:v=0.
@@ -214,6 +239,10 @@ try:
             if arm and abs(error)>math.radians(1.) and abs(w)<.06:w=math.copysign(.06,w)
             for d,speed in zip(drives,((v-w*half_track)/.1,(v+w*half_track)/.1)):d.GetTargetVelocityAttr().Set(float(speed*180/math.pi))
             backend.tick()
+            if carrying:
+                forces=grasp_view.get_contact_force_matrix(dt=1/240)[0,:2]
+                if not np.all(np.linalg.norm(forces,axis=1)>.005):raise RuntimeError('Physical grasp lost during station transit')
+                if pick_sample.get_world_pose()[0][2]<.35:raise RuntimeError('Specimen fell during station transit')
             if payload:
                 payload_pos,_=payload.get_world_pose()
                 payload_peak_offset=max(payload_peak_offset,float(np.linalg.norm(payload_pos[:2]-pos[:2])))
@@ -226,6 +255,7 @@ try:
                 raise RuntimeError('Obstacle contact exceeded configured threshold')
         reached.append(dist<tolerance and (not docking or abs(yaw)<math.radians(1.)))
         if not reached[-1]:raise RuntimeError('Waypoint timeout')
+    for goal_index,goal in navigation_goals():navigate(goal_index,goal)
     for d in drives:
         d.GetTargetVelocityAttr().Set(0.)
         if args.pickup:
@@ -327,12 +357,35 @@ try:
         if mobile_agent:mobile_agent.finish(dict(outcome='accepted',measured_lift_m=float(lifted[2]-original[2]),bilateral_contact=True))
         agent_stage='holding'
         if mobile_agent:mobile_agent.choose([dict(action='deposit',destination='target_tray')])
-        destination=np.array([2.35,1.2,.63])
+        if network:
+            report['station_handoffs'].append(dict(station=source_station['id'],event='contact_grasp',physics_step=backend.physics_steps,sample_position_m=lifted.tolist()))
+            # Retract over the mobile platform before releasing the stabilizers.
+            base_position=chassis.get_world_pose()[0]
+            transport_target=np.array([base_position[0],base_position[1],0.])+network['transport_tcp_offset_m']
+            move_tcp(transport_target)
+            for d in stabilizers:d.GetTargetPositionAttr().Set(0.)
+            for _ in range(480):backend.tick()
+            for d in drives:d.GetDampingAttr().Set(100.)
+            report['transport_start_sample_m']=pick_sample.get_world_pose()[0].tolist()
+            video.label='Physical station transfer | grasped specimen | wheel drives'
+            set_camera_view(eye=np.array([4.,-3.,4.]),target=np.array([1.8,2.,.4]),camera_prim_path='/World/Camera')
+            transfer_goals=network['transfer']['waypoints_m']
+            for index,goal in enumerate(transfer_goals):
+                navigate(index,goal,force_docking=index==len(transfer_goals)-1,reverse=index==0,carrying=True)
+            for d in drives:d.GetTargetVelocityAttr().Set(0.);d.GetDampingAttr().Set(200.)
+            for step in range(480):
+                for d in stabilizers:d.GetTargetPositionAttr().Set(-.03*min(1.,(step+1)/240))
+                backend.tick()
+            report['transport_end_sample_m']=pick_sample.get_world_pose()[0].tolist()
+            report['station_handoffs'].append(dict(station=destination_station['id'],event='docked_with_specimen',physics_step=backend.physics_steps,base_position_m=chassis.get_world_pose()[0].tolist()))
+            set_camera_view(eye=np.array(destination_station['bench_center_m'])+[1.,-2.,1.8],target=np.array(destination_station['sample_position_m']),camera_prim_path='/World/Camera')
+        destination=np.array(destination_station['sample_position_m'] if network else [2.35,1.2,.63])
         move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
         for _ in range(240):backend.tick()
         final=pick_sample.get_world_pose()[0];error=float(np.linalg.norm(final-destination));support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,2]))
         pickup_result=dict(initial_position_m=original.tolist(),measured_lift_m=float(lifted[2]-original[2]),bilateral_grasp_forces_N=np.linalg.norm(forces,axis=1).tolist(),destination_error_m=error,tray_support_force_N=support,control='Privileged Cartesian IK and physical finger contact; no sample pose changes or grasp constraint')
         if error>.01 or support<.04:raise RuntimeError('Mobile deposit verification failed')
+        if network:report['station_handoffs'].append(dict(station=destination_station['id'],event='verified_deposit',physics_step=backend.physics_steps,destination_error_m=error,support_force_N=support))
         agent_stage='delivered'
         if mobile_agent:mobile_agent.finish(dict(outcome='accepted',destination_error_m=error,tray_support_force_N=support))
     if args.scientific_process:
@@ -353,7 +406,7 @@ try:
     dock_result=None
     if args.dock:
         pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))
-        dock_result=dict(position_error_m=float(np.linalg.norm(pos[:2]-np.array(goals[-1]))),yaw_error_deg=abs(math.degrees(yaw)))
+        dock_result=dict(position_error_m=float(np.linalg.norm(pos[:2]-np.array(destination_station['dock_xy_m'] if network else goals[-1]))),yaw_error_deg=abs(math.degrees(yaw)))
         if dock_result['position_error_m']>.005 or dock_result['yaw_error_deg']>1.:raise RuntimeError('Settled docking tolerance exceeded')
     report.update(status='passed',pickup_transfer=pickup_result,mounted_arm=arm_result,docking=dock_result,payload_transported=bool(payload),payload_peak_horizontal_offset_m=payload_peak_offset if payload else None,waypoints_reached=reached,peak_obstacle_contact_N=peak,physics_steps=backend.physics_steps)
 except Exception as exc:
