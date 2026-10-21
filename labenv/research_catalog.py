@@ -31,8 +31,37 @@ def catalog(root=ROOT):
 def handler_for(console):
     class CatalogHandler(legacy_handler_for(console)):
         def do_GET(self):
+            if unquote(urlparse(self.path).path)=='/api/facilities':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply(facility_catalog())
             if unquote(urlparse(self.path).path)=='/api/catalog':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(catalog())
             return super().do_GET()
     return CatalogHandler
+
+
+def facility_catalog(root=ROOT):
+    """Unfinalized means no final report; it is not a claim a process is alive."""
+    runs=[]
+    configs=list((root/'reports').glob('*/station-network.json'))+list((root/'reports').glob('*/world-*/station-network.json'))
+    for config in configs:
+        base=config.parent
+        def read(name):
+            try:return json.loads((base/name).read_text())
+            except (OSError,json.JSONDecodeError):return None
+        network=read('station-network.json')
+        if not network:continue
+        interrupted=read('interruption.json')
+        report=read('qualification.json');live=read('scheduler-live.json');audit=read('handoff-audit.json')
+        frame=base/'live-frame.png'
+        runs.append(dict(id=str(base.relative_to(root)),name=(base.parent.name+'/'+base.name if base.name.startswith('world-') else base.name),status=report.get('status','unfinalized') if report else ('interrupted' if interrupted else 'unfinalized'),
+            frame_updated_s=frame.stat().st_mtime if frame.exists() else None,
+            scheduler=live,progress=read('progress.json'),audit=audit,
+            final_sample_station=report.get('final_sample_station') if report else None,
+            scheduler_success=report.get('facility_scheduler',{}).get('success') if report else None,
+            handoffs=report.get('station_handoffs',[]) if report else [],
+            route_planning=network.get('route_planning',[]),
+            replay_available=bool(report and (base/'execution.mp4').exists())))
+    runs.sort(key=lambda r:(root/r['id']/'station-network.json').stat().st_mtime)
+    return dict(runs=runs)

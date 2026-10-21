@@ -7,7 +7,7 @@ pose, wheel commands and obstacle-contact force for the independent evaluator.
 import json,math,sys,hashlib,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-parser=argparse.ArgumentParser();parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--facility-scheduler',action='store_true');parser.add_argument('--plan-transfers',action='store_true');parser.add_argument('--station-network',type=Path);parser.add_argument('--scientific-process',action='store_true');parser.add_argument('--agent-endpoint');parser.add_argument('--agent-model');parser.add_argument('--agent-revision');parser.add_argument('--agent-max-calls',type=int,default=16);parser.add_argument('--start-docked',action='store_true');parser.add_argument('--pickup',action='store_true');parser.add_argument('--payload',action='store_true');parser.add_argument('--dock',action='store_true');parser.add_argument('--arm',action='store_true');parser.add_argument('--config',type=Path,default=ROOT/'benchmarks/mobile-transport-v1.json');parser.add_argument('--output',type=Path,default=ROOT/'reports/mobile-base');args=parser.parse_args()
 if args.scientific_process and not args.pickup:parser.error('Scientific process requires physical pickup and transfer')
 if not 1<=args.agent_max_calls<=64:parser.error('Agent call cap must be 1..64')
 if args.agent_endpoint and not (args.pickup and args.agent_model and args.agent_revision):parser.error('Agent mode requires pickup, model and revision')
@@ -16,10 +16,18 @@ if args.agent_endpoint and not args.output.resolve().is_relative_to(ROOT):parser
 if args.start_docked and not args.pickup:parser.error('--start-docked is only a manipulation development reset')
 if args.pickup and not (args.arm and args.dock):parser.error('--pickup requires --arm --dock')
 if args.station_network and (not args.pickup or args.agent_endpoint or args.start_docked):parser.error('Station network currently requires a full-route reference pickup run, without an agent')
+if args.facility_scheduler and not (args.station_network and args.scientific_process):parser.error('Scheduler requires station network and scientific process')
+if args.plan_transfers and not args.station_network:parser.error('Transfer planning requires a station network')
 network=None
 if args.station_network:
     from labenv.physical_facility import validate_station_network
     network=validate_station_network(json.loads(args.station_network.read_text()))
+    if args.plan_transfers:
+        from labenv.facility_route_planner import plan_network
+        network=validate_station_network(plan_network(network))
+if args.facility_scheduler:
+    from labenv.physical_scheduler import scheduler_config
+    scheduler_configuration=scheduler_config(network)
 out=args.output;out.mkdir(parents=True,exist_ok=False)
 SOURCE_BYTES=Path(__file__).read_bytes()
 (out/'source.py').write_bytes(SOURCE_BYTES)
@@ -33,6 +41,10 @@ if network:
     if goals[-1]!=source_station['dock_xy_m']:raise ValueError('Initial route must end at source station')
     (out/'station-network.json').write_text(json.dumps(network,indent=2)+'\n')
     (out/'physical_facility.py').write_bytes((ROOT/'labenv/physical_facility.py').read_bytes())
+    (out/'facility_route_planner.py').write_bytes((ROOT/'labenv/facility_route_planner.py').read_bytes())
+    if args.facility_scheduler:
+        for name in ('facility.py','physical_scheduler.py'):(out/name).write_bytes((ROOT/'labenv'/name).read_bytes())
+        (out/'run_facility.py').write_bytes((ROOT/'scripts/run_facility.py').read_bytes())
 if args.start_docked:goals=[goals[-1]]
 if not goals or any(len(g)!=2 or any(not math.isfinite(v) for v in g) for g in goals):raise ValueError('Finite XY waypoints required')
 from isaacsim import SimulationApp
@@ -132,6 +144,9 @@ try:
         for index,station in enumerate(network['stations']):
             path='/World/Bench'+str(index);bench_paths.append(path)
             world.scene.add(FixedCuboid(path,name='bench_'+station['id'],position=np.array(station['bench_center_m']),scale=np.array(station['bench_size_m']),color=np.array([.7,.7,.65])))
+        for index,obstacle in enumerate(network.get('obstacles',[])):
+            path='/World/TransitObstacle'+str(index);bench_paths.append(path)
+            world.scene.add(FixedCuboid(path,name='transit_obstacle_'+str(index),position=np.array(obstacle['center_m']),scale=np.array(obstacle['size_m']),color=np.array([.65,.25,.15])))
         report['station_network']=network
         report['station_handoffs']=[]
     else:
@@ -221,7 +236,7 @@ try:
                 i=command['waypoint'];yield i,goals[i]
                 if i==len(goals)-1:break
                 mobile_agent.finish(dict(outcome='accepted',reached_waypoint=i,odometry=observe_mobile()))
-    def navigate(goal_index,goal,*,force_docking=None,reverse=False,carrying=False):
+    def navigate(goal_index,goal,*,force_docking=None,reverse=False,carrying=False,position_tolerance_m=.005,yaw_tolerance_deg=1.):
         global peak,payload_peak_offset
         yaw_integral=0.
         for step in range(9600):
@@ -229,9 +244,9 @@ try:
             dx,dy=goal[0]-pos[0],goal[1]-pos[1];dist=math.hypot(dx,dy)
             error=math.atan2(math.sin(math.atan2(dy,dx)-yaw),math.cos(math.atan2(dy,dx)-yaw))
             docking=(args.dock and goal_index==len(goals)-1) if force_docking is None else force_docking
-            tolerance=.005 if docking else configuration['waypoint_tolerance_m']
+            tolerance=position_tolerance_m if docking else configuration['waypoint_tolerance_m']
             if dist<tolerance:
-                if not docking or abs(yaw)<math.radians(1.):break
+                if not docking or abs(yaw)<math.radians(yaw_tolerance_deg):break
                 error=math.atan2(math.sin(-yaw),math.cos(-yaw));v=0.
             else:v=min(.10 if arm else .30,max(.025 if arm else 0.,dist))*max(0.,math.cos(error))
             if reverse:
@@ -245,7 +260,7 @@ try:
                 yaw_integral=max(-1.,min(1.,yaw_integral+error/240))
             else:yaw_integral=0.
             w=max(-turn_limit,min(turn_limit,2*error+.5*yaw_integral))
-            if arm and abs(error)>math.radians(1.) and abs(w)<.06:w=math.copysign(.06,w)
+            if arm and abs(error)>math.radians(yaw_tolerance_deg if docking else 1.) and abs(w)<.06:w=math.copysign(.06,w)
             for d,speed in zip(drives,((v-w*half_track)/.1,(v+w*half_track)/.1)):d.GetTargetVelocityAttr().Set(float(speed*180/math.pi))
             backend.tick()
             if carrying:
@@ -354,18 +369,6 @@ try:
             report['manipulation_trace'].append(dict(action='finger_target',position_m=value,physics_step=backend.physics_steps))
             arm.apply_action(ArticulationAction(joint_positions=np.array([value,value]),joint_indices=finger_indices))
             for _ in range(240):backend.tick()
-        agent_stage='docked'
-        if mobile_agent:mobile_agent.choose([dict(action='grasp',sample='specimen')])
-        original=pick_sample.get_world_pose()[0].copy()
-        fingers(.04);move_tcp(original+np.array([0,0,.18]));move_tcp(original+np.array([0,0,.021]));fingers(0.)
-        forces=grasp_view.get_contact_force_matrix(dt=1/240)[0,:2]
-        if not np.all(np.linalg.norm(forces,axis=1)>.01):raise RuntimeError('Mobile pickup lacks bilateral finger contact')
-        move_tcp(original+np.array([0,0,.121]))
-        lifted=pick_sample.get_world_pose()[0].copy()
-        if lifted[2]-original[2]<.07:raise RuntimeError('Specimen did not physically follow mobile gripper')
-        if mobile_agent:mobile_agent.finish(dict(outcome='accepted',measured_lift_m=float(lifted[2]-original[2]),bilateral_contact=True))
-        agent_stage='holding'
-        if mobile_agent:mobile_agent.choose([dict(action='deposit',destination='target_tray')])
         def transport_loaded(route,destination_station):
             # Retract over the mobile platform before releasing the stabilizers.
             base_position=chassis.get_world_pose()[0]
@@ -389,55 +392,146 @@ try:
             report.setdefault('physical_transfers',[]).append(dict(source=route['source'],destination=route['destination'],start_sample_m=transport_start,end_sample_m=report['transport_end_sample_m'],physics_step=backend.physics_steps))
             report['station_handoffs'].append(dict(station=destination_station['id'],event='docked_with_specimen',physics_step=backend.physics_steps,base_position_m=chassis.get_world_pose()[0].tolist()))
             set_camera_view(eye=np.array(destination_station['bench_center_m'])+[1.,-2.,1.8],target=np.array(destination_station['sample_position_m']),camera_prim_path='/World/Camera')
-        if network:
-            report['station_handoffs'].append(dict(station=source_station['id'],event='contact_grasp',physics_step=backend.physics_steps,sample_position_m=lifted.tolist()))
-            transport_loaded(network['transfer'],destination_station)
-        destination=np.array(destination_station['sample_position_m'] if network else [2.35,1.2,.63])
-        move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
-        for _ in range(240):backend.tick()
-        final=pick_sample.get_world_pose()[0];error=float(np.linalg.norm(final-destination));support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,2]))
-        pickup_result=dict(initial_position_m=original.tolist(),measured_lift_m=float(lifted[2]-original[2]),bilateral_grasp_forces_N=np.linalg.norm(forces,axis=1).tolist(),destination_error_m=error,tray_support_force_N=support,control='Privileged Cartesian IK and physical finger contact; no sample pose changes or grasp constraint')
-        if error>.01 or support<.04:raise RuntimeError('Mobile deposit verification failed')
-        if network:report['station_handoffs'].append(dict(station=destination_station['id'],event='verified_deposit',physics_step=backend.physics_steps,destination_error_m=error,support_force_N=support))
-        agent_stage='delivered'
-        if mobile_agent:mobile_agent.finish(dict(outcome='accepted',destination_error_m=error,tray_support_force_N=support))
-    if args.scientific_process:
-        from labenv.mobile_science import MobileScientificStation
-        def measure_delivered_specimen():
-            forces=[]
-            for _ in range(240):
-                backend.tick();forces.append(grasp_view.get_contact_force_matrix(dt=1/240)[0].copy())
-            average=np.mean(forces[-120:],axis=0)
-            return dict(mass_kg=float(np.linalg.norm(average[2])/9.81),settled=bool(np.linalg.norm(pick_sample.get_linear_velocity())<.001),robot_clear=bool(np.max(np.linalg.norm(average[:2],axis=1))<.001),provenance='simulated_sensor',sensor='target_pad_normal_contact',physics_step=backend.physics_steps)
-        scientific_station=MobileScientificStation(measure_delivered_specimen,mobile_agent.choose if mobile_agent else None,mobile_agent.finish if mobile_agent else None)
-        agent_stage='scientific_assay'
-        video.provenance_caption='Physical mobile handling and contact weighing | GPU linear elastic assay'
-        scientific_station.run()
-        report['scientific_process']=scientific_station.evaluate(.008)
-        if not report['scientific_process']['scientifically_valid']:raise RuntimeError('Integrated mobile scientific validity failed')
-        agent_stage='scientific_complete'
-    # Continue in the same world after the measurement. Every leg re-establishes
-    # a physical grasp; successful prior measurement cannot stand in for custody.
-    if network:
-        for route in network.get('subsequent_transfers',[]):
+        if args.facility_scheduler:
+            from labenv.physical_scheduler import scheduler_config,PhysicalSchedulerBackend,PhysicalProviders
+            from labenv.facility import Facility
+            from labenv.mobile_science import MobileScientificStation
+            from scripts.run_facility import run_reference
+            def physical_pick(station):
+                global pickup_result
+                original=pick_sample.get_world_pose()[0].copy()
+                fingers(.04);move_tcp(original+np.array([0,0,.18]));move_tcp(original+np.array([0,0,.021]));fingers(0.)
+                forces=np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,:2],axis=1)
+                if not np.all(forces>.01):raise RuntimeError('Scheduler pickup lacks bilateral contact')
+                move_tcp(original+np.array([0,0,.121]))
+                lift=float(pick_sample.get_world_pose()[0][2]-original[2])
+                if lift<.07:raise RuntimeError('Scheduler pickup failed measured lift')
+                report['station_handoffs'].append(dict(station=station,event='contact_grasp',physics_step=backend.physics_steps,measured_lift_m=lift,bilateral_contact_N=forces.tolist()))
+                if pickup_result is None:pickup_result=dict(initial_position_m=original.tolist(),measured_lift_m=lift,bilateral_grasp_forces_N=forces.tolist())
+            def physical_place(station):
+                destination=np.array(stations[station]['sample_position_m'])
+                move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
+                for _ in range(240):backend.tick()
+                error=float(np.linalg.norm(pick_sample.get_world_pose()[0]-destination))
+                support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,pad_indices[station]]))
+                if error>.01 or support<.04:raise RuntimeError('Scheduler deposit verification failed')
+                report['station_handoffs'].append(dict(station=station,event='verified_deposit',physics_step=backend.physics_steps,destination_error_m=error,support_force_N=support))
+            def physical_retained():
+                if not np.all(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,:2],axis=1)>.005):raise RuntimeError('Secured grasp lost')
+            def physical_secure():
+                base_position=chassis.get_world_pose()[0]
+                move_tcp(np.array([base_position[0],base_position[1],0.])+network['transport_tcp_offset_m'])
+            def physical_docking(station,refine):
+                if refine:
+                    video.label='Scheduler | Physical dock refinement: retract feet and correct pose'
+                    for d in stabilizers:d.GetTargetPositionAttr().Set(0.)
+                    for _ in range(480):backend.tick()
+                    for d in drives:d.GetDampingAttr().Set(100.)
+                    navigate(0,stations[station]['dock_xy_m'],force_docking=True,carrying=physical_backend.held,position_tolerance_m=.003,yaw_tolerance_deg=.35)
+                    for d in drives:d.GetTargetVelocityAttr().Set(0.);d.GetDampingAttr().Set(200.)
+                    for step in range(480):
+                        for d in stabilizers:d.GetTargetPositionAttr().Set(-.03*min(1.,(step+1)/240))
+                        backend.tick()
+                pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))
+                error=float(np.linalg.norm(pos[:2]-stations[station]['dock_xy_m']));angle=abs(math.degrees(yaw))
+                result=dict(accepted=error<=.005 and angle<=1.,position_error_m=error,yaw_error_deg=angle,physics_step=backend.physics_steps)
+                report.setdefault('docking_checks',[]).append(dict(station=station,refine=refine,**result))
+                return result
+            def physical_measure():
+                forces=[]
+                for _ in range(240):
+                    backend.tick();forces.append(grasp_view.get_contact_force_matrix(dt=1/240)[0].copy())
+                average=np.mean(forces[-120:],axis=0)
+                return dict(mass_kg=float(np.linalg.norm(average[2])/9.81),settled=bool(np.linalg.norm(pick_sample.get_linear_velocity())<.001),robot_clear=bool(np.max(np.linalg.norm(average[:2],axis=1))<.001),provenance='simulated_sensor',sensor='target_pad_normal_contact',physics_step=backend.physics_steps)
+            physical_backend=PhysicalSchedulerBackend(network,pick=physical_pick,place=physical_place,secure=physical_secure,retained=physical_retained,transport=lambda route:transport_loaded(route,stations[route['destination']]),docking=physical_docking)
+            scientific_station=MobileScientificStation(physical_measure)
+            video.provenance_caption='Live facility scheduler | Physical handling and contact weighing | GPU axial assay'
+            facility=Facility(scheduler_configuration,backend=physical_backend,providers=PhysicalProviders(physical_backend,scientific_station,network['transfer']['destination']))
+            (out/'scheduler-config.json').write_text(json.dumps(facility.c,indent=2)+'\n')
+            original_step=facility.step
+            def dispatch(action):
+                def persist(phase,feedback=None):
+                    state=dict(phase=phase,action=action,physics_step=backend.physics_steps,observation=facility.observe(),feedback=feedback,controller='deterministic reference scheduler')
+                    temporary=out/'scheduler-live.tmp';temporary.write_text(json.dumps(state,indent=2)+'\n');temporary.replace(out/'scheduler-live.json')
+                persist('executing')
+                result=original_step(action)
+                persist('completed' if result[1]['accepted'] else 'rejected',result[1])
+                return result
+            facility.step=dispatch
+            try:
+                run_reference(facility)
+                command=dict(action='accept_result');feedback=scientific_station.execute(command);scientific_station.events.append(dict(command=command,feedback=feedback))
+                report['scientific_process']=scientific_station.evaluate(.008)
+                if not report['scientific_process']['scientifically_valid']:raise RuntimeError('Scheduler science invalid')
+                destination_station=stations[physical_backend.sample_station]
+                report['final_sample_station']=physical_backend.sample_station
+            finally:
+                report['facility_scheduler']=facility.report()
+                report['physical_dispatch']=physical_backend.events
+                (out/'scheduler-report.json').write_text(json.dumps(facility.report(),indent=2)+'\n')
+    if not args.facility_scheduler:
+        if args.pickup:
+            agent_stage='docked'
+            if mobile_agent:mobile_agent.choose([dict(action='grasp',sample='specimen')])
             original=pick_sample.get_world_pose()[0].copy()
             fingers(.04);move_tcp(original+np.array([0,0,.18]));move_tcp(original+np.array([0,0,.021]));fingers(0.)
-            forces=np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,:2],axis=1)
-            if not np.all(forces>.01):raise RuntimeError('Sequential pickup lacks bilateral contact')
+            forces=grasp_view.get_contact_force_matrix(dt=1/240)[0,:2]
+            if not np.all(np.linalg.norm(forces,axis=1)>.01):raise RuntimeError('Mobile pickup lacks bilateral finger contact')
             move_tcp(original+np.array([0,0,.121]))
-            lift=float(pick_sample.get_world_pose()[0][2]-original[2])
-            if lift<.07:raise RuntimeError('Sequential pickup failed measured lift')
-            report['station_handoffs'].append(dict(station=route['source'],event='contact_grasp',physics_step=backend.physics_steps,measured_lift_m=lift,bilateral_contact_N=forces.tolist()))
-            destination_station=stations[route['destination']]
-            transport_loaded(route,destination_station)
-            destination=np.array(destination_station['sample_position_m'])
+            lifted=pick_sample.get_world_pose()[0].copy()
+            if lifted[2]-original[2]<.07:raise RuntimeError('Specimen did not physically follow mobile gripper')
+            if mobile_agent:mobile_agent.finish(dict(outcome='accepted',measured_lift_m=float(lifted[2]-original[2]),bilateral_contact=True))
+            agent_stage='holding'
+            if mobile_agent:mobile_agent.choose([dict(action='deposit',destination='target_tray')])
+            if network:
+                report['station_handoffs'].append(dict(station=source_station['id'],event='contact_grasp',physics_step=backend.physics_steps,sample_position_m=lifted.tolist()))
+                transport_loaded(network['transfer'],destination_station)
+            destination=np.array(destination_station['sample_position_m'] if network else [2.35,1.2,.63])
             move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
             for _ in range(240):backend.tick()
-            error=float(np.linalg.norm(pick_sample.get_world_pose()[0]-destination))
-            support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,pad_indices[route['destination']]]))
-            if error>.01 or support<.04:raise RuntimeError('Sequential deposit verification failed')
-            report['station_handoffs'].append(dict(station=route['destination'],event='verified_deposit',physics_step=backend.physics_steps,destination_error_m=error,support_force_N=support))
-        report['final_sample_station']=destination_station['id']
+            final=pick_sample.get_world_pose()[0];error=float(np.linalg.norm(final-destination));support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,2]))
+            pickup_result=dict(initial_position_m=original.tolist(),measured_lift_m=float(lifted[2]-original[2]),bilateral_grasp_forces_N=np.linalg.norm(forces,axis=1).tolist(),destination_error_m=error,tray_support_force_N=support,control='Privileged Cartesian IK and physical finger contact; no sample pose changes or grasp constraint')
+            if error>.01 or support<.04:raise RuntimeError('Mobile deposit verification failed')
+            if network:report['station_handoffs'].append(dict(station=destination_station['id'],event='verified_deposit',physics_step=backend.physics_steps,destination_error_m=error,support_force_N=support))
+            agent_stage='delivered'
+            if mobile_agent:mobile_agent.finish(dict(outcome='accepted',destination_error_m=error,tray_support_force_N=support))
+        if args.scientific_process:
+            from labenv.mobile_science import MobileScientificStation
+            def measure_delivered_specimen():
+                forces=[]
+                for _ in range(240):
+                    backend.tick();forces.append(grasp_view.get_contact_force_matrix(dt=1/240)[0].copy())
+                average=np.mean(forces[-120:],axis=0)
+                return dict(mass_kg=float(np.linalg.norm(average[2])/9.81),settled=bool(np.linalg.norm(pick_sample.get_linear_velocity())<.001),robot_clear=bool(np.max(np.linalg.norm(average[:2],axis=1))<.001),provenance='simulated_sensor',sensor='target_pad_normal_contact',physics_step=backend.physics_steps)
+            scientific_station=MobileScientificStation(measure_delivered_specimen,mobile_agent.choose if mobile_agent else None,mobile_agent.finish if mobile_agent else None)
+            agent_stage='scientific_assay'
+            video.provenance_caption='Physical mobile handling and contact weighing | GPU linear elastic assay'
+            scientific_station.run()
+            report['scientific_process']=scientific_station.evaluate(.008)
+            if not report['scientific_process']['scientifically_valid']:raise RuntimeError('Integrated mobile scientific validity failed')
+            agent_stage='scientific_complete'
+        # Continue in the same world after the measurement. Every leg re-establishes
+        # a physical grasp; successful prior measurement cannot stand in for custody.
+        if network:
+            for route in network.get('subsequent_transfers',[]):
+                original=pick_sample.get_world_pose()[0].copy()
+                fingers(.04);move_tcp(original+np.array([0,0,.18]));move_tcp(original+np.array([0,0,.021]));fingers(0.)
+                forces=np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,:2],axis=1)
+                if not np.all(forces>.01):raise RuntimeError('Sequential pickup lacks bilateral contact')
+                move_tcp(original+np.array([0,0,.121]))
+                lift=float(pick_sample.get_world_pose()[0][2]-original[2])
+                if lift<.07:raise RuntimeError('Sequential pickup failed measured lift')
+                report['station_handoffs'].append(dict(station=route['source'],event='contact_grasp',physics_step=backend.physics_steps,measured_lift_m=lift,bilateral_contact_N=forces.tolist()))
+                destination_station=stations[route['destination']]
+                transport_loaded(route,destination_station)
+                destination=np.array(destination_station['sample_position_m'])
+                move_tcp(destination+np.array([0,0,.14]));move_tcp(destination+np.array([0,0,.021]));fingers(.04);move_tcp(destination+np.array([0,0,.18]))
+                for _ in range(240):backend.tick()
+                error=float(np.linalg.norm(pick_sample.get_world_pose()[0]-destination))
+                support=float(np.linalg.norm(grasp_view.get_contact_force_matrix(dt=1/240)[0,pad_indices[route['destination']]]))
+                if error>.01 or support<.04:raise RuntimeError('Sequential deposit verification failed')
+                report['station_handoffs'].append(dict(station=route['destination'],event='verified_deposit',physics_step=backend.physics_steps,destination_error_m=error,support_force_N=support))
+            report['final_sample_station']=destination_station['id']
     dock_result=None
     if args.dock:
         pos,q=chassis.get_world_pose();yaw=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))

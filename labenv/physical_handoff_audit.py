@@ -18,6 +18,10 @@ def audit_handoffs(report):
         routes=[network['transfer']]+network.get('subsequent_transfers',[])
         events=report['station_handoffs']
         check(report.get('status')=='passed','Runner did not pass')
+        if 'facility_scheduler' in report:
+            scheduler=report['facility_scheduler']
+            check(scheduler.get('success') is True and scheduler.get('backend_error') is None,'Scheduler did not complete cleanly')
+            check(scheduler.get('evidence_mode')=='live_isaac_physical_dispatch','Unexpected scheduler execution mode')
         check(len(events)==3*len(routes),'Unexpected handoff event count')
         previous=-1
         for index,route in enumerate(routes):

@@ -68,6 +68,8 @@ def validate_facility(c):
     for k in ('dock_position_tolerance_m', 'dock_yaw_tolerance_deg'):
         if not number(robot[k], True):
             raise ValueError('invalid docking tolerance')
+    if robot.get('transport_storage', 'transport_tray') not in ('transport_tray', 'secured_grasp'):
+        raise ValueError('unsupported transport storage')
     if type(robot.get('transport_requires_stow', False)) is not bool:
         raise ValueError('transport_requires_stow must be boolean')
     if not vector(layout['room_size_m'], 2) or min(layout['room_size_m']) <= 0:
@@ -145,7 +147,7 @@ def validate_facility(c):
                 raise ValueError('invalid process duration')
             if not any(step['capability'] in catalog[s['device']]['capabilities'] for s in stations.values()):
                 raise ValueError('missing device capability')
-            if step['provider'] not in ('process_event', 'bear_mass', 'bear_compression', 'cell_free_controls'):
+            if step['provider'] not in ('process_event', 'bear_mass', 'bear_compression', 'cell_free_controls', 'physical_contact_mass', 'physical_elastic_assay'):
                 raise ValueError('unsupported scientific provider')
             if 'inspection_tolerance_mm' in step and not number(step['inspection_tolerance_mm'], True):
                 raise ValueError('invalid inspection tolerance')
@@ -281,6 +283,8 @@ class Facility:
 
     def __init__(self, config, backend=None, providers=None):
         validate_facility(config)
+        if any(s.get('provider') in ('physical_contact_mass', 'physical_elastic_assay') for s in config['workflow']['steps']) and not getattr(providers, 'capture_on_complete', False):
+            raise ValueError('Physical providers require completion-time acquisition')
         self.c = deepcopy(config)
         self.backend = backend or ContractMobileBackend()
         self.providers = providers or PublishedProviders()
@@ -342,6 +346,12 @@ class Facility:
         self.time += seconds
         for job in self.jobs.values():
             if job['state'] == 'running' and job['end_s'] <= self.time:
+                # Live providers acquire while the sample is still locked in its job.
+                # A failed acquisition must never mark the process complete.
+                if getattr(self.providers, 'capture_on_complete', False):
+                    spec = next(s for s in self.c['samples'] if s['id'] == job['sample'])
+                    job_id = next(k for k, v in self.jobs.items() if v is job)
+                    job['result'] = self.store.capture(self.providers.result(self.steps[job['step']]['provider'], spec, job_id))
                 job['state'] = 'complete'
                 sample, step = self.samples[job['sample']], self.steps[job['step']]
                 sample['completed'].append(job['step'])
@@ -414,7 +424,7 @@ class Facility:
         sample = self.samples.get(sid)
         if kind == 'navigate':
             self._require(self.held is None or not self.c['robot'].get('transport_requires_stow', False),
-                          'secure load in transport tray before navigating')
+                          'secure load before navigating')
             distance, path = self._path(stations[station]['dock_node'])
             self.docked = None
             response = self.backend.navigate(path)
@@ -456,13 +466,13 @@ class Facility:
             sample.update(station=None, slot=None)
             self._advance(4.)
         elif kind == 'stow':
-            self._require(self.held is not None and self.stowed is None and self.docked is not None, 'no load or transport tray occupied')
-            self._require(self.backend.transfer(self.held, 'transport_tray', 'stow')['accepted'], 'tray retention unverified')
+            self._require(self.held is not None and self.stowed is None and self.docked is not None, 'no load or transport storage occupied')
+            self._require(self.backend.transfer(self.held, self.c['robot'].get('transport_storage', 'transport_tray'), 'stow')['accepted'], 'transport retention unverified')
             self.stowed, self.held = self.held, None
             self._advance(3.)
         elif kind == 'unstow':
             self._require(self.stowed is not None and self.held is None and self.docked is not None, 'dock before retrieving secured load')
-            self._require(self.backend.transfer(self.stowed, 'transport_tray', 'unstow')['accepted'], 'retrieval failed')
+            self._require(self.backend.transfer(self.stowed, self.c['robot'].get('transport_storage', 'transport_tray'), 'unstow')['accepted'], 'retrieval failed')
             self.held, self.stowed = self.stowed, None
             self._advance(3.)
         elif kind == 'access':

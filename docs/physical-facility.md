@@ -101,3 +101,88 @@ robustness estimate. Software regression: 166 tests passed.
 
 The local viewer at `http://127.0.0.1:8785/` links directly to the raw execution
 replay and handoff audit. No presentation video was produced.
+
+## Live scheduler dispatch (development)
+
+`--facility-scheduler` connects `Facility` and its generic reference scheduler to
+actual physical pick, secure, navigate, dock, retrieve and place callbacks. It is
+not a conversion of a completed physics trace into scheduler actions. The bounded
+configuration is generated from the physical network, and the scheduler's graph
+route must exactly match the route executed by the mobile controller. Unsupported
+routes and unbound specimens fail closed.
+
+Transport storage is explicitly `secured_grasp`; this does not assert a tray
+handoff. Live providers acquire at job completion while handling is locked.
+Reading a completed job retrieves that captured observation, even if the sample
+has subsequently moved. Physical acquisition failure leaves the step incomplete.
+The scheduler's abstract process clock is not the physics clock. Identification
+uses the known simulator sample ID, not barcode perception. Initial navigation to
+preparation remains the qualified initialization route, before scheduler dispatch.
+
+```bash
+flock -n reports/.lab-gpu-owner.lock env OMNI_KIT_ACCEPT_EULA=yes \
+  vendor/IsaacLab/.venv/bin/python scripts/qualify_mobile_base.py \
+  --arm --dock --pickup --scientific-process --facility-scheduler \
+  --config benchmarks/mobile-manipulation-v1.json \
+  --station-network configs/facilities/materials.physical-network-archive.json \
+  --output reports/physical-scheduler-UNIQUE
+```
+
+`Facility.report().mobile_physics_validated` remains false by design: logical
+completion alone cannot certify physics. Inspect the enclosing physical
+`qualification.json` and `handoff-audit.json` alongside `scheduler-report.json`.
+A scheduler success with a failed physics qualification is not accepted.
+
+## Obstructed-aisle planning (development)
+
+`--plan-transfers` uses declared obstacle geometry to plan each transit section
+with a conservative 0.65 m inflated footprint. Straight undocking and final dock
+approach remain authored, separately qualified corridors. The planner cannot
+certify those corridors or replace runtime contact monitoring. It does not use
+camera perception and is not online recovery from a newly observed obstacle.
+
+Use `materials.physical-network-detour.json` with the scheduler command and
+`--plan-transfers`. The extra workbench obstructs the nominal transfer aisle.
+The resolved configuration records both nominal and planned routes. CPU tests
+check clear segments, blocked endpoints, no-route termination and scheduler route
+binding; physical qualification is a separate requirement.
+
+## Concurrent complete laboratories (development)
+
+The two-world coordinator runs complete scheduler workflows in **separate Isaac
+processes**, sharing the GPU under one ownership lease. This is not native Arena
+world batching and does not assert GPU PhysX. Each process owns its physics scene,
+sample, jobs and evidence directory; rendering and the bounded Warp assay use the
+GPU. The preflight reserves 4 GiB per lab plus 1 GiB headroom, based on measured
+single-process residency of approximately 2.3 GiB on this host. Runtime memory is
+monitored and the coordinator stops only its own child process groups if the
+reserve is exhausted or the run times out. It cannot certify other GPUs' capacity.
+
+```bash
+python3 scripts/qualify_parallel_facilities.py \
+  --suite configs/facilities/parallel-validation.json \
+  --output reports/parallel-facilities-UNIQUE
+```
+
+This command waits for the existing GPU owner. The suite contains the nominal
+three-station lab and the obstructed-aisle variant. Acceptance requires two
+successful physical runs, two successful scheduler runs, independent handoff
+checks, matching executed-source hashes and overlapping process lifetimes.
+Reported throughput includes startup, rendering, physical execution and shutdown;
+there is no assumed speedup. Frame-update timestamps and VRAM samples are retained.
+The observer can display both actual laboratory cameras together. No rendered
+paper figure or presentation video is created.
+
+
+The nominal scheduler qualification `physical-scheduler-002` passed, including
+an actual failed-dock recovery (1.012° → 0.320°). Its final dock error is 2.61 mm
+and archive deposit error 2.80 mm. The earlier failed trial remains in
+`physical-scheduler-001`. Detour qualification `physical-scheduler-detour-002`
+also passed, with zero detected obstacle contact and 2.53 mm archive deposit
+error. Both independent handoff audits pass. This does not establish robustness
+across arbitrary layouts or sensor noise.
+
+Each parallel suite entry names its standalone `qualification` artifact. The
+coordinator requires the resolved layout and handoff audit to match before
+launching. Inputs are snapshotted, control-source hashes are checked before and
+after execution, and child processes inherit the GPU lease descriptor.

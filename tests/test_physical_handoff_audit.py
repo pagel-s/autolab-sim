@@ -35,3 +35,7 @@ class HandoffAuditTests(unittest.TestCase):
     def test_rejects_claimed_scientific_success_with_bad_error(self):
         self.report['scientific_process']['relative_mass_error']=.5
         self.assertEqual(audit_handoffs(self.report)['status'],'failed')
+
+    def test_physics_success_cannot_mask_failed_scheduler(self):
+        self.report['facility_scheduler']=dict(success=False,backend_error=None,evidence_mode='live_isaac_physical_dispatch')
+        self.assertEqual(audit_handoffs(self.report)['status'],'failed')

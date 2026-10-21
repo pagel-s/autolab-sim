@@ -20,3 +20,32 @@ class CatalogCompatibilityTests(unittest.TestCase):
    self.assertEqual(len({r['id'] for r in runs}),2)
    self.assertTrue(all(r['mode']=='live_isaac_reference_policy' for r in runs))
 if __name__=='__main__':unittest.main()
+
+class FacilityCatalogTests(unittest.TestCase):
+ def test_unfinalized_is_not_claimed_alive_or_replayable(self):
+  from labenv.research_catalog import facility_catalog
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);p=root/'reports/physical';p.mkdir(parents=True)
+   (p/'station-network.json').write_text(json.dumps(dict(id='test')))
+   (p/'scheduler-live.json').write_text('{')
+   (p/'execution.mp4').write_bytes(b'partial')
+   row=facility_catalog(root)['runs'][0]
+   self.assertEqual(row['status'],'unfinalized');self.assertFalse(row['replay_available']);self.assertIsNone(row['scheduler'])
+ def test_final_failure_is_preserved(self):
+  from labenv.research_catalog import facility_catalog
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);p=root/'reports/physical';p.mkdir(parents=True)
+   (p/'station-network.json').write_text(json.dumps(dict(id='test')))
+   (p/'qualification.json').write_text(json.dumps(dict(status='failed',facility_scheduler=dict(success=True))))
+   row=facility_catalog(root)['runs'][0]
+   self.assertEqual(row['status'],'failed');self.assertTrue(row['scheduler_success'])
+ def test_parallel_worlds_keep_separate_paths(self):
+  from labenv.research_catalog import facility_catalog
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp)
+   for i in range(2):
+    p=root/'reports/parallel-facilities-test'/f'world-{i}';p.mkdir(parents=True)
+    (p/'station-network.json').write_text(json.dumps(dict(id=str(i))))
+   rows=facility_catalog(root)['runs']
+   self.assertEqual(len(rows),2);self.assertEqual(len({r['id'] for r in rows}),2)
+   self.assertTrue(all('parallel-facilities-test/world-' in r['name'] for r in rows))

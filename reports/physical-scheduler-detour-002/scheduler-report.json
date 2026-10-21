@@ -1,0 +1,358 @@
+{
+  "success": true,
+  "evidence_mode": "live_isaac_physical_dispatch",
+  "mobile_physics_validated": false,
+  "elapsed_s": 111.85756239215677,
+  "scientific_score": null,
+  "success_scope": "workflow completion only",
+  "backend_error": null,
+  "actions": 26,
+  "trace": [
+    {
+      "action": {
+        "action": "navigate",
+        "station": "preparation"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "preparation"
+        ]
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "preparation",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0.004297449164868248,
+        "yaw_error_deg": 0.99777565601191,
+        "physics_step": 10395
+      },
+      "elapsed_s": 2.0
+    },
+    {
+      "action": {
+        "action": "inspect",
+        "sample": "specimen"
+      },
+      "response": {
+        "accepted": true,
+        "observed_id": "specimen"
+      },
+      "elapsed_s": 2.0
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "preparation"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "preparation"
+        ]
+      },
+      "elapsed_s": 2.0
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "preparation",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0.004297449164868248,
+        "yaw_error_deg": 0.99777565601191,
+        "physics_step": 10395
+      },
+      "elapsed_s": 4.0
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "specimen"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 8.0
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 11.0
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "measurement"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 4.5857562392156765,
+        "path": [
+          "preparation",
+          "route-0-0",
+          "route-0-1",
+          "route-0-2",
+          "route-0-3",
+          "route-0-4",
+          "route-0-5",
+          "measurement"
+        ]
+      },
+      "elapsed_s": 56.857562392156765
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "measurement",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0.004897166134195604,
+        "yaw_error_deg": 0.8834995667526537,
+        "physics_step": 40450
+      },
+      "elapsed_s": 58.857562392156765
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 61.857562392156765
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "measurement",
+        "slot": "pad"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 65.85756239215677
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen",
+        "step": "weigh",
+        "station": "measurement"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-0"
+      },
+      "elapsed_s": 65.85756239215677
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 1.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 66.85756239215677
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-0"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "sample_id": "specimen",
+          "job_id": "job-0",
+          "outcome": "accepted",
+          "measurement": {
+            "mass_kg": 0.007999997586011887,
+            "settled": true,
+            "robot_clear": true,
+            "provenance": "simulated_sensor",
+            "sensor": "target_pad_normal_contact",
+            "physics_step": 52690
+          }
+        }
+      },
+      "elapsed_s": 66.85756239215677
+    },
+    {
+      "action": {
+        "action": "start",
+        "sample": "specimen",
+        "step": "elastic",
+        "station": "measurement"
+      },
+      "response": {
+        "accepted": true,
+        "job": "job-1"
+      },
+      "elapsed_s": 66.85756239215677
+    },
+    {
+      "action": {
+        "action": "wait",
+        "seconds": 1.0
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 67.85756239215677
+    },
+    {
+      "action": {
+        "action": "read",
+        "job": "job-1"
+      },
+      "response": {
+        "accepted": true,
+        "result": {
+          "sample_id": "specimen",
+          "job_id": "job-1",
+          "outcome": "accepted",
+          "assay": {
+            "displacement_m": -1.9047619047619043e-07,
+            "elastic_strain_energy_J": 9.523809523809538e-07,
+            "max_axial_strain": 4.761904761904761e-06,
+            "within_declared_small_strain_domain": true,
+            "elements": 64,
+            "device": "cuda:0",
+            "provider": "warp_linear_axial_fem_v1",
+            "validity": "Quasistatic axial elastic model only; no failure or dissipated-energy prediction",
+            "force_N": -10.0
+          }
+        }
+      },
+      "elapsed_s": 67.85756239215677
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "measurement"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 0.0,
+        "path": [
+          "measurement"
+        ]
+      },
+      "elapsed_s": 67.85756239215677
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "measurement",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0.004859366838834526,
+        "yaw_error_deg": 0.883500740551883,
+        "physics_step": 52690
+      },
+      "elapsed_s": 69.85756239215677
+    },
+    {
+      "action": {
+        "action": "pick",
+        "sample": "specimen"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 73.85756239215677
+    },
+    {
+      "action": {
+        "action": "stow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 76.85756239215677
+    },
+    {
+      "action": {
+        "action": "navigate",
+        "station": "archive"
+      },
+      "response": {
+        "accepted": true,
+        "distance_m": 2.6,
+        "path": [
+          "measurement",
+          "route-1-0",
+          "route-1-1",
+          "route-1-2",
+          "archive"
+        ]
+      },
+      "elapsed_s": 102.85756239215677
+    },
+    {
+      "action": {
+        "action": "dock",
+        "station": "archive",
+        "refine": false
+      },
+      "response": {
+        "accepted": true,
+        "position_error_m": 0.004936781351220255,
+        "yaw_error_deg": 0.23807530860763002,
+        "physics_step": 78136
+      },
+      "elapsed_s": 104.85756239215677
+    },
+    {
+      "action": {
+        "action": "unstow"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 107.85756239215677
+    },
+    {
+      "action": {
+        "action": "place",
+        "station": "archive",
+        "slot": "pad"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 111.85756239215677
+    },
+    {
+      "action": {
+        "action": "archive",
+        "sample": "specimen",
+        "step": "archive"
+      },
+      "response": {
+        "accepted": true
+      },
+      "elapsed_s": 111.85756239215677
+    }
+  ]
+}

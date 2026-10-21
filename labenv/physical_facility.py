@@ -18,6 +18,9 @@ def validate_station_network(config):
         vector(s['dock_xy_m'],2)
         if min(s['bench_size_m'])<=0:raise ValueError('Positive bench dimensions required')
     by_id={s['id']:s for s in stations}
+    for obstacle in c.get('obstacles',[]):
+        vector(obstacle['center_m'],3);vector(obstacle['size_m'],3)
+        if min(obstacle['size_m'])<=0:raise ValueError('Positive obstacle dimensions required')
     routes=[c['transfer']]+c.get('subsequent_transfers',[])
     previous=None
     for route in routes:

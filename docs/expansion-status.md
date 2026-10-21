@@ -28,9 +28,10 @@ specimen transport, docking, verified deposit and scientific measurement.
 - 157 software tests pass. Aggregate evidence is
   `reports/physical-facility-development-001/qualification.json`.
 
-This extends physical execution beyond the original single station, but does not
-yet connect the larger room scheduler to these primitives. It is a reference
-controller with exact odometry/IK, not perception-based autonomy.
+The generic facility scheduler is now connected to the bounded physical
+three-station workflow. Larger declared room layouts still need their own
+physical routes and qualification. Control uses exact odometry/IK, not
+perception-based autonomy.
 
 Current development increment: a continuous preparation → measurement → archive
 route, with physical re-grasp after measurement, separate contact pads and
@@ -42,8 +43,9 @@ across more layouts remains unproven.
 The software regression passes 166 tests; evidence is in
 `reports/physical-facility-archive-software-001/`.
 
-Next development acceptance: scheduler-dispatched physical transfer jobs and
-sample-state updates; blocked-route planning and recovery. Then replicate complete workflows into independent parallel worlds.
+Current development acceptance: scheduler dispatch and physical dock recovery
+passed; declared-obstacle detour passed. Two complete process-isolated labs are
+under concurrent qualification. Online obstacle perception/replanning remains open.
 Demo development acceptance, in order:
 1. Dispatch the physical primitives from the existing facility scheduler, with
    live custody updates and explicit secured-grasp transport (not fictional tray
@@ -57,6 +59,41 @@ Demo development acceptance, in order:
 
 No additional agent comparison is queued by default. Commands and limits:
 [physical facility guide](physical-facility.md).
+
+## Scheduler and recovery development — current validation
+
+Implemented live `Facility` dispatch into physical pick, secured-grasp transport,
+dock and deposit callbacks. Live instrument observations are captured at job
+completion before handling unlocks. Configurations naming physical providers
+cannot silently use the replay provider. A read-only physical-facility observer
+shows camera frames, requested actions, committed sample custody and jobs at
+`http://127.0.0.1:8785/?view=facility`.
+
+- `physical-scheduler-001`: failed at archive dock tolerance. The scheduler
+  correctly withheld release. Its original refine callback only rechecked pose;
+  this has been replaced with physical feet retraction, wheel correction and
+  redeployment, targeting 3 mm / 0.35 degrees before the unchanged 5 mm / 1 degree
+  acceptance check. Failed evidence is retained.
+- `physical-scheduler-detour-001`: explicitly interrupted to repair that issue;
+  partial frames are not qualification evidence.
+- `physical-scheduler-002`: passed physical, scheduler and handoff audit. Archive
+  yaw initially failed at 1.012 degrees; actual wheel correction reduced it to
+  0.320 degrees. Final dock error 2.61 mm; archive deposit error 2.80 mm.
+- `physical-scheduler-detour-002`: passed the complete obstructed-aisle workflow
+  and handoff audit, with zero detected obstacle contact. Archive deposit error
+  2.53 mm; final dock error 4.90 mm. These remain single-run qualifications.
+- Declared-obstacle transit planning is implemented with a conservative 0.65 m
+  footprint inflation and route-to-scheduler binding. It is not perception or
+  online recovery from an unexpected obstacle. Detour physics is qualified for
+  this declared layout.
+
+The broad stretch objective is **not complete**. Two complete laboratories are
+under concurrent qualification in `reports/parallel-facilities-001/`; this uses
+separate Isaac processes, not native GPU world batching. Consequential diagnostic
+reweighing within this mobile workflow, useful evaluated
+Cosmos diagnosis, and fresh independent biology repeats remain open. Existing
+bounded Warp/Arena/Cosmos component evidence must not be relabeled as full-lab
+integration of these capabilities.
 
 ## Current milestone: local integrated platform qualified
 

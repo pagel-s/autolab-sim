@@ -1,0 +1,139 @@
+{
+  "phase": "executing",
+  "action": {
+    "action": "pick",
+    "sample": "specimen"
+  },
+  "physics_step": 10395,
+  "observation": {
+    "evidence_mode": "live_isaac_physical_dispatch",
+    "workflow": {
+      "id": "physical-contact-and-elastic",
+      "steps": [
+        {
+          "id": "identify",
+          "kind": "identify",
+          "requires": []
+        },
+        {
+          "id": "weigh",
+          "kind": "process",
+          "requires": [
+            "identify"
+          ],
+          "capability": "weigh",
+          "duration_s": 1.0,
+          "provider": "physical_contact_mass"
+        },
+        {
+          "id": "elastic",
+          "kind": "process",
+          "requires": [
+            "weigh"
+          ],
+          "capability": "elastic",
+          "duration_s": 1.0,
+          "provider": "physical_elastic_assay"
+        },
+        {
+          "id": "archive",
+          "kind": "archive",
+          "requires": [
+            "elastic"
+          ],
+          "destination_role": "archive"
+        }
+      ]
+    },
+    "elapsed_s": 4.0,
+    "robot": {
+      "node": "preparation",
+      "docked": "preparation",
+      "holding": null,
+      "secured_load": null
+    },
+    "retained_carriers": {},
+    "resources": {},
+    "stations": {
+      "preparation": {
+        "role": "preparation",
+        "capabilities": [],
+        "accepts": [
+          "specimen"
+        ],
+        "slots": [
+          "pad"
+        ],
+        "occupancy": {
+          "pad": "specimen"
+        },
+        "busy": false,
+        "access": "open",
+        "guarded": false,
+        "retained_carrier_slots": [],
+        "unavailable": false,
+        "downtime_s": []
+      },
+      "measurement": {
+        "role": "preparation",
+        "capabilities": [
+          "weigh",
+          "elastic"
+        ],
+        "accepts": [
+          "specimen"
+        ],
+        "slots": [
+          "pad"
+        ],
+        "occupancy": {},
+        "busy": false,
+        "access": "open",
+        "guarded": false,
+        "retained_carrier_slots": [],
+        "unavailable": false,
+        "downtime_s": []
+      },
+      "archive": {
+        "role": "archive",
+        "capabilities": [],
+        "accepts": [
+          "specimen"
+        ],
+        "slots": [
+          "pad"
+        ],
+        "occupancy": {},
+        "busy": false,
+        "access": "open",
+        "guarded": false,
+        "retained_carrier_slots": [],
+        "unavailable": false,
+        "downtime_s": []
+      }
+    },
+    "samples": {
+      "specimen": {
+        "station": "preparation",
+        "slot": "pad",
+        "carrier": "specimen",
+        "carrier_id": "specimen-carrier",
+        "completed": [
+          "identify"
+        ],
+        "identified": true,
+        "handling_lock": null,
+        "state": {},
+        "inspection": null,
+        "release_retries": 0
+      }
+    },
+    "jobs": {},
+    "actions_remaining": 95,
+    "success": false,
+    "terminated": false,
+    "truncated": false
+  },
+  "feedback": null,
+  "controller": "deterministic reference scheduler"
+}

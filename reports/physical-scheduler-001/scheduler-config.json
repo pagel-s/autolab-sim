@@ -1,0 +1,205 @@
+{
+  "schema_version": "facility-1",
+  "id": "physical-mobile-workflow",
+  "max_actions": 100,
+  "robot": {
+    "kind": "mobile_manipulator",
+    "start_node": "preparation",
+    "footprint_radius_m": 0.6,
+    "speed_m_s": 0.1,
+    "station_envelope_m": 1.0,
+    "dock_position_tolerance_m": 0.005,
+    "dock_yaw_tolerance_deg": 1.0,
+    "accepts": [
+      "specimen"
+    ],
+    "transport_requires_stow": true,
+    "transport_storage": "secured_grasp"
+  },
+  "layout": {
+    "room_size_m": [
+      20,
+      20
+    ],
+    "nodes": {
+      "preparation": [
+        1.8,
+        1.0
+      ],
+      "measurement": [
+        1.8,
+        3.0
+      ],
+      "archive": [
+        1.8,
+        5.0
+      ],
+      "route-0-0": [
+        1.5,
+        1.0
+      ],
+      "route-0-1": [
+        1.5,
+        2.5
+      ],
+      "route-0-2": [
+        1.65,
+        3.0
+      ],
+      "route-1-0": [
+        1.5,
+        3.0
+      ],
+      "route-1-1": [
+        1.5,
+        4.5
+      ],
+      "route-1-2": [
+        1.65,
+        5.0
+      ]
+    },
+    "edges": [
+      [
+        "preparation",
+        "route-0-0"
+      ],
+      [
+        "route-0-0",
+        "route-0-1"
+      ],
+      [
+        "route-0-1",
+        "route-0-2"
+      ],
+      [
+        "route-0-2",
+        "measurement"
+      ],
+      [
+        "measurement",
+        "route-1-0"
+      ],
+      [
+        "route-1-0",
+        "route-1-1"
+      ],
+      [
+        "route-1-1",
+        "route-1-2"
+      ],
+      [
+        "route-1-2",
+        "archive"
+      ]
+    ],
+    "obstacles": [],
+    "stations": {
+      "preparation": {
+        "device": "storage",
+        "role": "preparation",
+        "position_m": [
+          2.35,
+          0.9,
+          0.62
+        ],
+        "yaw_deg": 0,
+        "dock_node": "preparation",
+        "slots": [
+          "pad"
+        ]
+      },
+      "measurement": {
+        "device": "measurement",
+        "role": "preparation",
+        "position_m": [
+          2.35,
+          3.2,
+          0.63
+        ],
+        "yaw_deg": 0,
+        "dock_node": "measurement",
+        "slots": [
+          "pad"
+        ]
+      },
+      "archive": {
+        "device": "storage",
+        "role": "archive",
+        "position_m": [
+          2.35,
+          5.2,
+          0.63
+        ],
+        "yaw_deg": 0,
+        "dock_node": "archive",
+        "slots": [
+          "pad"
+        ]
+      }
+    }
+  },
+  "catalog": {
+    "measurement": {
+      "capabilities": [
+        "weigh",
+        "elastic"
+      ],
+      "accepts": [
+        "specimen"
+      ]
+    },
+    "storage": {
+      "capabilities": [],
+      "accepts": [
+        "specimen"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "id": "specimen",
+      "station": "preparation",
+      "slot": "pad",
+      "carrier": "specimen"
+    }
+  ],
+  "workflow": {
+    "id": "physical-contact-and-elastic",
+    "steps": [
+      {
+        "id": "identify",
+        "kind": "identify",
+        "requires": []
+      },
+      {
+        "id": "weigh",
+        "kind": "process",
+        "requires": [
+          "identify"
+        ],
+        "capability": "weigh",
+        "duration_s": 1.0,
+        "provider": "physical_contact_mass"
+      },
+      {
+        "id": "elastic",
+        "kind": "process",
+        "requires": [
+          "weigh"
+        ],
+        "capability": "elastic",
+        "duration_s": 1.0,
+        "provider": "physical_elastic_assay"
+      },
+      {
+        "id": "archive",
+        "kind": "archive",
+        "requires": [
+          "elastic"
+        ],
+        "destination_role": "archive"
+      }
+    ]
+  }
+}
