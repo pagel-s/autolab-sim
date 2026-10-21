@@ -112,6 +112,19 @@ physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
 
+## Development in progress — 21 October 2026
+
+The visual diagnostic interface now supports named camera views with per-image
+hashes and preserves the model’s selected action. A three-angle physical Cosmos
+qualification is running as `reports/mobile-visual-diagnostic-004/`; no outcome is
+claimed until its terminal reports and independent audit are inspected.
+
+[Frontend demo guideline](frontend-demo-guideline.md) specifies the proposed
+interactive control room, parallel laboratory wall, decision/evidence timeline,
+scientific consequence panel and required supervisor integrations. It distinguishes
+existing observation APIs from proposed launch/control features. No frontend
+implementation is implied by the design document.
+
 ## Next development priorities
 
 1. Improve and qualify visual scientific diagnosis; distinguish camera visibility,
