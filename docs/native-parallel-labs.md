@@ -27,6 +27,10 @@ complete-laboratory pass. Runtime failures and earlier source snapshots are kept
 - Four robots passed actual measurement-station pickup, secured transport,
   heading-first archive docking and supported deposit with zero monitored
   workstation contacts: [archive probe](../reports/native-labs-archive-001/qualification.json).
+- The current staging-alignment controller also passed all four archive
+  transfers: [probe 002](../reports/native-labs-archive-002/qualification.json).
+  It physically corrected lateral alignment before advancing. Its bounded
+  retreat/retry branch has software coverage but was not triggered in this probe.
 - Four native balance fixtures passed physical support withdrawal and fresh
   contact weighing, with distinct loads dispatched in two GPU microbatches:
   [balance 001](../reports/native-labs-balance-001/qualification.json).

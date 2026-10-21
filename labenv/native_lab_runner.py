@@ -346,6 +346,9 @@ def run(args, report):
                     # Each requested assay owns a new job, including repeats.
                     s.pop('assay_job_id',None)
                     s['assay']=None
+                if kind=='navigate' and q.get('dock'):
+                    from labenv.native_navigation import NativeDockController
+                    s['dock_controller']=NativeDockController(q['goal'])
             finished = False
             age = s['age']
             if kind == 'wait':
@@ -379,8 +382,11 @@ def run(args, report):
                 if abs(error)>math.radians(1.) and abs(angular)<.06:
                     angular=math.copysign(.06,angular)
                 if dock:
-                    from labenv.native_navigation import dock_velocity
-                    v,angular,finished=dock_velocity(dx,dy,yaw)
+                    controller=s['dock_controller'];prior_phase=controller.phase
+                    v,angular,finished=controller.step(float(local_base[i,0]),float(local_base[i,1]),yaw)
+                    if controller.phase!=prior_phase:
+                        event(i,outcome='dock_phase',phase=controller.phase,corrections=controller.corrections,
+                              base_position_m=local_base[i].tolist(),yaw_rad=yaw)
                 velocity[i,wheel_ids] = torch.tensor([(v-angular*.375)/wheel_radius,(v+angular*.375)/wheel_radius],device=device)
                 if finished:
                     velocity[i,wheel_ids] = 0.
@@ -388,7 +394,7 @@ def run(args, report):
                 if q.get('carrying'):
                     if bool((torch.linalg.vector_norm(contact[i,:2],dim=-1)<.005).any()) or float(sample_pos[i,2])<.35:
                         raise RuntimeError(f'World {i} lost physical grasp during transit')
-                if age > 12000:
+                if age > (24000 if dock else 12000):
                     raise RuntimeError(f'World {i} navigation timeout: {dist}, yaw {yaw}')
             elif kind == 'tcp':
                 t=min(1.,age/1440); t=t*t*(3-2*t)

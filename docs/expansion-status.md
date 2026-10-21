@@ -113,7 +113,7 @@ cases concurrently.
   No advantage over extra reasoning is established. Four authored cases per
   condition are insufficient for a general performance claim.
 
-The latest recorded software regression is [242 passing tests](../reports/native-labs-software-005/qualification.json). Software tests,
+The latest recorded software regression is [244 passing tests](../reports/native-labs-software-006/qualification.json). Software tests,
 physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
@@ -230,13 +230,43 @@ explicitly interrupted to avoid repeating attempt 006's unqualified archive
 approach; the decision, physical evidence and operator-abort reason are retained.
 Attempt 002 used bounded reasoning and clearer numerical-domain semantics but
 again kept the flawed protocol despite acknowledging unverified mass accuracy.
-Its separate four-world final execution is running on frozen fixture variations.
+Its separate four-world final execution stopped on a measurement-dock timeout
+at 5.304 mm, outside the unchanged 5 mm limit, before final scientific scoring.
+Reference attempt 007 was explicitly interrupted when it began repeating that
+controller; this is an operator abort, not a completed physical qualification.
 The public support diagnostic now adds a comparison of measured balance and
 external vertical loads, including the fraction carried outside the balance;
-it contains no hidden mass or prescribed recovery. A fresh attempt 003 is queued
-after complete reference qualification. All prompt/tool changes are separate
+it contains no hidden mass or prescribed recovery. The unused queued attempt 003
+was cancelled before launch. A fresh attempt 004 is queued behind qualification
+of the new bounded docking correction. It will refuse to run if that physical
+gate does not pass for the current navigation source. All prompt/tool changes are separate
 development attempts, not matched agent-comparison evidence.
 [Scientific rehearsal guide](native-scientific-rehearsal.md).
+
+The native docking controller now corrects lateral alignment at a staging point
+and supports bounded retreat/retry for a missed dock. Five navigation software
+checks pass, including independent ideal-kinematic convergence/footprint checks.
+[Four-world archive probe 002](../reports/native-labs-archive-002/qualification.json)
+then passed physical pickup, transport, lateral alignment, docking and deposit
+with zero monitored workstation contacts. No retreat was needed in those four
+runs; that branch still needs a deliberately perturbed physical qualification.
+Position/contact thresholds remain unchanged.
+New runs also retain actual sampled base/specimen/TCP trajectories and final
+progress, rather than overwriting all intermediate physical positions.
+
+Attempt 004's real model received the measured load comparison and correctly
+noticed that roughly 63% of observed support load bypassed the balance, but
+still returned the unchanged protocol. It also stated the direction of the
+specific-energy bias incorrectly. Its separate full mobile execution is running;
+successful agent recovery is still unproven. Complete reference attempt 008 is
+queued afterward. The platform exposes these failures rather than repairing the
+model's plan behind the scenes.
+
+The [native observer browser review](../reports/native-observer-review-001/qualification.json)
+verified four distinct loaded camera images, the actual model decision and
+commands, operationally complete but scientifically invalid fixture results,
+and an expanded trace that remains open during live polling. This is UI evidence,
+separate from physical or scientific qualification.
 
 The nonlinear uniaxial neo-Hookean Warp provider passed **43 independent checks
 on CPU and 43 on GPU**. Four contact-loaded native fixtures then passed two

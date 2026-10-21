@@ -1,0 +1,53 @@
+{
+  "status": "planned",
+  "model": "qwen3-14b-nf4",
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "source_sha256": {
+    "plan_native_experiment.py": "86dfcc45d7ee80ee04288d32ff6a8cf923c7f2f22ccf049a22ea4264e8d000de",
+    "native_scientific_plan.py": "31c857f4861ffcfccde4d8787f71392fa199d2793cafddf3b40f54ac943b4929",
+    "remote_model.py": "b2d2ab42d10a3ba93ef9ce94a1d0fcc76a5515cd12df8ddc5a84398eb0cb6491"
+  },
+  "input_sha256": {
+    "public-observations.json": "cfb41151029ec0b17250b215d39111be05284ebbed9967ac9311de52cbaa534f",
+    "initial-plan.json": "8833ad8df559fe9a9e11987b7b32b5b3ba25ace9745af450b3c69f328e912acb"
+  },
+  "scope": "Actual model plan via explicit endpoint; physical execution and scientific validity require separate evidence",
+  "inference": {
+    "text": "{\n  \"rationale\": \"The energy_J values are identical across all rehearsal worlds, suggesting a fixed assay output. However, mass_kg varies slightly, which could affect the energy per unit mass calculation. The external support sensor shows consistent low forces, but the balance's mass measurement validity is unverified. Since the numerical model domain flag does not assess balance accuracy, the result's validity depends on unconfirmed mass measurements.\",\n  \"request_rehearsal\": false,\n  \"plan\": {\n    \"schema_version\": \"native-scientific-plan-1\",\n    \"commands\": [\n      {\"action\": \"weigh\"},\n      {\"action\": \"inspect_support\"},\n      {\"action\": \"elastic_test\", \"force_N\": -30},\n      {\"action\": \"accept_result\"}\n    ]\n  }\n}",
+    "seconds": 12.119486683001014,
+    "input_tokens": 2307,
+    "output_tokens": 550,
+    "model": "qwen3-14b-nf4",
+    "provider_usage": {
+      "prompt_tokens": 2307,
+      "completion_tokens": 550,
+      "completion_tokens_details": {
+        "reasoning_tokens": 384
+      }
+    },
+    "transport": "openai_compatible_http",
+    "usage_reported": true
+  },
+  "decision": {
+    "rationale": "The energy_J values are identical across all rehearsal worlds, suggesting a fixed assay output. However, mass_kg varies slightly, which could affect the energy per unit mass calculation. The external support sensor shows consistent low forces, but the balance's mass measurement validity is unverified. Since the numerical model domain flag does not assess balance accuracy, the result's validity depends on unconfirmed mass measurements.",
+    "request_rehearsal": false,
+    "plan": {
+      "schema_version": "native-scientific-plan-1",
+      "commands": [
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "inspect_support"
+        },
+        {
+          "action": "elastic_test",
+          "force_N": -30
+        },
+        {
+          "action": "accept_result"
+        }
+      ]
+    }
+  }
+}

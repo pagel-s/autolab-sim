@@ -38,7 +38,7 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [242 tests passed](reports/native-labs-software-005/qualification.json).
+Software regression: [244 tests passed](reports/native-labs-software-006/qualification.json).
 A new failure-path reporting fix preserves observed motion facts when scientific
 scoring fails; that fix has software coverage and awaits a fresh physical run.
 The full proposed frontend, native GPU-batched complete labs, broader physical

@@ -20,7 +20,7 @@ inference and native simulation run sequentially to fit a consumer GPU.
 ```bash
 flock -x reports/.lab-gpu-owner.lock python3 scripts/run_native_rehearsal.py \
   --initial-proposal configs/experiments/native-direct-plan.json --thinking \
-  --require-physical-gate reports/native-labs-archive-001/qualification.json --cameras \
+  --require-physical-gate reports/native-labs-archive-002/qualification.json --cameras \
   --output reports/native-rehearsal-my-run
 ```
 
