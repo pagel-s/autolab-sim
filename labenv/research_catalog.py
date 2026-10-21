@@ -4,8 +4,9 @@ Kept separate from the frozen experiment runtime. The viewer-only handler
 normalizes report metadata; it never changes reports, agent inputs or scores.
 """
 import json
+import hashlib
 from pathlib import Path
-from urllib.parse import unquote,urlparse
+from urllib.parse import unquote,urlparse,parse_qs
 from .research_viewer import ROOT,handler_for as legacy_handler_for
 
 def catalog(root=ROOT):
@@ -28,12 +29,25 @@ def catalog(root=ROOT):
     image_manifest=root/'reports/contact-vision/public/observations.json'
     return dict(runs=runs,images=json.loads(image_manifest.read_text()) if image_manifest.exists() else [])
 
-def handler_for(console):
+def handler_for(console,supervisor=None):
     class CatalogHandler(legacy_handler_for(console)):
         def do_GET(self):
+            if unquote(urlparse(self.path).path)=='/api/native/jobs':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply(supervisor.snapshot() if supervisor else dict(enabled=False,jobs=[]))
+            if unquote(urlparse(self.path).path)=='/native-operator.js':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply((ROOT/'viewer/native-operator.js').read_bytes(),content_type='text/javascript; charset=utf-8')
             if unquote(urlparse(self.path).path)=='/native-labs.js':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply((ROOT/'viewer/native-labs.js').read_bytes(),content_type='text/javascript; charset=utf-8')
+            if unquote(urlparse(self.path).path)=='/native-trajectory.js':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply((ROOT/'viewer/native-trajectory.js').read_bytes(),content_type='text/javascript; charset=utf-8')
+            if unquote(urlparse(self.path).path)=='/api/native/trajectory':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                try:return self.reply(native_trajectory(ROOT,parse_qs(urlparse(self.path).query).get('run',[''])[0]))
+                except (OSError,ValueError) as exc:return self.reply(dict(error=str(exc)),400)
             if unquote(urlparse(self.path).path)=='/api/native-labs':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(native_lab_catalog())
@@ -47,6 +61,25 @@ def handler_for(console):
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(catalog())
             return super().do_GET()
+        def do_POST(self):
+            path=unquote(urlparse(self.path).path)
+            if not path.startswith('/api/native/jobs/'):return super().do_POST()
+            origin=self.headers.get('Origin')
+            if not self.allowed_host() or (origin and origin!='http://'+self.headers['Host']):
+                return self.reply({'error':'Local same-origin operator requests only'},403)
+            if supervisor is None:return self.reply({'error':'Operator mode is disabled'},403)
+            if self.headers.get('Content-Type','').split(';')[0].strip()!='application/json':
+                return self.reply({'error':'JSON content type required'},400)
+            try:
+                length=int(self.headers.get('Content-Length','0'))
+                if not 0<length<=4096:raise ValueError('Operator request must be 1..4096 bytes')
+                body=json.loads(self.rfile.read(length))
+                if path=='/api/native/jobs/start':return self.reply(supervisor.launch(body),201)
+                if path=='/api/native/jobs/stop' and isinstance(body,dict) and set(body)=={'id'}:
+                    return self.reply(supervisor.stop(body['id']))
+                raise ValueError('Unknown operator action or fields')
+            except (ValueError,TypeError,RecursionError) as exc:return self.reply({'error':str(exc)},400)
+            except OSError as exc:return self.reply({'error':str(exc)},503)
     return CatalogHandler
 
 
@@ -84,7 +117,7 @@ def facility_catalog(root=ROOT):
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
-    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-live-control-*/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -101,20 +134,66 @@ def native_lab_catalog(root=ROOT):
         if base.parent.name.startswith('native-rehearsal-'):
             try:campaign=json.loads((base.parent/'campaign.json').read_text())
             except (OSError,ValueError):pass
-        runs.append(dict(id=str(base.relative_to(root)),name=base.parent.name+'/'+base.name if campaign else base.name,
+        independent=None
+        for audit_name in ('native-audit.json','operator-audit.json','experiment-audit.json','recovery-audit.json'):
+            audit=read(audit_name)
+            if not audit:continue
+            bound=bool(final) and audit.get('qualification_sha256')==hashlib.sha256((base/'qualification.json').read_bytes()).hexdigest()
+            executed=data.get('source_sha256',{})
+            intact=bool(executed) and all((base/name).is_file() and hashlib.sha256((base/name).read_bytes()).hexdigest()==sha for name,sha in executed.items())
+            independent=dict(status=audit.get('status'),artifact=str((base/audit_name).relative_to(root)),
+                bound_to_qualification=bound and intact,executed_source_snapshots_intact=intact,
+                scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
+            break
+        nested=base.parent.name.startswith(('native-rehearsal-','native-live-control-'))
+        runs.append(dict(id=str(base.relative_to(root)),name=base.parent.name+'/'+base.name if nested else base.name,
             status=data.get('status','unfinalized') if final else 'unfinalized',
             finalized=bool(final),requested_stage=data.get('requested_stage'),
+            independent_audit=independent,
             workflow_qualified=data.get('workflow_qualified',False),num_envs=data.get('num_envs'),
             gpu_dynamics_enabled=data.get('gpu_dynamics_enabled'),steps=data.get('steps'),
             control=data.get('control'),error=data.get('error'),worlds=data.get('worlds',[]),
             contact_monitoring=data.get('contact_monitoring'),peak_workstation_contact_N=data.get('peak_workstation_contact_N'),
             progress=progress,frames=frames,reset_isolation=data.get('reset_isolation'),
             operations_completed=data.get('operations_completed'),scientific_plan=data.get('scientific_plan'),
+            execution_mode=data.get('execution_mode'),requested_scientific_plans=data.get('requested_scientific_plans'),
             model_rationale=campaign.get('model_rationale') if campaign else None,
             proposal_origin=campaign.get('proposal_origin') if campaign else None,
             environment_steps_per_second=data.get('environment_steps_per_second')))
     runs.sort(key=lambda r:(root/r['id']).stat().st_mtime)
     return dict(runs=runs)
+
+
+def native_trajectory(root,run):
+    """Human-only recorded poses; no interpolation or replay of camera pixels."""
+    import math
+    root=Path(root).resolve();base=(root/run).resolve()
+    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-live-control-')) for p in base.relative_to(root/'reports').parts):
+        raise ValueError('Expected a native run inside repository reports')
+    file=(base/'trajectory.jsonl').resolve()
+    if not file.is_relative_to(root/'reports'):raise ValueError('Trajectory cannot leave reports')
+    raw=file.read_bytes()
+    if len(raw)>12*1024*1024:raise ValueError('Trajectory exceeds interactive inspection budget')
+    frames=[];dropped=0
+    for line in raw.splitlines():
+        try:
+            row=json.loads(line);step=row['steps'];worlds=[]
+            if type(step)is not int or step<0:raise ValueError('Invalid step')
+            for world in row['worlds']:
+                if type(world['id'])is not int:raise ValueError('Invalid world')
+                clean={k:world[k] for k in ('id','base_m','sample_m','tcp_m','command','done')}
+                for key in ('base_m','sample_m','tcp_m'):
+                    if len(clean[key])!=3 or any(type(v)not in(int,float) or not math.isfinite(v) for v in clean[key]):raise ValueError('Invalid pose')
+                worlds.append(clean)
+            if frames and step<frames[-1]['steps']:raise ValueError('Unordered trajectory')
+            if frames and step==frames[-1]['steps']:frames.pop()
+            frames.append(dict(steps=step,worlds=worlds))
+        except (ValueError,KeyError,TypeError):dropped+=1
+    try:network=json.loads((base/'station-network.json').read_text())
+    except (OSError,ValueError):network={}
+    return dict(run=run,frames=frames,dropped_records=dropped,trajectory_sha256=hashlib.sha256(raw).hexdigest(),
+        stations=[dict(id=s['id'],position_m=s['sample_position_m']) for s in network.get('stations',[])],
+        scope='Actual sampled simulator positions at recorded physics steps. Lines join samples; intervening motion and camera frames are not reconstructed. Contact peaks have their separately declared monitoring scope.')
 
 
 def biology_repeat_catalog(root=ROOT):

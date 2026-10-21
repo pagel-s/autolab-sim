@@ -1,0 +1,821 @@
+{
+  "status": "running",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 4,
+  "process_provider": "linear",
+  "requested_stage": "workflow",
+  "start_docked": true,
+  "template_sha256": "c8dcb3b82e12f1ca3992ed9df0124a434e58585e43f4fc3a7dd5b367a0f865e3",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "9a34f5b7130057015225c05fdf98b3262a0ff2a1bcee5199f530c0316efe2cde",
+    "native_lab_runner.py": "a15170ae942f51d9c9cacc87d95082e5a80a9a9e6baf4b4971daed9b184e35e7",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "6489371d06db25c1c4be4227c9c951a5d99daffe3cdcaeaa65b1208c82d7e454",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "e1a452d5324a258036b69099191876946eee68331166f9707297ee166bd1d42f",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "e60832619fcfaaaaf7e70ea32babb67158ed56e8e5e8aa2ca0eaea36b35069b9"
+  },
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      4.0,
+      -4.0,
+      0.0
+    ],
+    [
+      4.0,
+      4.0,
+      0.0
+    ],
+    [
+      -4.0,
+      -4.0,
+      0.0
+    ],
+    [
+      -4.0,
+      4.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; reference scientific sequence; no learned robot policy",
+  "steps": 12928,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 0
+          }
+        },
+        {
+          "step": 248,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 736,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 984,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2664,
+          "outcome": "tcp_reached",
+          "error_m": 2.0666917407652363e-05
+        },
+        {
+          "step": 2672,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4352,
+          "outcome": "tcp_reached",
+          "error_m": 1.9522682123351842e-05
+        },
+        {
+          "step": 4360,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4608,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4608,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.988814115524292,
+            3.0212104320526123
+          ]
+        },
+        {
+          "step": 4616,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6296,
+          "outcome": "tcp_reached",
+          "error_m": 4.49436811322812e-05
+        },
+        {
+          "step": 6304,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6304,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.09999895095825195
+        },
+        {
+          "step": 6312,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 7992,
+          "outcome": "tcp_reached",
+          "error_m": 3.0504770620609634e-05
+        },
+        {
+          "step": 8000,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8488,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9680,
+          "outcome": "waypoint",
+          "error_m": 0.004613334941165797,
+          "yaw_rad": -7.199201398855916e-05
+        },
+        {
+          "step": 9688,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -10.0
+    },
+    {
+      "id": 1,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 48
+          }
+        },
+        {
+          "step": 296,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 784,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 1032,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2712,
+          "outcome": "tcp_reached",
+          "error_m": 1.6744661479606293e-05
+        },
+        {
+          "step": 2720,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4400,
+          "outcome": "tcp_reached",
+          "error_m": 1.947102282429114e-05
+        },
+        {
+          "step": 4408,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4656,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4656,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.979626178741455,
+            3.0251760482788086
+          ]
+        },
+        {
+          "step": 4664,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6344,
+          "outcome": "tcp_reached",
+          "error_m": 5.2967876399634406e-05
+        },
+        {
+          "step": 6352,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6352,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.10000431537628174
+        },
+        {
+          "step": 6360,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 8040,
+          "outcome": "tcp_reached",
+          "error_m": 3.0774994229432195e-05
+        },
+        {
+          "step": 8048,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8536,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9728,
+          "outcome": "waypoint",
+          "error_m": 0.004564768715382181,
+          "yaw_rad": 1.2587187188756916e-05
+        },
+        {
+          "step": 9736,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -20.0
+    },
+    {
+      "id": 2,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 96
+          }
+        },
+        {
+          "step": 344,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 832,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 1080,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2760,
+          "outcome": "tcp_reached",
+          "error_m": 1.6879379472811706e-05
+        },
+        {
+          "step": 2768,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4448,
+          "outcome": "tcp_reached",
+          "error_m": 2.218862391600851e-05
+        },
+        {
+          "step": 4456,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4704,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4704,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.998643159866333,
+            3.010422945022583
+          ]
+        },
+        {
+          "step": 4712,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6392,
+          "outcome": "tcp_reached",
+          "error_m": 4.484666351345368e-05
+        },
+        {
+          "step": 6400,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6400,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.10000205039978027
+        },
+        {
+          "step": 6408,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 8088,
+          "outcome": "tcp_reached",
+          "error_m": 3.337801535963081e-05
+        },
+        {
+          "step": 8096,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8584,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9776,
+          "outcome": "waypoint",
+          "error_m": 0.0045021222387303704,
+          "yaw_rad": 1.884486455712862e-05
+        },
+        {
+          "step": 9784,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -30.0
+    },
+    {
+      "id": 3,
+      "events": [
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 144
+          }
+        },
+        {
+          "step": 392,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 880,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 1128,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2808,
+          "outcome": "tcp_reached",
+          "error_m": 1.7498708984931e-05
+        },
+        {
+          "step": 2816,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4496,
+          "outcome": "tcp_reached",
+          "error_m": 1.5649142369511537e-05
+        },
+        {
+          "step": 4504,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4752,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4752,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.9912052154541016,
+            3.0174031257629395
+          ]
+        },
+        {
+          "step": 4760,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6440,
+          "outcome": "tcp_reached",
+          "error_m": 4.1838087781798095e-05
+        },
+        {
+          "step": 6448,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6448,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.09999674558639526
+        },
+        {
+          "step": 6456,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 8136,
+          "outcome": "tcp_reached",
+          "error_m": 3.6328332498669624e-05
+        },
+        {
+          "step": 8144,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8632,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9824,
+          "outcome": "waypoint",
+          "error_m": 0.004541876159627373,
+          "yaw_rad": 1.3642620424551152e-05
+        },
+        {
+          "step": 9832,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -40.0
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  },
+  "peak_workstation_contact_N": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_sample_positions_m": [
+    [
+      2.3499999046325684,
+      0.9000000953674316,
+      0.6200000047683716
+    ],
+    [
+      2.3499999046325684,
+      0.9000000953674316,
+      0.6200000047683716
+    ],
+    [
+      2.3499999046325684,
+      0.9000000953674316,
+      0.6200000047683716
+    ],
+    [
+      2.3499999046325684,
+      0.9000000953674316,
+      0.6200000047683716
+    ]
+  ],
+  "contact_matrix_shape": [
+    4,
+    1,
+    5,
+    3
+  ],
+  "instrument_batches": []
+}

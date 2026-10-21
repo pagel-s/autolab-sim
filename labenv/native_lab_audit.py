@@ -4,6 +4,7 @@ Source snapshots are checked by the CLI. No smoke test is promoted to a complete
 workflow. This audit does not establish learned control or arbitrary isolation.
 """
 import math
+from .native_numeric_audit import result_matches
 
 
 def audit(report):
@@ -36,8 +37,8 @@ def audit(report):
         valid_mass=len(masses)==2 and abs(masses[-1].get('mass_kg',0)/.008-1)<=.05
         valid_assay=False
         if len(assays)==1:
-            result=assays[0].get('result',{});expected=.5*world.get('assay_force_N',-10.)**2*.04/(2e9*.035*.03)
-            valid_assay=abs(result.get('elastic_strain_energy_J',0)/expected-1)<=5e-5 and result.get('within_declared_small_strain_domain') is True
+            result=assays[0].get('result',{})
+            valid_assay=result_matches(report.get('process_provider','linear'),world.get('assay_force_N',-10.),result)
             jobs.append(assays[0].get('job_id'))
         check(f'world_{wid}_scientific_outcome',world.get('status')=='passed' and valid_mass and valid_assay and world.get('scientific_evaluation',{}).get('scientifically_valid') is True)
         check(f'world_{wid}_navigation_and_completion',sum(e.get('outcome')=='docked' for e in events)>=2 and any(e.get('outcome')=='workflow_complete' for e in events))
@@ -48,5 +49,5 @@ def audit(report):
     return dict(status='passed' if all(c['passed'] for c in checks) else 'failed',checks=checks,
         scope=__doc__,limitations=['Reference skills and exact odometry; no learned policy',
         'One authored three-station materials workflow and one reset perturbation',
-        'Axial small-strain process model; not empirical material validation',
+        'Authored linear or reduced neo-Hookean process; no deformable contact or empirical material validation',
         'Declared workstation contact monitoring; not comprehensive laboratory safety'])

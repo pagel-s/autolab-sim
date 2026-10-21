@@ -20,6 +20,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from labenv.native_scientific_plan import compile_plan
 from labenv.native_experiment_audit import audit
+from labenv.gpu_lease import GpuLease
 
 
 def main():
@@ -29,21 +30,35 @@ def main():
     p.add_argument('--model',default='qwen3-14b-nf4');p.add_argument('--model-revision',default='40c069824f4251a91eefaf281ebe4c544efd3e18')
     p.add_argument('--port',type=int,default=8790);p.add_argument('--cameras',action='store_true')
     p.add_argument('--thinking',action='store_true',help='Enable declared bounded reasoning in the local model')
+    p.add_argument('--thought-token-cap',type=int,default=384)
+    p.add_argument('--output-token-cap',type=int,choices=(1024,2048),default=1024)
+    p.add_argument('--review-rounds',type=int,choices=(0,1,2),default=0)
     p.add_argument('--require-physical-gate',type=Path,help='Refuse execution unless this reference archive-approach qualification passed')
     p.add_argument('--rehearsal-stage',choices=('balance','workflow'),default='balance',help='Instrument fixture or complete mobile workflow in development worlds')
     p.add_argument('--final-cases',type=Path,default=ROOT/'configs/experiments/native-heldout-fixtures.json')
     a=p.parse_args();a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=False)
+    if not 0<=a.thought_token_cap<=1024:p.error('thought-token-cap must be 0..1024')
     def interrupted(signum,frame):raise KeyboardInterrupt('Owned scientific campaign interrupted')
     signal.signal(signal.SIGTERM,interrupted)
-    report=dict(status='running',started_utc=datetime.now(timezone.utc).isoformat(),phases=[],
+    report=dict(status='waiting_for_gpu_lease',started_utc=datetime.now(timezone.utc).isoformat(),phases=[],
                 proposal_origin='supplied protocol; not model authored' if a.initial_proposal else 'model authored',
                 scope='One bounded scientific-plan transfer; no comparative benefit or broad autonomy claim',
                 final_cases_sha256=hashlib.sha256(a.final_cases.read_bytes()).hexdigest(),thinking=a.thinking,
                 development_stage=a.rehearsal_stage)
+    report.update(coordinator_pid=os.getpid(),thought_token_cap=a.thought_token_cap,
+                  output_token_cap=a.output_token_cap,review_rounds=a.review_rounds)
     source=Path(__file__).read_bytes()
     auditor_source=(ROOT/'labenv/native_experiment_audit.py').read_bytes()
+    lease_source=(ROOT/'labenv/gpu_lease.py').read_bytes()
+    # Persist source before any child starts, rather than relying on a finally
+    # block in a parent process that may be terminated by the host application.
+    (a.output/Path(__file__).name).write_bytes(source)
+    (a.output/'native_experiment_audit.py').write_bytes(auditor_source)
+    (a.output/'gpu_lease.py').write_bytes(lease_source)
+    report['harness_sha256']=hashlib.sha256(source).hexdigest()
     (a.output/'frozen-final-cases.json').write_bytes(a.final_cases.read_bytes())
     server=None;server_log=None
+    lease=GpuLease.from_environment(ROOT/'reports/.lab-gpu-owner.lock',legacy_flock=True)
     def save():
         temp=a.output/'campaign.tmp';temp.write_text(json.dumps(report,indent=2)+'\n');temp.replace(a.output/'campaign.json')
     def execute(name,cmd):
@@ -52,7 +67,7 @@ def main():
         print('NATIVE CAMPAIGN',name,flush=True)
         with (a.output/(name+'.log')).open('w') as log:
             child=subprocess.Popen(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,
-                                   start_new_session=True,env={**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'})
+                                   start_new_session=True,**lease.child_options({**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'}))
             phase['owned_pid']=child.pid;save()
             try:child.wait()
             except BaseException:
@@ -94,9 +109,9 @@ def main():
         server_log=(a.output/(name+'-model.log')).open('w')
         model_command=[str(ROOT/'.venv-cosmos3/bin/python'),'-u',str(ROOT/'scripts/serve_local_quantized_agent.py'),
             '--model-path',str(a.model_path),'--model-id',a.model,'--revision',a.model_revision,
-            '--port',str(a.port),'--output',str(service)]
-        if a.thinking:model_command+=['--thinking','--thought-token-cap','384']
-        server=subprocess.Popen(model_command,cwd=ROOT,stdout=server_log,stderr=subprocess.STDOUT)
+            '--port',str(a.port),'--output',str(service),'--max-output-tokens',str(a.output_token_cap)]
+        if a.thinking:model_command+=['--thinking','--thought-token-cap',str(a.thought_token_cap)]
+        server=subprocess.Popen(model_command,cwd=ROOT,stdout=server_log,stderr=subprocess.STDOUT,**lease.child_options())
         report.setdefault('owned_model_pids',[]).append(server.pid);save()
         deadline=time.monotonic()+180
         while True:
@@ -109,7 +124,8 @@ def main():
             time.sleep(1)
         output=a.output/name
         cmd=[sys.executable,str(ROOT/'scripts/plan_native_experiment.py'),'--model-endpoint',f'http://127.0.0.1:{a.port}/v1',
-             '--model',a.model,'--model-revision',a.model_revision,'--output',str(output)]
+             '--model',a.model,'--model-revision',a.model_revision,'--output',str(output),
+             '--output-token-cap',str(a.output_token_cap),'--review-rounds',str(a.review_rounds)]
         if rehearsal:cmd+=['--public-rehearsal',str(rehearsal),'--previous-plan',str(previous)]
         try:execute(name,cmd)
         finally:stop_model()
@@ -131,6 +147,8 @@ def main():
         if not audited['operation_integrity_passed']:raise RuntimeError(f'{name} failed independent operation/plan integrity checks')
         return result
     try:
+        save()
+        lease.acquire();report.update(status='running',gpu_lease=lease.metadata());save()
         if a.require_physical_gate:
             gate_raw=a.require_physical_gate.read_bytes();gate=json.loads(gate_raw)
             if (gate.get('status')!='archive_passed' or gate.get('num_envs')!=4
@@ -158,6 +176,7 @@ def main():
         (a.output/Path(__file__).name).write_bytes(source)
         (a.output/'native_experiment_audit.py').write_bytes(auditor_source)
         report.update(harness_sha256=hashlib.sha256(source).hexdigest(),finished_utc=datetime.now(timezone.utc).isoformat());save()
+        lease.close()
     print(json.dumps(report,indent=2))
 
 

@@ -22,8 +22,11 @@ complete-laboratory pass. Runtime failures and earlier source snapshots are kept
   [pickup 003](../reports/native-labs-pickup-003/qualification.json).
 - Native wheel traction was diagnosed and corrected physically:
   [drive 003](../reports/native-labs-drive-003/qualification.json).
-- The full workflow and reset isolation are undergoing qualification. Consult
-  [the overall tracker](expansion-status.md) for the current accepted evidence.
+- [Four complete nonlinear workflows](../reports/native-labs-operator-377890044d0f/qualification.json)
+  passed in one native GPU scene, including both physical transfers, diagnosis,
+  fresh weighing, instrument jobs and an independent-world reset probe. The
+  [independent audit](../reports/native-labs-operator-377890044d0f/native-audit.json)
+  passed. Exact-state reference skills remain in use.
 - Four robots passed actual measurement-station pickup, secured transport,
   heading-first archive docking and supported deposit with zero monitored
   workstation contacts: [archive probe](../reports/native-labs-archive-001/qualification.json).
@@ -62,7 +65,7 @@ flock -x reports/.lab-gpu-owner.lock env OMNI_KIT_ACCEPT_EULA=yes \
 
 python3 scripts/audit_native_labs.py reports/native-labs-my-run
 
-python3 scripts/serve_research.py --port 8788
+python3 scripts/serve_research.py --port 8788 --operator
 ```
 
 Open `http://127.0.0.1:8788/?view=nativeLabs` and select the run. The observer reads
@@ -70,7 +73,43 @@ actual camera snapshots, command queues, physical handoffs, mass acquisitions,
 instrument jobs and evaluator results. It is not a synthetic animation or video
 generator. Snapshots update periodically; an unfinalized directory does not prove
 that its process is still alive. Agent and operator/report boundaries remain
-separate. This observer does not send robot commands.
+separate. Default mode is read-only. `--operator` enables validated experiment
+presets and owned stop controls, not arbitrary shell commands. The physical worker
+survives observer restarts and retains its own GPU lease. A requested missing run
+stays visibly unavailable instead of showing another laboratory's results.
+
+The preferred accepted run is `reports/native-labs-operator-377890044d0f`.
+Its numerical provider is reduced uniaxial neo-Hookean elasticity at −100 to
+−400 N. Constitutive verification does not establish empirical material fidelity.
+
+## Live scientific control — fixture qualified, full workflow in progress
+
+`--control-port 8794` replaces the fixed scientific plan with independent public
+channels. Each world waits at the instrument boundary, publishes released sensor
+events and accepts one versioned action. Physics and other worlds continue.
+No true mass, evaluator score, private fixture parameters or other-world results
+are supplied. Example commands come from the same syntax as scientific plans.
+
+```bash
+python3 scripts/run_native_controlled.py --num-envs 4 --stage balance --cameras \
+  --output reports/native-live-control-fixtures-my-run
+
+# Run only after the fixture interface qualifies. This is a full physical run.
+python3 scripts/run_native_controlled.py --num-envs 4 --stage workflow --cameras \
+  --output reports/native-live-control-workflow-my-run
+```
+
+The [four-world fixture qualification](../reports/native-live-control-fixtures-001/qualification.json)
+passed with an independent audit. The complete heterogeneous-support workflow is
+running separately and is not yet accepted evidence.
+
+This harness starts four separate public-only reference controllers. Their
+decisions depend on their own measured external support and distinct assay loads;
+requests/responses and exact command histories are retained. A fatal physical or
+command-precondition failure can still stop the shared qualification; arbitrary
+fault isolation and repeated asynchronous episode resets remain open. This is not an LLM
+result, learned manipulation or a complete Gym/Arena environment. Runtime status
+and accepted artifacts are maintained in the overall tracker.
 
 `--start-docked` omits initial travel to preparation. Physical navigation between
 preparation, measurement and archive remains included. Omit it to exercise the
@@ -114,7 +153,7 @@ supported. The current reference runner uses the authored three-station topology
 The independent instrument queue supports bounded asynchronous GPU microbatches,
 per-world job ownership and reset epochs. A slow lab need not block another lab's
 instrument. Physical loading remains a caller-side prerequisite. Numerical
-results remain bounded linear axial elasticity, not nonlinear material failure
-or empirical validation. Independent external agent control, a reusable native
-Gym/Arena task interface, broader layouts, and scale/throughput qualification
-remain additional development gates.
+results use replaceable linear or reduced nonlinear axial providers, not fracture
+or empirical validation. Live external control qualification, a reusable native
+Gym/Arena task interface, broader layouts and scale/throughput qualification remain
+additional development gates.

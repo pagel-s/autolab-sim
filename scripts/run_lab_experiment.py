@@ -60,8 +60,10 @@ if any(x.exists() for x in (management,resultdir,serverdir)):raise SystemExit('R
 management.mkdir(parents=True);serverdir.parent.mkdir(parents=True,exist_ok=True)
 def save():(management/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 save();model=None
+def owned_options():
+ return dict(pass_fds=(lock.fileno(),),env={**os.environ,'AUTOLAB_GPU_LEASE_FD':str(lock.fileno()),'AUTOLAB_GPU_PARENT_PID':str(os.getpid()),'OMNI_KIT_ACCEPT_EULA':'yes'})
 try:
- log=(management/'model.log').open('w');model=subprocess.Popen(server,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT);manifest['status']='loading_model';save()
+ log=(management/'model.log').open('w');model=subprocess.Popen(server,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,**owned_options());manifest['status']='loading_model';save()
  for _ in range(180):
   if model.poll() is not None:raise RuntimeError('Model service failed; inspect model.log')
   try:
@@ -72,7 +74,7 @@ try:
  else:raise TimeoutError('Model readiness timeout')
  def run(name,cmd,timeout=3600):
   manifest['status']=name;save()
-  with (management/(name+'.log')).open('w') as log:result=subprocess.run(cmd,cwd=ROOT,env={**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'},stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
+  with (management/(name+'.log')).open('w') as log:result=subprocess.run(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,timeout=timeout,**owned_options())
   if result.returncode:raise RuntimeError(name+' failed; inspect its log and retained report')
  if planner:
   run('rehearsal',planner)

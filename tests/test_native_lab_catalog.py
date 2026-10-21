@@ -1,5 +1,6 @@
 """Prevent native smoke checks and interrupted runs becoming workflow claims."""
 import json
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -7,6 +8,19 @@ from labenv.research_catalog import native_lab_catalog, facility_catalog
 
 
 class NativeCatalogTests(unittest.TestCase):
+    def test_independent_audit_is_bound_to_exact_qualification_and_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);base=root/'reports/native-labs-bound';base.mkdir(parents=True)
+            (base/'controller.py').write_bytes(b'executed source')
+            raw=json.dumps(dict(status='passed',requested_stage='workflow',source_sha256={
+                'controller.py':hashlib.sha256(b'executed source').hexdigest()})).encode()
+            (base/'qualification.json').write_bytes(raw)
+            (base/'native-audit.json').write_text(json.dumps(dict(status='passed',qualification_sha256=hashlib.sha256(raw).hexdigest())))
+            self.assertTrue(native_lab_catalog(root)['runs'][0]['independent_audit']['bound_to_qualification'])
+            (base/'controller.py').write_bytes(b'changed source')
+            self.assertFalse(native_lab_catalog(root)['runs'][0]['independent_audit']['bound_to_qualification'])
+            (base/'controller.py').write_bytes(b'executed source');(base/'qualification.json').write_bytes(raw+b'\n')
+            self.assertFalse(native_lab_catalog(root)['runs'][0]['independent_audit']['bound_to_qualification'])
     def test_nested_rehearsal_and_model_decision_are_observable(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);base=root/'reports/native-rehearsal-test/final-execution';base.mkdir(parents=True)

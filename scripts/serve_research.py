@@ -11,6 +11,7 @@ from labenv.research_catalog import handler_for
 p = argparse.ArgumentParser()
 p.add_argument("--port", type=int, default=8785)
 p.add_argument("--live", action="store_true", help="Start Isaac physics and a live camera (GPU required)")
+p.add_argument("--operator",action="store_true",help="Enable validated local native-job launch/stop controls")
 a = p.parse_args()
 app = None
 try:
@@ -38,7 +39,14 @@ try:
         set_camera_view(eye=np.array([.25, -.32, .22]), target=np.array([0., 0., .025]),
                         camera_prim_path="/World/Camera")
     console = Console(fixture, camera)
-    with HTTPServer(("127.0.0.1", a.port), handler_for(console)) as server:
+    supervisor=None
+    if a.operator:
+        from labenv.native_supervisor import NativeSupervisor
+        supervisor=NativeSupervisor(ROOT);supervisor.refresh()
+    class ResearchServer(HTTPServer):
+        def service_actions(self):
+            if supervisor is not None:supervisor.refresh()
+    with ResearchServer(("127.0.0.1", a.port), handler_for(console,supervisor)) as server:
         print(f"Research console: http://127.0.0.1:{a.port}/ (live={a.live})", flush=True)
         server.serve_forever()
 finally:

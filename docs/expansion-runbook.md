@@ -19,6 +19,36 @@ The [adaptive materials guide](adaptive-materials.md) covers sourced finite-libr
 selection with uncertainty and budgets. Those newly qualified campaigns use the
 recorded-data contract backend; their optional physical path remains unqualified.
 
+## Native operator and current accepted run
+
+```bash
+python3 scripts/serve_research.py --port 8788 --operator
+```
+
+Open `http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-labs-operator-377890044d0f`.
+This accepted four-world nonlinear run passed independent physical/scientific
+audits. Expand **Launch and manage physical experiments** to start a fresh
+reference workflow or a real-model campaign. Use the job's **Inspect** link to
+watch actual cameras, commands and mass lineage. A missing scene stays visibly
+unavailable while queued/planning. Stop affects only the verified owned process.
+Expand **Replay recorded robot and specimen trajectories** to choose a world and
+scrub actual recorded position samples. The latest camera snapshots do not move
+with that slider. Native camera-video replay is not implemented.
+Read-only mode omits `--operator`. Restarting the observer preserves physical jobs.
+
+The worker holds the GPU kernel lease, including after its original launcher
+exits. [Lifecycle qualification](../reports/gpu-lifecycle-001/qualification.json)
+deliberately killed an owning parent and verified cancellation, retained failure
+evidence and lock release. Never bypass the shared lease to overlap experiments.
+
+Agent modes currently use four worlds and the linear provider, with one declared
+self-review and 1024 reasoning / 2048 output-token caps per call. These are
+new development budgets, not matched comparison results. Keep unsuccessful plans.
+
+The [native guide](native-parallel-labs.md#live-scientific-control--fixture-qualified-full-workflow-in-progress)
+also documents live per-world public scientific channels and their reference
+qualification harness. A fixture pass does not qualify complete mobile execution.
+
 ## Current validation
 
 Final worker `reports/expansion/final-setup-20261021-v2/status.json` completed

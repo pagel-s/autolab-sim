@@ -5,6 +5,8 @@ reference qualification, this audit never requires a prescribed recovery recipe.
 The authored specimen mass is 8 g; this is not empirical model validation.
 """
 import math
+from .native_numeric_audit import result_matches
+from .native_scientific_plan import compile_plan
 
 
 def audit(report):
@@ -12,18 +14,32 @@ def audit(report):
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
     n=report.get('num_envs',0);worlds=report.get('worlds',[])
     check('custom_physical_evaluation',report.get('status')=='evaluated' and report.get('operations_completed') is True
-          and report.get('execution_mode')=='custom_plan_evaluation' and report.get('gpu_dynamics_enabled') is True)
+          and report.get('execution_mode') in ('custom_plan_evaluation','public_scientific_control') and report.get('gpu_dynamics_enabled') is True)
     check('independent_world_records',type(n)is int and n>0 and len(worlds)==n and {w.get('id') for w in worlds}==set(range(n)))
     plan=report.get('scientific_plan',{}).get('commands',[])
-    check('recorded_executable_plan',bool(plan))
+    independent=report.get('execution_mode')=='public_scientific_control'
+    plans=report.get('requested_scientific_plans',{})
+    check('recorded_executable_plan',set(plans)=={str(i) for i in range(n)} if independent else bool(plan))
     peaks=report.get('peak_workstation_contact_N',[])
     check('monitored_workstation_contact',len(peaks)==n and all(type(v)in(int,float) and math.isfinite(v) and 0<=v<=1 for v in peaks))
     scientifically_valid=[];all_jobs=[]
     for w in worlds:
+        if independent:plan=plans.get(str(w['id']),[])
+        try:compile_plan(dict(schema_version='native-scientific-plan-1',commands=plan));syntax=True
+        except (ValueError,TypeError):syntax=False
         i=w['id'];events=w.get('events',[])
+        check(f'world_{i}_plan_syntax_and_budget',syntax)
         executed=[e['command']['requested_action'] for e in events if e.get('command',{}).get('requested_action')]
         check(f'world_{i}_exact_requested_plan',executed==plan)
         masses=[e for e in events if e.get('outcome')=='mass'];assays=[e for e in events if e.get('outcome')=='assay']
+        submitted={e.get('job_id'):e for e in events if e.get('outcome')=='assay_submitted'}
+        requested=[c['force_N'] for c in plan if c.get('action')=='elastic_test']
+        numerical=len(assays)==len(requested)
+        for assay,force in zip(assays,requested):
+            job=submitted.get(assay.get('job_id'),{})
+            numerical=numerical and job.get('parameters',{}).get('force_N')==force and result_matches(
+                report.get('process_provider','linear'),force,assay.get('result',{}),require_valid_domain=False)
+        check(f'world_{i}_requested_load_and_numerical_result',numerical)
         accepted=[e for e in events if e.get('outcome')=='result_accepted']
         check(f'world_{i}_completed',w.get('operations_completed') is True and len(accepted)==1
               and any(e.get('outcome')==report.get('requested_stage')+'_complete' for e in events))
@@ -35,7 +51,7 @@ def audit(report):
             if withdrawals:lineage=lineage and mass['step']>max(withdrawals) and assay['step']>max(withdrawals)
             result=assay.get('result',{});energy=result.get('elastic_strain_energy_J')
             domain=result.get('within_declared_domain',result.get('within_declared_small_strain_domain')) is True
-            valid=(lineage and type(energy)in(int,float) and math.isfinite(energy) and energy>0
+            valid=(lineage and numerical and type(energy)in(int,float) and math.isfinite(energy) and energy>0
                    and domain and abs(mass['mass_kg']/.008-1)<=.05)
             check(f'world_{i}_accepted_record_consistency',accept.get('mass_kg')==mass['mass_kg']
                   and accept.get('revision')==mass['revision'] and accept.get('energy_J')==energy)

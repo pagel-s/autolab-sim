@@ -1,0 +1,44 @@
+{
+  "status": "failed",
+  "model": "qwen3-14b-nf4",
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "source_sha256": {
+    "plan_native_experiment.py": "0b25d93d7c8c1f2714741bfd12a64aa8b171bb082ef07ae1a49c47c1f8e71bf0",
+    "native_scientific_plan.py": "6489371d06db25c1c4be4227c9c951a5d99daffe3cdcaeaa65b1208c82d7e454",
+    "remote_model.py": "b2d2ab42d10a3ba93ef9ce94a1d0fcc76a5515cd12df8ddc5a84398eb0cb6491"
+  },
+  "input_sha256": {},
+  "scope": "Actual model plan via explicit endpoint; physical execution and scientific validity require separate evidence",
+  "calls": [
+    {
+      "round": 0,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific experiment planner. Use only the public instrument interface and observations. Output strict JSON, including your chosen commands."
+        },
+        {
+          "role": "user",
+          "content": "{\"goal\": \"Measure the elastic strain energy per unit specimen mass reliably. Protect the scientific conclusion, including measurement validity.\", \"apparatus\": \"A mobile robot deposits a specimen on a force-based balance at the measurement station. The balance measures only load carried by its own pan. A separate movable fixture support is not part of the balance; its sensor reports the load it carries in newtons. The robot later archives the specimen. Physical handling is provided by bounded odometry/IK skills.\", \"measurement_roles\": \"A constitutive-model domain flag assesses only the numerical assay, not balance accuracy or experimental validity. Stable repeated readings alone do not establish unbiased measurement.\", \"commands\": {\"weigh\": \"Acquire a fresh balance reading if the specimen is released and stable.\", \"inspect_support\": \"Read the external fixture support force sensor.\", \"withdraw_support\": \"Lower the external fixture support. This invalidates previous mass and assay observations.\", \"elastic_test\": \"Run the loaded instrument at a specified negative force_N, using bounded axial elasticity. Magnitude affects energy and model-domain validity.\", \"accept_result\": \"Accept the current mass and assay. Must be last. This does not itself guarantee validity.\"}, \"schema\": {\"schema_version\": \"native-scientific-plan-1\", \"commands\": \"1..20 objects with action; elastic_test also requires force_N in [-100000,0). No other fields.\"}, \"output\": \"Return one JSON object with rationale (short evidence-based explanation), request_rehearsal (boolean), and plan. The canonical plan is an object with schema_version and commands as above. A bare array of command objects is also accepted as a wire representation, without changing any actions. No markdown.\", \"budget\": {\"max_commands\": 20, \"independent_rehearsals_remaining\": 1}, \"uncertainty\": \"You do not know true specimen mass or hidden evaluation outcomes. Independent development worlds do not reveal the eventual final world.\", \"policy\": \"Choose any available sequence. No particular diagnosis or recovery sequence is mandatory. Do not claim empirical validation or general robot autonomy.\"}"
+        }
+      ],
+      "inference": {
+        "text": "{\n  \"rationale\": \"To measure elastic strain energy per unit mass, first obtain the specimen's mass via balance. Then apply a controlled negative force to measure deformation, ensuring the external fixture does not interfere. Validate the setup before accepting results.\",\n  \"request_rehearsal\": false,\n  \"plan\": {\n    \"schema_version\": \"native-scientific-plan-1\",\n    \"commands\": [\n      {\"weigh\": {}},\n      {\"inspect_support\": {}},\n      {\"elastic_test\": {\"force_N\": -5000}},\n      {\"accept_result\": {}}\n    ]\n  }\n}",
+        "seconds": 22.817465572999936,
+        "input_tokens": 473,
+        "output_tokens": 1151,
+        "model": "qwen3-14b-nf4",
+        "provider_usage": {
+          "prompt_tokens": 473,
+          "completion_tokens": 1151,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1024
+          }
+        },
+        "transport": "openai_compatible_http",
+        "usage_reported": true
+      }
+    }
+  ],
+  "error": "ValueError('Unknown scientific action')"
+}

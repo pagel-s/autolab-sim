@@ -4,18 +4,29 @@ Binds localhost only. No provider fallback, secret handling, tool execution or
 hidden-policy recovery. Optional numbered-choice restriction mirrors the local
 runner's grammar assistance and is reported on every call.
 """
-import argparse,json,time,hashlib,platform,sys
+import argparse,json,time,hashlib,platform,sys,os
 sys.path.insert(0,str(__import__("pathlib").Path(__file__).resolve().parents[1]))
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,HTTPServer
-p=argparse.ArgumentParser();p.add_argument('--thinking',action='store_true');p.add_argument('--thought-token-cap',type=int,default=256);p.add_argument('--model-path',required=True);p.add_argument('--model-id',default='qwen3-14b-nf4');p.add_argument('--revision',required=True);p.add_argument('--port',type=int,default=8790);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-if not 0<=a.thought_token_cap<=768:p.error('Thought token cap must be 0..768')
+p=argparse.ArgumentParser();p.add_argument('--thinking',action='store_true');p.add_argument('--thought-token-cap',type=int,default=256);p.add_argument('--model-path',required=True);p.add_argument('--model-id',default='qwen3-14b-nf4');p.add_argument('--revision',required=True);p.add_argument('--port',type=int,default=8790);p.add_argument('--output',type=Path,required=True)
+p.add_argument('--max-output-tokens',type=int,choices=(1024,2048),default=1024);a=p.parse_args()
+if not 0<=a.thought_token_cap<=1024:p.error('Thought token cap must be 0..1024')
 a.output.mkdir(parents=True,exist_ok=False)
-report=dict(status='loading',model=a.model_id,revision=a.revision,path=str(Path(a.model_path).resolve()),quantization='bitsandbytes NF4 double quantization, BF16 compute',thinking=a.thinking,thought_token_cap=a.thought_token_cap if a.thinking else None,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),calls=0)
+report=dict(status='loading',model=a.model_id,revision=a.revision,path=str(Path(a.model_path).resolve()),quantization='bitsandbytes NF4 double quantization, BF16 compute',thinking=a.thinking,thought_token_cap=a.thought_token_cap if a.thinking else None,max_output_tokens=a.max_output_tokens,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),calls=0)
 def save():
  t=a.output/'runtime.tmp';t.write_text(json.dumps(report,indent=2)+'\n');t.replace(a.output/'runtime.json')
 save();(a.output/'source.py').write_bytes(Path(__file__).read_bytes())
 try:
+ from labenv.gpu_lease import GpuLease,watch_owning_parent,ENVIRONMENT_KEY
+ lease_source=Path(__file__).resolve().parents[1]/'labenv/gpu_lease.py'
+ (a.output/'gpu_lease.py').write_bytes(lease_source.read_bytes())
+ report['gpu_lease_source_sha256']=hashlib.sha256(lease_source.read_bytes()).hexdigest()
+ watch_owning_parent()
+ lease=GpuLease.from_environment(Path(__file__).resolve().parents[1]/'reports/.lab-gpu-owner.lock',legacy_flock=True)
+ if lease.inherited_fd is not None:
+  lease.acquire();report['gpu_lease']=lease.metadata();save()
+ else:
+  report['gpu_lease_scope']='Legacy standalone deployment: launcher must own GPU lease; no inherited descriptor'
  import torch,transformers,bitsandbytes
  from transformers import AutoModelForCausalLM,AutoTokenizer,BitsAndBytesConfig,LogitsProcessorList
  from labenv.choice_reasoning import ReasonThenChoice
@@ -41,7 +52,7 @@ try:
     if body['model']!=a.model_id:raise ValueError('Requested model does not match pinned deployment')
     if body.get('temperature',0)!=0:raise ValueError('This benchmark endpoint uses greedy decoding')
     cap=body.get('max_tokens',384)
-    if type(cap)is not int or not 1<=cap<=1024:raise ValueError('Output token limit must be 1..1024')
+    if type(cap)is not int or not 1<=cap<=a.max_output_tokens:raise ValueError('Output token limit exceeds this deployment budget')
     inputs=tokenizer.apply_chat_template(body['messages'],enable_thinking=a.thinking,add_generation_prompt=True,tokenize=True,return_dict=True,return_tensors='pt').to('cuda')
     n=int(inputs['input_ids'].shape[-1])
     if n>8192:raise ValueError('Prompt exceeds declared 8192-token memory budget')

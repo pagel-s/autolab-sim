@@ -4,24 +4,27 @@
 
 New development and qualification:
 
-- [Native parallel mobile labs](docs/native-parallel-labs.md): four contact-based
-  measurement fixtures and four robot archive transfers qualified in one GPU
-  scene. Complete end-to-end native qualification is still running after a
-  failed archive approach exposed a docking-controller issue.
+- [Native parallel mobile labs](docs/native-parallel-labs.md): **four complete mobile laboratories passed in one GPU scene**, including
+  preparation → measurement → archive, physical support recovery, nonlinear
+  Warp jobs and bounded reset isolation. Independent audits passed.
 - [Scientific rehearsal](docs/native-scientific-rehearsal.md): flexible plans,
   real local-model revision, private evaluator separation, frozen final fixture
   variations and one-command execution. Early model attempts retained flawed
   protocols; successful native agent recovery is still an open gate.
 - [Nonlinear Warp instruments](docs/nonlinear-material-provider.md): 43 CPU and
-  43 GPU numerical checks, followed by four contact-loaded fixtures and a
-  17-check coupling audit. Scope is reduced uniaxial constitutive response.
+  43 GPU numerical checks, fixture coupling and a complete four-world
+  robot-delivered nonlinear workflow. Scope is reduced uniaxial response,
+  not deformable contact, fracture or experimental calibration.
 - [Adaptive sourced materials](docs/adaptive-materials.md): two budgeted
   six-experiment contract campaigns selected each 12-candidate catalog's best
   recorded candidate. Native physical and LLM-directed acquisition remain open.
 
 Open the [native lab wall](http://127.0.0.1:8788/?view=nativeLabs) while the
 observer is running to inspect actual cameras, commands, mass lineage, model
-decisions and separate scientific outcomes. The current detailed status is in
+decisions and separate scientific outcomes. Start the viewer with
+`python3 scripts/serve_research.py --port 8788 --operator` to enable validated
+launch/owned stop controls; physical jobs survive observer restarts and hold
+their own GPU lease. The current detailed status is in
 the tracker below; partial checks do not imply complete-lab qualification.
 
 The [ten-workstream hackathon tracker](docs/expansion-status.md) is the authoritative
@@ -38,17 +41,18 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [244 tests passed](reports/native-labs-software-006/qualification.json).
-A new failure-path reporting fix preserves observed motion facts when scientific
-scoring fails; that fix has software coverage and awaits a fresh physical run.
-The full proposed frontend, native GPU-batched complete labs, broader physical
-recovery and adaptive experimentation remain open in the tracker.
+Software regression: [268 tests passed](reports/native-labs-software-008/qualification.json).
+A real GPU parent-death test passed all five lifecycle checks. Browser launch,
+stop and observer restart have runtime evidence. Live independent native
+scientific channels are implemented and undergoing physical qualification.
+Useful native agent recovery, adaptive physical campaigns, Cosmos diagnosis,
+broader embodied recovery and the full control-room frontend remain open.
 
 ## Current experimental work — 21 October 2026
 
 Use the [execution tracker](docs/expansion-status.md) and [experimental runbook](docs/expansion-runbook.md) for the current work. The goal is **Rehearse before you experiment**: evaluate whether an agent can use independent simulation to protect the scientific validity of its final laboratory experiment.
 
-Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. The [readiness audit](reports/lab-readiness.json) previously passed 29 local integration gates; the expanded audit currently has an open visual-recovery stretch gate, including mobile scientific handoff and elastic instrument coupling. The final twelve-case study has zero fatal motion errors or unintended contacts; scientific-valid counts are direct 1/4, extra reasoning 2/4 and rehearsal 2/4. A separate physical-facility audit now passes 20/20 checks for three-station scheduler execution, real docking recovery, a declared-obstacle detour, two concurrent complete labs and external HTTP control. General room layouts, native GPU-batched complete labs, richer process models and second-machine reproduction remain open in the tracker. No rehearsal advantage or new-material discovery is claimed.
+Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. The [readiness audit](reports/lab-readiness.json) previously passed 29 local integration gates; the expanded audit currently has an open visual-recovery stretch gate, including mobile scientific handoff and elastic instrument coupling. The final twelve-case study has zero fatal motion errors or unintended contacts; scientific-valid counts are direct 1/4, extra reasoning 2/4 and rehearsal 2/4. A separate physical-facility audit now passes 20/20 checks for three-station scheduler execution, real docking recovery, a declared-obstacle detour, two concurrent complete labs and external HTTP control. Four complete native GPU-batched labs and a reduced nonlinear provider are now qualified. Broader room layouts, adaptive physical campaigns, 3D process models and second-machine reproduction remain open in the tracker. No rehearsal advantage or new-material discovery is claimed.
 
 ```bash
 # Read actual acceptance evidence; nonzero means open gates remain
@@ -85,9 +89,9 @@ attempt accepted the biased measurement and remains preserved as a failure.
 Development now prioritizes physical facility features over further agent
 comparisons. The [physical facility guide](docs/physical-facility.md) covers
 scheduler-dispatched pickup, secured-grasp transport, docking recovery, contact
-weighing, a bounded elastic assay and archive delivery. Two complete labs passed
-concurrently in 537 seconds using separate Isaac processes; native GPU world
-batching is not claimed. External agents can control the same physical workflow
+weighing, a bounded elastic assay and archive delivery. Two complete labs previously passed
+concurrently in 537 seconds using separate Isaac processes. A later four-world
+native GPU scene also passed complete mobile workflows and independent reset isolation. External agents can control the same physical workflow
 through loopback observation/action tools.
 
 [Open the facility observer and both laboratory cameras](http://127.0.0.1:8785/?view=facility&facility=parallel-facilities-001%2Fworld-0&parallel=1).

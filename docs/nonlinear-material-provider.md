@@ -26,9 +26,14 @@ authored coupon parameters. [Four contact-loaded fixtures](../reports/native-lab
 passed fresh mass acquisition and two nonlinear GPU microbatches;
 the [independent coupling audit](../reports/native-labs-hyperelastic-001/coupling-audit.json)
 checks the source snapshots, job results and constitutive balance. This is
-fixture coupling, not a robot-delivered nonlinear campaign. Reproduce the audit
+fixture coupling. Reproduce the audit
 with `python3 scripts/audit_native_process.py reports/native-labs-hyperelastic-001`.
 The provider is not a
 3-D deformable-contact solver, porous-structure model, fracture/dissipation model
-or experimental validation. Existing mobile lab qualifications retain their
-original linear axial provider and evidence.
+or experimental validation. A later
+[four-world complete native workflow](../reports/native-labs-operator-377890044d0f/qualification.json)
+also passed actual robot delivery, support diagnosis/withdrawal, fresh weighing,
+nonlinear jobs and archival, with a bound independent audit. Loads −100 through
+−400 N produced stretches about 0.927 through 0.763. These authored coupons use
+μ=400 kPa, a 35×30 mm reference area and a 40 mm length. No experimental parameter
+fit or 3D compression/contact claim follows from this integration.

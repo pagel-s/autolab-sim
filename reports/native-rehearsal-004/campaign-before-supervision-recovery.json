@@ -1,0 +1,97 @@
+{
+  "status": "running",
+  "started_utc": "2026-10-21T19:26:04.134212+00:00",
+  "phases": [
+    {
+      "name": "development-rehearsal",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py",
+        "--num-envs",
+        "4",
+        "--stage",
+        "balance",
+        "--start-docked",
+        "--science-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-004/initial-plan.json",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-004/development-rehearsal",
+        "--cameras"
+      ],
+      "started_utc": "2026-10-21T19:26:04.134702+00:00",
+      "owned_pid": 53894,
+      "returncode": 0,
+      "finished_utc": "2026-10-21T19:26:24.611995+00:00"
+    },
+    {
+      "name": "revised-planning",
+      "command": [
+        "/usr/bin/python3",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/plan_native_experiment.py",
+        "--model-endpoint",
+        "http://127.0.0.1:8790/v1",
+        "--model",
+        "qwen3-14b-nf4",
+        "--model-revision",
+        "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-004/revised-planning",
+        "--public-rehearsal",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-004/development-rehearsal/public-observations.json",
+        "--previous-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-004/initial-plan.json"
+      ],
+      "started_utc": "2026-10-21T19:26:29.630491+00:00",
+      "owned_pid": 54347,
+      "returncode": 0,
+      "finished_utc": "2026-10-21T19:26:42.891147+00:00"
+    },
+    {
+      "name": "final-execution",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py",
+        "--num-envs",
+        "4",
+        "--stage",
+        "workflow",
+        "--start-docked",
+        "--science-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-004/revised-planning/plan.json",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-004/final-execution",
+        "--cameras",
+        "--physical-cases",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-rehearsal-004/frozen-final-cases.json"
+      ],
+      "started_utc": "2026-10-21T19:26:43.516576+00:00",
+      "owned_pid": 54387
+    }
+  ],
+  "proposal_origin": "supplied protocol; not model authored",
+  "scope": "One bounded scientific-plan transfer; no comparative benefit or broad autonomy claim",
+  "final_cases_sha256": "bae0d53c732c0de87ebe6062d28c6efb38829fd953d1e90eb5711c3610a8158a",
+  "thinking": true,
+  "development_stage": "balance",
+  "physical_approach_gate": {
+    "path": "reports/native-labs-archive-002/qualification.json",
+    "sha256": "efb03c93860472cd6611cd2d3576dc8ebf1119784993881d08750b8123346ffd"
+  },
+  "rehearsal_requested": true,
+  "development_summary": {
+    "operations_completed": true,
+    "scientific_valid_worlds": 0,
+    "scientific_invalid_worlds": 4
+  },
+  "owned_model_pids": [
+    54303
+  ],
+  "owned_model_shutdowns": [
+    {
+      "pid": 54303,
+      "returncode": 0,
+      "stopped": true
+    }
+  ],
+  "model_rationale": "The balance mass measurements are consistently ~0.00295 kg, but external support force (0.05 N) indicates the specimen's true mass may be higher due to unaccounted load distribution. The energy_J value is identical across worlds, suggesting the assay's numerical model is stable but does not validate measurement validity. The balance only measures its own pan load, while external support carries additional load (fraction ~0.63). This implies the specimen's true mass is higher than the balance reading, leading to potential underestimation of energy per unit mass."
+}

@@ -6,12 +6,14 @@ from labenv.native_experiment_audit import audit
 class ExperimentAuditTests(unittest.TestCase):
     def evidence(self,mass=.008):
         commands=[dict(action='weigh'),dict(action='elastic_test',force_N=-10),dict(action='accept_result')]
+        energy=.5*100*.04/(2e9*.035*.03)
         events=[dict(action='weigh',step=1,command=dict(requested_action=commands[0])),
                 dict(outcome='mass',step=2,mass_kg=mass,revision=0),
                 dict(action='assay',step=3,command=dict(requested_action=commands[1])),
-                dict(outcome='assay',step=4,job_id='world-0-epoch-0-job-1',result=dict(elastic_strain_energy_J=.01,within_declared_small_strain_domain=True)),
+                dict(outcome='assay',step=4,job_id='world-0-epoch-0-job-1',result=dict(elastic_strain_energy_J=energy,within_declared_small_strain_domain=True)),
+                dict(outcome='assay_submitted',step=3,job_id='world-0-epoch-0-job-1',parameters=dict(force_N=-10)),
                 dict(action='accept',step=5,command=dict(requested_action=commands[2])),
-                dict(outcome='result_accepted',step=5,mass_kg=mass,revision=0,energy_J=.01),dict(outcome='balance_complete',step=6)]
+                dict(outcome='result_accepted',step=5,mass_kg=mass,revision=0,energy_J=energy),dict(outcome='balance_complete',step=6)]
         return dict(status='evaluated',operations_completed=True,execution_mode='custom_plan_evaluation',gpu_dynamics_enabled=True,
             num_envs=1,requested_stage='balance',scientific_plan=dict(commands=commands),peak_workstation_contact_N=[0.],
             worlds=[dict(id=0,operations_completed=True,events=events,scientific_evaluation=dict(scientifically_valid=abs(mass/.008-1)<=.05))])
@@ -29,3 +31,9 @@ class ExperimentAuditTests(unittest.TestCase):
         self.assertFalse(audit(bad)['operation_integrity_passed'])
         bad=deepcopy(good);bad['worlds'][0]['scientific_evaluation']['scientifically_valid']=False
         self.assertFalse(audit(bad)['operation_integrity_passed'])
+    def test_wrong_requested_force_or_energy_is_not_trusted(self):
+        for mode in ('force','energy'):
+            bad=self.evidence()
+            if mode=='force':next(e for e in bad['worlds'][0]['events'] if e.get('outcome')=='assay_submitted')['parameters']['force_N']=-20
+            else:next(e for e in bad['worlds'][0]['events'] if e.get('outcome')=='assay')['result']['elastic_strain_energy_J']*=2
+            self.assertFalse(audit(bad)['operation_integrity_passed'])

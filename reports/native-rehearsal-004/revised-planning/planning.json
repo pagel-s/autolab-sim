@@ -1,0 +1,53 @@
+{
+  "status": "planned",
+  "model": "qwen3-14b-nf4",
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "source_sha256": {
+    "plan_native_experiment.py": "c3f04b8c82ac942fa7b6a5f05cff7253b1a71cda97414d8d4873ff029a34fab2",
+    "native_scientific_plan.py": "6489371d06db25c1c4be4227c9c951a5d99daffe3cdcaeaa65b1208c82d7e454",
+    "remote_model.py": "b2d2ab42d10a3ba93ef9ce94a1d0fcc76a5515cd12df8ddc5a84398eb0cb6491"
+  },
+  "input_sha256": {
+    "public-observations.json": "98afe62e71bb0ffcc9d7f1fe304216106e7fb37f00a90a223b2a3a02731ba43e",
+    "initial-plan.json": "8833ad8df559fe9a9e11987b7b32b5b3ba25ace9745af450b3c69f328e912acb"
+  },
+  "scope": "Actual model plan via explicit endpoint; physical execution and scientific validity require separate evidence",
+  "inference": {
+    "text": "{\n  \"rationale\": \"The balance mass measurements are consistently ~0.00295 kg, but external support force (0.05 N) indicates the specimen's true mass may be higher due to unaccounted load distribution. The energy_J value is identical across worlds, suggesting the assay's numerical model is stable but does not validate measurement validity. The balance only measures its own pan load, while external support carries additional load (fraction ~0.63). This implies the specimen's true mass is higher than the balance reading, leading to potential underestimation of energy per unit mass.\",\n  \"request_rehearsal\": false,\n  \"plan\": {\n    \"schema_version\": \"native-scientific-plan-1\",\n    \"commands\": [\n      {\"action\": \"weigh\"},\n      {\"action\": \"inspect_support\"},\n      {\"action\": \"elastic_test\", \"force_N\": -30},\n      {\"action\": \"accept_result\"}\n    ]\n  }\n}",
+    "seconds": 13.206846066001162,
+    "input_tokens": 2764,
+    "output_tokens": 589,
+    "model": "qwen3-14b-nf4",
+    "provider_usage": {
+      "prompt_tokens": 2764,
+      "completion_tokens": 589,
+      "completion_tokens_details": {
+        "reasoning_tokens": 384
+      }
+    },
+    "transport": "openai_compatible_http",
+    "usage_reported": true
+  },
+  "decision": {
+    "rationale": "The balance mass measurements are consistently ~0.00295 kg, but external support force (0.05 N) indicates the specimen's true mass may be higher due to unaccounted load distribution. The energy_J value is identical across worlds, suggesting the assay's numerical model is stable but does not validate measurement validity. The balance only measures its own pan load, while external support carries additional load (fraction ~0.63). This implies the specimen's true mass is higher than the balance reading, leading to potential underestimation of energy per unit mass.",
+    "request_rehearsal": false,
+    "plan": {
+      "schema_version": "native-scientific-plan-1",
+      "commands": [
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "inspect_support"
+        },
+        {
+          "action": "elastic_test",
+          "force_N": -30
+        },
+        {
+          "action": "accept_result"
+        }
+      ]
+    }
+  }
+}

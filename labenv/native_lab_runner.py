@@ -22,6 +22,7 @@ def run(args, report):
                                     subtract_frame_transforms, quat_slerp)
 
     n = args.num_envs
+    controlled=getattr(args,'control_port',None) is not None
     backend_config = json.loads(args.backend_config.read_text())
     wheel_radius = backend_config['wheel_radius_m']
     if not .09 <= wheel_radius <= .12:
@@ -149,8 +150,9 @@ def run(args, report):
                   robot_bodies=robot.body_names, is_fixed_base=robot.is_fixed_base,
                   environment_origins_m=origins.cpu().tolist(),
                   control='Privileged odometry, differential IK with arm-only gravity compensation; '+
-                    ('externally authored scientific plan' if getattr(args,'science_plan_data',None) is not None else 'reference scientific sequence')+'; no learned robot policy',
-                  steps=0, worlds=[dict(id=i, events=[], status='running',assay_force_N=-10.*(i+1)) for i in range(n)])
+                    ('live independent public scientific controllers' if controlled else 'externally authored scientific plan' if getattr(args,'science_plan_data',None) is not None else 'reference scientific sequence')+'; no learned robot policy',
+                  steps=0, worlds=[dict(id=i, events=[], status='running',
+                    assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1))) for i in range(n)])
     obstacle_sensors = [scene['obstacle_contact_'+str(j)] for j in range(len(monitored_bodies))]
     peak_obstacle = torch.zeros(n, device=device)
     report['contact_monitoring'] = dict(bodies=monitored_bodies, partners=['Bench'+str(k) for k in range(len(stations))],
@@ -182,6 +184,8 @@ def run(args, report):
         temp.write_text(json.dumps(report,indent=2)+'\n');temp.replace(args.output/'live.json')
 
     def tick():
+        if getattr(args,'cancelled',None) is not None and args.cancelled.is_set():
+            raise KeyboardInterrupt('Native laboratory cancellation requested')
         robot.set_joint_position_target_index(target=joint_pos)
         robot.set_joint_velocity_target_index(target=velocity)
         scene.write_data_to_sim()
@@ -228,9 +232,18 @@ def run(args, report):
     from copy import deepcopy
     from labenv.native_scientific_plan import compile_plan
     custom_plan=getattr(args,'science_plan_data',None)
+    custom_science=controlled or custom_plan is not None
     science_commands=compile_plan(custom_plan) if custom_plan is not None else [
         dict(kind='weigh',label='initial'),dict(kind='inspect'),dict(kind='withdraw'),
         dict(kind='weigh',label='fresh'),dict(kind='assay'),dict(kind='accept')]
+    if controlled:
+        from labenv.native_control import NativeScientificControl
+        args.control_bridge=bridge=NativeScientificControl(n)
+        port=bridge.serve(args.control_port)
+        report['public_control']=dict(endpoint=f'http://127.0.0.1:{port}',worlds=n,
+            scope='Released per-world instrument events only. Independent asynchronous scientific commands; privileged odometry/IK transport skills.')
+        (args.output/'control-service.json').write_text(json.dumps(report['public_control'],indent=2)+'\n')
+        science_commands=[dict(kind='await_scientific_action')]
     from labenv.native_jobs import NativeInstrumentJobs
     from labenv.native_process import parameters as process_parameters, solve as solve_process, within_domain
     instrument_jobs=NativeInstrumentJobs(n,max_delay_steps=64)
@@ -349,10 +362,21 @@ def run(args, report):
                 if kind=='navigate' and q.get('dock'):
                     from labenv.native_navigation import NativeDockController
                     s['dock_controller']=NativeDockController(q['goal'])
+                if kind=='await_scientific_action':bridge.ready(i,report['worlds'][i]['events'])
             finished = False
             age = s['age']
             if kind == 'wait':
                 finished = age >= q['ticks']
+            elif kind=='await_scientific_action':
+                chosen=bridge.take(i)
+                if chosen is not None:
+                    history=report['requested_scientific_plans'][str(i)]
+                    if chosen['kind']=='weigh':chosen['label']='initial' if not any(c['action']=='weigh' for c in history) else 'fresh' if s['support_revision'] else 'repeat'
+                    history.append(chosen['requested_action'])
+                    queues[i][s['index']]=chosen
+                    if chosen['kind']!='accept':queues[i].insert(s['index']+1,dict(kind='await_scientific_action'))
+                    s.update(initialized=False,age=0)
+                continue
             elif kind == 'feet':
                 t = min(1., age/240)
                 joint_pos[i,foot_ids] = s['feet_start']*(1-t)+q['value']*t
@@ -481,7 +505,7 @@ def run(args, report):
                 report['worlds'][i]['scientific_evaluation']=dict(scientifically_valid=valid,relative_mass_error=error,
                     specific_elastic_energy_J_per_kg=s['assay']['elastic_strain_energy_J']/s['mass']['kg'],
                     scope='Private evaluation: bounded numerical '+args.process_provider+' provider and authored mass; not exposed in public observations')
-                if not valid and custom_plan is None:
+                if not valid and not custom_science:
                     raise RuntimeError(f'World {i} scientific validity failed: {error}')
                 # An agent may finish operations while accepting an invalid
                 # measurement. Keep that scientifically consequential failure;
@@ -493,9 +517,10 @@ def run(args, report):
                 s.update(index=s['index']+1, initialized=False, age=0)
                 if s['index']==len(queues[i]):
                     s['done']=True
-                    report['worlds'][i].update(status='completed' if custom_plan is not None else 'passed',
+                    report['worlds'][i].update(status='completed' if custom_science else 'passed',
                                              operations_completed=True,final_sample_position_m=sample_pos[i].tolist())
                     event(i,outcome='workflow_complete' if args.stage=='workflow' else args.stage+'_complete')
+                    if controlled:bridge.archived(i,report['worlds'][i]['events'],args.stage)
             else:
                 s['age']+=8
         instrument_jobs.dispatch(report['steps'],lambda inputs:solve_process(args.process_provider,inputs))
@@ -530,11 +555,11 @@ def run(args, report):
         raise RuntimeError('Native laboratory step budget exhausted')
     elapsed=time.perf_counter()-started
     evaluations=[w.get('scientific_evaluation',{}).get('scientifically_valid') for w in report['worlds']]
-    report.update(status='evaluated' if custom_plan is not None else 'passed' if args.stage=='workflow' else args.stage+'_passed',
+    report.update(status='evaluated' if custom_science else 'passed' if args.stage=='workflow' else args.stage+'_passed',
                   operations_completed=True,
                   scientific_valid_worlds=sum(v is True for v in evaluations),
                   scientific_invalid_worlds=sum(v is False for v in evaluations),
-                  workflow_qualified=args.stage=='workflow' and custom_plan is None, elapsed_seconds=elapsed,
+                  workflow_qualified=args.stage=='workflow' and not custom_science, elapsed_seconds=elapsed,
                   environment_steps_per_second=(report['steps']-240)*n/elapsed,
                   timing_scope='Physical workflow after startup and initial settling')
     save_progress()

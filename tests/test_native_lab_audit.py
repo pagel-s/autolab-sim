@@ -22,6 +22,15 @@ def fixture():
 
 
 class NativeAuditTests(unittest.TestCase):
+    def test_finite_strain_provider_is_checked_against_independent_constitutive_reference(self):
+        p=fixture();p['process_provider']='hyperelastic'
+        for w in p['worlds']:
+            w['assay_force_N']=-320.25
+            assay=next(e for e in w['events'] if e.get('outcome')=='assay')
+            assay['result']=dict(stretch=.8,elastic_strain_energy_J=1.176,within_declared_domain=True)
+        self.assertEqual(audit(p)['status'],'passed')
+        p['worlds'][0]['events'][-4]['result']['elastic_strain_energy_J']=2.
+        self.assertEqual(audit(p)['status'],'failed')
     def test_complete_bounded_evidence_passes(self):
         self.assertEqual(audit(fixture())['status'],'passed')
 

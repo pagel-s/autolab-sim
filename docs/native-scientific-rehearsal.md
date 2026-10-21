@@ -27,7 +27,8 @@ flock -x reports/.lab-gpu-owner.lock python3 scripts/run_native_rehearsal.py \
 This mode begins with an explicitly supplied protocol, **not a model-authored
 proposal**. Four physical development fixtures execute it. The real model receives
 only `public-observations.json`, chooses its own revised commands and rationale,
-then four separate full mobile workflows execute the revision. Final support
+then four separate full mobile workflows execute the chosen plan, including
+when the model decides not to revise it. Final support
 variations are frozen before development or inference; they include clearance
 and three support heights. They are private scene inputs, not planner feedback.
 This is a small authored transfer exercise, not a held-out benchmark population.
@@ -35,7 +36,11 @@ This is a small authored transfer exercise, not a held-out benchmark population.
 Omit `--initial-proposal` to let the model choose its initial plan and whether to
 spend the available rehearsal credit. That path requires separate runtime
 qualification. Model parsing failures and unsuccessful scientific plans are
-retained; no automatic response repair or recovery recipe is inserted.
+retained; no scientific action repair or recovery recipe is inserted. The wire
+protocol accepts a bare command array by wrapping only its version/container.
+Explicit individual command syntax is supplied, without a required action order.
+`--review-rounds 1` enables one declared model-authored self-review; malformed
+JSON still fails immediately without an implicit retry.
 
 The campaign writes model prompts/responses, token costs, plan hashes, physical
 events, source snapshots, audits and owned-service shutdown evidence. Its
@@ -56,7 +61,9 @@ rehearsal. Neither mode reveals the eventual final episode to the planner.
 
 Open the native lab wall at `http://127.0.0.1:8788/?view=nativeLabs` and select
 the campaign's development rehearsal or final execution. The wall shows actual
-simulator snapshots and recorded decisions; it does not command the robot.
+simulator snapshots and recorded decisions. `serve_research.py --operator` adds
+validated launch and owned stop controls; these human control routes are excluded
+from agent inputs.
 
 ## Scope
 
