@@ -21,6 +21,7 @@ from labenv.agents import action_menu
 from labenv.measurement_tools import PublicMeasurementStore
 from labenv.provenance import source_manifest
 from labenv.public_affordances import available_actions, weigh_all_first, INTERFACE_VERSION
+from labenv.guards import parse_guards, specimen_observations, first_failure
 
 p=argparse.ArgumentParser()
 p.add_argument('--evidence-history',action='store_true',help='Development harness: retain recent tool outcomes and expose global call budget')
@@ -51,6 +52,8 @@ planning = json.loads(a.planning_record.read_text()) if a.planning_record else N
 if planning and (planning.get('schema')!='autolab.public-planning.v1' or planning.get('domain')!=a.domain):
     p.error('Planning record schema/domain mismatch')
 if a.balance_support and a.domain!='materials':p.error('Balance diagnostics require materials')
+# Planner-written guards are enforced on public observations only.
+guards=parse_guards((planning or {}).get('execution_guards') or [])
 if a.swap_materials and a.domain!='materials':
     p.error('--swap-materials applies only to the two-specimen materials cell')
 out=a.output_dir or ROOT/'reports/runs'/('full-cell-'+a.domain+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6])
@@ -96,6 +99,7 @@ save()
 publish_progress(out,phase='starting_simulator')
 backend=env=video=None
 calls=[];trace=[];released={};raw_results={};submission=None;invalidated_jobs=set();measurement_revisions=[]
+support_force={};guard_rejections=[]
 try:
     if a.domain=='biology':
         from labenv.biology_backend import BiologyBackend as Backend
@@ -175,6 +179,8 @@ try:
             public['choices']=[dict(choice=i,command=choice) for i,choice in enumerate(choices)]
         if a.balance_support:
             system += ' Additional instrument tools: inspect_support measures external support contact force; withdraw_support retracts that support; reweigh refreshes an already released mass for a specimen at the balance. Accepted placement alone does not certify measurement quality. Support motion makes the old reading stale; neither robot motion nor arithmetic refreshes it. Choose diagnostics if needed to protect your conclusion.'
+        if guards:
+            system += ' The planning guards in planning_brief.execution_guards are enforced: an action that violates one is rejected with the reason; satisfy the guard, then retry.'
         if a.weigh_all_first:
             system += ' Compression is available only after every specimen has a released mass. A weighed specimen waiting uncompressed at the compression fixture can be returned to a free balance to reweigh it.'
         messages=[dict(role='system',content=system),dict(role='user',content=json.dumps(public,separators=(',',':')))]
@@ -197,7 +203,11 @@ try:
             command=dict(action='invalid_model_output')
         publish_progress(out,phase='executing_command',command=command,feedback=last,model_calls=len(calls),physics_steps=backend.physics_steps)
         video.label=f"{a.domain.title()} | LLM action {turn+1}: "+json.dumps(command)
-        if a.balance_support and command in choices and command.get('action') in ('inspect_support','withdraw_support','reweigh'):
+        failure=first_failure(guards,command,specimen_observations(obs,released,support_force)) if guards and command in choices else None
+        if failure:
+            last=dict(outcome='rejected',code='guard_failed',**failure)
+            guard_rejections.append(dict(call_index=len(calls)-1,command=command,**failure))
+        elif a.balance_support and command in choices and command.get('action') in ('inspect_support','withdraw_support','reweigh'):
             action=command['action']
             if action=='withdraw_support':
                 last=dict(outcome='accepted',**backend.withdraw_support())
@@ -208,7 +218,9 @@ try:
                         if jid in released:released[jid]['measurement_current']=False
             else:
                 index=int(command['sample'].split('-')[1]);sid=config['samples'][index]['id']
-                if action=='inspect_support':last=dict(outcome='accepted',**backend.inspect_support(sid))
+                if action=='inspect_support':
+                    last=dict(outcome='accepted',**backend.inspect_support(sid))
+                    support_force[command['sample']]=last['external_contact_force_N']
                 else:
                     reading=backend.reweigh(sid)
                     jid=next(j for j,v in obs['jobs'].items() if v['sample']==command['sample'] and v['step']=='weigh' and v['result_read'])
@@ -252,7 +264,7 @@ try:
         if submission or (terminal and not success):break
     evidence=env.evaluator_report()
     operational=evidence['success']
-    score=dict(operational_success=operational,scientifically_valid=False,
+    score=dict(operational_success=operational,scientifically_valid=False,guard_rejections=len(guard_rejections),
                unintended_contacts=len(evidence['backend']['collision_events']),
                physics_steps=evidence['backend']['physics_steps'])
     if evidence.get('error'):
@@ -291,6 +303,7 @@ try:
                              video_clock='Physics time; inference and discrete-event waits omitted')]
     report['status']='completed'
     report['measurement_revisions']=measurement_revisions
+    report['guards']=dict(enforced=guards,rejections=guard_rejections)
     with gzip.open(out/'physical-evidence.json.gz','wt') as f:json.dump(evidence,f)
     (out/'released-measurements.json').write_text(json.dumps(raw_results,indent=2)+'\n')
 except Exception as exc:

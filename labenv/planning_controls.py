@@ -3,14 +3,18 @@
 oracle_rehearsal: the harness runs an informative diagnostic plan; the model only interprets it.
 oracle_brief: the execution agent receives the correct procedure; no planning model call.
 placebo_brief: the execution agent is warned about support interference without data or procedure.
+rehearsal_guard: as rehearsal, but the planner also writes guards the harness enforces (labenv/guards.py).
 """
 
-PLANNING_CONDITIONS = ('direct', 'extra_reasoning', 'rehearsal', 'oracle_rehearsal', 'oracle_brief', 'placebo_brief')
-MODEL_PLANNING_CONDITIONS = ('extra_reasoning', 'rehearsal', 'oracle_rehearsal')
-REHEARSAL_CONDITIONS = ('rehearsal', 'oracle_rehearsal')
+PLANNING_CONDITIONS = ('direct', 'extra_reasoning', 'rehearsal', 'oracle_rehearsal', 'oracle_brief', 'placebo_brief',
+                       'rehearsal_guard')
+MODEL_PLANNING_CONDITIONS = ('extra_reasoning', 'rehearsal', 'oracle_rehearsal', 'rehearsal_guard')
+REHEARSAL_CONDITIONS = ('rehearsal', 'oracle_rehearsal', 'rehearsal_guard')
+AGENT_REHEARSAL_CONDITIONS = ('rehearsal', 'rehearsal_guard')
 
 # Public planning records are read by the execution agent; never reveal a control arm's purpose.
-PUBLIC_LABELS = {'oracle_rehearsal': 'rehearsal', 'oracle_brief': 'briefed', 'placebo_brief': 'briefed'}
+PUBLIC_LABELS = {'oracle_rehearsal': 'rehearsal', 'oracle_brief': 'briefed', 'placebo_brief': 'briefed',
+                 'rehearsal_guard': 'rehearsal'}
 
 # Includes the corrective action the agent-designed rehearsals never tried.
 ORACLE_REHEARSAL_PLAN = ['inspect_support', 'withdraw_support', 'reweigh', 'inspect_support']

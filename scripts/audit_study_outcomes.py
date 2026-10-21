@@ -70,7 +70,8 @@ def audit(comparison):
                                   scientifically_valid=sum('scientifically_valid' in row['categories'] for row in selected),
                                   specimens_initially_biased=sum(s['initially_biased'] for s in specimens),
                                   specimens_corrected=sum(s['corrected'] for s in specimens),
-                                  episodes_without_scored_masses=sum(row['specimens'] is None for row in selected))
+                                  episodes_without_scored_masses=sum(row['specimens'] is None for row in selected),
+                                  guard_rejections=sum((row['score'] or {}).get('guard_rejections',0) for row in selected))
     expected=len(study['spec']['cases'])*len(study['spec']['conditions'])*len(study['spec'].get('sample_seeds',[None]))
     return dict(status='complete' if len(rows)==expected else 'partial',source=str(comparison),
                 observed_cases=len(rows),expected_cases=expected,counts=counts,breakdown=breakdown,rows=rows,

@@ -16,7 +16,8 @@ sys.path.insert(0,str(ROOT))
 from labenv.run_events import publish_progress
 from labenv.contact_replay import DIAGNOSTIC_TOOLS
 from labenv.planning_controls import (PLANNING_CONDITIONS, MODEL_PLANNING_CONDITIONS, REHEARSAL_CONDITIONS,
-                                      ORACLE_REHEARSAL_PLAN, FIXED_BRIEFS, PUBLIC_LABELS)
+                                      AGENT_REHEARSAL_CONDITIONS, ORACLE_REHEARSAL_PLAN, FIXED_BRIEFS, PUBLIC_LABELS)
+from labenv.guards import GUARD_FORMAT, GuardError, parse_guards
 
 p=argparse.ArgumentParser()
 p.add_argument('--model-path')
@@ -76,6 +77,7 @@ try:
         elif rehearsal:
             tool='You may choose {"action":"rehearse","plan":[...]} where plan is an array of action NAME STRINGS (never objects), e.g. ["inspect_support","accept"]. Allowed strings: inspect_support, withdraw_support, reweigh, accept. This tests 1–4 diagnostic actions on separate live GPU contact fixtures, at most twice. Use this only if it answers a useful uncertainty. '
         else:tool='You can reason about the plan but have no simulation tool. '
+        if a.condition=='rehearsal_guard':tool+=GUARD_FORMAT
         messages=[dict(role='system',content=(
             'Prepare a laboratory execution brief. Return one JSON object each turn. '
             'Use {"action":"finish","brief":"..."} when ready. '
@@ -92,16 +94,21 @@ try:
                 command=json.loads(text)
                 if not isinstance(command,dict):raise ValueError('JSON object required')
                 if command.get('action')=='finish' and isinstance(command.get('brief'),str):
+                    if a.condition=='rehearsal_guard':
+                        # Invalid guards are returned to the planner; the brief is kept only with valid guards.
+                        public['execution_guards']=parse_guards(command.get('guards'))
                     public['execution_brief']=command['brief'][:8000];break
-                if command.get('action')=='rehearse' and rehearsal and a.condition=='rehearsal':
+                if command.get('action')=='rehearse' and rehearsal and a.condition in AGENT_REHEARSAL_CONDITIONS:
                     publish_progress(a.output,phase='gpu_rehearsal',command=command,model_calls=turn+1)
                     result=rehearsal.run(command.get('plan'))
                     public['evidence'].append(dict(request=command,result=result))
                 else:result={'rejected':'Select an available action.'}
+            except GuardError as exc:
+                result={'rejected':'Invalid guards: '+str(exc)}
             except (ValueError,TypeError,IndexError):
                 result={'rejected':'Return one valid JSON action.'}
             messages.append(dict(role='user',content=json.dumps(result)))
-    report.update(status='completed',brief_submitted=bool(public['execution_brief']),
+    report.update(status='completed',brief_submitted=bool(public['execution_brief']),guards=public.get('execution_guards'),
                   rehearsal_batches=len(rehearsal.audit) if rehearsal else 0,
                   evaluator_only_audit=rehearsal.audit if rehearsal else [])
 except Exception as exc:

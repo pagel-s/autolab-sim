@@ -42,6 +42,7 @@ One planning sample per condition; descriptive only.
 | Per-specimen correction and separate protocol completion in the audit | `scripts/audit_study_outcomes.py` → `specimen-audit.json` |
 | Seeded sampled decoding (server, remote and local clients) | `labenv/remote_model.py`, `labenv/local_model.py`, `scripts/serve_local_quantized_agent.py` |
 | Control arms: `oracle_rehearsal`, `oracle_brief`, `placebo_brief` | `labenv/planning_controls.py`, `scripts/plan_with_gpu_rehearsal.py` |
+| New arm: `rehearsal_guard`, planner-written guards enforced during execution | `labenv/guards.py`, `scripts/run_full_cell_agent.py` |
 | `--weigh-all-first`: compression waits for all masses; a waiting specimen can return to the balance | `labenv/public_affordances.py`, `scripts/run_full_cell_agent.py` |
 | Repeats per seed and the new flags in batches | `scripts/run_expansion_batch.py`, `scripts/summarize_expansion.py` |
 
@@ -56,18 +57,46 @@ execution agent reads the planning record.
 | `placebo_brief` vs `direct` | Does a warning alone, with no data, change behaviour? |
 | `oracle_rehearsal` vs `rehearsal` | Do rehearsals fail because the agent omits the corrective action? |
 | `rehearsal` vs `extra_reasoning` | Rehearsal benefit at matched planning call cap. |
+| `rehearsal_guard` vs `rehearsal` | Does rehearsal help more when it produces enforced checks instead of advice? |
+
+## Rehearsal that writes guards
+
+Because the executor ignored correct prose, `rehearsal_guard` turns rehearsal
+findings into checks the harness enforces. The planner rehearses as in
+`rehearsal`, then returns up to three guards with its brief
+(`labenv/guards.py`), for example:
+
+```json
+{"before": "pick", "from": "balance",
+ "require": {"observation": "external_contact_force_N", "op": "<=", "value": 0.001}}
+```
+
+- `before`: `pick`, `start_job` or `recommend`, optionally narrowed by `from`
+  (pick location) or `step` (start_job step).
+- `observation`: `external_contact_force_N` (latest `inspect_support` for that
+  specimen) or `measurement_current` (every released mass for that specimen is current).
+- A violating action, or one whose observation was never made, is rejected with
+  `code: guard_failed` and the reason; the agent must satisfy the guard and retry.
+- Invalid guards are returned to the planner to correct within its call cap.
+- Guards read only public observations. An over-strict guard can block the
+  episode; that is scored, not repaired. Rejections are counted per run.
+
+Replaying the retained `shared-a-extra_reasoning` trace, the force guard above
+would have blocked specimen 0 from leaving the balance before any support
+inspection, the specimen that was accepted 73% light
+(`tests/test_guards.py`).
 
 ## Running (GPU host)
 
-Both specs sample at temperature 0.7 with seeds 1–3. The ablation is 72 runs
-(about 10 hours sequentially at ~8 minutes per run); weigh-all-first is 18.
+Both specs sample at temperature 0.7 with seeds 1–3. The ablation is 84 runs
+(about 11 hours sequentially at ~8 minutes per run); weigh-all-first is 18.
 
 ### Parallel, one worker per GPU
 
 Each worker owns one GPU running its own model server and one Isaac process at a
 time (the pair used ~13 GB on a 16 GB card). Separate servers matter: inference
 is 40–50% of each run, and per-process seeding keeps sampled runs reproducible.
-With six GPUs the ablation should take roughly 1.5–2 hours.
+With six GPUs the ablation should take roughly 2 hours.
 
 ```sh
 # Starts servers on ports 8790+GPU and prints the --worker flags

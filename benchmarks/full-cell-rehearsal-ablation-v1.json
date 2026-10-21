@@ -7,7 +7,8 @@
     "rehearsal",
     "oracle_rehearsal",
     "oracle_brief",
-    "placebo_brief"
+    "placebo_brief",
+    "rehearsal_guard"
   ],
   "model_call_cap_total": 64,
   "output_token_cap_per_call": 512,
@@ -75,18 +76,21 @@
     "execution_wall_seconds",
     "protocol_completed",
     "specimens_initially_biased",
-    "specimens_corrected"
+    "specimens_corrected",
+    "guard_rejections"
   ],
   "hypotheses": {
     "oracle_brief vs direct": "Ceiling of execution-agent compliance with a correct procedure.",
     "placebo_brief vs direct": "Whether warning text alone, without data, changes diagnostic behaviour.",
     "oracle_rehearsal vs rehearsal": "Whether agent-designed rehearsals fail because they omit the corrective action.",
-    "rehearsal vs extra_reasoning": "Rehearsal benefit at matched planning call cap."
+    "rehearsal vs extra_reasoning": "Rehearsal benefit at matched planning call cap.",
+    "rehearsal_guard vs rehearsal": "Whether rehearsal that compiles into enforced guards outperforms rehearsal that only writes advice."
   },
   "limitations": [
     "Three sampled repetitions per case and condition at temperature 0.7; exploratory, not powered for significance.",
     "oracle_brief and placebo_brief make no planning model calls, so they keep the full execution call budget.",
     "oracle_rehearsal runs a harness-chosen plan; only the brief is model-written.",
+    "rehearsal_guard guards are planner-written over two public observations (support force, measurement currency); an over-strict guard can block completion, which is scored, not repaired.",
     "Control arms carry blinded public planning labels.",
     "Same two published material records; swapped assignments are not new materials.",
     "Separate instrumented positioning support is an authored benchmark fixture, not a validated commercial balance failure distribution.",

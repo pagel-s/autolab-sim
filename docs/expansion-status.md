@@ -12,7 +12,8 @@ See [rehearsal ablation](rehearsal-ablation.md). Trace review of
 agent rehearsals that never tried `withdraw_support`, and an executor that ignored
 a correct brief. Per-specimen re-scoring: rehearsal corrected 2/4 biased
 specimens, extra reasoning 0/4. Prepared: `full-cell-rehearsal-ablation-v1`
-(72 sampled runs, oracle/placebo arms) and `full-cell-weigh-all-first-v1`
+(84 sampled runs, oracle/placebo arms and `rehearsal_guard`, where rehearsal
+writes enforced guards instead of advice) and `full-cell-weigh-all-first-v1`
 (18 runs; its compression->balance route needs physical qualification first).
 Parallel batches use one worker per GPU. Software only; no Isaac evidence yet.
 
