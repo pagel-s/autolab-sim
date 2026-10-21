@@ -9,6 +9,26 @@ from tests.test_native_agent import FakeModel
 
 
 class VisualNativeAgentTests(unittest.TestCase):
+    def test_separate_visual_description_receives_images_without_sensor_readings_or_policy(self):
+        control=NativeScientificControl(1);port=control.serve(0)
+        try:
+            views={name:dict(png=name.encode(),step=120) for name in ('oblique','side','overhead')}
+            control.ready(0,[dict(step=120,outcome='mass',mass_kg=.003123,revision=0)],views)
+            with tempfile.TemporaryDirectory() as tmp:
+                model=FakeModel('inspect_support');path=Path(tmp)/'agent.json'
+                agent=NativeVisualScientificAgent(model,'pinned',0,path,camera_endpoint=f'http://127.0.0.1:{port}',describe=True)
+                self.assertEqual(agent.act(control.observe(0)),dict(action='inspect_support'))
+                self.assertEqual(len(model.calls),2)
+                first=model.calls[0]['messages']
+                self.assertEqual(sum(p['type']=='image_url' for p in first[1]['content']),3)
+                self.assertNotIn('0.003123',json.dumps(first))
+                self.assertNotIn('choices',json.dumps(first))
+                self.assertIn('0.003123',json.dumps(model.calls[1]['messages']))
+                row=json.loads(path.read_text())['decisions'][0]
+                self.assertEqual(row['explanation'],'This is the model-selected public explanation.')
+                self.assertEqual(len(row['calls']),2)
+        finally:control.close()
+
     def test_actual_input_bytes_match_own_revision_and_all_three_views(self):
         control=NativeScientificControl(2);port=control.serve(0)
         try:

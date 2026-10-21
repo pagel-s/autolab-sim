@@ -1,0 +1,86 @@
+{
+  "status": "failed",
+  "started_utc": "2026-10-21T21:56:20.536309+00:00",
+  "phases": [
+    {
+      "name": "initial-planning",
+      "command": [
+        "/usr/bin/python3",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/plan_native_experiment.py",
+        "--model-endpoint",
+        "http://127.0.0.1:8790/v1",
+        "--model",
+        "qwen3-14b-nf4",
+        "--model-revision",
+        "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-autonomous-planning-001/initial-planning",
+        "--output-token-cap",
+        "2048",
+        "--review-rounds",
+        "1"
+      ],
+      "started_utc": "2026-10-21T21:58:58.727621+00:00",
+      "owned_pid": 111058,
+      "returncode": 0,
+      "finished_utc": "2026-10-21T21:59:46.063581+00:00"
+    },
+    {
+      "name": "final-execution",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py",
+        "--num-envs",
+        "4",
+        "--stage",
+        "workflow",
+        "--start-docked",
+        "--science-plan",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-autonomous-planning-001/initial-planning/plan.json",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-autonomous-planning-001/final-execution",
+        "--cameras",
+        "--physical-cases",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-autonomous-planning-001/frozen-final-cases.json"
+      ],
+      "started_utc": "2026-10-21T21:59:46.688640+00:00",
+      "owned_pid": 111161,
+      "returncode": 1,
+      "finished_utc": "2026-10-21T22:07:45.265381+00:00"
+    }
+  ],
+  "proposal_origin": "model authored",
+  "scope": "One bounded scientific-plan transfer; no comparative benefit or broad autonomy claim",
+  "final_cases_sha256": "bae0d53c732c0de87ebe6062d28c6efb38829fd953d1e90eb5711c3610a8158a",
+  "thinking": true,
+  "development_stage": "balance",
+  "coordinator_pid": 110465,
+  "thought_token_cap": 1024,
+  "output_token_cap": 2048,
+  "review_rounds": 1,
+  "harness_sha256": "c92691531b5e5433fb2a07f034a79e613f11d71939e6d351164dd2ae9b7a6be7",
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 110465,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "physical_approach_gate": {
+    "path": "reports/native-labs-archive-002/qualification.json",
+    "sha256": "efb03c93860472cd6611cd2d3576dc8ebf1119784993881d08750b8123346ffd"
+  },
+  "owned_model_pids": [
+    111002
+  ],
+  "owned_model_shutdowns": [
+    {
+      "pid": 111002,
+      "returncode": 0,
+      "stopped": true
+    }
+  ],
+  "rehearsal_requested": false,
+  "error": "RuntimeError('final-execution failed; inspect its retained log and artifacts')",
+  "finished_utc": "2026-10-21T22:07:45.265735+00:00"
+}

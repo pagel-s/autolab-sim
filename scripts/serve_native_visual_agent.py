@@ -43,8 +43,10 @@ try:
     expected_temperature=.6 if a.decoding=='sampled' else 0
     if body['model']!=a.model_id or body.get('temperature',0)!=expected_temperature:raise ValueError('Request must match the pinned model and declared decoding temperature')
     if type(cap)is not int or not 1<=cap<=(4096 if a.thinking=='on' else 512):raise ValueError('Invalid token cap')
-    choices=body['response_format']['json_schema']['schema']['properties']['choice']['enum']
-    if not choices or len(choices)>256 or any(type(x)is not int for x in choices):raise ValueError('Numbered choices required')
+    choices=None
+    if body.get('response_format'):
+     choices=body['response_format']['json_schema']['schema']['properties']['choice']['enum']
+     if not choices or len(choices)>256 or any(type(x)is not int for x in choices):raise ValueError('Numbered choices required')
     content=[];media=[];images=[]
     for message in body['messages']:
      c=message['content']
@@ -62,7 +64,7 @@ try:
     inputs=processor.apply_chat_template(messages_for_cosmos(content,media,a.thinking=='on'),tokenize=True,enable_thinking=a.thinking=='on',add_generation_prompt=True,return_dict=True,return_tensors='pt').to(model.device,torch.bfloat16)
     promptlen=inputs['input_ids'].shape[-1]
     if promptlen>10000:raise ValueError('Prompt exceeds declared context budget')
-    options=[tokenizer.encode(json.dumps(dict(choice=i)),add_special_tokens=False) for i in choices]
+    options=[tokenizer.encode(json.dumps(dict(choice=i)),add_special_tokens=False) for i in choices] if choices is not None else None
     def allowed(batch,ids):
      prefix=ids[promptlen:].tolist();matches=[x for x in options if x[:len(prefix)]==prefix]
      result=sorted({x[len(prefix)] if len(x)>len(prefix) else tokenizer.eos_token_id for x in matches})
@@ -74,7 +76,7 @@ try:
      ending=tokenizer.encode('</think>',add_special_tokens=False)
      if len(ending)!=1:raise ValueError('Bounded reasoning requires one terminator token')
      kwargs=dict(logits_processor=LogitsProcessorList([ReasonThenChoice(promptlen,ending[0],tokenizer.eos_token_id,thought_cap,options)]))
-    else:kwargs=dict(prefix_allowed_tokens_fn=allowed)
+    else:kwargs=dict(prefix_allowed_tokens_fn=allowed) if options is not None else {}
     sample_seed=(a.seed+int(hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()[:8],16))%(2**31)
     if a.decoding=='sampled':
      torch.manual_seed(sample_seed);kwargs.update(temperature=.6,top_p=.95,top_k=20,repetition_penalty=1.)
@@ -85,9 +87,9 @@ try:
      if ending[0] not in suffix:raise ValueError('Reasoning terminator missing from generated tokens')
      boundary=suffix.index(ending[0]);text=tokenizer.decode(suffix[boundary+1:],skip_special_tokens=True).strip()
      if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0].strip()
-     parse_model_choice(text,choices)
+     if choices is not None:parse_model_choice(text,choices)
     usage=dict(prompt_tokens=promptlen,completion_tokens=int(output.shape[-1]-promptlen),completion_tokens_details=dict(reasoning_tokens=boundary if a.thinking=='on' else 0));r['calls']+=1;save()
-    with (a.output/'calls.jsonl').open('a') as f:f.write(json.dumps(dict(call=r['calls'],image_sha256=images,text=text,usage=usage,seconds=time.perf_counter()-start,thinking=a.thinking=='on',thought_token_cap=thought_cap,decoding=a.decoding,sampling_seed=sample_seed if a.decoding=='sampled' else None,temperature=expected_temperature,choice_grammar=True,raw_text=raw_text))+'\n')
+    with (a.output/'calls.jsonl').open('a') as f:f.write(json.dumps(dict(call=r['calls'],image_sha256=images,text=text,usage=usage,seconds=time.perf_counter()-start,thinking=a.thinking=='on',thought_token_cap=thought_cap,decoding=a.decoding,sampling_seed=sample_seed if a.decoding=='sampled' else None,temperature=expected_temperature,choice_grammar=choices is not None,raw_text=raw_text))+'\n')
     self.reply(200,dict(model=a.model_id,choices=[dict(message=dict(role='assistant',content=text))],usage=usage))
    except Exception as exc:
     with (a.output/'failed-calls.jsonl').open('a') as f:f.write(json.dumps(dict(error=repr(exc),raw_text=locals().get('raw_text'),image_sha256=locals().get('images',[])))+'\n')

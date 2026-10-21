@@ -16,9 +16,11 @@ four-world reference qualification and the observer on port 8788. Do not launch
 another simulator outside the shared GPU lock while a campaign owns it.
 
 The [adaptive materials guide](adaptive-materials.md) covers sourced finite-library
-selection with uncertainty and budgets. The three-trial fixed-cell physical pilot
-passed 24 checks; the two six-trial catalog results use recorded-data contracts.
-Native mobile and LLM-directed adaptive campaigns remain unqualified.
+selection with uncertainty and budgets. The six-trial fixed-cell physical campaign
+passed 42 checks; its two earlier catalog results use recorded-data contracts.
+The guide also documents the new real-model acquisition launcher and two-stage
+audit. Its six-trial physical/model audit passed 42/54 checks, with reference
+handling and analysis. Native mobile adaptive execution remains unqualified.
 
 ## Latest model-transfer qualification
 
@@ -28,14 +30,25 @@ revision. Its supplied initial protocol and mandatory rehearsal must remain
 explicit. The model explanation was inconsistent with its corrective commands;
 no comparative rehearsal advantage is established.
 
+The newer optional-initial-planning path ran with no supplied protocol: its model
+skipped rehearsal and proposed stale measurement lineage. It failed physical
+execution, with no accepted results. `audit_native_campaign.py` supports both
+paths, preserves the choice to skip rehearsal and separates actual model
+authorship from scientific success.
+
 ```bash
 python3 scripts/audit_native_transfer.py reports/native-rehearsal-005
+python3 scripts/audit_native_campaign.py reports/native-rehearsal-005
 ```
 
 [Live agent and camera guide](live-native-agents.md) documents independent model
 contexts, verified image inputs, retained failed attempts and optional external
 text endpoints. Public-only reference controllers passed all four complete native
 mobile worlds; the live 4B and Cosmos diagnostic actors did not pass science.
+
+The observer's **Materials scientist** tab shows budgeted campaign decisions and
+measured performance. It distinguishes published compression records from actual
+simulated weighing and never labels a progress file as verified process liveness.
 
 ## Native operator and current accepted run
 

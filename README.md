@@ -19,9 +19,11 @@ New development and qualification:
   not deformable contact, fracture or experimental calibration.
 - [Adaptive sourced materials](docs/adaptive-materials.md): two budgeted
   six-experiment contract campaigns selected each 12-candidate catalog's best
-  recorded candidate. A three-trial fixed-cell physical pilot passed 24 checks,
-  coupling force weighing to published compression curves. Native mobile and
-  LLM-directed acquisition remain open.
+  recorded candidate. A six-trial fixed-cell physical campaign passed 42 checks,
+  coupling force weighing to published compression curves. A real 4B model also
+  selected six specimens and passed 42 physical / 54 model-choice audit checks;
+  reference skills handle motion, analysis and final recommendation. Native
+  mobile adaptive campaigns remain open.
 
 Open the [native lab wall](http://127.0.0.1:8788/?view=nativeLabs) while the
 observer is running to inspect actual cameras, commands, mass lineage, model
@@ -30,6 +32,11 @@ decisions and separate scientific outcomes. Start the viewer with
 launch/owned stop controls; physical jobs survive observer restarts and hold
 their own GPU lease. The current detailed status is in
 the tracker below; partial checks do not imply complete-lab qualification.
+
+The [materials scientist view](http://127.0.0.1:8788/?view=materialsSearch&materials=reports%2Fmaterials-scientist-physical-001)
+shows actual experiment choices, explanations, budget, measured best-so-far,
+station images and independent evidence. Explanations remain unverified model
+statements; discrepancies between explanation and actual choice are visible.
 
 The [ten-workstream hackathon tracker](docs/expansion-status.md) is the authoritative
 scope. The [frontend demo guideline](docs/frontend-demo-guideline.md) now includes
@@ -45,13 +52,13 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [283 tests passed](reports/native-labs-software-009/qualification.json).
+Software regression: [293 tests passed](reports/native-labs-software-011/qualification.json).
 A real GPU parent-death test passed all five lifecycle checks. Browser launch,
 stop and observer restart have runtime evidence. Four independent reference controllers passed complete native mobile workflows
 and a 53-check transcript/physics audit. Live model/camera channels and external
 text endpoints are implemented; the 4B actor failed its budget and Cosmos accepted
 a biased result in its paired test.
-Broader native agent autonomy, adaptive physical campaigns, useful Cosmos diagnosis,
+Broader native agent autonomy, native mobile adaptive campaigns, useful Cosmos diagnosis,
 broader embodied recovery and the full control-room frontend remain open.
 
 ## Current experimental work — 21 October 2026

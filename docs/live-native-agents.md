@@ -96,3 +96,24 @@ The observer/evaluator routes are for humans and are excluded from agent inputs.
 Existing browser launch/stop presets cover reference and static-plan campaigns.
 Live-controller workflows currently use the CLI above; adding them to the
 persistent operator supervisor remains frontend work.
+
+## Image description before scientific action
+
+An optional Cosmos profile first generates a short, separately costed description
+from only its current three images. That call receives no sensor readings,
+previous actions, command menu or evaluator labels. Its public description then
+joins the normal images/readings in a second model call choosing the actual
+operation. All eight actions remain available; no diagnostic sequence is inserted.
+
+```bash
+python3 scripts/run_native_controlled.py --controller cosmos --visual-description \
+  --num-envs 2 --stage balance --cameras \
+  --physical-cases configs/experiments/native-visual-pair.json \
+  --output reports/native-live-visual-description-my-run
+```
+
+The service records free-form description calls separately from constrained
+action calls, including actual image hashes, decoding seeds and token cost.
+`native-live-visual-fixtures-004` is queued for physical qualification. It is not
+a passed visual-recovery result. A new prompt profile is a development change,
+not evidence of improvement over an earlier profile.

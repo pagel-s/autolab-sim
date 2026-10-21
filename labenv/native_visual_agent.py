@@ -12,9 +12,16 @@ from .native_agent import NativeScientificAgent,public_messages
 
 
 class NativeVisualScientificAgent(NativeScientificAgent):
-    def __init__(self,*args,camera_endpoint,**kwargs):
-        super().__init__(*args,explain=False,choice_token_cap=1536,**kwargs)
+    def __init__(self,*args,camera_endpoint,describe=False,**kwargs):
+        super().__init__(*args,explain=describe,choice_token_cap=1536,explanation_token_cap=512,**kwargs)
         self.camera_endpoint=camera_endpoint.rstrip('/');self.images=[]
+
+    def explanation_messages(self,messages,observation):
+        # A separately recorded spatial observation. No measurements, command
+        # menu, prior action history or evaluator labels enter this first call.
+        images=[part for part in messages[-1]['content'] if part['type']=='image_url']
+        return [dict(role='system',content='Describe visible spatial evidence precisely. Distinguish visible placement from forces that images alone cannot establish. Do not invent measurements or a previous experiment.'),
+            dict(role='user',content=[*images,dict(type='text',text='These are three actual views of one specimen. The specimen is orange/yellow, the balance pan teal and the separate movable fixture red. In at most two sentences, describe specimen placement relative to these surfaces and any visible ambiguity about support. This is a public visual observation, not a device command or a force measurement.')])]
 
     def act(self,observation):
         self.images=[];return super().act(observation)

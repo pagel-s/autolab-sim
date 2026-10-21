@@ -11,12 +11,13 @@ import json
 import signal
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from labenv.materials_campaign import MaterialsCampaign,RecordedMaterialsBackend
 from labenv.materials_acquisition import propose
 from labenv.baseline import run_policy
 from scripts.run_materials_campaign import PublicTrial
-from labenv.gpu_lease import GpuLease
+from labenv.gpu_lease import GpuLease,watch_owning_parent
 
 
 def main():
@@ -24,12 +25,22 @@ def main():
     p.add_argument('--split',choices=('development','validation','test'),default='development')
     p.add_argument('--seed',type=int,default=401);p.add_argument('--budget',type=int,default=6)
     p.add_argument('--candidate-count',type=int,default=12);p.add_argument('--physics',action='store_true')
-    a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
+    p.add_argument('--acquisition',choices=('gp_ucb','model'),default='gp_ucb')
+    p.add_argument('--model-endpoint');p.add_argument('--model');p.add_argument('--model-revision')
+    a=p.parse_args()
+    if a.acquisition=='model' and not all((a.model_endpoint,a.model,a.model_revision)):p.error('Model acquisition requires explicit endpoint, model and revision')
+    if a.acquisition!='model' and any((a.model_endpoint,a.model,a.model_revision)):p.error('Model settings require model acquisition')
+    if a.model_endpoint:
+        endpoint=urlparse(a.model_endpoint)
+        if endpoint.scheme not in ('http','https') or not endpoint.hostname or endpoint.username or endpoint.password or endpoint.query:
+            p.error('Use a credential-free HTTP(S) endpoint; keep credentials in AUTOLAB_AGENT_API_KEY')
+    a.output.mkdir(parents=True,exist_ok=False)
     sources=[Path(__file__),*(ROOT/'labenv'/name for name in ('materials_acquisition.py','materials_campaign.py','isaac_backend.py',
-        'baseline.py','scenario.py','environment.py','gpu_lease.py')),ROOT/'scripts/recorded_materials.py']
+        'baseline.py','scenario.py','environment.py','gpu_lease.py','materials_scientist.py','remote_model.py','model_choice.py')),ROOT/'scripts/recorded_materials.py']
     report=dict(status='waiting_for_gpu_lease' if a.physics else 'starting',scope=__doc__,decisions=[],result=None,source_sha256={},
         split=a.split,seed=a.seed,budget=a.budget,candidate_count=a.candidate_count,physical_execution_requested=a.physics,
-        acquisition='public-only fixed GP-UCB reference, not LLM',completed_trials=[])
+        acquisition='public-only fixed GP-UCB reference, not LLM' if a.acquisition=='gp_ucb' else 'actual LLM selects specimens; reference handling and analysis',
+        model=a.model,model_revision=a.model_revision,model_revision_verified=False,completed_trials=[])
     for f in sources:
         raw=f.read_bytes();report['source_sha256'][f.name]=hashlib.sha256(raw).hexdigest();(a.output/f.name).write_bytes(raw)
     scores={};campaign=None;backend=None;lease=None
@@ -37,6 +48,7 @@ def main():
         temp=a.output/'qualification.tmp';temp.write_text(json.dumps(report,indent=2)+'\n');temp.replace(a.output/'qualification.json')
     def interrupt(signum,frame):raise KeyboardInterrupt('Owned adaptive campaign interrupted')
     signal.signal(signal.SIGTERM,interrupt)
+    watch_owning_parent()
     try:
         save()
         if a.physics:
@@ -46,9 +58,15 @@ def main():
             backend=IsaacBackend(render_dir=a.output/'frames')
         else:backend=RecordedMaterialsBackend()
         campaign=MaterialsCampaign(backend,split=a.split,seed=a.seed,budget=a.budget,candidate_count=a.candidate_count)
+        scientist=None
+        if a.acquisition=='model':
+            from labenv.materials_scientist import MaterialsScientist
+            from labenv.remote_model import RemoteTextModel
+            scientist=MaterialsScientist(RemoteTextModel(a.model_endpoint,a.model),a.model_revision,a.output/'scientist.json')
         report.update(status='running',backend=backend.evidence_mode);save()
         for _ in range(a.budget):
-            public=campaign.observe();decision=propose(public['candidates'],scores)
+            public=campaign.observe()
+            decision=scientist.select(public['candidates'],scores,public['experiments_remaining']) if scientist else propose(public['candidates'],scores)
             report['decisions'].append(dict(experiments_remaining=public['experiments_remaining'],**decision))
             report['active_candidate']=decision['candidate'];save()
             _,response=campaign.step(dict(action='select',candidate=decision['candidate']))

@@ -30,6 +30,18 @@ class NativeCatalogTests(unittest.TestCase):
             row=native_lab_catalog(root)['runs'][0]
             self.assertEqual(row['model_rationale'],'Need a fresh mass')
             self.assertFalse(row['workflow_qualified']);self.assertTrue(row['operations_completed'])
+
+    def test_initial_model_plan_and_decision_to_skip_rehearsal_remain_visible(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);base=root/'reports/native-autonomous-test/final-execution';base.mkdir(parents=True)
+            (base.parent/'campaign.json').write_text(json.dumps(dict(proposal_origin='model authored',rehearsal_requested=False)))
+            planning=base.parent/'initial-planning';planning.mkdir()
+            (planning/'planning.json').write_text(json.dumps(dict(decision=dict(rationale='Choose direct execution.'))))
+            (base/'qualification.json').write_text(json.dumps(dict(status='failed',requested_stage='workflow')))
+            row=native_lab_catalog(root)['runs'][0]
+            self.assertEqual(row['model_decision_stage'],'initial planning')
+            self.assertFalse(row['rehearsal_requested'])
+            self.assertEqual(row['model_rationale'],'Choose direct execution.')
     def test_partial_and_unfinalized_keep_separate_status(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

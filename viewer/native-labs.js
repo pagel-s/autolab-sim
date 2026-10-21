@@ -38,7 +38,7 @@ async function pollNativeLabs(){
   $('nativeSummary').textContent=`${run.num_envs??'?'} worlds · GPU dynamics ${run.gpu_dynamics_enabled===true?'enabled':run.gpu_dynamics_enabled===false?'disabled':'not recorded'} · ${run.progress?.steps??run.steps??'?'} physics steps · ${run.scientific_plan||run.execution_mode==='public_scientific_control'?'custom experiment operations '+(run.operations_completed?'completed':'not completed / not assessed'):'complete workflow qualification '+(run.workflow_qualified?'passed':'not passed / not assessed')}`;
   $('nativeControl').textContent=run.control||'Controller not initialized';
   $('nativeDecision').hidden=!run.model_rationale;
-  $('nativeDecision').textContent=run.model_rationale?'Model decision after rehearsal: '+run.model_rationale+
+  $('nativeDecision').textContent=run.model_rationale?'Model decision · '+run.model_decision_stage+' · rehearsal '+(run.rehearsal_requested?'requested':'not requested')+': '+run.model_rationale+
    '\nDisplayed run commands: '+(run.scientific_plan?.commands||[]).map(c=>c.action+(Number.isFinite(c.force_N)?' ('+c.force_N+' N)':'')).join(' → '):'';
   if(nativeRenderedRun!==run.id){$('nativeWorlds').replaceChildren();nativeCards.clear();nativeRenderedRun=run.id;}
   for(const world of run.worlds||[]){

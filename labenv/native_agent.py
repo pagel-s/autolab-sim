@@ -41,12 +41,15 @@ def public_messages(observation,menu,history):
 
 
 class NativeScientificAgent:
-    def __init__(self,model,revision,world,output,*,explain=True,max_actions=20,choice_token_cap=64):
+    def __init__(self,model,revision,world,output,*,explain=True,max_actions=20,choice_token_cap=64,explanation_token_cap=192):
         if not revision or type(world)is not int or world<0:raise ValueError('Pinned revision and nonnegative world required')
         self.model=model;self.revision=revision;self.world=world;self.output=Path(output)
-        self.explain=explain;self.max_actions=max_actions;self.choice_token_cap=choice_token_cap;self.trace=[];self.last_revision=0
+        self.explain=explain;self.max_actions=max_actions;self.choice_token_cap=choice_token_cap;self.explanation_token_cap=explanation_token_cap;self.trace=[];self.last_revision=0
 
     def messages(self,observation,menu,history):return public_messages(observation,menu,history)
+
+    def explanation_messages(self,messages,observation):
+        return messages+[dict(role='user',content='In at most two sentences, state what the current evidence means for trusting the result and the next operation you propose. This is a public decision explanation, not an execution command.')]
 
     def save(self):
         calls=[call for row in self.trace for call in row.get('calls',[])]
@@ -81,7 +84,7 @@ class NativeScientificAgent:
         try:
             messages=self.messages(observation,menu,history)
             if self.explain:
-                explanation=infer(messages+[dict(role='user',content='In at most two sentences, state what the current evidence means for trusting the result and the next operation you propose. This is a public decision explanation, not an execution command.')],max_tokens=192)
+                explanation=infer(self.explanation_messages(messages,observation),max_tokens=self.explanation_token_cap)
                 row['explanation']=explanation['text']
                 messages+= [dict(role='assistant',content=explanation['text'])]
             messages+=[dict(role='user',content='Select one operation from the numbered choices above. Return only {"choice": <integer>}. Your actual selected operation will be executed; no automatic correction is added.')]

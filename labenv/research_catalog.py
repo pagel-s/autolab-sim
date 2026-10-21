@@ -51,6 +51,13 @@ def handler_for(console,supervisor=None):
             if unquote(urlparse(self.path).path)=='/api/native-labs':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(native_lab_catalog())
+            if unquote(urlparse(self.path).path)=='/api/materials-search':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                from .materials_observer import materials_catalog
+                return self.reply(materials_catalog(ROOT))
+            if unquote(urlparse(self.path).path)=='/materials-search.js':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                return self.reply((ROOT/'viewer/materials-search.js').read_bytes(),content_type='text/javascript; charset=utf-8')
             if unquote(urlparse(self.path).path)=='/api/biology-repeats':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(biology_repeat_catalog())
@@ -117,7 +124,7 @@ def facility_catalog(root=ROOT):
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
-    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-live-*/physical'))
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -131,7 +138,7 @@ def native_lab_catalog(root=ROOT):
             frames.append(dict(world=int(frame.parent.name.split('-')[-1]),
                                path=str(frame.relative_to(root)),updated_s=frame.stat().st_mtime))
         campaign=None
-        if base.parent.name.startswith('native-rehearsal-'):
+        if base.parent.name.startswith(('native-rehearsal-','native-autonomous-')):
             try:campaign=json.loads((base.parent/'campaign.json').read_text())
             except (OSError,ValueError):pass
         independent=None
@@ -146,7 +153,7 @@ def native_lab_catalog(root=ROOT):
                 scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
             break
         campaign_audit=None
-        audit_name='transfer-audit.json' if base.name=='final-execution' else 'control-audit.json' if base.name=='physical' else None
+        audit_name=('campaign-audit.json' if (base.parent/'campaign-audit.json').exists() else 'transfer-audit.json') if base.name=='final-execution' else 'control-audit.json' if base.name=='physical' else None
         if audit_name:
             try:
                 assessed=json.loads((base.parent/audit_name).read_text());inputs=assessed.get('input_sha256',{})
@@ -157,7 +164,12 @@ def native_lab_catalog(root=ROOT):
         worlds=data.get('worlds',[])
         for world in worlds:
             world['agent']=native_agent_summary(base.parent,world.get('id'),root)
-        nested=base.parent.name.startswith(('native-rehearsal-','native-live-'))
+        nested=base.parent.name.startswith(('native-rehearsal-','native-autonomous-','native-live-'))
+        decision_stage='after physical rehearsal' if campaign and campaign.get('rehearsal_requested') else 'initial planning'
+        rationale=campaign.get('model_rationale') if campaign else None
+        if campaign and not rationale:
+            try:rationale=json.loads((base.parent/'initial-planning/planning.json').read_text())['decision']['rationale']
+            except (OSError,ValueError,KeyError):pass
         runs.append(dict(id=str(base.relative_to(root)),name=base.parent.name+'/'+base.name if nested else base.name,
             status=data.get('status','unfinalized') if final else 'unfinalized',
             finalized=bool(final),requested_stage=data.get('requested_stage'),
@@ -170,7 +182,8 @@ def native_lab_catalog(root=ROOT):
             progress=progress,frames=frames,reset_isolation=data.get('reset_isolation'),
             operations_completed=data.get('operations_completed'),scientific_plan=data.get('scientific_plan'),
             execution_mode=data.get('execution_mode'),requested_scientific_plans=data.get('requested_scientific_plans'),
-            model_rationale=campaign.get('model_rationale') if campaign else None,
+            model_rationale=rationale,model_decision_stage=decision_stage,
+            rehearsal_requested=campaign.get('rehearsal_requested') if campaign else None,
             proposal_origin=campaign.get('proposal_origin') if campaign else None,
             environment_steps_per_second=data.get('environment_steps_per_second')))
     runs.sort(key=lambda r:(root/r['id']).stat().st_mtime)
@@ -181,7 +194,7 @@ def native_trajectory(root,run):
     """Human-only recorded poses; no interpolation or replay of camera pixels."""
     import math
     root=Path(root).resolve();base=(root/run).resolve()
-    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-live-')) for p in base.relative_to(root/'reports').parts):
+    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-')) for p in base.relative_to(root/'reports').parts):
         raise ValueError('Expected a native run inside repository reports')
     file=(base/'trajectory.jsonl').resolve()
     if not file.is_relative_to(root/'reports'):raise ValueError('Trajectory cannot leave reports')

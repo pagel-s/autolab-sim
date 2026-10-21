@@ -81,6 +81,7 @@ def main():
     parser.add_argument('--stage',choices=('balance','workflow'),default='workflow')
     parser.add_argument('--physical-cases',type=Path,help='Declared frozen per-world fixture variations; never supplied to the controllers')
     parser.add_argument('--controller',choices=('reference','model','cosmos'),default='reference')
+    parser.add_argument('--visual-description',action='store_true',help='Cosmos first describes only its current images, then selects an action using that public description and readings')
     parser.add_argument('--model-path',type=Path)
     parser.add_argument('--model');parser.add_argument('--model-revision')
     parser.add_argument('--model-port',type=int,default=8790)
@@ -88,9 +89,10 @@ def main():
     parser.add_argument('--thinking',action='store_true',help='Enable bounded reasoning for the explicit text checkpoint; changes the declared decision budget')
     parser.add_argument('--thought-token-cap',type=int,default=768)
     parser.add_argument('--port',type=int,default=8794);parser.add_argument('--cameras',action='store_true')
-    a=parser.parse_args();a.output=a.output.resolve();a.output.mkdir(parents=True,exist_ok=False)
+    a=parser.parse_args();a.output=a.output.resolve()
     if not 1<=a.num_envs<=16:parser.error('num-envs must be 1..16')
     if not 0<=a.thought_token_cap<=1024:parser.error('thought-token-cap must be 0..1024')
+    if a.visual_description and a.controller!='cosmos':parser.error('visual-description requires controller=cosmos')
     if a.model_endpoint:
         endpoint=urlparse(a.model_endpoint)
         if a.controller!='model' or not a.model or not a.model_revision or a.thinking:parser.error('External endpoint requires controller=model, explicit model/revision labels and no local thinking flag')
@@ -103,16 +105,23 @@ def main():
     else:
         a.model_path=a.model_path or ROOT/'.cache/models/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554'
         a.model=a.model or 'qwen3-4b-instruct-nf4';a.model_revision=a.model_revision or 'cdbee75f17c01a7cc42f958dc650907174af0554'
+    case_raw=None
+    if a.physical_cases:
+        from labenv.native_scientific_plan import validate_physical_cases
+        try:
+            case_raw=a.physical_cases.read_bytes()
+            validate_physical_cases(json.loads(case_raw),a.num_envs)
+        except (OSError,ValueError) as exc:parser.error('Invalid physical cases: '+str(exc))
+    # Invalid launch arguments must not consume an output identity or leave a
+    # directory that resembles a queued/running physical experiment.
+    a.output.mkdir(parents=True,exist_ok=False)
     sources=[Path(__file__),ROOT/'labenv/native_experiment_audit.py',ROOT/'labenv/native_numeric_audit.py',ROOT/'labenv/native_scientific_plan.py',
         ROOT/'labenv/native_agent.py',ROOT/'labenv/native_visual_agent.py',ROOT/'labenv/remote_model.py',ROOT/'labenv/model_choice.py',ROOT/'labenv/gpu_lease.py',ROOT/'labenv/cosmos_prompt.py']
-    report=dict(status='waiting_for_gpu_lease',scope=__doc__,controller=a.controller,source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sources})
+    report=dict(status='waiting_for_gpu_lease',scope=__doc__,controller=a.controller,visual_description=a.visual_description,source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sources})
     for p in sources:(a.output/p.name).write_bytes(p.read_bytes())
     if a.physical_cases:
-        raw=a.physical_cases.read_bytes()
-        from labenv.native_scientific_plan import validate_physical_cases
-        validate_physical_cases(json.loads(raw),a.num_envs)
-        (a.output/'frozen-physical-cases.json').write_bytes(raw)
-        report['physical_cases_sha256']=hashlib.sha256(raw).hexdigest()
+        (a.output/'frozen-physical-cases.json').write_bytes(case_raw)
+        report['physical_cases_sha256']=hashlib.sha256(case_raw).hexdigest()
     def save():(a.output/'qualification.json').write_text(json.dumps(report,indent=2)+'\n')
     lease=GpuLease.from_environment(ROOT/'reports/.lab-gpu-owner.lock',legacy_flock=True);process=None;model_process=None;model_log=None
     def interrupt(signum,frame):raise KeyboardInterrupt('Owned native controller qualification interrupted')
@@ -155,7 +164,7 @@ def main():
             policies=[(NativeVisualScientificAgent if a.controller=='cosmos' else NativeScientificAgent)(
                 RemoteTextModel(f'http://127.0.0.1:{a.model_port}/v1',a.model,key_environment='AUTOLAB_LOCAL_NO_KEY',temperature=.6 if a.controller=='cosmos' else 0),
                 a.model_revision,i,a.output/f'agent-world-{i}.json',
-                **(dict(camera_endpoint=f'http://127.0.0.1:{a.port}') if a.controller=='cosmos' else dict(explain=not a.thinking,choice_token_cap=1536 if a.thinking else 64))) for i in range(a.num_envs)]
+                **(dict(camera_endpoint=f'http://127.0.0.1:{a.port}',describe=a.visual_description) if a.controller=='cosmos' else dict(explain=not a.thinking,choice_token_cap=1536 if a.thinking else 64))) for i in range(a.num_envs)]
         command=[str(ROOT/'vendor/IsaacLab-Arena/.venv/bin/python'),str(ROOT/'scripts/qualify_native_labs.py'),
             '--num-envs',str(a.num_envs),'--stage',a.stage,'--start-docked','--control-port',str(a.port),'--output',str(a.output/'physical')]
         if a.cameras:command+=['--cameras']

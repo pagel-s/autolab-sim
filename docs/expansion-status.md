@@ -68,7 +68,7 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 | **GPU scientific simulation** | Warp axial elasticity connected to physically loaded jobs. Nonlinear neo-Hookean provider passed 43 CPU and 43 GPU numerical checks, then four contact-loaded native fixtures and a complete four-world robot-delivered workflow with independent audits | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the new provider is a reduced homogeneous constitutive solve |
 | **Cosmos** | Native per-world three-camera inputs and live Cosmos commands now verified against actual model-service hashes. Paired native instrument cases completed, but only one of two conclusions was valid | Useful visual diagnosis and full-workflow recovery remain unqualified; authentic camera input and operational completion did not ensure scientific validity |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
-| **Autonomous experimentation** | Public-only GP-UCB completed two six-experiment recorded-data catalogs; a separate three-trial fixed-cell physical pilot passed 24 audit checks, coupling actual force weighing to published curves | LLM-directed acquisition, calibrated uncertainty and controls; native mobile campaigns, rehearsal-conditioned selection and broader held-out evaluation. A six-trial physical test campaign is running |
+| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six physical trials completed; independent physical/model audits passed 42/54 checks. Public-only GP-UCB reference campaigns also passed | Native mobile adaptive campaigns, model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation; current handling/analysis/submission use reference skills |
 | **Operator infrastructure** | Browser launch/owned stop, persistent PID identity, observer restart, inherited GPU leases and real parent-death cleanup qualified. Native wall shows cameras, commands, mass lineage and bound independent audits | Full control-room integration and broader trajectory analytics, broader reliability qualification; second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
@@ -126,7 +126,7 @@ The nonlinear four-world reference workflow remains separately qualified.
   No advantage over extra reasoning is established. Four authored cases per
   condition are insufficient for a general performance claim.
 
-The final expanded regression [passed 283 tests](../reports/native-labs-software-009/qualification.json), including live control channels, process ownership, coordinator finalization and recorded-trajectory integrity checks. Software tests,
+The expanded regression [passed 293 tests](../reports/native-labs-software-011/qualification.json), including live control channels, model acquisition, public-evidence exclusion, process ownership, coordinator finalization and recorded-trajectory integrity checks. Software tests,
 physical qualification and scientific success are separate acceptance layers.
 Failures remain in the evidence history; a scripted repair is never silently
 substituted for an agent's decision.
@@ -219,12 +219,39 @@ pilot in `reports/adaptive-materials-physics-pilot-001` completed all three tria
 and passed 24 independent audit checks. Each trial used actual force weighing,
 24,960 physics steps, zero monitored contact and retrieved published curve data.
 This is a reference acquisition controller over published records, not LLM-led
-material discovery or native mobile campaign execution. A larger held-out physical
-campaign is running in `reports/adaptive-materials-physics-test-001` (six tests
-from twelve candidates); its final result remains unqualified. A separate native
-campaign in `reports/native-autonomous-planning-001` is queued under the same
-GPU lease to qualify model-authored initial planning and an optional rehearsal
-decision. Neither queued nor running work counts as a pass.
+material discovery or native mobile campaign execution. A larger independent physical
+campaign in `reports/adaptive-materials-physics-test-001` completed six tests
+from twelve candidates and passed 42 independent checks. It recommended the
+catalog optimum; this is one bounded reference campaign, not a discovery or
+comparative acquisition result.
+
+The separate native `reports/native-autonomous-planning-001` run chose its initial
+plan and explicitly skipped rehearsal. Its actual commands withdrew support
+without a fresh mass, then attempted acceptance. Physical execution refused the
+stale/missing lineage and ended unscored. The model's original decision, correct
+syntax, private-state exclusion and actual checkpoint calls are independently
+verified; the overall campaign audit is **failed**. No recovery was substituted.
+
+`reports/materials-scientist-physical-001` completed six model-selected specimens
+with actual fixed-cell handling and weighing, passing the independent physical
+audit (42 checks) and model-choice audit (54 checks). All unconsumed candidates were
+available; the model receives only geometry, prior retrieved scores and GP
+estimates. Reference skills handled motion/analysis/submission. Its first rationale
+invented prior testing when none had occurred. Do not treat provenance checks as
+explanation correctness. The selected catalog optimum was candidate-09, about
+9976.5 J/kg; this is not new scientific discovery or an acquisition-benefit study.
+Twelve actual model calls used 26,129 input and 651 output tokens. Eight complete feedback-controlled
+native labs are running in `reports/native-live-control-scale-002`; the first scale
+launch failed before physics because its configuration was absent. Its log is
+retained, and argument validation now rejects bad cases before creating a job.
+The new image-only visual-description → scientific-action Cosmos profile is queued
+in `reports/native-live-visual-fixtures-004`. Its first call receives no sensor
+readings or action menu. Runtime visual recovery remains unqualified.
+
+The operator now includes a read-only materials scientist panel with actual
+selection history, budget, best-observed curve, physical mass/published-energy
+provenance, station images and bound audits. Browser review of the six-trial
+reference campaign confirmed its measured 6/6 trajectory; this is not a paper figure.
 
 [Live model controls and run commands](live-native-agents.md).
 
@@ -253,9 +280,10 @@ their completion must not displace the most consequential demonstrations.
 2. **Make experimentation adaptive:** uncertain predictions, experiment budgets,
    controls and specimen selection through public measurement interfaces; connect
    that decision loop to physical execution and rehearsal. The first reference
-   acquisition tool is implemented; it is not yet an LLM physical campaign.
+   acquisition tool and bounded LLM-selected fixed-cell campaign are qualified;
+   native mobile execution, controls and rehearsal-conditioned selection remain open.
 3. **Scale complete laboratories:** extend the qualified four-world scene to
-   live independent controllers, heterogeneous cases and larger batches, with
+   larger batches and broader heterogeneous cases, with independent controllers,
    actual contact custody, independent jobs/reset, measured resources and an
    evidence-bearing live wall. Not merely many rendered rooms or arm trajectories.
 4. **Useful visual scientific recovery:** demonstrate that camera-conditioned
@@ -281,8 +309,9 @@ The [native lab guide](native-parallel-labs.md),
 and explicit scope limits. Three-angle Cosmos attempts 004–006 still accepted
 biased mass or failed formatting; useful camera-conditioned recovery remains open.
 Two six-experiment GP-UCB campaigns on published-data catalogs passed their recorded
-contract workflows; a three-trial fixed-cell physical pilot also passed. Native
-mobile and LLM-directed acquisition remain open.
+contract workflows; the six-trial fixed-cell physical campaign also passed. Native
+mobile adaptive execution remains open; real-model specimen selection is now
+qualified in the bounded fixed-cell published-library campaign.
 
 Repeated validation is needed before describing these capabilities as robust.
 Presentation videos and paper figures remain deferred. The requested future figure

@@ -96,6 +96,17 @@ def nonlinear_coupling(d):
 artifact('nonlinear_native_instrument_coupling','reports/native-labs-hyperelastic-001/coupling-audit.json',nonlinear_coupling,'Four contact-loaded fixtures and nonlinear GPU microbatches with independent constitutive checks; not robot-delivered nonlinear workflow or deformable contact')
 for split in ('validation','test'):
  artifact('adaptive_sourced_materials_'+split,'reports/adaptive-materials-'+split+'-001/qualification.json',lambda d:d['status']=='completed' and d['budget']==6 and d['result']['experiments_used']==6 and d['result']['operational_completions']==6 and d['result']['analysis_correct'] and d['result']['best_tested_selected'],'Budgeted GP-UCB reference selection through completed public measurement retrievals; recorded-data contract execution, not native physics or LLM acquisition')
+adaptive_sources={'audit_adaptive_materials.py':ROOT/'scripts/audit_adaptive_materials.py',
+                  'native_control_audit.py':ROOT/'labenv/native_control_audit.py','recorded_materials.py':ROOT/'scripts/recorded_materials.py'}
+artifact('adaptive_physical_materials_test','reports/adaptive-materials-physics-test-001/campaign-audit.json',
+         lambda d:bound_audit(d,ROOT/'reports/adaptive-materials-physics-test-001','campaign-auditor',adaptive_sources)
+             and len(d.get('checks',[]))==42,
+         'Six public-only GP-UCB selections from twelve published candidates, actual fixed-cell handling and force weighing, retrieved published compression curves and measured-score recommendation. Not native mobile acquisition, a learned scientist, fracture simulation or a discovery claim.')
+scientist_sources={name:ROOT/'labenv'/name for name in ('materials_scientist_audit.py','materials_acquisition.py','materials_campaign.py','native_control_audit.py')}
+scientist_sources['audit_materials_scientist.py']=ROOT/'scripts/audit_materials_scientist.py'
+artifact('model_selected_physical_materials','reports/materials-scientist-physical-001/scientist-audit.json',
+         lambda d:bound_audit(d,ROOT/'reports/materials-scientist-physical-001','scientist-auditor',scientist_sources),
+         'Real checkpoint selects unconsumed specimens using only public geometry, prior retrieved scores and declared GP estimates; reference skills execute fixed-cell physics and analysis. Audits exact choices and calls, not explanation correctness, acquisition benefit, calibrated uncertainty or native mobile discovery.')
 def native_scientific_campaign(d):
  if d.get('status')!='completed':return False
  run=ROOT/a.native_campaign
