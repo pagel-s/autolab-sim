@@ -61,3 +61,26 @@ def available_actions(obs):
             ok=True
         if ok:output.append(action)
     return output
+
+
+def weigh_all_first(obs, choices):
+    """Defer compression until every specimen is weighed; let a waiting specimen return to the balance.
+
+    Separate harness condition: diagnosis learned on a later specimen can still
+    correct an earlier one, because no specimen is compressed before all are weighed.
+    """
+    jobs=obs['jobs'].values()
+    weighed={j['sample'] for j in jobs if j['step']=='weigh' and j['result_read']}
+    compressed={j['sample'] for j in jobs if j['step']=='compress'}
+    output=[c for c in choices if not (c['action']=='start_job' and c.get('step')=='compress'
+                                         and any(s['handle'] not in weighed for s in obs['samples']))]
+    holding=obs['robot']['holding']
+    balance_free=obs.get('occupancy',{}).get('balance') is None
+    for s in obs['samples']:
+        h=s['handle']
+        if h not in weighed or h in compressed or not balance_free:continue
+        if holding is None and s['reported_location']=='compression':extra=dict(action='pick',sample=h)
+        elif holding==h:extra=dict(action='place',sample=h,destination='balance')
+        else:continue
+        if extra not in output:output.append(extra)
+    return output

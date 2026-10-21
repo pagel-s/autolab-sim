@@ -36,28 +36,36 @@ try:
     if not a.skip_qualifications:
         if not a.skip_mobile:run('mobile','qualify_mobile_base.py',[])
         run('biology','run_full_cell_agent.py',['--domain','biology',*model_args,'--seed','511','--public-affordances','--constrained-choices','--output-dir',ROOT/'reports/runs'/('full-cell-biology-'+a.batch_id)])
+    # Greedy specs keep one repetition; sampled specs repeat every case/condition once per seed.
+    seeds=spec.get('sample_seeds',[None])
+    if (spec.get('planning_temperature',0) or spec.get('execution_temperature',0)) and None in seeds:
+        raise ValueError('Sampled decoding requires explicit sample_seeds')
     for case in spec['cases']:
         for condition in spec['conditions']:
-            name=case['id']+'-'+condition;plan=out/name
-            job=run(name+'-planning','plan_with_gpu_rehearsal.py',[*model_args,'--condition',condition,'--max-calls',spec['planning_call_cap'],'--output',plan])
-            plan_file=plan/'planning-evaluation.json'
-            if job['status']!='completed' or not plan_file.exists():continue
-            planning=json.loads(plan_file.read_text())
-            if planning['status']!='completed':
-                job['status']='failed';job['artifact_status']=planning['status'];save();continue
-            consumed=len(planning['calls'])
-            destination=ROOT/'reports/runs'/('full-cell-'+a.batch_id+'-'+name)
-            args=['--domain','materials',*model_args,'--seed',case['seed'],'--fault',case['fault'],'--public-affordances','--constrained-choices','--max-calls',spec['model_call_cap_total']-consumed,'--output-token-cap',spec['output_token_cap_per_call'],'--planning-record',plan/'public-planning.json','--output-dir',destination]
-            if case['swap_materials']:args+=['--swap-materials']
-            if spec.get('evidence_history',False):args+=['--evidence-history']
-            if case.get('balance_support'):args+=['--balance-support',case['balance_support']]
-            execution=run(name+'-execution','run_full_cell_agent.py',args)
-            if not (destination/'results.json').exists():continue
-            result=json.loads((destination/'results.json').read_text())
-            if result['status']!='completed':execution['status']='failed';execution['artifact_status']=result['status']
-            episodes=result.get('episodes',[]);ep=episodes[0] if episodes else {};calls=planning['calls']+ep.get('calls',[])
-            report['comparisons'].append(dict(case=case['id'],condition=condition,run=str(destination.relative_to(ROOT)),status=result['status'],score=ep.get('score'),model_calls_total=len(calls),input_tokens_total=sum(c['input_tokens'] for c in calls),output_tokens_total=sum(c['output_tokens'] for c in calls),inference_seconds_total=sum(c['seconds'] for c in calls),rehearsal_batches=planning.get('rehearsal_batches',0),rehearsal_wall_seconds=planning['wall_seconds'],execution_wall_seconds=execution['wall_seconds']))
-            save()
+            for seed in seeds:
+                name=case['id']+'-'+condition+('' if seed is None else f'-s{seed}');plan=out/name
+                sampling=lambda temperature:['--temperature',temperature,'--sample-seed',seed] if temperature else []
+                job=run(name+'-planning','plan_with_gpu_rehearsal.py',[*model_args,'--condition',condition,'--max-calls',spec['planning_call_cap'],'--output',plan,*sampling(spec.get('planning_temperature',0))])
+                plan_file=plan/'planning-evaluation.json'
+                if job['status']!='completed' or not plan_file.exists():continue
+                planning=json.loads(plan_file.read_text())
+                if planning['status']!='completed':
+                    job['status']='failed';job['artifact_status']=planning['status'];save();continue
+                consumed=len(planning['calls'])
+                destination=ROOT/'reports/runs'/('full-cell-'+a.batch_id+'-'+name)
+                args=['--domain','materials',*model_args,'--seed',case['seed'],'--fault',case['fault'],'--public-affordances','--constrained-choices','--max-calls',spec['model_call_cap_total']-consumed,'--output-token-cap',spec['output_token_cap_per_call'],'--planning-record',plan/'public-planning.json','--output-dir',destination]
+                if case['swap_materials']:args+=['--swap-materials']
+                if spec.get('evidence_history',False):args+=['--evidence-history']
+                if case.get('balance_support'):args+=['--balance-support',case['balance_support']]
+                if case.get('weigh_all_first',spec.get('weigh_all_first',False)):args+=['--weigh-all-first']
+                args+=sampling(spec.get('execution_temperature',0))
+                execution=run(name+'-execution','run_full_cell_agent.py',args)
+                if not (destination/'results.json').exists():continue
+                result=json.loads((destination/'results.json').read_text())
+                if result['status']!='completed':execution['status']='failed';execution['artifact_status']=result['status']
+                episodes=result.get('episodes',[]);ep=episodes[0] if episodes else {};calls=planning['calls']+ep.get('calls',[])
+                report['comparisons'].append(dict(case=case['id'],condition=condition,sample_seed=seed,run=str(destination.relative_to(ROOT)),status=result['status'],score=ep.get('score'),model_calls_total=len(calls),input_tokens_total=sum(c['input_tokens'] for c in calls),output_tokens_total=sum(c['output_tokens'] for c in calls),inference_seconds_total=sum(c['seconds'] for c in calls),rehearsal_batches=planning.get('rehearsal_batches',0),rehearsal_wall_seconds=planning['wall_seconds'],execution_wall_seconds=execution['wall_seconds']))
+                save()
     report['status']='completed' if all(j['status']=='completed' for j in report['jobs']) else 'completed_with_failures'
 except Exception as exc:
     report.update(status='failed',error=repr(exc));raise

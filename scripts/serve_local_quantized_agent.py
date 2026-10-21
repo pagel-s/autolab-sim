@@ -39,7 +39,9 @@ try:
     if not 0<length<=1000000:raise ValueError('Request size invalid')
     body=json.loads(self.rfile.read(length))
     if body['model']!=a.model_id:raise ValueError('Requested model does not match pinned deployment')
-    if body.get('temperature',0)!=0:raise ValueError('This benchmark endpoint uses greedy decoding')
+    temperature=body.get('temperature',0);seed=body.get('seed')
+    if type(temperature) not in (int,float) or not 0<=temperature<=2:raise ValueError('Temperature must be 0..2')
+    if temperature and type(seed) is not int:raise ValueError('Sampled decoding requires an integer seed')
     cap=body.get('max_tokens',384)
     if type(cap)is not int or not 1<=cap<=1024:raise ValueError('Output token limit must be 1..1024')
     inputs=tokenizer.apply_chat_template(body['messages'],enable_thinking=a.thinking,add_generation_prompt=True,tokenize=True,return_dict=True,return_tensors='pt').to('cuda')
@@ -64,8 +66,10 @@ try:
      if len(ending)!=1:raise ValueError('Reasoning terminator must be a single token')
      kwargs['eos_token_id']=tokenizer.eos_token_id
      kwargs['logits_processor']=LogitsProcessorList([ReasonThenChoice(n,ending[0],tokenizer.eos_token_id,thought_cap,options)])
+    if temperature:torch.manual_seed(seed);kwargs.update(do_sample=True,temperature=float(temperature))
+    else:kwargs['do_sample']=False
     started=time.perf_counter()
-    with torch.inference_mode():generated=model.generate(**inputs,max_new_tokens=cap,do_sample=False,pad_token_id=tokenizer.eos_token_id,**kwargs)
+    with torch.inference_mode():generated=model.generate(**inputs,max_new_tokens=cap,pad_token_id=tokenizer.eos_token_id,**kwargs)
     raw=tokenizer.decode(generated[0,n:],skip_special_tokens=True);seconds=time.perf_counter()-started
     token_suffix=generated[0,n:].tolist()
     if a.thinking:
@@ -73,7 +77,7 @@ try:
      boundary=token_suffix.index(ending[0]);text=tokenizer.decode(token_suffix[boundary+1:],skip_special_tokens=True).strip()
     else:boundary=0;text=raw
     usage=dict(prompt_tokens=n,completion_tokens=int(generated.shape[-1]-n),completion_tokens_details=dict(reasoning_tokens=boundary if a.thinking else 0));report['calls']+=1;save()
-    with (a.output/'calls.jsonl').open('a') as f:f.write(json.dumps(dict(call=report['calls'],usage=usage,seconds=seconds,constrained_choices=constrained,thinking=a.thinking,thought_token_cap=thought_cap,raw_generated_text=raw,reasoning_text=tokenizer.decode(token_suffix[:boundary],skip_special_tokens=True) if a.thinking else None,response=text))+'\n')
+    with (a.output/'calls.jsonl').open('a') as f:f.write(json.dumps(dict(call=report['calls'],usage=usage,seconds=seconds,temperature=temperature,seed=seed,constrained_choices=constrained,thinking=a.thinking,thought_token_cap=thought_cap,raw_generated_text=raw,reasoning_text=tokenizer.decode(token_suffix[:boundary],skip_special_tokens=True) if a.thinking else None,response=text))+'\n')
     self.reply(200,dict(model=a.model_id,model_revision=a.revision,choices=[dict(message=dict(role='assistant',content=text))],usage=usage))
    except Exception as exc:self.reply(400,dict(error=repr(exc)))
  with HTTPServer(('127.0.0.1',a.port),Handler) as server:
