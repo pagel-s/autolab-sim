@@ -8,7 +8,8 @@ import argparse,datetime,json,os,signal,subprocess,sys,time,urllib.request,fcntl
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--scenario',choices=['materials','biology','mobile'],default='materials');p.add_argument('--rehearsal',choices=['none','contact','full_robot'],default='none');p.add_argument('--thinking',action='store_true');p.add_argument('--cosmos',action='store_true');p.add_argument('--support',choices=['clear','shared']);p.add_argument('--seed',type=int);p.add_argument('--dry-run',action='store_true');p.add_argument('--run-id');a=p.parse_args()
+p.add_argument('--scenario',choices=['materials','biology','mobile'],default='materials');p.add_argument('--rehearsal',choices=['none','contact','full_robot'],default='none');p.add_argument('--thinking',action='store_true');p.add_argument('--cosmos',action='store_true');p.add_argument('--support',choices=['clear','shared']);p.add_argument('--seed',type=int);p.add_argument('--swap-materials',action='store_true');p.add_argument('--dry-run',action='store_true');p.add_argument('--run-id');a=p.parse_args()
+if a.swap_materials and a.scenario!='materials':p.error('--swap-materials applies only to the materials workflow')
 if a.rehearsal!='none' and (a.scenario!='materials' or a.cosmos):p.error('Rehearsal is currently supported for Qwen materials runs only')
 if a.cosmos and (a.thinking or a.scenario=='mobile'):p.error('Native Cosmos is currently supported for non-thinking fixed-cell runs')
 # Defaults match the named engineering/development validation cases.
@@ -32,9 +33,11 @@ if a.scenario=='mobile':
 else:
  execution=[python,'-u',ROOT/'scripts'/('run_full_cell_visual_agent.py' if a.cosmos else 'run_full_cell_agent.py'),'--domain',a.scenario,'--model-endpoint',endpoint,'--remote-model',modelid,'--remote-model-revision',revision,'--seed',str(a.seed),'--public-affordances','--constrained-choices','--evidence-history','--output-token-cap','512' if a.thinking else '192' if a.cosmos else '384','--output-dir',resultdir]
  if a.scenario=='materials':execution+=['--balance-support',a.support]
+ if a.swap_materials:execution+=['--swap-materials']
  if a.cosmos:execution+=['--visual']
  if planner:execution+=['--planning-record',plan/'public-planning.json']
 manifest=dict(status='planned',scenario=a.scenario,rehearsal=a.rehearsal,seed=None if a.scenario=='mobile' else a.seed,model=modelid,revision=revision,server=list(map(str,server)),planner=list(map(str,planner)) if planner else None,execution=list(map(str,execution)),replay=f'http://127.0.0.1:8785/?run={runid}')
+manifest['candidate_order_swapped']=a.swap_materials
 if a.dry_run:print(json.dumps(manifest,indent=2));raise SystemExit(0)
 # Hold a launcher lock to prevent two simultaneous operator launches.
 lock=(ROOT/'reports/.lab-gpu-owner.lock').open('a')

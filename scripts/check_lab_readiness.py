@@ -3,7 +3,7 @@ import argparse,json
 from pathlib import Path
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json');p.add_argument('--strict',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json');p.add_argument('--strict',action='store_true');p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate');a=p.parse_args()
 checks=[]
 def artifact(name,path,predicate,scope):
  file=ROOT/path
@@ -31,10 +31,14 @@ artifact('operator_launcher_end_to_end','reports/runs/lab-launcher-qualification
 artifact('operator_owned_service_shutdown','reports/launches/lab-launcher-qualification-001/manifest.json',lambda d:d['status']=='completed' and d.get('model_shutdown',{}).get('status')=='stopped','Launcher records successful termination of its own model service')
 artifact('thinking_comparison_complete','reports/expansion/local-completion-20261021-v1/combined-comparison.json',lambda d:d['status']=='completed' and len(d['comparisons'])==12,'All twelve declared thinking-agent comparisons, retaining original completed cases and explicit continuation provenance; no benefit assumption')
 artifact('biology_thinking_executed','reports/runs/full-cell-biology-thinking-001/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['operational_success'],'Full physical biology workflow executed; scientific repeat decision scored separately, actual new repeats remain outside this task')
+artifact('cosmos_adapter_persistence','reports/runs/cosmos-provenance-qualification-002/visual-adapter.json',lambda d:d['visual'] is True and bool(d['source_sha256']),'Adapter source and camera mode persist before native simulator shutdown; actual rerun, beyond the earlier image-input audit')
+artifact('compression_pickup_regression','reports/motion-recovery-applied-001/qualification.json',lambda d:d['status']=='passed' and d.get('current_controller') is True,'Applied station-local pickup is replayed against a retained failed trace with unchanged physical acceptance checks')
 checks.append(dict(name='external_reproduction',status='pending',scope='Actual execution on a second compatible machine; local replay does not satisfy this gate'))
 r=dict(checked_at_utc=datetime.now(timezone.utc).isoformat(),status='ready' if all(c['status']=='passed' for c in checks) else 'open_gates',checks=checks,definition='Readiness is evidence per gate, not an assertion that every scientific agent succeeds. No figures or presentation media are generated.')
 r['core_reference_and_nominal_agent_passed']=all(c['status']=='passed' for c in checks if c['name'] in ('full_cell_engineering_recovery','full_cell_real_llm_success'))
 r['all_local_integration_gates_passed']=all(c['status']=='passed' for c in checks if c['name']!='external_reproduction')
+r['acceptance_scope']='local' if a.local else 'including_external_reproduction'
+if a.local and r['all_local_integration_gates_passed']:r['status']='ready_local'
 a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2)+'\n')
 for c in checks:print(c['status'].upper(),c['name'])
-if a.strict and r['status']!='ready':raise SystemExit(1)
+if a.strict and not (r['all_local_integration_gates_passed'] if a.local else r['status']=='ready'):raise SystemExit(1)

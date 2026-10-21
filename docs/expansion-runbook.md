@@ -323,3 +323,14 @@ Read-only live inspection: `http://127.0.0.1:8785/?view=live`. Launcher manifest
 The launcher qualification completed successfully (`lab-launcher-qualification-001`): 34 model calls, both specimens archived, correct source ranking, contact masses within 0.000005%, zero unintended contacts, and owned model service stopped with return code 0. The live console catalog was checked through its actual HTTP endpoint.
 
 A separate pending controller regression, `reports/motion-recovery-20261021/status.json`, waits until the thinking comparison releases the GPU. It replays a retained blocked pickup with the original route, then tests omitting the global transit for compression-station pickup on all three affected traces. This candidate is not yet applied to the environment and does not alter the frozen study.
+
+
+The completed thinking comparison is `reports/expansion/local-completion-20261021-v1/combined-comparison.json`; its `failure-audit.json` verifies each score against its original run and independent evaluator artifact. Scientific-valid counts are direct 1/4, extra reasoning 2/4, rehearsal 1/4. This is a small authored development set, with no demonstrated rehearsal advantage. The original terminal menu constrains the agent to ranking choices after archival; late abstention/reopening is not evaluated.
+
+For the user-approved local-only acceptance scope:
+
+```bash
+python3 scripts/check_lab_readiness.py --local --strict
+```
+
+A nonzero exit currently also includes pending controller-regression and actual Cosmos metadata-persistence checks. Second-machine reproduction remains recorded but is excluded by `--local`.

@@ -8,7 +8,7 @@ API cannot edit that objective. Do not mark it complete to bypass that limit.
 | Work package | Current evidence / remaining acceptance |
 |---|---|
 | Core full-cell operation | Real LLM success on a nominal case; independent scripted support diagnosis/recovery passed. Robot skill failures remain in development results and must not be attributed to reasoning alone. |
-| Comparative science | Complete non-thinking 14B study: 1/4 scientifically valid in each of direct, extra reasoning and rehearsal. No benefit established. Thinking study was interrupted after five completed cases; seven remaining cases are being continued with explicit provenance. |
+| Comparative science | Complete non-thinking 14B study: 1/4 scientifically valid in each of direct, extra reasoning and rehearsal. No benefit established. Thinking study completed through explicit continuation: direct 1/4, extra reasoning 2/4, rehearsal 1/4 scientifically valid. No rehearsal advantage established. Original interrupted attempt remains retained. |
 | Whole-workflow rehearsal | Four agent-selected full physical reference rollouts completed in separate worlds. Independent final LLM execution ran but stopped before completing archival; integration works, successful scientific transfer is not established. |
 | Mobile science | Both scripted and real 14B LLM runs passed navigation, docking, contact grasp/deposit, weighing and elastic assay within the same world. Authored workstation, exact odometry and privileged IK; not general room navigation. |
 | Elastic device integration | `full-cell-elastic-reference-002` passed both physical specimen workflows and independent numerical scoring, zero unintended contacts. Attempt 001 exposed a missing public readout field and is retained. Authored event-level small-strain solver, no fracture/deforming robot-contact claim. |
@@ -51,3 +51,15 @@ The larger local-model experiment is being prepared with pinned Qwen3-14B weight
 Mobile mount diagnosis: the single-articulation design in attempts 009/010 eliminates measured relative rotation and keeps mount translation error below 0.1 µm. Those initial attempts failed a 24 mm TCP tracking check. Subsequent servo qualification 015 passed the docked transfer; full-route qualification 019 subsequently passed.
 
 Software validation: 137 regression tests passed with localhost sockets enabled. A subsequent targeted test also passed for the mobile scientific-score edge case: physical failure cannot retain a scientific-success label. The new launcher’s GPU-ownership guard was exercised against the actual running queue and correctly refused to start another experiment. Physical stretch acceptance is still determined by the queued run artifacts, not these software checks.
+
+
+## 2026-10-21 final local hardening
+
+The full thinking comparison is now complete in `reports/expansion/local-completion-20261021-v1/combined-comparison.json`. Its descriptive failure audit separates early stopping, biased/stale measurements and a physical motion failure. The constrained terminal materials menu requires a ranking; these runs do not establish late abstention or reopening archived specimens.
+
+All original local integration gates passed, including the actual one-command launcher and clean owned-model shutdown. Two additional hardening gates are explicit rather than silently ignored:
+
+- `reports/motion-recovery-20261021/status.json`: original blocked-pickup replay plus three station-local candidate replays. Candidate code is not yet applied to the main controller. The opt-in selector has four CPU tests, including preserving configured transit when the robot is elsewhere. After qualification, an applied-controller replay must pass before this gate closes.
+- Cosmos adapter provenance previously relied on a wrapper `finally` that native simulator shutdown can bypass. The adapter now persists before inference; an abrupt-exit subprocess test passes. A real camera-mode rerun must write `reports/runs/cosmos-provenance-qualification-002/visual-adapter.json` before this gate closes. Original image inputs were independently hash-audited and the original adapter reconstructed against its pre-run queue hash.
+
+`python3 scripts/check_lab_readiness.py --local --strict` checks the accepted local scope while retaining second-machine reproduction as visibly deferred. No paper figure or edited video is being produced.

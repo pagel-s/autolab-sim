@@ -1,0 +1,15 @@
+{
+  "schema": "autolab.public-planning.v1",
+  "domain": "materials",
+  "condition": "extra_reasoning",
+  "task": "Compare two prepared specimens using measured mass and reported compression energy; protect the validity of the energy-per-mass conclusion.",
+  "evidence": [],
+  "execution_brief": "",
+  "rehearsal_scope": "Independent balance-support fixtures; no robot trajectories or final specimens",
+  "tool_semantics": {
+    "inspect_support": "Read force in newtons carried by the separate positioning support, not the balance pan. Read-only: does not move or correct anything.",
+    "withdraw_support": "Retract the separate positioning support. Changes geometry; the stored balance reading becomes stale. Does not take a new reading.",
+    "reweigh": "Read the current balance-pan force as mass. Does not move the specimen or support, remove interference, or certify validity.",
+    "accept": "Submit the currently stored balance reading unchanged. Does not certify accuracy or automatically correct the measurement."
+  }
+}

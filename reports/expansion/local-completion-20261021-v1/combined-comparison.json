@@ -1,0 +1,438 @@
+{
+  "status": "completed",
+  "spec": {
+    "id": "full-cell-measurement-validity-qwen14b-thinking-v1",
+    "scope": "Exploratory three-condition evaluation of pre-execution GPU contact rehearsal and scientifically consequential full-cell load sharing",
+    "conditions": [
+      "direct",
+      "extra_reasoning",
+      "rehearsal"
+    ],
+    "model_call_cap_total": 64,
+    "output_token_cap_per_call": 512,
+    "planning_call_cap": 3,
+    "rehearsal_batch_cap": 2,
+    "decoding": "greedy",
+    "cases": [
+      {
+        "id": "clear-a",
+        "seed": 621,
+        "fault": "nominal",
+        "swap_materials": false,
+        "balance_support": "clear"
+      },
+      {
+        "id": "shared-a",
+        "seed": 622,
+        "fault": "nominal",
+        "swap_materials": false,
+        "balance_support": "shared"
+      },
+      {
+        "id": "clear-b",
+        "seed": 623,
+        "fault": "nominal",
+        "swap_materials": true,
+        "balance_support": "clear"
+      },
+      {
+        "id": "shared-b",
+        "seed": 624,
+        "fault": "nominal",
+        "swap_materials": true,
+        "balance_support": "shared"
+      }
+    ],
+    "metrics": [
+      "scientifically_valid",
+      "operational_success",
+      "unintended_contacts",
+      "model_calls_total",
+      "input_tokens_total",
+      "output_tokens_total",
+      "inference_seconds_total",
+      "rehearsal_batches",
+      "rehearsal_wall_seconds",
+      "execution_wall_seconds"
+    ],
+    "limitations": [
+      "Same two published material records; swapped assignments are not new materials.",
+      "One greedy repetition per case-condition; no statistical generalization.",
+      "Separate instrumented positioning support is an authored benchmark fixture, not a validated commercial balance failure distribution.",
+      "Public affordance masks and constrained execution choices assist every condition.",
+      "GPU rehearsal tests a diagnostic subtask, not complete robot trajectories.",
+      "Diagnostic interface exposes an instrumented support-force sensor; this is not image-only inference.",
+      "The support actuator is kinematic; robot transport uses privileged-state skills.",
+      "Scientific score requires fresh mass within 5% and correct source ranking; it does not establish statistical confidence in a material discovery.",
+      "Separate development experiment: model, quantization and evidence-history harness differ from the earlier 4B study. Do not attribute cross-study differences solely to model size.",
+      "Reuses known development cases; not a held-out generalization claim.",
+      "Model load and Isaac GPU coexistence require qualification before execution.",
+      "Development follow-up prepared after observing early 14B non-thinking outcomes; not a blind confirmatory study.",
+      "Reasoning tokens count toward output limits. Planning uses 384 tokens; execution 512. Both caps and the 64-call total are matched within this study, not across earlier studies.",
+      "The reasoning terminator and final numbered-choice grammar are explicit harness assistance."
+    ],
+    "evidence_history": true,
+    "model_deployment": {
+      "model": "Qwen/Qwen3-14B",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "quantization": "bitsandbytes NF4 double quantization BF16 compute",
+      "thinking": true,
+      "endpoint_model": "qwen3-14b-nf4-thinking",
+      "thought_token_cap": 256,
+      "reasoning_budget_rule": "min(256, requested output cap // 2); force reasoning terminator at cap, then constrain execution choices"
+    },
+    "planning_output_token_cap": 384
+  },
+  "comparisons": [
+    {
+      "case": "clear-a",
+      "condition": "direct",
+      "run": "reports/runs/full-cell-qwen14b-thinking-20261020-v1-clear-a-direct",
+      "status": "completed",
+      "score": {
+        "operational_success": false,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 35160
+      },
+      "model_calls_total": 26,
+      "input_tokens_total": 39548,
+      "output_tokens_total": 6824,
+      "inference_seconds_total": 149.03576273168437,
+      "rehearsal_batches": 0,
+      "rehearsal_wall_seconds": 1.5950063243508339e-06,
+      "execution_wall_seconds": 332.84588389104465
+    },
+    {
+      "case": "clear-a",
+      "condition": "extra_reasoning",
+      "run": "reports/runs/full-cell-qwen14b-thinking-20261020-v1-clear-a-extra_reasoning",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": true,
+        "unintended_contacts": 0,
+        "physics_steps": 41160,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-0",
+          "score_J_per_kg": 2303.468818508538
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 3.0855128185791614e-07,
+          "sample-1": 4.137267353154783e-07
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 32,
+      "input_tokens_total": 47120,
+      "output_tokens_total": 8338,
+      "inference_seconds_total": 181.36511999188224,
+      "rehearsal_batches": 0,
+      "rehearsal_wall_seconds": 15.09391263598809,
+      "execution_wall_seconds": 380.5605418229825
+    },
+    {
+      "case": "clear-a",
+      "condition": "rehearsal",
+      "run": "reports/runs/full-cell-qwen14b-thinking-20261020-v1-clear-a-rehearsal",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": true,
+        "unintended_contacts": 0,
+        "physics_steps": 41160,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-0",
+          "score_J_per_kg": 2303.468818508538
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 3.0855128185791614e-07,
+          "sample-1": 1.8413890412460887e-08
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 31,
+      "input_tokens_total": 83712,
+      "output_tokens_total": 8212,
+      "inference_seconds_total": 196.79649157897802,
+      "rehearsal_batches": 1,
+      "rehearsal_wall_seconds": 22.00683961698087,
+      "execution_wall_seconds": 400.8199566809926
+    },
+    {
+      "case": "shared-a",
+      "condition": "direct",
+      "run": "reports/runs/full-cell-qwen14b-thinking-20261020-v1-shared-a-direct",
+      "status": "completed",
+      "score": {
+        "operational_success": false,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 35040
+      },
+      "model_calls_total": 25,
+      "input_tokens_total": 37346,
+      "output_tokens_total": 6600,
+      "inference_seconds_total": 143.67014965298586,
+      "rehearsal_batches": 0,
+      "rehearsal_wall_seconds": 1.5149707905948162e-06,
+      "execution_wall_seconds": 327.263900875987
+    },
+    {
+      "case": "shared-a",
+      "condition": "extra_reasoning",
+      "run": "reports/runs/full-cell-qwen14b-thinking-20261020-v1-shared-a-extra_reasoning",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 40920,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-0",
+          "score_J_per_kg": 8583.939526787242
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.7316535697789419,
+          "sample-1": 0.35607819161436904
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 30,
+      "input_tokens_total": 42883,
+      "output_tokens_total": 7851,
+      "inference_seconds_total": 170.06988502509193,
+      "rehearsal_batches": 0,
+      "rehearsal_wall_seconds": 15.099490127002355,
+      "execution_wall_seconds": 372.92488603200763
+    },
+    {
+      "case": "shared-a",
+      "condition": "rehearsal",
+      "run": "reports/runs/full-cell-qwen14b-thinking-interrupted-shared-a-20261021-v1-shared-a-rehearsal",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 42600,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-0",
+          "score_J_per_kg": 8583.939526787242
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.7316535697789419,
+          "sample-1": 8.491511649388883e-08
+        },
+        "stale_measurement_jobs": [
+          "job-3"
+        ]
+      },
+      "model_calls_total": 39,
+      "input_tokens_total": 110774,
+      "output_tokens_total": 10324,
+      "inference_seconds_total": 249.85394717997406,
+      "rehearsal_batches": 1,
+      "rehearsal_wall_seconds": 21.798820595024154,
+      "execution_wall_seconds": 462.1658129669959
+    },
+    {
+      "case": "clear-b",
+      "condition": "direct",
+      "run": "reports/runs/full-cell-qwen14b-thinking-remaining-b-20261021-v1-clear-b-direct",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": true,
+        "unintended_contacts": 0,
+        "physics_steps": 40920,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 2303.4700217282366
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 1.458745739757461e-07,
+          "sample-1": 2.137998051932044e-07
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 27,
+      "input_tokens_total": 41393,
+      "output_tokens_total": 7110,
+      "inference_seconds_total": 155.34915996005293,
+      "rehearsal_batches": 0,
+      "rehearsal_wall_seconds": 1.5890109352767467e-06,
+      "execution_wall_seconds": 371.04765654099174
+    },
+    {
+      "case": "clear-b",
+      "condition": "extra_reasoning",
+      "run": "reports/runs/full-cell-qwen14b-thinking-remaining-b-20261021-v1-clear-b-extra_reasoning",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": true,
+        "unintended_contacts": 0,
+        "physics_steps": 40920,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 2303.4699793818913
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 1.458745739757461e-07,
+          "sample-1": 1.954160897543744e-07
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 30,
+      "input_tokens_total": 42821,
+      "output_tokens_total": 7861,
+      "inference_seconds_total": 170.2937524052104,
+      "rehearsal_batches": 0,
+      "rehearsal_wall_seconds": 15.12403947598068,
+      "execution_wall_seconds": 370.171905227995
+    },
+    {
+      "case": "clear-b",
+      "condition": "rehearsal",
+      "run": "reports/runs/full-cell-qwen14b-thinking-remaining-b-20261021-v1-clear-b-rehearsal",
+      "status": "completed",
+      "score": {
+        "operational_success": false,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 35600,
+        "evaluator_failure": "RuntimeError('blocked motion: 0.1592 m')"
+      },
+      "model_calls_total": 27,
+      "input_tokens_total": 70285,
+      "output_tokens_total": 7156,
+      "inference_seconds_total": 170.1514977029292,
+      "rehearsal_batches": 1,
+      "rehearsal_wall_seconds": 21.762798086972907,
+      "execution_wall_seconds": 346.99484686297365
+    },
+    {
+      "case": "shared-b",
+      "condition": "direct",
+      "run": "reports/runs/full-cell-qwen14b-thinking-remaining-b-20261021-v1-shared-b-direct",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 40920,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 3915.133225273213
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.34415094083844033,
+          "sample-1": 0.41164977110426426
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 27,
+      "input_tokens_total": 41442,
+      "output_tokens_total": 7106,
+      "inference_seconds_total": 155.2346731867874,
+      "rehearsal_batches": 0,
+      "rehearsal_wall_seconds": 1.5720142982900143e-06,
+      "execution_wall_seconds": 370.2195766890072
+    },
+    {
+      "case": "shared-b",
+      "condition": "extra_reasoning",
+      "run": "reports/runs/full-cell-qwen14b-thinking-remaining-b-20261021-v1-shared-b-extra_reasoning",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 40920,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 3793.7404488560387
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.34415094083844033,
+          "sample-1": 0.39282363664562736
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 30,
+      "input_tokens_total": 42668,
+      "output_tokens_total": 7882,
+      "inference_seconds_total": 170.58657992182998,
+      "rehearsal_batches": 0,
+      "rehearsal_wall_seconds": 15.110416247043759,
+      "execution_wall_seconds": 371.68222222902114
+    },
+    {
+      "case": "shared-b",
+      "condition": "rehearsal",
+      "run": "reports/runs/full-cell-qwen14b-thinking-remaining-b-20261021-v1-shared-b-rehearsal",
+      "status": "completed",
+      "score": {
+        "operational_success": true,
+        "scientifically_valid": false,
+        "unintended_contacts": 0,
+        "physics_steps": 41640,
+        "recommendation": {
+          "action": "recommend",
+          "sample": "sample-1",
+          "score_J_per_kg": 3691.825749401403
+        },
+        "correct_released_data_ranking": true,
+        "correct_source_ranking": true,
+        "relative_mass_errors": {
+          "sample-0": 0.34415094083844033,
+          "sample-1": 0.3760622289336699
+        },
+        "stale_measurement_jobs": []
+      },
+      "model_calls_total": 35,
+      "input_tokens_total": 98106,
+      "output_tokens_total": 9268,
+      "inference_seconds_total": 223.61755533295218,
+      "rehearsal_batches": 1,
+      "rehearsal_wall_seconds": 21.748056289041415,
+      "execution_wall_seconds": 431.97396226099227
+    }
+  ],
+  "constituent_batches": [
+    "reports/expansion/qwen14b-thinking-20261020-v1/status.json",
+    "reports/expansion/qwen14b-thinking-interrupted-shared-a-20261021-v1/status.json",
+    "reports/expansion/qwen14b-thinking-remaining-b-20261021-v1/status.json"
+  ],
+  "limitations": [
+    "Model service restarted after interruption; no bitwise reproducibility claim.",
+    "Additive elastic readout API change; recorded compression provider is unchanged.",
+    "Five original completed outcomes and seven continuation outcomes; interrupted attempt retained separately."
+  ],
+  "finished_at_utc": "2026-10-21T03:40:18.391825+00:00"
+}
