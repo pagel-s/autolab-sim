@@ -24,19 +24,22 @@ from labenv.room_agent_audit import request_identity
 from labenv.room_rehearsal_author import RoomProcedureAuthor,planning_task
 from labenv.room_rehearsal_tool_audit import assess_author
 from scripts.run_native_session_agents import CHECKPOINTS
+from labenv.room_decision_workspace import PRESENTATIONS
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--checkpoint',choices=CHECKPOINTS,default='14b');p.add_argument('--model-port',type=int,default=8790);a=p.parse_args()
+    p.add_argument('--checkpoint',choices=CHECKPOINTS,default='14b');p.add_argument('--model-port',type=int,default=8790)
+    p.add_argument('--public-presentation',choices=PRESENTATIONS[1:],default='evidence-ledger-2');a=p.parse_args()
     if not 1<=a.model_port<=65535:p.error('Valid localhost port required')
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     names=('room_decision_workspace.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','room_agent.py','room_agent_audit.py','native_agent.py','room_planning.py','room_scientific.py','native_control_audit.py','model_choice.py','remote_model.py','owned_local_model.py','choice_reasoning.py','gpu_lease.py')
+    names=(*names,'room_draft_contract.py')
     sources=[Path(__file__),*(ROOT/'labenv'/n for n in names),ROOT/'scripts/serve_local_quantized_agent.py',ROOT/'scripts/run_native_session_agents.py']
     for source in sources:(out/source.name).write_bytes(source.read_bytes())
     model,_,revision=CHECKPOINTS[a.checkpoint]
     report=dict(status='preparing',scope=__doc__,started_utc=datetime.now(timezone.utc).isoformat(),model=model,model_revision=revision,
-        local_models_only=True,public_presentation='evidence-ledger-2',physical_execution=False,scientific_task_completion_evaluated=False,
+        local_models_only=True,public_presentation=a.public_presentation,physical_execution=False,scientific_task_completion_evaluated=False,
         coordinator_pid=os.getpid(),source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources},input_sha256={},replay_cases=[])
     def save():
         tmp=out/'probe.tmp';tmp.write_text(json.dumps(report,indent=2)+'\n');tmp.replace(out/'probe.json')
@@ -63,24 +66,24 @@ def main():
         with OwnedLocalModel(out/'model',lease,checkpoint=a.checkpoint,port=a.model_port) as owned:
             report['owned_model_pid']=owned.process.pid;save()
             remote=RemoteTextModel(f'http://127.0.0.1:{a.model_port}/v1',model,key_environment='AUTOLAB_LOCAL_NO_KEY')
-            author=RoomProcedureAuthor(remote,out/'author.json',planning_task(network),presentation='evidence-ledger-2')
+            author=RoomProcedureAuthor(remote,out/'author.json',planning_task(network,presentation=a.public_presentation),presentation=a.public_presentation)
             try:
                 plan=author.run();requested=author.request_rehearsal(plan)
                 report.update(authorship_status='authored',plan=plan,rehearsal_requested=requested)
             except ValueError as exc:report.update(authorship_status='failed',authorship_error=repr(exc))
             author_record=json.loads((out/'author.json').read_text())
             if report['authorship_status']=='authored':
-                rows,_=assess_author(author_record,planning_task(network),model);checks.extend(rows)
+                rows,_=assess_author(author_record,planning_task(network,presentation=a.public_presentation),model);checks.extend(rows)
             for row in [*author_record['decisions'],*([author_record['rehearsal_choice']] if 'rehearsal_choice'in author_record else [])]:
                 expected.extend(request_identity(call,model) for call in row.get('calls',[]) if call.get('status')=='completed')
             save()
             for case in report['replay_cases']:
                 world=case['observation']['id'];path=out/(case['id']+'.json')
-                agent=NativeRoomScientificAgent(remote,revision,world,path,network=json.loads((network_base/f'world-{world}/station-network.json').read_text()),presentation='evidence-ledger-2')
+                agent=NativeRoomScientificAgent(remote,revision,world,path,network=json.loads((network_base/f'world-{world}/station-network.json').read_text()),presentation=a.public_presentation)
                 case['selected_command']=agent.act(deepcopy(case['observation']))
                 record=json.loads(path.read_text());row=record['decisions'][0]
                 menu=command_menu(case['public_task'],world,case['observation']['revision'])
-                messages=public_messages(case['observation'],case['public_task'],menu,[],presentation='evidence-ledger-2')
+                messages=public_messages(case['observation'],case['public_task'],menu,[],presentation=a.public_presentation)
                 # Check the actual base context; the full wire identity below binds
                 # appended explanation and syntax requests as actually served.
                 checks.append(dict(name=case['id']+'_exact_released_context_and_unmasked_choices',passed=row['observation']==case['observation'] and row['choices']==menu and row['calls'][0]['messages'][:len(messages)]==messages))

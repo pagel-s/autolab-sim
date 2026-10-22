@@ -64,6 +64,27 @@ class RoomRehearsalToolTests(unittest.TestCase):
         report['decisions'][2]['messages'][2]['content']=report['decisions'][2]['messages'][2]['content'].replace('2. {"action": "weigh"}','2. {"action": "withdraw_support"}')
         checks,_=assess_author(report,self.task,'unit-stub-only');self.assertFalse(all(c['passed'] for c in checks))
 
+    def test_requested_draft_check_is_public_unexecuted_and_bound_to_its_exact_prefix(self):
+        task=planning_task(self.network,presentation='evidence-ledger-3')
+        self.selections=[self.append('weigh'),dict(tool='inspect_draft'),self.append('accept_result'),dict(tool='execute_final')]
+        author=RoomProcedureAuthor(self.model,self.output,task,presentation='evidence-ledger-3');plan=author.run();author.request_rehearsal(plan)
+        report=json.loads(self.output.read_text());inspection=report['decisions'][1]['draft_inspection']
+        self.assertEqual(inspection['commands_checked'],1);self.assertEqual(inspection['execution'],'not_executed')
+        self.assertEqual(plan['commands'],[dict(action='weigh'),dict(action='accept_result')])
+        checks,_=assess_author(report,task,'unit-stub-only');self.assertTrue(all(c['passed'] for c in checks),checks)
+        report['decisions'][1]['draft_inspection']['commands_checked']=0
+        checks,_=assess_author(report,task,'unit-stub-only');self.assertFalse(all(c['passed'] for c in checks))
+
+    def test_draft_inspection_is_unavailable_in_older_versions_and_never_forced(self):
+        self.assertNotIn(dict(tool='inspect_draft'),authoring_menu(self.task,0))
+        task=planning_task(self.network,presentation='evidence-ledger-3')
+        self.assertIn(dict(tool='inspect_draft'),authoring_menu(task,0,presentation='evidence-ledger-3'))
+        self.selections=[self.append('accept_result'),dict(tool='execute_final')]
+        author=RoomProcedureAuthor(self.model,self.output,task,presentation='evidence-ledger-3');plan=author.run();author.request_rehearsal(plan)
+        self.assertEqual(plan['commands'],[dict(action='accept_result')])
+        report=json.loads(self.output.read_text());checks,_=assess_author(report,task,'unit-stub-only')
+        self.assertTrue(all(c['passed'] for c in checks),checks)
+
     def test_actual_received_wire_requests_match_audited_prompts_and_usage(self):
         _,report=self.initial(rehearse=True);checks,identities=assess_author(report,self.task,'unit-stub-only')
         self.assertTrue(all(c['passed'] for c in checks),checks);self.assertEqual(len(identities),4)

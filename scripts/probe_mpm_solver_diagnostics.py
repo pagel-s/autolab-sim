@@ -22,12 +22,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--integration-scheme',choices=('pic','gimp'),default='pic');p.add_argument('--collider-basis',choices=('S2','pic8'),default='S2')
     p.add_argument('--after-owner-record',type=Path,help='Wait for this exact recorded owner before taking the GPU lease')
+    p.add_argument('--solver-iterations',type=int,choices=(1000,5000,10000),default=1000)
     a=p.parse_args();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     raw=Path(__file__).read_bytes();(out/Path(__file__).name).write_bytes(raw)
     helper=ROOT/'labenv/owned_job_dependency.py';sources=[Path(__file__),helper,ROOT/'labenv/mpm_compression.py',ROOT/'labenv/mpm_compression_kernels.py']
     for source in sources:(out/source.name).write_bytes(source.read_bytes())
     report=dict(status='waiting_for_gpu_lease',scope=__doc__,coordinator_pid=os.getpid(),numerically_qualified=False,integrated_native_instrument=False,
-        empirically_validated=False,options=dict(integration_scheme=a.integration_scheme,collider_basis=a.collider_basis),source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources})
+        empirically_validated=False,options=dict(integration_scheme=a.integration_scheme,collider_basis=a.collider_basis,solver_iterations=a.solver_iterations),source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources})
     def save():
         tmp=out/'qualification.tmp';tmp.write_text(json.dumps(report,indent=2)+'\n');tmp.replace(out/'qualification.json')
     def interrupted(signum,_frame):report['interruption_signal']=signum;raise KeyboardInterrupt('Owned MPM solver diagnostic interrupted')

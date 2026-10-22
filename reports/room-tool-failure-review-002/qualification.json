@@ -1,0 +1,92 @@
+{
+  "status": "retained_failed_rehearsal_revision",
+  "recorded_utc": "2026-10-22T19:46:03.704671+00:00",
+  "scope": "Read-only review of the failed real-model campaign. Does not qualify the full campaign or final scientific transfer.",
+  "campaign_status": "failed",
+  "error": "ValueError('Model exhausted authorship decisions; no plan or action inserted')",
+  "development": {
+    "audit_status": "qualified_with_truncations",
+    "execution_integrity_passed": true,
+    "checks": 165,
+    "valid": 0,
+    "invalid": 0,
+    "unscored": 4
+  },
+  "initial_model_plan": {
+    "schema_version": "native-scientific-plan-1",
+    "commands": [
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "spatial_compression",
+        "strain": 0.08
+      },
+      {
+        "action": "accept_result"
+      }
+    ]
+  },
+  "rehearsal_requested": true,
+  "revision_decisions": 32,
+  "revision_choice_counts": {
+    "append_command": 4,
+    "inspect_rehearsal_world": 27,
+    "inspect_draft": 1
+  },
+  "revision_commands": [
+    {
+      "action": "weigh"
+    },
+    {
+      "action": "inspect_support"
+    },
+    {
+      "action": "move_sample",
+      "destination": "compression"
+    },
+    {
+      "action": "spatial_compression",
+      "strain": 0.08
+    }
+  ],
+  "actual_calls": 78,
+  "input_tokens": 177783,
+  "output_tokens": 2362,
+  "generation_seconds": 110.64952364901546,
+  "combined_assessment": {
+    "status": "failed",
+    "checks": 407,
+    "failed_checks": [
+      "completed_local_tool_campaign",
+      "revised-planning_authored_public_task_and_previous_plan",
+      "revised-planning_readable_complete_authorship_ValueError('One terminal acceptance command required')",
+      "complete_readable_tool_campaign"
+    ]
+  },
+  "final_execution_started": false,
+  "input_sha256": {
+    "reports/native-room-plan-campaign-tools-002/campaign.json": "4ac4841a6f44bf711d1295c194a20c930fff78aa0e44097fc3729e98de7f1515",
+    "reports/native-room-plan-campaign-tools-002/campaign-audit.json": "588da90d33d33fa5af691a18a77d048f2fb2f58364f08e8fc318628c1506ff10",
+    "reports/native-room-plan-campaign-tools-002/development-rehearsal/room-plan-audit.json": "36f538b2dc831ce5f7093521ca7387b17148fd03d695a0429f6a5a455875bb74",
+    "reports/native-room-plan-campaign-tools-002/revised-planning/author.json": "585f4d9e9bd05e7c194ae7f93e6e334e4977a4dd07496f5261db90ab44f93248",
+    "reports/native-room-plan-campaign-tools-002/initial-planning/author.json": "4cdf5ca644a5fcb0d594141b2b5e8f7955cb3ca6818450a3a06cd45c109b773f",
+    "reports/native-room-plan-campaign-tools-002/initial-planning-model/service/calls.jsonl": "fdd3a17af8ed5a5bbea3d7a8c266d1fe3c250fa9dd8bf8ef4360128439ad733b",
+    "reports/native-room-plan-campaign-tools-002/initial-planning-model/owner.json": "0916bce3dbe131d82e215ea846af427905b18eb3344bbd770e547944d8c00dc8",
+    "reports/native-room-plan-campaign-tools-002/initial-planning-model/service/runtime.json": "6f418d798db8bf7ad62585f3fcbb2c42ddf8ecd7cffedb72eb22eb0cea8e12b4",
+    "reports/native-room-plan-campaign-tools-002/revised-planning-model/service/calls.jsonl": "84a290ded5c4d3434bfd2fe2a14eff4f9eccea175d8179c9b3c17e2ec876d6aa",
+    "reports/native-room-plan-campaign-tools-002/revised-planning-model/owner.json": "2290d638b88e77dd4c3bbdaa16a080dd5c6c0d1c46f8f25aa910c4cc582a06e3",
+    "reports/native-room-plan-campaign-tools-002/revised-planning-model/service/runtime.json": "ae2b2048f04f6518aeaeda6cffe5203acdd27fb8f7d300c1350f7fd08b427095"
+  },
+  "next_development": [
+    "Make the final, immutable nature of rehearsal observations explicit, so reading the same record cannot be mistaken for waiting for new execution. This is an interface hypothesis, not a demonstrated cause.",
+    "Permit model-selected edits to its own unexecuted draft with exact before/after audit; keep original device choices, physical failure modes and decision budgets.",
+    "Validate editing and observation semantics in software and actual local-model tool use before a fresh frozen physical campaign. Do not insert a recovery or acceptance command."
+  ]
+}

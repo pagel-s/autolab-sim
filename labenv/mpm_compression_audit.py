@@ -20,6 +20,13 @@ def _close(a, b, tolerance=1e-9):
     return _number(a) and _number(b) and abs(a-b) <= tolerance
 
 
+def solver_configuration_matches(config,options,particle_pitch):
+    expected=dict(voxel_size_m=2*particle_pitch,separate_worlds=True,grid_type='fixed',grid_padding=3,max_iterations=options['solver_iterations'],tolerance=1e-7,
+        solver='gs-batched',gravity_m_s2=[0.,0.,-9.81],velocity_basis='B2',strain_basis='P1d',air_drag=1.,warmstart_mode='particles',
+        integration_scheme=options['integration_scheme'],collider_basis=options['collider_basis'])
+    return config==expected
+
+
 def measured_cycle(frames, dt):
     """Recompute work and residual height from every actual observation."""
     if not _number(dt) or dt not in (1/240, 1/480):
@@ -77,15 +84,25 @@ def audit(folder):
               q.get('status') in ('numerically_qualified', 'failed_numerical_checks') and
               [c.get('name') for c in q.get('cases', [])]==['baseline', 'half-timestep', 'refined-particles'])
         check('no_empirical_or_native_integration_claim', q.get('empirically_validated') is False and q.get('integrated_native_instrument') is False)
-        read('qualify_mpm_compression.py', q['source_sha256']['qualify_mpm_compression.py'])
+        for source,digest in q['source_sha256'].items():read(source,digest)
+        reference_sources=None;reference_sdk=None
+        options=q.get('solver_options',dict(solver_iterations=1000,integration_scheme='pic',collider_basis='S2'))
+        check('explicit_supported_solver_options',set(options)=={'solver_iterations','integration_scheme','collider_basis'} and type(options['solver_iterations'])is int and options['solver_iterations']in(1000,5000,10000)
+              and options['integration_scheme']in('pic','gimp') and options['collider_basis']in('S2','pic8'))
         for case in q.get('cases', []):
             name=case['name']; r=data(case['artifact'], case['sha256']); prefix=str(Path(case['artifact']).parent)
             for source, digest in r['source_sha256'].items(): read(prefix+'/'+source, digest)
             check(name+'-production_sources_captured', set(r['source_sha256'])=={'mpm_compression.py','mpm_compression_kernels.py'})
+            if reference_sources is None:reference_sources=r['source_sha256']
+            check(name+'-same_production_implementation_across_cases',r['source_sha256']==reference_sources and all(source not in q['source_sha256'] or q['source_sha256'][source]==sha for source,sha in r['source_sha256'].items()))
             for source, meta in r['sdk_sources'].items(): read(prefix+'/mpm-sdk-sources/'+source, meta['sha256'])
             check(name+'-solver_sources_captured', set(r['sdk_sources'])=={'solver_implicit_mpm.py','implicit_mpm_model.py','implicit_mpm_solver_kernels.py','rheology_solver_kernels.py'})
+            sdk_digests={source:meta['sha256'] for source,meta in r['sdk_sources'].items()}
+            if reference_sdk is None:reference_sdk=sdk_digests
+            check(name+'-same_sdk_implementation_across_cases',sdk_digests==reference_sdk)
             expected_dt=1/480 if name=='half-timestep' else 1/240
             expected_pitch=.005/3 if name=='refined-particles' else .0025
+            check(name+'-exact_declared_solver_without_changed_acceptance_limits',solver_configuration_matches(r.get('config'),options,expected_pitch))
             check(name+'-executed_complete_separate_worlds', r.get('status')=='executed_unqualified' and r.get('world_count')==3 and
                   len(r.get('worlds', []))==3 and r.get('steps')==round(4/expected_dt) and r.get('dt_s')==expected_dt and
                   r['config'].get('separate_worlds') is True and r['config'].get('gravity_m_s2')==[0.,0.,-9.81])

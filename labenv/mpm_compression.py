@@ -72,12 +72,13 @@ def solver_reports(text):
     return result
 
 
-def solve(jobs,output,*,dt=1/240,diagnostics=False,integration_scheme='pic',collider_basis='S2'):
+def solve(jobs,output,*,dt=1/240,diagnostics=False,integration_scheme='pic',collider_basis='S2',solver_iterations=1000):
     if not isinstance(jobs,list) or not 1<=len(jobs)<=4:raise ValueError('One to four independent MPM jobs required')
     jobs=[validate_job(j) for j in jobs]
     if len({j['id'] for j in jobs})!=len(jobs):raise ValueError('Distinct MPM job identities required')
     if dt not in (1/120,1/240,1/480):raise ValueError('Declared MPM timestep required')
     if type(diagnostics)is not bool or integration_scheme not in ('pic','gimp') or collider_basis not in ('S2','pic8'):raise ValueError('Explicit supported MPM diagnostic/discretization options required')
+    if type(solver_iterations)is not int or solver_iterations not in (1000,5000,10000):raise ValueError('Declared MPM solver budget must be 1000, 5000 or 10000 iterations')
     output=Path(output);output.mkdir(parents=True,exist_ok=False);report=dict(status='initializing',scope=__doc__,inputs=jobs,dt_s=dt,integrated_native_instrument=False,empirically_validated=False)
     def save():
         p=output/'process.tmp';p.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');p.replace(output/'process.json')
@@ -110,7 +111,7 @@ def solve(jobs,output,*,dt=1/240,diagnostics=False,integration_scheme='pic',coll
             array=np.empty(model.particle_count,dtype=np.float32)
             for value,(lo,hi) in zip(values,particle_ranges):array[lo:hi]=value
             getattr(model.mpm,field).assign(array)
-        cfg=SolverImplicitMPM.Config(voxel_size=2*min(j['particle_pitch_m'] for j in jobs),grid_type='fixed',grid_padding=3,separate_worlds=True,max_iterations=1000,tolerance=1e-7,solver='gs-batched',air_drag=1.,warmstart_mode='particles',velocity_basis='B2',strain_basis='P1d',integration_scheme=integration_scheme,collider_basis=collider_basis)
+        cfg=SolverImplicitMPM.Config(voxel_size=2*min(j['particle_pitch_m'] for j in jobs),grid_type='fixed',grid_padding=3,separate_worlds=True,max_iterations=solver_iterations,tolerance=1e-7,solver='gs-batched',air_drag=1.,warmstart_mode='particles',velocity_basis='B2',strain_basis='P1d',integration_scheme=integration_scheme,collider_basis=collider_basis)
         solver=SolverImplicitMPM(model,config=cfg,enable_timers=False,verbose=diagnostics)
         state=model.state();other=model.state()
         material_frames=wp.full(model.particle_count,wp.mat33(1.,0.,0.,0.,1.,0.,0.,0.,1.),dtype=wp.mat33,device='cuda:0');other_frames=wp.empty_like(material_frames)

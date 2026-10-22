@@ -18,6 +18,8 @@ class MpmCompressionTests(unittest.TestCase):
     def test_unsupported_discretization_fails_before_creating_gpu_work(self):
         with self.assertRaisesRegex(ValueError,'supported MPM'):solve([job()],'/not-created',integration_scheme='undeclared')
         with self.assertRaisesRegex(ValueError,'supported MPM'):solve([job()],'/not-created',diagnostics=1)
+        for iterations in (0,True,1000.,2000,10001):
+            with self.assertRaisesRegex(ValueError,'Declared MPM solver budget'):solve([job()],'/not-created',solver_iterations=iterations)
 
     def test_particle_parcels_match_declared_volume_mass_and_dimensions(self):
         j=job();p=packing(j);self.assertEqual(p['counts'],[14,12,16]);self.assertEqual(len(p['points_m']),2688)

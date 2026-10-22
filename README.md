@@ -1,10 +1,29 @@
 # Autonomous lab benchmark — materials and biology
 
-New [public decision workspace](docs/public-decision-workspace.md) is available
-as an optional versioned presentation. The actual local 14B model authored a
-five-command draft and chose rehearsal; an independent 88-check audit binds its
-calls and six historical public-record probes. The draft still has ordering
-errors and has not run physically. Useful scientific recovery remains open.
+**New: [actual model decisions inside the furnished room](docs/model-decisions-in-room-observer.md).**
+[Open the decision replay](http://127.0.0.1:8788/room.html?bundle=native-room-model-observer-001)
+to inspect original explanations, released observations, selected commands and native
+refusals beside recorded robot poses. All eight historical tasks remain unscored;
+execution integrity and scientific success are separate. No live inference or new
+physics is implied by replay.
+
+Optional [public protocol inspection](docs/protocol-draft-inspection.md) lets the
+model request declared precondition checks without executing or repairing commands.
+Actual local 14B probe 002 requested this tool and chose rehearsal; its independent
+assessment passed **95 checks over 26 calls**. The resulting draft still lacks a
+compression transfer and a fresh reweigh. This is interface evidence, not useful
+physical rehearsal. The version-3 full-room campaign physically rehearsed that draft in four rooms
+(four unscored outcomes, 165 execution checks) and then exhausted revision decisions.
+All 78 calls and the failed combined assessment are retained; no final execution ran.
+The first Arena attempt received a termination signal during setup and stopped
+with confirmed cleanup; a fresh attempt is now running. NVIDIA license
+approval was explicitly received and runner import passed. Native Arena manager
+registration remains open.
+
+The 5000-iteration Newton diagnostic finished. Reported residuals decreased, but
+elastic residual height error increased from −0.02389 to −0.05425. A separate
+68-check evidence review preserves that negative result; plasticity remains
+numerically unqualified and is not connected to a native instrument.
 
 New [biology repeat-model assessment](docs/biology-repeat-model-validation.md)
 verified sampling from 4096 simulated preparations. Its source comparison has
@@ -45,8 +64,9 @@ It never reached rehearsal selection or physical execution; useful rehearsal rem
 New [furnished-room Gym/Arena development](docs/furnished-room-gym-arena.md)
 provides a public Gymnasium VectorEnv, independent reset scheduling, stationary
 unmasked skills and preserved terminal observations. CPU contracts/audits pass;
-the upstream runner import and native Arena qualification await specific SDK
-license approval. The prepared external bridge does not register the scene in
+explicit SDK license approval and the actual upstream runner import are now
+recorded at `reports/arena-runtime-import-002`. First native attempt 001 was interrupted during initial reset; fresh attempt
+`native-room-arena-runner-002` is running after the model campaign exited. The external bridge does not register the scene in
 Arena's native manager/action-manager environment.
 
 Latest physical qualification: [native range-based online recovery](docs/native-range-navigation.md). Complete attempt 009 passed **118 checks**, with **two valid archived experiments over 134,184 shared physics steps**. Both robots performed sensor-selected cart detours, diagnostic reweighing and guarded 3D compression, with zero monitored workstation-contact peaks and clean owned shutdown. Masses changed from 3.23 → 8.75 g and 3.05 → 8.26 g after the physical intervention. This uses reference controllers. Earlier failures, including attempt 008's interrupted archive transport, remain retained and unrescored.

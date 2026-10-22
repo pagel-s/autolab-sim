@@ -9,7 +9,7 @@ import json
 
 from .native_control_audit import contains_private_fields
 
-PRESENTATIONS=('structured-json-1','evidence-ledger-2')
+PRESENTATIONS=('structured-json-1','evidence-ledger-2','evidence-ledger-3')
 
 
 def private_fields(value):
@@ -46,15 +46,19 @@ def actor_messages(observation,task,menu):
             choices={i:c for i,c in enumerate(menu)})))]
 
 
-def author_messages(task,commands,history,menu,*,previous=None,world_count=0,view=None,max_commands=20,max_decisions=32):
+def author_messages(task,commands,history,menu,*,previous=None,world_count=0,view=None,max_commands=20,max_decisions=32,draft_view=None):
     packet=dict(task=deepcopy(task),draft_commands=deepcopy(commands),previous_plan=deepcopy(previous),
         most_recent_requested_public_rehearsal_world=deepcopy(view))
     if private_fields(packet):raise ValueError('Private fields cannot enter draft workspace')
     ledger='\n'.join(f'{i+1}. {json.dumps(c)}' for i,c in enumerate(commands)) or '(empty)'
-    return [dict(role='system',content='Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied.'),
+    messages=[dict(role='system',content='Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied.'),
         dict(role='user',content=json.dumps(dict(public_device_contract=task))),
         dict(role='user',content=f'Existing ordered draft ({len(commands)} commands):\n{ledger}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n'+json.dumps(dict(previous_plan=previous,most_recent_requested_public_rehearsal_world=view))),
         dict(role='user',content=json.dumps(dict(native_commands_remaining=max_commands-len(commands),authoring_decisions_remaining=max_decisions-len(history),
             rehearsal_worlds_available=world_count,
             inspection_contract='A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.',
             choices={i:c for i,c in enumerate(menu)})))]
+    if any(c.get('tool')=='inspect_draft' for c in menu):
+        if private_fields(draft_view):raise ValueError('Private fields in draft inspection')
+        messages.insert(-1,dict(role='user',content=json.dumps(dict(optional_draft_tool='inspect_draft checks the current prefix against declared operational contracts. It does not run physics, guarantee safety or assess measurement validity. It never edits commands. Its report is available only if you request it.',last_requested_draft_inspection=deepcopy(draft_view)))))
+    return messages

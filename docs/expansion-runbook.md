@@ -1,14 +1,33 @@
 # Experiment runbook
 
+The [model decision observer](model-decisions-in-room-observer.md) now shows
+original explanations, released observations, selected commands and native
+refusals inside the furnished rooms. [Open it](http://127.0.0.1:8788/room.html?bundle=native-room-model-observer-001).
+Its 205 correspondence and five mutation checks preserve eight historical unscored
+tasks; this is replay, not live model inference or successful recovery.
+
+The optional [public draft checker](protocol-draft-inspection.md), enabled with
+`--public-presentation evidence-ledger-3`, has actual 14B model-use evidence:
+26 calls and 95 independent checks. Its draft remains flawed. Full-room
+campaign `native-room-plan-campaign-tools-002` completed development rehearsal
+with 165 execution checks and four unscored episodes, then failed its revision
+budget. No final execution ran; all 78 calls and four failed combined checks are
+retained in `room-tool-failure-review-002`. Its owners exited.
+The separate 5000-iteration MPM diagnostic finished and remains unqualified.
+
 The [furnished-room Gym/Arena guide](furnished-room-gym-arena.md) documents the
-new public VectorEnv, exact episode capacity, independent reset scheduling and
-terminal-observation/metric contracts. CPU software is tested; the prepared
-upstream/native qualification awaits the SDK license approval requested in chat.
+public VectorEnv/reset/terminal contract. Specific license approval and actual
+upstream import passed. Physical attempt 001 received signal 15 during initial
+reset and stopped with owned cleanup, without qualification. Fresh attempt 002
+is running after the model campaign exited, under
+`development-owned-qualification-016/launch.json`. Do not restart a waiting owner
+because an observation timed out. The latest unchanged-source suite passed 547 tests.
 
 For model-chosen rehearsal and requested public development-room inspection, use
 the [full-room procedure-tools guide](room-rehearsal-tools.md). It retains all
 authored commands and has separate authenticity and useful-recovery gates. Its
-first 14B campaign failed during initial authorship. The optional
+first 14B campaign failed during initial authorship; the second selected
+rehearsal, physically executed its flawed plan and failed during revision. The optional
 [public decision workspace](public-decision-workspace.md) now has actual
 inference-only evidence of draft completion and rehearsal selection; its flawed
 draft still needs physical rehearsal and revision. Enable it explicitly with

@@ -1,5 +1,21 @@
 # Cyclic material physics — experimental, not qualified
 
+The 5000-iteration PIC/S2 diagnostic completed at
+`reports/mpm-solver-diagnostics-iterations-5000-001`. It captured all 960 reports;
+800 reached the iteration budget. Largest reported L2/Linf decreased to
+0.0001463 / 0.002163, but elastic residual height strain worsened to −0.05425
+from −0.02389. Plastic residual strain was 0.15299. This does not restore the
+predeclared elastic control or qualify plasticity.
+
+The read-only `reports/mpm-solver-iteration-review-001` passed 68 evidence checks,
+recomputed work/height and verified unchanged materials, timestep, tolerance,
+particle masses and installed solver sources. Production bytes differ by the
+optional iteration parameter and its validation; that difference is explicitly
+bound rather than described as an identical-source paired experiment. The sole
+changed recorded solver setting is the iteration budget. Lower residuals did
+not establish numerical accuracy. Contact/grid and parcel-extent diagnosis
+remain necessary before another sensitivity matrix; no limits were relaxed.
+
 Updated 22 October 2026. The new standalone MPM process is **development work**.
 It is not a calibrated material model or a connected native laboratory device.
 No plasticity, energy-absorption advantage or successful numerical qualification

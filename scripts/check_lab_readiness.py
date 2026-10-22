@@ -15,8 +15,10 @@ p.add_argument('--spatial-room-run',default='native-room-spatial-detailed-001',h
 p.add_argument('--room-plan-campaign',default='native-room-plan-campaign-001',help='Explicit local-model furnished-room campaign; execution integrity and useful rehearsal are separate gates')
 p.add_argument('--room-episode-run',default='native-room-episodes-001',help='Explicit multi-epoch heterogeneous furnished-room qualification')
 p.add_argument('--room-agent-run',default='native-room-model-episodes-001',help='Explicit independent local-model furnished-room episodes')
-p.add_argument('--room-tool-campaign',default='native-room-plan-campaign-tools-001',help='Explicit tool-authored full-room rehearsal and transfer campaign')
-p.add_argument('--room-arena-run',default='native-room-arena-runner-001',help='Explicit upstream Arena external furnished-room runner qualification')
+p.add_argument('--room-tool-campaign',default='native-room-plan-campaign-tools-002',help='Explicit tool-authored full-room rehearsal and transfer campaign')
+p.add_argument('--room-arena-run',default='native-room-arena-runner-002',help='Explicit upstream Arena external furnished-room runner qualification')
+p.add_argument('--workspace-probe',default='room-decision-workspace-002',help='Explicit local-model public-interface probe; not a physical success gate')
+p.add_argument('--workspace-audit',default='room-decision-workspace-audit-003',help='Independent audit of the declared interface probe')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -46,21 +48,22 @@ def biology_sampling_bound(d):
 artifact('biology_endpoint_sampling_verification','reports/biology-repeat-validation-001/qualification.json',biology_sampling_bound,
  '4096 actual source-conditioned simulated preparations; analytic mean/variance/shared-batch covariance, raw-reading identity and stable rereads. Conditional numerical verification only. One matched comparison recipe and missing controls do not validate biological fidelity or the earlier AB-domain provider.')
 def workspace_probe_bound(d):
- folder=ROOT/'reports/room-decision-workspace-audit-002'
+ folder=ROOT/'reports'/a.workspace_audit
  if d.get('status')!='passed' or d.get('physical_recovery_qualified')is not False or d.get('scientific_success_qualified')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
  if hashlib.sha256((ROOT/'scripts/audit_room_decision_workspace.py').read_bytes()).hexdigest()!=d.get('audit_source_sha256') or hashlib.sha256((folder/'audit_room_decision_workspace.py').read_bytes()).hexdigest()!=d.get('audit_source_sha256'):return False
  if not d.get('input_sha256') or not d.get('audit_sources_sha256'):return False
+ if 'reports/'+a.workspace_probe+'/probe.json'not in d['input_sha256']:return False
  for name,sha in d['input_sha256'].items():
   path=(ROOT/name).resolve()
   if not path.is_relative_to(ROOT) or hashlib.sha256(path.read_bytes()).hexdigest()!=sha:return False
  for name,sha in d['audit_sources_sha256'].items():
   if hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/name).read_bytes()).hexdigest()!=sha:return False
- probe=json.loads((ROOT/'reports/room-decision-workspace-001/probe.json').read_text())
+ probe=json.loads((ROOT/'reports'/a.workspace_probe/'probe.json').read_text())
  for name,sha in probe['source_sha256'].items():
   current=ROOT/('scripts' if name in ('probe_room_decision_workspace.py','serve_local_quantized_agent.py','run_native_session_agents.py') else 'labenv')/name
   if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
  return True
-artifact('public_workspace_real_model_inference','reports/room-decision-workspace-audit-002/qualification.json',workspace_probe_bound,
+artifact('public_workspace_real_model_inference','reports/'+a.workspace_audit+'/qualification.json',workspace_probe_bound,
  'Actual cached 14B authors a draft, chooses rehearsal and selects actions on six fixed public records, with exact wire/context/source audit. Developmental interface evidence; no new physical rollout, scientific success or comparative benefit.')
 artifact('full_cell_real_llm_success','reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-a-direct/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['scientifically_valid'],'Real LLM, fixed robot, physical mass and published-data ranking; one authored clear case')
 artifact('frozen_non_thinking_comparison','reports/expansion/qwen14b-validity-20261020-v1/status.json',lambda d:d['status'] in ('completed','completed_with_failures') and len(d['comparisons'])==12,'Experiment executed, irrespective of whether rehearsal improves performance')
@@ -326,10 +329,12 @@ def room_observer_bound(d,name='native-room-observer-003'):
  if hashlib.sha256(manifest.read_bytes()).hexdigest()!=d.get('manifest_sha256'):return False
  exported=json.loads(manifest.read_text())
  return all((folder/name).resolve().is_relative_to(folder) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in exported['files_sha256'].items()) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in exported['input_sha256'].items())
-artifact('interactive_native_room_observer','reports/native-room-observer-check-011/qualification.json',room_observer_bound,
+artifact('interactive_native_room_observer','reports/native-room-observer-check-014/qualification.json',room_observer_bound,
  'Orbitable frozen native room, exact recorded base/TCP/sample centres, original events and six native applied mesh/crosshead states per job, checked against original evidence. Recorded observer only; no live physics, reconstructed articulation or new workflow-success claim.')
-artifact('native_recorded_articulation_observer','reports/native-room-observer-check-013/qualification.json',lambda d:room_observer_bound(d,'native-room-observer-005'),
+artifact('native_recorded_articulation_observer','reports/native-room-observer-check-015/qualification.json',lambda d:room_observer_bound(d,'native-room-observer-005'),
  'Original visual robot geometry driven by 480 actual recorded pose samples per world through all recorded phases, with own-world sample poses, commands/epochs and runtime dimensions. Source workflow independently passed; this gate checks correspondence, not new scientific success.')
+artifact('furnished_room_model_decision_observer','reports/native-room-model-observer-check-002/qualification.json',lambda d:room_observer_bound(d,'native-room-model-observer-001'),
+ 'Actual historical local-model explanations, released public observations, delivered commands and native operation results in four furnished rooms/eight contexts. Separate recorded pose/result clocks and operational/valid/invalid/unscored counts. Observer correspondence only; the original eight tasks failed unscored and no useful recovery or fresh physical agent qualification is inferred.')
 range_sources={name:ROOT/'labenv'/name for name in ('native_range_audit.py','native_footprint.py','range_navigation.py','room_layout.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py')}
 range_sources['build_room_variant.py']=ROOT/'scripts/build_room_variant.py'
 def native_range_bound(d,name,scene_only):

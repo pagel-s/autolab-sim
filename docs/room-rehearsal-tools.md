@@ -1,5 +1,11 @@
 # Model-chosen rehearsal and public inspection in furnished laboratories
 
+An additional opt-in [public draft-inspection tool](protocol-draft-inspection.md)
+is available as `--public-presentation evidence-ledger-3`. It checks declared
+operational constraints only when the model requests it, retains uncertainty
+about support movement and supplies no replacement commands. Physical rehearsal
+and measurement validity remain separate requirements.
+
 The optional [public decision workspace](public-decision-workspace.md), enabled
 with `--public-presentation evidence-ledger-2`, now lets the local 14B model finish
 a draft and select rehearsal in an inference-only probe. The draft remains flawed
@@ -15,6 +21,19 @@ choosing terminal acceptance. It never reached rehearsal selection, development
 physics or final evaluation. The original 20 decisions and error are retained;
 no command was inserted. Launch ownership is recorded in
 `reports/development-owned-qualification-011/launch.json`. All owned jobs exited.
+
+The version-3 follow-up `reports/native-room-plan-campaign-tools-002` selected
+rehearsal and executed its unchanged draft in four furnished development rooms.
+The original draft was weigh → inspect support → withdraw support → compression
+→ accept; it lacked fresh weighing and transfer. The development audit passed
+165 execution checks, with four unscored episodes. Actual model revision then
+spent 27 choices inspecting public records, appended four commands and requested
+one draft inspection. It exhausted 32 decisions without acceptance. No final
+execution ran and no recovery was inserted. All 78 actual inference calls, the
+failed combined audit (407 checks/four failed) and raw records remain retained.
+See `reports/room-tool-failure-review-002` for the bounded review and next interface
+hypotheses. All campaign/model/native owners stopped; fresh Arena validation is
+now running separately.
 
 The model authors a shared procedure one command at a time through numbered
 syntax choices. Every device command stays selectable, including premature

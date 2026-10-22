@@ -27,8 +27,21 @@ def assess(bundle):
         path=(bundle/name).resolve();check('exported_bytes_'+name,path.is_relative_to(bundle) and sha(path)==digest)
     physical=ROOT/manifest['physical_run'];q=read(physical/'qualification.json');folder=physical.parent.parent
     native_audit=read(ROOT/manifest['room_audit']['path'].lstrip('/'));negative=manifest.get('evidence_kind')=='unsuccessful_terminal_record'
-    check('bound_original_audit',sha(ROOT/manifest['room_audit']['path'].lstrip('/'))==manifest['room_audit']['sha256'] and native_audit['status']==('failed' if negative else 'passed') and manifest['room_audit'].get('status',native_audit['status'])==native_audit['status'])
+    incomplete=manifest.get('evidence_kind')=='audited_incomplete_workflow_record'
+    status_ok=native_audit['status']=='failed' if negative else native_audit['status']in('passed','qualified_with_truncations','invalid_science') if incomplete else native_audit['status']=='passed'
+    check('bound_original_audit',sha(ROOT/manifest['room_audit']['path'].lstrip('/'))==manifest['room_audit']['sha256'] and status_ok and manifest['room_audit'].get('status',native_audit['status'])==native_audit['status'])
     if negative:check('unsuccessful_workflow_explicitly_not_promoted',not q.get('operations_completed') and any('audit FAILED' in limit for limit in manifest['limits']))
+    def summary(episodes):
+        terminals=[e['terminal_evaluation'] for e in episodes]
+        return dict(episodes=len(terminals),operational_success=sum(t.get('operational_success')is True for t in terminals),
+            scientific_valid=sum(t.get('scientifically_valid')is True for t in terminals),scientific_invalid=sum(t.get('scientifically_valid')is False for t in terminals),scientific_unscored=sum(t.get('scientifically_valid')is None for t in terminals))
+    if 'outcome_summary'in manifest:check('separate_original_operational_valid_invalid_unscored_counts',manifest['outcome_summary']==summary(q['completed_episodes']))
+    if incomplete:check('incomplete_episodes_not_promoted_by_execution_integrity',all(c['passed'] for c in native_audit['checks']) and
+        (summary(q['completed_episodes'])['scientific_valid']<len(q['completed_episodes']) or summary(q['completed_episodes'])['operational_success']<len(q['completed_episodes']) or native_audit.get('task_valid_episodes',len(q['completed_episodes']))<len(q['completed_episodes'])) and any('incomplete, invalid or unscored'in limit for limit in manifest['limits']))
+    if manifest.get('agent'):
+        source=read(folder/'qualification.json');agent=manifest['agent']
+        check('actual_model_identity_and_original_audited_task_outcome',native_audit['execution_integrity_passed']is True and agent['model']==source['model'] and agent['model_revision']==source['model_revision'] and agent['controller']==source['controller']
+            and agent['contexts']==native_audit['independent_model_contexts'] and agent['task_valid_episodes']==native_audit['task_valid_episodes'] and agent['inference_cost']==native_audit['inference_cost'])
     check('world_identity',manifest['num_worlds']==q['num_envs'] and [w['world'] for w in manifest['worlds']]==list(range(q['num_envs'])))
     frozen=read(physical/'station-network.json')
     bundle_worlds=read(physical.parent/'frozen-worlds/worlds.json') if q.get('world_bundle') else None
@@ -54,6 +67,21 @@ def assess(bundle):
         want=[dict(steps=f['steps'],boundary=f.get('boundary'),world=next(w for w in f['worlds'] if w['id']==i)) for f in original_frames]
         check(prefix+'exact_recorded_position_samples_and_boundaries',evidence['frames']==want and evidence['trajectory_sha256']==sha(physical/'trajectory.jsonl'))
         episodes=[e for e in q['completed_episodes'] if e['id']==i];check(prefix+'original_episode_events_and_outcomes',evidence['episodes']==episodes)
+        if 'outcome_summary'in world:check(prefix+'separate_original_outcome_counts',world['outcome_summary']==summary(episodes))
+        if manifest.get('agent'):
+            expected=[]
+            for episode in episodes:
+                epoch=episode['epoch'];name=f'agent-world-{i}-epoch-{epoch}.json';path=folder/name;record=read(path)
+                check(prefix+f'epoch-{epoch}-original_audited_model_context',sha(path)==native_audit['input_sha256'][name] and manifest['input_sha256'].get(str(path.relative_to(ROOT)))==sha(path))
+                for index,decision in enumerate(record['decisions']):
+                    attempt=f'world-{i}-epoch-{epoch}-command-{index+1}';events=[e for e in episode['events'] if e.get('outcome')=='operation_finished' and e.get('attempt_id')==attempt]
+                    observation=decision['observation'];ep=[r for r in observation['observations'] if r.get('type')=='episode']
+                    check(prefix+attempt+'-own_observation_delivered_command_and_result',record['world']==i and observation['id']==i and len(ep)==1 and ep[0]['epoch']==epoch and observation['commands']==episode['requested_commands'][:index]
+                        and decision['status']=='selected' and decision['command']==episode['requested_commands'][index] and len(events)==1)
+                    expected.append(dict(world=i,epoch=epoch,decision=index,attempt_id=attempt,observation=observation,explanation=decision.get('explanation'),command=decision['command'],operation_result=events[0],
+                        clock_scope='Native operation completion step only. Decision wall-clock and simultaneous pose are not recorded here.'))
+            check(prefix+'exact_model_statements_commands_public_observations_and_native_result_steps',evidence.get('agent_decisions')==expected)
+            check(prefix+'no_invented_synchronized_inference_or_pose_clock',all(set(row)=={'world','epoch','decision','attempt_id','observation','explanation','command','operation_result','clock_scope'} for row in evidence.get('agent_decisions',[])) and 'Statements may be wrong'in evidence.get('agent_scope',''))
         if world.get('robot'):
             robot=read(bundle/world['robot'])
             want=[]
@@ -95,7 +123,7 @@ def assess(bundle):
                     and snapshot['step']==state['step'] and snapshot['provider_time_s']==state['provider_time_s'] and snapshot['force_N']==f['upper_reaction_N'][2] and snapshot['height_m']==f['height_m'] and snapshot['energy_J']==f['energy_J']
                     and snapshot['image']=='/'+str((physical/capture['path']).relative_to(ROOT)) and snapshot['image_sha256']==capture['image_sha256']==sha(physical/capture['path']))
     return dict(status='passed' if all(c['passed'] for c in checks) else 'failed',checks=checks,scope=__doc__,workflow_qualification_inferred=False,
-        source_sha256={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'labenv/room_observer.py',ROOT/'labenv/room_pose_records.py',ROOT/'scripts/export_room_observer.py',ROOT/'viewer/room.html',ROOT/'viewer/room.js',ROOT/'viewer/room-evidence.js',ROOT/'viewer/room.css']},manifest_sha256=sha(bundle/'manifest.json'))
+        source_sha256={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'labenv/room_observer.py',ROOT/'labenv/room_pose_records.py',ROOT/'labenv/room_agent_observer.py',ROOT/'scripts/export_room_observer.py',ROOT/'viewer/room.html',ROOT/'viewer/room.js',ROOT/'viewer/room-evidence.js',ROOT/'viewer/room.css']},manifest_sha256=sha(bundle/'manifest.json'))
 
 
 if __name__=='__main__':

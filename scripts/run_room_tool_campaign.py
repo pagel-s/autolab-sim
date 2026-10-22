@@ -37,8 +37,8 @@ def main():
     p.add_argument('--public-presentation',choices=PRESENTATIONS,default='structured-json-1')
     p.add_argument('--evaluation-cases',type=Path,default=ROOT/'configs/experiments/room-tools-evaluation.json');a=p.parse_args()
     if not 1<=a.model_port<=65535:p.error('Valid local model port required')
-    bundle=load_bundle(a.bundle);count=len(bundle['networks']);task=planning_task(bundle['networks'][0])
-    if not all(planning_task(n)==task for n in bundle['networks']):p.error('Common public device capability contract required')
+    bundle=load_bundle(a.bundle);count=len(bundle['networks']);task=planning_task(bundle['networks'][0],presentation=a.public_presentation)
+    if not all(planning_task(n,presentation=a.public_presentation)==task for n in bundle['networks']):p.error('Common public device capability contract required')
     cases={label:json.loads(path.read_text()) for label,path in [('development',a.development_cases),('evaluation',a.evaluation_cases)]}
     for label,data in cases.items():
         validate_physical_cases(data,count)
@@ -49,6 +49,7 @@ def main():
     for label,data in cases.items():(out/f'frozen-{label}-cases.json').write_text(json.dumps(data,indent=2)+'\n')
     frozen=[out/'frozen-worlds/worlds.json',*(out/'frozen-worlds'/n for n in bundle['manifest']['files_sha256']),*(out/f'frozen-{label}-cases.json' for label in cases)]
     names=('room_rehearsal_author.py','room_rehearsal_session.py','room_decision_workspace.py','room_rehearsal_tool_audit.py','room_plan_session.py','room_agent_audit.py','room_agent.py','native_agent.py','room_planning.py','room_plan_audit.py','room_episode_audit.py','room_scientific.py','room_worlds.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py','owned_local_model.py','remote_model.py','owned_job_dependency.py','model_choice.py','choice_reasoning.py','gpu_lease.py')
+    names=(*names,'room_draft_contract.py')
     sources=[Path(__file__),*(ROOT/'labenv'/n for n in names),*(ROOT/'scripts'/n for n in ('run_room_session_agents.py','run_native_session_agents.py','serve_local_quantized_agent.py','audit_room_world_scene.py'))]
     for s in sources:(out/s.name).write_bytes(s.read_bytes())
     model,_,revision=CHECKPOINTS[a.checkpoint]

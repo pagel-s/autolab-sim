@@ -19,17 +19,24 @@ from labenv.mpm_compression import solve
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--stage',choices=('probe','matrix'),default='probe');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--stage',choices=('probe','matrix'),default='probe')
+    p.add_argument('--solver-iterations',type=int,choices=(1000,5000,10000),default=1000)
+    p.add_argument('--integration-scheme',choices=('pic','gimp'),default='pic');p.add_argument('--collider-basis',choices=('S2','pic8'),default='S2');a=p.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);source=Path(__file__).read_bytes();(out/Path(__file__).name).write_bytes(source)
+    sources=[Path(__file__),ROOT/'labenv/mpm_compression.py',ROOT/'labenv/mpm_compression_kernels.py']
+    for s in sources:(out/s.name).write_bytes(s.read_bytes())
     report=dict(status='waiting_for_gpu_lease',stage=a.stage,scope=__doc__,coordinator_pid=os.getpid(),numerically_qualified=False,integrated_native_instrument=False,empirically_validated=False,
-                source_sha256={Path(__file__).name:hashlib.sha256(source).hexdigest()},cases=[],checks=[])
+                source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources},cases=[],checks=[],
+                solver_options=dict(solver_iterations=a.solver_iterations,integration_scheme=a.integration_scheme,collider_basis=a.collider_basis))
     def save():
         temp=out/'qualification.tmp';temp.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');temp.replace(out/'qualification.json')
+    def guard():
+        if any(hashlib.sha256(s.read_bytes()).hexdigest()!=report['source_sha256'][s.name] for s in sources):raise RuntimeError('MPM matrix sources changed after startup')
     def interrupted(*_):raise KeyboardInterrupt('Owned MPM numerical development interrupted')
     signal.signal(signal.SIGINT,interrupted);signal.signal(signal.SIGTERM,interrupted);watch_owning_parent();save()
     lease=GpuLease.from_environment(ROOT/'reports/.lab-gpu-owner.lock',legacy_flock=True)
     try:
-        lease.acquire();report.update(status='running',gpu_lease=lease.metadata());save()
+        lease.acquire();guard();report.update(status='running',gpu_lease=lease.metadata());save()
         elastic=dict(id='synthetic-elastic',dimensions_m=[.035,.03,.04],mass_kg=.008,young_pa=50000.,poisson=.3,yield_stress_pa=1e6,max_strain=.25,particle_pitch_m=.0025)
         plastic={**elastic,'id':'synthetic-plastic','yield_stress_pa':1200.}
         jobs=[elastic,plastic]
@@ -41,7 +48,7 @@ def main():
             cases+=[('half-timestep',jobs,1/480),('refined-particles',fine,1/240)]
         results={}
         for name,inputs,dt in cases:
-            report['active_case']=name;save();result=solve(inputs,out/name,dt=dt);results[name]=result
+            guard();report['active_case']=name;save();result=solve(inputs,out/name,dt=dt,**report['solver_options']);guard();results[name]=result
             report['cases'].append(dict(name=name,status=result['status'],artifact=name+'/process.json',sha256=hashlib.sha256((out/name/'process.json').read_bytes()).hexdigest()));save()
         if a.stage=='probe':report.update(status='probe_executed_unqualified',numerically_qualified=False)
         else:

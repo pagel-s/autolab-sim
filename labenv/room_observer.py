@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pxr import Usd,UsdGeom,UsdShade,UsdPhysics
 from .room_pose_records import owned,progress_robot_samples
+from .room_agent_observer import decision_rows,outcome_summary
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -109,18 +110,20 @@ def export_run(physical,output,include_unsuccessful=False):
     physical=owned(physical,ROOT/'reports');folder=physical.parent.parent;output=owned(output,ROOT/'reports')
     data=json.loads((physical/'qualification.json').read_text());owner=json.loads((physical.parent/'session.json').read_text())
     if data.get('status')!='evaluated' or not data.get('all_episodes_terminal') or owner.get('status')!='completed' or owner.get('returncode')!=0 or not owner.get('shutdown',{}).get('stopped'):raise ValueError('A completed, cleanly stopped native run is required')
-    audit_path=next((folder/name for name in ('room-plan-audit.json','spatial-room-audit.json') if (folder/name).is_file()),None)
+    audit_path=next((folder/name for name in ('room-episode-audit.json','room-plan-audit.json','spatial-room-audit.json') if (folder/name).is_file()),None)
     if audit_path is None:raise ValueError('Independent room audit is required')
     audit=json.loads(audit_path.read_text())
-    successful=audit.get('status')=='passed' and bool(audit.get('checks')) and all(c['passed'] for c in audit['checks'])
-    if not successful and not (include_unsuccessful and audit.get('status')=='failed' and bool(audit.get('checks'))):raise ValueError('Passed independent room audit required unless unsuccessful terminal evidence is explicitly requested')
+    integrity=bool(audit.get('checks')) and all(c['passed'] for c in audit['checks']) and audit.get('status')in('passed','qualified_with_truncations','invalid_science')
+    summary=outcome_summary(data['completed_episodes'])
+    successful=integrity and audit.get('status')=='passed' and summary['operational_success']==summary['episodes'] and summary['scientific_valid']==summary['episodes'] and audit.get('task_valid_episodes',summary['episodes'])==summary['episodes']
+    if not successful and not (include_unsuccessful and (integrity or audit.get('status')=='failed') and bool(audit.get('checks'))):raise ValueError('Passed independent room audit required unless unsuccessful terminal evidence is explicitly requested')
     inputs={}
     def bind(path):
         path=owned(path,ROOT/'reports');inputs[str(path.relative_to(ROOT))]=digest(path);return path
     def read(path):return json.loads(bind(path).read_text())
     for name,sha in audit['input_sha256'].items():
         if digest(owned(folder/name,folder))!=sha:raise ValueError('Changed independent room evidence')
-    auditor=folder/('room-plan-auditor' if audit_path.name=='room-plan-audit.json' else 'spatial-room-auditor')
+    auditor=folder/{'room-plan-audit.json':'room-plan-auditor','spatial-room-audit.json':'spatial-room-auditor','room-episode-audit.json':'room-episode-auditor'}[audit_path.name]
     for name,sha in audit.get('audit_sources_sha256',{}).items():
         if digest(bind(owned(auditor/name,auditor)))!=sha:raise ValueError('Changed original room auditor snapshot')
     bind(audit_path);read(physical/'qualification.json');read(physical.parent/'session.json')
@@ -143,6 +146,14 @@ def export_run(physical,output,include_unsuccessful=False):
             if type(world.get('id'))is not int or not 0<=world['id']<n:raise ValueError('Unknown recorded world')
             for key in ('base_m','sample_m','tcp_m'):
                 if len(world[key])!=3 or not all(type(v)in(int,float) and math.isfinite(v) for v in world[key]):raise ValueError('Invalid recorded position')
+    agent_records={};agent_source=None
+    if 'independent_model_contexts'in audit:
+        if not integrity or audit.get('execution_integrity_passed')is not True:raise ValueError('Audited agent execution integrity is required for model explanations')
+        agent_source=read(folder/'qualification.json')
+        for episode in data['completed_episodes']:
+            name=f"agent-world-{episode['id']}-epoch-{episode['epoch']}.json";path=folder/name
+            if digest(path)!=audit['input_sha256'].get(name):raise ValueError('Model context lacks its original independent audit binding')
+            record=read(path);agent_records[(episode['id'],episode['epoch'])]=decision_rows(record,episode)
     output.mkdir(parents=True,exist_ok=False);assets={};worlds=[];scene_cache={};robot_cache={}
     def asset(name,value):
         write_json(output/name,value);assets[name]=digest(output/name);return name
@@ -180,15 +191,19 @@ def export_run(physical,output,include_unsuccessful=False):
             if sha not in robot_cache:robot_cache[sha]=asset(f'robot-{len(robot_cache)}.json',export_robot(template,data['robot_bodies'],data['backend_config'],data['specimen_dynamics']['dimensions_m']))
             robot=robot_cache[sha]
         evidence=asset(f'evidence-{i}.json',dict(frames=[dict(steps=f['steps'],boundary=f.get('boundary'),world=next(w for w in f['worlds'] if w['id']==i)) for f in frames],
-            episodes=episodes,jobs=jobs,trajectory_sha256=digest(trajectory),**(dict(robot_samples=robot_samples,robot_sample_source=sample_source,
+            episodes=episodes,jobs=jobs,trajectory_sha256=digest(trajectory),**(dict(agent_decisions=[r for e in episodes for r in agent_records[(i,e['epoch'])]],
+            agent_scope='Public model explanations and exact released observations, bound to delivered commands and native completion events. Statements may be wrong. No synchronized inference/pose timestamp is inferred.') if agent_source else {}),**(dict(robot_samples=robot_samples,robot_sample_source=sample_source,
             robot_sample_scope=('Actual discrete root/link/sample states and commands from progress records, including manipulation and reset boundaries. Gaps are not interpolated.' if sample_source=='trajectory_progress' else 'Actual discrete link/root/sample states captured at range queries, mainly during navigation. Manipulation between captures is not reconstructed.')) if robot_samples else {})))
         worlds.append(dict(world=i,scene=scene_cache[sha],template='/'+str(template.relative_to(ROOT)),template_sha256=sha,network=networks[i],evidence=evidence,
-            scientific_valid_episodes=sum(e['terminal_evaluation'].get('scientifically_valid')is True for e in episodes),**(dict(robot=robot) if robot else {})))
-    sources=[Path(__file__),ROOT/'scripts/export_room_observer.py']
+            scientific_valid_episodes=sum(e['terminal_evaluation'].get('scientifically_valid')is True for e in episodes),outcome_summary=outcome_summary(episodes),**(dict(robot=robot) if robot else {})))
+    sources=[Path(__file__),ROOT/'labenv/room_agent_observer.py',ROOT/'scripts/export_room_observer.py']
     manifest=dict(schema_version='native-room-observer-1',status='exported_recorded_evidence',physical_run=str(physical.relative_to(ROOT)),num_worlds=n,worlds=worlds,
         files_sha256=assets,input_sha256=inputs,source_sha256={str(p.relative_to(ROOT)):digest(p) for p in sources},room_audit=dict(path='/'+str(audit_path.relative_to(ROOT)),sha256=digest(audit_path),checks=len(audit['checks']),status=audit['status']),
-        evidence_kind='passed_workflow_record' if successful else 'unsuccessful_terminal_record',
+        evidence_kind='passed_workflow_record' if successful else 'audited_incomplete_workflow_record' if integrity else 'unsuccessful_terminal_record',outcome_summary=summary,
         scope=__doc__,limits=['Recorded observer; no new physics or live control','Static authored room geometry; position-marker and actual articulation modes use their own discrete recorded samples; no interpolation or invented motion',
             'Instrument replay uses six native applied-state snapshots per job; no interpolation','Rigid handling and separate synthetic elastic deformation remain distinct','Browser geometry/shading is not Isaac camera output; no empirical material fidelity claim'])
-    if not successful:manifest['limits'].insert(0,'Original workflow audit FAILED. This export only exposes its retained terminal evidence; it does not qualify recovery, scientific success or the failed workflow.')
+    if agent_source:manifest['agent']=dict(model=agent_source['model'],model_revision=agent_source['model_revision'],controller=agent_source['controller'],contexts=audit['independent_model_contexts'],
+        task_valid_episodes=audit['task_valid_episodes'],inference_cost=audit['inference_cost'],scope='Actual historical model execution. Public explanations are not verified reasoning or evaluator judgments; no new inference or physics is run by this view.')
+    if not successful:manifest['limits'].insert(0,('Original execution integrity passed; some episodes were incomplete, invalid or unscored. ' if integrity else 'Original workflow audit FAILED. ')+
+        'This export preserves the recorded outcomes; it does not promote incomplete episodes to recovery or scientific success.')
     write_json(output/'manifest.json',manifest);return manifest

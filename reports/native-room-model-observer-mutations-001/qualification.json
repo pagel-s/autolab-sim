@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "scope": "Ensure the independent observer assessment rejects rehashed false evidence.",
+  "checks": [
+    {
+      "name": "original_record_passes",
+      "passed": true
+    },
+    {
+      "name": "cross_world_choice_independently_rejected_after_rehash",
+      "passed": true
+    },
+    {
+      "name": "invented_explanation_independently_rejected_after_rehash",
+      "passed": true
+    },
+    {
+      "name": "invented_result_step_independently_rejected_after_rehash",
+      "passed": true
+    },
+    {
+      "name": "unscored_promoted_to_valid_independently_rejected_after_rehash",
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "mutation": "cross_world_choice",
+      "result": "failed",
+      "failed_checks": [
+        "world-0-exact_model_statements_commands_public_observations_and_native_result_steps"
+      ],
+      "changed_evidence_sha256": "847619a894e5ee7dee67b48010e97ad59e838a5519eb82c262292969779b3776",
+      "changed_manifest_sha256": "6b4512ca9cf7155c746564679e370c2b00c632f5cdd6bdbbfcb115034c82a5bb"
+    },
+    {
+      "mutation": "invented_explanation",
+      "result": "failed",
+      "failed_checks": [
+        "world-0-exact_model_statements_commands_public_observations_and_native_result_steps"
+      ],
+      "changed_evidence_sha256": "be1e1f16c62ad26eeae72bb51309b472232f0234c9b704f2bce56a44d96f17d1",
+      "changed_manifest_sha256": "863758928dada978c0ab9bd8f37979495ab78f1f1af1d09f92443fe6d58a53b3"
+    },
+    {
+      "mutation": "invented_result_step",
+      "result": "failed",
+      "failed_checks": [
+        "world-0-exact_model_statements_commands_public_observations_and_native_result_steps"
+      ],
+      "changed_evidence_sha256": "3818467a441fcf79db7476e1f85396fd4527fb63cd4b9bb2bb7829e85f4be928",
+      "changed_manifest_sha256": "b449acd0b550a76fc6197ed578e963e2f444c32a15977683f9209ee497529145"
+    },
+    {
+      "mutation": "unscored_promoted_to_valid",
+      "result": "failed",
+      "failed_checks": [
+        "separate_original_operational_valid_invalid_unscored_counts",
+        "world-0-separate_original_outcome_counts"
+      ],
+      "changed_evidence_sha256": "abc3cd9a07adaa5e6ddf41e3e752dabce061e7d3e55e60a3473babf7a57f2b71",
+      "changed_manifest_sha256": "186f721c0e229d4f4b1d1ab431f115a1bf9095df8f833d9df47568292a70d7f1"
+    }
+  ],
+  "original_manifest_sha256": "dc0ced76315a3ca3beca464038ec5bc207d7e55e2bb7a297ba9cf98f7dab46f9",
+  "source_sha256": {
+    "reports/native-room-model-observer-mutations-001/probe.py": "d90e01d4d92b36b03f7227c84b7f67c0bc91e3bce666b2d9388484268b2e9d16",
+    "scripts/check_room_observer.py": "0461afeee50eb0f2817161bba80e31bc1aee69a81157b8fe0b6adee806033954",
+    "labenv/room_agent_observer.py": "6e361658295b8db4c57202304887b213c3f77e47a6218a5c676f5bbbf899cc98",
+    "labenv/room_observer.py": "14a00505a14ddd9dd1f1652882cf91b5be2e58a3956ef8d0468c7ea245984f58"
+  },
+  "limits": "Synthetic evidence mutations and correspondence only. No new model inference, physics, scientific completion or recovery is claimed."
+}

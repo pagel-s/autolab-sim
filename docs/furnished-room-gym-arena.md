@@ -1,11 +1,21 @@
 # Furnished laboratory Gym and Arena interface
 
-Updated 22 October 2026. The new SDK-independent Gym/VectorEnv adapter and its
-delivery audit are software tested. The actual upstream runner import and native
-full-room Arena execution are **not qualified**. Importing the installed runner
-triggered an Omniverse EULA gate; automatic approval review rejected a command
-that would accept that license. Specific user approval is pending. No alternate
-import, license bypass or additional Arena job was launched.
+Updated 22 October 2026. The user explicitly approved NVIDIA's Omniverse EULA
+for this installed runtime. `reports/arena-runtime-import-002/approval.json`
+records that reply; its import-only probe successfully imported the actual
+upstream runner and bridge with CUDA hidden and no simulation app requested.
+The historical approval rejection in `arena-runtime-import-001` remains unchanged.
+
+The first physical attempt `native-room-arena-runner-001` received signal 15
+during initial VectorEnv reset at 18,472 shared native steps. Owned cleanup is
+confirmed; no complete episode/runner qualification is inferred. The issuer of
+the signal is unknown. Its original records and separate
+`arena-interruption-review-001` remain retained.
+
+Fresh four-room/two-epoch attempt `native-room-arena-runner-002` has started after
+the exact local-model campaign owner exited. Its process identity is recorded at
+`development-owned-qualification-016/launch.json`. Import and queue integrity do
+not establish complete runner/reset/science results.
 
 The current integration is an external process bridge for upstream
 `rollout_policy`, `PolicyBase` and metric schemas. It does not register the mobile
@@ -67,16 +77,16 @@ run four furnished rooms and two epochs through the actual upstream runner, with
 seven valid archives and one deliberately unscored refusal control as acceptance
 targets. Those targets are not results.
 
-After the SDK license is explicitly approved/configured and the physical room
-prerequisite has passed, the prepared command is:
+The command used on this explicitly approved host was:
 
 ```bash
-vendor/IsaacLab-Arena/.venv/bin/python scripts/qualify_room_arena_runner.py \
+env OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y \
+  vendor/IsaacLab-Arena/.venv/bin/python scripts/qualify_room_arena_runner.py \
   --bundle reports/native-room-spatial-heterogeneous-001/session/frozen-worlds/worlds.json \
   --require-episode-qualification reports/native-room-episodes-001 \
-  --after-owner-record reports/development-owned-qualification-011/launch.json \
+  --after-owner-record reports/development-owned-qualification-015/launch.json \
   --profile reset --episodes-per-world 2 --command-budget 12 \
-  --output reports/native-room-arena-runner-001
+  --output reports/native-room-arena-runner-002
 ```
 
 The launcher does not set license-acceptance variables. It checks exact dependency
@@ -87,7 +97,7 @@ metrics. The room auditor independently checks custody, contacts, instrument job
 freshness, own-layout resets and scientific scoring. A separate delivery audit
 checks commands, public observations, policy notifications and terminal metrics.
 
-The retained import/approval record is
-`reports/arena-runtime-import-001/qualification.json`. Readiness keeps the actual
-furnished-room upstream-runner gate pending. Full native Arena manager/action-manager
+The resolved approval/import record is
+`reports/arena-runtime-import-002/qualification.json`. Readiness keeps complete
+furnished-room runner qualification pending until its physical audit passes. Full native Arena manager/action-manager
 registration remains a separate open extension in the overall tracker.

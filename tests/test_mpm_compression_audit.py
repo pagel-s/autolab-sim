@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from labenv.mpm_compression_audit import audit, measured_cycle
+from labenv.mpm_compression_audit import audit, measured_cycle,solver_configuration_matches
 
 
 def spring_observations(dt=1/240):
@@ -72,6 +72,17 @@ class MpmAuditTests(unittest.TestCase):
         report=audit(root/'reports/mpm-cyclic-probe-001')
         self.assertFalse(report['numerically_qualified'])
         self.assertTrue(any(not c['passed'] for c in report['checks']))
+
+    def test_changed_solver_tolerance_cannot_hide_inside_a_sensitivity_case(self):
+        root=Path(__file__).resolve().parents[1]
+        observed=json.loads((root/'reports/mpm-solver-diagnostics-001/process/process.json').read_text())['config']
+        options=dict(solver_iterations=1000,integration_scheme='pic',collider_basis='S2')
+        self.assertTrue(solver_configuration_matches(observed,options,.0025))
+        for key,value in [('tolerance',1e-3),('max_iterations',5000),('integration_scheme','gimp'),('collider_basis','pic8'),('air_drag',0.)]:
+            changed=deepcopy(observed);changed[key]=value
+            self.assertFalse(solver_configuration_matches(changed,options,.0025),key)
+        incomplete=deepcopy(observed);del incomplete['integration_scheme']
+        self.assertFalse(solver_configuration_matches(incomplete,options,.0025))
 
 
 if __name__=='__main__':unittest.main()
