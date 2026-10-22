@@ -16,6 +16,7 @@ p.add_argument('--room-plan-campaign',default='native-room-plan-campaign-001',he
 p.add_argument('--room-episode-run',default='native-room-episodes-001',help='Explicit multi-epoch heterogeneous furnished-room qualification')
 p.add_argument('--room-agent-run',default='native-room-model-episodes-001',help='Explicit independent local-model furnished-room episodes')
 p.add_argument('--room-tool-campaign',default='native-room-plan-campaign-tools-001',help='Explicit tool-authored full-room rehearsal and transfer campaign')
+p.add_argument('--room-arena-run',default='native-room-arena-runner-001',help='Explicit upstream Arena external furnished-room runner qualification')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -240,6 +241,30 @@ artifact('full_room_model_procedure_tools','reports/'+a.room_tool_campaign+'/cam
  'Actual local model authors every procedure command, chooses whether to rehearse, requests its own public development-world records and transfers unchanged final commands into four heterogeneous native rooms. Wire prompts, exact observations, costs and independent science are bound. Integrity permits failed science.')
 artifact('full_room_agent_selected_rehearsal_recovery','reports/'+a.room_tool_campaign+'/campaign-audit.json',lambda d:room_tool_campaign_bound(d,True),
  'The model must choose rehearsal, inspect requested public records and revise a procedure with an invalid/unscored development outcome, then complete all four separate frozen evaluation experiments at the requested strain. This does not establish comparative benefit, causal visual benefit or empirical material fidelity.')
+def room_arena_runner_bound(d):
+ folder=ROOT/'reports'/a.room_arena_run
+ if d.get('execution_integrity_passed')is not True or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
+ if not d.get('input_sha256') or not all((folder/n).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/n).read_bytes()).hexdigest()==sha for n,sha in d['input_sha256'].items()):return False
+ sources=d.get('audit_sources_sha256',{})
+ if 'room_arena_audit.py'not in sources:return False
+ for name,sha in sources.items():
+  current=ROOT/('scripts' if name=='audit_room_world_scene.py' else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'room-episode-auditor'/name).read_bytes()).hexdigest()!=sha:return False
+ root=json.loads((folder/'qualification.json').read_text());physical=json.loads((folder/'session/physical/qualification.json').read_text())
+ if root.get('status')!='executed' or root.get('interface')!='arena_external_full_room_runner' or root.get('native_action_manager_registration')is not False:return False
+ for name,sha in root['source_sha256'].items():
+  current=ROOT/('integrations/arena' if name=='furnished_room.py' else 'scripts' if name in ('qualify_room_arena_runner.py','run_room_session_agents.py') else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ for name,sha in physical['source_sha256'].items():
+  current=ROOT/('scripts' if name in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ upstream={'policy_runner.py':'evaluation/policy_runner.py','policy_base.py':'policy/policy_base.py','metric_data.py':'metrics/metric_data.py','metric_term_cfg.py':'metrics/metric_term_cfg.py','metrics_logger.py':'metrics/metrics_logger.py'}
+ return (set(root.get('upstream_sources_sha256',{}))==set(upstream)
+     and all(hashlib.sha256((ROOT/'vendor/IsaacLab-Arena/isaaclab_arena'/path).read_bytes()).hexdigest()==root['upstream_sources_sha256'][name] for name,path in upstream.items())
+     and root.get('runner_profile_events')==['call','return'] and physical.get('num_envs')==4 and physical.get('episodes_per_world')==2
+     and d.get('scientific_valid_episodes')==7 and d.get('scientific_unscored_episodes')==1)
+artifact('furnished_room_upstream_arena_runner','reports/'+a.room_arena_run+'/room-episode-audit.json',room_arena_runner_bound,
+ 'Actual upstream rollout_policy/PolicyBase/metric schemas over four complete furnished native rooms and two epochs: exact public Gym actions, independent physical resets, seven valid archives and one deliberate unscored refusal control. External process bridge; not native Arena manager/action-manager registration, learned motor control or an LLM result.')
 def heterogeneous_scene_bound(d):
  folder=ROOT/'reports/native-room-spatial-heterogeneous-scene-004'
  if d.get('status')!='passed' or d.get('workflow_qualified')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False

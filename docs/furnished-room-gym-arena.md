@@ -1,0 +1,93 @@
+# Furnished laboratory Gym and Arena interface
+
+Updated 22 October 2026. The new SDK-independent Gym/VectorEnv adapter and its
+delivery audit are software tested. The actual upstream runner import and native
+full-room Arena execution are **not qualified**. Importing the installed runner
+triggered an Omniverse EULA gate; automatic approval review rejected a command
+that would accept that license. Specific user approval is pending. No alternate
+import, license bypass or additional Arena job was launched.
+
+The current integration is an external process bridge for upstream
+`rollout_policy`, `PolicyBase` and metric schemas. It does not register the mobile
+scene inside `IsaacLabArenaManagerBasedRLEnv` or its action manager, train motor
+control, establish throughput, or demonstrate an LLM policy.
+
+## Public environment contract
+
+`labenv/room_gym.py` provides `NativeRoomEnv(client, ports)` and
+`ConcurrentRoomBatch(environments, episodes_per_world)`. Layout geometry and
+physical cases are frozen by the owning native session before clients attach.
+Only public port names, device commands and released observations enter this
+adapter. A Gym seed does not reauthor the physical experiment.
+
+The serialized action contract includes its version, sorted port names and
+stationary command table. Port order in JSON does not change action meanings.
+Every active room can select every listed command; there is no state-dependent
+mask or recovery substitution:
+
+- Fresh weighing, support inspection, absolute support withdrawal and acceptance.
+- Compression at 5%, 8% or 25% strain, including the unsupported request.
+- Specimen transfer to every declared port, including inappropriate destinations.
+
+Observations contain measured mass/support force/assay energy, presence/freshness
+flags, numerical-domain status, episode/command budget, last operation result,
+released sample location and custody. Hidden masses and scientific scores are
+excluded. The vector interface adds an `active` flag; exhausted rooms receive no
+further device commands.
+
+## Episode scheduling and training data
+
+The batch is a Gymnasium `VectorEnv` with declared `SAME_STEP` autoreset semantics,
+batched action/observation spaces and per-world info masks. Policy steps have a
+barrier, but each room's client performs its actual reset inside its own worker
+as soon as that room terminates. A software scheduling test blocks one room's
+command until its sibling reset finishes; this is not a native isolation result.
+
+Returned observations after a reset belong to the new episode. Gym's
+`final_obs`, `_final_obs` and `final_info` retain the previous episode's actual
+terminal observation and independent evaluation, so learners need not mistake a
+new episode for a terminal state. Native pre-action failures remain unscored
+terminal records; no synthetic command or successful episode is inserted.
+Nullable info values retain their original meaning: an unscored `None` following
+another room's boolean scientific outcome is not cast into `False` or a numeric
+placeholder. Operational completion, invalid science and unscored outcomes stay
+separate in both the info interface and metrics.
+
+The runner's total episode limit must equal the preprovisioned room capacity.
+Invalid syntax is rejected for the whole action batch before any room changes.
+Premature acceptance and unsupported scientific requests are valid syntax and
+reach the native device unchanged. Closing adapters does not stop the shared
+simulator; the owning session manages GPU lifetime and early-stop cleanup.
+
+## Prepared Arena qualification
+
+`integrations/arena/furnished_room.py` connects the public batch to the upstream
+policy/metric interfaces. `scripts/qualify_room_arena_runner.py` is prepared to
+run four furnished rooms and two epochs through the actual upstream runner, with
+seven valid archives and one deliberately unscored refusal control as acceptance
+targets. Those targets are not results.
+
+After the SDK license is explicitly approved/configured and the physical room
+prerequisite has passed, the prepared command is:
+
+```bash
+vendor/IsaacLab-Arena/.venv/bin/python scripts/qualify_room_arena_runner.py \
+  --bundle reports/native-room-spatial-heterogeneous-001/session/frozen-worlds/worlds.json \
+  --require-episode-qualification reports/native-room-episodes-001 \
+  --after-owner-record reports/development-owned-qualification-011/launch.json \
+  --profile reset --episodes-per-world 2 --command-budget 12 \
+  --output reports/native-room-arena-runner-001
+```
+
+The launcher does not set license-acceptance variables. It checks exact dependency
+ownership, current physical qualification and source bytes before taking the GPU
+lease. It records the actual upstream function entry/return, source snapshots,
+policy/reset calls, native client journals and separate operational/scientific
+metrics. The room auditor independently checks custody, contacts, instrument jobs,
+freshness, own-layout resets and scientific scoring. A separate delivery audit
+checks commands, public observations, policy notifications and terminal metrics.
+
+The retained import/approval record is
+`reports/arena-runtime-import-001/qualification.json`. Readiness keeps the actual
+furnished-room upstream-runner gate pending. Full native Arena manager/action-manager
+registration remains a separate open extension in the overall tracker.

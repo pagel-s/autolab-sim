@@ -43,7 +43,7 @@ after the model run. Neither queued stage has produced a new scientific result.
 The completed full-progress room replay now has **480 exact recorded robot-pose
 samples per world**, including manipulation, with **86 correspondence checks**.
 The live four-room inspector passed **76 point-in-time checks**. Software
-qualification 093 passed **503 tests**, with no failures, errors or skips and
+qualification 096 passed **515 tests**, with no failures, errors or skips and
 unchanged sources. All ten goals remain active; the central missing integration
 is useful model-selected rehearsal/diagnosis and successful visual recovery in
 these furnished laboratories.
@@ -62,6 +62,21 @@ and catalog tests passed; final software qualification 093 passed **503 tests** 
 unchanged sources. Live inspection was renewed under the refreshed CPU observer
 with 76 checks at `native-room-live-check-006`. Waiting does not close useful
 rehearsal, authentic model execution or scientific recovery.
+
+**Reusable full-room environment development:** the new
+[Gym/Arena bridge](furnished-room-gym-arena.md) has a public Gymnasium `VectorEnv`,
+stationary unmasked skill IDs, own-room reset workers, exact episode capacity and
+`SAME_STEP` final-observation/info semantics. Independent delivery checks reject
+changed commands, cross-room observations, false policy-reset notifications and
+relabeled terminal rewards. Twelve new CPU tests passed, including comparison
+against actual prior public observations and preservation of nullable scientific
+outcomes in vector info; software qualification 096 passed **515 tests** on
+unchanged sources. The actual upstream runner import and native
+bridge execution remain unqualified: automatic approval review rejected a command
+that would accept NVIDIA's Omniverse EULA, and specific user approval is pending.
+The prepared launcher does not accept the license itself. Existing simulation and
+model/MPM/rehearsal dependencies continue unchanged. Native Arena manager/action-manager
+registration remains a separate open goal; the external bridge does not close it.
 
 **Earlier room-development attempts, retained as failure evidence:** attempt 006 executed both sensor-selected detours,
 balance deposits, diagnostic fresh weighing and reverse departures. It failed after
@@ -402,12 +417,12 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Mobile laboratory execution** | Furnished rooms complete preparation → balance → guarded spatial compression → archive with actual custody, detailed native displays/cameras and separate outcomes. The latest two-room run additionally completed sensor-driven detours and diagnostic fresh weighing | Additional functional instruments and qualified variations; perception-based docking and general manipulation. Current control uses privileged state/IK |
 | **Physical recovery** | Full-room sensor-selected cart detour, guarded approaches/departures, diagnostic reweighing, compression and archive now passed 118 checks with two valid conclusions and zero monitored workstation-contact peaks. Regrasp/reseat retains separate 88/92-check evidence | Moving-obstacle sensing, broader custody-preserving recovery and scientifically successful model use of recovery. Cosmos-selected regrasp has not yet produced valid completion |
 | **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases, with 52 transfer checks. Separately, a local 4B model authored its initial procedure, declined rehearsal and passed all four full mobile cases with 95 campaign checks | Actually agent-selected rehearsal use and evidence-driven revision in the new refusal-aware campaign, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
-| **Parallel laboratories** | Four heterogeneous furnished assignments passed 29 initialization and 269 full-workflow checks, with four valid archives. Four rooms/two epochs are executing now. Independent local-model room actors are implemented and queued behind that qualification. Eight simpler labs and upstream Arena fixtures remain separate evidence | Actual heterogeneous reset/model-actor results; useful independent scientific decisions, larger complete-room batches, full mobile Arena runner integration and throughput measurements |
+| **Parallel laboratories** | Four heterogeneous furnished assignments passed 29 initialization and 269 full-workflow checks, with four valid archives. Four rooms/two epochs are executing now. Independent local-model room actors are queued. A full-room Gym VectorEnv/external Arena runner bridge is implemented and CPU tested; its actual upstream/native validation awaits license approval | Actual heterogeneous reset/model-actor/runner results; useful independent scientific decisions, larger complete-room batches, native Arena manager/action-manager registration and throughput measurements |
 | **GPU scientific simulation** | Online Newton 3D deformation/contact jobs run in furnished rooms, including BCC/Schwarz-P architectures, matched mass/inertia, loading, actuation, readouts and native cameras. Separate cyclic MPM contact probes now executed, with failed controls retained | MPM numerical recovery/contrast/convergence and native coupling remain unqualified. Architecture-directed adaptive campaigns, broader deformation, empirical grounding, fracture/fluidics and shared deformable manipulation remain open |
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. Tool-authored planning/inspection choices are discoverable; latest software qualification passed 503 tests | Actual new campaign/decision integration results, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. Tool-authored planning/inspection choices are discoverable; latest software qualification passed 515 tests | Actual new campaign/decision integration results, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

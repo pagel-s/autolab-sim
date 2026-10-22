@@ -1,5 +1,10 @@
 # Experiment runbook
 
+The [furnished-room Gym/Arena guide](furnished-room-gym-arena.md) documents the
+new public VectorEnv, exact episode capacity, independent reset scheduling and
+terminal-observation/metric contracts. CPU software is tested; the prepared
+upstream/native qualification awaits the SDK license approval requested in chat.
+
 For model-chosen rehearsal and requested public development-room inspection, use
 the [full-room procedure-tools guide](room-rehearsal-tools.md). It retains all
 authored commands and has separate authenticity and useful-recovery gates. Its

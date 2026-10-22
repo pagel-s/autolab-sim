@@ -1,5 +1,12 @@
 # Balance-support Arena integration — current qualification
 
+New [furnished-room Gym/Arena development](../../docs/furnished-room-gym-arena.md)
+adds a public Gymnasium VectorEnv, concurrent own-room resets, terminal-observation
+preservation and a prepared upstream runner qualification. CPU contracts are
+tested; SDK import and native full-room execution remain unqualified pending
+specific Omniverse license approval. This external bridge does not register the
+mobile scene inside Arena's manager/action-manager environment.
+
 The separate native scientific Gym bridge now has an opt-in tenth action for
 physical regrasp, preserving the nine legacy action IDs/default space. See
 [its qualification and limits](../../docs/native-placement-recovery.md#gym-action-interface).

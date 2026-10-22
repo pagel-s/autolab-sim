@@ -17,13 +17,20 @@ seven valid workflows plus one unscored control are targets, not observed result
 and queued behind that exact physical prerequisite. They use separate world/epoch
 contexts and preserve refused commands, wrong-strain outcomes and failed tasks.
 Actual model execution and scientific success remain unqualified. Software
-qualification 093 passed **503 tests** on unchanged sources.
+qualification 096 passed **515 tests** on unchanged sources.
 
 New [full-room rehearsal tools](docs/room-rehearsal-tools.md) connect procedure
 authorship, optional physical rehearsal, agent-requested public room inspection
 and unchanged final execution in fresh frozen cases. The actual local-model
 14B campaign is queued behind the existing physical/model/MPM jobs; software
 transport checks and queued ownership do not establish useful rehearsal.
+
+New [furnished-room Gym/Arena development](docs/furnished-room-gym-arena.md)
+provides a public Gymnasium VectorEnv, independent reset scheduling, stationary
+unmasked skills and preserved terminal observations. CPU contracts/audits pass;
+the upstream runner import and native Arena qualification await specific SDK
+license approval. The prepared external bridge does not register the scene in
+Arena's native manager/action-manager environment.
 
 Latest physical qualification: [native range-based online recovery](docs/native-range-navigation.md). Complete attempt 009 passed **118 checks**, with **two valid archived experiments over 134,184 shared physics steps**. Both robots performed sensor-selected cart detours, diagnostic reweighing and guarded 3D compression, with zero monitored workstation-contact peaks and clean owned shutdown. Masses changed from 3.23 → 8.75 g and 3.05 → 8.26 g after the physical intervention. This uses reference controllers. Earlier failures, including attempt 008's interrupted archive transport, remain retained and unrescored.
 
