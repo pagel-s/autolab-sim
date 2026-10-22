@@ -1,5 +1,22 @@
 # Cyclic material physics — experimental, not qualified
 
+Matrix 004 exited 139 during refinement. The original stale `running` record is
+preserved; the exact owner is absent and `mpm-matrix-crash-review-001` records the
+observed terminal tool result. The independent partial audit passed 130/133 checks
+and rejected the incomplete matrix and duplicate-world response in both completed
+cases. No segmentation-fault cause is established.
+
+`mpm-refinement-diagnostic-001` then ran the **same fine inputs, production code,
+solver settings and SDK** alone in an owned worker. All three worlds completed
+960 steps; actual exit 0 and captured stderr are durable. Independent review
+recomputed cycle measurements, but elastic world-0/world-2 peak forces differed
+by **51.1%**, against the unchanged 2% limit. Completion did not qualify numerical
+accuracy or identify the earlier crash cause. Native coupling remains open.
+
+Next numerical work must explain duplicate-world response and timestep/resolution
+sensitivity while retaining the original controls. The diagnostic launcher is
+`scripts/probe_mpm_refinement.py`; it does not replace the full matrix.
+
 The controlled probe `mpm-contact-basis-paired-002` completed after exact
 local-model revision owner 019 exited. Interrupted predecessor 001 is preserved;
 it produced no solver results. The fresh run compared an S2 control and particle-based `pic8`
@@ -23,8 +40,8 @@ parcels from hashed solver records and passed **64 evidence checks**.
 | Loading platen work | 0.029561 J | 0.016573 J |
 
 These diagnostic improvements do not establish convergence. Full matrix
-`mpm-cyclic-matrix-004` is running under exact owner 022, after model-plan
-physical transfer owner 021 exited. It uses the original
+`mpm-cyclic-matrix-004` ran under exact owner 022 after model-plan
+physical transfer owner 021 exited, then crashed as recorded above. It used the original
 elastic recovery, plastic contrast, independent duplicate world, timestep and
 resolution limits, with PIC/pic8/1000 iterations. Native coupling and empirical
 validity remain open even if that matrix eventually passes.

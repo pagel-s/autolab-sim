@@ -12,6 +12,78 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Latest engineering checkpoint, 22 October:** the live furnished-room observer's
+strict command parser now recognizes the actual `-X faulthandler`/`-u` interpreter
+flags while rejecting `-c`, `-m`, unknown/repeated options, wrong outputs, session
+identities and parent relationships. Failed live assessment 011 is retained;
+fresh assessment **012 passed all 76 correspondence checks** after owned observer
+012 was replaced by **013**. Physics owner 028 was untouched. Browser review
+verified actual owner/pose/camera timestamps, world selection and robot focus in
+[the current four-room observer](http://127.0.0.1:8788/room.html?bundle=native-room-live-009).
+
+Arena policy selections/reset notifications now persist before command delivery,
+including interruptions. They explicitly do not establish delivery or science.
+The actual upstream runner passed **ten checks across four software-fixture
+episodes** with CUDA hidden; this is not native room qualification. New source-bound
+software qualification **120 passed 582 tests**, with no failures/errors/skips.
+See the [Arena guide](furnished-room-gym-arena.md#durable-policy-selections).
+
+**Supervised runtime checkpoint, 22 October, 22:19 UTC:** two fresh full-suite
+attempts (116/117) exited with captured SIGSEGV, during discovery/tests; their
+cause is unestablished. The unchanged suite under declared CPU affinity 16–31
+passed **579 tests** in 118. This is a bounded execution configuration, not a
+proven hardware diagnosis or general reliability fix. Three read-only repeats
+of the failed room-validation gate also passed without code changes. The new
+owned-command CLI captures exits even before a child creates its own report and
+forwards interrupts; five actual subprocess tests passed.
+
+Fresh unchanged-plan transfer **003** is now physically running in four furnished
+rooms under supervised owner **028**. Host observation verified exact coordinator
+identity, native child presence and inherited CPU affinity. No outcome is yet
+claimed. The supervised CPU observer **012** responds on port 8788 again.
+See `reports/runtime-startup-diagnostics-001` for the retained failures and exact
+runtime observations. Earlier status statements below describe their own times.
+
+**New development checkpoint, 22 October:** optional V5 public device contracts
+and explicit revision roles, V6 complete-procedure proposals, and explicit local
+reasoning budgets are implemented. Reserved evaluation cases are frozen before
+model loading, omitted from prompts and enforced during physical continuation.
+The independent checker binds actual request bodies, choices, full proposals,
+runtime mode and costs. Software qualification **115 passed 577 tests**, zero
+failures/errors/skips and unchanged sources. See the
+[procedure/reasoning guide](procedure-tools-and-reasoning.md).
+
+Actual V5 14B probe 005 exhausted 32 decisions (30 frozen-world inspections and
+two transfer commands), with no plan. Its 76 calls and failed audit 006 are
+retained. V6 4B probe 006 actually selected a complete proposal and produced 20
+commands; current-source audit 008 passed **427 provenance checks over 77 calls**.
+The procedure contains operational conflicts and is not a successful experiment.
+V6 14B reasoning probe 007 completed with a seven-command procedure;
+assessment 009 passed **369 provenance checks over 56 actual calls**. Its unchanged
+physical continuation 002 failed during frozen-room validation, before creating
+the physics output directory. The retained traceback reports a `TypeError` during
+`deepcopy`; the cause is not established. Host observation at **22:13 UTC**
+confirmed exact owner 027 absent and no research-observer server present. See
+`reports/room-probe-startup-failure-002/qualification.json`. Neither this attempt
+nor the provenance audit establishes useful revised execution or rehearsal benefit.
+
+**Numerical/lifecycle failure retained:** matrix 004 exited 139 during the refined
+case. Its original saved `running` status is stale; exact owner absence and the
+terminal tool result are separately recorded. Independent partial assessment
+passed **130/133 checks**, rejecting the incomplete matrix and duplicate-world
+response in both completed cases. Same-source/configuration/SDK standalone
+refinement then completed all **960 steps in three worlds**, with captured owned
+exit 0. Its duplicate elastic peak forces differ by **51.1%**, exceeding the
+unchanged 2% limit. No numerical, native or empirical qualification is claimed.
+The cause of the original crash remains unidentified.
+
+The CPU regression 112 also exited 139 without a final report. The observed
+facility-rehearsal test module passed all five tests in isolation; that does not
+explain the suite crash. The qualifier now runs tests in an owned subprocess,
+captures fatal stderr and persists a final failed report on abnormal exit.
+Supervised suites 113/114/115 passed 574/574/577 tests. Original failures remain
+separate from the later successful software qualifications.
+
 **Current execution checkpoint, 22 October:** Arena attempt 002 received signal
 15 during the second physical episodes and exited at **183,145 physics steps**.
 Its first epoch records three valid archives and the intentional command-budget
@@ -99,7 +171,8 @@ cases captured 960 solves, with S2/pic8 reaching the unchanged iteration limit
 Elastic residual height error improved from **−0.023889 to −0.007486** and loaded
 particle-centre intrusion from **1.449 to 0.219 mm**. This is diagnostic evidence,
 not numerical qualification. Full unchanged-acceptance matrix 004 (owner 022)
-has started on the common GPU lease after that physical execution ended.
+subsequently crashed during refinement; the current failure/standalone diagnostic
+evidence is recorded above.
 
 
 **Recorded Arena observation:** [inspect the four furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).
@@ -627,7 +700,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations executed with distinct simulated endpoint observations. A 4096-preparation study verified conditional sampling with 15 checks and six auditor checks; empirical comparison had only one compatible recipe and missing controls | Empirical validity of the endpoint surrogate remains open; obtain compatible independent data/controls. General agent-selected repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. The new four-room model decision replay passed 205 correspondence and five mutation checks, preserving failed/unscored tasks. Optional evidence-ledger model prompts are independently audited; latest software qualification passed 561 tests | Fresh physical campaign/decision integration, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. The new four-room model decision replay passed 205 correspondence and five mutation checks, preserving failed/unscored tasks. Optional evidence-ledger model prompts are independently audited; latest software qualification passed 577 tests | Fresh physical campaign/decision integration, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

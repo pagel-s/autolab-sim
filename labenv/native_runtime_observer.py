@@ -27,7 +27,16 @@ def room_runtime(root,physical):
     def absolute(value):
         path=Path(value);return (path if path.is_absolute() else root/path).resolve()
     def script(command):
-        index=2 if len(command)>1 and command[1]=='-u' else 1
+        # Recognize only the diagnostic interpreter flags we actually launch.
+        # A script-looking argument after -c/-m or an unknown -X option is not
+        # evidence that Python is executing that script.
+        index=1;seen=set()
+        while index<len(command) and command[index].startswith('-'):
+            flag=command[index]
+            if flag=='-u' and flag not in seen:seen.add(flag);index+=1
+            elif flag=='-X' and flag not in seen and command[index+1:index+2]==['faulthandler']:
+                seen.add(flag);index+=2
+            else:return None
         return absolute(command[index]) if len(command)>index else None
     def argument(command,flag):
         if command.count(flag)!=1:return None

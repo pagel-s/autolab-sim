@@ -1,0 +1,540 @@
+{
+  "schema_version": "native-room-batch-1",
+  "contract": {
+    "schema_version": "native-room-gym-actions-1",
+    "ports": [
+      "archive",
+      "compression",
+      "measurement",
+      "preparation"
+    ],
+    "actions": [
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "accept_result"
+      },
+      {
+        "action": "spatial_compression",
+        "strain": 0.05
+      },
+      {
+        "action": "spatial_compression",
+        "strain": 0.08
+      },
+      {
+        "action": "spatial_compression",
+        "strain": 0.25
+      },
+      {
+        "action": "move_sample",
+        "destination": "archive"
+      },
+      {
+        "action": "move_sample",
+        "destination": "compression"
+      },
+      {
+        "action": "move_sample",
+        "destination": "measurement"
+      },
+      {
+        "action": "move_sample",
+        "destination": "preparation"
+      }
+    ]
+  },
+  "num_worlds": 2,
+  "episodes_per_world": 2,
+  "events": [
+    {
+      "kind": "reset",
+      "world": 0,
+      "epoch": 0,
+      "public_observation": {
+        "id": 0,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reset",
+      "world": 1,
+      "epoch": 0,
+      "public_observation": {
+        "id": 1,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "action",
+      "world": 0,
+      "epoch": 0,
+      "action": 0,
+      "command": {
+        "action": "weigh"
+      },
+      "before_public_observation": {
+        "id": 0,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      },
+      "public_observation": {
+        "id": 0,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [
+          {
+            "action": "weigh"
+          }
+        ],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      },
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "kind": "action",
+      "world": 1,
+      "epoch": 0,
+      "action": 0,
+      "command": {
+        "action": "weigh"
+      },
+      "before_public_observation": {
+        "id": 1,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      },
+      "public_observation": {
+        "id": 1,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [
+          {
+            "action": "weigh"
+          }
+        ],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      },
+      "reward": 0.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "kind": "terminal",
+      "world": 0,
+      "epoch": 0,
+      "origin": "action"
+    },
+    {
+      "kind": "terminal",
+      "world": 1,
+      "epoch": 0,
+      "origin": "action"
+    },
+    {
+      "kind": "reset",
+      "world": 0,
+      "epoch": 1,
+      "public_observation": {
+        "id": 0,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 1,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reset",
+      "world": 1,
+      "epoch": 1,
+      "public_observation": {
+        "id": 1,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 1,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "batch_return",
+      "step": 1,
+      "actions": [
+        0,
+        0
+      ],
+      "reset_world_ids": [
+        0,
+        1
+      ],
+      "completed_episodes": 2,
+      "active": [
+        true,
+        true
+      ],
+      "terminated": [
+        true,
+        true
+      ],
+      "truncated": [
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "action",
+      "world": 0,
+      "epoch": 1,
+      "action": 0,
+      "command": {
+        "action": "weigh"
+      },
+      "before_public_observation": {
+        "id": 0,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 1,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      },
+      "public_observation": {
+        "id": 0,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [
+          {
+            "action": "weigh"
+          }
+        ],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 1,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      },
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "kind": "action",
+      "world": 1,
+      "epoch": 1,
+      "action": 0,
+      "command": {
+        "action": "weigh"
+      },
+      "before_public_observation": {
+        "id": 1,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 1,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      },
+      "public_observation": {
+        "id": 1,
+        "revision": 1,
+        "status": "awaiting_action",
+        "commands": [
+          {
+            "action": "weigh"
+          }
+        ],
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 1,
+            "command_budget": 12
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument"
+          }
+        ]
+      },
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "kind": "terminal",
+      "world": 0,
+      "epoch": 1,
+      "origin": "action"
+    },
+    {
+      "kind": "terminal",
+      "world": 1,
+      "epoch": 1,
+      "origin": "action"
+    },
+    {
+      "kind": "batch_return",
+      "step": 2,
+      "actions": [
+        0,
+        0
+      ],
+      "reset_world_ids": [],
+      "completed_episodes": 4,
+      "active": [
+        false,
+        false
+      ],
+      "terminated": [
+        true,
+        true
+      ],
+      "truncated": [
+        false,
+        false
+      ]
+    }
+  ],
+  "terminal_evaluations": [
+    {
+      "world": 0,
+      "epoch": 0,
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false,
+      "operational_success": true,
+      "scientifically_valid": true
+    },
+    {
+      "world": 1,
+      "epoch": 0,
+      "reward": 0.0,
+      "terminated": true,
+      "truncated": false,
+      "operational_success": true,
+      "scientifically_valid": false
+    },
+    {
+      "world": 0,
+      "epoch": 1,
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false,
+      "operational_success": true,
+      "scientifically_valid": true
+    },
+    {
+      "world": 1,
+      "epoch": 1,
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false,
+      "operational_success": true,
+      "scientifically_valid": true
+    }
+  ],
+  "scope": "Public Gym skills and concurrent episode scheduling for complete furnished labs.\n\nThe owner provisions native worlds/cases before this adapter attaches. Resets and\ncommands go through each world's existing client; closing an adapter never stops\nthe shared simulator. No command is masked or repaired for active episodes.\n"
+}

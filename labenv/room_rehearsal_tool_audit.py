@@ -16,7 +16,7 @@ from .native_control_audit import source_snapshots_intact
 from .native_scientific_plan import validate_physical_cases
 from .room_agent_audit import request_identity,task_outcomes
 from .room_plan_audit import audit_run as audit_physical
-from .room_rehearsal_author import authoring_menu,messages_for_authoring,planning_task,rehearsal_choice_messages,MAX_COMMANDS,MAX_DECISIONS
+from .room_rehearsal_author import authoring_menu,messages_for_authoring,planning_task,rehearsal_choice_messages,proposal_messages,MAX_COMMANDS,MAX_DECISIONS,INFERENCE_BUDGETS
 from .room_scientific import compile_room_plan,public_room_evidence
 from .room_worlds import load_bundle
 from .room_decision_workspace import PRESENTATIONS
@@ -27,23 +27,26 @@ def assess_author(author,task,model,*,previous=None,rehearsal=None):
     checks=[];expected=[];commands=[];history=[];view=None;draft_view=None;last_edit=None;receipts=[];count=len(rehearsal['worlds']) if rehearsal is not None else 0
     presentation=author.get('presentation','structured-json-1')
     if presentation not in PRESENTATIONS:raise ValueError('Unknown declared public presentation')
+    budget=INFERENCE_BUDGETS[author.get('inference_budget','standard')]
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
+    def record_call(call,label):
+        inf=call['inference'];check(label+'_http_and_cost_'+str(len(expected)),call.get('status')=='completed'
+            and inf.get('transport')=='openai_compatible_http' and inf.get('requested_temperature')==0
+            and all(type(inf.get(k))is int and inf[k]>=0 for k in ('input_tokens','output_tokens'))
+            and type(call.get('wall_seconds'))in(int,float) and math.isfinite(call['wall_seconds']) and call['wall_seconds']>=0)
+        expected.append(request_identity(call,model))
     def choice(row,messages,menu,label):
         calls=row.get('calls',[])
-        check(label+'_exact_unmasked_choices',row.get('messages')==messages and row.get('choices')==menu and len(calls)==2 and row.get('status')=='selected')
+        count=3 if presentation=='evidence-ledger-6'and row.get('selected')==dict(tool='propose_complete_plan')else 2
+        check(label+'_exact_unmasked_choices',row.get('messages')==messages and row.get('choices')==menu and len(calls)==count and row.get('status')=='selected')
         explanation=messages+[dict(role='user',content='In at most two sentences, explain the evidence and the next planning or inspection choice. No commands have been executed by this authorship call.')]
         prompt=messages+[dict(role='assistant',content=row.get('explanation')),dict(role='user',content='Select one numbered choice. Return only {"choice": <integer>}. Your choice will be used unchanged; no automatic correction is added.')]
-        check(label+'_exact_public_calls',len(calls)==2 and calls[0]['messages']==explanation and row.get('explanation')==calls[0]['inference']['text']
-            and calls[0]['request_settings']==dict(max_tokens=192) and calls[1]['messages']==prompt
-            and calls[1]['request_settings']==dict(max_tokens=64,allowed_outputs=[json.dumps(dict(choice=i)) for i in range(len(menu))]))
-        selected=selected_command(parse_model_choice(calls[-1]['inference']['text'],range(len(menu))),menu)
+        check(label+'_exact_public_calls',len(calls)==count and calls[0]['messages']==explanation and row.get('explanation')==calls[0]['inference']['text']
+            and calls[0]['request_settings']==dict(max_tokens=budget['explanation']) and calls[1]['messages']==prompt
+            and calls[1]['request_settings']==dict(max_tokens=budget['selection'],allowed_outputs=[json.dumps(dict(choice=i)) for i in range(len(menu))]))
+        selected=selected_command(parse_model_choice(calls[1]['inference']['text'],range(len(menu))),menu)
         check(label+'_selected_without_repair',selected==row.get('selected'))
-        for call in calls:
-            inf=call['inference'];check(label+'_http_and_cost_'+str(len(expected)),call.get('status')=='completed'
-                and inf.get('transport')=='openai_compatible_http' and inf.get('requested_temperature')==0
-                and all(type(inf.get(k))is int and inf[k]>=0 for k in ('input_tokens','output_tokens'))
-                and type(call.get('wall_seconds'))in(int,float) and math.isfinite(call['wall_seconds']) and call['wall_seconds']>=0)
-            expected.append(request_identity(call,model))
+        for call in calls[:2]:record_call(call,label)
         return selected
     try:
         check('authored_public_task_and_previous_plan',author.get('status')=='authored' and author.get('interface')=='room-procedure-tools-1'
@@ -53,9 +56,15 @@ def assess_author(author,task,model,*,previous=None,rehearsal=None):
             menu=authoring_menu(task,k,count,presentation=presentation);messages=messages_for_authoring(task,commands,history,menu,previous=previous,world_count=count,view=view,presentation=presentation,draft_view=draft_view,
                 last_edit=last_edit,inspection_receipts=receipts)
             selection=choice(row,messages,menu,'decision-'+str(k));history.append(dict(selected=selection,explanation=row['explanation']))
-            if selection['tool']=='inspect_rehearsal_world':
+            if selection['tool']=='propose_complete_plan':
+                call=row['calls'][2];plan=json.loads(call['inference']['text']);compile_room_plan(plan)
+                check('decision-'+str(k)+'_complete_proposal_exact_public_request',presentation=='evidence-ledger-6'and len(row['calls'])==3 and call['messages']==proposal_messages(messages,row['explanation'])and call['request_settings']==dict(max_tokens=budget['proposal']))
+                record_call(call,'decision-'+str(k)+'-proposal')
+                before=deepcopy(commands);commands=deepcopy(plan['commands'])
+                check('decision-'+str(k)+'_exact_model_proposal_replaces_draft_without_repair',row.get('draft_replacement')==dict(tool='propose_complete_plan',commands_before=before,commands_after=commands,execution='not_executed')and k==len(decisions)-1)
+            elif selection['tool']=='inspect_rehearsal_world':
                 view=deepcopy(rehearsal['worlds'][selection['world']])
-                if presentation=='evidence-ledger-4':
+                if presentation in ('evidence-ledger-4','evidence-ledger-5','evidence-ledger-6'):
                     digest=hashlib.sha256(json.dumps(view,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
                     own=[r for r in receipts if r['world']==view['id']]
                     receipt=dict(world=view['id'],request_number_for_world=len(own)+1,record_sha256=digest,
@@ -65,12 +74,12 @@ def assess_author(author,task,model,*,previous=None,rehearsal=None):
             elif selection['tool']=='inspect_draft':
                 draft_view=inspect_draft(task,commands)
                 check('decision-'+str(k)+'_exact_requested_unexecuted_draft_inspection',row.get('draft_inspection')==draft_view)
-            elif presentation=='evidence-ledger-4' and selection['tool']in('undo_last_draft_command','clear_draft'):
+            elif presentation in ('evidence-ledger-4','evidence-ledger-5','evidence-ledger-6') and selection['tool']in('undo_last_draft_command','clear_draft'):
                 before=deepcopy(commands);commands=commands[:-1] if selection['tool']=='undo_last_draft_command' else []
                 last_edit=dict(tool=selection['tool'],status='applied' if before!=commands else 'no_effect',commands_before=before,commands_after=deepcopy(commands),execution='not_executed')
                 check('decision-'+str(k)+'_exact_model_requested_edit_without_inserted_commands',row.get('draft_edit')==last_edit)
             else:
-                if presentation=='evidence-ledger-4':
+                if presentation in ('evidence-ledger-4','evidence-ledger-5','evidence-ledger-6'):
                     before=deepcopy(commands);full=len(commands)>=MAX_COMMANDS
                     if not full:commands.append(selection['command'])
                     result=dict(tool='append_command',requested_command=deepcopy(selection['command']),status='refused' if full else 'appended',reason='draft_command_capacity' if full else None,
@@ -81,7 +90,7 @@ def assess_author(author,task,model,*,previous=None,rehearsal=None):
                 check('decision-'+str(k)+'_terminal_only_at_authored_end',selection['command']['action']!='accept_result' or k==len(decisions)-1)
         plan=dict(schema_version='native-scientific-plan-1',commands=commands);compile_room_plan(plan)
         check('exact_authored_plan_with_no_inserted_commands',author['plan']==plan and len(commands)<=MAX_COMMANDS)
-        if presentation=='evidence-ledger-4':check('reported_final_unexecuted_draft_matches_explicit_edits',author.get('draft_commands')==commands)
+        if presentation in ('evidence-ledger-4','evidence-ledger-5','evidence-ledger-6'):check('reported_final_unexecuted_draft_matches_explicit_edits',author.get('draft_commands')==commands)
         if previous is None:
             selected=choice(author['rehearsal_choice'],rehearsal_choice_messages(task,plan),[dict(tool='execute_final'),dict(tool='rehearse_plan')],'rehearsal')
             check('actual_model_rehearsal_choice',author.get('rehearsal_requested')is (selected['tool']=='rehearse_plan'))
@@ -112,8 +121,11 @@ def audit_campaign(folder):
             and gate.get('execution_integrity_passed')is True and gate.get('scientific_valid_episodes')==7 and gate.get('scientific_unscored_episodes')==1)
         def planning(name,previous=None,rehearsal=None):
             author=read(name+'/author.json');rows,expected=assess_author(author,task,root['model'],previous=previous,rehearsal=rehearsal)
+            check(name+'_declared_authoring_budget',author.get('inference_budget','standard')==('reasoned'if root.get('thinking',False)else'standard'))
             checks.extend(dict(name=name+'_'+c['name'],passed=c['passed']) for c in rows)
             runtime=read(name+'-model/service/runtime.json');owner=read(name+'-model/owner.json')
+            check(name+'_explicit_local_reasoning_configuration',runtime.get('thinking')is root.get('thinking',False)
+                and(not root.get('thinking',False)or runtime.get('thought_token_cap')==512 and runtime.get('max_output_tokens')==2048))
             served=[json.loads(line) for line in bind(folder/(name+'-model/service/calls.jsonl')).splitlines() if line.strip()]
             model_calls.extend(served)
             actual=[(c['request_sha256'],c['request_messages_sha256'],c['response'],c['usage']['prompt_tokens'],c['usage']['completion_tokens']) for c in served]
@@ -162,7 +174,7 @@ def audit_campaign(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_campaign(folder);dest=folder/'tool-campaign-auditor';dest.mkdir(exist_ok=True)
-    names=('room_rehearsal_tool_audit.py','room_rehearsal_author.py','room_decision_workspace.py','room_draft_contract.py','room_draft_revision.py','room_agent_audit.py','room_agent.py','room_episode_audit.py','room_plan_audit.py','room_planning.py','room_scientific.py','room_worlds.py','model_choice.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py')
+    names=('room_rehearsal_tool_audit.py','room_rehearsal_author.py','room_decision_workspace.py','room_device_contracts.py','room_draft_contract.py','room_draft_revision.py','room_agent_audit.py','room_agent.py','room_episode_audit.py','room_plan_audit.py','room_planning.py','room_scientific.py','room_worlds.py','model_choice.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py')
     sources=[Path(__file__).with_name(n) for n in names]
     for s in sources:
         target=dest/s.name;target.write_bytes(s.read_bytes());result['input_sha256'][str(target.relative_to(folder))]=hashlib.sha256(target.read_bytes()).hexdigest()

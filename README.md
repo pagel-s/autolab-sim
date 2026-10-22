@@ -1,9 +1,26 @@
 # Autonomous lab benchmark — materials and biology
 
+New [device contracts, whole-procedure proposals and explicit local reasoning](docs/procedure-tools-and-reasoning.md)
+are implemented with reserved evaluation cases and independently bound HTTP
+requests. The local 4B model actually used the proposal tool; its 427-check audit
+passes provenance, while the resulting procedure remains scientifically unqualified.
+The local 14B reasoning probe completed a seven-command procedure with 369
+provenance checks passed. Its physical continuation failed during room-validation
+startup, before simulation; the cause remains unestablished. Fresh supervised
+continuation 003 is physically running. Full suites 116/117 also crashed; the
+unchanged suite 118 passed **579 tests** under declared CPU affinity 16–31.
+This is not a proven crash cause or general fix. Fatal worker exits now retain durable status and stderr;
+the earlier CPU regression crash remains unresolved failure evidence.
+
+MPM matrix 004 crashed during refinement. Its independent partial assessment
+passed 130/133 checks and rejected qualification. The isolated same-source fine
+case then completed, but duplicate elastic worlds differed by **51% in peak force**
+against the unchanged 2% limit. Richer cyclic material physics remains unqualified.
+
 New [editable procedure drafts](docs/editable-procedure-drafts.md) let the model
 undo/clear its own unexecuted prefix and identify repeated frozen rehearsal reads.
 Exact edits and input identities are independently checked; no recovery is supplied.
-Current software qualification 110 passed **561 tests**. Actual local 14B revision
+Earlier software qualification 110 passed **561 tests**. Actual local 14B revision
 probe 004 passed **249 independent provenance checks over 20 calls**, but selected
 no rehearsal-record inspection and authored another incomplete procedure. No
 recovery benefit is claimed. Its exact unchanged procedure completed physical
@@ -16,7 +33,8 @@ The four unscored outcomes remain visible; 77 correspondence checks passed.
 Paired contact
 diagnostic 002 completed with a 64-check read-only evidence review: elastic residual
 height error improved from 2.39% to 0.75%, but numerical qualification remains open.
-The unchanged-acceptance matrix 004 is running. Earlier failures are preserved.
+The unchanged-acceptance matrix 004 crashed during refinement, as recorded above.
+Earlier failures are preserved.
 
 
 **Inspect the interrupted four-room Arena attempt:** [furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).

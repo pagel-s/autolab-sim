@@ -2,6 +2,9 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -37,6 +40,29 @@ class RoomProbeTransferTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Missing'):assert_bound_inputs(ROOT,inputs)
             with self.assertRaisesRegex(ValueError,'escaping'):assert_bound_inputs(ROOT,{'../outside':'0'*64})
             with self.assertRaisesRegex(ValueError,'Bound original'):assert_bound_inputs(ROOT,{})
+
+    def test_reserved_cases_guard_wrong_execution_before_creating_a_physics_output(self):
+        # Synthetic reservation metadata is added to copied real inference only
+        # to exercise file/CLI guards. This is not a preregistered model trial.
+        with tempfile.TemporaryDirectory(dir=ROOT/'reports',prefix='.reserved-case-test-')as tmp:
+            folder=Path(tmp)/'probe';shutil.copytree(ROOT/'reports/room-decision-workspace-002',folder)
+            source=ROOT/'configs/experiments/room-probe-v5-evaluation.json';raw=source.read_bytes();digest=hashlib.sha256(raw).hexdigest();snapshot='frozen-reserved-evaluation-cases.json'
+            (folder/snapshot).write_bytes(raw);probe=json.loads((folder/'probe.json').read_text())
+            probe['reserved_evaluation']=dict(source=str(source.relative_to(ROOT)),snapshot=snapshot,passed_to_model=False)
+            probe['input_sha256'][str(source.relative_to(ROOT))]=digest
+            probe.setdefault('frozen_probe_inputs_sha256',{})[snapshot]=digest
+            (folder/'probe.json').write_text(json.dumps(probe))
+            context=load_probed_plan(folder,ROOT)
+            self.assertEqual(context['reserved_evaluation'],json.loads(raw))
+            output=Path(tmp)/'must-not-start'
+            result=subprocess.run([sys.executable,str(ROOT/'scripts/execute_room_probe.py'),'--probe',str(folder),
+                '--bundle',str(ROOT/'reports/native-room-spatial-heterogeneous-001/session/frozen-worlds/worlds.json'),
+                '--output',str(output)],cwd=ROOT,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('Execution cases differ from the cases reserved',result.stderr)
+            self.assertFalse(output.exists())
+            (folder/snapshot).write_text(raw.decode().replace('0.000075','0.00009'))
+            with self.assertRaisesRegex(ValueError,'Independent actual-wire'):load_probed_plan(folder,ROOT)
 
 
 if __name__=='__main__':unittest.main()

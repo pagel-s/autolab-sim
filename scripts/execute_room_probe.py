@@ -18,6 +18,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from labenv.gpu_lease import GpuLease,watch_owning_parent
 from labenv.native_scientific_plan import validate_physical_cases
 from labenv.owned_job_dependency import wait_for_owner
+from labenv.owned_command import watch_parent
 from labenv.room_probe_transfer import load_probed_plan,assert_bound_inputs
 from labenv.room_rehearsal_session import execute
 from labenv.room_worlds import freeze_bundle,load_bundle
@@ -25,6 +26,7 @@ from scripts.run_room_session_agents import qualified_bundle
 
 
 def main():
+    watch_parent()
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--probe',type=Path,required=True)
     parser.add_argument('--bundle',type=Path,required=True)
@@ -38,6 +40,8 @@ def main():
     bundle,gate_digest=qualified_bundle(args.bundle,args.require_episode_qualification)
     cases=json.loads(args.evaluation_cases.read_text());validate_physical_cases(cases,len(bundle['networks']))
     if cases['split']!='evaluation':raise ValueError('Separate frozen evaluation cases required')
+    if context['reserved_evaluation']is not None and cases!=context['reserved_evaluation']:
+        raise ValueError('Execution cases differ from the cases reserved before model inference')
     if context['revision_from']:
         phase=ROOT/context['revision_from']['source_phase']
         development=json.loads((phase/'session/physical/qualification.json').read_text())['physical_cases']
@@ -51,7 +55,7 @@ def main():
     (output/'frozen-qualification-gate.json').write_bytes((args.require_episode_qualification/'room-episode-audit.json').read_bytes())
     names=('room_probe_transfer.py','room_rehearsal_session.py','room_plan_session.py','room_plan_audit.py',
            'room_scientific.py','room_worlds.py','room_agent_audit.py','native_session_client.py',
-           'native_scientific_plan.py','gpu_lease.py','owned_job_dependency.py')
+           'native_scientific_plan.py','gpu_lease.py','owned_job_dependency.py','owned_command.py')
     sources=[Path(__file__),*(ROOT/'labenv'/name for name in names),
              ROOT/'scripts/audit_room_decision_workspace.py',ROOT/'scripts/run_room_session_agents.py']
     for source in sources:(output/source.name).write_bytes(source.read_bytes())

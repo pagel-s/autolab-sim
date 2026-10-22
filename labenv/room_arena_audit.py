@@ -49,6 +49,10 @@ def audit_run(folder):
         inputs[name]=hashlib.sha256(p.read_bytes()).hexdigest();return json.loads(p.read_text())
     try:
         root=read('qualification.json');batch=read('batch.json');policy=read('policy.json');physical=read('session/physical/qualification.json')
+        if root.get('policy_trace_checkpointing')is True:
+            from .policy_trace import SCOPE
+            check('policy_selections_explicitly_separate_from_native_delivery',policy.get('schema_version')=='native-policy-selection-trace-1'
+                and policy.get('scope')==SCOPE and policy.get('selections_establish_delivery')is False)
         traces={i:read(f'session/client-world-{i}.json') for i in range(physical['num_envs'])}
         ports=[s['id'] for s in physical['world_networks'][0]['stations']]
         checks.extend(assess_delivery(batch,policy,traces,ports,refusal_control=root['episode_profile']=='reset'))
@@ -75,7 +79,7 @@ def audit_run(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_run(folder);dest=folder/'room-episode-auditor';dest.mkdir(exist_ok=True)
-    names=('room_arena_audit.py','room_gym.py','room_gym_policy.py','room_episode_audit.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py','room_worlds.py')
+    names=('room_arena_audit.py','room_gym.py','room_gym_policy.py','room_episode_audit.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py','room_worlds.py','policy_trace.py')
     sources=[Path(__file__).with_name(n) for n in names]+[Path(__file__).resolve().parents[1]/'scripts/audit_room_world_scene.py']
     for s in sources:
         p=dest/s.name;p.write_bytes(s.read_bytes());result['input_sha256'][str(p.relative_to(folder))]=hashlib.sha256(p.read_bytes()).hexdigest()

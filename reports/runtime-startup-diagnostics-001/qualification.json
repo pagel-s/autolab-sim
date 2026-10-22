@@ -1,0 +1,66 @@
+{
+  "status": "bounded_diagnostic_complete_cause_unestablished",
+  "recorded_utc": "2026-10-22T22:17:46.603705+00:00",
+  "scope": "Runtime failures, not scientific outcomes. No established common cause or repair.",
+  "observations": {
+    "normal_allocator_suite_116": "SIGSEGV during unittest discovery",
+    "debug_allocator_suite_117": "SIGSEGV during campaign tests; no completed suite",
+    "same_failed_room_startup_gate": "Three read-only repetitions passed without code changes",
+    "kernel_observer_entry": "OS python3.14 process 3764118 segfault; journal says likely CPU 0; runtime failure cause not established"
+  },
+  "next_diagnostic": {
+    "suite": "native-labs-software-118",
+    "affinity_cpu_ids": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "scientific_limits_changed": false
+  },
+  "input_sha256": {
+    "reports/native-labs-software-116/qualification.json": "1214726235fa81b216a4eb1d6abfc13a2eb8a6fdf43ae7f317824181b6bc4a4e",
+    "reports/native-labs-software-116/worker/stdout-stderr.log": "05c208c90d327ee09e0ea2fc5ef05cd8bca13d4efdb29953e6c9f122e5b6d0b6",
+    "reports/native-labs-software-117/qualification.json": "daa255d6edaf9dee656fefa22b86d6e81e0bad321d705902c8addc02b053e111",
+    "reports/native-labs-software-117/worker/stdout-stderr.log": "2c9959a40104b03fec2ed1d7fb6ed6560cffc024f004f411f42dde34317c5bd3",
+    "reports/room-probe-startup-failure-002/qualification.json": "a89b1cff89cb5f39ff83f015c80d60204a009fc3f4b5c4306ec279f197b44d76",
+    "reports/room-probe-preflight-001/qualification.json": "ecf8181a8e1f130e81c6889dc4e52472d576896a57f2142a37f28792e60c87bd",
+    "reports/native-labs-software-118/qualification.json": "d90a9175cfda0cba830a8b06983b785206cda7681fceffe0bfbad839bfa6004c",
+    "reports/runtime-startup-diagnostics-001/suite-118-affinity.json": "01a00fae39053fd7138b4f06a02ed241f5932c432327c01bbbad580eb20aa30c",
+    "reports/runtime-startup-diagnostics-001/owned-launch-observation.json": "bfdcf00f65b2c819872f2f0d4a23575973a9b1367504226dfa6ee73b7917c7af"
+  },
+  "suite_results": {
+    "116": {
+      "status": "failed",
+      "test_count": null,
+      "sources_unchanged_during_run": true,
+      "worker_returncode": -11
+    },
+    "117": {
+      "status": "failed",
+      "test_count": null,
+      "sources_unchanged_during_run": true,
+      "worker_returncode": -11
+    },
+    "118": {
+      "status": "passed",
+      "test_count": 579,
+      "sources_unchanged_during_run": true,
+      "worker_returncode": 0
+    }
+  },
+  "identical_source_snapshots": true,
+  "diagnostic_limit": "Suite 118 was launched through taskset -c 16-31. A later exact-worker observation found it already exited, so no live affinity observation is claimed for that suite. The actual subsequent physics/observer processes had affinity verified. Neither one passing suite nor this correlation establishes a crash cause or general repair."
+}

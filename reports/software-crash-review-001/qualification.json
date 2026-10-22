@@ -1,0 +1,28 @@
+{
+  "status": "fatal_worker_exit_without_final_report",
+  "recorded_utc": "2026-10-22T21:42:15.644912+00:00",
+  "scope": "Observed terminal tool result, not a completed software qualification or proven root-cause fix.",
+  "observed_tool_session": 42657,
+  "observed_exit_code": 139,
+  "observed_failure": "Fatal Python error: Segmentation fault",
+  "observed_stack": [
+    "labenv/facility.py:322 observe",
+    "labenv/facility.py:415 step",
+    "scripts/run_facility.py:20 act",
+    "scripts/run_facility.py:112 run_reference",
+    "labenv/rehearsal.py:45 rehearse",
+    "labenv/protocol_benchmark.py:312 _step",
+    "labenv/protocol_benchmark.py:288 step",
+    "tests/test_rehearsal.py:10 request",
+    "tests/test_rehearsal.py:23 test_private_final_fault_does_not_change_rehearsal_worlds"
+  ],
+  "final_result_present": false,
+  "isolation": {
+    "command": "PYTHONFAULTHANDLER=1 vendor/IsaacLab/.venv/bin/python -m unittest discover -s tests -p test_rehearsal.py -v",
+    "passed_tests": 5,
+    "scope": "The failing module passed in isolation. This does not establish the suite-level crash cause or fix."
+  },
+  "input_sha256": {
+    "reports/native-labs-software-112/unittest.log": "bfef0ff3b081e7a6c1c67da80ddd16ab9c296772c503a074d4f7fb0455ad5136"
+  }
+}

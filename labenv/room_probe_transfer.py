@@ -36,7 +36,10 @@ def load_probed_plan(folder, root):
     inputs=dict(assessment['input_sha256'])
     for path in (folder/'probe.json',folder/'author.json'):
         inputs[str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
-    return dict(plan=plan,probe=str(folder.relative_to(root)),
+    reserved=None
+    if probe.get('reserved_evaluation'):
+        reserved=json.loads((folder/probe['reserved_evaluation']['snapshot']).read_text())
+    return dict(plan=plan,probe=str(folder.relative_to(root)),reserved_evaluation=reserved,
                 revision_from=deepcopy(probe.get('revision_context')),
                 model=probe['model'],model_revision=probe['model_revision'],
                 input_sha256=inputs,assessment=assessment)

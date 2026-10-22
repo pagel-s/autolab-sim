@@ -12,15 +12,35 @@ confirmed; no complete episode/runner qualification is inferred. The issuer of
 the signal is unknown. Its original records and separate
 `arena-interruption-review-001` remain retained.
 
-Fresh four-room/two-epoch attempt `native-room-arena-runner-002` has started after
-the exact local-model campaign owner exited. Its process identity is recorded at
-`development-owned-qualification-016/launch.json`. Import and queue integrity do
-not establish complete runner/reset/science results.
+Four-room/two-epoch attempt `native-room-arena-runner-002` also received signal 15,
+during the second physical episodes at 183,145 steps. Exact workers exited with
+owned cleanup confirmed in `arena-interruption-review-002`. Three valid archives
+and one intentional unscored control from the first epoch remain partial evidence;
+the full eight-episode runner is unqualified. Its original owner 016 is retained.
 
 The current integration is an external process bridge for upstream
 `rollout_policy`, `PolicyBase` and metric schemas. It does not register the mobile
 scene inside `IsaacLabArenaManagerBasedRLEnv` or its action manager, train motor
 control, establish throughput, or demonstrate an LLM policy.
+
+## Durable policy selections
+
+The policy now atomically checkpoints `policy.json` after construction, every
+reset notification and every action selection, before returning an action for
+delivery. A stopped rollout retains its last selected commands. The record
+explicitly states that selection does not establish delivery; the independent
+Arena audit still compares every selection with native client journals and
+separately evaluated terminal episodes. No successful action or episode is
+inserted after interruption.
+
+Two actual software tests verified interruption before delivery and protection
+against caller mutation of already recorded commands. An actual upstream runner
+probe with two software clients and two epochs passed ten correspondence checks
+at `reports/arena-policy-trace-001`. CUDA was hidden and no simulation app was
+requested. Its four software episodes are not physical room qualification.
+Full source-bound software qualification 120 passed 582 tests, zero failures,
+errors or skips, launched with declared CPU affinity 16–31. The complete native
+furnished-room runner remains open after the retained interrupted attempts.
 
 ## Public environment contract
 

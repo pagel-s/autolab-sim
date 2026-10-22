@@ -7,6 +7,22 @@ from labenv.native_runtime_observer import room_runtime
 
 
 class NativeRuntimeObserverTests(unittest.TestCase):
+    def test_diagnostic_python_flags_require_a_real_script_not_command_payload(self):
+        with tempfile.TemporaryDirectory()as tmp:
+            root=Path(tmp);transfer=root/'reports/transfer';physical=transfer/'execution/session/physical';physical.mkdir(parents=True)
+            (physical.parent/'session.json').write_text(json.dumps(dict(coordinator_pid=100,owned_pid=200,session_id='diagnostic')))
+            script=str(root/'scripts/execute_room_probe.py')
+            a=['python',script,'--output',str(transfer)]
+            b=['python',str(root/'scripts/qualify_native_labs.py'),'--output',str(physical),'--control-session-id','diagnostic','--control-protocol','2']
+            identities={100:dict(command=a,start_ticks=10),200:dict(command=b,start_ticks=20)}
+            with patch('labenv.native_runtime_observer.process_identity',side_effect=identities.get),patch('labenv.native_runtime_observer.parent_pid',return_value=100):
+                for flags in ([],['-u'],['-X','faulthandler'],['-X','faulthandler','-u'],['-u','-X','faulthandler']):
+                    a[:]=['python',*flags,script,'--output',str(transfer)]
+                    self.assertTrue(room_runtime(root,physical)['both_processes_verified'],flags)
+                for flags in (['-c','pass'],['-m','unrelated'],['-X','unknown'],['-X'],['-u','-u'],['-X','faulthandler','-X','faulthandler']):
+                    a[:]=['python',*flags,script,'--output',str(transfer)]
+                    self.assertFalse(room_runtime(root,physical)['both_processes_verified'],flags)
+
     def test_probe_transfer_owner_requires_exact_execution_phase_and_parent(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);transfer=root/'reports/transfer';physical=transfer/'execution/session/physical';physical.mkdir(parents=True)

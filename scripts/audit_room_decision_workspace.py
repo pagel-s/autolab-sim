@@ -14,6 +14,7 @@ from labenv.room_rehearsal_author import planning_task
 from labenv.room_rehearsal_tool_audit import assess_author
 from labenv.room_scientific import public_room_evidence
 from labenv.room_worlds import load_bundle
+from labenv.native_scientific_plan import validate_physical_cases
 
 
 def audit_run(folder):
@@ -30,7 +31,7 @@ def audit_run(folder):
     try:
         probe=read(folder/'probe.json')
         presentation=probe['public_presentation']
-        check('executed_inference_only_without_physical_success_claim',probe['status']=='executed' and probe['physical_execution']is False and probe['scientific_task_completion_evaluated']is False and presentation in ('evidence-ledger-2','evidence-ledger-3','evidence-ledger-4'))
+        check('executed_inference_only_without_physical_success_claim',probe['status']=='executed' and probe['physical_execution']is False and probe['scientific_task_completion_evaluated']is False and presentation in ('evidence-ledger-2','evidence-ledger-3','evidence-ledger-4','evidence-ledger-5','evidence-ledger-6'))
         for name,sha in probe['source_sha256'].items():
             path=folder/name
             check('preserved_source_'+name,hashlib.sha256(path.read_bytes()).hexdigest()==sha)
@@ -40,6 +41,7 @@ def audit_run(folder):
         for name,sha in probe['input_sha256'].items():
             path=(ROOT/name).resolve();bind(path);check('original_input_'+name,files[str(path.relative_to(ROOT))]==sha)
         author=read(folder/'author.json');network=read(worlds/'world-0/station-network.json')
+        check('declared_author_budget_matches_thinking_mode',author.get('inference_budget','standard')==('reasoned'if probe.get('thinking',False)else'standard'))
         previous=None;rehearsal=None
         for name,sha in probe.get('frozen_probe_inputs_sha256',{}).items():check('frozen_probe_input_'+name,hashlib.sha256(bind(folder/name)).hexdigest()==sha)
         if probe.get('revision_context'):
@@ -55,6 +57,13 @@ def audit_run(folder):
             previous=read(folder/context['previous_plan']);rehearsal=read(folder/context['public_rehearsal']);network=read(folder/context['network'])
             source_plan=read(phase/'plan.json');source_public=read(phase/'public-observations.json');bundle=load_bundle(phase/'session/frozen-worlds/worlds.json',physical['num_envs'])
             check('exact_original_plan_and_public_only_revision_observations',previous==source_plan and hashlib.sha256((phase/'plan.json').read_bytes()).hexdigest()==execution['plan_sha256'] and rehearsal==source_public==public_room_evidence(physical) and network==bundle['networks'][0])
+        if probe.get('reserved_evaluation'):
+            reserve=probe['reserved_evaluation'];reserved=read(folder/reserve['snapshot']);original_reserved=read(ROOT/reserve['source'])
+            validate_physical_cases(reserved,len(rehearsal['worlds'])if rehearsal else 4)
+            check('reserved_evaluation_frozen_without_model_access',reserve['passed_to_model']is False and reserved==original_reserved and reserved['split']=='evaluation'
+                and reserve['source']in probe['input_sha256']and reserve['snapshot']in probe['frozen_probe_inputs_sha256'])
+            if rehearsal:
+                check('reserved_case_identities_disjoint_from_development',not({c['id']for c in reserved['cases']}&{c['id']for c in physical['physical_cases']['cases']}))
         rows,calls=assess_author(author,planning_task(network,presentation=presentation),probe['model'],previous=previous,rehearsal=rehearsal);checks.extend(rows);expected.extend(calls)
         check('reported_authorship_and_rehearsal_choice_are_actual',probe.get('authorship_status')=='authored' and probe.get('plan')==author['plan'] and
             (probe.get('rehearsal_requested')is author['rehearsal_requested']if previous is None else probe.get('rehearsal_requested')is False and 'rehearsal_requested'not in author))
@@ -77,7 +86,8 @@ def audit_run(folder):
         actual=[(c['request_sha256'],c['request_messages_sha256'],c['response'],c['usage']['prompt_tokens'],c['usage']['completion_tokens']) for c in served]
         check('every_wire_request_response_and_token_count_matches',Counter(actual)==Counter(expected) and runtime['calls']==len(actual)>0)
         check('cached_pinned_owned_model_exited',owner['status']=='stopped' and owner['owned_pid']==probe['owned_model_pid']==owner['shutdown']['pid'] and owner['shutdown']['stopped']is True
-            and runtime['status']=='stopped' and runtime['model']==probe['model'] and runtime['revision']==probe['model_revision'] and runtime['thinking']is False and runtime['gpu_lease']['inherited']is True)
+            and runtime['status']=='stopped' and runtime['model']==probe['model'] and runtime['revision']==probe['model_revision'] and runtime['thinking']is probe.get('thinking',False) and runtime['gpu_lease']['inherited']is True)
+        if probe.get('thinking',False):check('explicit_bounded_local_reasoning_deployment',runtime['thought_token_cap']==512 and runtime['max_output_tokens']==2048)
         check('reported_costs_match_service',probe['cost']==dict(calls=len(served),input_tokens=sum(c['usage']['prompt_tokens'] for c in served),output_tokens=sum(c['usage']['completion_tokens'] for c in served),generation_seconds=sum(c['seconds'] for c in served)))
     except (OSError,ValueError,KeyError,TypeError,IndexError,StopIteration) as exc:error=repr(exc);check('complete_readable_workspace_probe',False)
     return dict(status='passed' if checks and all(c['passed'] for c in checks) else 'failed',scope=__doc__,physical_recovery_qualified=False,scientific_success_qualified=False,checks=checks,error=error,input_sha256=files)
@@ -87,7 +97,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--probe',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);source=Path(__file__).read_bytes();(out/Path(__file__).name).write_bytes(source)
     result=audit_run(a.probe);result['audit_source_sha256']=hashlib.sha256(source).hexdigest()
-    helpers=('room_decision_workspace.py','room_draft_contract.py','room_draft_revision.py','room_revision_context.py','room_worlds.py','room_architectures.py','architected_geometry.py','room_agent.py','room_agent_audit.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','room_scientific.py','model_choice.py','room_planning.py','native_control_audit.py')
+    helpers=('room_decision_workspace.py','room_draft_contract.py','room_draft_revision.py','room_revision_context.py','room_device_contracts.py','room_worlds.py','room_architectures.py','architected_geometry.py','room_agent.py','room_agent_audit.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','room_scientific.py','model_choice.py','room_planning.py','native_control_audit.py','native_scientific_plan.py')
     result['audit_sources_sha256']={}
     for name in helpers:
         raw=(ROOT/'labenv'/name).read_bytes();(out/name).write_bytes(raw);result['audit_sources_sha256'][name]=hashlib.sha256(raw).hexdigest()

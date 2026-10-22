@@ -1,5 +1,23 @@
 # Experiment runbook
 
+Current optional model interface and commands:
+[complete procedures, reasoning budgets and reserved cases](procedure-tools-and-reasoning.md).
+Actual local 14B reasoning probe 007 completed; audit 009 passed 369 provenance
+checks over 56 calls. Physical continuation 002 failed before simulation, during
+frozen-room validation; its traceback and exact-owner absence are retained in
+`reports/room-probe-startup-failure-002`. At 22:13 UTC the observer server was also
+absent. Supervised observer 012 was restored and host/HTTP verified at 22:19 UTC.
+Fresh unchanged-plan transfer 003 is physically running under owner 028, with
+declared and observed CPU affinity 16–31. No scientific outcome is yet claimed.
+Full suites 116/117 crashed; unchanged suite 118 passed 579 tests under that CPU
+affinity. This does not establish a crash cause or general fix. Observer 013
+subsequently loaded strict diagnostic-Python-flag parsing; fresh live assessment
+012 passed 76 correspondence checks. Latest source-bound software qualification
+120 passed 582 tests, including durable policy-selection evidence.
+Matrix 004 crashed and is unqualified despite its stale saved `running` status.
+Standalone refined diagnostic 001 completed, but failed the original duplicate
+response tolerance; it is not a qualified instrument or completed matrix.
+
 For model-selected undo/clear and explicit frozen rehearsal reads, see
 [editable procedure drafts](editable-procedure-drafts.md). Software qualification
 109 passed 561 tests. Actual local 14B revision probe 004 completed with 249
@@ -9,8 +27,8 @@ result. The [unchanged-plan handoff](editable-procedure-drafts.md#physical-conti
 completed at `native-room-probe-transfer-001`, under owner record
 `development-owned-qualification-021/launch.json`: 165 delivery checks passed,
 but all four experiments remain unscored after refused final acceptance. Separate
-review passed 11 chain checks and both workers exited. Matrix 004 (owner 022) is
-now executing on the same GPU lease.
+review passed 11 chain checks and both workers exited. Matrix 004 (owner 022)
+subsequently crashed during refinement; its original saved running marker is stale.
 Preserve captured sources/inputs and verify exact
 PIDs/handles before acting. Earlier probe 003 and contact diagnostic 001 were
 interrupted while waiting; their failures remain unchanged.

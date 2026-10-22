@@ -19,23 +19,25 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from labenv.gpu_lease import GpuLease,watch_owning_parent
 from labenv.native_session_client import NativeLabSession
 from labenv.owned_job_dependency import wait_for_owner
+from labenv.owned_command import watch_parent
 from labenv.room_gym import NativeRoomEnv
 from labenv.room_worlds import load_bundle
 from scripts.run_room_session_agents import qualified_bundle
 
 
 def main():
+    watch_parent()
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--bundle',type=Path,required=True)
     p.add_argument('--require-episode-qualification',type=Path,default=ROOT/'reports/native-room-episodes-001');p.add_argument('--after-owner-record',type=Path)
     p.add_argument('--episodes-per-world',type=int,default=2);p.add_argument('--command-budget',type=int,default=12)
     p.add_argument('--profile',choices=('reset','reference'),default='reset');a=p.parse_args()
     if not 2<=a.episodes_per_world<=64 or not 8<=a.command_budget<=20:p.error('At least two epochs and 8..20 commands required')
     bundle=load_bundle(a.bundle);count=len(bundle['networks']);out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
-    names=('room_gym.py','room_gym_policy.py','room_arena_audit.py','room_episode_audit.py','room_plan_audit.py','native_gym.py','native_session_client.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','room_scientific.py','room_worlds.py','gpu_lease.py','owned_job_dependency.py')
+    names=('room_gym.py','room_gym_policy.py','room_arena_audit.py','room_episode_audit.py','room_plan_audit.py','native_gym.py','native_session_client.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','room_scientific.py','room_worlds.py','gpu_lease.py','owned_job_dependency.py','owned_command.py','policy_trace.py')
     sources=[Path(__file__),*(ROOT/'labenv'/n for n in names),ROOT/'integrations/arena/furnished_room.py',ROOT/'scripts/run_room_session_agents.py']
     for s in sources:(out/s.name).write_bytes(s.read_bytes())
     report=dict(status='waiting_for_dependency' if a.after_owner_record else 'validating_gate',profile='room_episodes',episode_profile=a.profile,stage='workflow',
-        controller='public_sensor_reference',interface='arena_external_full_room_runner',native_action_manager_registration=False,num_worlds=count,
+        controller='public_sensor_reference',interface='arena_external_full_room_runner',native_action_manager_registration=False,policy_trace_checkpointing=True,num_worlds=count,
         episodes_per_world=a.episodes_per_world,command_budget=a.command_budget,coordinator_pid=os.getpid(),started_utc=datetime.now(timezone.utc).isoformat(),
         source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources},scope=__doc__)
     def save():
@@ -68,7 +70,7 @@ def main():
             stage='workflow',port=0,cameras=True,process_provider='spatial',world_bundle=a.bundle)
         report['status']='starting_native_session';save();session.start();source_guard();qualified_bundle(a.bundle,a.require_episode_qualification)
         env=ArenaRoomBatch([NativeRoomEnv(session.client(i,timeout=1800.),[s['id'] for s in network['stations']]) for i,network in enumerate(bundle['networks'])],
-            a.episodes_per_world,output=out/'batch.json');policy=FurnishedRoomReferencePolicy(refusal_control=a.profile=='reset')
+            a.episodes_per_world,output=out/'batch.json');policy=FurnishedRoomReferencePolicy(refusal_control=a.profile=='reset',output=out/'policy.json')
         report['status']='running';save()
         def profile(frame,event,arg):
             if frame.f_code is rollout_policy.__code__ and event in ('call','return'):report['runner_profile_events'].append(event)
@@ -76,7 +78,7 @@ def main():
         try:
             sys.setprofile(profile);metrics=rollout_policy(env,policy,num_steps=None,num_episodes=count*a.episodes_per_world)
         finally:sys.setprofile(previous)
-        (out/'policy.json').write_text(json.dumps(dict(decisions=policy.decisions,reset_events=policy.reset_events),indent=2)+'\n')
+        policy.trace.save()
         report['controllers']=[dict(world=i,episodes=sorted([v for v in env._terminals if v['world']==i],key=lambda v:v['epoch'])) for i in range(count)]
         report['metrics']=metrics_logger.metrics_to_plain_python_types(metrics);session.wait();source_guard();report['status']='executed'
     except BaseException as exc:

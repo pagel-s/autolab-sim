@@ -25,7 +25,7 @@ class RoomRehearsalToolTests(unittest.TestCase):
         cls.public=json.loads((ROOT/'reports/native-room-plan-campaign-001/final-execution/public-observations.json').read_text())
 
     def setUp(self):
-        self.selections=[];self.requests=[];outer=self
+        self.selections=[];self.requests=[];self.proposals=[];outer=self
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
             def do_POST(self):
@@ -33,6 +33,8 @@ class RoomRehearsalToolTests(unittest.TestCase):
                 if body.get('response_format'):
                     packet=next(json.loads(m['content']) for m in reversed(body['messages']) if m['role']=='user' and m['content'].startswith('{') and '"choices"' in m['content']);wanted=outer.selections.pop(0)
                     choice=next(int(i) for i,c in packet['choices'].items() if c==wanted);response=json.dumps(dict(choice=choice))
+                elif body['messages'][-1]['content'].startswith('You selected propose_complete_plan.'):
+                    response=outer.proposals.pop(0)
                 else:response='Explicit software stub only; selecting the supplied test choice.'
                 data=json.dumps(dict(model='unit-stub-only',choices=[dict(message=dict(content=response))],usage=dict(prompt_tokens=7,completion_tokens=3))).encode()
                 self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
@@ -180,6 +182,64 @@ class RoomRehearsalToolTests(unittest.TestCase):
         task=planning_task(self.network,presentation='evidence-ledger-3')
         checks,_=assess_author(record,task,'qwen3-14b-nf4');self.assertTrue(all(c['passed']for c in checks),checks)
         self.assertNotIn(dict(tool='clear_draft'),authoring_menu(task,0,presentation='evidence-ledger-3'))
+
+    def test_v5_stage_contract_and_requested_world_are_bound_to_actual_wire_calls(self):
+        task=planning_task(self.network,presentation='evidence-ledger-5')
+        phase=ROOT/'reports/native-room-plan-campaign-tools-002/development-rehearsal'
+        previous=json.loads((phase/'plan.json').read_text());public=json.loads((phase/'public-observations.json').read_text())
+        self.selections=[dict(tool='inspect_rehearsal_world',world=3),self.append('accept_result')]
+        author=RoomProcedureAuthor(self.model,self.output,task,previous=previous,rehearsal=public,presentation='evidence-ledger-5')
+        self.assertEqual(author.run()['commands'],[dict(action='accept_result')])
+        record=json.loads(self.output.read_text());context=json.loads(record['decisions'][1]['messages'][2]['content'])['procedure_context']
+        self.assertEqual(context['loaded_world'],3);self.assertEqual(context['requested_worlds_so_far'],[3])
+        checks,identities=assess_author(record,task,'unit-stub-only',previous=previous,rehearsal=public)
+        self.assertTrue(all(c['passed']for c in checks),checks)
+        self.assertEqual([r[0]for r in identities],[hashlib.sha256(raw).hexdigest()for raw,_ in self.requests])
+        packet=json.loads(record['decisions'][1]['messages'][2]['content']);packet['procedure_context']['loaded_world']=0
+        record['decisions'][1]['messages'][2]['content']=json.dumps(packet)
+        checks,_=assess_author(record,task,'unit-stub-only',previous=previous,rehearsal=public)
+        self.assertFalse(all(c['passed']for c in checks))
+
+    def test_historical_v4_revision_wire_prompts_remain_identical(self):
+        folder=ROOT/'reports/room-decision-workspace-004'
+        record=json.loads((folder/'author.json').read_text());task=planning_task(self.network,presentation='evidence-ledger-4')
+        checks,_=assess_author(record,task,'qwen3-14b-nf4',previous=json.loads((folder/'frozen-revision-plan.json').read_text()),rehearsal=json.loads((folder/'frozen-revision-public.json').read_text()))
+        self.assertTrue(all(c['passed']for c in checks),checks)
+
+    def test_whole_proposal_uses_actual_json_response_without_scientific_repair(self):
+        task=planning_task(self.network,presentation='evidence-ledger-6')
+        unsafe=dict(schema_version='native-scientific-plan-1',commands=[dict(action='spatial_compression',strain=.25),dict(action='accept_result')])
+        self.selections=[self.append('weigh'),dict(tool='propose_complete_plan'),dict(tool='execute_final')]
+        self.proposals=[json.dumps(unsafe)]
+        author=RoomProcedureAuthor(self.model,self.output,task,presentation='evidence-ledger-6')
+        self.assertEqual(author.run(),unsafe);author.request_rehearsal(unsafe)
+        report=json.loads(self.output.read_text());self.assertEqual(report['decisions'][1]['draft_replacement']['commands_before'],[dict(action='weigh')])
+        checks,identities=assess_author(report,task,'unit-stub-only')
+        self.assertTrue(all(c['passed']for c in checks),checks)
+        self.assertEqual([r[0]for r in identities],[hashlib.sha256(raw).hexdigest()for raw,_ in self.requests])
+        report['decisions'][1]['calls'][2]['inference']['text']=json.dumps(dict(schema_version='native-scientific-plan-1',commands=[dict(action='accept_result')]))
+        checks,_=assess_author(report,task,'unit-stub-only');self.assertFalse(all(c['passed']for c in checks))
+
+    def test_bad_whole_proposal_is_preserved_and_never_retried_or_repaired(self):
+        task=planning_task(self.network,presentation='evidence-ledger-6')
+        self.selections=[dict(tool='propose_complete_plan')];self.proposals=['{"commands":[]}']
+        author=RoomProcedureAuthor(self.model,self.output,task,presentation='evidence-ledger-6')
+        with self.assertRaises(ValueError):author.run()
+        report=json.loads(self.output.read_text());self.assertEqual(report['status'],'failed');self.assertNotIn('plan',report)
+        self.assertEqual(len(self.requests),3);self.assertEqual(report['decisions'][0]['calls'][2]['inference']['text'],'{"commands":[]}')
+
+    def test_reasoned_authoring_budgets_are_explicit_and_wire_bound(self):
+        task=planning_task(self.network,presentation='evidence-ledger-6')
+        plan=dict(schema_version='native-scientific-plan-1',commands=[dict(action='accept_result')])
+        self.selections=[dict(tool='propose_complete_plan'),dict(tool='execute_final')];self.proposals=[json.dumps(plan)]
+        author=RoomProcedureAuthor(self.model,self.output,task,presentation='evidence-ledger-6',inference_budget='reasoned')
+        self.assertEqual(author.run(),plan);author.request_rehearsal(plan)
+        report=json.loads(self.output.read_text());self.assertEqual(report['inference_budget'],'reasoned')
+        self.assertEqual([body['max_tokens']for _,body in self.requests],[1024,1024,2048,1024,1024])
+        checks,identities=assess_author(report,task,'unit-stub-only');self.assertTrue(all(c['passed']for c in checks),checks)
+        self.assertEqual([r[0]for r in identities],[hashlib.sha256(raw).hexdigest()for raw,_ in self.requests])
+        report['inference_budget']='standard';checks,_=assess_author(report,task,'unit-stub-only')
+        self.assertFalse(all(c['passed']for c in checks))
 
 
 if __name__=='__main__':unittest.main()
