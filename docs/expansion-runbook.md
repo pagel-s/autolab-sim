@@ -33,6 +33,13 @@ the viewer now reports no verified live owner and terminal status rather than
 claiming continuing execution. The export and assessment can be published after
 the verified owner exit.
 
+For the **full recorded trajectory**, open
+[unchanged-model-plan replay](http://127.0.0.1:8788/room.html?bundle=native-room-observer-006),
+select a laboratory and **Robot & recovery**, then play or scrub the timeline.
+There are 91 exact recorded poses per world; 77 correspondence checks passed.
+The final state preserves refused acceptance and unscored outcomes. This is a
+completed record, not a running simulation or new model inference.
+
 The [model decision observer](model-decisions-in-room-observer.md) now shows
 original explanations, released observations, selected commands and native
 refusals inside the furnished rooms. [Open it](http://127.0.0.1:8788/room.html?bundle=native-room-model-observer-001).

@@ -46,6 +46,12 @@ recomputed the authorship/physical assessments and passed **11 cross-stage chain
 checks**. Both owned workers exited. This closes the new handoff's execution
 validation, not useful scientific revision or rehearsal benefit.
 
+The completed run now has a [full articulated replay](http://127.0.0.1:8788/room.html?bundle=native-room-observer-006),
+with **91 exact native pose samples per world**, 77 correspondence checks and
+manual browser review of first/last states and play/pause. All four episodes
+remain visibly unscored. Browser navigation initially timed out; the same tab
+subsequently loaded and playback was verified. No loading-speed claim is made.
+
 **Operator development:** decision cards now show only released measurements,
 their source event indices and separate timestamps. Missing readings remain
 unknown; stored outside-load comparisons are not recomputed as synchronized

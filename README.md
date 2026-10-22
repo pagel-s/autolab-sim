@@ -10,6 +10,9 @@ recovery benefit is claimed. Its exact unchanged procedure completed physical
 execution in four fresh furnished rooms at `native-room-probe-transfer-001`:
 **165 delivery checks passed; all four experiments remain unscored**. Separate
 review verified 11 authorship-to-physics chain checks and clean owned shutdown.
+[Replay its full actual robot trajectory](http://127.0.0.1:8788/room.html?bundle=native-room-observer-006):
+select **Robot & recovery**, scrub the timeline or play the 91 recorded states.
+The four unscored outcomes remain visible; 77 correspondence checks passed.
 Paired contact
 diagnostic 002 completed with a 64-check read-only evidence review: elastic residual
 height error improved from 2.39% to 0.75%, but numerical qualification remains open.
