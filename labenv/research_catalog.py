@@ -135,6 +135,7 @@ def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
     bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))+list((root/'reports').glob('native-specimens-*/session/physical'))+list((root/'reports').glob('native-placement-*/session/physical'))+list((root/'reports').glob('native-room-*/session/physical'))+list((root/'reports').glob('native-materials-campaign-*/batches/batch-*/session/physical'))
+    bases+=list((root/'reports').glob('native-room-plan-campaign-*/*/session/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -147,7 +148,7 @@ def native_lab_catalog(root=ROOT):
         for frame in sorted(base.glob('world-*/live-frame.png')):
             frames.append(dict(world=int(frame.parent.name.split('-')[-1]),
                                path=str(frame.relative_to(root)),updated_s=frame.stat().st_mtime))
-        plan_session=base.parent.name=='session' and base.parent.parent.parent.name.startswith('native-plan-campaign-')
+        plan_session=base.parent.name=='session' and base.parent.parent.parent.name.startswith(('native-plan-campaign-','native-room-plan-campaign-'))
         material_session=base.parent.name=='session' and base.parent.parent.parent.name=='batches' and base.parent.parent.parent.parent.name.startswith('native-materials-campaign-')
         campaign_folder=base.parent.parent.parent if plan_session else base.parent
         campaign=None
@@ -183,12 +184,13 @@ def native_lab_catalog(root=ROOT):
             try:
                 try:owner_report=json.loads((owner/'qualification.json').read_text());owner_kind=owner_report.get('controller');owner_profile=owner_report.get('profile')
                 except (OSError,ValueError):owner_kind=owner_profile=None
-                session_audit_name='spatial-room-audit.json' if owner_profile=='spatial_room' else 'visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
+                session_audit_name='room-plan-audit.json' if owner_profile=='room_plan' else 'spatial-room-audit.json' if owner_profile=='spatial_room' else 'visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
                 assessed=json.loads((owner/session_audit_name).read_text());inputs=assessed.get('input_sha256',{})
                 bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
-                if owner_profile=='spatial_room':
+                if owner_profile in ('spatial_room','room_plan'):
                     audit_sources=assessed.get('audit_sources_sha256',{})
-                    bound=bound and bool(audit_sources) and all((owner/'spatial-room-auditor'/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/'spatial-room-auditor'/name).read_bytes()).hexdigest()==sha for name,sha in audit_sources.items())
+                    audit_dir='room-plan-auditor' if owner_profile=='room_plan' else 'spatial-room-auditor'
+                    bound=bound and bool(audit_sources) and all((owner/audit_dir/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/audit_dir/name).read_bytes()).hexdigest()==sha for name,sha in audit_sources.items())
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/session_audit_name).relative_to(root)))
             except (OSError,ValueError,TypeError):pass
         if plan_session and (campaign_folder/'campaign-audit.json').is_file():

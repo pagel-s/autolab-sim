@@ -12,6 +12,8 @@ New [room configuration support](docs/room-configuration.md) compiles translated
 
 The native lab wall's **Environment & physics evidence** links expose completed room workflows, numerical replays and the new detailed-frame execution separately. Each completed job has an **Orbit this actual instrument job in 3D** link. Native cameras show executed scene states; the orbit viewer shows exact recorded solver nodes.
 
+[Real local-model planning in these full rooms](docs/native-room-planning.md) is now implemented: exact model procedures, optional independent rehearsal, public-only revision feedback, separate frozen evaluation layouts/cases and independent physical/scientific/authorship audits. Software qualification 057 passed 402 tests and eight auditor probes passed. The first actual 4B campaign is running; it declined rehearsal. No full-room autonomous success or rehearsal advantage is claimed yet.
+
 Rigid handling and synthetic elastic deformation remain separate representations. Detailed conversion of the other instruments, qualified room variants, empirical calibration, fracture, plasticity, fluidics and useful autonomous room-scale diagnosis remain open. Historical passes are version-bound; they do not automatically qualify new controller/device revisions. All ten hackathon workstreams remain active.
 
 ## Hackathon demo and evaluation

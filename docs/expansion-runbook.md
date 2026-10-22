@@ -25,6 +25,8 @@ To see the large environment work rather than the earlier small cells:
    orbit link exposes its solved 3D mesh, force and energy. Read the process/room
    distinction: a completed process batch can belong to a failed room experiment.
 
+For real local-model planning and optional physical rehearsal in those furnished rooms, use the [full-room model planning guide](native-room-planning.md). `scripts/run_room_plan_campaign.py` freezes physically qualified development/evaluation layouts and cases before inference, then executes the model's exact procedure. The first campaign is running; its initial model declined rehearsal, so this is not yet proof of useful rehearsal in the richer rooms. Invalid conclusions and truncations must remain visible.
+
 The new browser operator preset is **Furnished rooms · guarded 3D compression**.
 It requires the completed source-matched full workflow and independent audit;
 the failed first balance fixture cannot authorize it. Its browser/physical

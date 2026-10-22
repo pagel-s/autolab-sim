@@ -34,6 +34,8 @@ Synthetic elastic material parameters and zero-gravity Newton process fixtures r
 
 Development priority remains connected full-room functionality: richer native instruments, qualified variations and architected/source-grounded material providers, then useful model diagnosis/rehearsal in those rooms. Additional small-cell tests must not displace that work. **All ten hackathon goals remain active.**
 
+The new [full-room model planning/rehearsal integration](native-room-planning.md) is implemented. Its arbitrary-plan auditor passed 83 checks against the unchanged completed distributed-room evidence, plus eight negative/integrity probes; software qualifications 056/057 passed 402 tests, with 057 covering the final separate execution/rehearsal readiness gates. Unlike the reference qualifier, it can retain scientifically invalid or unscored model outcomes without prescribing a recovery. `native-room-plan-campaign-001` started at **10:05 UTC, 22 October**: the real cached 4B model authored eleven commands, declined rehearsal and shut down its service; the two furnished evaluation rooms are now executing. The plan repeats support withdrawal after a fresh weighing; no replacement was inserted. New campaign/model/science qualification remains pending. Model-selected rehearsal use and useful revision in these rooms remain open. Earlier auditor-development failures are preserved.
+
 ## Goal
 
 Build an extensible simulation platform for autonomous biology and materials

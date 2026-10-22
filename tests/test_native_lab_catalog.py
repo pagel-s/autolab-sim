@@ -8,6 +8,23 @@ from labenv.research_catalog import native_lab_catalog, facility_catalog
 
 
 class NativeCatalogTests(unittest.TestCase):
+    def test_furnished_room_campaign_discovery_and_separate_auditor_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);campaign=root/'reports/native-room-plan-campaign-test';owner=campaign/'development-rehearsal';base=owner/'session/physical';base.mkdir(parents=True)
+            (campaign/'campaign.json').write_text(json.dumps(dict(initial_proposal_model_authored=True,rehearsal_requested=True)))
+            planning=campaign/'initial-planning';planning.mkdir();(planning/'planning.json').write_text(json.dumps(dict(decision=dict(rationale='Test the loading observations.'))))
+            (owner/'qualification.json').write_text(json.dumps(dict(profile='room_plan')))
+            raw=json.dumps(dict(status='evaluated',requested_stage='workflow',worlds=[dict(id=0)],completed_episodes=[])).encode();(base/'qualification.json').write_bytes(raw)
+            auditor=owner/'room-plan-auditor';auditor.mkdir();(auditor/'audit.py').write_bytes(b'original auditor')
+            (owner/'room-plan-audit.json').write_text(json.dumps(dict(status='invalid_science',checks=[dict(passed=True)],
+                input_sha256={'session/physical/qualification.json':hashlib.sha256(raw).hexdigest()},audit_sources_sha256={'audit.py':hashlib.sha256(b'original auditor').hexdigest()})))
+            row=native_lab_catalog(root)['runs'][0]
+            self.assertEqual(row['name'],'native-room-plan-campaign-test/development-rehearsal');self.assertTrue(row['rehearsal_requested'])
+            self.assertEqual(row['model_rationale'],'Test the loading observations.');self.assertTrue(row['campaign_audit']['bound_to_inputs'])
+            self.assertEqual(row['campaign_audit']['status'],'invalid_science')
+            (auditor/'audit.py').write_bytes(b'substitute auditor')
+            self.assertFalse(native_lab_catalog(root)['runs'][0]['campaign_audit']['bound_to_inputs'])
+
     def test_model_authored_session_campaign_retains_optional_rehearsal_decision(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);campaign=root/'reports/native-plan-campaign-test';owner=campaign/'final-execution';base=owner/'session/physical';base.mkdir(parents=True)

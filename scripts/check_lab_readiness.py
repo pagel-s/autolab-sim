@@ -12,6 +12,7 @@ p.add_argument('--native-agent-session',default='native-session-local-agents-002
 p.add_argument('--native-materials-campaign',default='native-materials-campaign-002',help='Explicit native adaptive qualification; interrupted attempt 001 is preserved')
 p.add_argument('--native-room-run',default='native-room-development-004',help='Explicit furnished-room physical qualification; failed earlier attempts stay preserved')
 p.add_argument('--spatial-room-run',default='native-room-spatial-detailed-001',help='Explicit complete furnished-room spatial instrument qualification; fixtures cannot close this gate')
+p.add_argument('--room-plan-campaign',default='native-room-plan-campaign-001',help='Explicit local-model furnished-room campaign; execution integrity and useful rehearsal are separate gates')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -188,6 +189,29 @@ def room_variant_bound(d):
  return spatial_room_bound(core,folder.parent.name) and len(d.get('worlds',[]))>=2 and all(w.get('scientifically_valid')is True and w.get('compiled_detours',0)>0 and bool(w.get('cart_clearance_m')) for w in d['worlds'])
 artifact('distributed_native_room_configuration_and_detour','reports/native-room-spatial-variant-distributed-001/layout-audit/qualification.json',room_variant_bound,
  'Fresh two-world workflow in physically relocated ports with the actual declared aisle obstacle, exact compiled/delivered waypoints, sampled detour trajectory, per-step contact monitoring and scientific archive completion. Offline geometry planning, not unexpected-obstacle sensing or arbitrary-layout generalization.')
+def room_plan_campaign_bound(d,require_rehearsal=False):
+ folder=ROOT/'reports'/a.room_plan_campaign
+ sources={name:ROOT/'labenv'/name for name in ('room_plan_campaign_audit.py','room_planning.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_control_audit.py','spatial_fem.py','architected_geometry.py')}
+ if not bound_audit(d,folder,'campaign-auditor',sources,statuses=('passed','invalid_science','qualified_with_truncations')) or d.get('execution_integrity_passed')is not True:return False
+ campaign=json.loads((folder/'campaign.json').read_text())
+ if campaign.get('status')!='completed' or campaign.get('local_models_only')is not True or campaign.get('initial_proposal_model_authored')is not True:return False
+ for name,sha in campaign.get('source_sha256',{}).items():
+  current=ROOT/('scripts' if name.startswith('run_') else 'labenv')/name
+  if not current.is_file() or hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ for phase in campaign.get('phases',[]):
+  if phase['name']not in ('development-rehearsal','final-execution'):continue
+  physical=json.loads((folder/phase['name']/'session/physical/qualification.json').read_text())
+  if physical.get('num_envs',0)<2 or physical.get('requested_stage')!='workflow' or physical.get('process_provider')!='spatial':return False
+  for name in ('native_lab_runner.py','native_session_control.py','room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py','native_specimens.py','architected_geometry.py','room_architectures.py','native_instrument_detail.py'):
+   sha=physical.get('source_sha256',{}).get(name)
+   if not sha or hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha:return False
+ if require_rehearsal:
+  return campaign.get('rehearsal_requested')is True and campaign.get('procedure_changed')is True and d.get('scientific_valid_episodes',0)>=2 and bool(campaign.get('task_outcomes')) and all(row.get('task_valid')is True for row in campaign['task_outcomes'])
+ return True
+artifact('furnished_room_real_model_plan_execution','reports/'+a.room_plan_campaign+'/campaign-audit.json',room_plan_campaign_bound,
+ 'Actual cached local model authors its own procedure for complete furnished spatial-material rooms; exact commands, public-only inputs, owned services, 3D physics and independent scoring are bound. Invalid/unscored model outcomes may satisfy integrity; useful rehearsal is a separate gate.')
+artifact('furnished_room_model_selected_rehearsal_revision','reports/'+a.room_plan_campaign+'/campaign-audit.json',lambda d:room_plan_campaign_bound(d,True),
+ 'The local model must actually choose independent whole-room rehearsal, revise its own procedure from public development evidence and complete at least two scientifically valid separate evaluation episodes at the stated target strain. No comparative benefit or calibrated material prediction is implied.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

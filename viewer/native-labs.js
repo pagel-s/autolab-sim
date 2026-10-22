@@ -99,7 +99,7 @@ async function pollNativeLabs(){
    const card=nativeCards.get(world.id);
    const spatialArtifact=events.filter(e=>e.outcome==='assay'&&e.result?.provider==='newton_spatial_neo_hookean_v1').at(-1)?.result.trace_artifact;
    const artifactTail=spatialArtifact?.split('/reports/').at(-1),spatialRun=artifactTail?.replace(/\/spatial-trace\.json$/,'');
-   card.processOrbit.hidden=!spatialRun?.match(/^native-room-spatial-[a-z0-9-]+\/session\/physical\/spatial-batches\/batch-[0-9]{3}\/job-[0-9]+$/);
+   card.processOrbit.hidden=!spatialRun?.match(/^(?:native-room-spatial-[a-z0-9-]+|native-room-plan-campaign-[a-z0-9-]+\/(?:development-rehearsal|final-execution))\/session\/physical\/spatial-batches\/batch-[0-9]{3}\/job-[0-9]+$/);
    if(!card.processOrbit.hidden)card.processOrbit.href='/spatial.html?run='+encodeURIComponent(spatialRun);
    const processImages=[...(world.spatial_camera_records||[]),...(world.instrument_camera_records||[])],processSignature=processImages.map(c=>c.image_sha256).join('|');card.spatialViews.hidden=!processImages.length;
    const cameraKey=record=>record.view?record.view+'-'+record.frame:String(record.frame);

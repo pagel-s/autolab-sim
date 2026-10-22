@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id),run=new URLSearchParams(location.search).get('run')||'spatial-compression-qualification-002/baseline';
 let data=null,index=0,playing=false,lastFrameTime=0,mesh=null,edges=null,upper=null;
 el('play').disabled=true;el('frame').disabled=true;
-const roomJob=run.match(/^(native-room-spatial-[a-z0-9-]+)\/session\/physical\/spatial-batches\/(batch-[0-9]{3})\/job-([0-9]+)$/);
+const roomJob=run.match(/^((?:native-room-spatial-[a-z0-9-]+|native-room-plan-campaign-[a-z0-9-]+\/(?:development-rehearsal|final-execution)))\/session\/physical\/spatial-batches\/(batch-[0-9]{3})\/job-([0-9]+)$/);
 const architectureJob=run.match(/^(architected-spatial-process-[0-9]{3})\/batch\/job-([0-9]+)$/);
 if(!roomJob&&!architectureJob&&!/^spatial-compression-[a-z0-9-]+(?:\/(?:baseline|time-refined|stiffer|mesh-refined))?$/.test(run))throw new Error('Unsupported spatial run name');
 el('runName').textContent=run;el('traceLink').href='/reports/'+run+'/spatial-trace.json';el('reportLink').href='/reports/'+run+'/qualification.json';
@@ -68,11 +68,12 @@ async function readRoomJob(){
  const roomLink=document.createElement('a');roomLink.href='/?view=nativeLabs&native='+encodeURIComponent('reports/'+roomJob[1]+'/session/physical');roomLink.textContent='Return to this room and its execution evidence';el('variants').append(roomLink);
  const rootResponse=await fetch('/reports/'+roomJob[1]+'/qualification.json',{cache:'no-store'});
  if(rootResponse.ok){const root=await rootResponse.json();el('qualification').textContent='Process batch: '+batch.status+' · room execution: '+root.status+' · independent room audit not verified';}
- const auditResponse=await fetch('/reports/'+roomJob[1]+'/spatial-room-audit.json',{cache:'no-store'});
+ const roomAuditName=roomJob[1].startsWith('native-room-plan-campaign-')?'room-plan-audit.json':'spatial-room-audit.json';
+ const auditResponse=await fetch('/reports/'+roomJob[1]+'/'+roomAuditName,{cache:'no-store'});
  if(auditResponse.ok){
   const audit=await auditResponse.json(),traceName='session/physical/spatial-batches/'+roomJob[2]+'/job-'+jobIndex+'/spatial-trace.json';
   if(audit.input_sha256?.[traceName]===digest){el('qualification').textContent='Process batch: '+batch.status+' · room audit: '+audit.status+' (trace bound)';
-   const auditLink=document.createElement('a');auditLink.href='/reports/'+roomJob[1]+'/spatial-room-audit.json';auditLink.textContent='Independent room audit · '+audit.checks.filter(c=>c.passed).length+' / '+audit.checks.length+' checks';el('provenance').append(document.createElement('br'),auditLink);}
+   const auditLink=document.createElement('a');auditLink.href='/reports/'+roomJob[1]+'/'+roomAuditName;auditLink.textContent='Independent room audit · '+audit.checks.filter(c=>c.passed).length+' / '+audit.checks.length+' checks';el('provenance').append(document.createElement('br'),auditLink);}
  }
 }
 async function load(){try{
