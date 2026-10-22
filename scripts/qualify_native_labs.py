@@ -35,6 +35,7 @@ parser.add_argument('--episodes-per-world',type=int,default=1,help='Protocol 2: 
 parser.add_argument('--physical-cases', type=Path, help='Frozen per-world fixture variations; private evaluator/scene input')
 parser.add_argument('--process-provider', choices=('linear','hyperelastic','recorded_compression'),default='linear',help='Numerical instrument or explicitly published compression replay; not deformable contact')
 parser.add_argument('--specimens',type=Path,help='Private per-world specimen mass/source inputs; protocol 2 only')
+parser.add_argument('--placement-cases',type=Path,help='Private bounded loading perturbations, physically applied by initialization or the robot; protocol 2 only')
 parser.add_argument('--max-steps', type=int, default=180000)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
@@ -55,6 +56,7 @@ if args.science_plan:
     from labenv.native_scientific_plan import compile_plan
     args.science_plan_data = json.loads(args.science_plan.read_text())
     compile_plan(args.science_plan_data)
+    if any(c['action']=='recenter_on_balance' for c in args.science_plan_data['commands']):parser.error('Regrasp plans require protocol 2 session delivery')
     if args.stage not in ('balance', 'workflow'):
         parser.error('science-plan requires balance or workflow stage')
 else:
@@ -66,6 +68,11 @@ if args.physical_cases:
 else:
     args.physical_cases_data=None
 args.specimens_data=None
+args.placement_cases_data=None
+if args.placement_cases:
+    from labenv.native_placement import validate_placement_cases
+    args.placement_cases_data=json.loads(args.placement_cases.read_text());validate_placement_cases(args.placement_cases_data,args.num_envs)
+    if args.control_protocol!=2 or args.stage not in ('balance','workflow'):parser.error('Placement cases require protocol 2 balance/workflow')
 if args.specimens:
     from labenv.native_specimens import validate_specimens
     args.specimens_data=json.loads(args.specimens.read_text());validate_specimens(args.specimens_data,args.num_envs)
@@ -84,6 +91,7 @@ sources = {p.name: p.read_bytes() for p in
 sources['native_control.py']=(ROOT/'labenv/native_control.py').read_bytes()
 sources['native_session_control.py']=(ROOT/'labenv/native_session_control.py').read_bytes()
 for name,path in [('native_specimens.py',ROOT/'labenv/native_specimens.py'),('native_recorded_process.py',ROOT/'labenv/native_recorded_process.py'),('recorded_materials.py',ROOT/'scripts/recorded_materials.py')]:sources[name]=path.read_bytes()
+sources['native_placement.py']=(ROOT/'labenv/native_placement.py').read_bytes()
 report = dict(status='starting', scope=__doc__, num_envs=args.num_envs,
               process_provider=args.process_provider,
               requested_stage=args.stage, start_docked=args.start_docked,
@@ -106,6 +114,9 @@ if args.physical_cases_data is not None:
 if args.specimens_data is not None:
     report['specimens']=args.specimens_data
     (args.output/'specimens.json').write_text(json.dumps(args.specimens_data,indent=2)+'\n')
+if args.placement_cases_data is not None:
+    report['placement_cases']=args.placement_cases_data
+    (args.output/'placement-cases.json').write_text(json.dumps(args.placement_cases_data,indent=2)+'\n')
 app = None
 lease=GpuLease.from_environment(ROOT/'reports/.lab-gpu-owner.lock',legacy_flock=True)
 # Freeze provenance before waiting or creating the GPU context, including when

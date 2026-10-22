@@ -134,12 +134,14 @@ checks; its completed report is separate evidence.
   tested specimen and 9.28% below the best source candidate in this catalog.
   Selection, not robot recovery/analysis, was model controlled.
 
-`native-materials-auditor-003` passed **seven checks**: passing baseline, all five
+`native-materials-auditor-004` refreshed the qualification after adding the loading
+recovery auditor dependencies and passed **seven checks**: passing baseline, all five
 targeted semantic rejections, and unchanged original input bytes. The first
 qualifier had a list/iterator error; its repair exposed that the initial changed
 selection also duplicated an identity. A fresh probe swaps two distinct choices
 and verifies rejection without an exception. Both unsuccessful qualifier attempts
-are retained. No physics rerun or original evidence edit was needed.
+are retained, as is the earlier passing `native-materials-auditor-003`.
+No physics rerun or original evidence edit was needed.
 
 These source split names select published archive campaigns. They are being used
 for engineering qualification here, not a policy-untouched held-out evaluation.

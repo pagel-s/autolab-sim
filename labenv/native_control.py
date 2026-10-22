@@ -44,6 +44,7 @@ class NativeScientificControl:
             return deepcopy(w['cameras'][name])
 
     def submit(self,world,revision,command):
+        if command.get('action')=='recenter_on_balance':raise ValueError('Physical regrasp requires protocol 2')
         # Validate syntax only. An unsafe but syntactically valid plan remains
         # executable and receives an independent scientific verdict later.
         compiled=compile_plan(dict(schema_version='native-scientific-plan-1',commands=

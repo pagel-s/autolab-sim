@@ -15,6 +15,8 @@ from .native_numeric_audit import result_matches
 from .native_scientific_plan import compile_plan, public_rehearsal_evidence,validate_physical_cases
 from .native_specimens import true_mass,cuboid_inertia,validate_specimens,DIMENSIONS_M
 from .native_recorded_audit import record_matches
+from .native_placement import validate_placement_cases
+from .native_placement_audit import audit_placement
 
 
 def audit_episode(physical,episode,trace,physical_folder=None):
@@ -58,6 +60,8 @@ def audit_episode(physical,episode,trace,physical_folder=None):
     mass=None;assay=None;revision=0;accepted=None;numeric=True;lineage=True;refusals=True;jobs=[];requested_force=None;loading=None;loaded=True
     for e in events:
         if e.get('action')=='withdraw':revision+=1;mass=assay=None
+        elif e.get('outcome')=='loading_recovery_started':
+            revision+=1;mass=assay=None;lineage=lineage and e.get('revision')==revision
         elif e.get('action')=='weigh':mass=None
         elif e.get('action')=='assay':assay=None;requested_force=e['command'].get('force_N')
         elif e.get('outcome')=='mass':
@@ -109,8 +113,12 @@ def audit_episode(physical,episode,trace,physical_folder=None):
     if status=='budget_exhausted':check(prefix+'budget_truncation_not_automatic_acceptance',len(plan)==physical['command_budget'] and terminal.get('termination_reason')=='command_budget')
     if physical.get('requested_stage')=='workflow':
         grasps=[e for e in events if e.get('outcome')=='bilateral_grasp'];lifts=[e for e in events if e.get('outcome')=='lift_verified'];deposits=[e for e in events if e.get('outcome')=='verified_deposit']
-        expected=2 if complete else 1
-        check(prefix+'physical_custody_and_handoffs',len(grasps)==expected and len(lifts)==expected and all(len(e.get('finger_forces_N',[]))==2 and min(e['finger_forces_N'])>.01 for e in grasps) and all(e.get('measured_lift_m',0)>.07 for e in lifts) and {e.get('station') for e in deposits}==({'measurement','archive'} if complete else {'measurement'}) and all(e.get('error_m',1)<=.01 and e.get('support_force_N',0)>=(.005 if physical.get('specimens') is not None else .04) for e in deposits) and sum(e.get('outcome')=='docked' for e in events)>=expected)
+        handoffs=2 if complete else 1
+        expected=handoffs+sum(e.get('outcome')=='loading_recovery_completed' for e in events)
+        expected_stations={'measurement','archive'} if complete else {'measurement'}
+        if physical.get('placement_cases') is not None and not complete and not any(e.get('station')=='measurement' for e in deposits):expected_stations=set()
+        check(prefix+'physical_custody_and_handoffs',len(grasps)==expected and len(lifts)==expected and all(len(e.get('finger_forces_N',[]))==2 and min(e['finger_forces_N'])>.01 for e in grasps) and all(e.get('measured_lift_m',0)>.07 for e in lifts) and {e.get('station') for e in deposits}==expected_stations and all(e.get('error_m',1)<=.01 and e.get('support_force_N',0)>=(.005 if physical.get('specimens') is not None else .04) for e in deposits) and sum(e.get('outcome')=='docked' for e in events)>=handoffs)
+    if physical.get('placement_cases') is not None or any(e.get('action')=='recenter' for e in events):checks.extend(audit_placement(physical,episode,physical_folder))
     if physical.get('specimens') is not None:
         body=physical['specimens']['specimens'][i];seen=[e for e in events if e.get('outcome')=='specimen_dynamics_observation']
         check(prefix+'actual_specimen_mass_and_inertia',len(seen)==1 and seen[0].get('specimen_id')==body['id'] and abs(seen[0].get('mass_kg',0)/body['mass_kg']-1)<1e-5 and len(seen[0].get('inertia_kg_m2',[]))==9 and all(math.isclose(a,b,rel_tol=1e-5,abs_tol=1e-14) for a,b in zip(seen[0]['inertia_kg_m2'],cuboid_inertia(body['mass_kg']))))
@@ -169,6 +177,11 @@ def audit_run(folder):
         if (physical_folder/name).is_file():files.append(physical_folder/name)
     files.extend(physical_folder.glob('world-*/*.png'))
     files.extend(physical_folder.glob('recorded-curves/*.json'))
+    if physical.get('placement_cases') is not None:
+        data=physical['placement_cases'];validate_placement_cases(data,n)
+        placement_files=[session/'frozen-placement-cases.json',physical_folder/'placement-cases.json']
+        check('frozen_placement_cases_are_actual_inputs',all(json.loads(p.read_text())==data for p in placement_files))
+        files.extend(placement_files)
     if physical.get('specimens') is not None:
         data=physical['specimens'];validate_specimens(data,n)
         specimen_files=[session/'frozen-specimens.json',physical_folder/'specimens.json']
@@ -239,7 +252,7 @@ def audit_run(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_run(folder);root=Path(__file__).resolve().parents[1]
-    sources=[Path(__file__),*(root/'labenv'/name for name in ('native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py')),root/'scripts/recorded_materials.py']
+    sources=[Path(__file__),*(root/'labenv'/name for name in ('native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py','native_placement.py','native_placement_audit.py')),root/'scripts/recorded_materials.py']
     directory=folder/'session-auditor';directory.mkdir(exist_ok=True)
     for source in sources:
         file=directory/source.name;file.write_bytes(source.read_bytes())

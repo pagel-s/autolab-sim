@@ -14,7 +14,8 @@ from .native_scientific_plan import public_rehearsal_evidence
 
 def contains_private_fields(value):
     forbidden={'scientific_evaluation','scientifically_valid','relative_mass_error','true_mass_kg',
-        'hidden_mass','physical_cases','support_height_delta_m','final_score','specimens','recorded_mass_kg','source_parameters','specimen_dynamics'}
+        'hidden_mass','physical_cases','support_height_delta_m','final_score','specimens','recorded_mass_kg','source_parameters','specimen_dynamics',
+        'placement_cases','placement_offset_x_m'}
     if isinstance(value,dict):return bool(set(value)&forbidden) or any(contains_private_fields(v) for v in value.values())
     if isinstance(value,list):return any(contains_private_fields(v) for v in value)
     return False

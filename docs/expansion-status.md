@@ -139,18 +139,35 @@ The new browser preset launches three batches of two full mobile labs. Actual
 queue/owned cancellation and both current completed-campaign finalizers passed.
 The older fixed-cell active-stop readiness artifact is bound to the previous
 supervisor version and remains open for renewed qualification; it was not rebound
-by changing hashes. The latest software regression passed **339 tests**
-(`native-labs-software-031`).
+by changing hashes. The latest software regression passed **350 tests**
+(`native-labs-software-034`).
 
-`native-plan-campaign-002` has now started with the pinned local 14B checkpoint.
-It authored a four-command procedure and declined rehearsal. Separate full mobile
-execution is running; no scientific success or rehearsal use is claimed yet.
+`native-plan-campaign-002` completed with the pinned local 14B checkpoint.
+It authored a four-command procedure, declined rehearsal and completed all four
+mobile workflows. One conclusion was valid and three accepted biased masses;
+all **95 integrity checks passed**. It inspected support but did not intervene.
+This is one shared model-authored procedure, not four independent agents or
+successful rehearsal use. All original replies and negative outcomes are retained.
+
+New [physical loading recovery](native-placement-recovery.md) adds an explicit
+contact-checked regrasp/reseat action. The four-world balance fixture passed
+**88 checks**, with three valid outcomes and one deliberately unrecovered overhang.
+The latter produced a stable 2.509 g reading for the authored 8 g body; correct
+regrasp and separate support withdrawal restored fresh 8.000 g measurements.
+Exact pose/IK skills are used; no corrected object pose is injected. A first
+full-mobile SDK startup crash is preserved. The fresh mobile qualification
+`native-placement-mobile-002` passed **92 checks**, with three valid archived
+experiments and one deliberate unscored overhang control across **67,616 shared
+physics steps**. Both supplied regrasp procedures completed actual contact/lift/
+release and fresh measurements; monitored workstation-contact peaks were zero.
+Native Cosmos control has started after verifying this required physical gate.
+No useful model-selected visual diagnosis/recovery is claimed yet.
 
 | Goal | Where we are | What remains |
 |---|---|---|
 | **Configurable biology/materials labs** | Workflow dependencies, device capabilities, sample tracking, layouts and measurement-provider contracts work; physical three-station scheduler connected | Qualify additional configurations physically; preserve extensibility to new sourced workflows and device providers; arbitrary layouts are not automatically supported |
 | **Mobile laboratory execution** | Preparation → measurement → archive works with actual grasping, secured transport, docking, handoffs and contact checks | Broader room layouts, perception-based docking and more general manipulation; current control uses exact state and IK |
-| **Physical recovery** | Failed-dock correction, declared-obstacle detour and mobile support withdrawal qualified. An actual unstable acquisition now returns public refusal, followed by physical inspection/withdrawal and a fresh valid mass | Unexpected-obstacle detection and online replanning; broader custody-preserving recovery and per-world isolation of other command failures |
+| **Physical recovery** | Failed-dock correction, declared-obstacle detour and mobile support withdrawal qualified; physical regrasp/reseat passed 88 fixture and 92 full mobile checks, including fresh measurements and archive handoff. An actual unstable acquisition returns public refusal | Unexpected-obstacle detection and online replanning; model-selected use of the new recovery; broader custody-preserving recovery and per-world isolation of other command failures |
 | **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases, with 52 transfer checks. Separately, a local 4B model authored its initial procedure, declined rehearsal and passed all four full mobile cases with 95 campaign checks | Actually agent-selected rehearsal use and evidence-driven revision in the new refusal-aware campaign, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
 | **Parallel laboratories** | Eight complete native labs passed with public reference controllers. Two mobile/Gym labs ran two episodes each with 74 checks and active-sibling resets. Actual 14B agents separately completed both physical workflows, with one valid and one invalid conclusion and a passed 53-check provenance audit. Upstream Arena PolicyBase fixture passed 77 checks | Scale beyond eight; reliable scientific decisions across actors, complete mobile Arena manager/runner integration and controlled throughput comparisons |
 | **GPU scientific simulation** | Linear/nonlinear Warp providers connect to physically loaded jobs. Nonlinear provider passed 43 CPU/43 GPU checks and four complete robot-delivered workflows. New per-world range refusal and raw loading observations passed 42 native fixture checks | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the nonlinear provider is a reduced homogeneous constitutive solve |

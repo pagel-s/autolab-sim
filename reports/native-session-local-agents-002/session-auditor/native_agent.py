@@ -50,6 +50,10 @@ class NativeScientificAgent:
 
     def messages(self,observation,menu,history):return public_messages(observation,menu,history)
 
+    def menu(self,observation):return command_menu(self.world,observation['revision'])
+
+    def report_metadata(self):return {}
+
     def explanation_messages(self,messages,observation):
         return messages+[dict(role='user',content='In at most two sentences, state what the current evidence means for trusting the result and the next operation you propose. This is a public decision explanation, not an execution command.')]
 
@@ -63,6 +67,7 @@ class NativeScientificAgent:
         report=dict(world=self.world,model_revision=self.revision,controller='actual model, independent public context',
             syntax_assistance='All eight menu entries selectable; rotating numbering; no scientific fallback or retry',
             public_explanation_call=self.explain,cost=costs,decisions=self.trace)
+        report.update(self.report_metadata())
         temp=self.output.with_suffix('.tmp');temp.write_text(json.dumps(report,indent=2)+'\n');temp.replace(self.output)
 
     def act(self,observation):
@@ -71,7 +76,7 @@ class NativeScientificAgent:
                 or type(observation['revision'])is not int or observation['revision']<=self.last_revision):
             raise ValueError('Expected a fresh public observation for this world only')
         if len(self.trace)>=self.max_actions:raise ValueError('Declared model-action budget exhausted')
-        menu=command_menu(self.world,observation['revision'])
+        menu=self.menu(observation)
         history=[dict(command=r.get('command'),explanation=r.get('explanation')) for r in self.trace]
         row=dict(observation=deepcopy(observation),choices=menu,calls=[],status='requesting')
         self.trace.append(row);self.save()

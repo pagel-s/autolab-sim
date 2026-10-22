@@ -109,7 +109,7 @@ def main():
     sources=[Path(__file__),*(ROOT/'labenv'/name for name in (
         'native_material_campaign_audit.py','native_material_catalog.py','native_session_audit.py',
         'native_recorded_audit.py','native_specimens.py','native_scientific_plan.py',
-        'native_control_audit.py','native_numeric_audit.py','materials_acquisition.py','model_choice.py')),
+        'native_control_audit.py','native_numeric_audit.py','materials_acquisition.py','model_choice.py','native_placement.py','native_placement_audit.py')),
         ROOT/'scripts/recorded_materials.py']
     for source in sources:(output/source.name).write_bytes(source.read_bytes())
     report=dict(status='passed' if all(r['passed'] for r in checks) else 'failed',checks=checks,

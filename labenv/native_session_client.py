@@ -175,7 +175,8 @@ class NativeSessionClient:
 
 class NativeLabSession:
     def __init__(self,output,*,num_worlds=2,episodes_per_world=1,command_budget=20,
-                 stage='workflow',port=8794,cameras=False,physical_cases=None,process_provider='linear',specimens=None,root=ROOT):
+                 stage='workflow',port=8794,cameras=False,physical_cases=None,process_provider='linear',specimens=None,
+                 placement_cases=None,diagnostic_views=False,root=ROOT):
         if type(num_worlds) is not int or not 1<=num_worlds<=16:raise ValueError('World count must be 1..16')
         if type(episodes_per_world) is not int or not 1<=episodes_per_world<=64:raise ValueError('Episode cap must be 1..64')
         if type(command_budget) is not int or not 1<=command_budget<=20:raise ValueError('Command budget must be 1..20')
@@ -187,6 +188,9 @@ class NativeLabSession:
         self.cameras=cameras;self.cases=Path(physical_cases).resolve() if physical_cases else None
         self.provider=process_provider
         self.specimens=Path(specimens).resolve() if specimens else None
+        self.placement_cases=Path(placement_cases).resolve() if placement_cases else None
+        self.diagnostic_views=diagnostic_views
+        if diagnostic_views and not cameras:raise ValueError('Diagnostic views require actual cameras')
         if type(port) is not int or not 0<=port<=65535:raise ValueError('Valid local port required')
         self.process=None;self.log=None;self.clients={};self.lease=GpuLease.from_environment(self.root/'reports/.lab-gpu-owner.lock',legacy_flock=True)
         self.report=dict(status='not_started',protocol_version=2,num_worlds=num_worlds,
@@ -214,12 +218,16 @@ class NativeLabSession:
                 '--process-provider',self.provider,
                 '--max-steps',str(180000*self.episodes),'--output',str(self.output/'physical')]
             if self.cameras:command+=['--cameras']
+            if self.diagnostic_views:command+=['--diagnostic-views']
             if self.cases:
                 raw=self.cases.read_bytes();(self.output/'frozen-physical-cases.json').write_bytes(raw)
                 command+=['--physical-cases',str(self.output/'frozen-physical-cases.json')]
             if self.specimens:
                 raw=self.specimens.read_bytes();(self.output/'frozen-specimens.json').write_bytes(raw)
                 command+=['--specimens',str(self.output/'frozen-specimens.json')]
+            if self.placement_cases:
+                raw=self.placement_cases.read_bytes();(self.output/'frozen-placement-cases.json').write_bytes(raw)
+                command+=['--placement-cases',str(self.output/'frozen-placement-cases.json')]
             self.log=(self.output/'physical.log').open('w')
             self.process=subprocess.Popen(command,cwd=self.root,stdout=self.log,stderr=subprocess.STDOUT,
                 start_new_session=True,**self.lease.child_options({**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'}))

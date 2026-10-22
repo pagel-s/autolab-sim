@@ -4,6 +4,14 @@
 
 New development and qualification:
 
+- [Physical loading recovery](docs/native-placement-recovery.md): an explicit
+  regrasp/reseat action with actual finger contact, lift and deposit checks.
+  Four native fixture cases passed 88 checks: three valid results and one
+  deliberately unrecovered overhang. The full mobile workflow passed **92 checks**
+  with the same three valid/one unscored outcomes across 67,616 physics steps.
+  Native Cosmos control is now running against that qualified capability;
+  model-selected recovery and visual benefit remain pending.
+
 - [Native adaptive materials](docs/native-materials-campaigns.md): actual per-body
   mass/inertia, force weighing and loaded published compression replay. Two
   variable-mass full mobile workflows passed 49 checks. The six-trial local-model
@@ -23,6 +31,9 @@ New development and qualification:
   authored its own procedure, declined rehearsal and completed **four valid
   full mobile workflows**, with **95 audit checks**. One conservative procedure
   was shared across cases; the model-chosen rehearsal-use branch remains open.
+  A separate 14B-authored four-command plan also declined rehearsal and completed
+  all four mobile cases, with one valid and three invalid scientific conclusions;
+  all 95 integrity checks passed. Those failures are retained.
 
 - [Independent native scientific episodes](docs/native-scientific-sessions.md):
   per-world command refusal, budget truncation, terminal reward and physical
@@ -83,7 +94,7 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [339 tests passed](reports/native-labs-software-031/qualification.json).
+Software regression: [350 tests passed](reports/native-labs-software-034/qualification.json).
 A real GPU parent-death test passed all five lifecycle checks. Browser launch,
 stop and observer restart have runtime evidence. Eight independent reference controllers passed complete native mobile workflows
 and a 97-check transcript/physics audit. Live model/camera channels and external

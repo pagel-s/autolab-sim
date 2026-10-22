@@ -127,7 +127,7 @@ def facility_catalog(root=ROOT):
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
-    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))+list((root/'reports').glob('native-specimens-*/session/physical'))+list((root/'reports').glob('native-materials-campaign-*/batches/batch-*/session/physical'))
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))+list((root/'reports').glob('native-specimens-*/session/physical'))+list((root/'reports').glob('native-placement-*/session/physical'))+list((root/'reports').glob('native-materials-campaign-*/batches/batch-*/session/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -162,7 +162,7 @@ def native_lab_catalog(root=ROOT):
                 scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
             break
         campaign_audit=None
-        session_run=plan_session or material_session or base.parent.name=='session' and base.parent.parent.name.startswith(('native-session-','native-specimens-'))
+        session_run=plan_session or material_session or base.parent.name=='session' and base.parent.parent.name.startswith(('native-session-','native-specimens-','native-placement-'))
         owner=base.parent.parent if session_run else base.parent
         audit_name=('campaign-audit.json' if (base.parent/'campaign-audit.json').exists() else 'transfer-audit.json') if base.name=='final-execution' else 'control-audit.json' if base.name=='physical' else None
         if audit_name:
@@ -174,9 +174,12 @@ def native_lab_catalog(root=ROOT):
             except (OSError,ValueError,TypeError):pass
         if session_run:
             try:
-                assessed=json.loads((owner/'session-audit.json').read_text());inputs=assessed.get('input_sha256',{})
+                try:owner_kind=json.loads((owner/'qualification.json').read_text()).get('controller')
+                except (OSError,ValueError):owner_kind=None
+                session_audit_name='visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
+                assessed=json.loads((owner/session_audit_name).read_text());inputs=assessed.get('input_sha256',{})
                 bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
-                campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/'session-audit.json').relative_to(root)))
+                campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/session_audit_name).relative_to(root)))
             except (OSError,ValueError,TypeError):pass
         if plan_session and (campaign_folder/'campaign-audit.json').is_file():
             try:
@@ -242,7 +245,7 @@ def native_trajectory(root,run):
     """Human-only recorded poses; no interpolation or replay of camera pixels."""
     import math
     root=Path(root).resolve();base=(root/run).resolve()
-    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-','native-plan-campaign-','native-specimens-','native-materials-campaign-')) for p in base.relative_to(root/'reports').parts):
+    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-','native-plan-campaign-','native-specimens-','native-materials-campaign-','native-placement-')) for p in base.relative_to(root/'reports').parts):
         raise ValueError('Expected a native run inside repository reports')
     file=(base/'trajectory.jsonl').resolve()
     if not file.is_relative_to(root/'reports'):raise ValueError('Trajectory cannot leave reports')

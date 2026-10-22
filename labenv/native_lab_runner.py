@@ -37,7 +37,8 @@ def run(args, report):
                         measurement['sample_position_m'][1],
                         measurement['sample_position_m'][2]-.025+backend_config['external_support_height_offset_m']]
     sample_initial_position = measurement['sample_position_m'] if args.stage in ('balance','archive') else source['sample_position_m']
-    initial_station=measurement if args.stage=='archive' else source
+    placement_cases=getattr(args,'placement_cases_data',None)
+    initial_station=measurement if args.stage=='archive' or (placement_cases is not None and args.stage=='balance') else source
     init_joints = {'leftJoint|rightJoint|stabilizerJoint.*': 0., 'panda_joint1': 0., 'panda_joint2': -.569,
                    'panda_joint3': 0., 'panda_joint4': -2.81, 'panda_joint5': 0.,
                    'panda_joint6': 3.037, 'panda_joint7': .741, 'panda_finger_joint.*': .04}
@@ -149,10 +150,13 @@ def run(args, report):
         if asset is support and getattr(args,'physical_cases_data',None) is not None:
             for i,case in enumerate(args.physical_cases_data['cases']):
                 pose[i,2]+=case['support_height_delta_m']
+        if asset is sample and placement_cases is not None and args.stage=='balance':
+            for i,case in enumerate(placement_cases['cases']):pose[i,0]+=case['placement_offset_x_m']
         pose[:, :3] += origins
         asset.write_root_pose_to_sim_index(root_pose=pose)
         if asset is support:
             support_episode_initial_pose=pose.clone()
+        if asset is sample:sample_episode_initial_pose=pose.clone()
     scene.reset()
     robot.set_joint_position_target_index(target=joint_pos)
     velocity = torch.zeros_like(joint_pos)
@@ -277,21 +281,25 @@ def run(args, report):
         return [command('tcp', transport=True), command('feet', value=0.)] + [
             command('navigate', goal=g, reverse=k==0, dock=k==len(route['waypoints_m'])-1,
                     carrying=True) for k, g in enumerate(route['waypoints_m'])] + [command('feet', value=-.03)]
-    def place(station):
-        return [command('tcp', station=station, z=.14), command('tcp', station=station, z=.021),
-                command('fingers', value=.04), command('tcp', station=station, z=.18),
-                command('deposit', station=station)]
+    def place(station,loading_offset=None):
+        options={} if loading_offset is None else dict(placement_offset_x_m=loading_offset)
+        return [command('tcp', station=station, z=.14,**options), command('tcp', station=station, z=.021,**options),
+                command('fingers', value=.04), command('tcp', station=station, z=.18,**options),
+                command('deposit', station=station,**({} if loading_offset is None else dict(perturbed_loading=True)))]
     def episode_queue(i,settling_ticks=0):
         q=[command('wait',ticks=i*48+settling_ticks)]
         if args.stage=='archive':
             return q+[command('feet',value=-.03)]+pickup(measurement['id'])+transfer(network['subsequent_transfers'][0])+place(archive['id'])
-        if args.stage=='balance':q+=deepcopy(science_commands)
+        if args.stage=='balance':
+            if placement_cases is not None:q+=[command('feet',value=-.03)]
+            q+=deepcopy(science_commands)
         elif not args.start_docked:
             q += [command('navigate', goal=g, dock=k==3) for k,g in enumerate(
                 ((.8,.2),(1.6,.2),(1.65,1.),tuple(source['dock_xy_m'])))]
         if args.stage!='balance':q += [command('feet',value=-.03)]+pickup(source['id'])
         if args.stage not in ('pickup','balance'):
-            q += transfer(network['transfer'])+place(measurement['id'])+deepcopy(science_commands)
+            loading_offset=placement_cases['cases'][i]['placement_offset_x_m'] if placement_cases is not None else None
+            q += transfer(network['transfer'])+place(measurement['id'],loading_offset)+deepcopy(science_commands)
             q += pickup(measurement['id'])+transfer(network['subsequent_transfers'][0])+place(archive['id'])
         return q
     def episode_state():
@@ -408,6 +416,7 @@ def run(args, report):
         for asset in (sample,support):
             pose=asset.data.default_root_state.torch[i:i+1,:7].clone();pose[:,:3]+=origins[i:i+1]
             if asset is support:pose=support_episode_initial_pose[i:i+1].clone()
+            if asset is sample and placement_cases is not None:pose=sample_episode_initial_pose[i:i+1].clone()
             asset.write_root_pose_to_sim_index(root_pose=pose,env_ids=[i])
             asset.write_root_velocity_to_sim_index(root_velocity=torch.zeros((1,6),device=device),env_ids=[i])
         scene.reset(env_ids=[i])
@@ -482,9 +491,12 @@ def run(args, report):
                     if q.get('transport'):
                         target = local_base[i].clone(); target[2] = 0.
                         target += torch.tensor(network['transport_tcp_offset_m'], device=device)
+                    elif 'target_m' in q:
+                        target=torch.tensor(q['target_m'],device=device)
                     else:
                         target = torch.tensor(stations[q['station']]['sample_position_m'], device=device)
                         target[2] += q['z']
+                        target[0] += q.get('placement_offset_x_m',0.)
                     s['target_tcp'] = target + origins[i]
                 if kind == 'fingers' and q['value'] == 0.:
                     s['sample_start_z'] = float(sample_pos[i,2])
@@ -600,9 +612,13 @@ def run(args, report):
                     err=float(torch.linalg.vector_norm(sample_pos[i]-target))
                     indices=[2,4] if q['station']==measurement['id'] else [3]
                     force=float(torch.linalg.vector_norm(contact[i,indices],dim=-1).sum())
-                    if err>.01 or force<loaded_contact_floor:
+                    if force<loaded_contact_floor:
                         raise RuntimeError(f'World {i} unverified deposit: {err} m, {force} N')
-                    event(i,outcome='verified_deposit',station=q['station'],error_m=err,support_force_N=force)
+                    if err>.01 and not q.get('perturbed_loading'):
+                        raise RuntimeError(f'World {i} unverified deposit: {err} m, {force} N')
+                    event(i,outcome='measurement_loading_pose_unverified' if err>.01 else 'verified_deposit',
+                        station=q['station'],error_m=err,support_force_N=force,
+                        **(dict(sample_position_m=sample_pos[i].tolist()) if placement_cases is not None else {}))
                     finished=True
             elif kind == 'weigh':
                 finger_force=float(torch.linalg.vector_norm(contact[i,:2]))
@@ -633,6 +649,32 @@ def run(args, report):
                 pose[2]-=.03*min(1.,age/240)
                 support.write_root_pose_to_sim_index(root_pose=pose.unsqueeze(0),env_ids=[i])
                 finished=age>=720
+            elif kind=='recenter':
+                from labenv.native_placement import recenter_steps
+                x,y,z,w=root_pose[i,3:].tolist()
+                heading=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
+                if math.dist(local_base[i,:2].tolist(),measurement['dock_xy_m'])>.015 or abs(heading)>.03:
+                    event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='regrasp_requires_measurement_dock')
+                    s.update(index=s['index']+1,initialized=False,age=0)
+                    continue
+                try:
+                    recovery=recenter_steps(sample_pos[i].tolist(),measurement['sample_position_m'])
+                except ValueError:
+                    event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='outside_regrasp_capture_volume')
+                    s.update(index=s['index']+1,initialized=False,age=0)
+                    continue
+                s['mass']=s['assay']=None;s['support_revision']+=1
+                event(i,outcome='loading_recovery_started',attempt_id=q['attempt_id'],revision=s['support_revision'],
+                    sample_position_m=sample_pos[i].tolist(),control='Privileged pose + IK reference skill; no specimen pose writes')
+                recovery.append(command('recenter_complete',parent_attempt_id=q['attempt_id']))
+                queues[i][s['index']+1:s['index']+1]=recovery
+                s.update(index=s['index']+1,initialized=False,age=0)
+                continue
+            elif kind=='recenter_complete':
+                event(i,outcome='loading_recovery_completed',attempt_id=q['parent_attempt_id'],revision=s['support_revision'],
+                    sample_position_m=sample_pos[i].tolist())
+                event(i,outcome='operation_finished',attempt_id=q['parent_attempt_id'],status='completed')
+                finished=True
             elif kind == 'assay':
                 target=torch.tensor(measurement['sample_position_m'],device=device)
                 if (float(torch.linalg.vector_norm(sample_pos[i]-target))>.01
@@ -640,6 +682,11 @@ def run(args, report):
                         or float(torch.linalg.vector_norm(contact[i,2]))<.005
                         or float(torch.linalg.vector_norm(contact[i,[2,4]],dim=-1).sum())<loaded_contact_floor):
                     if session_control:
+                        event(i,outcome='assay_loading_refused',attempt_id=q['attempt_id'],
+                            position_error_m=float(torch.linalg.vector_norm(sample_pos[i]-target)),
+                            finger_contact_N=float(torch.linalg.vector_norm(contact[i,:2])),
+                            pan_contact_N=float(torch.linalg.vector_norm(contact[i,2])),
+                            total_support_contact_N=float(torch.linalg.vector_norm(contact[i,[2,4]],dim=-1).sum()))
                         q['refusal_reason']='loaded_released_specimen_required'
                         finished=True
                     else:raise RuntimeError(f'World {i} assay requires physically loaded, released specimen')

@@ -14,15 +14,17 @@ function nativeCard(id){
  img.alt='Actual native simulator camera, world '+id;img.decoding='async';
  const metrics=nativeText('div','','stats'),values=[];
  for(const label of ['Mass','Science','Workstation contact']){const m=nativeText('div',label,'stat'),v=nativeText('b','Not assessed');m.append(v);metrics.append(m);values.push(v);}
- const lineage=nativeText('p','','caption'),acquisition=nativeText('p','','caption'),consequence=nativeText('p','','caption'),agent=nativeText('p','','caption'),milestones=nativeText('div','','milestones'),chips=[];
+ const lineage=nativeText('p','','caption'),acquisition=nativeText('p','','caption'),consequence=nativeText('p','','caption'),loading=nativeText('p','','caption'),agent=nativeText('p','','caption'),milestones=nativeText('div','','milestones'),chips=[];
+ const initialViews=document.createElement('details'),initialGrid=nativeText('div','','camera-inputs');initialViews.hidden=true;
+ initialViews.append(nativeText('summary','Initial native loading views'),nativeText('p','Recorded instrument views. Their existence does not mean a model used them.','caption'),initialGrid);
  const visual=document.createElement('details'),visualGrid=nativeText('div','','camera-inputs');visual.append(nativeText('summary','Recorded agent camera inputs'),visualGrid);visual.hidden=true;
  for(let i=0;i<5;i++){const chip=nativeText('span','','milestone');chips.push(chip);milestones.append(chip);}
  const episodes=nativeText('div','','episode-history');episodes.hidden=true;
  const decisions=document.createElement('details'),decisionRows=nativeText('div','','decision-trail'),decisionTitle=nativeText('summary','Model decision trail');
  decisions.append(decisionTitle,decisionRows);decisions.hidden=true;
  const details=document.createElement('details'),trace=nativeText('pre','');details.append(nativeText('summary','Command, trajectory and measurement evidence'),trace);
- card.append(nativeText('div','WORLD '+id,'label'),phase,img,caption,metrics,lineage,acquisition,consequence,agent,decisions,visual,milestones,episodes,details);
- $('nativeWorlds').append(card);return {phase,img,caption,values,lineage,acquisition,consequence,agent,visual,visualGrid,chips,trace,episodes,decisions,decisionRows,decisionTitle};
+ card.append(nativeText('div','WORLD '+id,'label'),phase,img,caption,metrics,lineage,acquisition,consequence,loading,initialViews,agent,decisions,visual,milestones,episodes,details);
+ $('nativeWorlds').append(card);return {phase,img,caption,values,lineage,acquisition,consequence,loading,initialViews,initialGrid,agent,visual,visualGrid,chips,trace,episodes,decisions,decisionRows,decisionTitle};
 }
 async function pollNativeLabs(){
  if(document.getElementById('nativeLabs').classList.contains('hidden')||nativeBusy)return;
@@ -61,6 +63,18 @@ async function pollNativeLabs(){
    const p=run.progress?.worlds?.find(x=>x.id===world.id),frame=run.frames.find(x=>x.world===world.id),events=world.events||[];
    if(!nativeCards.has(world.id))nativeCards.set(world.id,nativeCard(world.id));
    const card=nativeCards.get(world.id);
+   const recovery=events.filter(e=>e.outcome==='loading_recovery_completed').at(-1),recoveryStart=events.find(e=>e.outcome==='loading_recovery_started'&&e.attempt_id===recovery?.attempt_id);
+   const placementRefusal=events.find(e=>e.outcome==='measurement_loading_pose_unverified');
+   card.loading.hidden=!recovery&&!placementRefusal;
+   if(recovery&&recoveryStart){const a=recoveryStart.sample_position_m,b=recovery.sample_position_m;
+    card.loading.textContent='Actual physical regrasp · '+(Math.hypot(b[0]-a[0],b[1]-a[1])*1000).toFixed(1)+' mm lateral repositioning · loading revision '+recovery.revision+'. Earlier mass/assay observations were invalidated; grasp, lift and deposit checks remain active.';}
+   else if(placementRefusal)card.loading.textContent='Initial loading was '+(placementRefusal.error_m*1000).toFixed(1)+' mm from the nominal position; a qualified measurement deposit was not recorded at that point.';
+   const firstRevision=world.diagnostic_camera_records?.[0]?.revision,initialImages=(world.diagnostic_camera_records||[]).filter(r=>r.revision===firstRevision);
+   card.initialViews.hidden=!initialImages.length;
+   const initialSignature=initialImages.map(r=>r.image_sha256).join('|');
+   if(card.initialGrid.dataset.signature!==initialSignature){card.initialGrid.dataset.signature=initialSignature;card.initialGrid.replaceChildren();
+    for(const record of initialImages){const figure=document.createElement('figure'),image=document.createElement('img');image.src='/'+run.id+'/'+record.path;image.alt='Initial '+record.view+' loading view, world '+world.id;
+     figure.append(image,nativeText('figcaption',record.view+' · revision '+record.revision+' · physics step '+record.step,'caption'));card.initialGrid.append(figure);}}
    const history=world.episode_history||[],historySignature=JSON.stringify(history);card.episodes.hidden=!history.length;
    if(card.episodes.dataset.signature!==historySignature){
     card.episodes.dataset.signature=historySignature;card.episodes.replaceChildren(nativeText('h4','Episode outcomes'));
@@ -73,7 +87,7 @@ async function pollNativeLabs(){
     }
     card.episodes.append(nativeText('p','Camera and current measurements above show the latest episode. A truncated episode is not a completed experiment.','caption'));
    }
-   const phase=run.finalized?(world.operations_completed?'Operations completed':world.terminal_evaluation?.truncated?'Episode ended · '+world.terminal_evaluation.status.replaceAll('_',' '):world.status==='passed'?(run.requested_stage||'Recorded')+' stage passed':'Stage ended · '+run.status):(p?.command?.kind?.replaceAll('_',' ')||'Initializing');
+   const phase=world.operations_completed?'Operations completed':world.terminal_evaluation?.truncated?'Episode ended · '+world.terminal_evaluation.status.replaceAll('_',' '):run.finalized?(world.status==='passed'?(run.requested_stage||'Recorded')+' stage passed':'Stage ended · '+run.status):(p?.command?.kind?.replaceAll('_',' ')||'Initializing');
    card.phase.textContent=phase;card.img.hidden=!frame;
    if(frame){const src='/'+frame.path+'?t='+frame.updated_s;if(card.img.getAttribute('src')!==src)card.img.src=src;card.caption.textContent='Recorded camera update: '+new Date(frame.updated_s*1000).toLocaleTimeString();}
    else card.caption.textContent='No camera captured. Commands and positions below are simulator evidence.';

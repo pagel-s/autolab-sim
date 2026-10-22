@@ -91,7 +91,7 @@ def audit_campaign(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_campaign(folder);root=Path(__file__).resolve().parents[1]
-    sources=[Path(__file__),*(root/'labenv'/name for name in ('native_campaign_audit.py','native_control_audit.py','native_session_audit.py','native_scientific_plan.py','native_numeric_audit.py','native_experiment_audit.py','native_specimens.py','native_recorded_audit.py')),root/'scripts/plan_native_experiment.py',root/'scripts/recorded_materials.py']
+    sources=[Path(__file__),*(root/'labenv'/name for name in ('native_campaign_audit.py','native_control_audit.py','native_session_audit.py','native_scientific_plan.py','native_numeric_audit.py','native_experiment_audit.py','native_specimens.py','native_recorded_audit.py','native_placement.py','native_placement_audit.py')),root/'scripts/plan_native_experiment.py',root/'scripts/recorded_materials.py']
     directory=folder/'campaign-auditor';directory.mkdir(exist_ok=True)
     result['audit_sources_sha256']={source.name:hashlib.sha256(source.read_bytes()).hexdigest() for source in sources}
     for source in sources:

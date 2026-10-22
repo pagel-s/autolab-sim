@@ -1,0 +1,88 @@
+{
+  "status": "failed",
+  "controller": "reference",
+  "profile": "placement",
+  "stage": "workflow",
+  "num_worlds": 4,
+  "episodes_per_world": 1,
+  "command_budget": 6,
+  "source_sha256": {
+    "qualify_native_placement.py": "959ed0245780b319cb9b4870708e21c3a610b9af450b2b6447f29a9334f7cc2b",
+    "native_placement.py": "3b8c25e67f332c2480bc5311fc29eacb030464aacea3ab25c9b6b8a3398f5efd"
+  },
+  "scope": "Qualify actual regrasp/recentering against a physically misplaced control.\n\nFour engineering cases pair clear/overhanging placement with explicit supplied\nprocedures. The direct overhang case may refuse/truncate; other worlds continue.\nThis validates environment/robot capabilities, not model reasoning or visual use.\n",
+  "supplied_procedures": [
+    [
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -30.0
+      },
+      {
+        "action": "accept_result"
+      }
+    ],
+    [
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -30.0
+      },
+      {
+        "action": "accept_result"
+      }
+    ],
+    [
+      {
+        "action": "recenter_on_balance"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -30.0
+      },
+      {
+        "action": "accept_result"
+      }
+    ],
+    [
+      {
+        "action": "recenter_on_balance"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -30.0
+      },
+      {
+        "action": "accept_result"
+      }
+    ]
+  ],
+  "error": "NativeWorkerError('Native session exited before readiness')",
+  "shutdown": {
+    "pid": 921262,
+    "stopped": true,
+    "returncode": -11
+  }
+}

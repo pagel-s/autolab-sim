@@ -332,3 +332,5 @@ stretch artifact selected by `check_lab_readiness.py --stretch-audit`; the defau
 is the retained attempt-006 audit. The observer displays workflow
 completion separately from scientific validity; limited navigation-contact
 evidence must not be read as comprehensive laboratory safety certification.
+
+Physical loading recovery, actual regrasp qualification and the guarded local Cosmos launcher are documented in [native placement recovery](native-placement-recovery.md). Full mobile/visual gates remain separate from fixture success.

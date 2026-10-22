@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "started_utc": "2026-10-22T03:06:21.794383+00:00",
+  "coordinator_pid": 764706,
+  "model": "qwen3-14b-nf4",
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "local_models_only": true,
+  "initial_proposal_model_authored": true,
+  "development_stage": "workflow",
+  "final_stage": "workflow",
+  "source_sha256": {
+    "run_native_plan_campaign.py": "bdb846fd4af5f0d85c119c64a8f4d6d235ac7908d89473dbbabb76338840890b",
+    "native_plan_session.py": "1ff235cbfa68d205604c19eedfe8cc8173870cdf413db3c0baef69d29fb7a5bb",
+    "plan_native_experiment.py": "ec9d8ef6beb62239ddef76732db0643981244d1f5960852b0a7890da27e634c8",
+    "run_native_session_agents.py": "8e14120982ff0b8dccd10e66a99c22f422ba498801e9dc56af1c06c769aff03a",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a"
+  },
+  "phases": [
+    {
+      "name": "initial-planning",
+      "started_utc": "2026-10-22T03:13:51.376936+00:00",
+      "owned_model_pid": 790310,
+      "model_command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.venv-cosmos3/bin/python",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_local_quantized_agent.py",
+        "--model-path",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/models/models--Qwen--Qwen3-14B/snapshots/40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "--model-id",
+        "qwen3-14b-nf4",
+        "--revision",
+        "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "--port",
+        "8790",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-plan-campaign-002/initial-planning-model",
+        "--max-output-tokens",
+        "2048",
+        "--thinking",
+        "--thought-token-cap",
+        "512"
+      ],
+      "status": "completed",
+      "finished_utc": "2026-10-22T03:14:09.710738+00:00"
+    },
+    {
+      "name": "final-execution",
+      "started_utc": "2026-10-22T03:14:09.719877+00:00",
+      "audit_summary": {
+        "status": "invalid_science",
+        "scientific_valid_episodes": 1,
+        "scientific_invalid_episodes": 3,
+        "scientific_unscored_episodes": 0
+      },
+      "status": "completed",
+      "finished_utc": "2026-10-22T03:31:05.699616+00:00"
+    }
+  ],
+  "owned_model_shutdowns": [
+    {
+      "pid": 790310,
+      "stopped": true,
+      "returncode": 0
+    }
+  ],
+  "thinking": true,
+  "scope": "Local-model initial planning, optional native rehearsal and separate evaluation.\n\nThe model chooses the initial plan and whether to spend its one rehearsal. Only\npublic development observations reach revision. Every final command is executed\nunchanged; refused measurements/acceptance remain ordinary episode outcomes.\nModel and simulator use the GPU sequentially. No external endpoint or fallback.\n",
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 764706,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "rehearsal_requested": false,
+  "procedure_changed": false,
+  "final_summary": {
+    "status": "invalid_science",
+    "scientific_valid_episodes": 1,
+    "scientific_invalid_episodes": 3,
+    "scientific_unscored_episodes": 0
+  },
+  "finished_utc": "2026-10-22T03:31:05.699722+00:00"
+}

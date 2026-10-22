@@ -31,7 +31,7 @@ def compile_plan(plan):
     if not isinstance(commands,list) or not 1<=len(commands)<=20:
         raise ValueError('Scientific plans need 1..20 commands')
     kinds={'weigh':'weigh','inspect_support':'inspect','withdraw_support':'withdraw',
-           'elastic_test':'assay','compression_test':'assay','accept_result':'accept'}
+           'elastic_test':'assay','compression_test':'assay','recenter_on_balance':'recenter','accept_result':'accept'}
     result=[];weighs=0;interventions=0
     for command in commands:
         if not isinstance(command,dict) or command.get('action') not in kinds:
@@ -48,7 +48,7 @@ def compile_plan(plan):
         if action=='compression_test':compiled['recorded_compression']=True
         if action=='weigh':
             weighs+=1;compiled['label']='initial' if weighs==1 else 'fresh' if interventions else 'repeat'
-        if action=='withdraw_support':interventions+=1
+        if action in ('withdraw_support','recenter_on_balance'):interventions+=1
         result.append(compiled)
     if commands[-1]['action']!='accept_result' or sum(c['action']=='accept_result' for c in commands)!=1:
         raise ValueError('One terminal accept_result command required')
@@ -64,6 +64,8 @@ def public_rehearsal_evidence(report):
         for e in world.get('events',[]):
             if e.get('action')=='withdraw':last_mass=None
             if session and e.get('action')=='withdraw':assay_current=False;support_revision+=1
+            if session and e.get('outcome')=='loading_recovery_started':
+                last_mass=None;assay_current=False;support_revision+=1
             if session and e.get('action')=='weigh':last_mass=None
             if session and e.get('action')=='assay':assay_current=False
             if e.get('outcome')=='mass':

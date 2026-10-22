@@ -61,7 +61,7 @@ try:
         if image.width*image.height>2000000:raise ValueError('Image too large')
         images.append(hashlib.sha256(raw).hexdigest());media.append(dict(type='image',image=image))
        else:raise ValueError('Unknown content type')
-    inputs=processor.apply_chat_template(messages_for_cosmos(content,media,a.thinking=='on'),tokenize=True,enable_thinking=a.thinking=='on',add_generation_prompt=True,return_dict=True,return_tensors='pt').to(model.device,torch.bfloat16)
+    inputs=processor.apply_chat_template(messages_for_cosmos(content,media,a.thinking=='on',choice_request=choices is not None),tokenize=True,enable_thinking=a.thinking=='on',add_generation_prompt=True,return_dict=True,return_tensors='pt').to(model.device,torch.bfloat16)
     promptlen=inputs['input_ids'].shape[-1]
     if promptlen>10000:raise ValueError('Prompt exceeds declared context budget')
     options=[tokenizer.encode(json.dumps(dict(choice=i)),add_special_tokens=False) for i in choices] if choices is not None else None
