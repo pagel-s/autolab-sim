@@ -1,5 +1,10 @@
 # Biology transport and agent evaluation
 
+The newer [endpoint repeat-model assessment](biology-repeat-model-validation.md)
+verifies conditional sampling from fresh simulated preparations. Its empirical
+source comparison lacks enough compatible recipes and controls; it does not
+qualify biological fidelity or upgrade the AB-domain repeat provider.
+
 The newer control-bearing, three-plate campaign and its scoring are documented in [campaign evidence](campaign-evidence.md). This guide retains the earlier single-plate evaluation for reproducibility.
 The biology cell uses the same public action API as the materials cell. A prepared plate is identified, transported to an incubator, loaded into a fluorescence reader, and archived. The robot grasps the carrier through bilateral finger contacts. Driven trays transport the released plate through friction/contact; no sample attachment or teleportation is used after reset.
 

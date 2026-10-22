@@ -1,0 +1,60 @@
+"""Versioned public decision views with exact links to released observations.
+
+These are presentation tools, not a planner or an instrument simulator. The latest
+entry of every public event type is exposed uniformly. No validity, recommended
+operation, predicted execution, or hidden evaluator state is generated.
+"""
+from copy import deepcopy
+import json
+
+from .native_control_audit import contains_private_fields
+
+PRESENTATIONS=('structured-json-1','evidence-ledger-2')
+
+
+def private_fields(value):
+    if contains_private_fields(value):return True
+    if isinstance(value,dict):return any(str(k).startswith('private_') or k in {'true_mass','evaluator_outcomes'} or private_fields(v) for k,v in value.items())
+    if isinstance(value,list):return any(private_fields(v) for v in value)
+    return False
+
+
+def public_workspace(observation):
+    if private_fields(observation):raise ValueError('Private fields cannot enter the public workspace')
+    if set(observation)!={'id','revision','status','observations','commands'}:raise ValueError('Exact released observation required')
+    latest={}
+    for i,event in enumerate(observation['observations']):
+        if not isinstance(event,dict) or not isinstance(event.get('type'),str):raise ValueError('Typed public events required')
+        latest[event['type']]=dict(source_observation_index=i,event=deepcopy(event))
+    return dict(world=observation['id'],revision=observation['revision'],status=observation['status'],
+        command_ledger=[dict(attempt=i+1,command=deepcopy(c)) for i,c in enumerate(observation['commands'])],
+        latest_by_event_type=latest,
+        interpretation='Latest means last in the released observation list, separately for every event type. Entries are not synchronized sensor samples. A completed command or current reading does not imply a scientifically valid result. A refused command did not complete its requested operation.',
+        released_observation=deepcopy(observation))
+
+
+def actor_messages(observation,task,menu):
+    workspace=public_workspace(observation)
+    if private_fields(task):raise ValueError('Private task fields')
+    episode=workspace['latest_by_event_type'].get('episode',{}).get('event')
+    if episode is None:raise ValueError('Released episode budget required')
+    return [dict(role='system',content='Operate your own scientific laboratory through released observations and device capabilities. Assess the latest device replies before selecting the next operation. Distinguish completed operations, refusals and untested assumptions. Choose your own diagnostics. No operation is selected or repaired for you.'),
+        dict(role='user',content=json.dumps(dict(public_device_contract=task))),
+        dict(role='user',content='Current released workspace:\n'+json.dumps(workspace)),
+        dict(role='user',content=json.dumps(dict(command_budget_remaining=episode['command_budget']-len(observation['commands']),
+            budget_contract='Each attempted operation, including a refusal, consumes one unit. All operations remain selectable. Budget exhaustion ends unscored.',
+            choices={i:c for i,c in enumerate(menu)})))]
+
+
+def author_messages(task,commands,history,menu,*,previous=None,world_count=0,view=None,max_commands=20,max_decisions=32):
+    packet=dict(task=deepcopy(task),draft_commands=deepcopy(commands),previous_plan=deepcopy(previous),
+        most_recent_requested_public_rehearsal_world=deepcopy(view))
+    if private_fields(packet):raise ValueError('Private fields cannot enter draft workspace')
+    ledger='\n'.join(f'{i+1}. {json.dumps(c)}' for i,c in enumerate(commands)) or '(empty)'
+    return [dict(role='system',content='Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied.'),
+        dict(role='user',content=json.dumps(dict(public_device_contract=task))),
+        dict(role='user',content=f'Existing ordered draft ({len(commands)} commands):\n{ledger}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n'+json.dumps(dict(previous_plan=previous,most_recent_requested_public_rehearsal_world=view))),
+        dict(role='user',content=json.dumps(dict(native_commands_remaining=max_commands-len(commands),authoring_decisions_remaining=max_decisions-len(history),
+            rehearsal_worlds_available=world_count,
+            inspection_contract='A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.',
+            choices={i:c for i,c in enumerate(menu)})))]

@@ -35,6 +35,17 @@ alone do not establish tolerance satisfaction, a solver defect or numerical
 qualification. The independent sensitivity matrix remains failed. The diagnostic
 owner exited; no laboratory instrument consumes this experimental process.
 
+The controlled follow-up `reports/mpm-solver-diagnostics-gimp-001` changed only
+particle integration from PIC to GIMP, retaining the S2 collider basis and all
+other material/solver/cycle settings. All 960 solves reached the 1000-iteration
+limit; largest L2/Linf were about 0.001678/0.009937. Elastic residual height strain
+was −0.09028, compared with −0.02389 for PIC. This did not resolve the numerical
+concern. Both processes exited, and no new numerical matrix is inferred.
+`reports/mpm-solver-integration-comparison-001/analyze.py` independently recomputes
+cycle work/height and binds equal timestep, inputs, particle masses, production
+and SDK source hashes, and the sole changed configuration field. It is a retained
+read-only comparison, not a qualified process or laboratory integration.
+
 ```bash
 vendor/IsaacLab-Arena/.venv/bin/python scripts/probe_mpm_solver_diagnostics.py \
   --integration-scheme pic --collider-basis S2 \

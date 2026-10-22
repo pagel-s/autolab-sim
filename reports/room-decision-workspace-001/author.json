@@ -1,0 +1,1271 @@
+{
+  "status": "authored",
+  "interface": "room-procedure-tools-1",
+  "task": {
+    "goal": "Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.",
+    "grounding": {
+      "reference": "https://www.nature.com/articles/s41467-024-47089-8",
+      "scope": "Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment."
+    },
+    "apparatus": "A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.",
+    "ports": [
+      "preparation",
+      "measurement",
+      "compression",
+      "archive"
+    ],
+    "routes": [
+      {
+        "source": "preparation",
+        "destination": "measurement"
+      },
+      {
+        "source": "measurement",
+        "destination": "compression"
+      },
+      {
+        "source": "compression",
+        "destination": "archive"
+      },
+      {
+        "source": "compression",
+        "destination": "measurement"
+      },
+      {
+        "source": "measurement",
+        "destination": "archive"
+      }
+    ],
+    "compression_port": "compression",
+    "archive_port": "archive",
+    "target_strain": 0.08,
+    "supported_strain": [
+      0.05,
+      0.1
+    ],
+    "interpretation": "A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.",
+    "commands": {
+      "weigh": "Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.",
+      "inspect_support": "Read the separate fixture support force sensor; measured loads are in newtons.",
+      "withdraw_support": "Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.",
+      "move_sample": "Physically transfer the specimen to a named connected destination using the declared routes.",
+      "spatial_compression": "Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.",
+      "accept_result": "Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain."
+    },
+    "syntax": {
+      "simple_action": "{\"action\":\"<weigh|inspect_support|withdraw_support|accept_result>\"}",
+      "move_sample": "{\"action\":\"move_sample\",\"destination\":\"<connected port>\"}",
+      "spatial_compression": "{\"action\":\"spatial_compression\",\"strain\":0.08}"
+    },
+    "uncertainty": "True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.",
+    "scope": "Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic."
+  },
+  "previous_plan": null,
+  "decisions": [
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+        },
+        {
+          "role": "user",
+          "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+        },
+        {
+          "role": "user",
+          "content": "Existing ordered draft (0 commands):\n(empty)\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+        },
+        {
+          "role": "user",
+          "content": "{\"native_commands_remaining\": 20, \"authoring_decisions_remaining\": 32, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}}}"
+        }
+      ],
+      "choices": [
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "accept_result"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "weigh"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "inspect_support"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "withdraw_support"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "preparation"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "measurement"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "compression"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "archive"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.05
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.08
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.25
+          }
+        }
+      ],
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (0 commands):\n(empty)\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 20, \"authoring_decisions_remaining\": 32, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}}}"
+            },
+            {
+              "role": "user",
+              "content": "In at most two sentences, explain the evidence and the next planning or inspection choice. No commands have been executed by this authorship call."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 192
+          },
+          "status": "completed",
+          "inference": {
+            "text": "The procedure requires a reliable measurement of elastic strain energy, necessitating accurate mass and force readings before compression. The next logical step is to weigh the specimen to establish its initial mass for subsequent calculations. \n\nThe next planning choice is to execute the \"weigh\" command to obtain the specimen's mass before proceeding with any compression or support inspection.",
+            "seconds": 2.0613733520003734,
+            "input_tokens": 1195,
+            "output_tokens": 68,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1195,
+              "completion_tokens": 68,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 2.061426187006873
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (0 commands):\n(empty)\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 20, \"authoring_decisions_remaining\": 32, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}}}"
+            },
+            {
+              "role": "assistant",
+              "content": "The procedure requires a reliable measurement of elastic strain energy, necessitating accurate mass and force readings before compression. The next logical step is to weigh the specimen to establish its initial mass for subsequent calculations. \n\nThe next planning choice is to execute the \"weigh\" command to obtain the specimen's mass before proceeding with any compression or support inspection."
+            },
+            {
+              "role": "user",
+              "content": "Select one numbered choice. Return only {\"choice\": <integer>}. Your choice will be used unchanged; no automatic correction is added."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 64,
+            "allowed_outputs": [
+              "{\"choice\": 0}",
+              "{\"choice\": 1}",
+              "{\"choice\": 2}",
+              "{\"choice\": 3}",
+              "{\"choice\": 4}",
+              "{\"choice\": 5}",
+              "{\"choice\": 6}",
+              "{\"choice\": 7}",
+              "{\"choice\": 8}",
+              "{\"choice\": 9}",
+              "{\"choice\": 10}"
+            ]
+          },
+          "status": "completed",
+          "inference": {
+            "text": "{\"choice\": 1}",
+            "seconds": 0.6266332500090357,
+            "input_tokens": 1266,
+            "output_tokens": 7,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1266,
+              "completion_tokens": 7,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 0.6267218419961864
+        }
+      ],
+      "status": "selected",
+      "explanation": "The procedure requires a reliable measurement of elastic strain energy, necessitating accurate mass and force readings before compression. The next logical step is to weigh the specimen to establish its initial mass for subsequent calculations. \n\nThe next planning choice is to execute the \"weigh\" command to obtain the specimen's mass before proceeding with any compression or support inspection.",
+      "selected": {
+        "tool": "append_command",
+        "command": {
+          "action": "weigh"
+        }
+      }
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+        },
+        {
+          "role": "user",
+          "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+        },
+        {
+          "role": "user",
+          "content": "Existing ordered draft (1 commands):\n1. {\"action\": \"weigh\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+        },
+        {
+          "role": "user",
+          "content": "{\"native_commands_remaining\": 19, \"authoring_decisions_remaining\": 31, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}}}"
+        }
+      ],
+      "choices": [
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "weigh"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "inspect_support"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "withdraw_support"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "preparation"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "measurement"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "compression"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "archive"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.05
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.08
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.25
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "accept_result"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (1 commands):\n1. {\"action\": \"weigh\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 19, \"authoring_decisions_remaining\": 31, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}}}"
+            },
+            {
+              "role": "user",
+              "content": "In at most two sentences, explain the evidence and the next planning or inspection choice. No commands have been executed by this authorship call."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 192
+          },
+          "status": "completed",
+          "inference": {
+            "text": "The initial weighing establishes the specimen's mass, which is necessary for calculating strain energy. The next logical step is to inspect the support force to ensure it is properly calibrated and ready for compression. \n\nThe next choice is to append the command: {\"action\": \"inspect_support\"}.",
+            "seconds": 1.6565226940001594,
+            "input_tokens": 1200,
+            "output_tokens": 57,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1200,
+              "completion_tokens": 57,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 1.6565682029904565
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (1 commands):\n1. {\"action\": \"weigh\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 19, \"authoring_decisions_remaining\": 31, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}}}"
+            },
+            {
+              "role": "assistant",
+              "content": "The initial weighing establishes the specimen's mass, which is necessary for calculating strain energy. The next logical step is to inspect the support force to ensure it is properly calibrated and ready for compression. \n\nThe next choice is to append the command: {\"action\": \"inspect_support\"}."
+            },
+            {
+              "role": "user",
+              "content": "Select one numbered choice. Return only {\"choice\": <integer>}. Your choice will be used unchanged; no automatic correction is added."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 64,
+            "allowed_outputs": [
+              "{\"choice\": 0}",
+              "{\"choice\": 1}",
+              "{\"choice\": 2}",
+              "{\"choice\": 3}",
+              "{\"choice\": 4}",
+              "{\"choice\": 5}",
+              "{\"choice\": 6}",
+              "{\"choice\": 7}",
+              "{\"choice\": 8}",
+              "{\"choice\": 9}",
+              "{\"choice\": 10}"
+            ]
+          },
+          "status": "completed",
+          "inference": {
+            "text": "{\"choice\": 1}",
+            "seconds": 0.6059644040069543,
+            "input_tokens": 1260,
+            "output_tokens": 7,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1260,
+              "completion_tokens": 7,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 0.6060421430011047
+        }
+      ],
+      "status": "selected",
+      "explanation": "The initial weighing establishes the specimen's mass, which is necessary for calculating strain energy. The next logical step is to inspect the support force to ensure it is properly calibrated and ready for compression. \n\nThe next choice is to append the command: {\"action\": \"inspect_support\"}.",
+      "selected": {
+        "tool": "append_command",
+        "command": {
+          "action": "inspect_support"
+        }
+      }
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+        },
+        {
+          "role": "user",
+          "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+        },
+        {
+          "role": "user",
+          "content": "Existing ordered draft (2 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+        },
+        {
+          "role": "user",
+          "content": "{\"native_commands_remaining\": 18, \"authoring_decisions_remaining\": 30, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}}}"
+        }
+      ],
+      "choices": [
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "inspect_support"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "withdraw_support"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "preparation"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "measurement"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "compression"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "archive"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.05
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.08
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.25
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "accept_result"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "weigh"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (2 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 18, \"authoring_decisions_remaining\": 30, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}}}"
+            },
+            {
+              "role": "user",
+              "content": "In at most two sentences, explain the evidence and the next planning or inspection choice. No commands have been executed by this authorship call."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 192
+          },
+          "status": "completed",
+          "inference": {
+            "text": "The initial weighing and support inspection establish baseline mass and fixture load, but no compression or strain data has been collected yet. The next logical step is to perform a compression at the target strain of 8% to measure the elastic response. \n\nThe next planning choice is to execute the `spatial_compression` command with a strain of 0.08.",
+            "seconds": 2.029666652000742,
+            "input_tokens": 1209,
+            "output_tokens": 74,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1209,
+              "completion_tokens": 74,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 2.029711009003222
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (2 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 18, \"authoring_decisions_remaining\": 30, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}}}"
+            },
+            {
+              "role": "assistant",
+              "content": "The initial weighing and support inspection establish baseline mass and fixture load, but no compression or strain data has been collected yet. The next logical step is to perform a compression at the target strain of 8% to measure the elastic response. \n\nThe next planning choice is to execute the `spatial_compression` command with a strain of 0.08."
+            },
+            {
+              "role": "user",
+              "content": "Select one numbered choice. Return only {\"choice\": <integer>}. Your choice will be used unchanged; no automatic correction is added."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 64,
+            "allowed_outputs": [
+              "{\"choice\": 0}",
+              "{\"choice\": 1}",
+              "{\"choice\": 2}",
+              "{\"choice\": 3}",
+              "{\"choice\": 4}",
+              "{\"choice\": 5}",
+              "{\"choice\": 6}",
+              "{\"choice\": 7}",
+              "{\"choice\": 8}",
+              "{\"choice\": 9}",
+              "{\"choice\": 10}"
+            ]
+          },
+          "status": "completed",
+          "inference": {
+            "text": "{\"choice\": 7}",
+            "seconds": 0.6399162500019884,
+            "input_tokens": 1286,
+            "output_tokens": 7,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1286,
+              "completion_tokens": 7,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 0.639982410997618
+        }
+      ],
+      "status": "selected",
+      "explanation": "The initial weighing and support inspection establish baseline mass and fixture load, but no compression or strain data has been collected yet. The next logical step is to perform a compression at the target strain of 8% to measure the elastic response. \n\nThe next planning choice is to execute the `spatial_compression` command with a strain of 0.08.",
+      "selected": {
+        "tool": "append_command",
+        "command": {
+          "action": "spatial_compression",
+          "strain": 0.08
+        }
+      }
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+        },
+        {
+          "role": "user",
+          "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+        },
+        {
+          "role": "user",
+          "content": "Existing ordered draft (3 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n3. {\"action\": \"spatial_compression\", \"strain\": 0.08}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+        },
+        {
+          "role": "user",
+          "content": "{\"native_commands_remaining\": 17, \"authoring_decisions_remaining\": 29, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}}}"
+        }
+      ],
+      "choices": [
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "withdraw_support"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "preparation"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "measurement"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "compression"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "archive"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.05
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.08
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.25
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "accept_result"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "weigh"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "inspect_support"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (3 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n3. {\"action\": \"spatial_compression\", \"strain\": 0.08}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 17, \"authoring_decisions_remaining\": 29, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}}}"
+            },
+            {
+              "role": "user",
+              "content": "In at most two sentences, explain the evidence and the next planning or inspection choice. No commands have been executed by this authorship call."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 192
+          },
+          "status": "completed",
+          "inference": {
+            "text": "The initial steps have measured the specimen's mass and support force before compression, and the compression at 8% strain has been initiated. The next logical step is to withdraw the support to ensure no residual force affects subsequent measurements.",
+            "seconds": 1.4295422790019074,
+            "input_tokens": 1229,
+            "output_tokens": 46,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1229,
+              "completion_tokens": 46,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 1.4295875029929448
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (3 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n3. {\"action\": \"spatial_compression\", \"strain\": 0.08}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 17, \"authoring_decisions_remaining\": 29, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}}}"
+            },
+            {
+              "role": "assistant",
+              "content": "The initial steps have measured the specimen's mass and support force before compression, and the compression at 8% strain has been initiated. The next logical step is to withdraw the support to ensure no residual force affects subsequent measurements."
+            },
+            {
+              "role": "user",
+              "content": "Select one numbered choice. Return only {\"choice\": <integer>}. Your choice will be used unchanged; no automatic correction is added."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 64,
+            "allowed_outputs": [
+              "{\"choice\": 0}",
+              "{\"choice\": 1}",
+              "{\"choice\": 2}",
+              "{\"choice\": 3}",
+              "{\"choice\": 4}",
+              "{\"choice\": 5}",
+              "{\"choice\": 6}",
+              "{\"choice\": 7}",
+              "{\"choice\": 8}",
+              "{\"choice\": 9}",
+              "{\"choice\": 10}"
+            ]
+          },
+          "status": "completed",
+          "inference": {
+            "text": "{\"choice\": 0}",
+            "seconds": 0.6064188289892627,
+            "input_tokens": 1278,
+            "output_tokens": 7,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1278,
+              "completion_tokens": 7,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 0.6064896630123258
+        }
+      ],
+      "status": "selected",
+      "explanation": "The initial steps have measured the specimen's mass and support force before compression, and the compression at 8% strain has been initiated. The next logical step is to withdraw the support to ensure no residual force affects subsequent measurements.",
+      "selected": {
+        "tool": "append_command",
+        "command": {
+          "action": "withdraw_support"
+        }
+      }
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+        },
+        {
+          "role": "user",
+          "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+        },
+        {
+          "role": "user",
+          "content": "Existing ordered draft (4 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n3. {\"action\": \"spatial_compression\", \"strain\": 0.08}\n4. {\"action\": \"withdraw_support\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+        },
+        {
+          "role": "user",
+          "content": "{\"native_commands_remaining\": 16, \"authoring_decisions_remaining\": 28, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}}}"
+        }
+      ],
+      "choices": [
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "preparation"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "measurement"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "compression"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "move_sample",
+            "destination": "archive"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.05
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.08
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "spatial_compression",
+            "strain": 0.25
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "accept_result"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "weigh"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "inspect_support"
+          }
+        },
+        {
+          "tool": "append_command",
+          "command": {
+            "action": "withdraw_support"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (4 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n3. {\"action\": \"spatial_compression\", \"strain\": 0.08}\n4. {\"action\": \"withdraw_support\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 16, \"authoring_decisions_remaining\": 28, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}}}"
+            },
+            {
+              "role": "user",
+              "content": "In at most two sentences, explain the evidence and the next planning or inspection choice. No commands have been executed by this authorship call."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 192
+          },
+          "status": "completed",
+          "inference": {
+            "text": "The evidence includes the initial mass and support force readings, but no compression result has been confirmed yet. The next logical step is to accept the result, ensuring the procedure concludes with a formalized archival action.",
+            "seconds": 1.3487648949958384,
+            "input_tokens": 1238,
+            "output_tokens": 42,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1238,
+              "completion_tokens": 42,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 1.348812957003247
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "content": "Author a complete executable scientific procedure. Each choice appends ONE NEXT step to the existing ordered draft; it does not restart the procedure. The draft has not executed. Do not wait for an execution observation while drafting. Choose your own scientific checks; no recovery sequence is required or supplied."
+            },
+            {
+              "role": "user",
+              "content": "{\"public_device_contract\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}}"
+            },
+            {
+              "role": "user",
+              "content": "Existing ordered draft (4 commands):\n1. {\"action\": \"weigh\"}\n2. {\"action\": \"inspect_support\"}\n3. {\"action\": \"spatial_compression\", \"strain\": 0.08}\n4. {\"action\": \"withdraw_support\"}\n\nAppend its next step. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n{\"previous_plan\": null, \"most_recent_requested_public_rehearsal_world\": null}"
+            },
+            {
+              "role": "user",
+              "content": "{\"native_commands_remaining\": 16, \"authoring_decisions_remaining\": 28, \"rehearsal_worlds_available\": 0, \"inspection_contract\": \"A selected inspect_rehearsal_world reads that development room only. Only its public record is included next. Final cases and evaluator outcomes are unavailable.\", \"choices\": {\"0\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"preparation\"}}, \"1\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"measurement\"}}, \"2\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"compression\"}}, \"3\": {\"tool\": \"append_command\", \"command\": {\"action\": \"move_sample\", \"destination\": \"archive\"}}, \"4\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.05}}, \"5\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.08}}, \"6\": {\"tool\": \"append_command\", \"command\": {\"action\": \"spatial_compression\", \"strain\": 0.25}}, \"7\": {\"tool\": \"append_command\", \"command\": {\"action\": \"accept_result\"}}, \"8\": {\"tool\": \"append_command\", \"command\": {\"action\": \"weigh\"}}, \"9\": {\"tool\": \"append_command\", \"command\": {\"action\": \"inspect_support\"}}, \"10\": {\"tool\": \"append_command\", \"command\": {\"action\": \"withdraw_support\"}}}}"
+            },
+            {
+              "role": "assistant",
+              "content": "The evidence includes the initial mass and support force readings, but no compression result has been confirmed yet. The next logical step is to accept the result, ensuring the procedure concludes with a formalized archival action."
+            },
+            {
+              "role": "user",
+              "content": "Select one numbered choice. Return only {\"choice\": <integer>}. Your choice will be used unchanged; no automatic correction is added."
+            }
+          ],
+          "request_settings": {
+            "max_tokens": 64,
+            "allowed_outputs": [
+              "{\"choice\": 0}",
+              "{\"choice\": 1}",
+              "{\"choice\": 2}",
+              "{\"choice\": 3}",
+              "{\"choice\": 4}",
+              "{\"choice\": 5}",
+              "{\"choice\": 6}",
+              "{\"choice\": 7}",
+              "{\"choice\": 8}",
+              "{\"choice\": 9}",
+              "{\"choice\": 10}"
+            ]
+          },
+          "status": "completed",
+          "inference": {
+            "text": "{\"choice\": 7}",
+            "seconds": 0.6388544840010582,
+            "input_tokens": 1283,
+            "output_tokens": 7,
+            "model": "qwen3-14b-nf4",
+            "provider_usage": {
+              "prompt_tokens": 1283,
+              "completion_tokens": 7,
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "transport": "openai_compatible_http",
+            "usage_reported": true,
+            "requested_temperature": 0
+          },
+          "wall_seconds": 0.638927526990301
+        }
+      ],
+      "status": "selected",
+      "explanation": "The evidence includes the initial mass and support force readings, but no compression result has been confirmed yet. The next logical step is to accept the result, ensuring the procedure concludes with a formalized archival action.",
+      "selected": {
+        "tool": "append_command",
+        "command": {
+          "action": "accept_result"
+        }
+      }
+    }
+  ],
+  "presentation": "evidence-ledger-2",
+  "plan": {
+    "schema_version": "native-scientific-plan-1",
+    "commands": [
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "spatial_compression",
+        "strain": 0.08
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "accept_result"
+      }
+    ]
+  },
+  "rehearsal_choice": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose whether to spend the available independent physical rehearsal before final execution. The choice is yours; no rehearsal or recovery is forced."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}, \"plan\": {\"schema_version\": \"native-scientific-plan-1\", \"commands\": [{\"action\": \"weigh\"}, {\"action\": \"inspect_support\"}, {\"action\": \"spatial_compression\", \"strain\": 0.08}, {\"action\": \"withdraw_support\"}, {\"action\": \"accept_result\"}]}, \"rehearsal_credits\": 1, \"choices\": {\"0\": {\"tool\": \"execute_final\"}, \"1\": {\"tool\": \"rehearse_plan\"}}, \"consequence\": \"Rehearse runs this exact plan in separate development rooms, then lets you inspect their public observations and author a final plan. Execute skips that stage. Neither option reveals evaluation cases or scores.\"}"
+      }
+    ],
+    "choices": [
+      {
+        "tool": "execute_final"
+      },
+      {
+        "tool": "rehearse_plan"
+      }
+    ],
+    "calls": [
+      {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Choose whether to spend the available independent physical rehearsal before final execution. The choice is yours; no rehearsal or recovery is forced."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}, \"plan\": {\"schema_version\": \"native-scientific-plan-1\", \"commands\": [{\"action\": \"weigh\"}, {\"action\": \"inspect_support\"}, {\"action\": \"spatial_compression\", \"strain\": 0.08}, {\"action\": \"withdraw_support\"}, {\"action\": \"accept_result\"}]}, \"rehearsal_credits\": 1, \"choices\": {\"0\": {\"tool\": \"execute_final\"}, \"1\": {\"tool\": \"rehearse_plan\"}}, \"consequence\": \"Rehearse runs this exact plan in separate development rooms, then lets you inspect their public observations and author a final plan. Execute skips that stage. Neither option reveals evaluation cases or scores.\"}"
+          },
+          {
+            "role": "user",
+            "content": "In at most two sentences, explain the evidence and the next planning or inspection choice. No commands have been executed by this authorship call."
+          }
+        ],
+        "request_settings": {
+          "max_tokens": 192
+        },
+        "status": "completed",
+        "inference": {
+          "text": "No commands have been executed yet, so no evidence is available. The next step is to choose whether to rehearse the plan in development rooms or proceed directly to execution.",
+          "seconds": 1.0707851120096166,
+          "input_tokens": 885,
+          "output_tokens": 35,
+          "model": "qwen3-14b-nf4",
+          "provider_usage": {
+            "prompt_tokens": 885,
+            "completion_tokens": 35,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "transport": "openai_compatible_http",
+          "usage_reported": true,
+          "requested_temperature": 0
+        },
+        "wall_seconds": 1.0708317889948376
+      },
+      {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Choose whether to spend the available independent physical rehearsal before final execution. The choice is yours; no rehearsal or recovery is forced."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": {\"goal\": \"Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.\", \"grounding\": {\"reference\": \"https://www.nature.com/articles/s41467-024-47089-8\", \"scope\": \"Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment.\"}, \"apparatus\": \"A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.\", \"ports\": [\"preparation\", \"measurement\", \"compression\", \"archive\"], \"routes\": [{\"source\": \"preparation\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"compression\"}, {\"source\": \"compression\", \"destination\": \"archive\"}, {\"source\": \"compression\", \"destination\": \"measurement\"}, {\"source\": \"measurement\", \"destination\": \"archive\"}], \"compression_port\": \"compression\", \"archive_port\": \"archive\", \"target_strain\": 0.08, \"supported_strain\": [0.05, 0.1], \"interpretation\": \"A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.\", \"commands\": {\"weigh\": \"Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.\", \"inspect_support\": \"Read the separate fixture support force sensor; measured loads are in newtons.\", \"withdraw_support\": \"Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.\", \"move_sample\": \"Physically transfer the specimen to a named connected destination using the declared routes.\", \"spatial_compression\": \"Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.\", \"accept_result\": \"Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain.\"}, \"syntax\": {\"simple_action\": \"{\\\"action\\\":\\\"<weigh|inspect_support|withdraw_support|accept_result>\\\"}\", \"move_sample\": \"{\\\"action\\\":\\\"move_sample\\\",\\\"destination\\\":\\\"<connected port>\\\"}\", \"spatial_compression\": \"{\\\"action\\\":\\\"spatial_compression\\\",\\\"strain\\\":0.08}\"}, \"uncertainty\": \"True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.\", \"scope\": \"Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.\"}, \"plan\": {\"schema_version\": \"native-scientific-plan-1\", \"commands\": [{\"action\": \"weigh\"}, {\"action\": \"inspect_support\"}, {\"action\": \"spatial_compression\", \"strain\": 0.08}, {\"action\": \"withdraw_support\"}, {\"action\": \"accept_result\"}]}, \"rehearsal_credits\": 1, \"choices\": {\"0\": {\"tool\": \"execute_final\"}, \"1\": {\"tool\": \"rehearse_plan\"}}, \"consequence\": \"Rehearse runs this exact plan in separate development rooms, then lets you inspect their public observations and author a final plan. Execute skips that stage. Neither option reveals evaluation cases or scores.\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "No commands have been executed yet, so no evidence is available. The next step is to choose whether to rehearse the plan in development rooms or proceed directly to execution."
+          },
+          {
+            "role": "user",
+            "content": "Select one numbered choice. Return only {\"choice\": <integer>}. Your choice will be used unchanged; no automatic correction is added."
+          }
+        ],
+        "request_settings": {
+          "max_tokens": 64,
+          "allowed_outputs": [
+            "{\"choice\": 0}",
+            "{\"choice\": 1}"
+          ]
+        },
+        "status": "completed",
+        "inference": {
+          "text": "{\"choice\": 1}",
+          "seconds": 0.5322901870094938,
+          "input_tokens": 923,
+          "output_tokens": 7,
+          "model": "qwen3-14b-nf4",
+          "provider_usage": {
+            "prompt_tokens": 923,
+            "completion_tokens": 7,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "transport": "openai_compatible_http",
+          "usage_reported": true,
+          "requested_temperature": 0
+        },
+        "wall_seconds": 0.5323530869936803
+      }
+    ],
+    "status": "selected",
+    "explanation": "No commands have been executed yet, so no evidence is available. The next step is to choose whether to rehearse the plan in development rooms or proceed directly to execution.",
+    "selected": {
+      "tool": "rehearse_plan"
+    }
+  },
+  "rehearsal_requested": true
+}

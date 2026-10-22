@@ -31,7 +31,7 @@ class RoomAgentTests(unittest.TestCase):
             def do_POST(self):
                 raw=self.rfile.read(int(self.headers['Content-Length']));body=json.loads(raw);outer.requests.append((raw,body))
                 if body.get('response_format'):
-                    choices=json.loads(body['messages'][1]['content'])['choices']
+                    choices=next(json.loads(m['content'])['choices'] for m in reversed(body['messages']) if m['role']=='user' and m['content'].startswith('{') and '"choices"' in m['content'])
                     choice=next(int(i) for i,c in choices.items() if c['action']==outer.action)
                     response=json.dumps(dict(choice=choice))
                 else:response='Explicit unit-test stub explanation; no model inference.'
@@ -67,6 +67,22 @@ class RoomAgentTests(unittest.TestCase):
 
     def test_changed_delivered_command_is_rejected_by_model_audit(self):
         report,actions=self.selected();actions[0]['command']=dict(action='withdraw_support')
+        checks,_=assess_decisions(report,actions,room_task(self.network),'unit-stub-only')
+        self.assertFalse(all(c['passed'] for c in checks))
+
+    def test_ledger_interface_is_audited_and_still_delivers_unsafe_choice(self):
+        self.agent.presentation='evidence-ledger-2';self.action='accept_result';report,actions=self.selected()
+        self.assertEqual(actions[0]['command'],dict(action='accept_result'))
+        checks,_=assess_decisions(report,actions,room_task(self.network),'unit-stub-only')
+        self.assertTrue(all(c['passed'] for c in checks),checks)
+        report['public_presentation']='structured-json-1'
+        checks,_=assess_decisions(report,actions,room_task(self.network),'unit-stub-only')
+        self.assertFalse(all(c['passed'] for c in checks))
+
+    def test_modified_latest_device_reply_in_wire_prompt_fails_audit(self):
+        self.agent.presentation='evidence-ledger-2';report,actions=self.selected()
+        call=report['decisions'][0]['calls'][0]
+        call['messages'][2]['content']=call['messages'][2]['content'].replace('"station": "measurement"','"station": "compression"')
         checks,_=assess_decisions(report,actions,room_task(self.network),'unit-stub-only')
         self.assertFalse(all(c['passed'] for c in checks))
 

@@ -31,7 +31,7 @@ class RoomRehearsalToolTests(unittest.TestCase):
             def do_POST(self):
                 raw=self.rfile.read(int(self.headers['Content-Length']));body=json.loads(raw);outer.requests.append((raw,body))
                 if body.get('response_format'):
-                    packet=json.loads(body['messages'][1]['content']);wanted=outer.selections.pop(0)
+                    packet=next(json.loads(m['content']) for m in reversed(body['messages']) if m['role']=='user' and m['content'].startswith('{') and '"choices"' in m['content']);wanted=outer.selections.pop(0)
                     choice=next(int(i) for i,c in packet['choices'].items() if c==wanted);response=json.dumps(dict(choice=choice))
                 else:response='Explicit software stub only; selecting the supplied test choice.'
                 data=json.dumps(dict(model='unit-stub-only',choices=[dict(message=dict(content=response))],usage=dict(prompt_tokens=7,completion_tokens=3))).encode()
@@ -53,6 +53,16 @@ class RoomRehearsalToolTests(unittest.TestCase):
     def test_unsafe_initial_acceptance_and_declining_rehearsal_are_not_repaired(self):
         _,report=self.initial();self.assertEqual(report['plan']['commands'],[dict(action='accept_result')])
         checks,_=assess_author(report,self.task,'unit-stub-only');self.assertTrue(all(c['passed'] for c in checks),checks)
+
+    def test_ledger_draft_preserves_every_selected_step_and_audits_actual_requests(self):
+        self.selections=[self.append('weigh'),self.append('weigh'),self.append('accept_result'),dict(tool='execute_final')]
+        author=RoomProcedureAuthor(self.model,self.output,self.task,presentation='evidence-ledger-2');plan=author.run();author.request_rehearsal(plan)
+        self.assertEqual(plan['commands'],[dict(action='weigh'),dict(action='weigh'),dict(action='accept_result')])
+        report=json.loads(self.output.read_text());checks,identities=assess_author(report,self.task,'unit-stub-only')
+        self.assertTrue(all(c['passed'] for c in checks),checks)
+        self.assertEqual([r[0] for r in identities],[hashlib.sha256(raw).hexdigest() for raw,_ in self.requests])
+        report['decisions'][2]['messages'][2]['content']=report['decisions'][2]['messages'][2]['content'].replace('2. {"action": "weigh"}','2. {"action": "withdraw_support"}')
+        checks,_=assess_author(report,self.task,'unit-stub-only');self.assertFalse(all(c['passed'] for c in checks))
 
     def test_actual_received_wire_requests_match_audited_prompts_and_usage(self):
         _,report=self.initial(rehearse=True);checks,identities=assess_author(report,self.task,'unit-stub-only')

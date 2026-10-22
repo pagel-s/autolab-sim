@@ -1,5 +1,11 @@
 # Model-chosen rehearsal and public inspection in furnished laboratories
 
+The optional [public decision workspace](public-decision-workspace.md), enabled
+with `--public-presentation evidence-ledger-2`, now lets the local 14B model finish
+a draft and select rehearsal in an inference-only probe. The draft remains flawed
+and has not run physically. That evidence does not close the physical rehearsal
+or useful-revision gates described below.
+
 Updated 22 October 2026. This integration is implemented and software tested;
 its actual local-model/full-room campaign is not yet qualified. It does not
 establish successful revision, rehearsal benefit or a material discovery.

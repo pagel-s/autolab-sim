@@ -10,6 +10,7 @@ import json
 from .native_agent import NativeScientificAgent
 from .native_control_audit import contains_private_fields
 from .room_planning import public_task
+from .room_decision_workspace import PRESENTATIONS,actor_messages
 
 
 def room_task(network):
@@ -30,7 +31,9 @@ def command_menu(task,world,revision):
     return commands[offset:]+commands[:offset]
 
 
-def public_messages(observation,task,menu,history):
+def public_messages(observation,task,menu,history,*,presentation='structured-json-1'):
+    if presentation not in PRESENTATIONS:raise ValueError('Unknown public presentation')
+    if presentation=='evidence-ledger-2':return actor_messages(observation,task,menu)
     episode=next(o for o in observation['observations'] if o['type']=='episode')
     if contains_private_fields(observation):raise ValueError('Private evaluator fields are not public observations')
     packet=dict(task=deepcopy(task),observation=deepcopy(observation),previous_public_decisions=deepcopy(history[-8:]),
@@ -43,14 +46,16 @@ def public_messages(observation,task,menu,history):
 
 
 class NativeRoomScientificAgent(NativeScientificAgent):
-    def __init__(self,*args,network,**kwargs):
+    def __init__(self,*args,network,presentation='structured-json-1',**kwargs):
+        if presentation not in PRESENTATIONS:raise ValueError('Unknown public presentation')
+        self.presentation=presentation
         self.task=room_task(network)
         super().__init__(*args,**kwargs)
 
     def menu(self,observation):return command_menu(self.task,self.world,observation['revision'])
 
-    def messages(self,observation,menu,history):return public_messages(observation,self.task,menu,history)
+    def messages(self,observation,menu,history):return public_messages(observation,self.task,menu,history,presentation=self.presentation)
 
     def report_metadata(self):
-        return dict(agent_interface='native-room-agent-1',public_task=deepcopy(self.task),
+        return dict(agent_interface='native-room-agent-1',public_task=deepcopy(self.task),public_presentation=self.presentation,
             syntax_assistance='All public room command choices selectable; rotating numbering; no scientific fallback, repair or retry')

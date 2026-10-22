@@ -19,10 +19,13 @@ from .room_plan_audit import audit_run as audit_physical
 from .room_rehearsal_author import authoring_menu,messages_for_authoring,planning_task,rehearsal_choice_messages,MAX_COMMANDS,MAX_DECISIONS
 from .room_scientific import compile_room_plan,public_room_evidence
 from .room_worlds import load_bundle
+from .room_decision_workspace import PRESENTATIONS
 
 
 def assess_author(author,task,model,*,previous=None,rehearsal=None):
     checks=[];expected=[];commands=[];history=[];view=None;count=len(rehearsal['worlds']) if rehearsal is not None else 0
+    presentation=author.get('presentation','structured-json-1')
+    if presentation not in PRESENTATIONS:raise ValueError('Unknown declared public presentation')
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
     def choice(row,messages,menu,label):
         calls=row.get('calls',[])
@@ -46,7 +49,7 @@ def assess_author(author,task,model,*,previous=None,rehearsal=None):
             and author.get('task')==task and author.get('previous_plan')==previous)
         decisions=author['decisions'];check('bounded_authoring_decisions',0<len(decisions)<=MAX_DECISIONS)
         for k,row in enumerate(decisions):
-            menu=authoring_menu(task,k,count);messages=messages_for_authoring(task,commands,history,menu,previous=previous,world_count=count,view=view)
+            menu=authoring_menu(task,k,count);messages=messages_for_authoring(task,commands,history,menu,previous=previous,world_count=count,view=view,presentation=presentation)
             selection=choice(row,messages,menu,'decision-'+str(k));history.append(dict(selected=selection,explanation=row['explanation']))
             if selection['tool']=='inspect_rehearsal_world':view=deepcopy(rehearsal['worlds'][selection['world']])
             else:
@@ -134,7 +137,7 @@ def audit_campaign(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_campaign(folder);dest=folder/'tool-campaign-auditor';dest.mkdir(exist_ok=True)
-    names=('room_rehearsal_tool_audit.py','room_rehearsal_author.py','room_agent_audit.py','room_agent.py','room_episode_audit.py','room_plan_audit.py','room_planning.py','room_scientific.py','room_worlds.py','model_choice.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py')
+    names=('room_rehearsal_tool_audit.py','room_rehearsal_author.py','room_decision_workspace.py','room_agent_audit.py','room_agent.py','room_episode_audit.py','room_plan_audit.py','room_planning.py','room_scientific.py','room_worlds.py','model_choice.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py')
     sources=[Path(__file__).with_name(n) for n in names]
     for s in sources:
         target=dest/s.name;target.write_bytes(s.read_bytes());result['input_sha256'][str(target.relative_to(folder))]=hashlib.sha256(target.read_bytes()).hexdigest()

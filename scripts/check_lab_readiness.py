@@ -29,6 +29,39 @@ def artifact(name,path,predicate,scope):
   checks.append(dict(name=name,status='passed' if passed else 'running' if data.get('status') in ('running','waiting','loading') else 'not_passed',artifact=path,artifact_status=data.get('status'),scope=scope))
  except Exception as exc:checks.append(dict(name=name,status='invalid_artifact',artifact=path,error=repr(exc),scope=scope))
 artifact('full_cell_engineering_recovery','reports/runs/reference-cell-support-002/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['scientifically_valid'],'Scripted full physical workflow, contact diagnosis, intervention, fresh mass and source ranking')
+def biology_sampling_bound(d):
+ folder=ROOT/'reports/biology-repeat-validation-001'
+ if d.get('status')!='sampling_verified_empirically_unqualified' or d.get('numerical_verification_passed')is not True or d.get('empirical_validation_passed')is not False:return False
+ if not d.get('checks') or not all(c.get('passed')is True for c in d['checks']) or not d.get('input_sha256'):return False
+ for name,sha in d['input_sha256'].items():
+  path=(folder/name).resolve()
+  if not path.is_relative_to(folder) or hashlib.sha256(path.read_bytes()).hexdigest()!=sha:return False
+ for name,sha in d.get('audit_sources_sha256',{}).items():
+  if hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'independent-auditor'/name).read_bytes()).hexdigest()!=sha:return False
+ study=json.loads((folder/'study.json').read_text())
+ for name,sha in study['source_sha256'].items():
+  current=ROOT/('scripts' if name in ('characterize_biology_repeats.py','recorded_biology.py','recorded_biology_controls.py') else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/name).read_bytes()).hexdigest()!=sha:return False
+ return set(d.get('audit_sources_sha256',{}))=={'biology_repeat_audit.py','biology_repeat_validation.py'}
+artifact('biology_endpoint_sampling_verification','reports/biology-repeat-validation-001/qualification.json',biology_sampling_bound,
+ '4096 actual source-conditioned simulated preparations; analytic mean/variance/shared-batch covariance, raw-reading identity and stable rereads. Conditional numerical verification only. One matched comparison recipe and missing controls do not validate biological fidelity or the earlier AB-domain provider.')
+def workspace_probe_bound(d):
+ folder=ROOT/'reports/room-decision-workspace-audit-002'
+ if d.get('status')!='passed' or d.get('physical_recovery_qualified')is not False or d.get('scientific_success_qualified')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
+ if hashlib.sha256((ROOT/'scripts/audit_room_decision_workspace.py').read_bytes()).hexdigest()!=d.get('audit_source_sha256') or hashlib.sha256((folder/'audit_room_decision_workspace.py').read_bytes()).hexdigest()!=d.get('audit_source_sha256'):return False
+ if not d.get('input_sha256') or not d.get('audit_sources_sha256'):return False
+ for name,sha in d['input_sha256'].items():
+  path=(ROOT/name).resolve()
+  if not path.is_relative_to(ROOT) or hashlib.sha256(path.read_bytes()).hexdigest()!=sha:return False
+ for name,sha in d['audit_sources_sha256'].items():
+  if hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/name).read_bytes()).hexdigest()!=sha:return False
+ probe=json.loads((ROOT/'reports/room-decision-workspace-001/probe.json').read_text())
+ for name,sha in probe['source_sha256'].items():
+  current=ROOT/('scripts' if name in ('probe_room_decision_workspace.py','serve_local_quantized_agent.py','run_native_session_agents.py') else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ return True
+artifact('public_workspace_real_model_inference','reports/room-decision-workspace-audit-002/qualification.json',workspace_probe_bound,
+ 'Actual cached 14B authors a draft, chooses rehearsal and selects actions on six fixed public records, with exact wire/context/source audit. Developmental interface evidence; no new physical rollout, scientific success or comparative benefit.')
 artifact('full_cell_real_llm_success','reports/runs/full-cell-qwen14b-validity-20261020-v1-clear-a-direct/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['scientifically_valid'],'Real LLM, fixed robot, physical mass and published-data ranking; one authored clear case')
 artifact('frozen_non_thinking_comparison','reports/expansion/qwen14b-validity-20261020-v1/status.json',lambda d:d['status'] in ('completed','completed_with_failures') and len(d['comparisons'])==12,'Experiment executed, irrespective of whether rehearsal improves performance')
 artifact('mobile_reference_route_and_transfer','reports/mobile-manipulation-019/qualification.json',lambda d:d['status']=='passed' and d['pickup_transfer']['destination_error_m']<.01,'Origin reset, wheel-driven navigation, docking and contact grasp/deposit in one world')
@@ -342,7 +375,7 @@ def room_episodes_bound(d):
  return bool(physical.get('source_sha256')) and bool(root.get('source_sha256'))
 artifact('heterogeneous_furnished_room_episode_resets','reports/'+a.room_episode_run+'/room-episode-audit.json',room_episodes_bound,
  'Four furnished GPU rooms, two layouts/architectures and two independent epochs each: one deliberate unscored refusal-budget control, seven valid complete workflows, actual own-room reset poses and concurrent sibling preservation. Reference scientific/robot controllers; no autonomous model success inferred.')
-room_agent_sources={name:ROOT/'labenv'/name for name in ('room_agent_audit.py','room_agent.py','native_agent.py','room_planning.py','room_episode_audit.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py','room_worlds.py','model_choice.py')}
+room_agent_sources={name:ROOT/'labenv'/name for name in ('room_agent_audit.py','room_agent.py','room_decision_workspace.py','native_agent.py','room_planning.py','room_episode_audit.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py','room_worlds.py','model_choice.py')}
 room_agent_sources['audit_room_world_scene.py']=ROOT/'scripts/audit_room_world_scene.py'
 def room_agents_bound(d,require_task_success=False):
  folder=ROOT/'reports'/a.room_agent_run

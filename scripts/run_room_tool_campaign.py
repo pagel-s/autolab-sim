@@ -26,6 +26,7 @@ from labenv.room_rehearsal_session import execute
 from labenv.room_worlds import freeze_bundle,load_bundle
 from scripts.run_native_session_agents import CHECKPOINTS
 from scripts.run_room_session_agents import qualified_bundle
+from labenv.room_decision_workspace import PRESENTATIONS
 
 
 def main():
@@ -33,6 +34,7 @@ def main():
     p.add_argument('--require-episode-qualification',type=Path,default=ROOT/'reports/native-room-episodes-001')
     p.add_argument('--after-owner-record',type=Path);p.add_argument('--checkpoint',choices=CHECKPOINTS,default='14b');p.add_argument('--model-port',type=int,default=8790)
     p.add_argument('--development-cases',type=Path,default=ROOT/'configs/experiments/room-tools-development.json')
+    p.add_argument('--public-presentation',choices=PRESENTATIONS,default='structured-json-1')
     p.add_argument('--evaluation-cases',type=Path,default=ROOT/'configs/experiments/room-tools-evaluation.json');a=p.parse_args()
     if not 1<=a.model_port<=65535:p.error('Valid local model port required')
     bundle=load_bundle(a.bundle);count=len(bundle['networks']);task=planning_task(bundle['networks'][0])
@@ -46,12 +48,12 @@ def main():
     (out/'public-task.json').write_text(json.dumps(task,indent=2)+'\n')
     for label,data in cases.items():(out/f'frozen-{label}-cases.json').write_text(json.dumps(data,indent=2)+'\n')
     frozen=[out/'frozen-worlds/worlds.json',*(out/'frozen-worlds'/n for n in bundle['manifest']['files_sha256']),*(out/f'frozen-{label}-cases.json' for label in cases)]
-    names=('room_rehearsal_author.py','room_rehearsal_session.py','room_rehearsal_tool_audit.py','room_plan_session.py','room_agent_audit.py','room_agent.py','native_agent.py','room_planning.py','room_plan_audit.py','room_episode_audit.py','room_scientific.py','room_worlds.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py','owned_local_model.py','remote_model.py','owned_job_dependency.py','model_choice.py','choice_reasoning.py','gpu_lease.py')
+    names=('room_rehearsal_author.py','room_rehearsal_session.py','room_decision_workspace.py','room_rehearsal_tool_audit.py','room_plan_session.py','room_agent_audit.py','room_agent.py','native_agent.py','room_planning.py','room_plan_audit.py','room_episode_audit.py','room_scientific.py','room_worlds.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py','owned_local_model.py','remote_model.py','owned_job_dependency.py','model_choice.py','choice_reasoning.py','gpu_lease.py')
     sources=[Path(__file__),*(ROOT/'labenv'/n for n in names),*(ROOT/'scripts'/n for n in ('run_room_session_agents.py','run_native_session_agents.py','serve_local_quantized_agent.py','audit_room_world_scene.py'))]
     for s in sources:(out/s.name).write_bytes(s.read_bytes())
     model,_,revision=CHECKPOINTS[a.checkpoint]
     report=dict(status='waiting_for_dependency' if a.after_owner_record else 'validating_physical_gate',profile='room_tool_campaign',initial_proposal_model_authored=True,coordinator_pid=os.getpid(),started_utc=datetime.now(timezone.utc).isoformat(),
-        model=model,model_revision=revision,local_models_only=True,bundle_sha256=bundle['sha256'],phases=[],scope=__doc__,
+        model=model,model_revision=revision,local_models_only=True,bundle_sha256=bundle['sha256'],phases=[],scope=__doc__,public_presentation=a.public_presentation,
         frozen_inputs_sha256={str(f.relative_to(out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in frozen},
         source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources})
     def save():
@@ -71,7 +73,7 @@ def main():
         row=phase(name);folder=out/name;folder.mkdir()
         with OwnedLocalModel(out/(name+'-model'),lease,checkpoint=a.checkpoint,port=a.model_port) as owned:
             row['owned_model_pid']=owned.process.pid;save()
-            author=RoomProcedureAuthor(RemoteTextModel(f'http://127.0.0.1:{a.model_port}/v1',model,key_environment='AUTOLAB_LOCAL_NO_KEY'),folder/'author.json',task,previous=previous,rehearsal=public)
+            author=RoomProcedureAuthor(RemoteTextModel(f'http://127.0.0.1:{a.model_port}/v1',model,key_environment='AUTOLAB_LOCAL_NO_KEY'),folder/'author.json',task,previous=previous,rehearsal=public,presentation=a.public_presentation)
             plan=author.run();requested=author.request_rehearsal(plan) if previous is None else False
         end(row);return plan,requested
     def physical(name,plan,split):

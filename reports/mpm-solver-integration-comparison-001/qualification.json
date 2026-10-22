@@ -1,0 +1,215 @@
+{
+  "status": "diagnostic_comparison_executed",
+  "scope": "Read-only integration comparison; no numerical or empirical qualification.",
+  "runs": [
+    {
+      "name": "mpm-solver-diagnostics-001",
+      "configuration": {
+        "voxel_size_m": 0.005,
+        "separate_worlds": true,
+        "grid_type": "fixed",
+        "grid_padding": 3,
+        "max_iterations": 1000,
+        "tolerance": 1e-07,
+        "solver": "gs-batched",
+        "gravity_m_s2": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "velocity_basis": "B2",
+        "strain_basis": "P1d",
+        "air_drag": 1.0,
+        "warmstart_mode": "particles",
+        "integration_scheme": "pic",
+        "collider_basis": "S2"
+      },
+      "inputs": [
+        {
+          "id": "synthetic-elastic",
+          "dimensions_m": [
+            0.035,
+            0.03,
+            0.04
+          ],
+          "mass_kg": 0.008,
+          "young_pa": 50000.0,
+          "poisson": 0.3,
+          "yield_stress_pa": 1000000.0,
+          "max_strain": 0.25,
+          "particle_pitch_m": 0.0025
+        },
+        {
+          "id": "synthetic-plastic",
+          "dimensions_m": [
+            0.035,
+            0.03,
+            0.04
+          ],
+          "mass_kg": 0.008,
+          "young_pa": 50000.0,
+          "poisson": 0.3,
+          "yield_stress_pa": 1200.0,
+          "max_strain": 0.25,
+          "particle_pitch_m": 0.0025
+        }
+      ],
+      "dt_s": 0.004166666666666667,
+      "sdk_sha256": {
+        "solver_implicit_mpm.py": "215aac53fb8427ed56ee7d15492ecbee78cfb2f8c298a84b41f395199ca952aa",
+        "implicit_mpm_model.py": "7dc1eacf89707b3eee7961c560026b91be1c38cc2c69e9abfa119cc6d6676465",
+        "implicit_mpm_solver_kernels.py": "f2fab9e1a3cf27bdf68adc71c32a101d10cdc43e1433ceda0aeb19161c72a150",
+        "rheology_solver_kernels.py": "66baec554b7b4a849323cbe4d8c0b860546ddbf2e2b394b4d659a409c13bae69"
+      },
+      "production_sources": {
+        "mpm_compression.py": "98236e7fe03fbb54578a5d5a404d5cc216222a17037618c5e7f88f401c248fb0",
+        "mpm_compression_kernels.py": "9faf506a2b6e855b8913dc82cee4d75ac90c7ab853e949c34521b78e1e2b4e85"
+      },
+      "measurements": [
+        {
+          "world": 0,
+          "specimen": "synthetic-elastic",
+          "loading_work_J": 0.02956055798338872,
+          "returned_work_J": 0.026070285392550005,
+          "net_platen_work_J": 0.003490272590838714,
+          "residual_height_strain": -0.02388908995475364,
+          "maximum_compressive_reaction_N": 6.524355780511058,
+          "minimum_surface_z_m": -0.0010530036815907806
+        },
+        {
+          "world": 1,
+          "specimen": "synthetic-plastic",
+          "loading_work_J": 0.008648397186082329,
+          "returned_work_J": 0.0005070396757710833,
+          "net_platen_work_J": 0.008141357510311245,
+          "residual_height_strain": 0.12290645910150612,
+          "maximum_compressive_reaction_N": 1.096656304959681,
+          "minimum_surface_z_m": -0.0019220895483158529
+        }
+      ],
+      "iteration_budget_reports": 822,
+      "largest_l2": 0.0013521005166694522,
+      "largest_linf": 0.008272150570468371
+    },
+    {
+      "name": "mpm-solver-diagnostics-gimp-001",
+      "configuration": {
+        "voxel_size_m": 0.005,
+        "separate_worlds": true,
+        "grid_type": "fixed",
+        "grid_padding": 3,
+        "max_iterations": 1000,
+        "tolerance": 1e-07,
+        "solver": "gs-batched",
+        "gravity_m_s2": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "velocity_basis": "B2",
+        "strain_basis": "P1d",
+        "air_drag": 1.0,
+        "warmstart_mode": "particles",
+        "integration_scheme": "gimp",
+        "collider_basis": "S2"
+      },
+      "inputs": [
+        {
+          "id": "synthetic-elastic",
+          "dimensions_m": [
+            0.035,
+            0.03,
+            0.04
+          ],
+          "mass_kg": 0.008,
+          "young_pa": 50000.0,
+          "poisson": 0.3,
+          "yield_stress_pa": 1000000.0,
+          "max_strain": 0.25,
+          "particle_pitch_m": 0.0025
+        },
+        {
+          "id": "synthetic-plastic",
+          "dimensions_m": [
+            0.035,
+            0.03,
+            0.04
+          ],
+          "mass_kg": 0.008,
+          "young_pa": 50000.0,
+          "poisson": 0.3,
+          "yield_stress_pa": 1200.0,
+          "max_strain": 0.25,
+          "particle_pitch_m": 0.0025
+        }
+      ],
+      "dt_s": 0.004166666666666667,
+      "sdk_sha256": {
+        "solver_implicit_mpm.py": "215aac53fb8427ed56ee7d15492ecbee78cfb2f8c298a84b41f395199ca952aa",
+        "implicit_mpm_model.py": "7dc1eacf89707b3eee7961c560026b91be1c38cc2c69e9abfa119cc6d6676465",
+        "implicit_mpm_solver_kernels.py": "f2fab9e1a3cf27bdf68adc71c32a101d10cdc43e1433ceda0aeb19161c72a150",
+        "rheology_solver_kernels.py": "66baec554b7b4a849323cbe4d8c0b860546ddbf2e2b394b4d659a409c13bae69"
+      },
+      "production_sources": {
+        "mpm_compression.py": "98236e7fe03fbb54578a5d5a404d5cc216222a17037618c5e7f88f401c248fb0",
+        "mpm_compression_kernels.py": "9faf506a2b6e855b8913dc82cee4d75ac90c7ab853e949c34521b78e1e2b4e85"
+      },
+      "measurements": [
+        {
+          "world": 0,
+          "specimen": "synthetic-elastic",
+          "loading_work_J": 0.02884055711995483,
+          "returned_work_J": 0.02215314403127758,
+          "net_platen_work_J": 0.006687413088677249,
+          "residual_height_strain": -0.09027980869962607,
+          "maximum_compressive_reaction_N": 6.633530768195392,
+          "minimum_surface_z_m": -0.0018123517511412501
+        },
+        {
+          "world": 1,
+          "specimen": "synthetic-plastic",
+          "loading_work_J": 0.007664301134624769,
+          "returned_work_J": 0.0002482502024746641,
+          "net_platen_work_J": 0.007416050932150105,
+          "residual_height_strain": 0.11747649637439678,
+          "maximum_compressive_reaction_N": 0.8910705106914387,
+          "minimum_surface_z_m": -0.0020826109393965453
+        }
+      ],
+      "iteration_budget_reports": 960,
+      "largest_l2": 0.001678371918387711,
+      "largest_linf": 0.009936774930770605
+    }
+  ],
+  "changed_configuration_fields": [
+    "integration_scheme"
+  ],
+  "conclusion": "GIMP did not resolve the convergence concern: every solve reached the iteration budget and elastic residual height error increased. No new matrix or laboratory process is qualified.",
+  "numerically_qualified": false,
+  "integrated_native_instrument": false,
+  "empirically_validated": false,
+  "input_sha256": {
+    "reports/mpm-solver-diagnostics-001/qualification.json": "4e14379646eb9b26df667fbdf77b16d86d8de149be987688b3b7d647057afa67",
+    "reports/mpm-solver-diagnostics-001/process/process.json": "01eef26309afc8bd01b579dfcd40c7937eed2dbb5b00bf2654c45ce68ef7916d",
+    "reports/mpm-solver-diagnostics-001/probe_mpm_solver_diagnostics.py": "bd8a77d1b68624dd477666821322f30cce7d97566d9239fe76b05dc82b33b4bd",
+    "reports/mpm-solver-diagnostics-001/owned_job_dependency.py": "6e6484bbdab86bc6d292db7adaf5bfaf9db2f2599a27db45a672d46a150c8f2a",
+    "reports/mpm-solver-diagnostics-001/mpm_compression.py": "98236e7fe03fbb54578a5d5a404d5cc216222a17037618c5e7f88f401c248fb0",
+    "reports/mpm-solver-diagnostics-001/mpm_compression_kernels.py": "9faf506a2b6e855b8913dc82cee4d75ac90c7ab853e949c34521b78e1e2b4e85",
+    "reports/mpm-solver-diagnostics-001/process/mpm-sdk-sources/solver_implicit_mpm.py": "215aac53fb8427ed56ee7d15492ecbee78cfb2f8c298a84b41f395199ca952aa",
+    "reports/mpm-solver-diagnostics-001/process/mpm-sdk-sources/implicit_mpm_model.py": "7dc1eacf89707b3eee7961c560026b91be1c38cc2c69e9abfa119cc6d6676465",
+    "reports/mpm-solver-diagnostics-001/process/mpm-sdk-sources/implicit_mpm_solver_kernels.py": "f2fab9e1a3cf27bdf68adc71c32a101d10cdc43e1433ceda0aeb19161c72a150",
+    "reports/mpm-solver-diagnostics-001/process/mpm-sdk-sources/rheology_solver_kernels.py": "66baec554b7b4a849323cbe4d8c0b860546ddbf2e2b394b4d659a409c13bae69",
+    "reports/mpm-solver-diagnostics-gimp-001/qualification.json": "beaecfb5803180a78a300bdc55faa2d68c2e75bf2cfc720e07a56e8034d02988",
+    "reports/mpm-solver-diagnostics-gimp-001/process/process.json": "3f8384b88489a47bcf0963fdb3c2cb763d2f24cd5fe47fb79af91dcbb0baf452",
+    "reports/mpm-solver-diagnostics-gimp-001/probe_mpm_solver_diagnostics.py": "bd8a77d1b68624dd477666821322f30cce7d97566d9239fe76b05dc82b33b4bd",
+    "reports/mpm-solver-diagnostics-gimp-001/owned_job_dependency.py": "6e6484bbdab86bc6d292db7adaf5bfaf9db2f2599a27db45a672d46a150c8f2a",
+    "reports/mpm-solver-diagnostics-gimp-001/mpm_compression.py": "98236e7fe03fbb54578a5d5a404d5cc216222a17037618c5e7f88f401c248fb0",
+    "reports/mpm-solver-diagnostics-gimp-001/mpm_compression_kernels.py": "9faf506a2b6e855b8913dc82cee4d75ac90c7ab853e949c34521b78e1e2b4e85",
+    "reports/mpm-solver-diagnostics-gimp-001/process/mpm-sdk-sources/solver_implicit_mpm.py": "215aac53fb8427ed56ee7d15492ecbee78cfb2f8c298a84b41f395199ca952aa",
+    "reports/mpm-solver-diagnostics-gimp-001/process/mpm-sdk-sources/implicit_mpm_model.py": "7dc1eacf89707b3eee7961c560026b91be1c38cc2c69e9abfa119cc6d6676465",
+    "reports/mpm-solver-diagnostics-gimp-001/process/mpm-sdk-sources/implicit_mpm_solver_kernels.py": "f2fab9e1a3cf27bdf68adc71c32a101d10cdc43e1433ceda0aeb19161c72a150",
+    "reports/mpm-solver-diagnostics-gimp-001/process/mpm-sdk-sources/rheology_solver_kernels.py": "66baec554b7b4a849323cbe4d8c0b860546ddbf2e2b394b4d659a409c13bae69"
+  },
+  "analysis_source_sha256": "31228e73f3ab72e5c44075b9e5a84be52f7ccf2b371fcadf6856029ee40314e8",
+  "independent_measurement_source_sha256": "cdcd5f762f3517f035daa6aba29d84235c32f21eb04994367fb5ba5879c8d455"
+}

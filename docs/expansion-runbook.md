@@ -8,9 +8,13 @@ upstream/native qualification awaits the SDK license approval requested in chat.
 For model-chosen rehearsal and requested public development-room inspection, use
 the [full-room procedure-tools guide](room-rehearsal-tools.md). It retains all
 authored commands and has separate authenticity and useful-recovery gates. Its
-real-model/full-room campaign remains pending behind physical qualification.
+first 14B campaign failed during initial authorship. The optional
+[public decision workspace](public-decision-workspace.md) now has actual
+inference-only evidence of draft completion and rehearsal selection; its flawed
+draft still needs physical rehearsal and revision. Enable it explicitly with
+`--public-presentation evidence-ledger-2`; no recovery command is inserted.
 
-For actual ongoing local-model furnished-room execution, open the
+For the completed local-model furnished-room execution, open the
 [native camera/evidence wall](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical).
 The existing [room inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-006)
 is bound to the now completed reference qualification.
@@ -28,7 +32,11 @@ preserving active siblings. This closes the bounded heterogeneous reset gate.
 
 For the unmapped-obstacle profile, follow the [native range-navigation guide](native-range-navigation.md). Complete attempt 009 passed 118 checks with two valid archived experiments, sensor-selected detours and diagnostic fresh weighing. Earlier navigation stops, initialization failures and interrupted development attempts remain preserved.
 
-For full-progress robot replay, open [the completed recovery workflow](http://127.0.0.1:8788/room.html?bundle=native-room-observer-005), select **Robot & recovery** and scrub its exact recorded states. Its 86 correspondence checks are separate from the workflow audit. The [local-model room actors](independent-room-agents.md) are now running after the physical prerequisite passed; model loading does not establish scientific completion or useful rehearsal.
+For full-progress robot replay, open [the completed recovery workflow](http://127.0.0.1:8788/room.html?bundle=native-room-observer-005), select **Robot & recovery** and scrub its exact recorded states. Its 86 correspondence checks are separate from the workflow audit. The [local-model room actors](independent-room-agents.md) completed with eight budget-exhausted unscored outcomes; their 649 integrity checks do not establish scientific completion or useful rehearsal.
+
+For CPU-only endpoint-sampling verification and its explicitly insufficient
+empirical comparison, use the [biology repeat-model guide](biology-repeat-model-validation.md).
+Do not upgrade its provenance to a validated biological provider.
 
 For an orbitable native environment, open the [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003). Its [guide](native-room-observer.md) covers geometry export, recorded positions and instrument-state verification. It observes completed evidence; it does not launch live physics.
 

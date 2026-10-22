@@ -14,6 +14,7 @@ from .native_control_audit import contains_private_fields,source_snapshots_intac
 from .room_agent import command_menu,public_messages,room_task
 from .room_episode_audit import audit_run as audit_room_run
 from .room_worlds import load_bundle
+from .room_decision_workspace import PRESENTATIONS
 
 
 def request_identity(call,model):
@@ -30,12 +31,14 @@ def request_identity(call,model):
 
 def assess_decisions(agent,actions,task,model):
     decisions=agent.get('decisions',[]);world=agent['world'];checks=[];expected=[];history=[]
+    presentation=agent.get('public_presentation','structured-json-1')
+    if presentation not in PRESENTATIONS:raise ValueError('Unknown declared public presentation')
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
     check('actual_selected_commands_match_native_delivery',len(decisions)==len(actions)>0 and all(
         d.get('status')=='selected' and d.get('observation')==a.get('observation') and d.get('command')==a.get('command') for d,a in zip(decisions,actions)))
     check('public_task_is_only_own_device_capabilities',agent.get('public_task')==task and agent.get('agent_interface')=='native-room-agent-1')
     for k,d in enumerate(decisions):
-        obs=d['observation'];menu=command_menu(task,world,obs['revision']);messages=public_messages(obs,task,menu,history)
+        obs=d['observation'];menu=command_menu(task,world,obs['revision']);messages=public_messages(obs,task,menu,history,presentation=presentation)
         calls=d.get('calls',[]);explain=agent.get('public_explanation_call')is True
         prompts=d.get('choices')==menu and len(calls)==(2 if explain else 1) and obs['id']==world and not contains_private_fields(obs)
         if explain and calls:
@@ -132,7 +135,7 @@ def audit_run(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_run(folder);dest=folder/'room-episode-auditor';dest.mkdir(exist_ok=True);root=Path(__file__).resolve().parents[1]
-    names=('room_agent_audit.py','room_agent.py','native_agent.py','room_planning.py','room_episode_audit.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py','room_worlds.py','model_choice.py')
+    names=('room_agent_audit.py','room_agent.py','room_decision_workspace.py','native_agent.py','room_planning.py','room_episode_audit.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py','room_worlds.py','model_choice.py')
     sources=[*(root/'labenv'/name for name in names),root/'scripts/audit_room_world_scene.py']
     for source in sources:
         target=dest/source.name;target.write_bytes(source.read_bytes());result['input_sha256'][str(target.relative_to(folder))]=hashlib.sha256(target.read_bytes()).hexdigest()

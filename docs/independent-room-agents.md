@@ -1,5 +1,11 @@
 # Independent local agents in furnished laboratories
 
+The optional [public decision workspace](public-decision-workspace.md) is now
+integrated through `--public-presentation evidence-ledger-2`. Its actual local
+model probe is inference-only; this interface revision still needs fresh physical
+agent qualification. Original prompts and the completed run below remain bound
+to their recorded sources.
+
 This new development lets a pinned local model choose each scientific/transfer
 command independently in each furnished world and epoch. The first pinned 4B
 execution has completed in the furnished rooms. The physical

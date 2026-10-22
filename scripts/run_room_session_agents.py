@@ -24,6 +24,7 @@ from labenv.remote_model import RemoteTextModel
 from labenv.room_agent import NativeRoomScientificAgent
 from labenv.room_agent_audit import task_outcomes
 from labenv.room_worlds import load_bundle
+from labenv.room_decision_workspace import PRESENTATIONS
 from scripts.run_native_session_agents import CHECKPOINTS
 
 
@@ -59,17 +60,18 @@ def main():
     p.add_argument('--after-owner-record',type=Path,help='Wait for this exact recorded owner to exit before validating the physical gate')
     p.add_argument('--checkpoint',choices=CHECKPOINTS,default='4b');p.add_argument('--model-port',type=int,default=8790)
     p.add_argument('--episodes-per-world',type=int,default=2);p.add_argument('--command-budget',type=int,default=12)
+    p.add_argument('--public-presentation',choices=PRESENTATIONS,default='structured-json-1')
     a=p.parse_args()
     if not 2<=a.episodes_per_world<=64 or not 1<=a.command_budget<=20 or not 1<=a.model_port<=65535:p.error('At least two epochs and valid command/model-port budgets required')
     bundle=load_bundle(a.bundle);count=len(bundle['networks'])
     output=a.output.resolve();output.mkdir(parents=True,exist_ok=False)
     sources=[Path(__file__),ROOT/'scripts/run_native_session_agents.py',ROOT/'scripts/serve_local_quantized_agent.py',*(ROOT/'labenv'/name for name in
-        ('room_agent.py','room_agent_audit.py','native_agent.py','room_planning.py','remote_model.py','owned_local_model.py','owned_job_dependency.py','model_choice.py'))]
+        ('room_agent.py','room_agent_audit.py','room_decision_workspace.py','native_agent.py','room_planning.py','remote_model.py','owned_local_model.py','owned_job_dependency.py','model_choice.py'))]
     for source in sources:(output/source.name).write_bytes(source.read_bytes())
     model,_,revision=CHECKPOINTS[a.checkpoint]
     report=dict(status='starting',controller='local_model_room',profile='room_episodes',episode_profile='model',stage='workflow',
         num_worlds=count,episodes_per_world=a.episodes_per_world,command_budget=a.command_budget,local_models_only=True,
-        model=model,model_revision=revision,coordinator_pid=os.getpid(),bundle_sha256=bundle['sha256'],
+        model=model,model_revision=revision,coordinator_pid=os.getpid(),bundle_sha256=bundle['sha256'],public_presentation=a.public_presentation,
         inference_scheduling='One shared stateless local model service; separate world/epoch contexts and serialized inference. Native physics is batched.',
         source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources},scope=__doc__)
     def save():
@@ -104,7 +106,7 @@ def main():
                 client=session.client(world,timeout=1800.);terminals=[]
                 for epoch in range(a.episodes_per_world):
                     agent=NativeRoomScientificAgent(RemoteTextModel(f'http://127.0.0.1:{a.model_port}/v1',model,key_environment='AUTOLAB_LOCAL_NO_KEY'),
-                        revision,world,output/f'agent-world-{world}-epoch-{epoch}.json',network=bundle['networks'][world],max_actions=a.command_budget)
+                        revision,world,output/f'agent-world-{world}-epoch-{epoch}.json',network=bundle['networks'][world],max_actions=a.command_budget,presentation=a.public_presentation)
                     observation,info=client.reset()
                     if info['epoch']!=epoch:raise RuntimeError('Wrong independent model epoch')
                     while True:

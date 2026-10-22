@@ -1,5 +1,16 @@
 # Autonomous lab benchmark — materials and biology
 
+New [public decision workspace](docs/public-decision-workspace.md) is available
+as an optional versioned presentation. The actual local 14B model authored a
+five-command draft and chose rehearsal; an independent 88-check audit binds its
+calls and six historical public-record probes. The draft still has ordering
+errors and has not run physically. Useful scientific recovery remains open.
+
+New [biology repeat-model assessment](docs/biology-repeat-model-validation.md)
+verified sampling from 4096 simulated preparations. Its source comparison has
+only one exact recipe match and missing controls, so empirical validity remains
+unestablished. The provider retains its unvalidated label.
+
 **Latest local-model result:** [inspect the four completed laboratories](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical). All eight 4B-model episodes exhausted their command budgets: zero task completions, eight unscored outcomes. The 649-check audit passed execution/provenance integrity, not scientific success. Model and native workers exited. The separate 14B procedure-tools campaign also exhausted authorship before a terminal acceptance command; no rehearsal or final physical phase ran.
 
 **Completed reference room inspector:** [inspect the four recorded laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
@@ -21,8 +32,9 @@ owned shutdown. This is reference engineering qualification, not an LLM result.
 and executed after that exact physical prerequisite passed. They use separate world/epoch
 contexts and preserve refused commands, wrong-strain outcomes and failed tasks.
 Actual model execution passed 649 integrity checks; all eight scientific tasks failed
-to complete within budget. Software
-qualification 096 passed **515 tests** on unchanged sources.
+to complete within budget. Software qualification 097 passed **533 tests** on
+unchanged sources. The new interface revision needs fresh physical actor
+qualification; historical evidence is not rebound to new source bytes.
 
 New [full-room rehearsal tools](docs/room-rehearsal-tools.md) connect procedure
 authorship, optional physical rehearsal, agent-requested public room inspection

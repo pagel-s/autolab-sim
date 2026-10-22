@@ -13,6 +13,7 @@ from .model_choice import parse_model_choice,selected_command
 from .native_control_audit import contains_private_fields
 from .room_agent import command_menu,room_task
 from .room_scientific import compile_room_plan
+from .room_decision_workspace import PRESENTATIONS,author_messages
 
 MAX_COMMANDS=20
 MAX_DECISIONS=32
@@ -32,7 +33,10 @@ def authoring_menu(task,revision,world_count=0):
     return rows[offset:]+rows[:offset]
 
 
-def messages_for_authoring(task,commands,history,menu,*,previous=None,world_count=0,view=None):
+def messages_for_authoring(task,commands,history,menu,*,previous=None,world_count=0,view=None,presentation='structured-json-1'):
+    if presentation not in PRESENTATIONS:raise ValueError('Unknown public presentation')
+    if presentation=='evidence-ledger-2':
+        return author_messages(task,commands,history,menu,previous=previous,world_count=world_count,view=view,max_commands=MAX_COMMANDS,max_decisions=MAX_DECISIONS)
     packet=dict(task=deepcopy(task),authored_commands=deepcopy(commands),
         previous_public_decisions=deepcopy(history[-4:]),previous_plan=deepcopy(previous),
         planning_only='These are proposed commands, not observations of execution. Selecting accept_result appends that command and finishes authorship; it does not execute or validate the plan.',
@@ -73,7 +77,8 @@ def choose(model,messages,choices,record,*,on_update=None):
 
 
 class RoomProcedureAuthor:
-    def __init__(self,model,output,task,*,previous=None,rehearsal=None):
+    def __init__(self,model,output,task,*,previous=None,rehearsal=None,presentation='structured-json-1'):
+        if presentation not in PRESENTATIONS:raise ValueError('Unknown public presentation')
         if (previous is None)!=(rehearsal is None):raise ValueError('Previous plan and public rehearsal must be paired')
         if previous is not None:compile_room_plan(previous)
         if rehearsal is not None and (set(rehearsal)!={'schema_version','scope','worlds','execution_error','physics_steps'}
@@ -83,8 +88,9 @@ class RoomProcedureAuthor:
                 or any(not isinstance(w,dict) or set(w)!={'id','observations','completed'} or type(w.get('id'))is not int or w['id']!=i
                     or not isinstance(w.get('observations'),list) or type(w.get('completed'))is not bool for i,w in enumerate(rehearsal['worlds']))):
             raise ValueError('Ordered own-world public rehearsal records required')
-        self.model=model;self.output=Path(output);self.task=deepcopy(task);self.previous=deepcopy(previous);self.rehearsal=deepcopy(rehearsal)
+        self.model=model;self.output=Path(output);self.task=deepcopy(task);self.previous=deepcopy(previous);self.rehearsal=deepcopy(rehearsal);self.presentation=presentation
         self.report=dict(status='authoring',interface='room-procedure-tools-1',task=deepcopy(task),previous_plan=deepcopy(previous),decisions=[])
+        if presentation!='structured-json-1':self.report['presentation']=presentation
         self.commands=[];self.history=[];self.view=None
 
     def save(self):
@@ -95,7 +101,7 @@ class RoomProcedureAuthor:
         try:
             for revision in range(MAX_DECISIONS):
                 menu=authoring_menu(self.task,revision,count)
-                messages=messages_for_authoring(self.task,self.commands,self.history,menu,previous=self.previous,world_count=count,view=self.view)
+                messages=messages_for_authoring(self.task,self.commands,self.history,menu,previous=self.previous,world_count=count,view=self.view,presentation=self.presentation)
                 row=dict(messages=messages,choices=menu);self.report['decisions'].append(row);self.save()
                 try:selection=choose(self.model,messages,menu,row,on_update=self.save)
                 finally:self.save()
