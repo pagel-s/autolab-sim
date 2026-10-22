@@ -1,5 +1,7 @@
 # Experiment runbook
 
+For an orbitable native environment, open the [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003). Its [guide](native-room-observer.md) covers geometry export, recorded positions and instrument-state verification. It observes completed evidence; it does not launch live physics.
+
 Updated 22 October 2026. Run commands from the repository root. This machine has
 prepared, pinned runtimes and local model weights. Run **one GPU experiment at a
 time**; the observer/operator can stay open. Second-machine reproduction
@@ -27,7 +29,7 @@ To see the large environment work rather than the earlier small cells:
 
 For real local-model planning and optional physical rehearsal, use the [full-room model planning guide](native-room-planning.md). `scripts/run_room_plan_campaign.py` freezes development/evaluation layouts and cases before inference, then executes the exact model procedure. The first campaign completed with qualified execution and failed scientific completion; it declined rehearsal. Invalid conclusions and truncations remain visible.
 
-The first full-room model campaign has now completed with 106 integrity checks and two unscored budget failures; the environment refused stale-mass acceptance. For the next native environment revision, use the [heterogeneous-room guide](heterogeneous-native-labs.md): four actual assignments passed 29 scene/body checks, and complete four-room reference workflows are running at [this view](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-heterogeneous-001%2Fsession%2Fphysical). Native initialization, full scientific completion and model success are separate gates. Keep every failed attempt and do not alter a live run's imported sources.
+The first full-room model campaign has now completed with 106 integrity checks and two unscored budget failures; the environment refused stale-mass acceptance. For the next native environment revision, use the [heterogeneous-room guide](heterogeneous-native-labs.md): four actual assignments passed 29 scene/body checks, then four valid archived reference workflows passed 269 checks; inspect [this view](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-heterogeneous-001%2Fsession%2Fphysical). Native initialization, full scientific completion and model success are separate gates. Keep every failed attempt and do not alter a live run's imported sources.
 
 The new browser operator preset is **Furnished rooms · guarded 3D compression**.
 It requires the completed source-matched full workflow and independent audit;

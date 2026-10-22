@@ -233,6 +233,15 @@ artifact('heterogeneous_native_complete_furnished_labs','reports/native-room-spa
  lambda d:bound_audit(d,ROOT/'reports/native-room-spatial-heterogeneous-001','room-plan-auditor',heterogeneous_sources)
      and d.get('heterogeneous_workflow_qualified')is True and d.get('scientific_valid_episodes')==4,
  'Four complete furnished laboratory workflows with two physically distinct layouts in one native GPU process: own routing/custody/guards, online 3D compression, displays/cameras and independent scientific archive outcomes. Reference public controllers; not learned policies, useful LLM rehearsal or online unexpected-obstacle sensing.')
+def room_observer_bound(d):
+ if d.get('status')!='passed' or d.get('workflow_qualification_inferred')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
+ if not d.get('source_sha256') or not all((ROOT/name).resolve().is_relative_to(ROOT) and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['source_sha256'].items()):return False
+ folder=ROOT/'reports/native-room-observer-003';manifest=folder/'manifest.json'
+ if hashlib.sha256(manifest.read_bytes()).hexdigest()!=d.get('manifest_sha256'):return False
+ exported=json.loads(manifest.read_text())
+ return all((folder/name).resolve().is_relative_to(folder) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in exported['files_sha256'].items()) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in exported['input_sha256'].items())
+artifact('interactive_native_room_observer','reports/native-room-observer-check-006/qualification.json',room_observer_bound,
+ 'Orbitable frozen native room, exact recorded base/TCP/sample centres, original events and six native applied mesh/crosshead states per job, checked against original evidence. Recorded observer only; no live physics, reconstructed articulation or new workflow-success claim.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

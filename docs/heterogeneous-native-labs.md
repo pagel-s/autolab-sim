@@ -1,6 +1,6 @@
 # Different furnished laboratories in one native GPU simulation
 
-Updated 22 October 2026. Four world assignments passed 29 independent native initialization checks. Complete four-room physical workflow qualification is running; it has not passed yet.
+Updated 22 October 2026. Four native world assignments passed 29 initialization checks, then completed four valid archived experiments with 269 full-workflow checks over 96,000 shared physics steps.
 
 ## Implemented environment
 
@@ -41,9 +41,11 @@ Bundles have explicit ordered world IDs and hash all contained scene/network fil
 - Scene 003 exited without a terminal qualification or diagnostic output. Its absence was verified; exit code/cause are unknown. `interruption.json` explicitly says no qualification was reconstructed. The startup failure is not claimed fixed.
 - `native-room-spatial-heterogeneous-scene-004`: explicit per-world initialization passed all 29 checks, including actual body/geometry assignment, SDK masses/inertias, images, clone rows and SDK source hashes. The coordinator captured SDK return code zero and clean shutdown. This does **not** qualify workflows.
 - Software qualifications 058/059 passed 406 tests each. Existing-room re-audits still accepted the previous reference run and retained the model campaign's two unscored outcomes; original executed evidence/audits were not overwritten.
-- `native-room-spatial-heterogeneous-001` started at **10:57 UTC on 22 October**. Four public reference controllers are executing preparation, handling, weighing, own-room routing, guarded 3D compression and archive jobs. Whole-workflow, detour and scientific qualification remains pending.
+- `native-room-spatial-heterogeneous-001` started at **10:57 UTC on 22 October**. Four public reference controllers completed preparation, handling, weighing, own-room routing, guarded 3D compression and archive jobs. All four archived outcomes were independently valid; 269 checks passed, with zero monitored robot/workstation contacts. The SDK returned zero and owned shutdown was verified. Reference skills do not establish autonomous model success.
 
 The scene coordinator captures actual child exit status, including startup without a simulator report. GPU ownership/parent-death cleanup and observer operation remain separate from individual clients. A missing process, not a poll timeout, establishes that a worker stopped.
+
+The [orbitable room observer](native-room-observer.md) now exposes all four frozen rooms, recorded positions and native applied material snapshots; 128 correspondence checks passed. Software qualification 062 passed 410 tests.
 
 ## Inspect and remaining scope
 

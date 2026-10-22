@@ -16,6 +16,7 @@ nativeSpatialLink.className='spatial-evidence-link';nativeFocusLabel.after(nativ
 const nativeStretchLinks=nativeText('div','','stretch-evidence-links');
 nativeStretchLinks.append(nativeText('span','Environment & physics evidence','label'));
 for(const [label,path] of [
+ ['Orbit the native room · recorded geometry + instrument states','/room.html?bundle=native-room-observer-003'],
  ['Full rooms + 3D compression · completed run','/?view=nativeLabs&native=reports%2Fnative-room-spatial-workflow-001%2Fsession%2Fphysical'],
  ['Spatial solid · orbit numerical replay','/spatial.html?run=spatial-compression-qualification-002%2Fmesh-refined'],
  ['BCC lattice · qualified numerical replay','/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-0'],

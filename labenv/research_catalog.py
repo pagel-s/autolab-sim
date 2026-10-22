@@ -33,7 +33,8 @@ def handler_for(console,supervisor=None):
     class CatalogHandler(legacy_handler_for(console)):
         def do_GET(self):
             spatial_files={'/spatial.html':('spatial.html','text/html'),'/spatial.js':('spatial.js','text/javascript'),
-                '/spatial.css':('spatial.css','text/css'),'/spatial-three.js':('vendor/three-r128.min.js','text/javascript')}
+                '/spatial.css':('spatial.css','text/css'),'/spatial-three.js':('vendor/three-r128.min.js','text/javascript'),
+                '/room.html':('room.html','text/html'),'/room.js':('room.js','text/javascript'),'/room.css':('room.css','text/css')}
             spatial_path=unquote(urlparse(self.path).path)
             if spatial_path in spatial_files:
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
