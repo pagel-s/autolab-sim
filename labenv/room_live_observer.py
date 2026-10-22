@@ -100,6 +100,8 @@ def state(root,bundle,world=0):
     current=next((w for w in report.get('worlds',[]) if w['id']==world and w.get('epoch')==own.get('epoch')),None)
     ended=next((w for w in report.get('completed_episodes',[]) if w['id']==world and w.get('epoch')==own.get('epoch')),None)
     evidence=ended or current or {}
+    from .room_instrument_observer import catalog as instrument_catalog
+    instrument_jobs=instrument_catalog(report,evidence,world,own.get('epoch'))
     procedure=None;procedure_execution=None
     if manifest.get('procedure_evidence')is not None:
         from .room_procedure_evidence import client_boundaries
@@ -117,7 +119,7 @@ def state(root,bundle,world=0):
         pose=samples[0],base_m=own['base_m'],tcp_m=own['tcp_m'],sample_m=own['sample_m'],
         event_evidence_step=report.get('steps'),events=evidence.get('events',[]),episode_status=own.get('episode_status'),execution_status=report.get('status'),execution_error=report.get('error'),
         terminal_evaluation=(ended or {}).get('terminal_evaluation'),workflow_qualification_inferred=False,native_image=None,
-        procedure=procedure,procedure_execution=procedure_execution,scope=__doc__)
+        procedure=procedure,procedure_execution=procedure_execution,instrument_catalog=instrument_jobs,scope=__doc__)
     # The PNG is replaced before metadata is written. Refuse a newer image with
     # old or changing metadata, instead of claiming an unverified camera step.
     image=owned(physical/f'world-{world}/live-frame.png',physical);metadata=owned(image.with_name('frame.json'),physical)

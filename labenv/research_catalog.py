@@ -47,6 +47,12 @@ def handler_for(console,supervisor=None):
                 query=parse_qs(urlparse(self.path).query)
                 try:return self.reply(state(ROOT,query.get('bundle',[''])[0],int(query.get('world',['0'])[0])))
                 except (OSError,ValueError,KeyError) as exc:return self.reply(dict(error=str(exc)),400)
+            if spatial_path=='/api/room-instrument':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                from .room_instrument_observer import inspection
+                query=parse_qs(urlparse(self.path).query)
+                try:return self.reply(inspection(ROOT,query.get('bundle',[''])[0],int(query.get('world',['0'])[0]),query.get('job',[''])[0]))
+                except (OSError,ValueError,KeyError,TypeError,IndexError,StopIteration)as exc:return self.reply(dict(error=str(exc)),400)
             if unquote(urlparse(self.path).path)=='/api/native/jobs':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(supervisor.snapshot() if supervisor else dict(enabled=False,jobs=[]))

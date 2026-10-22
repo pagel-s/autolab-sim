@@ -10,6 +10,7 @@ scene.add(new THREE.HemisphereLight(0xc9f3f4,0x60797b,.65));
 const key=new THREE.DirectionalLight(0xfff3dc,1.6);key.position.set(-1,-3,10);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:.2,far:30});key.shadow.bias=-.0005;scene.add(key);
 const fill=new THREE.DirectionalLight(0x9bdefb,.5);fill.position.set(8,6,8);scene.add(fill);
 let model=null,evidence=null,world=null,manifest=null,groups=new Map(),container=null,markers=null,pathGroup=null,specimen=null,robotRoot=null,request=0,playing=false,lastTime=0,imageRequest=0,imageUrl=null,liveBusy=false,livePaused=false,lastLivePose=null,lastLivePoseObserved=null,displayedEvidence=null,renderDirty=true;
+let instrumentInspection=null,instrumentLoading=false,instrumentRequest=0,latestInstrumentJobs=[],latestLiveEpoch=null,pendingLiveFocus=null;
 let target=new THREE.Vector3(3,4,.5),distance=15,azimuth=-2.1,elevation=.73;
 function positionCamera(){camera.up.set(0,0,1);camera.position.set(target.x+distance*Math.cos(elevation)*Math.cos(azimuth),target.y+distance*Math.cos(elevation)*Math.sin(azimuth),target.z+distance*Math.sin(elevation));camera.lookAt(target);camera.updateMatrixWorld();renderDirty=true;}
 function resize(){const r=el('stage').getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderDirty=true;}new ResizeObserver(resize).observe(el('stage'));positionCamera();
@@ -111,9 +112,72 @@ function renderProcedure(state){
  el('procedureClock').textContent=execution?'Own-world client journal · episode '+execution.epoch+(last?' · latest result boundary '+last.after_revision:' · no native result boundary yet')+'. Client, pose and camera clocks are separate.':'Client journal not yet available for this laboratory.';
  el('procedureRaw').textContent=JSON.stringify(p.procedure,null,2);el('procedureEvidence').href=base+manifest.procedure_evidence;
 }
+function clearInstrumentInspection(){
+ instrumentInspection=null;instrumentRequest++;instrumentLoading=false;playing=false;imageRequest++;
+ if(specimen){specimen.parent?.remove(specimen);specimen.geometry.dispose();specimen.material.dispose();specimen=null;}
+ for(const name of ['CompressionCrosshead','CompressionGuard'])groups.get('/World/'+name)?.position.set(0,0,0);
+ el('nativeImage').hidden=true;el('frame').disabled=true;el('trace').hidden=true;el('mode').value='robot';el('instrumentReadings').hidden=true;
+ document.querySelector('#nativeCapture h3').textContent='Actual native camera · independent timestamp';el('nativeImage').alt='Latest actual native camera; camera timestamp is separate from robot pose';
+ el('play').textContent=livePaused?'Resume live updates':'Pause live updates';renderDirty=true;
+}
+function resumeLive(kind='room'){
+ clearInstrumentInspection();livePaused=false;el('mode').value='robot';el('play').textContent='Pause live updates';
+ document.querySelector('#nativeCapture h3').textContent='Actual native camera · independent timestamp';
+ el('nativeImage').alt='Latest actual native camera; camera timestamp is separate from robot pose';
+ pendingLiveFocus=kind;refreshLive();
+}
+function syncInstrumentCatalog(data){
+ latestInstrumentJobs=(data.instrument_catalog||[]).filter(j=>j.ready&&j.world===data.world&&j.epoch===data.epoch);
+ const selected=el('job').value,names=latestInstrumentJobs.map(j=>j.job_id);
+ if(JSON.stringify([...el('job').options].map(o=>o.value))!==JSON.stringify(names)){
+  el('job').replaceChildren();for(const job of latestInstrumentJobs){const option=document.createElement('option');option.value=job.job_id;option.textContent=job.job_id+' · recorded · '+job.operation_status;el('job').append(option);}
+  el('job').value=names.includes(selected)?selected:names.at(-1)||'';
+ }
+ el('job').disabled=!names.length;el('mode').disabled=false;
+ el('mode').querySelector('[value=robot]').disabled=false;
+ el('mode').querySelector('[value=instrument]').disabled=!names.length;
+ el('mode').querySelector('[value=instrument]').textContent='Recorded compression readbacks';
+ el('mode').querySelector('[value=route]').disabled=true;el('material').disabled=!names.length;
+}
+async function loadInstrumentInspection(kind='material'){
+ if(!world)return;
+ const job=el('job').value,id=world.world,sequence=request,token=++instrumentRequest;
+ if(!latestInstrumentJobs.some(j=>j.job_id===job))return;
+ instrumentLoading=true;el('error').textContent='Loading actual recorded instrument readbacks…';
+ try{
+  const response=await fetch('/api/room-instrument?bundle='+encodeURIComponent(bundle)+'&world='+id+'&job='+encodeURIComponent(job),{cache:'no-store'}),data=await response.json();
+  if(!response.ok)throw Error(data.error||'Recorded instrument evidence unavailable');
+  if(sequence!==request||token!==instrumentRequest||world.world!==id)return;
+  if(data.schema_version!=='recorded-native-instrument-1'||data.world!==id||data.epoch!==latestLiveEpoch||data.job_id!==job||data.interpolation!==false||data.robot_poses_included!==false||data.scientific_success_inferred!==false||data.snapshots.length!==6)throw Error('Instrument response differs from selected world/job');
+  instrumentInspection=data;playing=false;el('mode').value='instrument';el('frame').disabled=false;el('frame').max=data.snapshots.length-1;el('frame').value=0;
+  el('play').textContent='Play recorded snapshots';el('play').disabled=false;el('nativeCapture').hidden=false;el('trace').hidden=false;el('trace').href=data.trace;
+  document.querySelector('#nativeCapture h3').textContent='Recorded native instrument camera';el('nativeImage').alt='Original native camera at the selected applied mesh/actuator snapshot';
+  el('error').textContent='';showInstrumentInspection();focus(kind);
+ }catch(error){if(sequence===request&&token===instrumentRequest){el('error').textContent=error.message;el('mode').value=instrumentInspection?'instrument':'robot';if(instrumentInspection)el('job').value=instrumentInspection.job_id;}}
+ finally{if(token===instrumentRequest)instrumentLoading=false;}
+}
+function showInstrumentInspection(){
+ if(!instrumentInspection)return;
+ const data=instrumentInspection,index=+el('frame').value,snapshot=data.snapshots[index];
+ if(specimen){specimen.parent?.remove(specimen);specimen.geometry.dispose();specimen.material.dispose();}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(snapshot.points_m.flat(),3));geo.setIndex(data.triangles.flat());geo.computeVertexNormals();
+ specimen=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xf0a45a,roughness:.38,metalness:.25,side:THREE.DoubleSide}));container.add(specimen);
+ if(robotRoot)robotRoot.visible=false;if(markers)markers.visible=false;
+ const origin=model.root_positions_m.CompressionCrosshead;groups.get('/World/CompressionCrosshead')?.position.fromArray(snapshot.crosshead_pose_m.map((v,i)=>v-origin[i]));
+ groups.get('/World/CompressionGuard')?.position.set(0,0,data.guard_closed_z_m-model.root_positions_m.CompressionGuard[2]);
+ el('command').textContent='Recorded compression · '+data.job_id;el('mass').textContent='Not sampled in this instrument snapshot';
+ el('force').textContent=snapshot.force_N.toFixed(4)+' N';el('height').textContent=(snapshot.height_m*1000).toFixed(3)+' mm';el('energy').textContent=snapshot.energy_J.toExponential(4)+' J';
+ el('instrumentReadings').hidden=false;el('inspectionForce').textContent=el('force').textContent;el('inspectionHeight').textContent=el('height').textContent;el('inspectionEnergy').textContent=el('energy').textContent;
+ el('event').textContent='Recorded acquisition: '+data.operation_status+(data.operation_reason?' · '+data.operation_reason:'')+'. Scientific validity is separate.';
+ el('outcome').textContent=data.material_validity;
+ el('snapshot').textContent='RECORDED instrument readback '+(index+1)+' / '+data.snapshots.length+' · world '+data.world+' · episode '+data.epoch+' · native step '+snapshot.step+' · solver '+snapshot.provider_time_s.toFixed(3)+' s · no interpolation';
+ el('cameraStep').textContent='Original camera at the same captured native step '+snapshot.step+'. Current live robot poses are not displayed.';
+ el('viewLabel').textContent='RECORDED NATIVE MESH + ACTUATOR READBACK';el('trackingLegend').textContent='Robot hidden. Other room geometry remains authored. Inspection does not pause physics.';
+ nativeImage(snapshot);renderDirty=true;
+}
 function liveHeader(state){
  const owner=state.runtime.both_processes_verified;
- const age=livePaused&&lastLivePoseObserved?lastLivePoseObserved.age+(performance.now()-lastLivePoseObserved.wall)/1000:state.pose_age_s;el('audit').textContent=(owner?'Owner verified':'No verified live owner')+' · displayed pose age '+age.toFixed(1)+' s · '+manifest.num_worlds+' laboratories · '+(state.procedure?'model procedure / reference motion':'reference motion skills');
+ const age=livePaused&&lastLivePoseObserved?lastLivePoseObserved.age+(performance.now()-lastLivePoseObserved.wall)/1000:state.pose_age_s;el('audit').textContent=(owner?'Owner verified':'No verified live owner')+' · '+(instrumentInspection?'recorded instrument inspection':'displayed pose age '+age.toFixed(1)+' s')+' · '+manifest.num_worlds+' laboratories · '+(state.procedure?'model procedure / reference motion':'reference motion skills');
 }
 async function refreshLive(){
  if(liveBusy||!world||manifest?.schema_version!=='native-live-room-observer-1')return;
@@ -123,9 +187,12 @@ async function refreshLive(){
   if(!response.ok)throw Error(data.error||'Live evidence unavailable');
   if(data.schema_version!=='native-live-room-state-1'||data.world!==id||data.pose?.epoch!==data.epoch)throw Error('Live response does not match this laboratory and epoch');
   if(sequence!==request||id!==world.world)return;
-  liveHeader(data);renderProcedure(data);el('error').textContent='';
+  if(instrumentInspection&&instrumentInspection.epoch!==data.epoch)clearInstrumentInspection();
+  latestLiveEpoch=data.epoch;syncInstrumentCatalog(data);liveHeader(data);renderProcedure(data);if(!instrumentLoading)el('error').textContent='';
+  if(instrumentInspection)return;
   if(livePaused&&lastLivePose){el('snapshot').textContent='Updates paused at native step '+lastLivePose.step+'. The displayed pose is the last inspected record; '+(data.runtime.both_processes_verified?'owner still verified.':'no verified live owner.');return;}
-  lastLivePose=data.pose;lastLivePoseObserved={age:data.pose_age_s,wall:performance.now()};showRobot(data.pose);markers.base.position.fromArray(data.base_m);markers.tcp.position.fromArray(data.tcp_m);markers.sample.visible=false;
+  lastLivePose=data.pose;lastLivePoseObserved={age:data.pose_age_s,wall:performance.now()};showRobot(data.pose);markers.visible=true;markers.base.position.fromArray(data.base_m);markers.tcp.position.fromArray(data.tcp_m);markers.sample.visible=false;
+  if(pendingLiveFocus){focus(pendingLiveFocus);pendingLiveFocus=null;}
   const command=data.pose.command;el('command').textContent=command.requested_action?.action||command.kind;
   const eventStep=Math.min(data.steps,data.event_evidence_step),m=massLineageAt([{epoch:data.epoch,events:data.events}],eventStep,data.epoch);
   el('mass').textContent=m.mass===null?'Not observed':(m.mass*1000).toFixed(3)+' g'+(m.unknown?' · freshness unavailable':m.stale?' · stale':'');
@@ -140,15 +207,17 @@ async function refreshLive(){
    const camera=data.native_image,bytes=Uint8Array.from(atob(camera.png_base64),c=>c.charCodeAt(0));
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
    if(digest!==camera.sha256)throw Error('Native camera bytes changed in observation');
-   if(sequence!==request)return;
+   if(sequence!==request||instrumentInspection||livePaused)return;
    el('nativeCapture').hidden=false;el('nativeImage').hidden=false;el('nativeImage').src='data:image/png;base64,'+camera.png_base64;
    el('cameraStep').textContent='Actual camera step '+camera.step+' · image age '+camera.age_s.toFixed(1)+' s at read; separate from pose/event steps.';
   }else{el('nativeImage').hidden=true;el('cameraStep').textContent='A matching, stable camera/metadata pair is not yet available.';}
- }catch(error){el('procedurePanel').hidden=true;el('audit').textContent='Live evidence refresh unavailable · last displayed poses retained';el('error').textContent=error.message;}
+ }catch(error){if(sequence===request&&id===world?.world){el('procedurePanel').hidden=true;el('audit').textContent='Live evidence refresh unavailable · last displayed poses retained';el('error').textContent=error.message;}}
  finally{liveBusy=false;}
 }
 async function loadLiveWorld(){
+ clearInstrumentInspection();latestInstrumentJobs=[];latestLiveEpoch=null;pendingLiveFocus=null;
  const sequence=++request;playing=false;evidence=null;el('decisionPanel').hidden=true;el('procedurePanel').hidden=true;lastLivePose=null;lastLivePoseObserved=null;el('play').disabled=true;el('frame').disabled=true;
+ el('audit').textContent='Loading selected laboratory evidence…';el('snapshot').textContent='Waiting for selected laboratory; previous geometry is not current evidence.';for(const name of ['force','height','energy'])el(name).textContent='—';
  el('command').textContent='Waiting for this laboratory';el('mass').textContent='Not yet observed for this laboratory';el('outcome').textContent='Waiting for own-world evidence';el('nativeImage').hidden=true;el('cameraStep').textContent='Waiting for this laboratory camera';
  try{
   const selected=manifest.worlds.find(w=>w.world===+el('world').value);
@@ -167,8 +236,8 @@ async function loadLiveWorld(){
 }
 async function loadWorld(){if(manifest?.schema_version==='native-live-room-observer-1')return loadLiveWorld();const sequence=++request;playing=false;displayedEvidence=null;el('decisionPanel').hidden=true;el('command').textContent='Loading own-world evidence';el('mass').textContent='Not loaded for this laboratory';el('outcome').textContent='Loading own-world outcomes';el('play').disabled=true;el('frame').disabled=true;try{const selected=manifest.worlds.find(w=>w.world===+el('world').value);const [data,ev,robotData]=await Promise.all([hashed(base+selected.scene,manifest.files_sha256[selected.scene]),hashed(base+selected.evidence,manifest.files_sha256[selected.evidence]),selected.robot?hashed(base+selected.robot,manifest.files_sha256[selected.robot]):null]);if(sequence!==request)return;world=selected;model=data;evidence=ev;setupDecisions();el('job').replaceChildren();for(const job of ev.jobs){const option=document.createElement('option');option.value=job.job_id;option.textContent=job.job_id+' · '+job.specimen_id;el('job').append(option);}createScene(data);createRobot(robotData);makeTracking();el('robot').disabled=!ev.robot_samples?.length;el('layout').textContent=world.network.room.layout_configuration?.id||world.network.id;el('stations').textContent=world.network.room.size_m.join(' × ')+' m · '+world.network.room.physical_route.length+' functional ports / '+world.network.room.workstations.length+' present stations';el('outcome').textContent=(manifest.evidence_kind==='unsuccessful_terminal_record'?'UNSUCCESSFUL WORKFLOW · original audit failed. ':manifest.evidence_kind==='audited_incomplete_workflow_record'?'INCOMPLETE / UNSCORED EPISODES · execution integrity audited. ':'')+(world.outcome_summary?'Recorded outcomes: '+world.outcome_summary.operational_success+' completed · '+world.outcome_summary.scientific_valid+' scientifically valid · '+world.outcome_summary.scientific_invalid+' invalid · '+world.outcome_summary.scientific_unscored+' unscored. ':'Recorded final outcomes: '+world.scientific_valid_episodes+' scientifically valid / '+evidence.episodes.length+' closed episodes. ')+'These are terminal outcomes, not scores for the selected snapshot.';el('provenance').textContent=data.objects.length+' USD-derived objects; scene and evidence SHA256 checked in this browser. Native audit artifact verified separately ('+manifest.room_audit.checks+' checks). '+(ev.robot_samples?.length?'Articulation mode applies actual discrete native link poses to their authored visual meshes; other modes retain their original samples.':'Original robot link poses were not recorded, so no articulated motion is invented.');el('console').href='/?view=nativeLabs&native='+encodeURIComponent(manifest.physical_run);el('mode').querySelector('[value=instrument]').disabled=!ev.jobs.length;el('mode').querySelector('[value=robot]').disabled=!ev.robot_samples?.length;el('mode').querySelector('[value=robot]').textContent=ev.robot_sample_source==='trajectory_progress'?'Native robot poses · all recorded phases':'Native robot poses · navigation samples';if(!ev.jobs.length&&el('mode').value==='instrument'||!ev.robot_samples?.length&&el('mode').value==='robot')el('mode').value='route';setMode();focus('room');el('play').disabled=false;el('frame').disabled=false;}catch(error){fail(error);}}
 function fail(error){playing=false;el('decisionPanel').hidden=true;el('procedurePanel').hidden=true;el('error').textContent=error.message;el('play').disabled=true;el('frame').disabled=true;}
-el('world').onchange=loadWorld;el('job').onchange=()=>{if(el('mode').value==='instrument')setMode();};el('mode').onchange=()=>{try{setMode();}catch(e){fail(e);}};el('frame').oninput=()=>{playing=false;el('play').textContent='Play recorded snapshots';show();};
-el('play').onclick=()=>{if(manifest?.schema_version==='native-live-room-observer-1'){livePaused=!livePaused;el('play').textContent=livePaused?'Resume live updates':'Pause live updates';refreshLive();return;}playing=!playing;el('play').textContent=playing?'Pause recorded snapshots':'Play recorded snapshots';if(+el('frame').value===+el('frame').max)el('frame').value=0;lastTime=performance.now();};el('walls').onchange=()=>{applyWalls();};el('path').onchange=()=>{if(pathGroup)pathGroup.visible=el('path').checked;renderDirty=true;};el('overview').onclick=()=>focus('room');el('robot').onclick=()=>{if(manifest?.schema_version==='native-live-room-observer-1'){focus('robot');return;}if(!evidence?.robot_samples?.length)return;if(el('mode').value!=='robot'){el('mode').value='robot';setMode();}focus('robot');};el('instrument').onclick=()=>{if(currentJob()&&el('mode').value!=='instrument'){el('mode').value='instrument';setMode();}focus('instrument');};el('material').onclick=()=>{if(!currentJob())return;el('mode').value='instrument';setMode();focus('material');};
-function animate(now){requestAnimationFrame(animate);if(playing&&evidence&&now-lastTime>(el('mode').value==='instrument'?800:90)){const next=+el('frame').value+1;if(next>+el('frame').max){playing=false;el('play').textContent='Play recorded snapshots';}else{el('frame').value=next;show();}lastTime=now;}if(renderDirty){renderer.render(scene,camera);renderDirty=false;}}requestAnimationFrame(animate);
+el('world').onchange=loadWorld;el('job').onchange=()=>{if(manifest?.schema_version==='native-live-room-observer-1'){loadInstrumentInspection();return;}if(el('mode').value==='instrument')setMode();};el('mode').onchange=()=>{if(manifest?.schema_version==='native-live-room-observer-1'){if(el('mode').value==='instrument')loadInstrumentInspection();else resumeLive();return;}try{setMode();}catch(e){fail(e);}};el('frame').oninput=()=>{playing=false;el('play').textContent='Play recorded snapshots';if(instrumentInspection)showInstrumentInspection();else show();};
+el('play').onclick=()=>{if(instrumentInspection){playing=!playing;el('play').textContent=playing?'Pause recorded snapshots':'Play recorded snapshots';if(+el('frame').value===+el('frame').max)el('frame').value=0;lastTime=performance.now();return;}if(manifest?.schema_version==='native-live-room-observer-1'){livePaused=!livePaused;el('play').textContent=livePaused?'Resume live updates':'Pause live updates';refreshLive();return;}playing=!playing;el('play').textContent=playing?'Pause recorded snapshots':'Play recorded snapshots';if(+el('frame').value===+el('frame').max)el('frame').value=0;lastTime=performance.now();};el('walls').onchange=()=>{applyWalls();};el('path').onchange=()=>{if(pathGroup)pathGroup.visible=el('path').checked;renderDirty=true;};el('overview').onclick=()=>{if(instrumentInspection)resumeLive('room');else focus('room');};el('robot').onclick=()=>{if(manifest?.schema_version==='native-live-room-observer-1'){if(instrumentInspection)resumeLive('robot');else focus('robot');return;}if(!evidence?.robot_samples?.length)return;if(el('mode').value!=='robot'){el('mode').value='robot';setMode();}focus('robot');};el('instrument').onclick=()=>{if(currentJob()&&el('mode').value!=='instrument'){el('mode').value='instrument';setMode();}focus('instrument');};el('material').onclick=()=>{if(manifest?.schema_version==='native-live-room-observer-1'){loadInstrumentInspection();return;}if(!currentJob())return;el('mode').value='instrument';setMode();focus('material');};
+function animate(now){requestAnimationFrame(animate);if(playing&&(evidence||instrumentInspection)&&now-lastTime>(el('mode').value==='instrument'?800:90)){const next=+el('frame').value+1;if(next>+el('frame').max){playing=false;el('play').textContent='Play recorded snapshots';}else{el('frame').value=next;if(instrumentInspection)showInstrumentInspection();else show();}lastTime=now;}if(renderDirty){renderer.render(scene,camera);renderDirty=false;}}requestAnimationFrame(animate);
 renderer.domElement.addEventListener('webglcontextrestored',()=>{renderDirty=true;});
 (async()=>{try{manifest=await hashed(base+'manifest.json');if(!['native-room-observer-1','native-live-room-observer-1'].includes(manifest.schema_version))throw Error('Unsupported native room export');if(manifest.schema_version==='native-room-observer-1')await hashed(manifest.room_audit.path,manifest.room_audit.sha256);for(const w of manifest.worlds){const option=document.createElement('option');option.value=w.world;option.textContent='World '+w.world+' · '+(w.network.room.layout_configuration?.id||w.network.id);el('world').append(option);}el('audit').textContent=manifest.schema_version==='native-live-room-observer-1'?'Checking native process and pose evidence…':(manifest.outcome_summary?'Recorded · '+manifest.num_worlds+' laboratories · '+manifest.outcome_summary.operational_success+' completed · '+manifest.outcome_summary.scientific_valid+' valid · '+manifest.outcome_summary.scientific_unscored+' unscored':'Recorded run · original workflow audit '+(manifest.room_audit.status||'passed')+' · '+manifest.num_worlds+' laboratories');el('manifest').href=base+'manifest.json';for(const limit of manifest.limits){const item=document.createElement('li');item.textContent=limit;el('limits').append(item);}await loadWorld();if(manifest.schema_version==='native-live-room-observer-1')setInterval(refreshLive,1500);}catch(error){fail(error);}})();

@@ -5,6 +5,7 @@ from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from labenv.room_procedure_evidence import observer_assessment_bound
+from labenv.room_instrument_assessment import assessment_bound as instrument_assessment_bound
 p=argparse.ArgumentParser()
 p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json')
 p.add_argument('--stretch-audit',default='reports/stretch-closure-006/qualification.json',help='Explicit bounded stretch audit artifact, relative to repository root')
@@ -21,10 +22,11 @@ p.add_argument('--room-tool-campaign',default='native-room-plan-campaign-tools-0
 p.add_argument('--room-arena-run',default='native-room-arena-runner-002',help='Explicit upstream Arena external furnished-room runner qualification')
 p.add_argument('--workspace-probe',default='room-decision-workspace-007',help='Explicit local-model public-interface probe; not a physical success gate')
 p.add_argument('--workspace-audit',default='room-decision-workspace-audit-009',help='Independent audit of the declared interface probe')
-p.add_argument('--room-observer-check',default='native-room-observer-check-022',help='Explicit frozen-room observer correspondence assessment')
-p.add_argument('--articulation-observer-check',default='native-room-observer-check-021',help='Explicit recorded-articulation correspondence assessment')
-p.add_argument('--decision-observer-check',default='native-room-model-observer-check-005',help='Explicit model-decision observer correspondence assessment')
-p.add_argument('--live-room-check',default='native-room-live-check-014',help='Explicit point-in-time live-room observation assessment')
+p.add_argument('--room-observer-check',default='native-room-observer-check-023',help='Explicit frozen-room observer correspondence assessment')
+p.add_argument('--articulation-observer-check',default='native-room-observer-check-024',help='Explicit recorded-articulation correspondence assessment')
+p.add_argument('--decision-observer-check',default='native-room-model-observer-check-006',help='Explicit model-decision observer correspondence assessment')
+p.add_argument('--live-room-check',default='native-room-live-check-015',help='Explicit point-in-time live-room observation assessment')
+p.add_argument('--instrument-observer-check',default='native-room-instrument-observer-check-003',help='Explicit recorded native material/actuator/camera correspondence assessment; separate from a live-owner check')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -359,6 +361,9 @@ def live_room_observer_bound(d):
  return observer_assessment_bound(ROOT,d)
 artifact('native_live_room_inspection','reports/'+a.live_room_check+'/qualification.json',live_room_observer_bound,
  'Point-in-time read-only live room correspondence: frozen USD, own native link/sample/command records, independently verified coordinator/SDK identities, and native PNG transport. Pose/event/camera clocks are separate. A passed observer check does not qualify the workflow or promise a still-running worker.')
+artifact('native_recorded_instrument_inspection','reports/'+a.instrument_observer_check+'/qualification.json',
+ lambda d:instrument_assessment_bound(ROOT,ROOT/'reports'/a.instrument_observer_check,d),
+ 'Recorded read-only material inspection in each actual native room: six captured mesh/actuator readbacks, original matching PNGs, solver force/height/energy, frozen configuration and world/job/epoch identity. No interpolation, live-owner, scientific-success or empirical-material qualification is inferred.')
 artifact('native_absolute_support_endpoint','reports/native-support-endpoint-003/session-audit.json',
  lambda d:native_session_bound(d,'native-support-endpoint-003') and d.get('scientific_valid_episodes')==4 and d.get('scientific_unscored_episodes')==0,
  'Two native Gym laboratories, two epochs each: actual 30 mm absolute withdrawal, repeated observed no-effect, unchanged fresh mass/assay, refused acceptance when measurements are missing and per-world resets. Reference fixture qualification; not model improvement or furnished-room success.')

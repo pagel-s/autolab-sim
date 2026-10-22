@@ -1,15 +1,26 @@
 # Experiment runbook
 
-For the current shared model-authored procedure, use the
-[procedure-to-physics observer guide](live-procedure-evidence.md) and
-[open its live furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-010).
-It separates recorded authorship, requested commands, native device refusals,
-actual poses/cameras and scientific outcomes. Observer 015 is current; 014's
-218-check correspondence assessment and software qualification 124's 593 tests
-are the latest versions. No physical success follows from those observer checks.
+For the completed shared model-authored procedure, use the
+[material inspection guide](recorded-native-material-inspection.md) and
+[open its furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-010).
+Select **Inside material** to inspect six native mesh/actuator/camera snapshots
+with their exact force, height and strain energy, or **Robot & recovery** for
+the last native poses. All four workflows archived; **two conclusions are valid
+and two invalid**. The view reports stopped workers. It does not imply live model
+inference or rehearsal benefit. Observer 016 is current. Recorded instrument
+assessment 003 passed 117 checks; software qualification 126 passed 605 tests.
 
-Current supervised queue: exact model-procedure transfer 003 → predeclared MPM
-coordinate/isolation diagnosis 001 → actual upstream Arena room runner 003.
+The [actual running Arena rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-011)
+have a separate verified owner/pose/camera channel; assessment 015 passed 77
+point-in-time correspondence checks. Complete four-room/two-epoch qualification
+is pending. Historical room/articulation/decision compatibility assessments
+023/024/model-006 passed 132/86/205 checks. Recorded and live inspection have
+separate readiness gates, with **54 passed, 36 not passed and two pending** out
+of 92 checks; these counts do not imply complete-platform readiness.
+
+Supervised sequence: exact model-procedure transfer 003 (finished) → predeclared
+MPM coordinate/isolation diagnosis 001 (finished, 11/70 controls failed) → actual
+upstream Arena room runner 003 (physically running).
 Owner records are `development-owned-qualification-028/verified-owner.json`,
 `development-owned-qualification-029/launch.json` and
 `development-owned-qualification-030/launch.json` under `reports/`.
@@ -27,8 +38,8 @@ checks over 56 calls. Physical continuation 002 failed before simulation, during
 frozen-room validation; its traceback and exact-owner absence are retained in
 `reports/room-probe-startup-failure-002`. At 22:13 UTC the observer server was also
 absent. Supervised observer 012 was restored and host/HTTP verified at 22:19 UTC.
-Fresh unchanged-plan transfer 003 is physically running under owner 028, with
-declared and observed CPU affinity 16–31. No scientific outcome is yet claimed.
+Fresh unchanged-plan transfer 003 completed under owner 028, with declared and
+observed CPU affinity 16–31: 144,984 shared steps, two valid/two invalid conclusions.
 Full suites 116/117 crashed; unchanged suite 118 passed 579 tests under that CPU
 affinity. This does not establish a crash cause or general fix. Observer 013
 subsequently loaded strict diagnostic-Python-flag parsing; fresh live assessment

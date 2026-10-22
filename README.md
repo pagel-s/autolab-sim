@@ -3,10 +3,23 @@
 The [new live procedure view](http://127.0.0.1:8788/room.html?bundle=native-room-live-010)
 shows the exact recorded model-authored procedure beside own-world requested,
 completed and refused device operations, actual robot poses and native cameras.
-One shared procedure and reference motion are explicitly labeled. Live
-correspondence passed 218 checks; current-source software qualification passed
-593 tests. This is observer evidence, not scientific success. See the
-[procedure observer guide](docs/live-procedure-evidence.md).
+Select **Inside material** for six actual captured deformation/actuator states
+with matching force, height, strain energy and native camera evidence. One shared
+procedure and reference motion are explicitly labeled. Recorded instrument
+correspondence passed **117 checks across four rooms**; software qualification
+126 passed **605 tests**. See the [material inspection guide](docs/recorded-native-material-inspection.md).
+
+**Latest model-plan result:** the unchanged local 14B procedure completed all four
+furnished-room workflows over **144,984 shared physics steps**, with **two valid
+and two invalid conclusions**, all four archived. Independent review confirmed
+369 authorship, 261 physical and 13 cross-stage checks. The plan omitted support
+withdrawal; operational completion does not establish conclusion protection or
+rehearsal benefit. The completed view reports no verified live owner.
+
+The [fresh upstream Arena four-room run](http://127.0.0.1:8788/room.html?bundle=native-room-live-011)
+is physically running under reference control. Its separate point-in-time live
+assessment passed **77 checks**. Complete two-epoch qualification remains pending;
+this is an external Gym/stock-runner bridge, not native Arena manager registration.
 
 New [device contracts, whole-procedure proposals and explicit local reasoning](docs/procedure-tools-and-reasoning.md)
 are implemented with reserved evaluation cases and independently bound HTTP
@@ -15,7 +28,7 @@ passes provenance, while the resulting procedure remains scientifically unqualif
 The local 14B reasoning probe completed a seven-command procedure with 369
 provenance checks passed. Its physical continuation failed during room-validation
 startup, before simulation; the cause remains unestablished. Fresh supervised
-continuation 003 is physically running. Full suites 116/117 also crashed; the
+continuation 003 completed with the mixed scientific outcomes above. Full suites 116/117 also crashed; the
 unchanged suite 118 passed **579 tests** under declared CPU affinity 16–31.
 This is not a proven crash cause or general fix. Fatal worker exits now retain durable status and stderr;
 the earlier CPU regression crash remains unresolved failure evidence.
@@ -24,6 +37,10 @@ MPM matrix 004 crashed during refinement. Its independent partial assessment
 passed 130/133 checks and rejected qualification. The isolated same-source fine
 case then completed, but duplicate elastic worlds differed by **51% in peak force**
 against the unchanged 2% limit. Richer cyclic material physics remains unqualified.
+The subsequent four-case coordinate/isolation diagnostic completed but failed
+11 of 70 controls, including approximately 28–34% duplicate peak-force differences
+and a neighbor-material intervention. Its negative result is retained separately;
+it does not qualify MPM plasticity or native instrument coupling.
 
 New [editable procedure drafts](docs/editable-procedure-drafts.md) let the model
 undo/clear its own unexecuted prefix and identify repeated frozen rehearsal reads.
@@ -83,7 +100,7 @@ verified sampling from 4096 simulated preparations. Its source comparison has
 only one exact recipe match and missing controls, so empirical validity remains
 unestablished. The provider retains its unvalidated label.
 
-**Latest local-model result:** [inspect the four completed laboratories](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical). All eight 4B-model episodes exhausted their command budgets: zero task completions, eight unscored outcomes. The 649-check audit passed execution/provenance integrity, not scientific success. Model and native workers exited. The separate 14B procedure-tools campaign also exhausted authorship before a terminal acceptance command; no rehearsal or final physical phase ran.
+**Earlier independent model-actor result:** [inspect the four completed laboratories](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical). All eight 4B-model episodes exhausted their command budgets: zero task completions, eight unscored outcomes. The 649-check audit passed execution/provenance integrity, not scientific success. Model and native workers exited. The separate 14B procedure-tools campaign also exhausted authorship before a terminal acceptance command; no rehearsal or final physical phase ran.
 
 **Completed reference room inspector:** [inspect the four recorded laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
 Select a world, orbit the furnished room, focus its actual articulated robot, or

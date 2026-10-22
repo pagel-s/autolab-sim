@@ -87,7 +87,12 @@ physical/scientific assessment.
   Its exact unchanged physical continuation 002 failed during frozen-room
   validation before simulation. The traceback and exact-owner absence are
   retained in `reports/room-probe-startup-failure-002`. Scientific validity
-  and useful revision remain unqualified.
+  and useful revision were not qualified by that startup attempt. Fresh
+  continuation 003 completed all four furnished-room workflows: two valid and
+  two invalid conclusions, over 144,984 shared physics steps. Independent review
+  confirmed 261 physical and 13 cross-stage checks. It preserved the refused
+  weighing attempt and omitted support withdrawal; useful scientific protection
+  and rehearsal benefit remain open.
 
 Software qualification 118 passed 579 tests, zero failures/errors/skips, with
 unchanged sources, launched under declared CPU affinity 16–31. Suites 116/117

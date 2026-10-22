@@ -12,11 +12,12 @@ The current four-room procedure is shared across all evaluation cases. It is
 not four independent model agents. Reference odometry/IK skills perform motion.
 The UI says this explicitly and shows no fabricated live model reasoning.
 
-For the active procedure, the compact room's actual journal first recorded
+For the completed procedure, the compact room's actual journal first recorded
 transfer to compression, a refused weighing attempt at that port, completed
 compression, and the subsequent transfer request. The observer displays those
 distinct states; it supplies no repair and does not relabel a refusal as success.
-The remaining commands and scientific outcomes depend on actual execution.
+All four rooms archived; independent review confirmed two valid and two invalid
+conclusions over 144,984 shared steps. The model omitted support withdrawal.
 
 ## Use the view
 
@@ -24,6 +25,10 @@ The remaining commands and scientific outcomes depend on actual execution.
 Choose a **Laboratory** to inspect that world's journal. **Robot & recovery**
 focuses the actual recorded articulation; **Compression frame** focuses the
 instrument. The procedure list retains unrequested operations and refused results.
+**Inside material** opens the six original native deformation/actuator/camera
+captures, with exact force, height and strain energy. See the
+[recorded instrument guide](recorded-native-material-inspection.md) for separate
+clocks and scope. It does not substitute live robot poses into old assay captures.
 Expand **Exact authored procedure and evidence** to inspect original commands
 and the metadata's source hashes.
 
@@ -33,7 +38,7 @@ separate. Pausing pose updates does not stop physics. The procedure panel is a
 human observer; it never changes the agent's observations or actions.
 
 The current observer service is supervised under
-`reports/observer-native-range-015/launch.json`. A browser loading timeout is
+`reports/observer-native-range-016/launch.json`. A browser loading timeout is
 not evidence that its worker exited. Verify exact process generations before
 restarting anything. The retained initial navigation delay is not a claimed
 loading-speed improvement.
@@ -58,19 +63,22 @@ files. The maintained readiness gate checks the same current source/input bytes.
 Live assessments 013 and 014 each passed **218 correspondence checks**. Eight
 targeted software tests exercised actual retained failed-model evidence,
 changed-input rejection, fresh boundaries and bounded file admission. Full
-current-source software qualification 124 passed **593 tests**, with zero
+software qualification 124 passed **593 tests**, with zero
 failures/errors/skips. JavaScript syntax checking passed. These checks qualify
 the stated observer correspondence, not useful autonomous scientific recovery.
 
 The physical model-procedure run remains
 `reports/native-room-probe-transfer-003`; its final physical audit and scientific
-outcomes are separate from this human-view qualification. The MPM controls and
-Arena follow-up remain separate owned jobs.
+outcomes are separate from this human-view qualification. MPM coordinate controls
+finished with 11 failed checks; Arena follow-up 003 is physically running under
+its separate owner. The new live bundle 011 passed 77 point-in-time checks.
 
 
 The shared recorded views were also renewed against the current viewer: assessment
-022 passed 132 frozen-room checks, 021 passed 86 articulation checks, and model
-005 passed 205 historical decision checks. The eight historical model episodes
+023 passed 132 frozen-room checks, 024 passed 86 articulation checks, and model
+006 passed 205 historical decision checks. The eight historical model episodes
 remain unscored failures. `scripts/check_lab_readiness.py --local` now defaults
-to those assessed versions and live 014; it does not promote them to scientific
-or complete-platform success.
+to those assessed versions, live 015 and the separate recorded-instrument
+assessment 003 (117 checks across four rooms). Software qualification 126 passed
+605 tests. These do not promote observer correspondence to scientific or
+complete-platform success.
