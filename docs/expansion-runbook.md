@@ -1,5 +1,17 @@
 # Experiment runbook
 
+Current supervised queue: exact model-procedure transfer 003 → predeclared MPM
+coordinate/isolation diagnosis 001 → actual upstream Arena room runner 003.
+Owner records are `development-owned-qualification-028/verified-owner.json`,
+`development-owned-qualification-029/launch.json` and
+`development-owned-qualification-030/launch.json` under `reports/`.
+The first record contains the actual post-`taskset` exec command; do not use its
+original pre-exec launch argv as a current command identity. At the recorded
+queue inspection all three exact process generations were present. Waiting
+never implies prerequisite scientific success. Preserve all captured sources
+until their owners exit. Latest software qualification 121 passed 585 tests;
+new MPM diagnosis does not qualify nonlinear material physics.
+
 Current optional model interface and commands:
 [complete procedures, reasoning budgets and reserved cases](procedure-tools-and-reasoning.md).
 Actual local 14B reasoning probe 007 completed; audit 009 passed 369 provenance

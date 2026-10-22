@@ -72,14 +72,22 @@ def solver_reports(text):
     return result
 
 
-def solve(jobs,output,*,dt=1/240,diagnostics=False,integration_scheme='pic',collider_basis='S2',solver_iterations=1000):
+def coordinate_origins(count,layout):
+    """Declared coordinate diagnostic; world IDs still provide the isolation."""
+    if type(count)is not int or not 1<=count<=4 or layout not in ('translated','coincident'):
+        raise ValueError('One to four MPM worlds and explicit coordinate layout required')
+    return [[i*.2 if layout=='translated'else 0.,0.,0.]for i in range(count)]
+
+
+def solve(jobs,output,*,dt=1/240,diagnostics=False,integration_scheme='pic',collider_basis='S2',solver_iterations=1000,coordinate_layout='translated'):
     if not isinstance(jobs,list) or not 1<=len(jobs)<=4:raise ValueError('One to four independent MPM jobs required')
     jobs=[validate_job(j) for j in jobs]
+    declared_origins=coordinate_origins(len(jobs),coordinate_layout)
     if len({j['id'] for j in jobs})!=len(jobs):raise ValueError('Distinct MPM job identities required')
     if dt not in (1/120,1/240,1/480):raise ValueError('Declared MPM timestep required')
     if type(diagnostics)is not bool or integration_scheme not in ('pic','gimp') or collider_basis not in ('S2','pic8'):raise ValueError('Explicit supported MPM diagnostic/discretization options required')
     if type(solver_iterations)is not int or solver_iterations not in (1000,5000,10000):raise ValueError('Declared MPM solver budget must be 1000, 5000 or 10000 iterations')
-    output=Path(output);output.mkdir(parents=True,exist_ok=False);report=dict(status='initializing',scope=__doc__,inputs=jobs,dt_s=dt,integrated_native_instrument=False,empirically_validated=False)
+    output=Path(output);output.mkdir(parents=True,exist_ok=False);report=dict(status='initializing',scope=__doc__,inputs=jobs,dt_s=dt,coordinate_layout=coordinate_layout,world_origins_m=declared_origins,integrated_native_instrument=False,empirically_validated=False)
     def save():
         p=output/'process.tmp';p.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');p.replace(output/'process.json')
     sources=[Path(__file__),Path(__file__).with_name('mpm_compression_kernels.py')]
@@ -96,7 +104,7 @@ def solve(jobs,output,*,dt=1/240,diagnostics=False,integration_scheme='pic',coll
         builder=newton.ModelBuilder();SolverImplicitMPM.register_custom_attributes(builder);builder.gravity=wp.vec3(0.,0.,-9.81)
         particle_ranges=[];upper_ids=[];lower_ids=[];origins=[];packs=[]
         for i,job in enumerate(jobs):
-            builder.begin_world();pack=packing(job);packs.append(pack);origin=[i*.2,0.,0.];origins.append(origin);start=len(builder.particle_q)
+            builder.begin_world();pack=packing(job);packs.append(pack);origin=declared_origins[i];origins.append(origin);start=len(builder.particle_q)
             points=np.asarray(pack['points_m'])+np.asarray(origin)
             builder.add_particles(pos=points.tolist(),vel=np.zeros_like(points).tolist(),mass=[pack['particle_mass_kg']]*len(points),radius=[pack['particle_radius_m']]*len(points))
             particle_ranges.append((start,len(builder.particle_q)))

@@ -1,5 +1,12 @@
 # Cyclic material physics — experimental, not qualified
 
+The new [coordinate/isolation diagnosis](mpm-coordinate-isolation.md) freezes
+single-world, original translated, coincident-coordinate and neighbor-material
+controls before GPU execution. It is queued after exact physical-procedure owner
+028, under owned supervisor 029. No new solver result or qualification is claimed.
+Software qualification 121 passed 585 tests. The default coordinate layout and
+original numerical acceptance limits remain unchanged.
+
 Matrix 004 exited 139 during refinement. The original stale `running` record is
 preserved; the exact owner is absent and `mpm-matrix-crash-review-001` records the
 observed terminal tool result. The independent partial audit passed 130/133 checks

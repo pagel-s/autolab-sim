@@ -25,6 +25,13 @@ control, establish throughput, or demonstrate an LLM policy.
 
 ## Durable policy selections
 
+Fresh physical attempt `native-room-arena-runner-003` is queued under supervised
+owner 030 after exact MPM diagnostic owner 029. The dependency owner and its
+post-exec command/start identity were checked against the OS. It has not yet
+executed physical episodes or qualified the full runner. Its ordinary GPU lease,
+source guards and native parent-death cleanup remain in force.
+
+
 The policy now atomically checkpoints `policy.json` after construction, every
 reset notification and every action selection, before returning an action for
 delivery. A stopped rollout retains its last selected commands. The record

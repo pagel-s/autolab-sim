@@ -12,6 +12,20 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Owned development queue, 22 October:** the exact model-procedure validation 003
+continues in four furnished rooms. The new [MPM coordinate/isolation controls](mpm-coordinate-isolation.md)
+are implemented and frozen before any GPU case starts, with single-world,
+translated, coincident-coordinate and neighbor-material intervention cases.
+They preserve the original duplicate-response threshold and cannot award full
+numerical/native/empirical qualification. Owner **029** is verified waiting for
+exact procedure supervisor **028**, using its observed post-exec command identity.
+The fresh upstream Arena four-room/two-epoch attempt **003**, with durable policy
+selection records, is under owner **030**, verified waiting for owner 029.
+`development-queue-20261022-001/observation.json` binds all three live OS identities.
+No queued-job success is inferred. Latest software qualification **121 passed 585
+tests** with unchanged sources. Completed increment **91e1071** is pushed to the
+private branch; active physical outputs remain local until finalized.
+
 **Latest engineering checkpoint, 22 October:** the live furnished-room observer's
 strict command parser now recognizes the actual `-X faulthandler`/`-u` interpreter
 flags while rejecting `-c`, `-m`, unknown/repeated options, wrong outputs, session
@@ -700,7 +714,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations executed with distinct simulated endpoint observations. A 4096-preparation study verified conditional sampling with 15 checks and six auditor checks; empirical comparison had only one compatible recipe and missing controls | Empirical validity of the endpoint surrogate remains open; obtain compatible independent data/controls. General agent-selected repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. The new four-room model decision replay passed 205 correspondence and five mutation checks, preserving failed/unscored tasks. Optional evidence-ledger model prompts are independently audited; latest software qualification passed 577 tests | Fresh physical campaign/decision integration, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. The new four-room model decision replay passed 205 correspondence and five mutation checks, preserving failed/unscored tasks. Optional evidence-ledger model prompts are independently audited; latest software qualification passed 585 tests | Fresh physical campaign/decision integration, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

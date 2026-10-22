@@ -1,6 +1,6 @@
 import math
 import unittest
-from labenv.mpm_compression import packing,validate_job,platen_height,cycle_work,solver_reports,solve
+from labenv.mpm_compression import packing,validate_job,platen_height,cycle_work,solver_reports,solve,coordinate_origins
 
 
 def job():
@@ -8,6 +8,13 @@ def job():
 
 
 class MpmCompressionTests(unittest.TestCase):
+    def test_coordinate_diagnostic_preserves_default_translation_and_rejects_unknown_modes(self):
+        self.assertEqual(coordinate_origins(3,'translated'),[[0.,0.,0.],[.2,0.,0.],[.4,0.,0.]])
+        self.assertEqual(coordinate_origins(3,'coincident'),[[0.,0.,0.]]*3)
+        for count,layout in [(True,'translated'),(0,'translated'),(5,'coincident'),(2,'undeclared')]:
+            with self.assertRaises(ValueError):coordinate_origins(count,layout)
+        with self.assertRaisesRegex(ValueError,'coordinate layout'):solve([job()],'/not-created',coordinate_layout='undeclared')
+
     def test_solver_diagnostics_preserve_budget_and_missing_evidence(self):
         text='Warp initialization notice\nGauss-Seidel batched terminated after 1000 iterations with residuals 1.25e-5, 4.0e-6\n'
         reports=solver_reports(text)
