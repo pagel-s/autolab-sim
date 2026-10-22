@@ -32,15 +32,18 @@ class MaterialsScientist:
         temp.write_text(json.dumps(report, indent=2) + '\n')
         temp.replace(self.output)
 
-    def select(self, candidates, released_scores, remaining):
+    def select(self, candidates, released_scores, remaining,*,pending_candidates=()):
         if type(remaining) is not int or remaining <= 0:
             raise ValueError('Positive remaining experimental budget required')
         # Reconstruct exact public fields; accidental upstream private fields
         # never reach the model or acquisition tool.
         public = [dict(id=c['id'], geometry={k: c['geometry'][k] for k in ('n', 'theta', 'r', 't')},
                        tested=c['tested']) for c in candidates]
+        pending=list(pending_candidates)
+        if len(set(pending))!=len(pending) or set(pending)-{c['id'] for c in public if not c['tested']} or set(pending)&set(released_scores):raise ValueError('Pending specimens must be distinct, available and unmeasured')
         reference = propose(public, released_scores)
-        choices = sorted(c['id'] for c in public if not c['tested'] and c['id'] not in released_scores)
+        choices = sorted(c['id'] for c in public if not c['tested'] and c['id'] not in released_scores and c['id'] not in pending)
+        if not choices:raise ValueError('No unreserved candidates remain')
         # Rotate numbering without looking at outcomes or reference recommendation.
         offset = len(self.trace) % len(choices)
         choices = choices[offset:] + choices[:offset]
@@ -53,6 +56,9 @@ class MaterialsScientist:
             source_scope='Finite published experimental library, not new experiments or a constitutive simulation. Unseen outcomes and the true optimum are unavailable.',
             previous_decisions=[dict(candidate=r.get('candidate'),rationale=r.get('rationale')) for r in self.trace],
             choices=dict(enumerate(choices)))
+        if pending:
+            context['pending_selected_candidates']=pending
+            context['batch_scope']='These selected specimens await physical execution. They have no released result and supply no GP observation. Choose another available specimen for the same batch.'
         messages = [dict(role='system', content='You are a materials scientist choosing budgeted experiments. Balance promising predictions and useful exploration. Use only the supplied public evidence.'),
                     dict(role='user', content=json.dumps(context))]
         row = dict(public_context=deepcopy(context), calls=[], status='requesting')

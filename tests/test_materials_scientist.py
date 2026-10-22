@@ -21,6 +21,23 @@ class FakeModel:
 
 
 class MaterialsScientistTests(unittest.TestCase):
+    def test_pending_batch_selection_is_reserved_without_a_phantom_observation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model=FakeModel('{"choice": 0}');agent=MaterialsScientist(model,'pinned',Path(tmp)/'scientist.json')
+            agent.select(self.catalog(),{'candidate-0':100.},2,pending_candidates=['candidate-1'])
+            context=json.loads(agent.output.read_text())['decisions'][0]['public_context']
+            self.assertEqual(context['completed_retrieved_scores_J_per_kg'],{'candidate-0':100.})
+            self.assertEqual(context['pending_selected_candidates'],['candidate-1'])
+            self.assertNotIn('candidate-1',context['choices'].values())
+            self.assertFalse(next(c for c in context['candidates'] if c['id']=='candidate-1')['tested'])
+            self.assertEqual(context['predictions'],[])
+    def test_already_measured_or_unknown_pending_candidate_is_refused_before_inference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model=FakeModel();agent=MaterialsScientist(model,'pinned',Path(tmp)/'scientist.json')
+            for pending in (['candidate-0'],['unknown']):
+                with self.assertRaises(ValueError):agent.select(self.catalog(),{'candidate-0':100.},2,pending_candidates=pending)
+            self.assertEqual(model.calls,[])
+
     def catalog(self):
         return [dict(id=f'candidate-{i}', tested=i == 0,
                      geometry=dict(n=8, theta=30 + i * 10, r=2, t=.7), hidden_truth=1000) for i in range(4)]

@@ -13,9 +13,11 @@ from pathlib import Path
 from .native_control_audit import contains_private_fields, source_snapshots_intact
 from .native_numeric_audit import result_matches
 from .native_scientific_plan import compile_plan, public_rehearsal_evidence,validate_physical_cases
+from .native_specimens import true_mass,cuboid_inertia,validate_specimens,DIMENSIONS_M
+from .native_recorded_audit import record_matches
 
 
-def audit_episode(physical,episode,trace):
+def audit_episode(physical,episode,trace,physical_folder=None):
     checks=[]
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
     i=episode['id'];epoch=episode['epoch'];prefix=f'world_{i}_epoch_{epoch}_'
@@ -57,23 +59,30 @@ def audit_episode(physical,episode,trace):
     for e in events:
         if e.get('action')=='withdraw':revision+=1;mass=assay=None
         elif e.get('action')=='weigh':mass=None
-        elif e.get('action')=='assay':assay=None;requested_force=e['command']['force_N']
+        elif e.get('action')=='assay':assay=None;requested_force=e['command'].get('force_N')
         elif e.get('outcome')=='mass':
             mass=e
             lineage=lineage and e.get('revision')==revision and type(e.get('mass_kg')) in (float,int) and math.isfinite(e['mass_kg']) and e['mass_kg']>0
         elif e.get('outcome')=='assay_submitted':
             jobs.append(e.get('job_id'))
-            numeric=numeric and e.get('parameters',{}).get('force_N')==requested_force
+            if physical.get('process_provider')=='recorded_compression':
+                body=physical['specimens']['specimens'][i]
+                numeric=numeric and e.get('parameters')==dict(specimen_id=body['id'],compression=body['compression'])
+            else:numeric=numeric and e.get('parameters',{}).get('force_N')==requested_force
             if physical.get('session_evidence_version',1)>=2:
                 loaded=loaded and loading is not None and loading.get('step')==e.get('step')
                 if loading is not None:
                     loaded=loaded and all(finite(loading.get(k)) for k in ('position_error_m','finger_contact_N','pan_contact_N','total_support_contact_N'))
-                    loaded=loaded and 0<=loading.get('position_error_m',1)<=.01 and 0<=loading.get('finger_contact_N',1)<=.001 and loading.get('pan_contact_N',0)>=.005 and loading.get('total_support_contact_N',0)>=.04
+                    loaded=loaded and 0<=loading.get('position_error_m',1)<=.01 and 0<=loading.get('finger_contact_N',1)<=.001 and loading.get('pan_contact_N',0)>=.005 and loading.get('total_support_contact_N',0)>=(.005 if physical.get('specimens') is not None else .04)
                 loading=None
         elif e.get('outcome')=='assay_loading_observation':loading=e
         elif e.get('outcome')=='assay':
             assay=e
-            numeric=numeric and e.get('job_id') in jobs and result_matches(physical.get('process_provider','linear'),requested_force,e.get('result',{}),require_valid_domain=False)
+            if physical.get('process_provider')=='recorded_compression':
+                body=physical['specimens']['specimens'][i]
+                matched=physical_folder is not None and record_matches(dict(specimen_id=body['id'],compression=body['compression']),e.get('result',{}),physical_folder) and math.isclose(body['mass_kg'],e.get('result',{}).get('recorded_mass_kg',0),rel_tol=1e-10,abs_tol=1e-12)
+            else:matched=result_matches(physical.get('process_provider','linear'),requested_force,e.get('result',{}),require_valid_domain=False)
+            numeric=numeric and e.get('job_id') in jobs and matched
         elif e.get('outcome')=='operation_finished' and e.get('reason')=='current_mass_and_assay_required':
             refusals=refusals and e.get('status')=='refused' and (mass is None or assay is None)
         elif e.get('outcome')=='operation_finished' and e.get('reason')=='force_outside_provider_range':
@@ -81,7 +90,8 @@ def audit_episode(physical,episode,trace):
         elif e.get('outcome')=='result_accepted':
             lineage=lineage and mass is not None and assay is not None and accepted is None
             if mass is not None and assay is not None:
-                lineage=lineage and e.get('mass_kg')==mass['mass_kg'] and e.get('revision')==revision and e.get('energy_J')==assay['result']['elastic_strain_energy_J']
+                result=assay['result'];energy=result.get('author_reported_toughness_J') if physical.get('process_provider')=='recorded_compression' else result.get('elastic_strain_energy_J')
+                lineage=lineage and e.get('mass_kg')==mass['mass_kg'] and e.get('revision')==revision and e.get('energy_J')==energy
             accepted=e
     check(prefix+'numerical_job_load_and_result',numeric)
     if physical.get('session_evidence_version',1)>=2:check(prefix+'every_job_has_actual_loaded_released_custody',loaded)
@@ -90,8 +100,8 @@ def audit_episode(physical,episode,trace):
     valid=None
     if accepted is not None:
         result=assay.get('result',{}) if assay else {}
-        domain=result.get('within_declared_domain',result.get('within_declared_small_strain_domain')) is True
-        valid=bool(lineage and numeric and domain and mass is not None and abs(mass['mass_kg']/.008-1)<=.05)
+        domain=result.get('source_integrity_verified') is True if physical.get('process_provider')=='recorded_compression' else result.get('within_declared_domain',result.get('within_declared_small_strain_domain')) is True
+        valid=bool(lineage and numeric and domain and mass is not None and abs(mass['mass_kg']/true_mass(physical,i)-1)<=.05)
     terminal=episode.get('terminal_evaluation',{});status=terminal.get('status');complete=status in ('archived','science_completed')
     check(prefix+'independent_scientific_score',terminal.get('scientifically_valid') is valid and episode.get('scientific_evaluation',{}).get('scientifically_valid') is valid)
     check(prefix+'terminal_semantics',terminal.get('world')==i and terminal.get('epoch')==epoch and terminal.get('operational_success') is complete and terminal.get('terminated') is complete and terminal.get('truncated') is (not complete) and episode.get('operations_completed') is complete)
@@ -100,7 +110,10 @@ def audit_episode(physical,episode,trace):
     if physical.get('requested_stage')=='workflow':
         grasps=[e for e in events if e.get('outcome')=='bilateral_grasp'];lifts=[e for e in events if e.get('outcome')=='lift_verified'];deposits=[e for e in events if e.get('outcome')=='verified_deposit']
         expected=2 if complete else 1
-        check(prefix+'physical_custody_and_handoffs',len(grasps)==expected and len(lifts)==expected and all(len(e.get('finger_forces_N',[]))==2 and min(e['finger_forces_N'])>.01 for e in grasps) and all(e.get('measured_lift_m',0)>.07 for e in lifts) and {e.get('station') for e in deposits}==({'measurement','archive'} if complete else {'measurement'}) and all(e.get('error_m',1)<=.01 and e.get('support_force_N',0)>=.04 for e in deposits) and sum(e.get('outcome')=='docked' for e in events)>=expected)
+        check(prefix+'physical_custody_and_handoffs',len(grasps)==expected and len(lifts)==expected and all(len(e.get('finger_forces_N',[]))==2 and min(e['finger_forces_N'])>.01 for e in grasps) and all(e.get('measured_lift_m',0)>.07 for e in lifts) and {e.get('station') for e in deposits}==({'measurement','archive'} if complete else {'measurement'}) and all(e.get('error_m',1)<=.01 and e.get('support_force_N',0)>=(.005 if physical.get('specimens') is not None else .04) for e in deposits) and sum(e.get('outcome')=='docked' for e in events)>=expected)
+    if physical.get('specimens') is not None:
+        body=physical['specimens']['specimens'][i];seen=[e for e in events if e.get('outcome')=='specimen_dynamics_observation']
+        check(prefix+'actual_specimen_mass_and_inertia',len(seen)==1 and seen[0].get('specimen_id')==body['id'] and abs(seen[0].get('mass_kg',0)/body['mass_kg']-1)<1e-5 and len(seen[0].get('inertia_kg_m2',[]))==9 and all(math.isclose(a,b,rel_tol=1e-5,abs_tol=1e-14) for a,b in zip(seen[0]['inertia_kg_m2'],cuboid_inertia(body['mass_kg']))))
     peak=physical.get('peak_workstation_contact_N',[float('inf')]*physical.get('num_envs',0))[i]
     reward=float(complete and valid is True and 0<=peak<=1.)
     check(prefix+'terminal_reward_independently_recomputed',terminal.get('reward')==reward and bool(actions) and actions[-1].get('terminal_evaluation')==terminal)
@@ -123,7 +136,7 @@ def audit_run(folder):
     traces={i:json.loads((session/f'client-world-{i}.json').read_text()) for i in range(n)}
     results=[]
     for episode in episodes:
-        i=episode['id'];epoch=episode['epoch'];result=audit_episode(physical,episode,traces[i]);checks.extend(result.pop('checks'));results.append(result)
+        i=episode['id'];epoch=episode['epoch'];result=audit_episode(physical,episode,traces[i],physical_folder);checks.extend(result.pop('checks'));results.append(result)
         check(f'world_{i}_epoch_{epoch}_closed_journal_unchanged',json.loads((physical_folder/f'episodes/world-{i}-epoch-{epoch}.json').read_text())==episode)
     resets=physical.get('episode_resets',[])
     check('exact_per_world_reset_set',Counter((r.get('world'),r.get('epoch')) for r in resets)==Counter((i,k) for i in range(n) for k in range(1,cap)))
@@ -155,6 +168,16 @@ def audit_run(folder):
     for name in ('station-network.json','backend-config.json','trajectory.jsonl','progress.json','public-control-final.json','public-observations.json'):
         if (physical_folder/name).is_file():files.append(physical_folder/name)
     files.extend(physical_folder.glob('world-*/*.png'))
+    files.extend(physical_folder.glob('recorded-curves/*.json'))
+    if physical.get('specimens') is not None:
+        data=physical['specimens'];validate_specimens(data,n)
+        specimen_files=[session/'frozen-specimens.json',physical_folder/'specimens.json']
+        check('explicit_specimens_are_the_actual_inputs',all(json.loads(p.read_text())==data for p in specimen_files))
+        dynamics=physical.get('specimen_dynamics',{})
+        masses=dynamics.get('body_mass_kg',[]);inertias=dynamics.get('body_inertia_kg_m2',[])
+        check('physical_specimen_loading_range_and_dimensions',physical.get('minimum_loaded_contact_N')==.005 and dynamics.get('dimensions_m')==list(DIMENSIONS_M)
+            and len(masses)==len(inertias)==n and all(math.isclose(masses[i],row['mass_kg'],rel_tol=1e-5) and len(inertias[i])==9 and all(math.isclose(a,b,rel_tol=1e-5,abs_tol=1e-14) for a,b in zip(inertias[i],cuboid_inertia(row['mass_kg']))) for i,row in enumerate(data['specimens'])))
+        files.extend(specimen_files)
     if physical.get('session_evidence_version',1)>=3:
         samples=[json.loads(line) for line in (physical_folder/'trajectory.jsonl').read_text().splitlines() if line.strip()]
         for episode in episodes:
@@ -216,7 +239,7 @@ def audit_run(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_run(folder);root=Path(__file__).resolve().parents[1]
-    sources=[Path(__file__),*(root/'labenv'/name for name in ('native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py'))]
+    sources=[Path(__file__),*(root/'labenv'/name for name in ('native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py')),root/'scripts/recorded_materials.py']
     directory=folder/'session-auditor';directory.mkdir(exist_ok=True)
     for source in sources:
         file=directory/source.name;file.write_bytes(source.read_bytes())

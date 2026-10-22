@@ -33,6 +33,10 @@ passed 42 checks; its two earlier catalog results use recorded-data contracts.
 The guide also documents the new real-model acquisition launcher and two-stage
 audit. Its six-trial physical/model audit passed 42/54 checks, with reference
 handling and analysis. Native mobile adaptive execution remains unqualified.
+The [native materials campaign guide](native-materials-campaigns.md) documents
+the new mass/inertia provisioning, physically loaded published provider and
+local-model batched launcher. Its terminal qualification is tracked separately;
+the passed instrument fixture alone is not a complete native adaptive campaign.
 
 ## Latest model-transfer qualification
 

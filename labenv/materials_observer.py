@@ -25,7 +25,7 @@ def materials_catalog(root):
                     bound_to_inputs=bound, artifact=str((folder / name).relative_to(root)))
 
     bases = [*sorted((root / 'reports').glob('adaptive-materials-*')),
-             *sorted((root / 'reports').glob('materials-scientist-*'))]
+             *sorted((root / 'reports').glob('materials-scientist-*')),*sorted((root/'reports').glob('native-materials-campaign-*'))]
     runs = []
     for parent in bases:
         base = parent / 'campaign' if (parent / 'campaign').is_dir() else parent
@@ -42,6 +42,7 @@ def materials_catalog(root):
             decisions.append(dict(index=index + 1, candidate=d['candidate'], method=d.get('method'),
                 rationale=rationale, explanation_declared_candidate=declared.group(1) if declared else None,
                 observations_used=d.get('observations_used'),
+                batch=d.get('batch'),pending_candidates=d.get('pending_candidates',[]),
                 remaining_before=d.get('experiments_remaining'), predictions=d.get('predictions', [])))
         pending = scientist.get('decisions', [])[-1:] if scientist else []
         trials = data.get('completed_trials')
@@ -52,15 +53,21 @@ def materials_catalog(root):
             scores = data.get('released_scores', {})
             trials = [dict(candidate=d['candidate'], score_J_per_kg=scores[d['candidate']])
                       for d in data.get('decisions', []) if d['candidate'] in scores]
+        native=parent.name.startswith('native-materials-campaign-')
+        frame_files=sorted(base.glob('batches/batch-*/session/physical/world-*/live-frame.png'))[-4:] if native else sorted((base/'frames').glob('*.png'))[-3:]
+        active_runs=[base/'batches'/b['name']/'session/physical' for b in data.get('batches',[]) if b.get('status')=='executing'] if native and data.get('status')=='running' else []
         runs.append(dict(id=str(parent.relative_to(root)), name=parent.name, status=data.get('status'),
             status_scope='Recorded report status; a running progress file alone does not verify a live process.',
-            physical=data.get('physical_execution_requested',parent.name.startswith('materials-scientist-')),
+            physical=data.get('physical_execution_requested',parent.name.startswith(('materials-scientist-','native-materials-campaign-'))),
+            native=parent.name.startswith('native-materials-campaign-'),stage=data.get('stage'),
             acquisition=data.get('acquisition','actual LLM selection; physical worker not yet started'),
             split=data.get('split'), budget=data.get('budget'), candidate_count=data.get('candidate_count'),
             active_candidate=data.get('active_candidate'), completed_trials=trials,
+            active_candidates=next((b.get('candidates',[]) for b in reversed(data.get('batches',[])) if b.get('status')=='executing'),[]) if data.get('status')=='running' else [],
+            active_native_runs=[str(p.relative_to(root)) for p in active_runs if (p/'scene.json').is_file()],
             decisions=decisions, pending_decision=dict(status=pending[0].get('status'),rationale=pending[0].get('rationale')) if pending else None,
             costs=scientist.get('costs'), result=data.get('result'), error=data.get('error'),
             physical_audit=bound_audit(base,'campaign-audit.json'), scientist_audit=bound_audit(parent,'scientist-audit.json'),
-            frames=[str(p.relative_to(root)) for p in sorted((base/'frames').glob('*.png'))[-3:]],
+            frames=[str(p.relative_to(root)) for p in frame_files],frame_versions={str(p.relative_to(root)):p.stat().st_mtime_ns for p in frame_files},
             qualification=str((base/'qualification.json').relative_to(root))))
     return dict(runs=runs, scope=__doc__)

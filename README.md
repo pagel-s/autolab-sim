@@ -4,6 +4,13 @@
 
 New development and qualification:
 
+- [Native adaptive materials](docs/native-materials-campaigns.md): actual per-body
+  mass/inertia, force weighing and loaded published compression replay. Two
+  variable-mass full mobile workflows passed 49 checks. The six-trial local-model
+  adaptive campaign is executing. Its first two complete mobile trials passed
+  49 checks, including recovery from a refused weighing. Four trials and the
+  campaign audit remain pending.
+
 - [Local scientific plan campaigns](docs/native-scientific-sessions.md#run-and-inspect):
   the pinned local model authors an initial procedure and decides whether to
   rehearse. Separate frozen mobile cases execute its exact final commands through
@@ -74,7 +81,7 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [325 tests passed](reports/native-labs-software-023/qualification.json).
+Software regression: [335 tests passed](reports/native-labs-software-027/qualification.json).
 A real GPU parent-death test passed all five lifecycle checks. Browser launch,
 stop and observer restart have runtime evidence. Eight independent reference controllers passed complete native mobile workflows
 and a 97-check transcript/physics audit. Live model/camera channels and external

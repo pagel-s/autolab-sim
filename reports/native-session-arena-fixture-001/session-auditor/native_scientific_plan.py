@@ -31,7 +31,7 @@ def compile_plan(plan):
     if not isinstance(commands,list) or not 1<=len(commands)<=20:
         raise ValueError('Scientific plans need 1..20 commands')
     kinds={'weigh':'weigh','inspect_support':'inspect','withdraw_support':'withdraw',
-           'elastic_test':'assay','accept_result':'accept'}
+           'elastic_test':'assay','compression_test':'assay','accept_result':'accept'}
     result=[];weighs=0;interventions=0
     for command in commands:
         if not isinstance(command,dict) or command.get('action') not in kinds:
@@ -45,6 +45,7 @@ def compile_plan(plan):
             if type(force) not in (int,float) or not math.isfinite(force) or not -100000<=force<0:
                 raise ValueError('Finite compressive force in [-100000,0) N required')
             compiled['force_N']=force
+        if action=='compression_test':compiled['recorded_compression']=True
         if action=='weigh':
             weighs+=1;compiled['label']='initial' if weighs==1 else 'fresh' if interventions else 'repeat'
         if action=='withdraw_support':interventions+=1
@@ -80,7 +81,12 @@ def public_rehearsal_evidence(report):
             elif e.get('outcome')=='assay':
                 result=e['result']
                 assay_current=True
-                observations.append(dict(type='assay',job_id=e['job_id'],energy_J=result['elastic_strain_energy_J'],
+                if result.get('provider')=='recorded_compression':
+                    observations.append(dict(type='assay',job_id=e['job_id'],energy_J=result['author_reported_toughness_J'],
+                        numerical_model_domain=dict(within_declared_domain=None,scope='Published compression replay; no constitutive model or deformation simulation.'),
+                        recorded_measurement={k:deepcopy(result[k]) for k in ('record','source','doi','curve_sha256','parameters_sha256','curve_rows','curve_artifact','diagnostics')},
+                        provenance='recorded_data'))
+                else:observations.append(dict(type='assay',job_id=e['job_id'],energy_J=result['elastic_strain_energy_J'],
                     numerical_model_domain=dict(within_declared_domain=result.get('within_declared_domain',result.get('within_declared_small_strain_domain')),
                         scope='Constitutive numerical model only. This flag does not assess balance loading, external support or scientific measurement validity.')))
             elif e.get('outcome')=='measurement_quality_failed':

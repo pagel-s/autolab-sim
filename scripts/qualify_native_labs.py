@@ -33,7 +33,8 @@ parser.add_argument('--control-session-id',help='Protocol 2 owner identity, not 
 parser.add_argument('--command-budget',type=int,default=20)
 parser.add_argument('--episodes-per-world',type=int,default=1,help='Protocol 2: explicit episode-boundary resets, applied only by the simulator')
 parser.add_argument('--physical-cases', type=Path, help='Frozen per-world fixture variations; private evaluator/scene input')
-parser.add_argument('--process-provider', choices=('linear','hyperelastic'),default='linear',help='Event-level numerical instrument provider; not deformable contact')
+parser.add_argument('--process-provider', choices=('linear','hyperelastic','recorded_compression'),default='linear',help='Numerical instrument or explicitly published compression replay; not deformable contact')
+parser.add_argument('--specimens',type=Path,help='Private per-world specimen mass/source inputs; protocol 2 only')
 parser.add_argument('--max-steps', type=int, default=180000)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
@@ -64,6 +65,15 @@ if args.physical_cases:
     validate_physical_cases(args.physical_cases_data,args.num_envs)
 else:
     args.physical_cases_data=None
+args.specimens_data=None
+if args.specimens:
+    from labenv.native_specimens import validate_specimens
+    args.specimens_data=json.loads(args.specimens.read_text());validate_specimens(args.specimens_data,args.num_envs)
+    if args.control_protocol!=2:parser.error('Variable specimens require protocol 2')
+if args.process_provider=='recorded_compression':
+    if args.specimens_data is None:parser.error('Recorded compression requires explicit specimens')
+    from labenv.native_recorded_process import specimen_record
+    for row in args.specimens_data['specimens']:specimen_record(row)
 args.output.mkdir(parents=True, exist_ok=False)
 sources = {p.name: p.read_bytes() for p in
            (Path(__file__), ROOT/'labenv/native_lab_runner.py', ROOT/'labenv/native_jobs.py',
@@ -73,6 +83,7 @@ sources = {p.name: p.read_bytes() for p in
             ROOT/'labenv/gpu_lease.py')}
 sources['native_control.py']=(ROOT/'labenv/native_control.py').read_bytes()
 sources['native_session_control.py']=(ROOT/'labenv/native_session_control.py').read_bytes()
+for name,path in [('native_specimens.py',ROOT/'labenv/native_specimens.py'),('native_recorded_process.py',ROOT/'labenv/native_recorded_process.py'),('recorded_materials.py',ROOT/'scripts/recorded_materials.py')]:sources[name]=path.read_bytes()
 report = dict(status='starting', scope=__doc__, num_envs=args.num_envs,
               process_provider=args.process_provider,
               requested_stage=args.stage, start_docked=args.start_docked,
@@ -92,6 +103,9 @@ if args.control_port is not None:
 if args.physical_cases_data is not None:
     report['physical_cases']=args.physical_cases_data
     (args.output/'physical-cases.json').write_text(json.dumps(args.physical_cases_data,indent=2)+'\n')
+if args.specimens_data is not None:
+    report['specimens']=args.specimens_data
+    (args.output/'specimens.json').write_text(json.dumps(args.specimens_data,indent=2)+'\n')
 app = None
 lease=GpuLease.from_environment(ROOT/'reports/.lab-gpu-owner.lock',legacy_flock=True)
 # Freeze provenance before waiting or creating the GPU context, including when

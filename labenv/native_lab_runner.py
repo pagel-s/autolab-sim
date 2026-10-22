@@ -116,6 +116,20 @@ def run(args, report):
     robot, sample, support = scene['robot'], scene['sample'], scene['support']
     sensor = scene['sample_contacts']
     device, dt = sim.device, sim.get_physics_dt()
+    from labenv.native_specimens import cuboid_inertia,DIMENSIONS_M,true_mass
+    variable_specimens=getattr(args,'specimens_data',None)
+    loaded_contact_floor=.005 if variable_specimens is not None else .04
+    if variable_specimens is not None:
+        for i in range(n):
+            scale=sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/PickSample').GetAttribute('xformOp:scale').Get()
+            if scale is None or any(abs(float(a)-b)>1e-8 for a,b in zip(scale,DIMENSIONS_M)):raise RuntimeError('Specimen inertia requires the declared native cuboid geometry')
+        sample.set_masses_index(masses=torch.tensor([[row['mass_kg']] for row in variable_specimens['specimens']],dtype=torch.float32,device=device))
+        sample.set_inertias_index(inertias=torch.tensor([[cuboid_inertia(row['mass_kg'])] for row in variable_specimens['specimens']],dtype=torch.float32,device=device))
+        report['specimen_dynamics']=dict(body_mass_kg=sample.root_view.get_masses().numpy().reshape(n).tolist(),
+            body_inertia_kg_m2=sample.root_view.get_inertias().numpy().reshape(n,9).tolist(),dimensions_m=list(DIMENSIONS_M),
+            sdk_backend=type(sample).__module__,readback='Actual PhysX root_view get_masses/get_inertias after setter calls',
+            scope='Uniform rigid cuboid proxy with mass matched to its declared specimen; not printed topology or deformation.')
+        report['minimum_loaded_contact_N']=loaded_contact_floor
     origins = scene.env_origins.torch if hasattr(scene.env_origins, 'torch') else scene.env_origins
     arm_ids, _ = robot.find_joints('panda_joint[1-7]')
     finger_ids, _ = robot.find_joints('panda_finger_joint.*')
@@ -153,7 +167,7 @@ def run(args, report):
                   control='Privileged odometry, differential IK with arm-only gravity compensation; '+
                     ('live independent public scientific controllers' if controlled else 'externally authored scientific plan' if getattr(args,'science_plan_data',None) is not None else 'reference scientific sequence')+'; no learned robot policy',
                   steps=0, worlds=[dict(id=i, events=[], status='running',
-                    assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1))) for i in range(n)])
+                    **({} if args.process_provider=='recorded_compression' else dict(assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1))))) for i in range(n)])
     obstacle_sensors = [scene['obstacle_contact_'+str(j)] for j in range(len(monitored_bodies))]
     peak_obstacle = torch.zeros(n, device=device)
     report['contact_monitoring'] = dict(bodies=monitored_bodies, partners=['Bench'+str(k) for k in range(len(stations))],
@@ -341,6 +355,10 @@ def run(args, report):
     def begin_episode(i,epoch):
         report['worlds'][i]['epoch']=epoch
         event(i,outcome='episode_started',epoch=epoch,command_budget=args.command_budget)
+        if variable_specimens is not None:
+            event(i,outcome='specimen_dynamics_observation',specimen_id=variable_specimens['specimens'][i]['id'],
+                mass_kg=float(sample.root_view.get_masses().numpy().reshape(n)[i]),
+                inertia_kg_m2=sample.root_view.get_inertias().numpy().reshape(n,9)[i].tolist())
 
     def finish_episode(i,*,status=None,reason=None):
         if states[i]['done']:raise RuntimeError('Episode already closing')
@@ -407,7 +425,7 @@ def run(args, report):
         queues[i]=episode_queue(i,settling_ticks=240);states[i]=episode_state()
         report['requested_scientific_plans'][str(i)]=[]
         report['worlds'][i]=dict(id=i,events=[],status='running',
-            assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1)))
+            **({} if args.process_provider=='recorded_compression' else dict(assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1)))))
         begin_episode(i,epoch)
         reset_snapshots.append(dict(kind='episode_reset',world=i,epoch=epoch))
 
@@ -582,7 +600,7 @@ def run(args, report):
                     err=float(torch.linalg.vector_norm(sample_pos[i]-target))
                     indices=[2,4] if q['station']==measurement['id'] else [3]
                     force=float(torch.linalg.vector_norm(contact[i,indices],dim=-1).sum())
-                    if err>.01 or force<.04:
+                    if err>.01 or force<loaded_contact_floor:
                         raise RuntimeError(f'World {i} unverified deposit: {err} m, {force} N')
                     event(i,outcome='verified_deposit',station=q['station'],error_m=err,support_force_N=force)
                     finished=True
@@ -620,7 +638,7 @@ def run(args, report):
                 if (float(torch.linalg.vector_norm(sample_pos[i]-target))>.01
                         or float(torch.linalg.vector_norm(contact[i,:2]))>.001
                         or float(torch.linalg.vector_norm(contact[i,2]))<.005
-                        or float(torch.linalg.vector_norm(contact[i,[2,4]],dim=-1).sum())<.04):
+                        or float(torch.linalg.vector_norm(contact[i,[2,4]],dim=-1).sum())<loaded_contact_floor):
                     if session_control:
                         q['refusal_reason']='loaded_released_specimen_required'
                         finished=True
@@ -630,8 +648,13 @@ def run(args, report):
                     s.update(index=s['index']+1,initialized=False,age=0)
                     continue
                 if 'assay_job_id' not in s:
-                    force=q.get('force_N',report['worlds'][i]['assay_force_N'])
-                    if session_control and not request_supported(args.process_provider,force):
+                    recorded=args.process_provider=='recorded_compression'
+                    if session_control and bool(q.get('recorded_compression')) is not recorded:
+                        event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='provider_command_not_supported')
+                        s.update(index=s['index']+1,initialized=False,age=0)
+                        continue
+                    force=None if recorded else q.get('force_N',report['worlds'][i]['assay_force_N'])
+                    if session_control and not recorded and not request_supported(args.process_provider,force):
                         event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='force_outside_provider_range')
                         s.update(index=s['index']+1,initialized=False,age=0)
                         continue
@@ -641,8 +664,8 @@ def run(args, report):
                             finger_contact_N=float(torch.linalg.vector_norm(contact[i,:2])),
                             pan_contact_N=float(torch.linalg.vector_norm(contact[i,2])),
                             total_support_contact_N=float(torch.linalg.vector_norm(contact[i,[2,4]],dim=-1).sum()))
-                    report['worlds'][i]['assay_force_N']=force
-                    parameters=process_parameters(args.process_provider,force)
+                    if not recorded:report['worlds'][i]['assay_force_N']=force
+                    parameters=dict(specimen_id=variable_specimens['specimens'][i]['id'],compression=variable_specimens['specimens'][i]['compression']) if recorded else process_parameters(args.process_provider,force)
                     s['assay_job_id']=instrument_jobs.submit(i,parameters,report['steps'])
                     report['worlds'][i]['instrument_job_id']=s['assay_job_id']
                     report['worlds'][i].setdefault('instrument_job_ids',[]).append(s['assay_job_id'])
@@ -659,18 +682,20 @@ def run(args, report):
                         s.update(index=s['index']+1,initialized=False,age=0)
                         continue
                     raise RuntimeError(f'World {i} invalid measurement lineage')
-                error=abs(s['mass']['kg']/.008-1)
-                valid=error<=.05 and within_domain(s['assay'])
+                recorded=args.process_provider=='recorded_compression'
+                error=abs(s['mass']['kg']/true_mass(report,i)-1)
+                valid=error<=.05 and (s['assay'].get('source_integrity_verified') is True if recorded else within_domain(s['assay']))
+                energy=s['assay']['author_reported_toughness_J'] if recorded else s['assay']['elastic_strain_energy_J']
                 report['worlds'][i]['scientific_evaluation']=dict(scientifically_valid=valid,relative_mass_error=error,
-                    specific_elastic_energy_J_per_kg=s['assay']['elastic_strain_energy_J']/s['mass']['kg'],
-                    scope='Private evaluation: bounded numerical '+args.process_provider+' provider and authored mass; not exposed in public observations')
+                    **({'specific_absorbed_energy_J_per_kg':energy/s['mass']['kg']} if recorded else {'specific_elastic_energy_J_per_kg':energy/s['mass']['kg']}),
+                    scope=('Private evaluation: declared physical body mass and pinned published compression replay; not a constitutive simulation.' if recorded else 'Private evaluation: bounded numerical '+args.process_provider+' provider and authored mass; not exposed in public observations'))
                 if not valid and not custom_science:
                     raise RuntimeError(f'World {i} scientific validity failed: {error}')
                 # An agent may finish operations while accepting an invalid
                 # measurement. Keep that scientifically consequential failure;
                 # never insert a recovery command into the requested plan.
                 event(i,outcome='result_accepted',mass_kg=s['mass']['kg'],revision=s['support_revision'],
-                      energy_J=s['assay']['elastic_strain_energy_J'])
+                      energy_J=energy)
                 if session_control:
                     # Only successful acceptance exits the scientific gate.
                     queues[i].pop(s['index']+1)
@@ -693,7 +718,10 @@ def run(args, report):
                     if controlled:bridge.archived(i,report['worlds'][i]['events'],args.stage)
             else:
                 s['age']+=8
-        instrument_jobs.dispatch(report['steps'],lambda inputs:solve_process(args.process_provider,inputs))
+        if args.process_provider=='recorded_compression':
+            from labenv.native_recorded_process import solve_records
+            instrument_jobs.dispatch(report['steps'],lambda inputs:solve_records(inputs,args.output))
+        else:instrument_jobs.dispatch(report['steps'],lambda inputs:solve_process(args.process_provider,inputs))
         gravity = robot.data.gravity_compensation_forces.torch
         robot.set_joint_effort_target_index(target=gravity[:,[j+robot.num_base_dofs for j in arm_ids]],joint_ids=arm_ids)
         if active_ik:

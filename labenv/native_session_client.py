@@ -175,16 +175,18 @@ class NativeSessionClient:
 
 class NativeLabSession:
     def __init__(self,output,*,num_worlds=2,episodes_per_world=1,command_budget=20,
-                 stage='workflow',port=8794,cameras=False,physical_cases=None,process_provider='linear',root=ROOT):
+                 stage='workflow',port=8794,cameras=False,physical_cases=None,process_provider='linear',specimens=None,root=ROOT):
         if type(num_worlds) is not int or not 1<=num_worlds<=16:raise ValueError('World count must be 1..16')
         if type(episodes_per_world) is not int or not 1<=episodes_per_world<=64:raise ValueError('Episode cap must be 1..64')
         if type(command_budget) is not int or not 1<=command_budget<=20:raise ValueError('Command budget must be 1..20')
         if stage not in ('balance','workflow'):raise ValueError('Scientific fixture or complete workflow stage required')
-        if process_provider not in ('linear','hyperelastic'):raise ValueError('Declared native numerical provider required')
+        if process_provider not in ('linear','hyperelastic','recorded_compression'):raise ValueError('Declared native provider required')
+        if process_provider=='recorded_compression' and specimens is None:raise ValueError('Recorded compression needs explicit specimens')
         self.root=Path(root).resolve();self.output=Path(output).resolve();self.count=num_worlds
         self.episodes=episodes_per_world;self.budget=command_budget;self.stage=stage;self.port=port
         self.cameras=cameras;self.cases=Path(physical_cases).resolve() if physical_cases else None
         self.provider=process_provider
+        self.specimens=Path(specimens).resolve() if specimens else None
         if type(port) is not int or not 0<=port<=65535:raise ValueError('Valid local port required')
         self.process=None;self.log=None;self.clients={};self.lease=GpuLease.from_environment(self.root/'reports/.lab-gpu-owner.lock',legacy_flock=True)
         self.report=dict(status='not_started',protocol_version=2,num_worlds=num_worlds,
@@ -215,6 +217,9 @@ class NativeLabSession:
             if self.cases:
                 raw=self.cases.read_bytes();(self.output/'frozen-physical-cases.json').write_bytes(raw)
                 command+=['--physical-cases',str(self.output/'frozen-physical-cases.json')]
+            if self.specimens:
+                raw=self.specimens.read_bytes();(self.output/'frozen-specimens.json').write_bytes(raw)
+                command+=['--specimens',str(self.output/'frozen-specimens.json')]
             self.log=(self.output/'physical.log').open('w')
             self.process=subprocess.Popen(command,cwd=self.root,stdout=self.log,stderr=subprocess.STDOUT,
                 start_new_session=True,**self.lease.child_options({**os.environ,'OMNI_KIT_ACCEPT_EULA':'yes'}))

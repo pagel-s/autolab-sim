@@ -1,0 +1,222 @@
+{
+  "status": "running",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 2,
+  "process_provider": "recorded_compression",
+  "requested_stage": "workflow",
+  "start_docked": true,
+  "template_sha256": "c8dcb3b82e12f1ca3992ed9df0124a434e58585e43f4fc3a7dd5b367a0f865e3",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "e73e3bc065075fecd435af9b1cd317fc290b14e9cfb644fce8d110ba79f77f38",
+    "native_lab_runner.py": "02deadd943b329d618f5db3a3bace15c4b7b3c60443dc782daf983f02e8b1c13",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "0a3bdfddc9f44071eb3a2f89815d588217e5c70fdbf66436a426de40f00d9037",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "ed24c61b7e3f37c3c22bf71366a908abe8a5ff13d23f870da3d7749adccf6bbc",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "e60832619fcfaaaaf7e70ea32babb67158ed56e8e5e8aa2ca0eaea36b35069b9",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "bd8a9aa543fed3a2e9f9e6acfda2dd5ba26821efa11980d259b8dbe7a6d10ecf",
+    "native_session_control.py": "2149462edb407b599ba638b24d2f9abe1908f53a9cf195f859586d9409bdb29d",
+    "native_specimens.py": "757d546af413a95eb0cfa995d9aed81b2cf0f56242296c758a342b532b0a6834",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136"
+  },
+  "execution_mode": "public_scientific_control",
+  "control_protocol_version": 2,
+  "command_budget": 12,
+  "episodes_per_world": 1,
+  "control_session_id": "3dddad778b024a739e3efebb3c4fc1d4",
+  "requested_scientific_plans": {
+    "0": [],
+    "1": []
+  },
+  "specimens": {
+    "schema_version": "native-specimens-1",
+    "specimens": [
+      {
+        "id": "candidate-03",
+        "mass_kg": 0.0042761,
+        "compression": {
+          "campaign": 2,
+          "n": 12.0,
+          "theta": 175.0,
+          "r": 1.6,
+          "t": 1.4
+        }
+      },
+      {
+        "id": "candidate-00",
+        "mass_kg": 0.0030122,
+        "compression": {
+          "campaign": 2,
+          "n": 10.0,
+          "theta": 75.0,
+          "r": 1.6,
+          "t": 1.4
+        }
+      }
+    ]
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 557513,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "specimen_dynamics": {
+    "body_mass_kg": [
+      0.00427610008046031,
+      0.0030121998861432076
+    ],
+    "body_inertia_kg_m2": [
+      [
+        8.908540962693223e-07,
+        0.0,
+        0.0,
+        0.0,
+        1.0066652293971856e-06,
+        0.0,
+        0.0,
+        0.0,
+        7.572260187771462e-07
+      ],
+      [
+        6.275416808421141e-07,
+        0.0,
+        0.0,
+        0.0,
+        7.091221050359309e-07,
+        0.0,
+        0.0,
+        0.0,
+        5.334104002940876e-07
+      ]
+    ],
+    "dimensions_m": [
+      0.035,
+      0.03,
+      0.04
+    ],
+    "sdk_backend": "isaaclab_physx.assets.rigid_object.rigid_object",
+    "readback": "Actual PhysX root_view get_masses/get_inertias after setter calls",
+    "scope": "Uniform rigid cuboid proxy with mass matched to its declared specimen; not printed topology or deformation."
+  },
+  "minimum_loaded_contact_N": 0.005,
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      4.0,
+      0.0,
+      0.0
+    ],
+    [
+      -4.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; live independent public scientific controllers; no learned robot policy",
+  "steps": 0,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [],
+      "status": "running"
+    },
+    {
+      "id": 1,
+      "events": [],
+      "status": "running"
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  }
+}

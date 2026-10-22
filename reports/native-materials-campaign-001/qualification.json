@@ -1,0 +1,165 @@
+{
+  "status": "failed",
+  "started_utc": "2026-10-22T01:54:47.711641+00:00",
+  "scope": "Local-model adaptive specimen selection and complete native mobile trials.\n\nBatch acquisition sees only prior completed public measurements. Pending choices\nare reserved without supplying phantom observations. Reference equipment skills\nhandle transport, diagnostics, weighing, published-record retrieval and archive.\nMass and cuboid inertia are set on real native bodies; no mass rescaling is used.\n",
+  "split": "validation",
+  "seed": 403,
+  "budget": 6,
+  "candidate_count": 12,
+  "batch_size": 2,
+  "stage": "workflow",
+  "acquisition": "model",
+  "model": "qwen3-4b-instruct-nf4",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "local_models_only": true,
+  "source_sha256": {
+    "run_native_materials_campaign.py": "f9b27572922981a5b3e169cb92fcb769d070655c4fefc13900939b2a7441934c",
+    "native_material_catalog.py": "c3ce3deacf63f8b170589291b8c08e79ef8da62c33d91aceac9e902a45ef2a40",
+    "native_material_batch.py": "56f0877232e48f7ee641bc1327b7df6ef4e5645525f665688a6693b62028a8fb",
+    "native_materials_reference.py": "cd5164095e93bcd7b27ce7f49ad94cd22bb9e1d5eb524c8d8ab5dc96b0efec9e",
+    "native_specimens.py": "757d546af413a95eb0cfa995d9aed81b2cf0f56242296c758a342b532b0a6834",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "materials_scientist.py": "152c4ad9b10e31eec3c85cfb403d07b27a041393b03ab38f49cbfb4ca6a2568c",
+    "materials_acquisition.py": "96ada74fcd71d88f37266a08a381fa135f8a0cec90a1f04e6594b2091e829833",
+    "remote_model.py": "80741ffcc622337d7f035bd1c00b68be29acd5d5127bdefd5519a1427d74a5e7",
+    "model_choice.py": "e8da73c2d97d4b6cf3b451daaeb482edc4a8f89d86bcf4b09319dec61044ed74",
+    "owned_local_model.py": "46f5efd1141c3097327714d01a14a2935a93c1fc77b50dfe5819e78c427fb050",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136",
+    "run_native_session_agents.py": "8e14120982ff0b8dccd10e66a99c22f422ba498801e9dc56af1c06c769aff03a"
+  },
+  "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+  "decisions": [
+    {
+      "experiments_remaining": 6,
+      "batch": 0,
+      "pending_candidates": [],
+      "candidate": "candidate-03",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 0,
+      "predictions": [],
+      "rationale": "I select candidate-03 (n=12, \u03b8=175\u00b0, r=1.6, t=1.4) next because its high n and optimized \u03b8 suggest enhanced energy absorption, and it lies in a promising region near the high-performance candidates (e.g., candidate-09) with moderate r and t. This choice balances exploration of the high-n, high-\u03b8 regime with minimal risk, as it shares geometry with already tested candidates, reducing uncertainty while expanding the design space."
+    },
+    {
+      "experiments_remaining": 5,
+      "batch": 0,
+      "pending_candidates": [
+        "candidate-03"
+      ],
+      "candidate": "candidate-00",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 0,
+      "predictions": [],
+      "rationale": "I select candidate-00 (n=10, \u03b8=75\u00b0, r=1.6, t=1.4) next because it lies in a promising region near candidate-03 and candidate-09, sharing similar r and t values while exploring a moderate n and \u03b8 that may optimize energy absorption. This choice balances exploration with low risk, as it maintains geometric proximity to already tested high-performance candidates, leveraging shared design space for efficient learning without excessive uncertainty."
+    },
+    {
+      "experiments_remaining": 4,
+      "batch": 1,
+      "pending_candidates": [],
+      "candidate": "candidate-01",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 1,
+      "predictions": [],
+      "rationale": "I select candidate-01 (n=10, \u03b8=125\u00b0, r=1.6, t=1.05) next because it lies in a high-n, optimized \u03b8 region near candidate-00 and candidate-03, balancing exploration of angular sensitivity with minimal risk due to shared r and t values. This choice expands the design space toward high energy absorption while leveraging geometric proximity to already tested candidates, reducing uncertainty and maximizing information gain per test."
+    },
+    {
+      "experiments_remaining": 3,
+      "batch": 1,
+      "pending_candidates": [
+        "candidate-01"
+      ],
+      "candidate": "candidate-02",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 1,
+      "predictions": [],
+      "rationale": "I select candidate-02 (n=6, \u03b8=0\u00b0, r=2.1, t=1.05) next because it explores a low-n, large-r regime with minimal angular variation, which may reveal if energy absorption is dominated by geometry scale (r) or structural density (n, \u03b8). This choice balances exploration by testing a geometric boundary (r=2.1) with low risk, as it shares t=1.05 with candidate-01 and candidate-04, leveraging known performance trends while expanding the design space toward larger r values."
+    }
+  ],
+  "batches": [
+    {
+      "index": 0,
+      "name": "batch-000",
+      "status": "completed",
+      "started_utc": "2026-10-22T02:01:49.483899+00:00",
+      "candidates": [
+        "candidate-03",
+        "candidate-00"
+      ],
+      "selection_finished_utc": "2026-10-22T02:01:56.936902+00:00",
+      "finished_utc": "2026-10-22T02:18:53.361094+00:00"
+    },
+    {
+      "index": 1,
+      "name": "batch-001",
+      "status": "executing",
+      "started_utc": "2026-10-22T02:18:53.361250+00:00",
+      "candidates": [
+        "candidate-01",
+        "candidate-02"
+      ],
+      "selection_finished_utc": "2026-10-22T02:19:01.258240+00:00"
+    }
+  ],
+  "completed_trials": [
+    {
+      "candidate": "candidate-03",
+      "batch": 0,
+      "world": 0,
+      "physical_run": "reports/native-materials-campaign-001/batches/batch-000/session/physical",
+      "physics_steps": 56120,
+      "peak_monitored_contact_N": 0.0,
+      "success": false
+    },
+    {
+      "candidate": "candidate-00",
+      "batch": 0,
+      "world": 1,
+      "physical_run": "reports/native-materials-campaign-001/batches/batch-000/session/physical",
+      "physics_steps": 56120,
+      "peak_monitored_contact_N": 0.0,
+      "success": true,
+      "mass_kg": 0.0030122000269650036,
+      "author_reported_energy_J": 4.31146103,
+      "score_J_per_kg": 1431.3329099675,
+      "recorded_measurement": {
+        "record": "RawData_2/n10_theta75_r1.6_t1.4.csv",
+        "source": "https://www.kablab.org/data",
+        "doi": "10.1126/sciadv.aaz1708",
+        "curve_sha256": "26e61f3358dd3d271f5960a5c2d2d756bedf460ec0c6b3834d0eadc8d0471b2c",
+        "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+        "curve_rows": 18517,
+        "curve_artifact": {
+          "path": "recorded-curves/9d994763a951433337d0ab987dbc6c7563bf5f82aa52f3ad9872fb51d432b557.json",
+          "sha256": "9d994763a951433337d0ab987dbc6c7563bf5f82aa52f3ad9872fb51d432b557"
+        },
+        "diagnostics": {
+          "peak_force_N": 4800.0,
+          "acquisition_duration_s": 369.51,
+          "machine_travel_m": 0.018471899999999986,
+          "signed_machine_work_J": 13.041646839999963,
+          "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+        }
+      }
+    }
+  ],
+  "released_scores": {
+    "candidate-00": 1431.3329099675
+  },
+  "result": null,
+  "roles": "Model chooses specimens; public-sensor reference policy operates equipment and performs analysis/submission.",
+  "limitations": [
+    "Finite published compression replay, not buckling/fracture or a discovery.",
+    "Mass-matched rigid cuboids, not reconstructed printed shapes or inertias.",
+    "New owned physical sessions provision external-library specimens between batches; no in-scene fabrication.",
+    "GP predictions are not empirically calibrated; no acquisition advantage assumed."
+  ],
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 534783,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "error": "KeyboardInterrupt('Owned native materials campaign interrupted')",
+  "finished_utc": "2026-10-22T02:21:13.268501+00:00"
+}

@@ -1,0 +1,4485 @@
+{
+  "status": "evaluated",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 2,
+  "process_provider": "recorded_compression",
+  "requested_stage": "workflow",
+  "start_docked": true,
+  "template_sha256": "c8dcb3b82e12f1ca3992ed9df0124a434e58585e43f4fc3a7dd5b367a0f865e3",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "e73e3bc065075fecd435af9b1cd317fc290b14e9cfb644fce8d110ba79f77f38",
+    "native_lab_runner.py": "02deadd943b329d618f5db3a3bace15c4b7b3c60443dc782daf983f02e8b1c13",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "0a3bdfddc9f44071eb3a2f89815d588217e5c70fdbf66436a426de40f00d9037",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "ed24c61b7e3f37c3c22bf71366a908abe8a5ff13d23f870da3d7749adccf6bbc",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "e60832619fcfaaaaf7e70ea32babb67158ed56e8e5e8aa2ca0eaea36b35069b9",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "bd8a9aa543fed3a2e9f9e6acfda2dd5ba26821efa11980d259b8dbe7a6d10ecf",
+    "native_session_control.py": "2149462edb407b599ba638b24d2f9abe1908f53a9cf195f859586d9409bdb29d",
+    "native_specimens.py": "757d546af413a95eb0cfa995d9aed81b2cf0f56242296c758a342b532b0a6834",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136"
+  },
+  "execution_mode": "public_scientific_control",
+  "control_protocol_version": 2,
+  "command_budget": 12,
+  "episodes_per_world": 1,
+  "control_session_id": "3dddad778b024a739e3efebb3c4fc1d4",
+  "requested_scientific_plans": {
+    "0": [
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "weigh"
+      }
+    ],
+    "1": [
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "inspect_support"
+      },
+      {
+        "action": "compression_test"
+      },
+      {
+        "action": "accept_result"
+      }
+    ]
+  },
+  "specimens": {
+    "schema_version": "native-specimens-1",
+    "specimens": [
+      {
+        "id": "candidate-03",
+        "mass_kg": 0.0042761,
+        "compression": {
+          "campaign": 2,
+          "n": 12.0,
+          "theta": 175.0,
+          "r": 1.6,
+          "t": 1.4
+        }
+      },
+      {
+        "id": "candidate-00",
+        "mass_kg": 0.0030122,
+        "compression": {
+          "campaign": 2,
+          "n": 10.0,
+          "theta": 75.0,
+          "r": 1.6,
+          "t": 1.4
+        }
+      }
+    ]
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 557513,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "specimen_dynamics": {
+    "body_mass_kg": [
+      0.00427610008046031,
+      0.0030121998861432076
+    ],
+    "body_inertia_kg_m2": [
+      [
+        8.908540962693223e-07,
+        0.0,
+        0.0,
+        0.0,
+        1.0066652293971856e-06,
+        0.0,
+        0.0,
+        0.0,
+        7.572260187771462e-07
+      ],
+      [
+        6.275416808421141e-07,
+        0.0,
+        0.0,
+        0.0,
+        7.091221050359309e-07,
+        0.0,
+        0.0,
+        0.0,
+        5.334104002940876e-07
+      ]
+    ],
+    "dimensions_m": [
+      0.035,
+      0.03,
+      0.04
+    ],
+    "sdk_backend": "isaaclab_physx.assets.rigid_object.rigid_object",
+    "readback": "Actual PhysX root_view get_masses/get_inertias after setter calls",
+    "scope": "Uniform rigid cuboid proxy with mass matched to its declared specimen; not printed topology or deformation."
+  },
+  "minimum_loaded_contact_N": 0.005,
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      4.0,
+      0.0,
+      0.0
+    ],
+    [
+      -4.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; live independent public scientific controllers; no learned robot policy",
+  "steps": 56120,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [
+        {
+          "step": 240,
+          "outcome": "episode_started",
+          "epoch": 0,
+          "command_budget": 12
+        },
+        {
+          "step": 240,
+          "outcome": "specimen_dynamics_observation",
+          "specimen_id": "candidate-03",
+          "mass_kg": 0.00427610008046031,
+          "inertia_kg_m2": [
+            8.908540962693223e-07,
+            0.0,
+            0.0,
+            0.0,
+            1.0066652293971856e-06,
+            0.0,
+            0.0,
+            0.0,
+            7.572260187771462e-07
+          ]
+        },
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 0
+          }
+        },
+        {
+          "step": 248,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 736,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 984,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2664,
+          "outcome": "tcp_reached",
+          "error_m": 1.6844509445945732e-05
+        },
+        {
+          "step": 2672,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4352,
+          "outcome": "tcp_reached",
+          "error_m": 1.5741608876851387e-05
+        },
+        {
+          "step": 4360,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4608,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4608,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.9913015365600586,
+            3.0140514373779297
+          ]
+        },
+        {
+          "step": 4616,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6296,
+          "outcome": "tcp_reached",
+          "error_m": 4.383961277198978e-05
+        },
+        {
+          "step": 6304,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6304,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.09999871253967285
+        },
+        {
+          "step": 6312,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 7992,
+          "outcome": "tcp_reached",
+          "error_m": 2.5549265046720393e-05
+        },
+        {
+          "step": 8000,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8488,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9680,
+          "outcome": "waypoint",
+          "error_m": 0.004663181656136062,
+          "yaw_rad": -2.407181458094681e-05
+        },
+        {
+          "step": 9688,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 14864,
+          "outcome": "waypoint",
+          "error_m": 0.004341229952282701,
+          "yaw_rad": 1.589371366440019
+        },
+        {
+          "step": 14872,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.65,
+              3.0
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16592,
+          "outcome": "waypoint",
+          "error_m": 0.004697309076408847,
+          "yaw_rad": 1.2611530653286562
+        },
+        {
+          "step": 16600,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.8,
+              3.0
+            ],
+            "reverse": false,
+            "dock": true,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16600,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 0,
+          "base_position_m": [
+            1.6486706733703613,
+            2.995897054672241,
+            0.1819981187582016
+          ],
+          "yaw_rad": 1.2611493277707733
+        },
+        {
+          "step": 17008,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 0,
+          "base_position_m": [
+            1.6489295959472656,
+            2.997300386428833,
+            0.181998148560524
+          ],
+          "yaw_rad": 1.5512012532253936
+        },
+        {
+          "step": 17120,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_position_m": [
+            1.6489520072937012,
+            2.9990501403808594,
+            0.18199817836284637
+          ],
+          "yaw_rad": 1.5621888343490105
+        },
+        {
+          "step": 18672,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 0,
+          "base_position_m": [
+            1.642423152923584,
+            2.991785764694214,
+            0.18199816346168518
+          ],
+          "yaw_rad": 0.019021244085861817
+        },
+        {
+          "step": 19600,
+          "outcome": "docked",
+          "error_m": 0.004577732368552787,
+          "yaw_rad": 0.017128890061007943
+        },
+        {
+          "step": 19608,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 20096,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.14
+          }
+        },
+        {
+          "step": 21776,
+          "outcome": "tcp_reached",
+          "error_m": 3.407806798350066e-05
+        },
+        {
+          "step": 21784,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 23464,
+          "outcome": "tcp_reached",
+          "error_m": 0.00014898645167704672
+        },
+        {
+          "step": 23472,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 23720,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 25400,
+          "outcome": "tcp_reached",
+          "error_m": 1.6170335584320128e-05
+        },
+        {
+          "step": 25408,
+          "action": "deposit",
+          "command": {
+            "kind": "deposit",
+            "station": "measurement"
+          }
+        },
+        {
+          "step": 25648,
+          "outcome": "verified_deposit",
+          "station": "measurement",
+          "error_m": 0.00021435793314594775,
+          "support_force_N": 0.042059049010276794
+        },
+        {
+          "step": 25656,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 25672,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial",
+            "attempt_id": "world-0-epoch-0-command-1"
+          }
+        },
+        {
+          "step": 28072,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001356411725282669,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023486109955360896,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 28072,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-1",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 28080,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 28096,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-2"
+          }
+        },
+        {
+          "step": 30496,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001429191674105823,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023448169257619632,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 30496,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-2",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 30504,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 30520,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-3"
+          }
+        },
+        {
+          "step": 32920,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014315694570541382,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02350082789912266,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 32920,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-3",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 32928,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 32944,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-4"
+          }
+        },
+        {
+          "step": 35344,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014292707201093435,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023397069773988553,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 35344,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-4",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 35352,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 35368,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-5"
+          }
+        },
+        {
+          "step": 37768,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001428960240446031,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023493682520704287,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 37768,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-5",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 37776,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 37792,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-6"
+          }
+        },
+        {
+          "step": 40192,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014323185896500945,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02344715363915836,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 40192,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-6",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 40200,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 40216,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-7"
+          }
+        },
+        {
+          "step": 42616,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0013562733074650168,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02354839367287835,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 42616,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-7",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 42624,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 42640,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-8"
+          }
+        },
+        {
+          "step": 45040,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001356312190182507,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023463979751583413,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 45040,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-8",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 45048,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 45064,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-9"
+          }
+        },
+        {
+          "step": 47464,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014315712032839656,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02349321321999299,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 47464,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-9",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 47472,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 47488,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-10"
+          }
+        },
+        {
+          "step": 49888,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0013568763388320804,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023450731372419428,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 49888,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-10",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 49896,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 49912,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-11"
+          }
+        },
+        {
+          "step": 52312,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014315579319372773,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02359054737728806,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 52312,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-11",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 52320,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 52336,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-12"
+          }
+        },
+        {
+          "step": 54736,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001432315562851727,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023514265469304612,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 54736,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-12",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 54744,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 54752,
+          "outcome": "episode_truncated",
+          "reason": "command_budget"
+        }
+      ],
+      "status": "budget_exhausted",
+      "epoch": 0,
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.34983491897583,
+          3.20005202293396,
+          0.6301265954971313
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 0.001432315562851727,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 0.023514265469304612,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      },
+      "operations_completed": false,
+      "final_sample_position_m": [
+        2.34983491897583,
+        3.20005202293396,
+        0.6301265954971313
+      ],
+      "terminal_evaluation": {
+        "world": 0,
+        "epoch": 0,
+        "terminated": false,
+        "truncated": true,
+        "operational_success": false,
+        "scientifically_valid": null,
+        "reward": 0.0,
+        "termination_reason": "command_budget",
+        "status": "budget_exhausted"
+      }
+    },
+    {
+      "id": 1,
+      "events": [
+        {
+          "step": 240,
+          "outcome": "episode_started",
+          "epoch": 0,
+          "command_budget": 12
+        },
+        {
+          "step": 240,
+          "outcome": "specimen_dynamics_observation",
+          "specimen_id": "candidate-00",
+          "mass_kg": 0.0030121998861432076,
+          "inertia_kg_m2": [
+            6.275416808421141e-07,
+            0.0,
+            0.0,
+            0.0,
+            7.091221050359309e-07,
+            0.0,
+            0.0,
+            0.0,
+            5.334104002940876e-07
+          ]
+        },
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 48
+          }
+        },
+        {
+          "step": 296,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 784,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 1032,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2712,
+          "outcome": "tcp_reached",
+          "error_m": 1.631055783946067e-05
+        },
+        {
+          "step": 2720,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4400,
+          "outcome": "tcp_reached",
+          "error_m": 2.6609719498082995e-05
+        },
+        {
+          "step": 4408,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4656,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4656,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.9988198280334473,
+            3.0092296600341797
+          ]
+        },
+        {
+          "step": 4664,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6344,
+          "outcome": "tcp_reached",
+          "error_m": 4.455705493455753e-05
+        },
+        {
+          "step": 6352,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6352,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.1000099778175354
+        },
+        {
+          "step": 6360,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 8040,
+          "outcome": "tcp_reached",
+          "error_m": 2.7401869374443777e-05
+        },
+        {
+          "step": 8048,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8536,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9728,
+          "outcome": "waypoint",
+          "error_m": 0.004676181981717688,
+          "yaw_rad": -1.4436629756050829e-05
+        },
+        {
+          "step": 9736,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 14912,
+          "outcome": "waypoint",
+          "error_m": 0.0043736051909226935,
+          "yaw_rad": 1.5905404817467204
+        },
+        {
+          "step": 14920,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.65,
+              3.0
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16640,
+          "outcome": "waypoint",
+          "error_m": 0.004651238366495084,
+          "yaw_rad": 1.25982470861029
+        },
+        {
+          "step": 16648,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.8,
+              3.0
+            ],
+            "reverse": false,
+            "dock": true,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16648,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 0,
+          "base_position_m": [
+            1.6486749649047852,
+            2.995940685272217,
+            0.18199919164180756
+          ],
+          "yaw_rad": 1.2598236955969124
+        },
+        {
+          "step": 17056,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 0,
+          "base_position_m": [
+            1.6486930847167969,
+            2.996682643890381,
+            0.18199923634529114
+          ],
+          "yaw_rad": 1.5515323613219343
+        },
+        {
+          "step": 17200,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_position_m": [
+            1.648710012435913,
+            2.999070405960083,
+            0.18199922144412994
+          ],
+          "yaw_rad": 1.5636012589209916
+        },
+        {
+          "step": 18760,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 0,
+          "base_position_m": [
+            1.641723394393921,
+            2.99100661277771,
+            0.18199922144412994
+          ],
+          "yaw_rad": 0.018485560549010165
+        },
+        {
+          "step": 19704,
+          "outcome": "docked",
+          "error_m": 0.0046430873895922705,
+          "yaw_rad": 0.01686791891165297
+        },
+        {
+          "step": 19712,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 20200,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.14
+          }
+        },
+        {
+          "step": 21880,
+          "outcome": "tcp_reached",
+          "error_m": 4.2982348531950265e-05
+        },
+        {
+          "step": 21888,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 23568,
+          "outcome": "tcp_reached",
+          "error_m": 0.0001503016974311322
+        },
+        {
+          "step": 23576,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 23824,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 25504,
+          "outcome": "tcp_reached",
+          "error_m": 1.7300139006692916e-05
+        },
+        {
+          "step": 25512,
+          "action": "deposit",
+          "command": {
+            "kind": "deposit",
+            "station": "measurement"
+          }
+        },
+        {
+          "step": 25752,
+          "outcome": "verified_deposit",
+          "station": "measurement",
+          "error_m": 0.000204082767595537,
+          "support_force_N": 0.029554421082139015
+        },
+        {
+          "step": 25760,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 25776,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial",
+            "attempt_id": "world-1-epoch-0-command-1"
+          }
+        },
+        {
+          "step": 26128,
+          "outcome": "mass",
+          "label": "initial",
+          "mass_kg": 0.0011119169647945582,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498425483703613,
+              3.200029134750366,
+              0.6301266551017761
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00037981075001880527,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 3.4152205702559993e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 26128,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-1",
+          "status": "completed"
+        },
+        {
+          "step": 26136,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 26152,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            },
+            "attempt_id": "world-1-epoch-0-command-2"
+          }
+        },
+        {
+          "step": 26152,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.018646515905857086,
+          "external_vertical_force_N": 0.01864602416753769,
+          "revision": 0
+        },
+        {
+          "step": 26152,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-2",
+          "status": "completed"
+        },
+        {
+          "step": 26160,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 26176,
+          "action": "withdraw",
+          "command": {
+            "kind": "withdraw",
+            "requested_action": {
+              "action": "withdraw_support"
+            },
+            "attempt_id": "world-1-epoch-0-command-3"
+          }
+        },
+        {
+          "step": 26896,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-3",
+          "status": "completed"
+        },
+        {
+          "step": 26904,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 26920,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "fresh",
+            "attempt_id": "world-1-epoch-0-command-4"
+          }
+        },
+        {
+          "step": 27272,
+          "outcome": "mass",
+          "label": "fresh",
+          "mass_kg": 0.0030122000269650036,
+          "revision": 1,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3499879837036133,
+              3.200029134750366,
+              0.6299999952316284
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 5.274592331261374e-05,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.260687091357997e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 27272,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-4",
+          "status": "completed"
+        },
+        {
+          "step": 27280,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 27296,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            },
+            "attempt_id": "world-1-epoch-0-command-5"
+          }
+        },
+        {
+          "step": 27296,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.0,
+          "external_vertical_force_N": 0.0,
+          "revision": 1
+        },
+        {
+          "step": 27296,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-5",
+          "status": "completed"
+        },
+        {
+          "step": 27304,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 27320,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "compression_test"
+            },
+            "recorded_compression": true,
+            "attempt_id": "world-1-epoch-0-command-6"
+          }
+        },
+        {
+          "step": 27320,
+          "outcome": "assay_loading_observation",
+          "sample_position_m": [
+            2.3499879837036133,
+            3.200029134750366,
+            0.6299999952316284
+          ],
+          "position_error_m": 3.1435109121957794e-05,
+          "finger_contact_N": 0.0,
+          "pan_contact_N": 0.02954968251287937,
+          "total_support_contact_N": 0.02954968251287937
+        },
+        {
+          "step": 27320,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-1",
+          "parameters": {
+            "specimen_id": "candidate-00",
+            "compression": {
+              "campaign": 2,
+              "n": 10.0,
+              "theta": 75.0,
+              "r": 1.6,
+              "t": 1.4
+            }
+          }
+        },
+        {
+          "step": 27392,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-1",
+          "result": {
+            "sample_id": "candidate-00",
+            "provenance": "recorded_data",
+            "provider": "recorded_compression",
+            "source": "https://www.kablab.org/data",
+            "doi": "10.1126/sciadv.aaz1708",
+            "record": "RawData_2/n10_theta75_r1.6_t1.4.csv",
+            "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+            "curve_sha256": "26e61f3358dd3d271f5960a5c2d2d756bedf460ec0c6b3834d0eadc8d0471b2c",
+            "source_parameters": {
+              "n": "10",
+              "theta": "75",
+              "r": "1.6",
+              "t": "1.4",
+              "toughness": "4.31146103",
+              "mass": "3.0122",
+              "printerid": "4",
+              "campaignid": "2",
+              "category": "2"
+            },
+            "recorded_mass_kg": 0.0030122,
+            "author_reported_toughness_J": 4.31146103,
+            "curve_columns": [
+              "time_s",
+              "machine_displacement_m",
+              "force_N"
+            ],
+            "curve_rows": 18517,
+            "geometry_role": "mass-matched rigid cuboid handling proxy",
+            "limitation": "Published curve replay after contact loading; not simulated deformation or a new experiment.",
+            "source_integrity_verified": true,
+            "curve_artifact": {
+              "path": "recorded-curves/9d994763a951433337d0ab987dbc6c7563bf5f82aa52f3ad9872fb51d432b557.json",
+              "sha256": "9d994763a951433337d0ab987dbc6c7563bf5f82aa52f3ad9872fb51d432b557"
+            },
+            "diagnostics": {
+              "peak_force_N": 4800.0,
+              "acquisition_duration_s": 369.51,
+              "machine_travel_m": 0.018471899999999986,
+              "signed_machine_work_J": 13.041646839999963,
+              "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+            }
+          }
+        },
+        {
+          "step": 27392,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-6",
+          "status": "completed"
+        },
+        {
+          "step": 27400,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 27416,
+          "action": "accept",
+          "command": {
+            "kind": "accept",
+            "requested_action": {
+              "action": "accept_result"
+            },
+            "attempt_id": "world-1-epoch-0-command-7"
+          }
+        },
+        {
+          "step": 27416,
+          "outcome": "result_accepted",
+          "mass_kg": 0.0030122000269650036,
+          "revision": 1,
+          "energy_J": 4.31146103
+        },
+        {
+          "step": 27416,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-7",
+          "status": "completed"
+        },
+        {
+          "step": 27424,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 27672,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 29352,
+          "outcome": "tcp_reached",
+          "error_m": 1.762685860740021e-05
+        },
+        {
+          "step": 29360,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 31040,
+          "outcome": "tcp_reached",
+          "error_m": 1.5204325791273732e-05
+        },
+        {
+          "step": 31048,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 31296,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 31296,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            3.0286412239074707,
+            2.979231834411621
+          ]
+        },
+        {
+          "step": 31304,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 32984,
+          "outcome": "tcp_reached",
+          "error_m": 4.3812007788801566e-05
+        },
+        {
+          "step": 32992,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 32992,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.10000258684158325
+        },
+        {
+          "step": 33000,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 34680,
+          "outcome": "tcp_reached",
+          "error_m": 3.152652061544359e-05
+        },
+        {
+          "step": 34688,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 35176,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              3.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 36392,
+          "outcome": "waypoint",
+          "error_m": 0.004965370862708395,
+          "yaw_rad": 0.0012461717638787134
+        },
+        {
+          "step": 36400,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              4.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 41584,
+          "outcome": "waypoint",
+          "error_m": 0.0046641642297576376,
+          "yaw_rad": 1.5764881900071603
+        },
+        {
+          "step": 41592,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.65,
+              5.0
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 43288,
+          "outcome": "waypoint",
+          "error_m": 0.004607870574965688,
+          "yaw_rad": 1.2591791074786725
+        },
+        {
+          "step": 43296,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.8,
+              5.0
+            ],
+            "reverse": false,
+            "dock": true,
+            "carrying": true
+          }
+        },
+        {
+          "step": 43296,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 0,
+          "base_position_m": [
+            1.6486899852752686,
+            4.99599552154541,
+            0.18199917674064636
+          ],
+          "yaw_rad": 1.2591701015616459
+        },
+        {
+          "step": 43704,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 0,
+          "base_position_m": [
+            1.6482985019683838,
+            4.994070529937744,
+            0.18199922144412994
+          ],
+          "yaw_rad": 1.5511551707815263
+        },
+        {
+          "step": 43984,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_position_m": [
+            1.6483230590820312,
+            4.999090194702148,
+            0.18199919164180756
+          ],
+          "yaw_rad": 1.5670726301580742
+        },
+        {
+          "step": 45504,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 0,
+          "base_position_m": [
+            1.6586651802062988,
+            5.009000301361084,
+            0.18199917674064636
+          ],
+          "yaw_rad": 0.018717469527230763
+        },
+        {
+          "step": 46304,
+          "outcome": "dock_phase",
+          "phase": "retreat",
+          "corrections": 1,
+          "base_position_m": [
+            1.7971909046173096,
+            5.005611896514893,
+            0.18199914693832397
+          ],
+          "yaw_rad": -0.03859088521651215
+        },
+        {
+          "step": 47248,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 1,
+          "base_position_m": [
+            1.6516022682189941,
+            5.00639009475708,
+            0.18199919164180756
+          ],
+          "yaw_rad": -0.0014294625784957002
+        },
+        {
+          "step": 48160,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 1,
+          "base_position_m": [
+            1.6592941284179688,
+            5.000909805297852,
+            0.18199940025806427
+          ],
+          "yaw_rad": -1.0321159855392827
+        },
+        {
+          "step": 49208,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 1,
+          "base_position_m": [
+            1.6523122787475586,
+            5.00582218170166,
+            0.18199920654296875
+          ],
+          "yaw_rad": -0.019598522005830985
+        },
+        {
+          "step": 50064,
+          "outcome": "docked",
+          "error_m": 0.004448062139073278,
+          "yaw_rad": -0.01691290078939427
+        },
+        {
+          "step": 50072,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 50560,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "archive",
+            "z": 0.14
+          }
+        },
+        {
+          "step": 52240,
+          "outcome": "tcp_reached",
+          "error_m": 5.526726454263553e-05
+        },
+        {
+          "step": 52248,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "archive",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 53928,
+          "outcome": "tcp_reached",
+          "error_m": 6.224243406904861e-05
+        },
+        {
+          "step": 53936,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 54184,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "archive",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 55864,
+          "outcome": "tcp_reached",
+          "error_m": 1.7604674212634563e-05
+        },
+        {
+          "step": 55872,
+          "action": "deposit",
+          "command": {
+            "kind": "deposit",
+            "station": "archive"
+          }
+        },
+        {
+          "step": 56112,
+          "outcome": "verified_deposit",
+          "station": "archive",
+          "error_m": 7.559485675301403e-05,
+          "support_force_N": 0.02954968251287937
+        },
+        {
+          "step": 56120,
+          "outcome": "workflow_complete"
+        }
+      ],
+      "status": "completed",
+      "epoch": 0,
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.3499879837036133,
+          3.200029134750366,
+          0.6299999952316284
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 5.274592331261374e-05,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 1.260687091357997e-07,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      },
+      "instrument_job_id": "world-1-epoch-0-job-1",
+      "instrument_job_ids": [
+        "world-1-epoch-0-job-1"
+      ],
+      "scientific_evaluation": {
+        "scientifically_valid": true,
+        "relative_mass_error": 8.951930086098514e-09,
+        "specific_absorbed_energy_J_per_kg": 1431.3329099675,
+        "scope": "Private evaluation: declared physical body mass and pinned published compression replay; not a constitutive simulation."
+      },
+      "operations_completed": true,
+      "final_sample_position_m": [
+        2.3499937057495117,
+        5.200075149536133,
+        0.6299999952316284
+      ],
+      "terminal_evaluation": {
+        "world": 1,
+        "epoch": 0,
+        "terminated": true,
+        "truncated": false,
+        "operational_success": true,
+        "scientifically_valid": true,
+        "reward": 1.0,
+        "termination_reason": null,
+        "status": "archived"
+      }
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  },
+  "peak_workstation_contact_N": [
+    0.0,
+    0.0
+  ],
+  "initial_sample_positions_m": [
+    [
+      2.3499999046325684,
+      0.8999999761581421,
+      0.6200000047683716
+    ],
+    [
+      2.3499999046325684,
+      0.8999999761581421,
+      0.6200000047683716
+    ]
+  ],
+  "contact_matrix_shape": [
+    2,
+    1,
+    5,
+    3
+  ],
+  "completed_episodes": [
+    {
+      "id": 0,
+      "events": [
+        {
+          "step": 240,
+          "outcome": "episode_started",
+          "epoch": 0,
+          "command_budget": 12
+        },
+        {
+          "step": 240,
+          "outcome": "specimen_dynamics_observation",
+          "specimen_id": "candidate-03",
+          "mass_kg": 0.00427610008046031,
+          "inertia_kg_m2": [
+            8.908540962693223e-07,
+            0.0,
+            0.0,
+            0.0,
+            1.0066652293971856e-06,
+            0.0,
+            0.0,
+            0.0,
+            7.572260187771462e-07
+          ]
+        },
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 0
+          }
+        },
+        {
+          "step": 248,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 736,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 984,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2664,
+          "outcome": "tcp_reached",
+          "error_m": 1.6844509445945732e-05
+        },
+        {
+          "step": 2672,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4352,
+          "outcome": "tcp_reached",
+          "error_m": 1.5741608876851387e-05
+        },
+        {
+          "step": 4360,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4608,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4608,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.9913015365600586,
+            3.0140514373779297
+          ]
+        },
+        {
+          "step": 4616,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6296,
+          "outcome": "tcp_reached",
+          "error_m": 4.383961277198978e-05
+        },
+        {
+          "step": 6304,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6304,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.09999871253967285
+        },
+        {
+          "step": 6312,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 7992,
+          "outcome": "tcp_reached",
+          "error_m": 2.5549265046720393e-05
+        },
+        {
+          "step": 8000,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8488,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9680,
+          "outcome": "waypoint",
+          "error_m": 0.004663181656136062,
+          "yaw_rad": -2.407181458094681e-05
+        },
+        {
+          "step": 9688,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 14864,
+          "outcome": "waypoint",
+          "error_m": 0.004341229952282701,
+          "yaw_rad": 1.589371366440019
+        },
+        {
+          "step": 14872,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.65,
+              3.0
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16592,
+          "outcome": "waypoint",
+          "error_m": 0.004697309076408847,
+          "yaw_rad": 1.2611530653286562
+        },
+        {
+          "step": 16600,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.8,
+              3.0
+            ],
+            "reverse": false,
+            "dock": true,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16600,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 0,
+          "base_position_m": [
+            1.6486706733703613,
+            2.995897054672241,
+            0.1819981187582016
+          ],
+          "yaw_rad": 1.2611493277707733
+        },
+        {
+          "step": 17008,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 0,
+          "base_position_m": [
+            1.6489295959472656,
+            2.997300386428833,
+            0.181998148560524
+          ],
+          "yaw_rad": 1.5512012532253936
+        },
+        {
+          "step": 17120,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_position_m": [
+            1.6489520072937012,
+            2.9990501403808594,
+            0.18199817836284637
+          ],
+          "yaw_rad": 1.5621888343490105
+        },
+        {
+          "step": 18672,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 0,
+          "base_position_m": [
+            1.642423152923584,
+            2.991785764694214,
+            0.18199816346168518
+          ],
+          "yaw_rad": 0.019021244085861817
+        },
+        {
+          "step": 19600,
+          "outcome": "docked",
+          "error_m": 0.004577732368552787,
+          "yaw_rad": 0.017128890061007943
+        },
+        {
+          "step": 19608,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 20096,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.14
+          }
+        },
+        {
+          "step": 21776,
+          "outcome": "tcp_reached",
+          "error_m": 3.407806798350066e-05
+        },
+        {
+          "step": 21784,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 23464,
+          "outcome": "tcp_reached",
+          "error_m": 0.00014898645167704672
+        },
+        {
+          "step": 23472,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 23720,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 25400,
+          "outcome": "tcp_reached",
+          "error_m": 1.6170335584320128e-05
+        },
+        {
+          "step": 25408,
+          "action": "deposit",
+          "command": {
+            "kind": "deposit",
+            "station": "measurement"
+          }
+        },
+        {
+          "step": 25648,
+          "outcome": "verified_deposit",
+          "station": "measurement",
+          "error_m": 0.00021435793314594775,
+          "support_force_N": 0.042059049010276794
+        },
+        {
+          "step": 25656,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 25672,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial",
+            "attempt_id": "world-0-epoch-0-command-1"
+          }
+        },
+        {
+          "step": 28072,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001356411725282669,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023486109955360896,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 28072,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-1",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 28080,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 28096,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-2"
+          }
+        },
+        {
+          "step": 30496,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001429191674105823,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023448169257619632,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 30496,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-2",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 30504,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 30520,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-3"
+          }
+        },
+        {
+          "step": 32920,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014315694570541382,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02350082789912266,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 32920,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-3",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 32928,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 32944,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-4"
+          }
+        },
+        {
+          "step": 35344,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014292707201093435,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023397069773988553,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 35344,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-4",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 35352,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 35368,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-5"
+          }
+        },
+        {
+          "step": 37768,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001428960240446031,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023493682520704287,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 37768,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-5",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 37776,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 37792,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-6"
+          }
+        },
+        {
+          "step": 40192,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014323185896500945,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02344715363915836,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 40192,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-6",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 40200,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 40216,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-7"
+          }
+        },
+        {
+          "step": 42616,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0013562733074650168,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02354839367287835,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 42616,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-7",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 42624,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 42640,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-8"
+          }
+        },
+        {
+          "step": 45040,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001356312190182507,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023463979751583413,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 45040,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-8",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 45048,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 45064,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-9"
+          }
+        },
+        {
+          "step": 47464,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014315712032839656,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02349321321999299,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 47464,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-9",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 47472,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 47488,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-10"
+          }
+        },
+        {
+          "step": 49888,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0013568763388320804,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023450731372419428,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 49888,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-10",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 49896,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 49912,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-11"
+          }
+        },
+        {
+          "step": 52312,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.0014315579319372773,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.02359054737728806,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 52312,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-11",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 52320,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 52336,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "repeat",
+            "attempt_id": "world-0-epoch-0-command-12"
+          }
+        },
+        {
+          "step": 54736,
+          "outcome": "measurement_quality_failed",
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.34983491897583,
+              3.20005202293396,
+              0.6301265954971313
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.001432315562851727,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 0.023514265469304612,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 54736,
+          "outcome": "operation_finished",
+          "attempt_id": "world-0-epoch-0-command-12",
+          "status": "measurement_refused",
+          "reason": "acquisition_quality"
+        },
+        {
+          "step": 54744,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 54752,
+          "outcome": "episode_truncated",
+          "reason": "command_budget"
+        }
+      ],
+      "status": "budget_exhausted",
+      "epoch": 0,
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.34983491897583,
+          3.20005202293396,
+          0.6301265954971313
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 0.001432315562851727,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 0.023514265469304612,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      },
+      "operations_completed": false,
+      "final_sample_position_m": [
+        2.34983491897583,
+        3.20005202293396,
+        0.6301265954971313
+      ],
+      "terminal_evaluation": {
+        "world": 0,
+        "epoch": 0,
+        "terminated": false,
+        "truncated": true,
+        "operational_success": false,
+        "scientifically_valid": null,
+        "reward": 0.0,
+        "termination_reason": "command_budget",
+        "status": "budget_exhausted"
+      },
+      "requested_commands": [
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "weigh"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "events": [
+        {
+          "step": 240,
+          "outcome": "episode_started",
+          "epoch": 0,
+          "command_budget": 12
+        },
+        {
+          "step": 240,
+          "outcome": "specimen_dynamics_observation",
+          "specimen_id": "candidate-00",
+          "mass_kg": 0.0030121998861432076,
+          "inertia_kg_m2": [
+            6.275416808421141e-07,
+            0.0,
+            0.0,
+            0.0,
+            7.091221050359309e-07,
+            0.0,
+            0.0,
+            0.0,
+            5.334104002940876e-07
+          ]
+        },
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 48
+          }
+        },
+        {
+          "step": 296,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 784,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 1032,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2712,
+          "outcome": "tcp_reached",
+          "error_m": 1.631055783946067e-05
+        },
+        {
+          "step": 2720,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4400,
+          "outcome": "tcp_reached",
+          "error_m": 2.6609719498082995e-05
+        },
+        {
+          "step": 4408,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4656,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4656,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.9988198280334473,
+            3.0092296600341797
+          ]
+        },
+        {
+          "step": 4664,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6344,
+          "outcome": "tcp_reached",
+          "error_m": 4.455705493455753e-05
+        },
+        {
+          "step": 6352,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6352,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.1000099778175354
+        },
+        {
+          "step": 6360,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 8040,
+          "outcome": "tcp_reached",
+          "error_m": 2.7401869374443777e-05
+        },
+        {
+          "step": 8048,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8536,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9728,
+          "outcome": "waypoint",
+          "error_m": 0.004676181981717688,
+          "yaw_rad": -1.4436629756050829e-05
+        },
+        {
+          "step": 9736,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 14912,
+          "outcome": "waypoint",
+          "error_m": 0.0043736051909226935,
+          "yaw_rad": 1.5905404817467204
+        },
+        {
+          "step": 14920,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.65,
+              3.0
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16640,
+          "outcome": "waypoint",
+          "error_m": 0.004651238366495084,
+          "yaw_rad": 1.25982470861029
+        },
+        {
+          "step": 16648,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.8,
+              3.0
+            ],
+            "reverse": false,
+            "dock": true,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16648,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 0,
+          "base_position_m": [
+            1.6486749649047852,
+            2.995940685272217,
+            0.18199919164180756
+          ],
+          "yaw_rad": 1.2598236955969124
+        },
+        {
+          "step": 17056,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 0,
+          "base_position_m": [
+            1.6486930847167969,
+            2.996682643890381,
+            0.18199923634529114
+          ],
+          "yaw_rad": 1.5515323613219343
+        },
+        {
+          "step": 17200,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_position_m": [
+            1.648710012435913,
+            2.999070405960083,
+            0.18199922144412994
+          ],
+          "yaw_rad": 1.5636012589209916
+        },
+        {
+          "step": 18760,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 0,
+          "base_position_m": [
+            1.641723394393921,
+            2.99100661277771,
+            0.18199922144412994
+          ],
+          "yaw_rad": 0.018485560549010165
+        },
+        {
+          "step": 19704,
+          "outcome": "docked",
+          "error_m": 0.0046430873895922705,
+          "yaw_rad": 0.01686791891165297
+        },
+        {
+          "step": 19712,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 20200,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.14
+          }
+        },
+        {
+          "step": 21880,
+          "outcome": "tcp_reached",
+          "error_m": 4.2982348531950265e-05
+        },
+        {
+          "step": 21888,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 23568,
+          "outcome": "tcp_reached",
+          "error_m": 0.0001503016974311322
+        },
+        {
+          "step": 23576,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 23824,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 25504,
+          "outcome": "tcp_reached",
+          "error_m": 1.7300139006692916e-05
+        },
+        {
+          "step": 25512,
+          "action": "deposit",
+          "command": {
+            "kind": "deposit",
+            "station": "measurement"
+          }
+        },
+        {
+          "step": 25752,
+          "outcome": "verified_deposit",
+          "station": "measurement",
+          "error_m": 0.000204082767595537,
+          "support_force_N": 0.029554421082139015
+        },
+        {
+          "step": 25760,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 25776,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "initial",
+            "attempt_id": "world-1-epoch-0-command-1"
+          }
+        },
+        {
+          "step": 26128,
+          "outcome": "mass",
+          "label": "initial",
+          "mass_kg": 0.0011119169647945582,
+          "revision": 0,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3498425483703613,
+              3.200029134750366,
+              0.6301266551017761
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 0.00037981075001880527,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 3.4152205702559993e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 26128,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-1",
+          "status": "completed"
+        },
+        {
+          "step": 26136,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 26152,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            },
+            "attempt_id": "world-1-epoch-0-command-2"
+          }
+        },
+        {
+          "step": 26152,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.018646515905857086,
+          "external_vertical_force_N": 0.01864602416753769,
+          "revision": 0
+        },
+        {
+          "step": 26152,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-2",
+          "status": "completed"
+        },
+        {
+          "step": 26160,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 26176,
+          "action": "withdraw",
+          "command": {
+            "kind": "withdraw",
+            "requested_action": {
+              "action": "withdraw_support"
+            },
+            "attempt_id": "world-1-epoch-0-command-3"
+          }
+        },
+        {
+          "step": 26896,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-3",
+          "status": "completed"
+        },
+        {
+          "step": 26904,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 26920,
+          "action": "weigh",
+          "command": {
+            "kind": "weigh",
+            "requested_action": {
+              "action": "weigh"
+            },
+            "label": "fresh",
+            "attempt_id": "world-1-epoch-0-command-4"
+          }
+        },
+        {
+          "step": 27272,
+          "outcome": "mass",
+          "label": "fresh",
+          "mass_kg": 0.0030122000269650036,
+          "revision": 1,
+          "quality": {
+            "robot_clear": true,
+            "finger_force_N": 0.0,
+            "sample_position_m": [
+              2.3499879837036133,
+              3.200029134750366,
+              0.6299999952316284
+            ],
+            "observed_linear_speed_m_s": 0.0,
+            "solver_linear_speed_m_s": 5.274592331261374e-05,
+            "sampling_hz": 30,
+            "required_stable_samples": 15,
+            "stable_samples": 15,
+            "force_span_fraction": 1.260687091357997e-07,
+            "max_force_span_fraction": 0.02,
+            "motion_speed_limit_m_s": 0.001,
+            "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+          }
+        },
+        {
+          "step": 27272,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-4",
+          "status": "completed"
+        },
+        {
+          "step": 27280,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 27296,
+          "action": "inspect",
+          "command": {
+            "kind": "inspect",
+            "requested_action": {
+              "action": "inspect_support"
+            },
+            "attempt_id": "world-1-epoch-0-command-5"
+          }
+        },
+        {
+          "step": 27296,
+          "outcome": "support_observation",
+          "external_support_force_N": 0.0,
+          "external_vertical_force_N": 0.0,
+          "revision": 1
+        },
+        {
+          "step": 27296,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-5",
+          "status": "completed"
+        },
+        {
+          "step": 27304,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 27320,
+          "action": "assay",
+          "command": {
+            "kind": "assay",
+            "requested_action": {
+              "action": "compression_test"
+            },
+            "recorded_compression": true,
+            "attempt_id": "world-1-epoch-0-command-6"
+          }
+        },
+        {
+          "step": 27320,
+          "outcome": "assay_loading_observation",
+          "sample_position_m": [
+            2.3499879837036133,
+            3.200029134750366,
+            0.6299999952316284
+          ],
+          "position_error_m": 3.1435109121957794e-05,
+          "finger_contact_N": 0.0,
+          "pan_contact_N": 0.02954968251287937,
+          "total_support_contact_N": 0.02954968251287937
+        },
+        {
+          "step": 27320,
+          "outcome": "assay_submitted",
+          "job_id": "world-1-epoch-0-job-1",
+          "parameters": {
+            "specimen_id": "candidate-00",
+            "compression": {
+              "campaign": 2,
+              "n": 10.0,
+              "theta": 75.0,
+              "r": 1.6,
+              "t": 1.4
+            }
+          }
+        },
+        {
+          "step": 27392,
+          "outcome": "assay",
+          "job_id": "world-1-epoch-0-job-1",
+          "result": {
+            "sample_id": "candidate-00",
+            "provenance": "recorded_data",
+            "provider": "recorded_compression",
+            "source": "https://www.kablab.org/data",
+            "doi": "10.1126/sciadv.aaz1708",
+            "record": "RawData_2/n10_theta75_r1.6_t1.4.csv",
+            "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+            "curve_sha256": "26e61f3358dd3d271f5960a5c2d2d756bedf460ec0c6b3834d0eadc8d0471b2c",
+            "source_parameters": {
+              "n": "10",
+              "theta": "75",
+              "r": "1.6",
+              "t": "1.4",
+              "toughness": "4.31146103",
+              "mass": "3.0122",
+              "printerid": "4",
+              "campaignid": "2",
+              "category": "2"
+            },
+            "recorded_mass_kg": 0.0030122,
+            "author_reported_toughness_J": 4.31146103,
+            "curve_columns": [
+              "time_s",
+              "machine_displacement_m",
+              "force_N"
+            ],
+            "curve_rows": 18517,
+            "geometry_role": "mass-matched rigid cuboid handling proxy",
+            "limitation": "Published curve replay after contact loading; not simulated deformation or a new experiment.",
+            "source_integrity_verified": true,
+            "curve_artifact": {
+              "path": "recorded-curves/9d994763a951433337d0ab987dbc6c7563bf5f82aa52f3ad9872fb51d432b557.json",
+              "sha256": "9d994763a951433337d0ab987dbc6c7563bf5f82aa52f3ad9872fb51d432b557"
+            },
+            "diagnostics": {
+              "peak_force_N": 4800.0,
+              "acquisition_duration_s": 369.51,
+              "machine_travel_m": 0.018471899999999986,
+              "signed_machine_work_J": 13.041646839999963,
+              "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+            }
+          }
+        },
+        {
+          "step": 27392,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-6",
+          "status": "completed"
+        },
+        {
+          "step": 27400,
+          "action": "await_scientific_action",
+          "command": {
+            "kind": "await_scientific_action"
+          }
+        },
+        {
+          "step": 27416,
+          "action": "accept",
+          "command": {
+            "kind": "accept",
+            "requested_action": {
+              "action": "accept_result"
+            },
+            "attempt_id": "world-1-epoch-0-command-7"
+          }
+        },
+        {
+          "step": 27416,
+          "outcome": "result_accepted",
+          "mass_kg": 0.0030122000269650036,
+          "revision": 1,
+          "energy_J": 4.31146103
+        },
+        {
+          "step": 27416,
+          "outcome": "operation_finished",
+          "attempt_id": "world-1-epoch-0-command-7",
+          "status": "completed"
+        },
+        {
+          "step": 27424,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 27672,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 29352,
+          "outcome": "tcp_reached",
+          "error_m": 1.762685860740021e-05
+        },
+        {
+          "step": 29360,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 31040,
+          "outcome": "tcp_reached",
+          "error_m": 1.5204325791273732e-05
+        },
+        {
+          "step": 31048,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 31296,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 31296,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            3.0286412239074707,
+            2.979231834411621
+          ]
+        },
+        {
+          "step": 31304,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "measurement",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 32984,
+          "outcome": "tcp_reached",
+          "error_m": 4.3812007788801566e-05
+        },
+        {
+          "step": 32992,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 32992,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.10000258684158325
+        },
+        {
+          "step": 33000,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 34680,
+          "outcome": "tcp_reached",
+          "error_m": 3.152652061544359e-05
+        },
+        {
+          "step": 34688,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 35176,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              3.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 36392,
+          "outcome": "waypoint",
+          "error_m": 0.004965370862708395,
+          "yaw_rad": 0.0012461717638787134
+        },
+        {
+          "step": 36400,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.5,
+              4.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 41584,
+          "outcome": "waypoint",
+          "error_m": 0.0046641642297576376,
+          "yaw_rad": 1.5764881900071603
+        },
+        {
+          "step": 41592,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.65,
+              5.0
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 43288,
+          "outcome": "waypoint",
+          "error_m": 0.004607870574965688,
+          "yaw_rad": 1.2591791074786725
+        },
+        {
+          "step": 43296,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.8,
+              5.0
+            ],
+            "reverse": false,
+            "dock": true,
+            "carrying": true
+          }
+        },
+        {
+          "step": 43296,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 0,
+          "base_position_m": [
+            1.6486899852752686,
+            4.99599552154541,
+            0.18199917674064636
+          ],
+          "yaw_rad": 1.2591701015616459
+        },
+        {
+          "step": 43704,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 0,
+          "base_position_m": [
+            1.6482985019683838,
+            4.994070529937744,
+            0.18199922144412994
+          ],
+          "yaw_rad": 1.5511551707815263
+        },
+        {
+          "step": 43984,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_position_m": [
+            1.6483230590820312,
+            4.999090194702148,
+            0.18199919164180756
+          ],
+          "yaw_rad": 1.5670726301580742
+        },
+        {
+          "step": 45504,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 0,
+          "base_position_m": [
+            1.6586651802062988,
+            5.009000301361084,
+            0.18199917674064636
+          ],
+          "yaw_rad": 0.018717469527230763
+        },
+        {
+          "step": 46304,
+          "outcome": "dock_phase",
+          "phase": "retreat",
+          "corrections": 1,
+          "base_position_m": [
+            1.7971909046173096,
+            5.005611896514893,
+            0.18199914693832397
+          ],
+          "yaw_rad": -0.03859088521651215
+        },
+        {
+          "step": 47248,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 1,
+          "base_position_m": [
+            1.6516022682189941,
+            5.00639009475708,
+            0.18199919164180756
+          ],
+          "yaw_rad": -0.0014294625784957002
+        },
+        {
+          "step": 48160,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 1,
+          "base_position_m": [
+            1.6592941284179688,
+            5.000909805297852,
+            0.18199940025806427
+          ],
+          "yaw_rad": -1.0321159855392827
+        },
+        {
+          "step": 49208,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 1,
+          "base_position_m": [
+            1.6523122787475586,
+            5.00582218170166,
+            0.18199920654296875
+          ],
+          "yaw_rad": -0.019598522005830985
+        },
+        {
+          "step": 50064,
+          "outcome": "docked",
+          "error_m": 0.004448062139073278,
+          "yaw_rad": -0.01691290078939427
+        },
+        {
+          "step": 50072,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 50560,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "archive",
+            "z": 0.14
+          }
+        },
+        {
+          "step": 52240,
+          "outcome": "tcp_reached",
+          "error_m": 5.526726454263553e-05
+        },
+        {
+          "step": 52248,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "archive",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 53928,
+          "outcome": "tcp_reached",
+          "error_m": 6.224243406904861e-05
+        },
+        {
+          "step": 53936,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 54184,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "archive",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 55864,
+          "outcome": "tcp_reached",
+          "error_m": 1.7604674212634563e-05
+        },
+        {
+          "step": 55872,
+          "action": "deposit",
+          "command": {
+            "kind": "deposit",
+            "station": "archive"
+          }
+        },
+        {
+          "step": 56112,
+          "outcome": "verified_deposit",
+          "station": "archive",
+          "error_m": 7.559485675301403e-05,
+          "support_force_N": 0.02954968251287937
+        },
+        {
+          "step": 56120,
+          "outcome": "workflow_complete"
+        }
+      ],
+      "status": "completed",
+      "epoch": 0,
+      "measurement_quality": {
+        "robot_clear": true,
+        "finger_force_N": 0.0,
+        "sample_position_m": [
+          2.3499879837036133,
+          3.200029134750366,
+          0.6299999952316284
+        ],
+        "observed_linear_speed_m_s": 0.0,
+        "solver_linear_speed_m_s": 5.274592331261374e-05,
+        "sampling_hz": 30,
+        "required_stable_samples": 15,
+        "stable_samples": 15,
+        "force_span_fraction": 1.260687091357997e-07,
+        "max_force_span_fraction": 0.02,
+        "motion_speed_limit_m_s": 0.001,
+        "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+      },
+      "instrument_job_id": "world-1-epoch-0-job-1",
+      "instrument_job_ids": [
+        "world-1-epoch-0-job-1"
+      ],
+      "scientific_evaluation": {
+        "scientifically_valid": true,
+        "relative_mass_error": 8.951930086098514e-09,
+        "specific_absorbed_energy_J_per_kg": 1431.3329099675,
+        "scope": "Private evaluation: declared physical body mass and pinned published compression replay; not a constitutive simulation."
+      },
+      "operations_completed": true,
+      "final_sample_position_m": [
+        2.3499937057495117,
+        5.200075149536133,
+        0.6299999952316284
+      ],
+      "terminal_evaluation": {
+        "world": 1,
+        "epoch": 0,
+        "terminated": true,
+        "truncated": false,
+        "operational_success": true,
+        "scientifically_valid": true,
+        "reward": 1.0,
+        "termination_reason": null,
+        "status": "archived"
+      },
+      "requested_commands": [
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "inspect_support"
+        },
+        {
+          "action": "withdraw_support"
+        },
+        {
+          "action": "weigh"
+        },
+        {
+          "action": "inspect_support"
+        },
+        {
+          "action": "compression_test"
+        },
+        {
+          "action": "accept_result"
+        }
+      ]
+    }
+  ],
+  "episode_resets": [],
+  "session_evidence_version": 4,
+  "public_control": {
+    "endpoint": "http://127.0.0.1:34247",
+    "worlds": 2,
+    "scope": "Released per-world instrument events only. Independent asynchronous scientific commands; privileged odometry/IK transport skills."
+  },
+  "instrument_batches": [
+    {
+      "step": 27384,
+      "job_ids": [
+        "world-1-epoch-0-job-1"
+      ],
+      "size": 1
+    }
+  ],
+  "operations_completed": false,
+  "scientific_valid_worlds": 1,
+  "scientific_invalid_worlds": 0,
+  "workflow_qualified": false,
+  "elapsed_seconds": 1003.6144275499973,
+  "environment_steps_per_second": 111.3575063611094,
+  "timing_scope": "Physical workflow after startup and initial settling",
+  "all_episodes_terminal": true,
+  "scientific_valid_episodes": 1,
+  "scientific_invalid_episodes": 0,
+  "scientific_unscored_episodes": 1
+}

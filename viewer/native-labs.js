@@ -49,6 +49,7 @@ async function pollNativeLabs(){
   $('nativeSummary').textContent=`${run.num_envs??'?'} worlds · GPU dynamics ${run.gpu_dynamics_enabled===true?'enabled':run.gpu_dynamics_enabled===false?'disabled':'not recorded'} · ${displaySteps??'?'} physics steps`;
   if(!run.session_summary)$('nativeSummary').textContent+=` · ${run.scientific_plan||run.execution_mode==='public_scientific_control'?'custom experiment operations '+(run.operations_completed?'completed':'not completed / not assessed'):'complete workflow qualification '+(run.workflow_qualified?'passed':'not passed / not assessed')}`;
   if(run.session_summary)$('nativeSummary').textContent+=` · ${run.session_summary.episodes} closed episodes: ${run.session_summary.valid??'?'} valid, ${run.session_summary.invalid??'?'} invalid, ${run.session_summary.unscored??'?'} unscored · ${run.session_summary.resets.length} per-world resets`;
+  if(run.process_provider==='recorded_compression')$('nativeSummary').textContent+=' · published compression replay with physical weighing; no simulated buckling/fracture';
   $('nativeControl').textContent=run.control||'Controller not initialized';
   $('nativeDecision').hidden=!run.model_rationale;
   $('nativeDecision').textContent=run.model_rationale?'Model decision · '+run.model_decision_stage+' · rehearsal '+(run.rehearsal_requested?'requested':'not requested')+
@@ -102,10 +103,11 @@ async function pollNativeLabs(){
     card.consequence.hidden=false;card.consequence.textContent='Independent evaluator, human review: '+(reasons.join('; ')||'scientific validity failed')+'. This evaluator outcome was not supplied as device feedback.';
    }
    const decision=world.agent?.decisions?.at(-1);
-   card.agent.hidden=!decision;
+   card.agent.hidden=!decision&&!run.specimen_ids?.[world.id];
    if(decision)card.agent.textContent='Actual model · observation '+decision.revision+' · '+decision.status+
     (decision.command?' · '+decision.command.action+(Number.isFinite(decision.command.force_N)?' ('+decision.command.force_N+' N)':''):'')+
     (decision.explanation?'\nPublic explanation: '+decision.explanation:'')+(decision.error?'\n'+decision.error:'');
+   else if(run.specimen_ids?.[world.id])card.agent.textContent='Specimen '+run.specimen_ids[world.id];
    const decisionHistory=world.agent?.decisions||[],decisionSignature=JSON.stringify([decisionHistory,events.filter(e=>e.outcome==='operation_finished')]);
    card.decisions.hidden=!decisionHistory.length;
    if(card.decisionRows.dataset.signature!==decisionSignature){

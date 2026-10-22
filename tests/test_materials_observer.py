@@ -8,6 +8,24 @@ from labenv.materials_observer import materials_catalog
 
 
 class MaterialsObserverTests(unittest.TestCase):
+    def test_native_batches_keep_pending_and_failed_trials_visible(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);base=root/'reports/native-materials-campaign-test';base.mkdir(parents=True)
+            (base/'qualification.json').write_text(json.dumps(dict(status='running',stage='workflow',decisions=[],
+                completed_trials=[dict(candidate='A',success=False)],batches=[dict(name='batch-000',status='executing',candidates=['B','C'])])))
+            camera=base/'batches/batch-000/session/physical/world-0/live-frame.png';camera.parent.mkdir(parents=True);camera.write_bytes(b'camera')
+            (camera.parent.parent/'scene.json').write_text('{}')
+            row=materials_catalog(root)['runs'][0]
+            self.assertTrue(row['native']);self.assertTrue(row['physical']);self.assertEqual(row['active_candidates'],['B','C'])
+            self.assertFalse(row['completed_trials'][0]['success']);self.assertEqual(row['frames'],[str(camera.relative_to(root))])
+            self.assertEqual(row['active_native_runs'],[str(camera.parent.parent.relative_to(root))])
+            before=row['frame_versions'][str(camera.relative_to(root))]
+            import os
+            os.utime(camera,ns=(camera.stat().st_atime_ns,before+1_000_000))
+            self.assertGreater(materials_catalog(root)['runs'][0]['frame_versions'][str(camera.relative_to(root))],before)
+            data=json.loads((base/'qualification.json').read_text());data['status']='failed';(base/'qualification.json').write_text(json.dumps(data))
+            stopped=materials_catalog(root)['runs'][0];self.assertEqual(stopped['active_native_runs'],[]);self.assertEqual(stopped['active_candidates'],[])
+
     def test_progress_does_not_claim_a_live_process_and_bad_input_binding_is_visible(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);base=root/'reports/adaptive-materials-physical';base.mkdir(parents=True)

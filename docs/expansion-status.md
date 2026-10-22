@@ -115,6 +115,30 @@ They are not a separate post-hackathon project. Open items remain open until the
 implementation and qualification are recorded. “Qualified” means the stated
 bounded case has runtime evidence, not arbitrary-layout or workflow generalization.
 
+Current next integration: [native adaptive materials campaigns](native-materials-campaigns.md).
+Variable specimen mass/inertia is now applied to real PhysX bodies and checked
+through contact weighing. A two-world published-compression fixture passed
+**47 checks**, with valid 1.5600 g and 7.4933 g specimens and their actual cuboid
+inertia readbacks. Historical curves are a separately labelled provider behind
+loaded instrument jobs. The complete mobile range qualification also passed
+**49 checks**, with two valid archive completions and zero monitored workstation
+contacts. The first six-of-twelve development campaign exposed a reference equipment
+policy bug: twelve refused weighings were repeated without inspecting support.
+Its first batch has one valid trial and one unscored truncation; a later batch
+was deliberately interrupted. The next model choices used only the single
+retrieved score. Original evidence is preserved. The reference policy now
+diagnoses the refusal without changing measurement limits or model choices, and
+fresh attempt `native-materials-campaign-002` is running. Its first batch passed
+**49 checks**, with two valid full mobile trials across 58,008 physics steps.
+Candidate 03 recovered from an actual refused acquisition through inspection,
+physical support withdrawal and fresh weighing. The next two model decisions
+used exactly these two completed observations; their physical execution is in
+progress. Full qualification remains open until all six trials and the final
+audit finish. Batch reservations
+do not supply phantom observations; only completed public measurements reach GP
+estimates and future model choices. The latest software regression passed
+**335 tests** (`native-labs-software-027`).
+
 | Goal | Where we are | What remains |
 |---|---|---|
 | **Configurable biology/materials labs** | Workflow dependencies, device capabilities, sample tracking, layouts and measurement-provider contracts work; physical three-station scheduler connected | Qualify additional configurations physically; preserve extensibility to new sourced workflows and device providers; arbitrary layouts are not automatically supported |
@@ -125,7 +149,7 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 | **GPU scientific simulation** | Linear/nonlinear Warp providers connect to physically loaded jobs. Nonlinear provider passed 43 CPU/43 GPU checks and four complete robot-delivered workflows. New per-world range refusal and raw loading observations passed 42 native fixture checks | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the nonlinear provider is a reduced homogeneous constitutive solve |
 | **Cosmos** | Native per-world three-camera inputs and live Cosmos commands now verified against actual model-service hashes. Paired native instrument cases completed, but only one of two conclusions was valid | Useful visual diagnosis and full-workflow recovery remain unqualified; authentic camera input and operational completion did not ensure scientific validity |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
-| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six physical trials completed; independent physical/model audits passed 42/54 checks. Public-only GP-UCB reference campaigns also passed | Native mobile adaptive campaigns, model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation; current handling/analysis/submission use reference skills |
+| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native specimen mass/inertia and loaded record retrieval passed a separate 47-check fixture; the native mobile adaptive implementation is undergoing qualification | Complete and audit the actual native six-trial campaign; model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
 | **Operator infrastructure** | Browser launch/owned stop, persistent PID identity, observer restart, inherited GPU leases and real parent-death cleanup qualified. Native wall shows cameras, commands, mass lineage and bound independent audits | Full control-room integration and broader trajectory analytics, broader reliability qualification; second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library

@@ -127,7 +127,7 @@ def facility_catalog(root=ROOT):
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
-    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))+list((root/'reports').glob('native-specimens-*/session/physical'))+list((root/'reports').glob('native-materials-campaign-*/batches/batch-*/session/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -141,6 +141,7 @@ def native_lab_catalog(root=ROOT):
             frames.append(dict(world=int(frame.parent.name.split('-')[-1]),
                                path=str(frame.relative_to(root)),updated_s=frame.stat().st_mtime))
         plan_session=base.parent.name=='session' and base.parent.parent.parent.name.startswith('native-plan-campaign-')
+        material_session=base.parent.name=='session' and base.parent.parent.parent.name=='batches' and base.parent.parent.parent.parent.name.startswith('native-materials-campaign-')
         campaign_folder=base.parent.parent.parent if plan_session else base.parent
         campaign=None
         if base.parent.name.startswith(('native-rehearsal-','native-autonomous-')):
@@ -161,7 +162,7 @@ def native_lab_catalog(root=ROOT):
                 scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
             break
         campaign_audit=None
-        session_run=plan_session or base.parent.name=='session' and base.parent.parent.name.startswith('native-session-')
+        session_run=plan_session or material_session or base.parent.name=='session' and base.parent.parent.name.startswith(('native-session-','native-specimens-'))
         owner=base.parent.parent if session_run else base.parent
         audit_name=('campaign-audit.json' if (base.parent/'campaign-audit.json').exists() else 'transfer-audit.json') if base.name=='final-execution' else 'control-audit.json' if base.name=='physical' else None
         if audit_name:
@@ -212,7 +213,7 @@ def native_lab_catalog(root=ROOT):
             except (OSError,ValueError,KeyError):pass
             try:scientific_plan=json.loads((owner/'plan.json').read_text())
             except (OSError,ValueError):pass
-        runs.append(dict(id=str(base.relative_to(root)),name=campaign_folder.name+'/'+owner.name if plan_session else owner.name+'/session' if session_run else base.parent.name+'/'+base.name if nested else base.name,
+        runs.append(dict(id=str(base.relative_to(root)),name=base.parent.parent.parent.parent.name+'/'+owner.name if material_session else campaign_folder.name+'/'+owner.name if plan_session else owner.name+'/session' if session_run else base.parent.name+'/'+base.name if nested else base.name,
             status=data.get('status','unfinalized') if final else 'unfinalized',
             finalized=bool(final),requested_stage=data.get('requested_stage'),
             independent_audit=independent,
@@ -224,6 +225,7 @@ def native_lab_catalog(root=ROOT):
             progress=progress,frames=frames,reset_isolation=data.get('reset_isolation'),
             operations_completed=data.get('operations_completed'),scientific_plan=scientific_plan,
             execution_mode=data.get('execution_mode'),requested_scientific_plans=data.get('requested_scientific_plans'),
+            process_provider=data.get('process_provider'),specimen_ids=[row['id'] for row in data.get('specimens',{}).get('specimens',[])],
             model_rationale=rationale,model_decision_stage=decision_stage,
             model_planning_artifact=planning_artifact,
             rehearsal_requested=campaign.get('rehearsal_requested') if campaign else None,
@@ -240,7 +242,7 @@ def native_trajectory(root,run):
     """Human-only recorded poses; no interpolation or replay of camera pixels."""
     import math
     root=Path(root).resolve();base=(root/run).resolve()
-    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-','native-plan-campaign-')) for p in base.relative_to(root/'reports').parts):
+    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-','native-plan-campaign-','native-specimens-','native-materials-campaign-')) for p in base.relative_to(root/'reports').parts):
         raise ValueError('Expected a native run inside repository reports')
     file=(base/'trajectory.jsonl').resolve()
     if not file.is_relative_to(root/'reports'):raise ValueError('Trajectory cannot leave reports')

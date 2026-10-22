@@ -9,6 +9,7 @@ p.add_argument('--stretch-audit',default='reports/stretch-closure-006/qualificat
 p.add_argument('--native-run',default='reports/native-labs-operator-377890044d0f',help='Explicit native complete-lab run, relative to repository root')
 p.add_argument('--native-campaign',default='reports/native-rehearsal-005',help='Explicit native model-revision campaign, relative to repository root')
 p.add_argument('--native-agent-session',default='native-session-local-agents-002',help='Explicit local-model episode session directory name under reports')
+p.add_argument('--native-materials-campaign',default='native-materials-campaign-002',help='Explicit native adaptive qualification; interrupted attempt 001 is preserved')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -97,7 +98,8 @@ def native_session_bound(d,name):
  inputs=d.get('input_sha256',{})
  return (d.get('execution_integrity_passed') is True and bool(d.get('checks')) and all(c.get('passed') is True for c in d['checks'])
          and bool(inputs) and all((folder/path).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/path).read_bytes()).hexdigest()==sha for path,sha in inputs.items())
-         and inputs.get('session-auditor/native_session_audit.py')==hashlib.sha256((ROOT/'labenv/native_session_audit.py').read_bytes()).hexdigest())
+         and all(inputs.get('session-auditor/'+name)==hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest() for name in ('native_session_audit.py','native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py'))
+         and inputs.get('session-auditor/recorded_materials.py')==hashlib.sha256((ROOT/'scripts/recorded_materials.py').read_bytes()).hexdigest())
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')
@@ -125,6 +127,11 @@ artifact('native_local_model_episode_control','reports/'+a.native_agent_session+
 artifact('native_local_model_scientific_completion','reports/'+a.native_agent_session+'/session-audit.json',
          lambda d:native_model_session(d) and d.get('scientific_valid_episodes')==2 and d.get('scientific_invalid_episodes')==0 and d.get('scientific_unscored_episodes')==0,
          'Both local-model-controlled full mobile episodes must complete with scientifically valid measurements on the two declared development fixtures. No held-out or comparative benefit claim.')
+for suffix,stage in [('fixture','balance'),('mobile','workflow')]:
+ name='native-specimens-'+suffix+'-001'
+ artifact('native_variable_specimens_'+suffix,'reports/'+name+'/session-audit.json',
+          lambda d,name=name,stage=stage:native_session_bound(d,name) and d.get('scientific_valid_episodes')==2 and json.loads((ROOT/'reports'/name/'session/physical/qualification.json').read_text()).get('requested_stage')==stage,
+          'Actual PhysX mass/inertia readback, force weighing and loaded published-compression replay for 1.5600 g and 7.4933 g rigid cuboids. '+stage+' qualification only; source curves are historical data, not simulated buckling/fracture.')
 artifact('native_live_camera_input_provenance','reports/native-live-visual-fixtures-003/control-audit.json',lambda d:bound_audit(d,ROOT/'reports/native-live-visual-fixtures-003','control-auditor',control_sources,statuses=('passed','invalid_science'))
          and d.get('controller')=='cosmos' and d.get('operation_integrity_passed') is True,
          'Actual native checkpoint, per-world image revisions/physics steps, PNG bytes and returned actions match the owned model service. This gate does not claim useful visual recovery or scientific success.')
@@ -168,11 +175,17 @@ def native_scientific_campaign(d):
          and all(s.get('stopped') is True for s in d['owned_model_shutdowns'])
          and audit.get('scientific_valid_worlds')==4 and bound_audit(audit,run,'transfer-auditor',sources))
 artifact('native_model_scientific_plan_transfer',a.native_campaign+'/campaign.json',native_scientific_campaign,'Supplied proposal physically rehearsed; real model chooses its final plan from public observations; separate four-world mobile execution on frozen fixture variations. All four must be scientifically valid. Not an agent-chosen initial proposal or comparative benefit claim')
-plan_campaign_sources={name:ROOT/'labenv'/name for name in ('native_plan_campaign_audit.py','native_campaign_audit.py','native_control_audit.py','native_session_audit.py','native_scientific_plan.py','native_numeric_audit.py','native_experiment_audit.py')}
+plan_campaign_sources={name:ROOT/'labenv'/name for name in ('native_plan_campaign_audit.py','native_campaign_audit.py','native_control_audit.py','native_session_audit.py','native_scientific_plan.py','native_numeric_audit.py','native_experiment_audit.py','native_specimens.py','native_recorded_audit.py')}
 plan_campaign_sources['plan_native_experiment.py']=ROOT/'scripts/plan_native_experiment.py'
+plan_campaign_sources['recorded_materials.py']=ROOT/'scripts/recorded_materials.py'
 artifact('native_model_initial_plan_and_optional_rehearsal','reports/native-plan-campaign-001/campaign-audit.json',
          lambda d:bound_audit(d,ROOT/'reports/native-plan-campaign-001','campaign-auditor',plan_campaign_sources,statuses=('passed','qualified_with_truncations','invalid_science')) and d.get('initial_proposal_model_authored') is True,
          'Pinned local checkpoint authors initial plan and chooses whether to rehearse; exact commands execute through refusal-aware sessions in frozen separate mobile cases. This gate permits declining rehearsal, invalid conclusions and truncation; branch use and scientific validity reported separately.')
+native_material_sources={name:ROOT/'labenv'/name for name in ('native_material_campaign_audit.py','native_material_catalog.py','native_session_audit.py','native_recorded_audit.py','native_specimens.py','native_scientific_plan.py','native_control_audit.py','native_numeric_audit.py','materials_acquisition.py','model_choice.py')}
+native_material_sources['recorded_materials.py']=ROOT/'scripts/recorded_materials.py'
+artifact('native_local_model_adaptive_materials','reports/'+a.native_materials_campaign+'/campaign-audit.json',
+         lambda d:bound_audit(d,ROOT/'reports'/a.native_materials_campaign,'campaign-auditor',native_material_sources) and d.get('complete_mobile_campaign') is True and d.get('scientific_valid_trials')==6 and d.get('scientific_invalid_trials')==d.get('scientific_unscored_trials')==0,
+         'Six local-model selections among twelve published candidates, three native two-world complete mobile batches, actual source-matched body masses/inertias, force weighing and completed record retrievals. Reference handling, recovery and submission. Not simulated fracture, a discovery or an acquisition-benefit comparison.')
 artifact('physical_facility_external_control','reports/physical-api-001/qualification.json',lambda d:d['status']=='passed' and d['facility_scheduler']['success'] and bool(d.get('control_interface')),'Separate HTTP reference client controls actual robot and instrument jobs; not an LLM performance claim')
 def current_facility_audit(d):
  return (d['status']=='passed' and len(d['checks'])>=20 and all(c['passed'] for c in d['checks'])
