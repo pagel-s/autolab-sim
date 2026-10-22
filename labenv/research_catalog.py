@@ -181,11 +181,14 @@ def native_lab_catalog(root=ROOT):
             except (OSError,ValueError,TypeError):pass
         if session_run:
             try:
-                try:owner_kind=json.loads((owner/'qualification.json').read_text()).get('controller')
-                except (OSError,ValueError):owner_kind=None
-                session_audit_name='visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
+                try:owner_report=json.loads((owner/'qualification.json').read_text());owner_kind=owner_report.get('controller');owner_profile=owner_report.get('profile')
+                except (OSError,ValueError):owner_kind=owner_profile=None
+                session_audit_name='spatial-room-audit.json' if owner_profile=='spatial_room' else 'visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
                 assessed=json.loads((owner/session_audit_name).read_text());inputs=assessed.get('input_sha256',{})
                 bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
+                if owner_profile=='spatial_room':
+                    audit_sources=assessed.get('audit_sources_sha256',{})
+                    bound=bound and bool(audit_sources) and all((owner/'spatial-room-auditor'/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/'spatial-room-auditor'/name).read_bytes()).hexdigest()==sha for name,sha in audit_sources.items())
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/session_audit_name).relative_to(root)))
             except (OSError,ValueError,TypeError):pass
         if plan_session and (campaign_folder/'campaign-audit.json').is_file():

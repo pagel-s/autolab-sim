@@ -7,9 +7,27 @@ is deferred and portability is not yet qualified.
 
 For the current large environment/physics stretch work, start with the
 [furnished-room and actual 3D material physics runbook](spatial-material-physics.md).
-It distinguishes the new full-room execution, the spatial compression replay and
-their remaining instrument integration. The native room and spatial solver use
+It distinguishes the qualified furnished-room spatial workflow, standalone
+numerical replay and remaining instrument/model extensions. The native room and spatial solver use
 the same GPU lease and can be queued while the observer stays open.
+
+To see the large environment work rather than the earlier small cells:
+
+1. Open [the completed furnished-room route](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-development-004%2Fsession%2Fphysical).
+   Two 10 × 7 m rooms completed with valid science and 45 independent checks.
+2. Open [the four-port spatial-room attempt](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-workflow-001%2Fsession%2Fphysical).
+   Two new 12 × 10 m rooms completed preparation → balance → compression → archive,
+   with two valid conclusions and 37 integration checks. Read its terminal report
+   and spatial audit; a progressing camera alone is not success.
+3. Select **Focus laboratory 0/1** for a large room image. After compression views
+   exist, **Inspect camera** selects the instrument snapshots. The actual job's
+   orbit link exposes its solved 3D mesh, force and energy. Read the process/room
+   distinction: a completed process batch can belong to a failed room experiment.
+
+The new browser operator preset is **Furnished rooms · guarded 3D compression**.
+It requires the completed source-matched full workflow and independent audit;
+the failed first balance fixture cannot authorize it. Its browser/physical
+lifecycle qualification remains separate from CPU supervisor tests.
 
 For independently controlled episodes, real physical resets, typed Gym actions,
 budget refusal/truncation and local-only agent launch, use the
@@ -38,7 +56,8 @@ selection with uncertainty and budgets. The six-trial fixed-cell physical campai
 passed 42 checks; its two earlier catalog results use recorded-data contracts.
 The guide also documents the new real-model acquisition launcher and two-stage
 audit. Its six-trial physical/model audit passed 42/54 checks, with reference
-handling and analysis. Native mobile adaptive execution remains unqualified.
+handling and analysis. The subsequent native mobile campaign 002 completed six
+valid trials and passed 221 independent audit checks, as documented below.
 The [native materials campaign guide](native-materials-campaigns.md) documents
 the new mass/inertia provisioning, physically loaded published provider and
 local-model batched launcher. Its terminal qualification is tracked separately;

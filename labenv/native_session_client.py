@@ -181,7 +181,7 @@ class NativeLabSession:
         if type(episodes_per_world) is not int or not 1<=episodes_per_world<=64:raise ValueError('Episode cap must be 1..64')
         if type(command_budget) is not int or not 1<=command_budget<=20:raise ValueError('Command budget must be 1..20')
         if stage not in ('balance','workflow'):raise ValueError('Scientific fixture or complete workflow stage required')
-        if process_provider not in ('linear','hyperelastic','recorded_compression'):raise ValueError('Declared native provider required')
+        if process_provider not in ('linear','hyperelastic','recorded_compression','spatial'):raise ValueError('Declared native provider required')
         if process_provider=='recorded_compression' and specimens is None:raise ValueError('Recorded compression needs explicit specimens')
         self.root=Path(root).resolve();self.output=Path(output).resolve();self.count=num_worlds
         self.episodes=episodes_per_world;self.budget=command_budget;self.stage=stage;self.port=port

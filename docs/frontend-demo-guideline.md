@@ -4,6 +4,26 @@ Updated: 22 October 2026. This is a design and implementation guide, not a claim
 that every screen or control described below already exists. The current project
 status and evidence are in [the overall tracker](expansion-status.md).
 
+## Full laboratory and physics must be visible
+
+The user explicitly rejected a demonstration dominated by a tiny robot in a
+simplified cell. The flagship view must put the furnished room and its functional
+workflow first, with parallel room variations and an inspectable instrument
+process. Existing cells remain useful validation fixtures, not evidence that the
+large environment is complete.
+
+The current observer now links the completed furnished-room route, the qualified
+standalone spatial solver replay, and the new integrated four-port room attempt
+separately. For computed room jobs, camera selection exposes native close-ups of
+the solved specimen and actuators; a separate orbit view loads that same job's
+hash-checked 3D nodes. Label the rigid handling/deformable process bridge, authored
+material assumptions, pending qualification and failed attempts clearly.
+
+The remaining visual/integration target is one coherent control room joining
+room execution, instrument physics, model-selected diagnostics, scientific
+consequences and independently controlled parallel variations. Furniture count,
+process completion and software test count cannot substitute for that target.
+
 ## Product promise
 
 **Before an AI scientist runs an experiment, let it test whether the experiment

@@ -18,7 +18,7 @@ class NativeSessionControl(NativeScientificControl):
     protocol_version = 2
     scope = __doc__
 
-    def __init__(self, count, max_commands=20, max_episodes=1, session_id=None):
+    def __init__(self, count, max_commands=20, max_episodes=1, session_id=None,*,compiler=None,evidence=None):
         if type(max_commands) is not int or not 1 <= max_commands <= 20:
             raise ValueError('Command budget must be 1..20')
         if type(max_episodes) is not int or not 1 <= max_episodes <= 64:
@@ -27,12 +27,14 @@ class NativeSessionControl(NativeScientificControl):
         self.max_episodes = max_episodes
         self.session_id = session_id
         self.results = {}
+        self.compiler=compiler or compile_plan
+        self.evidence=evidence or public_rehearsal_evidence
         for w in self.worlds:
             w.update(epoch=0, pending_reset=False, pending_abort=None,
                      terminal_ack=False, terminal_since=None)
 
     def project(self, world, events):
-        return public_rehearsal_evidence(dict(control_protocol_version=2,
+        return self.evidence(dict(control_protocol_version=2,
             worlds=[dict(id=world, events=events)]))['worlds'][0]['observations']
 
     def ready(self, world, events, cameras=None):
@@ -50,7 +52,7 @@ class NativeSessionControl(NativeScientificControl):
     def submit(self, world, revision, command):
         # Per-operation syntax assistance does not prescribe a complete plan.
         # All attempts consume budget, including refusals and early acceptance.
-        compiled = compile_plan(dict(schema_version='native-scientific-plan-1', commands=
+        compiled = self.compiler(dict(schema_version='native-scientific-plan-1', commands=
             [command] if command.get('action') == 'accept_result' else [command, dict(action='accept_result')]))[0]
         with self.lock:
             w = self._world(world)

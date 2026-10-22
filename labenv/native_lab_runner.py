@@ -4,6 +4,7 @@ The USD template retains the qualified classic scene topology. This backend
 requires its own qualification: export, scene loading and joint tracking alone
 do not establish a complete laboratory. Simulator poses use xyzw quaternions.
 """
+import hashlib
 import json
 import math
 import time
@@ -29,16 +30,21 @@ def run(args, report):
     if not .09 <= wheel_radius <= .12:
         raise ValueError('Native engineering wheel radius must be 90..120 mm')
     network = json.loads(args.network.read_text())
+    spatial_profile=args.process_provider=='spatial'
+    if spatial_profile:
+        from labenv.room_scientific import validate_room_network
+        network=validate_room_network(network)
     stations = {s['id']: s for s in network['stations']}
     source = stations[network['transfer']['source']]
     measurement = stations[network['transfer']['destination']]
-    archive = stations[network['subsequent_transfers'][0]['destination']]
+    archive = stations[network['spatial_instrument']['archive_station'] if spatial_profile else network['subsequent_transfers'][0]['destination']]
     support_position = [measurement['sample_position_m'][0]+backend_config['external_support_offset_x_m'],
                         measurement['sample_position_m'][1],
                         measurement['sample_position_m'][2]-.025+backend_config['external_support_height_offset_m']]
     sample_initial_position = measurement['sample_position_m'] if args.stage in ('balance','archive') else source['sample_position_m']
     placement_cases=getattr(args,'placement_cases_data',None)
     initial_station=measurement if args.stage=='archive' or (placement_cases is not None and args.stage=='balance') else source
+    if spatial_profile and args.stage=='balance':initial_station=measurement
     init_joints = {'leftJoint|rightJoint|stabilizerJoint.*': 0., 'panda_joint1': 0., 'panda_joint2': -.569,
                    'panda_joint3': 0., 'panda_joint4': -2.81, 'panda_joint5': 0.,
                    'panda_joint6': 3.037, 'panda_joint7': .741, 'panda_finger_joint.*': .04}
@@ -80,6 +86,15 @@ def run(args, report):
     sim_cfg = sim_utils.SimulationCfg(dt=1/240, device='cuda:0')
     sim = sim_utils.SimulationContext(sim_cfg)
     scene_cfg = NativeLabScene(num_envs=n, env_spacing=network.get('environment_spacing_m',8.), replicate_physics=True)
+    if spatial_profile:
+        from pxr import Usd,UsdGeom
+        authored=Usd.Stage.Open(str(args.template.resolve()))
+        for name,key in [('compression_crosshead',network['spatial_instrument']['crosshead_prim']),('compression_guard',network['compression_guard']['prim'])]:
+            transform=UsdGeom.Xformable(authored.GetPrimAtPath('/World/'+key)).ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+            pos=transform.ExtractTranslation();quat=transform.ExtractRotationQuat();imag=quat.GetImaginary()
+            setattr(scene_cfg,name,RigidObjectCfg(prim_path='{ENV_REGEX_NS}/Cell/'+key,spawn=None,
+                init_state=RigidObjectCfg.InitialStateCfg(pos=tuple(pos),rot=(*imag,quat.GetReal()))))
+        scene_cfg.sample_contacts.filter_prim_paths_expr.append('{ENV_REGEX_NS}/Cell/'+network['spatial_instrument']['pad_prim'])
     monitored_partners=network.get('contact_partners',['Bench'+str(k) for k in range(len(stations))])
     if args.cameras:
         from isaaclab.sensors import CameraCfg
@@ -147,7 +162,7 @@ def run(args, report):
     root = robot.data.default_root_state.torch[:, :7].clone()
     root[:, :3] += origins
     robot.write_root_pose_to_sim_index(root_pose=root)
-    for asset in (sample, support):
+    for asset in (sample, support,*([scene['compression_crosshead'],scene['compression_guard']] if spatial_profile else [])):
         pose = asset.data.default_root_state.torch[:, :7].clone()
         if asset is support and getattr(args,'physical_cases_data',None) is not None:
             for i,case in enumerate(args.physical_cases_data['cases']):
@@ -173,7 +188,7 @@ def run(args, report):
                   control='Privileged odometry, differential IK with arm-only gravity compensation; '+
                     ('live independent public scientific controllers' if controlled else 'externally authored scientific plan' if getattr(args,'science_plan_data',None) is not None else 'reference scientific sequence')+'; no learned robot policy',
                   steps=0, worlds=[dict(id=i, events=[], status='running',
-                    **({} if args.process_provider=='recorded_compression' else dict(assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1))))) for i in range(n)])
+                    **({} if args.process_provider in ('recorded_compression','spatial') else dict(assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1))))) for i in range(n)])
     obstacle_sensors = [scene['obstacle_contact_'+str(j)] for j in range(len(monitored_bodies))]
     peak_obstacle = torch.zeros(n, device=device)
     report['contact_monitoring'] = dict(bodies=monitored_bodies, partners=monitored_partners,
@@ -267,7 +282,11 @@ def run(args, report):
         from labenv.native_control import NativeScientificControl
         if session_control:
             from labenv.native_session_control import NativeSessionControl
-            args.control_bridge=bridge=NativeSessionControl(n,args.command_budget,args.episodes_per_world,args.control_session_id)
+            profile_options={}
+            if spatial_profile:
+                from labenv.room_scientific import compile_room_plan,public_room_evidence
+                profile_options=dict(compiler=compile_room_plan,evidence=public_room_evidence)
+            args.control_bridge=bridge=NativeSessionControl(n,args.command_budget,args.episodes_per_world,args.control_session_id,**profile_options)
             report.update(completed_episodes=[],episode_resets=[],session_evidence_version=4)
         else:args.control_bridge=bridge=NativeScientificControl(n)
         port=bridge.serve(args.control_port)
@@ -277,7 +296,8 @@ def run(args, report):
         science_commands=[dict(kind='await_scientific_action')]
     from labenv.native_jobs import NativeInstrumentJobs
     from labenv.native_process import parameters as process_parameters, solve as solve_process, within_domain,request_supported
-    instrument_jobs=NativeInstrumentJobs(n,max_delay_steps=64)
+    instrument_jobs=NativeInstrumentJobs(n,max_delay_steps=960 if spatial_profile else 64)
+    if spatial_profile:report['spatial_process_batch_delay_steps']=960
     report['instrument_batches']=instrument_jobs.batches
     def command(kind, **kw):
         return dict(kind=kind, **kw)
@@ -308,11 +328,11 @@ def run(args, report):
         if args.stage not in ('pickup','balance'):
             loading_offset=placement_cases['cases'][i]['placement_offset_x_m'] if placement_cases is not None else None
             q += transfer(network['transfer'])+place(measurement['id'],loading_offset)+deepcopy(science_commands)
-            q += pickup(measurement['id'])+transfer(network['subsequent_transfers'][0])+place(archive['id'])
+            q += [command('archive_from_loaded')] if spatial_profile else pickup(measurement['id'])+transfer(network['subsequent_transfers'][0])+place(archive['id'])
         return q
     def episode_state():
         return dict(index=0,age=0,initialized=False,done=False,sample_start_z=None,
-                    support_revision=0,mass=None,assay=None)
+                    support_revision=0,mass=None,assay=None,loaded_station=initial_station['id'])
     for i in range(n):
         queues.append(episode_queue(i));states.append(episode_state())
     offset = torch.tensor([0.,0.,.1], device=device).expand(n, -1)
@@ -339,6 +359,36 @@ def run(args, report):
     def event(i, **data):
         report['worlds'][i]['events'].append(dict(step=report['steps'], **data))
         print('NATIVE', i, data, flush=True)
+
+    spatial_runtime=None
+    if spatial_profile:
+        from labenv.room_instrument_runtime import RoomSpatialInstrument
+        spatial_runtime=RoomSpatialInstrument(network=network,scene=scene,sim=sim,sample=sample,origins=origins,report=report,output=args.output,event=event)
+
+    def capture_spatial_views():
+        if spatial_runtime is None or not spatial_runtime.render_requests:return
+        requested=spatial_runtime.render_requests;spatial_runtime.render_requests=[]
+        if camera is None:return
+        from PIL import Image
+        from pxr import UsdGeom
+        station=stations[network['spatial_instrument']['station']]
+        center=torch.tensor(station['sample_position_m'],device=device)
+        camera.set_world_poses_from_view(origins+center+torch.tensor([-.22,-.24,.18],device=device),origins+center)
+        sim.render();camera.update(dt,force_recompute=True);rgb=camera.data.output['rgb']
+        if hasattr(rgb,'torch'):rgb=rgb.torch
+        for request in requested:
+            i=request['world'];folder=args.output/f'world-{i}';folder.mkdir(exist_ok=True)
+            stem=request['job_id']+f'-frame-{request["frame"]}'
+            file=folder/(stem+'.png');Image.fromarray(rgb[i,:,:,:3].cpu().numpy().astype('uint8')).save(file)
+            points=[list(p) for p in UsdGeom.Mesh(spatial_runtime.meshes[i]).GetPointsAttr().Get()]
+            actual=dict(**request,step=report['steps'],mesh_points_m=points,
+                mesh_visibility=UsdGeom.Imageable(spatial_runtime.meshes[i]).ComputeVisibility(),
+                proxy_visibility=UsdGeom.Imageable(sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/PickSample')).ComputeVisibility(),
+                crosshead_pose_m=(spatial_runtime.crosshead.data.root_pose_w.torch[i,:3]-origins[i]).tolist(),image_sha256=hashlib.sha256(file.read_bytes()).hexdigest())
+            state_file=folder/(stem+'.json');state_file.write_text(json.dumps(actual)+'\n')
+            report['worlds'][i].setdefault('spatial_camera_records',[]).append(dict(**request,step=report['steps'],path=str(file.relative_to(args.output)),
+                image_sha256=actual['image_sha256'],state_path=str(state_file.relative_to(args.output)),state_sha256=hashlib.sha256(state_file.read_bytes()).hexdigest()))
+        save_live()
 
     diagnostic_cache={}
     def diagnostic_views(i):
@@ -415,6 +465,7 @@ def run(args, report):
         before_jobs=deepcopy({k:v for k,v in instrument_jobs.pending.items() if v['world']!=i})
         before_results=deepcopy({k:v for k,v in instrument_jobs.results.items() if not k.startswith(f'world-{i}-')})
         instrument_jobs.reset(i)
+        if spatial_runtime is not None:spatial_runtime.reset(i)
         pose=robot.data.default_root_state.torch[i:i+1,:7].clone();pose[:,:3]+=origins[i:i+1]
         robot.write_root_pose_to_sim_index(root_pose=pose,env_ids=[i])
         robot.write_root_velocity_to_sim_index(root_velocity=torch.zeros((1,6),device=device),env_ids=[i])
@@ -442,7 +493,7 @@ def run(args, report):
         queues[i]=episode_queue(i,settling_ticks=240);states[i]=episode_state()
         report['requested_scientific_plans'][str(i)]=[]
         report['worlds'][i]=dict(id=i,events=[],status='running',
-            **({} if args.process_provider=='recorded_compression' else dict(assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1)))))
+            **({} if args.process_provider in ('recorded_compression','spatial') else dict(assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1)))))
         begin_episode(i,epoch)
         reset_snapshots.append(dict(kind='episode_reset',world=i,epoch=epoch))
 
@@ -536,6 +587,24 @@ def run(args, report):
             age = s['age']
             if kind == 'wait':
                 finished = age >= q['ticks']
+            elif kind in ('move_sample','archive_from_loaded'):
+                from labenv.room_scientific import route_for
+                destination=q['destination'] if kind=='move_sample' else archive['id']
+                try:
+                    if not spatial_profile:raise ValueError('Specimen transfer profile unavailable')
+                    if s.get('loaded_station') is None:raise ValueError('Released source custody required')
+                    route=route_for(network,s['loaded_station'],destination)
+                except ValueError:
+                    if kind=='archive_from_loaded':raise RuntimeError('No qualified archive route from current custody')
+                    event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='qualified_loaded_route_required')
+                    s.update(index=s['index']+1,initialized=False,age=0);continue
+                operations=[] if route is None else pickup(s['loaded_station'])+transfer(route)+place(destination)+[command('tcp',transport=True)]
+                marker=command('move_complete',destination=destination,**(dict(attempt_id=q['attempt_id']) if 'attempt_id' in q else {}))
+                queues[i][s['index']:s['index']+1]=operations+[marker]
+                s.update(initialized=False,age=0);continue
+            elif kind=='move_complete':
+                if s.get('loaded_station')!=q['destination']:raise RuntimeError('Specimen move ended without verified destination custody')
+                event(i,outcome='specimen_transfer_completed',station=q['destination'],attempt_id=q.get('attempt_id'));finished=True
             elif kind=='await_scientific_action':
                 chosen=bridge.take(i)
                 if chosen is not None:
@@ -607,6 +676,7 @@ def run(args, report):
                 if bool((forces<.01).any()):
                     raise RuntimeError(f'World {i} lacks bilateral physical finger contact: {forces.tolist()}')
                 event(i,outcome='bilateral_grasp',finger_forces_N=forces.tolist())
+                if spatial_profile:s['loaded_station']=None
                 finished=True
             elif kind == 'check_lift':
                 lift=float(sample_pos[i,2])-s['sample_start_z']
@@ -618,7 +688,7 @@ def run(args, report):
                 if age>=240:
                     target=torch.tensor(stations[q['station']]['sample_position_m'],device=device)
                     err=float(torch.linalg.vector_norm(sample_pos[i]-target))
-                    indices=[2,4] if q['station']==measurement['id'] else [3]
+                    indices=[2,4] if q['station']==measurement['id'] else [5] if spatial_profile and q['station']==network['spatial_instrument']['station'] else [3]
                     force=float(torch.linalg.vector_norm(contact[i,indices],dim=-1).sum())
                     if force<loaded_contact_floor:
                         raise RuntimeError(f'World {i} unverified deposit: {err} m, {force} N')
@@ -627,8 +697,12 @@ def run(args, report):
                     event(i,outcome='measurement_loading_pose_unverified' if err>.01 else 'verified_deposit',
                         station=q['station'],error_m=err,support_force_N=force,
                         **(dict(sample_position_m=sample_pos[i].tolist()) if placement_cases is not None else {}))
+                    s['loaded_station']=q['station'] if err<=.01 else None
                     finished=True
             elif kind == 'weigh':
+                if spatial_profile and s.get('loaded_station')!=measurement['id']:
+                    event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='balance_loading_required')
+                    s.update(index=s['index']+1,initialized=False,age=0);continue
                 finger_force=float(torch.linalg.vector_norm(contact[i,:2]))
                 speed=float(torch.linalg.vector_norm(sample.data.root_vel_w.torch[i,:3]))
                 mass,quality=s['acquisition'].observe(sample_pos[i].tolist(),float(contact[i,2,2]),
@@ -684,6 +758,12 @@ def run(args, report):
                 event(i,outcome='operation_finished',attempt_id=q['parent_attempt_id'],status='completed')
                 finished=True
             elif kind == 'assay':
+                if spatial_runtime is not None:
+                    status,reason=spatial_runtime.handle(i,s,q,sample_position=sample_pos[i],hand_position=hand_pos[i]-origins[i],contacts=contact[i],jobs=instrument_jobs,epoch=report['worlds'][i].get('epoch',0))
+                    if status=='pending':s['age']+=8;continue
+                    if status=='refused':event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason=reason)
+                    else:event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='completed')
+                    s.update(index=s['index']+1,initialized=False,age=0);continue
                 target=torch.tensor(measurement['sample_position_m'],device=device)
                 if (float(torch.linalg.vector_norm(sample_pos[i]-target))>.01
                         or float(torch.linalg.vector_norm(contact[i,:2]))>.001
@@ -776,6 +856,7 @@ def run(args, report):
         if args.process_provider=='recorded_compression':
             from labenv.native_recorded_process import solve_records
             instrument_jobs.dispatch(report['steps'],lambda inputs:solve_records(inputs,args.output))
+        elif spatial_runtime is not None:instrument_jobs.dispatch(report['steps'],lambda inputs:spatial_runtime.solve(inputs,len(instrument_jobs.batches)))
         else:instrument_jobs.dispatch(report['steps'],lambda inputs:solve_process(args.process_provider,inputs))
         gravity = robot.data.gravity_compensation_forces.torch
         robot.set_joint_effort_target_index(target=gravity[:,[j+robot.num_base_dofs for j in arm_ids]],joint_ids=arm_ids)
@@ -800,6 +881,7 @@ def run(args, report):
                 joint_pos[i,arm_ids]=targets[i]
         for _ in range(8):
             tick()
+        capture_spatial_views()
         if pending_finishes:
             if args.cancelled.is_set():raise KeyboardInterrupt('Native episode closure interrupted')
             report['peak_workstation_contact_N']=peak_obstacle.cpu().tolist()

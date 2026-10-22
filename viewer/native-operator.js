@@ -1,5 +1,9 @@
 /* Human operator controls; these APIs and evaluator data are not agent inputs. */
 let operatorPending=false,operatorSignature='',operatorFocusedJob=null;
+for(const [id,value,label] of [['nativeJobKind','spatial_room','Furnished rooms · guarded 3D compression'],['nativeJobProvider','spatial','Spatial 3D elastic solid']]){
+ const option=document.createElement('option');option.value=value;option.textContent=label;$(id).append(option);
+}
+const spatialOperatorNote=document.createElement('p');spatialOperatorNote.className='muted';spatialOperatorNote.textContent='The spatial room preset runs two furnished laboratories through preparation, balance, guarded compression and archive with reference public controllers. It requires a completed physical loading qualification. Materials are authored synthetic elastic solids.';$('nativeOperatorControls').append(spatialOperatorNote);
 async function pollNativeOperator(){
  if($('nativeLabs').classList.contains('hidden')||operatorPending)return;
  try{
@@ -33,12 +37,13 @@ $('nativeLaunch').onclick=()=>operatorAction('/api/native/jobs/start',{kind:$('n
 function operatorPreset(){
  const kind=$('nativeJobKind').value,worlds=$('nativeJobWorlds'),provider=$('nativeJobProvider');
  worlds.disabled=provider.disabled=kind!=='reference';
- if(kind==='native_materials'){worlds.value='2';provider.value='recorded';}
+ if(kind==='spatial_room'){worlds.value='2';provider.value='spatial';}
+ else if(kind==='native_materials'){worlds.value='2';provider.value='recorded';}
  else if(kind==='materials_scientist'){worlds.value='1';provider.value='recorded';}
  else if(kind!=='reference'){worlds.value='4';provider.value='linear';}
- else{if(worlds.value==='1')worlds.value='4';if(provider.value==='recorded')provider.value='linear';}
+ else{if(worlds.value==='1')worlds.value='4';if(['recorded','spatial'].includes(provider.value))provider.value='linear';}
  for(const option of worlds.options)option.disabled=kind==='reference'?option.value==='1':option.value!==worlds.value;
- for(const option of provider.options)option.disabled=kind==='reference'?option.value==='recorded':option.value!==provider.value;
+ for(const option of provider.options)option.disabled=kind==='reference'?['recorded','spatial'].includes(option.value):option.value!==provider.value;
 }
 $('nativeJobKind').onchange=operatorPreset;operatorPreset();
 setInterval(pollNativeOperator,2000);

@@ -7,6 +7,7 @@ stretch goals. They are not a claim that the full hackathon platform is finished
 
 - [3D compression replay](http://127.0.0.1:8788/spatial.html?run=spatial-compression-qualification-002%2Fbaseline): orbit the specimen, select an exact solver snapshot, or play recorded loading/unloading. Four numerical cases are selectable. The browser verifies the trace SHA256 against its qualification and the numerical suite. This is an interactive replay, not a live physics control interface.
 - [Two furnished native rooms](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-development-004%2Fsession%2Fphysical): latest real simulator frames, contact monitoring, public controller commands and eventual terminal outcomes. Select **Focus laboratory 0/1** for a full-width room camera. A progress file alone is not a liveness or success claim.
+- [Actual first room process](http://127.0.0.1:8788/spatial.html?run=native-room-spatial-fixture-001%2Fsession%2Fphysical%2Fspatial-batches%2Fbatch-000%2Fjob-0): orbit the actual online-solved coupon. Its process batch completed, but the room attempt failed during camera capture; the viewer explicitly retains that distinction. The same page supports subsequent complete room jobs and links back to their execution evidence.
 - [Room geometry checks](../reports/native-room-geometry-004/qualification.json): seven static checks passed, including the entire support-withdrawal swept volume. This is separate from dynamic qualification.
 
 Start the human observer, if it is not already running:
@@ -40,8 +41,11 @@ old 0.15 m staging approach did not correct. Both failed runs are preserved.
 Template 006 retains the 0.95 m carrying pose and separate loadcell pedestal,
 adds 0.30 m dock staging clearance, corrects inherited display extent hints and
 authors load-port positions consistent with the runtime. Development 004 runs
-two independent rooms against that configuration. Its terminal report is
-authoritative; launch is not qualification. Attempt 003 failed before physics
+two independent rooms against that configuration. It **completed successfully**:
+two valid archived experiments, **45 independent audit checks**, 59,688 shared
+physics steps and zero monitored workstation-contact peaks. The owned SDK worker
+and coordinator exited. Its [independent audit](../reports/native-room-development-004/session-audit.json)
+is authoritative. Attempt 003 failed before physics
 because a USD build had failed; no physical result is attributed to that attempt.
 
 ```bash
@@ -112,21 +116,102 @@ to the timed solver loop. The viewport is a lightweight observer of the saved
 tetrahedral surface, independent of the simulator camera. It makes the numerical
 result inspectable; it is not a photorealistic instrument render.
 
-## Integration still required
+## Online instrument integration development
 
-1. Reachable robot handoff to the compression workstation, with custody, contact,
-   fixture/interlock and misloading checks.
-2. Trigger the spatial process from that qualified physical loading; preserve
-   specimen identity, geometry, mass, material parameters and measurement lineage.
-3. Display the solved deformed mesh at the actual instrument in the full-room
-   observer. A rigid handling proxy and a separate deformable process model must
-   be identified explicitly until shared deformable manipulation exists.
-4. Qualify independent furnished-room variants and their instrument jobs together,
-   followed by rehearsal/revision and scientific outcome evidence in those rooms.
-5. Extend to architected specimens and appropriate source/experimental grounding.
-   Fracture, plasticity and fluidics are still unimplemented. No empirical fidelity
-   or general manipulation claim follows from the current numerical checks.
+`labenv/spatial_process.py` is the reusable process provider. Each job carries an
+explicit specimen identity, actual proxy dimensions/mass, authored material,
+requested compression strain and mesh resolution. A dispatch builds independent
+Newton worlds and solves them in one GPU batch, inside the existing Isaac process.
+The [native provider qualification](../reports/spatial-native-provider-001/qualification.json)
+passed **19 checks**. Two 35 × 30 × 40 mm, 8 g coupons produced about 16.25 N and
+32.51 N under doubled stiffness. The first response matched a separate single-world
+solve, while an actual PhysX body continued correctly after the numerical jobs.
+This qualifies the provider and context coexistence, not robot delivery. The
+Newton process fixture has zero gravity, while native robot handling runs with
+gravity. Its process does not simulate gravitational sag or soft-body grasping.
 
-The [overall tracker](expansion-status.md) retains every other hackathon workstream.
-These are substantial new environment/physics components, with a remaining
-integration gap. Agent comparison runs must not displace that work.
+The new `build_spatial_room.py` creates a 12 × 10 m room with separate preparation,
+balance, guarded compression and archive ports. A continuous circulation aisle
+serves them; return-to-balance routes are explicit. The new room action profile
+adds `move_sample(destination)` and `spatial_compression(strain)`. It does not insert
+a diagnostic procedure or silently convert a requested force into a strain.
+
+The native bridge verifies compression-port deposit, contact load, released
+gripper and robot clearance before closing the physical guard. It submits the
+actual specimen parameters, applies online-solved mesh snapshots and the platen
+trajectory inside the room, captures actual native instrument views, retracts and
+reopens before publishing the measurement. The rigid handling proxy remains a
+distinct representation, with its crosshead collision pair filtered while Newton
+owns process contacts. Robot/guard/furniture contacts remain monitored. This is
+not shared-engine deformable grasping or a validated hardware interlock.
+
+The first [physical spatial fixture](../reports/native-room-spatial-fixture-001/qualification.json)
+**failed** during native camera evidence capture because `hashlib` had not been
+imported. It had already refused the wrong port, physically corrected the biased
+mass to 8 g, transferred and released the specimen within 86 µm of the compression
+port, verified pad support and the closed guard, invoked the solver and applied
+its first mesh in the actual instrument. The first native PNG and all failure
+evidence remain preserved. This is partial execution, not a successful fixture.
+
+The missing import is repaired. A USD inheritance isolation test also protects
+each world's mesh/proxy visibility from sibling changes. Software qualification
+042 passed all 373 tests. After operator lifecycle checks and the new observer
+controls, qualification 047 passed all 377 tests, including rejection of fixture-only
+proof or incomplete manifests at the full-workflow preflight path. The new
+[complete two-world workflow](../reports/native-room-spatial-workflow-001/qualification.json)
+started at 06:23 UTC on 22 October and **completed by 06:59 UTC**. Both independent
+12 × 10 m rooms archived with valid conclusions, after 106,272 shared physics
+steps. All **37 independent integration checks passed**, including three actual
+grasp/lift/deposit chains per world, verified guard motion, online spatial jobs,
+six source/state-bound native instrument images per world, independently
+recomputed 3D energy and scientific scoring. Robot/workstation contact peaks
+were zero within the declared 15-group/19-body monitor. Both owned processes
+exited cleanly. The [audit](../reports/native-room-spatial-workflow-001/spatial-room-audit.json)
+and frozen source/input files are authoritative.
+
+The two job outputs were about 16.25 N holding reaction and 0.077 J elastic
+energy. Initial readings of 2.951/2.952 g became 8.000 g after physical support
+withdrawal. A two-world Newton batch used actual loaded specimen dimensions/mass;
+its separate solver-owned mesh was applied at each instrument. The current
+operator preflight and readiness gate accept this exact complete workflow;
+browser launch/restart/stop qualification of the new preset remains separate.
+
+```bash
+vendor/IsaacLab/.venv/bin/python scripts/build_spatial_room.py \
+  --output reports/native-spatial-room-my-template
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/qualify_spatial_room.py \
+  --room reports/native-spatial-room-my-template --stage balance --num-worlds 1 \
+  --output reports/native-room-spatial-my-fixture
+# After fixture qualification, run the complete route in independent rooms:
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/qualify_spatial_room.py \
+  --room reports/native-spatial-room-my-template --stage workflow --num-worlds 2 \
+  --output reports/native-room-spatial-my-workflow
+```
+
+The observer's **Environment & physics evidence** shortcuts expose these distinct
+artifacts. Once a room has process camera records, its camera selector can show
+the exact captured compression stages at full size. A published spatial assay
+also exposes **Orbit this actual instrument job in 3D**. These are human observers,
+not hidden evaluator channels for agents. A deliberate wrong-hash browser fixture
+was refused, preserving the original physics artifacts unchanged.
+
+## Remaining integration and development
+
+The bounded loading → guard → spatial process → native mesh/view → retrieval →
+archive chain is now physically executed and independently audited. Remaining work:
+
+1. Qualify independent room variations, specimen geometry/material variations and
+   additional functional instrument jobs. Arbitrary layouts remain unsupported.
+2. Connect useful agent-selected diagnosis/rehearsal and model-driven scientific
+   decisions to these furnished spatial rooms. Current controllers are public
+   reference procedures, with privileged state/IK manipulation skills.
+3. Add richer instrument geometry and behavior, plus architected specimens with
+   appropriate literature/source and experimental grounding.
+4. Extend beyond the bounded synthetic elastic model. Fracture, plasticity,
+   fluidics, fully coupled soft-body manipulation and empirical calibration remain
+   unimplemented or unvalidated; no such claim follows from the present checks.
+5. Qualify the new browser preset's physical lifecycle, scale complete room
+   variants and integrate the complete mobile task into the Arena runner.
+
+The [overall tracker](expansion-status.md) retains all ten hackathon workstreams.
+The new room integration closes one important gap, not the complete project.

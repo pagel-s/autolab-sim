@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "scope": "Qualify reusable batched 3D instrument jobs inside the actual Isaac runtime.\n\nChecks coexistence with a live PhysX body, matching rectangular geometry/mass,\nindependent Newton worlds and a separate single-world reference. Does not qualify\nrobot delivery, room loading or a complete scientific workflow.\n",
+  "checks": [
+    {
+      "name": "actual_isaac_gpu_context",
+      "passed": true
+    },
+    {
+      "name": "actual_physx_body_continues_after_newton",
+      "passed": true
+    },
+    {
+      "name": "two_distinct_native_newton_worlds",
+      "passed": true
+    },
+    {
+      "name": "all_jobs_within_bounded_numerical_domain",
+      "passed": true
+    },
+    {
+      "name": "rectangular_geometry_and_identity_preserved",
+      "passed": true
+    },
+    {
+      "name": "doubled_modulus_response",
+      "passed": true
+    },
+    {
+      "name": "active_sibling_does_not_change_reference_force",
+      "passed": true
+    },
+    {
+      "name": "active_sibling_does_not_change_reference_energy",
+      "passed": true
+    },
+    {
+      "name": "batch_actual_sources_frozen",
+      "passed": true
+    },
+    {
+      "name": "batch_0_trace_bound",
+      "passed": true
+    },
+    {
+      "name": "batch_0_same_physical_dimensions",
+      "passed": true
+    },
+    {
+      "name": "batch_0_independent_force_equilibrium",
+      "passed": true
+    },
+    {
+      "name": "batch_1_trace_bound",
+      "passed": true
+    },
+    {
+      "name": "batch_1_same_physical_dimensions",
+      "passed": true
+    },
+    {
+      "name": "batch_1_independent_force_equilibrium",
+      "passed": true
+    },
+    {
+      "name": "single_actual_sources_frozen",
+      "passed": true
+    },
+    {
+      "name": "single_0_trace_bound",
+      "passed": true
+    },
+    {
+      "name": "single_0_same_physical_dimensions",
+      "passed": true
+    },
+    {
+      "name": "single_0_independent_force_equilibrium",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/qualify_spatial_provider.py": "8c67808d80150d8d387c29cdd1c89b370117827d734e184fed0b32f812041a85",
+    "labenv/spatial_process.py": "36065f20e58274084c06adbed5630b16f8583ceb44626caf7ea63519856a2573",
+    "labenv/spatial_process_kernels.py": "792aecd14412e53f666890fb3509b6af26c7798ccc8d37a29fee6ff75d2824a8",
+    "labenv/spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332"
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1229353,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "results": [
+    {
+      "provider": "newton_spatial_neo_hookean_v1",
+      "specimen_id": "rectangular-a",
+      "elastic_strain_energy_J": 0.07699728076748334,
+      "hold_reaction_N": 16.249681200299943,
+      "external_platen_work_J": 0.0808493122458458,
+      "min_volume_ratio": 0.8562602310592831,
+      "within_declared_domain": true,
+      "dimensions_m": [
+        0.035,
+        0.03,
+        0.04
+      ],
+      "max_strain": 0.25,
+      "trace_artifact": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/spatial-native-provider-001/batch/job-0/spatial-trace.json",
+      "trace_sha256": "737767893b30ab53bfeb9359f2d17993b026a92f2903dc5e573ff9febea11c38",
+      "device": "cuda:0",
+      "particle_count": 216,
+      "tetrahedron_count": 625,
+      "validity": "Synthetic 3D elastic material/contact process; distinct rigid handling proxy. No calibrated real material, fracture or plasticity."
+    },
+    {
+      "provider": "newton_spatial_neo_hookean_v1",
+      "specimen_id": "rectangular-b",
+      "elastic_strain_energy_J": 0.153956573957535,
+      "hold_reaction_N": 32.51164191109793,
+      "external_platen_work_J": 0.15625251829624176,
+      "min_volume_ratio": 0.8562639232445982,
+      "within_declared_domain": true,
+      "dimensions_m": [
+        0.035,
+        0.03,
+        0.04
+      ],
+      "max_strain": 0.25,
+      "trace_artifact": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/spatial-native-provider-001/batch/job-1/spatial-trace.json",
+      "trace_sha256": "ff4f81977b9ebaf599af0de8cc4047a47268626c153400d99078290d8167f2e9",
+      "device": "cuda:0",
+      "particle_count": 216,
+      "tetrahedron_count": 625,
+      "validity": "Synthetic 3D elastic material/contact process; distinct rigid handling proxy. No calibrated real material, fracture or plasticity."
+    }
+  ],
+  "independent_reference": [
+    {
+      "provider": "newton_spatial_neo_hookean_v1",
+      "specimen_id": "rectangular-a",
+      "elastic_strain_energy_J": 0.07699728076748334,
+      "hold_reaction_N": 16.249679565429688,
+      "external_platen_work_J": 0.0808493122458458,
+      "min_volume_ratio": 0.8562602310592831,
+      "within_declared_domain": true,
+      "dimensions_m": [
+        0.035,
+        0.03,
+        0.04
+      ],
+      "max_strain": 0.25,
+      "trace_artifact": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/spatial-native-provider-001/single/job-0/spatial-trace.json",
+      "trace_sha256": "673cd36ea4ce87ffe4ca27ad09ce060cdee2b732a6992b1e7d2533b8816b1c1d",
+      "device": "cuda:0",
+      "particle_count": 216,
+      "tetrahedron_count": 625,
+      "validity": "Synthetic 3D elastic material/contact process; distinct rigid handling proxy. No calibrated real material, fracture or plasticity."
+    }
+  ],
+  "body_before": [
+    [
+      0.0,
+      0.0,
+      0.9422958493232727,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "body_after": [
+    [
+      0.0,
+      0.0,
+      0.7868431210517883,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "body_during_process": [
+    [
+      0.0,
+      0.0,
+      0.9422958493232727,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "batch_sha256": "6e71eff3c09f2e8a1b0a7478547303ba0f34d84c7db92137bb986a36162b6578",
+  "single_sha256": "153fcb88189eab001b522eeecd33497d8152e6b0d24f06f900a89dbc339cec8b"
+}

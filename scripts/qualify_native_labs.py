@@ -33,7 +33,7 @@ parser.add_argument('--control-session-id',help='Protocol 2 owner identity, not 
 parser.add_argument('--command-budget',type=int,default=20)
 parser.add_argument('--episodes-per-world',type=int,default=1,help='Protocol 2: explicit episode-boundary resets, applied only by the simulator')
 parser.add_argument('--physical-cases', type=Path, help='Frozen per-world fixture variations; private evaluator/scene input')
-parser.add_argument('--process-provider', choices=('linear','hyperelastic','recorded_compression'),default='linear',help='Numerical instrument or explicitly published compression replay; not deformable contact')
+parser.add_argument('--process-provider', choices=('linear','hyperelastic','recorded_compression','spatial'),default='linear',help='Numerical instrument, published replay, or opt-in room spatial process')
 parser.add_argument('--specimens',type=Path,help='Private per-world specimen mass/source inputs; protocol 2 only')
 parser.add_argument('--placement-cases',type=Path,help='Private bounded loading perturbations, physically applied by initialization or the robot; protocol 2 only')
 parser.add_argument('--max-steps', type=int, default=180000)
@@ -82,6 +82,10 @@ if args.process_provider=='recorded_compression':
     from labenv.native_recorded_process import specimen_record
     for row in args.specimens_data['specimens']:specimen_record(row)
 args.output.mkdir(parents=True, exist_ok=False)
+if args.process_provider=='spatial':
+    from labenv.room_scientific import validate_room_network
+    validate_room_network(json.loads(args.network.read_text()))
+    if args.control_protocol!=2:parser.error('Spatial room profile requires independently controlled protocol 2')
 sources = {p.name: p.read_bytes() for p in
            (Path(__file__), ROOT/'labenv/native_lab_runner.py', ROOT/'labenv/native_jobs.py',
             ROOT/'labenv/elastic_process.py', ROOT/'labenv/mobile_science.py',
@@ -92,6 +96,9 @@ sources['native_control.py']=(ROOT/'labenv/native_control.py').read_bytes()
 sources['native_session_control.py']=(ROOT/'labenv/native_session_control.py').read_bytes()
 for name,path in [('native_specimens.py',ROOT/'labenv/native_specimens.py'),('native_recorded_process.py',ROOT/'labenv/native_recorded_process.py'),('recorded_materials.py',ROOT/'scripts/recorded_materials.py')]:sources[name]=path.read_bytes()
 sources['native_placement.py']=(ROOT/'labenv/native_placement.py').read_bytes()
+if args.process_provider=='spatial':
+    for name in ('room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py'):
+        sources[name]=(ROOT/'labenv'/name).read_bytes()
 report = dict(status='starting', scope=__doc__, num_envs=args.num_envs,
               process_provider=args.process_provider,
               requested_stage=args.stage, start_docked=args.start_docked,
@@ -153,7 +160,8 @@ finally:
     (args.output/'station-network.json').write_bytes(args.network.read_bytes())
     (args.output/'backend-config.json').write_bytes(args.backend_config.read_bytes())
     (args.output/'qualification.json').write_text(json.dumps(report, indent=2)+'\n')
-    from labenv.native_scientific_plan import public_rehearsal_evidence
+    if args.process_provider=='spatial':from labenv.room_scientific import public_room_evidence as public_rehearsal_evidence
+    else:from labenv.native_scientific_plan import public_rehearsal_evidence
     (args.output/'public-observations.json').write_text(json.dumps(public_rehearsal_evidence(report),indent=2)+'\n')
     print('NATIVE LABS', report['status'], str(args.output), flush=True)
     if app is not None:

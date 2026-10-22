@@ -1,10 +1,26 @@
 # Autonomous lab benchmark — materials and biology
 
-Latest environment/physics development: [furnished native rooms and actual 3D
-tetrahedral material compression](docs/spatial-material-physics.md). The spatial
-solver has real rigid–soft contact and an interactive solved-mesh replay; its
-room-instrument integration remains open. Terminal run evidence and limitations
-are linked in that guide and the overall tracker.
+Latest environment/physics milestone: **two complete furnished 12 × 10 m rooms**
+executed preparation → balance → guarded 3D compression → archive concurrently.
+Both experiments were scientifically valid, with **37 independent integration
+checks**, 106,272 shared physics steps and zero monitored robot/workstation-contact
+peaks. Actual GPU tetrahedral deformation runs from verified specimen loading;
+its solved mesh and platen motion appear inside the native instrument. Six
+state-bound native images per room and an orbitable job replay are available.
+
+See [the room/spatial evidence and runbook](docs/spatial-material-physics.md).
+Equipment geometry is simplified. Rigid handling and the synthetic elastic
+process remain distinct; architected materials, empirical calibration, fracture,
+plasticity, fluidics and useful autonomous room-scale diagnosis remain open.
+The failed first fixture is preserved. This milestone does not complete every
+hackathon goal.
+
+With the observer on port 8788, use the **Environment & physics evidence** links
+on the native lab wall. They separate completed furnished rooms, numerically
+qualified spatial replay and the integrated qualification attempt. A room job's
+**Orbit this actual instrument job in 3D** link inspects its computed specimen,
+not a precomputed decorative animation. Room completion and scientific validity
+remain separate from process-batch completion.
 
 ## Hackathon demo and evaluation
 

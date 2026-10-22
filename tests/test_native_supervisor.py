@@ -78,6 +78,58 @@ class SupervisorTests(unittest.TestCase):
         for bad in (dict(spec,worlds=True),dict(spec,worlds=1),dict(spec,provider='linear')):
             with self.assertRaises(ValueError):validate_spec(bad)
 
+    def test_spatial_room_requires_full_physical_qualification_before_launch(self):
+        spec=dict(kind='spatial_room',worlds=2,provider='spatial')
+        self.assertEqual(validate_spec(spec),spec)
+        command=build_command(self.root,spec,self.root/'out')
+        self.assertIn(str(self.root/'scripts/qualify_spatial_room.py'),command)
+        self.assertEqual(command[command.index('--stage')+1],'workflow')
+        for bad in (dict(spec,worlds=True),dict(spec,worlds=1),dict(spec,provider='linear')):
+            with self.assertRaises(ValueError):validate_spec(bad)
+        with patch('labenv.native_supervisor.subprocess.Popen') as spawned:
+            with self.assertRaisesRegex(ValueError,'completed, source-matched'):
+                self.supervisor.launch(spec)
+            spawned.assert_not_called()
+
+    def test_spatial_room_owner_and_actual_failure_survive_observer_restart(self):
+        with patch.object(self.supervisor,'_require_spatial_fixture'),patch('labenv.native_supervisor.build_command',self.benign):
+            job=self.supervisor.launch(dict(kind='spatial_room',worlds=2,provider='spatial'))
+        out=self.root/job['output'];out.mkdir(parents=True)
+        (out/'qualification.json').write_text(json.dumps(dict(status='waiting_for_gpu_lease')))
+        restored=NativeSupervisor(self.root);restored.refresh();row=restored.snapshot()['jobs'][0]
+        self.assertEqual(row['status'],'queued');self.assertTrue(row['live_process_verified'])
+        self.assertIn('/session/physical',row['viewer_url'])
+        (out/'qualification.json').write_text(json.dumps(dict(status='failed',error='Compression guard failed to reopen')))
+        (out/'spatial-room-audit.json').write_text(json.dumps(dict(status='passed')))
+        process=self.supervisor.children[job['id']];process.terminate();process.wait(timeout=5)
+        restored.refresh();row=restored.snapshot()['jobs'][0]
+        self.assertEqual(row['status'],'failed');self.assertEqual(row['error'],'Compression guard failed to reopen')
+        self.assertIsNone(row['audit_status'])
+
+    def test_spatial_preflight_rejects_fixture_and_incomplete_audit_at_workflow_path(self):
+        out=self.root/'reports/native-room-spatial-workflow-001';(out/'session/physical').mkdir(parents=True)
+        (out/'spatial-room-audit.json').write_text(json.dumps(dict(status='passed',checks=[dict(passed=True)])))
+        (out/'qualification.json').write_text(json.dumps(dict(status='executed',stage='balance',num_worlds=1)))
+        (out/'session/physical/qualification.json').write_text(json.dumps(dict(requested_stage='balance',num_envs=1)))
+        with self.assertRaisesRegex(ValueError,'complete two-world workflow'):self.supervisor._require_spatial_fixture()
+        (out/'qualification.json').write_text(json.dumps(dict(status='executed',stage='workflow',num_worlds=2)))
+        (out/'session/physical/qualification.json').write_text(json.dumps(dict(requested_stage='workflow',num_envs=2)))
+        with self.assertRaisesRegex(ValueError,'bound source/input manifests'):self.supervisor._require_spatial_fixture()
+
+    def test_spatial_fixture_cannot_replace_workflow_and_finalization_reaudits(self):
+        out=self.root/'spatial';out.mkdir()
+        (out/'qualification.json').write_text(json.dumps(dict(status='executed',stage='balance')))
+        with patch('labenv.native_supervisor.subprocess.run') as ran:
+            with self.assertRaises(ValueError):self.supervisor._finalize_spatial_room(out)
+            ran.assert_not_called()
+        (out/'qualification.json').write_text(json.dumps(dict(status='executed',stage='workflow')))
+        (out/'spatial-room-audit.json').write_text(json.dumps(dict(status='passed')))
+        with patch('labenv.native_supervisor.subprocess.run',return_value=SimpleNamespace(returncode=1,stdout='Raw mesh mismatch')):
+            with self.assertRaises(ValueError):self.supervisor._finalize_spatial_room(out)
+        with patch('labenv.native_supervisor.subprocess.run',return_value=SimpleNamespace(returncode=0,stdout='Verified')) as ran:
+            self.assertEqual(self.supervisor._finalize_spatial_room(out),'passed')
+            self.assertIn('audit_spatial_room.py',str(ran.call_args))
+
     def test_native_materials_queue_restores_owner_and_failed_root_is_not_promoted(self):
         with patch('labenv.native_supervisor.build_command',self.benign):
             job=self.supervisor.launch(dict(kind='native_materials',worlds=2,provider='recorded'))

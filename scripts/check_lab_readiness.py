@@ -11,6 +11,7 @@ p.add_argument('--native-campaign',default='reports/native-rehearsal-005',help='
 p.add_argument('--native-agent-session',default='native-session-local-agents-002',help='Explicit local-model episode session directory name under reports')
 p.add_argument('--native-materials-campaign',default='native-materials-campaign-002',help='Explicit native adaptive qualification; interrupted attempt 001 is preserved')
 p.add_argument('--native-room-run',default='native-room-development-004',help='Explicit furnished-room physical qualification; failed earlier attempts stay preserved')
+p.add_argument('--spatial-room-run',default='native-room-spatial-workflow-001',help='Explicit complete furnished-room spatial instrument qualification; fixtures cannot close this gate')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -129,8 +130,25 @@ def spatial_compression_bound(d):
  return bool(d.get('source_sha256'))
 artifact('spatial_3d_tetrahedral_compression','reports/spatial-compression-qualification-002/qualification.json',spatial_compression_bound,
          'Actual Newton GPU 3D free-node deformation/contact and per-substep work, four fresh mesh/time/modulus cases, energy/stress and equilibrium checks. Synthetic elastic solid only; not experimental calibration, fracture or a room-integrated instrument.')
-checks.append(dict(name='furnished_room_spatial_instrument_integration',status='pending',artifact=None,
- scope='Still unimplemented: physically deliver an identified specimen to a qualified room compression port, invoke the spatial solver from verified loading and show its actual deformed mesh/results in that room. Neither a furnished-room run nor a standalone spatial qualification closes this gate.'))
+def spatial_room_bound(d):
+ folder=ROOT/'reports'/a.spatial_room_run
+ if d.get('status')!='passed' or d.get('requested_stage')!='workflow' or not d.get('checks') or not all(c.get('passed') is True for c in d['checks']):return False
+ physical=json.loads((folder/'session/physical/qualification.json').read_text())
+ root=json.loads((folder/'qualification.json').read_text())
+ if root.get('status')!='executed' or root.get('stage')!='workflow' or physical.get('status')!='evaluated' or physical.get('process_provider')!='spatial':return False
+ if physical.get('num_envs',0)<2 or d.get('scientific_valid_episodes')!=physical['num_envs'] or physical.get('room',{}).get('physical_route')!=['preparation','measurement','compression','archive']:return False
+ inputs=d.get('input_sha256',{})
+ if not inputs or not all((folder/name).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items()):return False
+ auditors={'room_spatial_audit.py','spatial_fem.py','room_scientific.py'}
+ if set(d.get('audit_sources_sha256',{}))!=auditors:return False
+ for name,sha in d['audit_sources_sha256'].items():
+  if hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'spatial-room-auditor'/name).read_bytes()).hexdigest()!=sha:return False
+ for name in ('native_lab_runner.py','native_session_control.py','room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py'):
+  sha=physical.get('source_sha256',{}).get(name)
+  if not sha or hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'session/physical'/name).read_bytes()).hexdigest()!=sha:return False
+ return all({c['frame'] for c in episode.get('spatial_camera_records',[])}=={0,21,27,32,48,60} for episode in physical.get('completed_episodes',[]))
+artifact('furnished_room_spatial_instrument_integration','reports/'+a.spatial_room_run+'/spatial-room-audit.json',spatial_room_bound,
+ 'Complete two-world preparation-to-balance-to-guarded-compression-to-archive route with actual custody, load and guard checks, online GPU 3D deformation, native solver-state-bound instrument views and independently scored science. Separate rigid handling and deformable process; synthetic elastic material. Failed fixture and running attempts do not close this gate.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

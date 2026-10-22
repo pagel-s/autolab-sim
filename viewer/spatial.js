@@ -1,8 +1,10 @@
 /* Human observer. Replay uses actual nodal arrays, without synthetic deformation. */
 const el=id=>document.getElementById(id),run=new URLSearchParams(location.search).get('run')||'spatial-compression-qualification-002/baseline';
 let data=null,index=0,playing=false,lastFrameTime=0,mesh=null,edges=null,upper=null;
-if(!/^spatial-compression-[a-z0-9-]+(?:\/(?:baseline|time-refined|stiffer|mesh-refined))?$/.test(run))throw new Error('Unsupported spatial run name');
+const roomJob=run.match(/^(native-room-spatial-[a-z0-9-]+)\/session\/physical\/spatial-batches\/(batch-[0-9]{3})\/job-([0-9]+)$/);
+if(!roomJob&&!/^spatial-compression-[a-z0-9-]+(?:\/(?:baseline|time-refined|stiffer|mesh-refined))?$/.test(run))throw new Error('Unsupported spatial run name');
 el('runName').textContent=run;el('traceLink').href='/reports/'+run+'/spatial-trace.json';el('reportLink').href='/reports/'+run+'/qualification.json';
+if(roomJob)el('reportLink').href='/reports/'+run.slice(0,run.lastIndexOf('/'))+'/batch.json';
 const scene=new THREE.Scene();scene.background=new THREE.Color('#172b31');
 const camera=new THREE.PerspectiveCamera(37,1,.001,5);let azimuth=.75,elevation=.35,distance=.17;const target=new THREE.Vector3(0,0,.025);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));el('stage').append(renderer.domElement);
@@ -28,12 +30,37 @@ function show(){if(!data)return;const f=data.frames[index];el('frame').value=ind
  updateGeometry(mesh.geometry,f.positions_m);edges.geometry.dispose();edges.geometry=new THREE.WireframeGeometry(mesh.geometry);upper.position.fromArray(f.upper_platen_center_m);
  el('force').textContent=f.upper_reaction_N[2].toFixed(2)+' N';el('height').textContent=(1000*f.height_m).toFixed(2)+' mm';el('width').textContent=(1000*f.width_x_m).toFixed(2)+' × '+(1000*f.width_y_m).toFixed(2)+' mm';el('energy').textContent=f.energy_J.toExponential(3)+' J';el('volume').textContent=f.min_volume_ratio.toFixed(3);
  el('work').textContent=Number.isFinite(f.external_platen_work_J)?f.external_platen_work_J.toExponential(3)+' J':'Not acquired';
- el('frameStatus').textContent='Exact solver snapshot '+(index+1)+' / '+data.frames.length+' · '+f.contact_count+' generated near-contact candidates (some may carry zero force)';drawCurve();}
+ el('frameStatus').textContent='Exact solver snapshot '+(index+1)+' / '+data.frames.length+(Number.isFinite(f.contact_count)?' · '+f.contact_count+' generated near-contact candidates (some may carry zero force)':' · actual free-node instrument process output');drawCurve();}
 function drawCurve(){const c=el('curve'),ctx=c.getContext('2d'),w=c.width,h=c.height,p=55;ctx.clearRect(0,0,w,h);const fs=data.frames,maxF=Math.max(1,...fs.map(f=>Math.abs(f.upper_reaction_N[2]))),initial=fs[0].upper_platen_center_m[2],maxD=Math.max(.001,...fs.map(f=>initial-f.upper_platen_center_m[2]));
  const xy=f=>[p+(w-p-20)*(initial-f.upper_platen_center_m[2])/maxD,h-p-(h-p-20)*Math.abs(f.upper_reaction_N[2])/maxF];
  ctx.strokeStyle='#44635e';ctx.beginPath();ctx.moveTo(p,15);ctx.lineTo(p,h-p);ctx.lineTo(w-15,h-p);ctx.stroke();ctx.fillStyle='#a7c3bb';ctx.font='13px system-ui';ctx.fillText('UPPER PLATEN REACTION / N',p+15,22);ctx.fillText(maxF.toFixed(1),8,28);ctx.fillText((maxD*1000).toFixed(1)+' mm prescribed travel',w-220,h-15);ctx.fillText('0',p-15,h-p+18);
  ctx.strokeStyle='#efb66a';ctx.lineWidth=2.5;ctx.beginPath();fs.forEach((f,i)=>{const q=xy(f);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.stroke();const q=xy(fs[index]);ctx.fillStyle='#c5fff0';ctx.beginPath();ctx.arc(...q,6,0,Math.PI*2);ctx.fill();}
-async function load(){try{const response=await fetch(el('reportLink').getAttribute('href'),{cache:'no-store'});if(!response.ok)throw new Error('Run qualification not available');const q=await response.json();el('qualification').textContent='Qualification: '+q.status.replaceAll('_',' ');
+async function readRoomJob(){
+ const response=await fetch(el('reportLink').getAttribute('href'),{cache:'no-store'});if(!response.ok)throw new Error('Completed room process batch not available');
+ const batch=await response.json(),jobIndex=Number(roomJob[3]),result=batch.results?.[jobIndex],input=batch.inputs?.[jobIndex];
+ if(!result?.trace_sha256||!input||result.specimen_id!==input.specimen_id)throw new Error('Room process identity/result missing');
+ const responseTrace=await fetch(el('traceLink').getAttribute('href'),{cache:'no-store'});if(!responseTrace.ok)throw new Error('Room process trace not available');
+ const bytes=await responseTrace.arrayBuffer(),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(digest!==result.trace_sha256)throw new Error('Room solver trace does not match the actual job result');
+ data=JSON.parse(new TextDecoder().decode(bytes));if(data.specimen_id!==input.specimen_id)throw new Error('Trace specimen identity differs from room job');
+ el('checks').replaceChildren();el('qualification').textContent='Process batch: '+batch.status+' · room qualification not verified';
+ el('mesh').textContent=data.rest_positions_m.length+' free spatial nodes · '+data.tetrahedra.length+' tetrahedra · '+data.surface_triangles.length+' surface triangles · specimen '+data.specimen_id;
+ el('provenance').textContent='Actual room job trace SHA256 verified in browser · Newton '+batch.runtime.newton+' · '+result.device+' · '+(input.mass_kg*1000).toFixed(3)+' g · '+input.young_pa.toLocaleString()+' Pa synthetic modulus';
+ document.querySelector('.limits p').textContent='Online-solved room instrument job. Robot handling uses a rigid proxy; Newton owns the separate 3D deformable/contact process with zero gravity. Synthetic elastic material; no calibrated polymer, plasticity, fracture or soft-body grasping. Process completion does not establish full-room workflow success.';
+ const roomLink=document.createElement('a');roomLink.href='/?view=nativeLabs&native='+encodeURIComponent('reports/'+roomJob[1]+'/session/physical');roomLink.textContent='Return to this room and its execution evidence';el('variants').append(roomLink);
+ el('reportLink').textContent='Original process batch, job parameters and source hashes ↗';
+ const rootResponse=await fetch('/reports/'+roomJob[1]+'/qualification.json',{cache:'no-store'});
+ if(rootResponse.ok){const root=await rootResponse.json();el('qualification').textContent='Process batch: '+batch.status+' · room execution: '+root.status+' · independent room audit not verified';}
+ const auditResponse=await fetch('/reports/'+roomJob[1]+'/spatial-room-audit.json',{cache:'no-store'});
+ if(auditResponse.ok){
+  const audit=await auditResponse.json(),traceName='session/physical/spatial-batches/'+roomJob[2]+'/job-'+jobIndex+'/spatial-trace.json';
+  if(audit.input_sha256?.[traceName]===digest){el('qualification').textContent='Process batch: '+batch.status+' · room audit: '+audit.status+' (trace bound)';
+   const auditLink=document.createElement('a');auditLink.href='/reports/'+roomJob[1]+'/spatial-room-audit.json';auditLink.textContent='Independent room audit · '+audit.checks.filter(c=>c.passed).length+' / '+audit.checks.length+' checks';el('provenance').append(document.createElement('br'),auditLink);}
+ }
+}
+async function load(){try{
+ if(roomJob){await readRoomJob();}
+ else{const response=await fetch(el('reportLink').getAttribute('href'),{cache:'no-store'});if(!response.ok)throw new Error('Run qualification not available');const q=await response.json();el('qualification').textContent='Qualification: '+q.status.replaceAll('_',' ');
  el('checks').replaceChildren();for(const c of q.checks||[]){const li=document.createElement('li');li.dataset.pass=c.passed;li.textContent=(c.passed?'✓ ':'× ')+c.name.replaceAll('_',' ');el('checks').append(li);}
  if(!q.trace_sha256){el('frameStatus').textContent='No completed trace yet. '+(q.error||'Current state: '+q.status);if(!['failed','passed'].includes(q.status))setTimeout(load,5000);return;}
  const responseTrace=await fetch(el('traceLink').getAttribute('href'),{cache:'no-store'});if(!responseTrace.ok)throw new Error('Recorded trace unavailable');const bytes=await responseTrace.arrayBuffer();const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(digest!==q.trace_sha256)throw new Error('Trace does not match qualification hash');
@@ -46,6 +73,7 @@ async function load(){try{const response=await fetch(el('reportLink').getAttribu
     const a=document.createElement('a');a.href='/reports/'+suiteRun+'/qualification.json';a.textContent=suite.checks.filter(c=>c.passed).length+' / '+suite.checks.length+' numerical checks · original evidence ↗';el('provenance').append(document.createElement('br'),a);
    }
   }
+ }
  }
  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(data.surface_triangles.length*9),3));mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:0xe8a451,roughness:.5,metalness:.05,side:THREE.DoubleSide}));scene.add(mesh);
  edges=new THREE.LineSegments(new THREE.WireframeGeometry(geometry),new THREE.LineBasicMaterial({color:0x6a3d1a,transparent:true,opacity:.5}));scene.add(edges);
