@@ -2,6 +2,26 @@
 import hashlib
 import json
 import re
+from pathlib import Path
+from .native_supervisor import process_identity
+
+
+def native_coordinator_identity(root,folder,data):
+    """Verify OS process arguments separately from a recorded running status."""
+    pid=data.get('gpu_lease',{}).get('holder_pid')
+    identity=process_identity(pid) if type(pid)is int and pid>0 else None
+    command=identity.get('command',[]) if identity else []
+    script_index=2 if len(command)>1 and command[1]=='-u' else 1
+    def absolute(value):
+        path=Path(value)
+        return (path if path.is_absolute() else root/path).resolve()
+    expected=root/'scripts/run_native_materials_campaign.py'
+    verified=(len(command)>script_index and absolute(command[script_index])==expected.resolve()
+        and command.count('--output')==1 and command.index('--output')+1<len(command)
+        and absolute(command[command.index('--output')+1])==folder.resolve())
+    return dict(live_process_verified=bool(verified),pid=pid if verified else None,
+        start_ticks=identity['start_ticks'] if verified else None,
+        scope='Matching OS coordinator arguments only; not a physics heartbeat or scientific result.')
 
 
 def materials_catalog(root):
@@ -60,6 +80,7 @@ def materials_catalog(root):
             status_scope='Recorded report status; a running progress file alone does not verify a live process.',
             physical=data.get('physical_execution_requested',parent.name.startswith(('materials-scientist-','native-materials-campaign-'))),
             native=parent.name.startswith('native-materials-campaign-'),stage=data.get('stage'),
+            coordinator=native_coordinator_identity(root,base,data) if native else None,
             acquisition=data.get('acquisition','actual LLM selection; physical worker not yet started'),
             split=data.get('split'), budget=data.get('budget'), candidate_count=data.get('candidate_count'),
             active_candidate=data.get('active_candidate'), completed_trials=trials,

@@ -31,7 +31,8 @@ def mutate(copy,name):
         write(file,value);return [file]
     if name=='substituted_actual_selection':
         file='qualification.json';value=read(file)
-        value['decisions'][0]['candidate']=value['decisions'][1]['candidate']
+        a,b=value['decisions'][:2]
+        a['candidate'],b['candidate']=b['candidate'],a['candidate']
         write(file,value);return [file]
     if name=='constant_mass_body_claim':
         file='batches/batch-000/session/physical/qualification.json';value=read(file)
@@ -45,7 +46,7 @@ def mutate(copy,name):
         # Updating an artifact's own digest must not bypass comparison against
         # the independently parsed pinned source archive.
         directory=copy/'batches/batch-000/session/physical'
-        record_file=next(sorted(directory.glob('recorded-curves/*.json')))
+        record_file=sorted(directory.glob('recorded-curves/*.json'))[0]
         value=json.loads(record_file.read_text())
         def alter(row):
             if isinstance(row,list):
@@ -86,14 +87,23 @@ def main():
         parser.error('A completed campaign with a passing independent audit is required')
     output.mkdir(parents=True,exist_ok=False)
     checks=[dict(name='original_execution_integrity',passed=True)];outcomes=[]
+    expected_checks={
+        'future_measurement_in_causal_context':'decision_0_only_past_completed_measurements',
+        'substituted_actual_selection':'decision_0_real_choice_not_replaced',
+        'constant_mass_body_claim':'batch-000_physical_specimen_loading_range_and_dimensions',
+        'rescaled_public_measurement':'batch-000_world_0_score_uses_actual_contact_mass',
+        'altered_curve_with_updated_digest':'_numerical_job_load_and_result'}
     for name in ('future_measurement_in_causal_context','substituted_actual_selection',
                  'constant_mass_body_claim','rescaled_public_measurement','altered_curve_with_updated_digest'):
         with tempfile.TemporaryDirectory(prefix='autolab-native-materials-audit-') as tmp:
             copy=Path(tmp)/'campaign';shutil.copytree(run,copy)
             changed=mutate(copy,name);result=audit_campaign(copy)
-            checks.append(dict(name=name,passed=bool(changed) and not result['execution_integrity_passed']))
+            failed=[r['name'] for r in result['checks'] if not r['passed']]
+            rejected_by_target=any(r.endswith(expected_checks[name]) for r in failed)
+            checks.append(dict(name=name,passed=bool(changed) and not result['execution_integrity_passed']
+                and result.get('error') is None and rejected_by_target))
             outcomes.append(dict(name=name,changed_files=changed,audit_status=result['status'],
-                failed_checks=[r['name'] for r in result['checks'] if not r['passed']],error=result.get('error')))
+                failed_checks=failed,target_check_suffix=expected_checks[name],target_rejection_verified=rejected_by_target,error=result.get('error')))
     checks.append(dict(name='original_input_bytes_unchanged',passed=all(
         hashlib.sha256((run/name).read_bytes()).hexdigest()==sha for name,sha in baseline['input_sha256'].items())))
     sources=[Path(__file__),*(ROOT/'labenv'/name for name in (

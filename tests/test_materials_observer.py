@@ -3,11 +3,26 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from labenv.materials_observer import materials_catalog
+from labenv.materials_observer import materials_catalog,native_coordinator_identity
 
 
 class MaterialsObserverTests(unittest.TestCase):
+    def test_recorded_running_pid_requires_matching_script_and_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);folder=root/'reports/native-materials-campaign-check'
+            data=dict(status='running',gpu_lease=dict(holder_pid=1234))
+            def result(command):
+                with patch('labenv.materials_observer.process_identity',return_value=dict(pid=1234,start_ticks=567,command=command)):
+                    return native_coordinator_identity(root,folder,data)
+            actual=['python','-u','scripts/run_native_materials_campaign.py','--output',str(folder)]
+            self.assertTrue(result(actual)['live_process_verified'])
+            for command in (['python','other.py','--output',str(folder)],actual[:-1]+[str(root/'another-run')],actual+['--output',str(folder)]):
+                observed=result(command);self.assertFalse(observed['live_process_verified']);self.assertIsNone(observed['pid'])
+            with patch('labenv.materials_observer.process_identity',return_value=None):
+                self.assertFalse(native_coordinator_identity(root,folder,data)['live_process_verified'])
+
     def test_native_batches_keep_pending_and_failed_trials_visible(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);base=root/'reports/native-materials-campaign-test';base.mkdir(parents=True)

@@ -33,7 +33,8 @@ $('nativeLaunch').onclick=()=>operatorAction('/api/native/jobs/start',{kind:$('n
 function operatorPreset(){
  const kind=$('nativeJobKind').value,worlds=$('nativeJobWorlds'),provider=$('nativeJobProvider');
  worlds.disabled=provider.disabled=kind!=='reference';
- if(kind==='materials_scientist'){worlds.value='1';provider.value='recorded';}
+ if(kind==='native_materials'){worlds.value='2';provider.value='recorded';}
+ else if(kind==='materials_scientist'){worlds.value='1';provider.value='recorded';}
  else if(kind!=='reference'){worlds.value='4';provider.value='linear';}
  else{if(worlds.value==='1')worlds.value='4';if(provider.value==='recorded')provider.value='linear';}
  for(const option of worlds.options)option.disabled=kind==='reference'?option.value==='1':option.value!==worlds.value;

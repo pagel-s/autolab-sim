@@ -7,9 +7,11 @@ New development and qualification:
 - [Native adaptive materials](docs/native-materials-campaigns.md): actual per-body
   mass/inertia, force weighing and loaded published compression replay. Two
   variable-mass full mobile workflows passed 49 checks. The six-trial local-model
-  adaptive campaign is executing. Its first two complete mobile trials passed
-  49 checks, including recovery from a refused weighing. Four trials and the
-  campaign audit remain pending.
+  adaptive campaign completed **six valid full mobile trials**, with **221
+  independent audit checks** and **seven auditor mutation checks**. The model
+  made six specimen choices from prior public measurements; reference skills
+  handled recovery, analysis and recommendation. Published-library regret was
+  9.3%; no acquisition advantage or discovery is claimed.
 
 - [Local scientific plan campaigns](docs/native-scientific-sessions.md#run-and-inspect):
   the pinned local model authors an initial procedure and decides whether to
@@ -52,7 +54,7 @@ New development and qualification:
   coupling force weighing to published compression curves. A real 4B model also
   selected six specimens and passed 42 physical / 54 model-choice audit checks;
   reference skills handle motion, analysis and final recommendation. Native
-  mobile adaptive campaigns remain open.
+  mobile execution now passed separately; broader adaptive autonomy remains open.
 
 Open the [native lab wall](http://127.0.0.1:8788/?view=nativeLabs) while the
 observer is running to inspect actual cameras, commands, mass lineage, model
@@ -81,20 +83,20 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [335 tests passed](reports/native-labs-software-027/qualification.json).
+Software regression: [339 tests passed](reports/native-labs-software-031/qualification.json).
 A real GPU parent-death test passed all five lifecycle checks. Browser launch,
 stop and observer restart have runtime evidence. Eight independent reference controllers passed complete native mobile workflows
 and a 97-check transcript/physics audit. Live model/camera channels and external
 text endpoints are implemented; the 4B actor failed its budget and Cosmos accepted
 a biased result in its paired test.
-Broader native agent autonomy, native mobile adaptive campaigns, useful Cosmos diagnosis,
+Broader native agent autonomy, adaptive scientific analysis, useful Cosmos diagnosis,
 broader embodied recovery and the full control-room frontend remain open.
 
 ## Current experimental work — 22 October 2026
 
 Use the [execution tracker](docs/expansion-status.md) and [experimental runbook](docs/expansion-runbook.md) for the current work. The goal is **Rehearse before you experiment**: evaluate whether an agent can use independent simulation to protect the scientific validity of its final laboratory experiment.
 
-Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. The [readiness audit](reports/lab-readiness.json) previously passed 29 local integration gates; the expanded audit currently has an open visual-recovery stretch gate, including mobile scientific handoff and elastic instrument coupling. The final twelve-case study has zero fatal motion errors or unintended contacts; scientific-valid counts are direct 1/4, extra reasoning 2/4 and rehearsal 2/4. A separate physical-facility audit now passes 20/20 checks for three-station scheduler execution, real docking recovery, a declared-obstacle detour, two concurrent complete labs and external HTTP control. Eight complete native GPU-batched labs and a reduced nonlinear provider are now qualified. Broader room layouts, native mobile adaptive campaigns, 3D process models and second-machine reproduction remain open in the tracker. No rehearsal advantage or new-material discovery is claimed.
+Actual fixed-arm LLM runs, contact-based weighing, native Cosmos inference, Arena scientific tasks, parallel physical arm trajectories and a full mobile navigation/grasp/deposit reference have run. The [readiness audit](reports/lab-readiness.json) previously passed 29 local integration gates; the expanded audit currently has an open visual-recovery stretch gate, including mobile scientific handoff and elastic instrument coupling. The final twelve-case study has zero fatal motion errors or unintended contacts; scientific-valid counts are direct 1/4, extra reasoning 2/4 and rehearsal 2/4. A separate physical-facility audit now passes 20/20 checks for three-station scheduler execution, real docking recovery, a declared-obstacle detour, two concurrent complete labs and external HTTP control. Eight complete native GPU-batched labs and a reduced nonlinear provider are now qualified. Broader room layouts, broader adaptive scientific control, 3D process models and second-machine reproduction remain open in the tracker. No rehearsal advantage or new-material discovery is claimed.
 
 ```bash
 # Read actual acceptance evidence; nonzero means open gates remain

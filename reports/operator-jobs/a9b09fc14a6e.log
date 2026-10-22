@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_native_materials_campaign.py", line 108, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_native_materials_campaign.py", line 64, in main
+    save();lease.acquire();report.update(status='running',gpu_lease=lease.metadata());save()
+           ^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/gpu_lease.py", line 68, in acquire
+    try:fcntl.flock(fd,mode)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_native_materials_campaign.py", line 58, in interrupted
+    def interrupted(signum,frame):raise KeyboardInterrupt('Owned native materials campaign interrupted')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt: Owned native materials campaign interrupted

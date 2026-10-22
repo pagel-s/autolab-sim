@@ -66,10 +66,24 @@ measured performance, costs and links into each native batch. The native lab wal
 shows actual cameras, commands, custody, source replay and separate scientific
 scores. A running report alone is not proof of live execution. After updating
 server code, restart the observer; independently owned GPU jobs continue.
+The materials view separately verifies matching OS coordinator arguments. Its
+selectable source-curve panel checks artifact bytes against the recorded SHA-256
+and labels force versus machine displacement. It links the actual curve, source
+specimen, contact-derived mass and author-reported absorbed energy; the plotted
+machine-coordinate integral is not silently substituted for the reported energy.
 
 ```bash
 python3 scripts/serve_research.py --port 8788 --operator
 ```
+
+In **Native lab wall → Launch and manage physical experiments**, choose
+**Materials scientist · parallel mobile labs**. This bounded preset fixes the
+six-of-twelve campaign and batches of two complete mobile labs. Its **Inspect**
+link opens the materials-scientist view. The separate single-cell preset remains
+available. Launch/queue/owned cancellation was checked through the actual browser
+at `native-materials-operator-review-001`; that queue check ran no experiments.
+Completed operator campaigns are independently re-audited before displaying
+completion. Invalid conclusions and unscored truncations remain separate states.
 
 The independent audit checks actual SDK mass/inertia readbacks, contact-derived
 measurements, public-only causal acquisition contexts, unchanged model choices,
@@ -108,7 +122,24 @@ checks; its completed report is separate evidence.
   followed by real inspection, withdrawal and a fresh 4.2761 g measurement;
   candidate 00 produced a fresh 3.0122 g measurement. The second acquisition
   batch used exactly these two observations and reserved candidates 01 and 05.
-  Full six-trial execution and terminal qualification remain open.
+  The full campaign subsequently completed all six trials: **221 audit checks
+  passed**, six scientifically valid outcomes, zero invalid/unscored outcomes and
+  zero monitored workstation contacts. Three two-world batches executed 170,336
+  shared physics steps in total. Acquisition used 0, 0, 2, 2, 4 and 4 prior
+  completed observations. Twelve real model calls consumed 26,209 input and 684
+  output tokens; measured inference time was 13.19 seconds. End-to-end execution
+  took about 50 minutes including startup, rendering and IO; no throughput
+  comparison is inferred.
+  Reference analysis recommended candidate 03 at 9,051.2 J/kg, correctly the best
+  tested specimen and 9.28% below the best source candidate in this catalog.
+  Selection, not robot recovery/analysis, was model controlled.
+
+`native-materials-auditor-003` passed **seven checks**: passing baseline, all five
+targeted semantic rejections, and unchanged original input bytes. The first
+qualifier had a list/iterator error; its repair exposed that the initial changed
+selection also duplicated an identity. A fresh probe swaps two distinct choices
+and verifies rejection without an exception. Both unsuccessful qualifier attempts
+are retained. No physics rerun or original evidence edit was needed.
 
 These source split names select published archive campaigns. They are being used
 for engineering qualification here, not a policy-untouched held-out evaluation.

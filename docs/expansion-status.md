@@ -115,29 +115,36 @@ They are not a separate post-hackathon project. Open items remain open until the
 implementation and qualification are recorded. “Qualified” means the stated
 bounded case has runtime evidence, not arbitrary-layout or workflow generalization.
 
-Current next integration: [native adaptive materials campaigns](native-materials-campaigns.md).
-Variable specimen mass/inertia is now applied to real PhysX bodies and checked
-through contact weighing. A two-world published-compression fixture passed
-**47 checks**, with valid 1.5600 g and 7.4933 g specimens and their actual cuboid
-inertia readbacks. Historical curves are a separately labelled provider behind
-loaded instrument jobs. The complete mobile range qualification also passed
-**49 checks**, with two valid archive completions and zero monitored workstation
-contacts. The first six-of-twelve development campaign exposed a reference equipment
-policy bug: twelve refused weighings were repeated without inspecting support.
-Its first batch has one valid trial and one unscored truncation; a later batch
-was deliberately interrupted. The next model choices used only the single
-retrieved score. Original evidence is preserved. The reference policy now
-diagnoses the refusal without changing measurement limits or model choices, and
-fresh attempt `native-materials-campaign-002` is running. Its first batch passed
-**49 checks**, with two valid full mobile trials across 58,008 physics steps.
-Candidate 03 recovered from an actual refused acquisition through inspection,
-physical support withdrawal and fresh weighing. The next two model decisions
-used exactly these two completed observations; their physical execution is in
-progress. Full qualification remains open until all six trials and the final
-audit finish. Batch reservations
-do not supply phantom observations; only completed public measurements reach GP
-estimates and future model choices. The latest software regression passed
-**335 tests** (`native-labs-software-027`).
+The [native adaptive materials campaign](native-materials-campaigns.md) now passed
+**six valid full mobile trials and 221 audit checks**, plus seven targeted auditor
+mutation checks. Three two-world batches executed 170,336 shared physics steps;
+all workstation-contact peaks were zero. Actual source-matched body masses and
+cuboid inertias, contact weighing and loaded published compression replay are
+checked independently. The model's six choices used 0, 0, 2, 2, 4 and 4 prior
+completed public measurements. Reference skills performed handling, diagnostic
+recovery, analysis and recommendation. Candidate 03 was best tested at 9,051.2
+J/kg; source-catalog simple regret was 9.28%. This is published-data replay,
+not deformation simulation, discovery or demonstrated acquisition advantage.
+
+The first campaign's repeated-refusal bug and deliberate interruption remain at
+`native-materials-campaign-001`. The repaired public reference policy did not
+change measurement limits or model choices. Two separate variable-mass range
+qualifications passed 47 fixture / 49 full mobile checks at 1.5600 and 7.4933 g.
+The auditor's two development failures are retained; the final seven-check
+qualification rejects changed evidence for its targeted reasons without exceptions.
+
+The materials view includes selectable, hash-checked published curves,
+contact-derived mass/score lineage and separately verified coordinator liveness.
+The new browser preset launches three batches of two full mobile labs. Actual
+queue/owned cancellation and both current completed-campaign finalizers passed.
+The older fixed-cell active-stop readiness artifact is bound to the previous
+supervisor version and remains open for renewed qualification; it was not rebound
+by changing hashes. The latest software regression passed **339 tests**
+(`native-labs-software-031`).
+
+`native-plan-campaign-002` has now started with the pinned local 14B checkpoint.
+It authored a four-command procedure and declined rehearsal. Separate full mobile
+execution is running; no scientific success or rehearsal use is claimed yet.
 
 | Goal | Where we are | What remains |
 |---|---|---|
@@ -149,7 +156,7 @@ estimates and future model choices. The latest software regression passed
 | **GPU scientific simulation** | Linear/nonlinear Warp providers connect to physically loaded jobs. Nonlinear provider passed 43 CPU/43 GPU checks and four complete robot-delivered workflows. New per-world range refusal and raw loading observations passed 42 native fixture checks | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the nonlinear provider is a reduced homogeneous constitutive solve |
 | **Cosmos** | Native per-world three-camera inputs and live Cosmos commands now verified against actual model-service hashes. Paired native instrument cases completed, but only one of two conclusions was valid | Useful visual diagnosis and full-workflow recovery remain unqualified; authentic camera input and operational completion did not ensure scientific validity |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
-| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native specimen mass/inertia and loaded record retrieval passed a separate 47-check fixture; the native mobile adaptive implementation is undergoing qualification | Complete and audit the actual native six-trial campaign; model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
+| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
 | **Operator infrastructure** | Browser launch/owned stop, persistent PID identity, observer restart, inherited GPU leases and real parent-death cleanup qualified. Native wall shows cameras, commands, mass lineage and bound independent audits | Full control-room integration and broader trajectory analytics, broader reliability qualification; second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
@@ -388,10 +395,10 @@ completed all motion/instrument operations while accepting a biased mass. The
 new 4B plan campaign separately qualifies initial procedure authorship and four
 valid transfers, but uses the same conservative procedure in every case and
 declines rehearsal. Prioritize **agent-initiated physical validity probes/rehearsals
-and revised-plan transfer**, then **native mobile adaptive campaigns over published candidates**.
-The latter must couple actual specimen mass/inertia and source-linked instrument
-results, not rescale a constant proxy reading. These remain open development
-targets; the new session interface does not itself close them. Useful Cosmos
+and revised-plan transfer**. The native six-trial materials integration now couples
+actual specimen mass/inertia and source-linked instrument results. Extend it toward
+model-directed analysis, controls and rehearsal-conditioned experiment selection.
+Agent-selected rehearsal use remains open. Useful Cosmos
 diagnosis, broader embodied recovery and the other stretch work below remain in scope.
 
 1. **Protect the conclusion:** actual model-authored diagnosis/revision from
@@ -402,7 +409,7 @@ diagnosis, broader embodied recovery and the other stretch work below remain in 
    controls and specimen selection through public measurement interfaces; connect
    that decision loop to physical execution and rehearsal. The first reference
    acquisition tool and bounded LLM-selected fixed-cell campaign are qualified;
-   native mobile execution, controls and rehearsal-conditioned selection remain open.
+   native six-trial execution has now passed; controls and rehearsal-conditioned selection remain open.
 3. **Scale complete laboratories:** extend the qualified eight-world scene to
    larger batches and broader heterogeneous cases, with independent controllers,
    actual contact custody, independent jobs/reset, measured resources and an
@@ -431,8 +438,8 @@ and explicit scope limits. Three-angle Cosmos attempts 004–006 still accepted
 biased mass or failed formatting; useful camera-conditioned recovery remains open.
 Two six-experiment GP-UCB campaigns on published-data catalogs passed their recorded
 contract workflows; the six-trial fixed-cell physical campaign also passed. Native
-mobile adaptive execution remains open; real-model specimen selection is now
-qualified in the bounded fixed-cell published-library campaign.
+mobile adaptive execution has now passed six trials with reference equipment
+skills; model-directed scientific analysis and broader adaptive autonomy remain open.
 
 Repeated validation is needed before describing these capabilities as robust.
 Presentation videos and paper figures remain deferred. The requested future figure

@@ -66,6 +66,44 @@ class SupervisorTests(unittest.TestCase):
         for bad in (dict(spec,worlds=True),dict(spec,worlds=4),dict(spec,provider='linear')):
             with self.assertRaises(ValueError):validate_spec(bad)
 
+    def test_native_materials_preset_is_local_and_has_bounded_full_mobile_batches(self):
+        spec=dict(kind='native_materials',worlds=2,provider='recorded')
+        self.assertEqual(validate_spec(spec),spec)
+        command=build_command(self.root,spec,self.root/'out')
+        self.assertEqual(command[0],str(self.root/'vendor/IsaacLab/.venv/bin/python'))
+        self.assertEqual(command[1],str(self.root/'scripts/run_native_materials_campaign.py'))
+        for flag,value in (('--budget','6'),('--candidate-count','12'),('--batch-size','2')):
+            self.assertEqual(command[command.index(flag)+1],value)
+        self.assertNotIn('--model-endpoint',command);self.assertNotIn('--stage',command)
+        for bad in (dict(spec,worlds=True),dict(spec,worlds=1),dict(spec,provider='linear')):
+            with self.assertRaises(ValueError):validate_spec(bad)
+
+    def test_native_materials_queue_restores_owner_and_failed_root_is_not_promoted(self):
+        with patch('labenv.native_supervisor.build_command',self.benign):
+            job=self.supervisor.launch(dict(kind='native_materials',worlds=2,provider='recorded'))
+        out=self.root/job['output'];out.mkdir(parents=True)
+        (out/'qualification.json').write_text(json.dumps(dict(status='waiting_for_gpu_lease')))
+        restored=NativeSupervisor(self.root);restored.refresh();row=restored.snapshot()['jobs'][0]
+        self.assertEqual(row['status'],'queued');self.assertTrue(row['live_process_verified'])
+        self.assertIn('view=materialsSearch',row['viewer_url'])
+        self.assertTrue(row['output'].startswith('reports/native-materials-campaign-operator-'))
+        (out/'qualification.json').write_text(json.dumps(dict(status='failed',error='Actual physical trial interrupted')))
+        (out/'campaign-audit.json').write_text(json.dumps(dict(status='passed')))
+        process=self.supervisor.children[job['id']];process.terminate();process.wait(timeout=5)
+        restored.refresh();row=restored.snapshot()['jobs'][0]
+        self.assertEqual(row['status'],'failed');self.assertEqual(row['error'],'Actual physical trial interrupted')
+        self.assertIsNone(row['audit_status'])
+
+    def test_native_materials_finalization_reaudits_and_preserves_unscored_status(self):
+        out=self.root/'completed';out.mkdir()
+        (out/'qualification.json').write_text(json.dumps(dict(status='completed')))
+        (out/'campaign-audit.json').write_text(json.dumps(dict(status='qualified_with_truncations',execution_integrity_passed=True,complete_mobile_campaign=True)))
+        with patch('labenv.native_supervisor.subprocess.run',return_value=SimpleNamespace(returncode=0,stdout='Audited')) as ran:
+            self.assertEqual(self.supervisor._finalize_native_materials(out),'qualified_with_truncations')
+            self.assertEqual(ran.call_count,1);self.assertIn('audit_native_materials.py',str(ran.call_args))
+        with patch('labenv.native_supervisor.subprocess.run',return_value=SimpleNamespace(returncode=1,stdout='Rejected')):
+            with self.assertRaises(ValueError):self.supervisor._finalize_native_materials(out)
+
     def test_materials_queue_and_viewer_survive_observer_restart(self):
         with patch('labenv.native_supervisor.build_command',self.benign):
             job=self.supervisor.launch(dict(kind='materials_scientist',worlds=1,provider='recorded'))

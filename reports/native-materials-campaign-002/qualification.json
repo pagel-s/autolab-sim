@@ -1,0 +1,699 @@
+{
+  "status": "completed",
+  "started_utc": "2026-10-22T02:23:53.713650+00:00",
+  "scope": "Local-model adaptive specimen selection and complete native mobile trials.\n\nBatch acquisition sees only prior completed public measurements. Pending choices\nare reserved without supplying phantom observations. Reference equipment skills\nhandle transport, diagnostics, weighing, published-record retrieval and archive.\nMass and cuboid inertia are set on real native bodies; no mass rescaling is used.\n",
+  "split": "validation",
+  "seed": 403,
+  "budget": 6,
+  "candidate_count": 12,
+  "batch_size": 2,
+  "stage": "workflow",
+  "acquisition": "model",
+  "model": "qwen3-4b-instruct-nf4",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "local_models_only": true,
+  "source_sha256": {
+    "run_native_materials_campaign.py": "f9b27572922981a5b3e169cb92fcb769d070655c4fefc13900939b2a7441934c",
+    "native_material_catalog.py": "c3ce3deacf63f8b170589291b8c08e79ef8da62c33d91aceac9e902a45ef2a40",
+    "native_material_batch.py": "56f0877232e48f7ee641bc1327b7df6ef4e5645525f665688a6693b62028a8fb",
+    "native_materials_reference.py": "8293a772b91e93e38bca38e6a47f3d0e375b4069acddc49b94e4016b684bfc0b",
+    "native_specimens.py": "757d546af413a95eb0cfa995d9aed81b2cf0f56242296c758a342b532b0a6834",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "materials_scientist.py": "152c4ad9b10e31eec3c85cfb403d07b27a041393b03ab38f49cbfb4ca6a2568c",
+    "materials_acquisition.py": "96ada74fcd71d88f37266a08a381fa135f8a0cec90a1f04e6594b2091e829833",
+    "remote_model.py": "80741ffcc622337d7f035bd1c00b68be29acd5d5127bdefd5519a1427d74a5e7",
+    "model_choice.py": "e8da73c2d97d4b6cf3b451daaeb482edc4a8f89d86bcf4b09319dec61044ed74",
+    "owned_local_model.py": "46f5efd1141c3097327714d01a14a2935a93c1fc77b50dfe5819e78c427fb050",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136",
+    "run_native_session_agents.py": "8e14120982ff0b8dccd10e66a99c22f422ba498801e9dc56af1c06c769aff03a"
+  },
+  "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+  "decisions": [
+    {
+      "experiments_remaining": 6,
+      "batch": 0,
+      "pending_candidates": [],
+      "candidate": "candidate-03",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 0,
+      "predictions": [],
+      "rationale": "I select candidate-03 (n=12, \u03b8=175\u00b0, r=1.6, t=1.4) next because its high n and optimized \u03b8 suggest enhanced energy absorption, and it lies in a promising region near the high-performance candidates (e.g., candidate-09) with moderate r and t. This choice balances exploration of the high-n, high-\u03b8 regime with minimal risk, as it shares geometry with already tested candidates, reducing uncertainty while expanding the design space."
+    },
+    {
+      "experiments_remaining": 5,
+      "batch": 0,
+      "pending_candidates": [
+        "candidate-03"
+      ],
+      "candidate": "candidate-00",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 0,
+      "predictions": [],
+      "rationale": "I select candidate-00 (n=10, \u03b8=75\u00b0, r=1.6, t=1.4) next because it lies in a promising region near candidate-03 and candidate-09, sharing similar r and t values while exploring a moderate n and \u03b8 that may optimize energy absorption. This choice balances exploration with low risk, as it maintains geometric proximity to already tested high-performance candidates, leveraging shared design space for efficient learning without excessive uncertainty."
+    },
+    {
+      "experiments_remaining": 4,
+      "batch": 1,
+      "pending_candidates": [],
+      "candidate": "candidate-01",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 2,
+      "predictions": [
+        {
+          "candidate": "candidate-00",
+          "tested": true,
+          "mean_log1p_score": 7.26706159186377,
+          "std_log1p_score": 0.0009218494737453693,
+          "acquisition_standardized": -0.9979980570286032
+        },
+        {
+          "candidate": "candidate-01",
+          "tested": false,
+          "mean_log1p_score": 7.997743795090752,
+          "std_log1p_score": 0.7580926020933049,
+          "acquisition_standardized": 1.4373477380232746
+        },
+        {
+          "candidate": "candidate-02",
+          "tested": false,
+          "mean_log1p_score": 8.049024784483658,
+          "std_log1p_score": 0.917732028677032,
+          "acquisition_standardized": 1.8393218245290446
+        },
+        {
+          "candidate": "candidate-03",
+          "tested": true,
+          "mean_log1p_score": 9.110758161010416,
+          "std_log1p_score": 0.0009218494736430232,
+          "acquisition_standardized": 1.0019980544111964
+        },
+        {
+          "candidate": "candidate-04",
+          "tested": false,
+          "mean_log1p_score": 8.247184263005105,
+          "std_log1p_score": 0.9189068443130362,
+          "acquisition_standardized": 2.056829112119661
+        },
+        {
+          "candidate": "candidate-05",
+          "tested": false,
+          "mean_log1p_score": 8.05847485494124,
+          "std_log1p_score": 0.9179306417984613,
+          "acquisition_standardized": 1.8500039266919812
+        },
+        {
+          "candidate": "candidate-06",
+          "tested": false,
+          "mean_log1p_score": 8.052157902513764,
+          "std_log1p_score": 0.9169298690346821,
+          "acquisition_standardized": 1.8409802273254467
+        },
+        {
+          "candidate": "candidate-07",
+          "tested": false,
+          "mean_log1p_score": 7.87768809063284,
+          "std_log1p_score": 0.8789366467136464,
+          "acquisition_standardized": 1.569291519153872
+        },
+        {
+          "candidate": "candidate-08",
+          "tested": false,
+          "mean_log1p_score": 8.330589834056978,
+          "std_log1p_score": 0.9142561210830015,
+          "acquisition_standardized": 2.137215420531501
+        },
+        {
+          "candidate": "candidate-09",
+          "tested": false,
+          "mean_log1p_score": 9.002438132225974,
+          "std_log1p_score": 0.43356363961019195,
+          "acquisition_standardized": 1.8231332589854818
+        },
+        {
+          "candidate": "candidate-10",
+          "tested": false,
+          "mean_log1p_score": 7.859038082917664,
+          "std_log1p_score": 0.8532913040633344,
+          "acquisition_standardized": 1.4934215976039482
+        },
+        {
+          "candidate": "candidate-11",
+          "tested": false,
+          "mean_log1p_score": 8.682463654461529,
+          "std_log1p_score": 0.6193638052282106,
+          "acquisition_standardized": 1.8791356988233707
+        }
+      ],
+      "rationale": "I select candidate-01 (n=10, \u03b8=125\u00b0, r=1.6, t=1.05) next because its high predicted performance and moderate geometric deviation from already tested candidates (like candidate-00 and candidate-03) offer a strong exploration-exploration tradeoff\u2014balancing the potential for high energy absorption with minimal risk of missing known high-performing regions. This choice leverages the existing design space while probing a promising \u03b8 regime that may enhance energy absorption without significant uncertainty."
+    },
+    {
+      "experiments_remaining": 3,
+      "batch": 1,
+      "pending_candidates": [
+        "candidate-01"
+      ],
+      "candidate": "candidate-05",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 2,
+      "predictions": [
+        {
+          "candidate": "candidate-00",
+          "tested": true,
+          "mean_log1p_score": 7.26706159186377,
+          "std_log1p_score": 0.0009218494737453693,
+          "acquisition_standardized": -0.9979980570286032
+        },
+        {
+          "candidate": "candidate-01",
+          "tested": false,
+          "mean_log1p_score": 7.997743795090752,
+          "std_log1p_score": 0.7580926020933049,
+          "acquisition_standardized": 1.4373477380232746
+        },
+        {
+          "candidate": "candidate-02",
+          "tested": false,
+          "mean_log1p_score": 8.049024784483658,
+          "std_log1p_score": 0.917732028677032,
+          "acquisition_standardized": 1.8393218245290446
+        },
+        {
+          "candidate": "candidate-03",
+          "tested": true,
+          "mean_log1p_score": 9.110758161010416,
+          "std_log1p_score": 0.0009218494736430232,
+          "acquisition_standardized": 1.0019980544111964
+        },
+        {
+          "candidate": "candidate-04",
+          "tested": false,
+          "mean_log1p_score": 8.247184263005105,
+          "std_log1p_score": 0.9189068443130362,
+          "acquisition_standardized": 2.056829112119661
+        },
+        {
+          "candidate": "candidate-05",
+          "tested": false,
+          "mean_log1p_score": 8.05847485494124,
+          "std_log1p_score": 0.9179306417984613,
+          "acquisition_standardized": 1.8500039266919812
+        },
+        {
+          "candidate": "candidate-06",
+          "tested": false,
+          "mean_log1p_score": 8.052157902513764,
+          "std_log1p_score": 0.9169298690346821,
+          "acquisition_standardized": 1.8409802273254467
+        },
+        {
+          "candidate": "candidate-07",
+          "tested": false,
+          "mean_log1p_score": 7.87768809063284,
+          "std_log1p_score": 0.8789366467136464,
+          "acquisition_standardized": 1.569291519153872
+        },
+        {
+          "candidate": "candidate-08",
+          "tested": false,
+          "mean_log1p_score": 8.330589834056978,
+          "std_log1p_score": 0.9142561210830015,
+          "acquisition_standardized": 2.137215420531501
+        },
+        {
+          "candidate": "candidate-09",
+          "tested": false,
+          "mean_log1p_score": 9.002438132225974,
+          "std_log1p_score": 0.43356363961019195,
+          "acquisition_standardized": 1.8231332589854818
+        },
+        {
+          "candidate": "candidate-10",
+          "tested": false,
+          "mean_log1p_score": 7.859038082917664,
+          "std_log1p_score": 0.8532913040633344,
+          "acquisition_standardized": 1.4934215976039482
+        },
+        {
+          "candidate": "candidate-11",
+          "tested": false,
+          "mean_log1p_score": 8.682463654461529,
+          "std_log1p_score": 0.6193638052282106,
+          "acquisition_standardized": 1.8791356988233707
+        }
+      ],
+      "rationale": "I select candidate-09 next because its high predicted performance (mean_log1p_score = 9.00) and geometric proximity to already tested high-performing candidates (e.g., candidate-03) offer a strong exploration-exploration tradeoff\u2014balancing the potential for high energy absorption with minimal risk. This choice leverages the existing design space to validate a promising region near the current optimum without introducing significant uncertainty."
+    },
+    {
+      "experiments_remaining": 2,
+      "batch": 2,
+      "pending_candidates": [],
+      "candidate": "candidate-07",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 4,
+      "predictions": [
+        {
+          "candidate": "candidate-00",
+          "tested": true,
+          "mean_log1p_score": 7.267061943547632,
+          "std_log1p_score": 0.000675676964587728,
+          "acquisition_standardized": -1.591201794386417
+        },
+        {
+          "candidate": "candidate-01",
+          "tested": true,
+          "mean_log1p_score": 8.37392128013317,
+          "std_log1p_score": 0.0006756770023204387,
+          "acquisition_standardized": 0.04694559623684536
+        },
+        {
+          "candidate": "candidate-02",
+          "tested": false,
+          "mean_log1p_score": 8.412519017724826,
+          "std_log1p_score": 0.5932753703800676,
+          "acquisition_standardized": 1.8581604448635693
+        },
+        {
+          "candidate": "candidate-03",
+          "tested": true,
+          "mean_log1p_score": 9.110758354273651,
+          "std_log1p_score": 0.0006756770349521055,
+          "acquisition_standardized": 1.1374615185814574
+        },
+        {
+          "candidate": "candidate-04",
+          "tested": false,
+          "mean_log1p_score": 8.538981702599377,
+          "std_log1p_score": 0.6241191581956348,
+          "acquisition_standardized": 2.136622077777341
+        },
+        {
+          "candidate": "candidate-05",
+          "tested": true,
+          "mean_log1p_score": 8.622468272487586,
+          "std_log1p_score": 0.0006756771610903606,
+          "acquisition_standardized": 0.41479415115898044
+        },
+        {
+          "candidate": "candidate-06",
+          "tested": false,
+          "mean_log1p_score": 8.30228163871984,
+          "std_log1p_score": 0.6468902317573869,
+          "acquisition_standardized": 1.8537091256442202
+        },
+        {
+          "candidate": "candidate-07",
+          "tested": false,
+          "mean_log1p_score": 8.048054502112057,
+          "std_log1p_score": 0.6399730022049086,
+          "acquisition_standardized": 1.4569790362836221
+        },
+        {
+          "candidate": "candidate-08",
+          "tested": false,
+          "mean_log1p_score": 8.517162176706558,
+          "std_log1p_score": 0.6664716317467027,
+          "acquisition_standardized": 2.2296922496142138
+        },
+        {
+          "candidate": "candidate-09",
+          "tested": false,
+          "mean_log1p_score": 9.02760497509237,
+          "std_log1p_score": 0.317585680757341,
+          "acquisition_standardized": 1.952445925646575
+        },
+        {
+          "candidate": "candidate-10",
+          "tested": false,
+          "mean_log1p_score": 8.250046991327018,
+          "std_log1p_score": 0.46122610161533195,
+          "acquisition_standardized": 1.2268377166096365
+        },
+        {
+          "candidate": "candidate-11",
+          "tested": false,
+          "mean_log1p_score": 8.725232520630964,
+          "std_log1p_score": 0.45352571300380196,
+          "acquisition_standardized": 1.9073173104682262
+        }
+      ],
+      "rationale": "I select candidate-08 next because its high predicted performance (mean_log1p_score = 8.52) and geometric proximity to candidate-03 (n=12, \u03b8=200\u00b0, r=2.3, t=1.05) offer a strong exploration-exploration tradeoff\u2014balancing the potential for high energy absorption with minimal risk by probing a promising region near already tested high-performance candidates. This choice leverages existing data to validate a promising design space without introducing excessive uncertainty."
+    },
+    {
+      "experiments_remaining": 1,
+      "batch": 2,
+      "pending_candidates": [
+        "candidate-07"
+      ],
+      "candidate": "candidate-02",
+      "method": "actual LLM selection with public GP estimates",
+      "observations_used": 4,
+      "predictions": [
+        {
+          "candidate": "candidate-00",
+          "tested": true,
+          "mean_log1p_score": 7.267061943547632,
+          "std_log1p_score": 0.000675676964587728,
+          "acquisition_standardized": -1.591201794386417
+        },
+        {
+          "candidate": "candidate-01",
+          "tested": true,
+          "mean_log1p_score": 8.37392128013317,
+          "std_log1p_score": 0.0006756770023204387,
+          "acquisition_standardized": 0.04694559623684536
+        },
+        {
+          "candidate": "candidate-02",
+          "tested": false,
+          "mean_log1p_score": 8.412519017724826,
+          "std_log1p_score": 0.5932753703800676,
+          "acquisition_standardized": 1.8581604448635693
+        },
+        {
+          "candidate": "candidate-03",
+          "tested": true,
+          "mean_log1p_score": 9.110758354273651,
+          "std_log1p_score": 0.0006756770349521055,
+          "acquisition_standardized": 1.1374615185814574
+        },
+        {
+          "candidate": "candidate-04",
+          "tested": false,
+          "mean_log1p_score": 8.538981702599377,
+          "std_log1p_score": 0.6241191581956348,
+          "acquisition_standardized": 2.136622077777341
+        },
+        {
+          "candidate": "candidate-05",
+          "tested": true,
+          "mean_log1p_score": 8.622468272487586,
+          "std_log1p_score": 0.0006756771610903606,
+          "acquisition_standardized": 0.41479415115898044
+        },
+        {
+          "candidate": "candidate-06",
+          "tested": false,
+          "mean_log1p_score": 8.30228163871984,
+          "std_log1p_score": 0.6468902317573869,
+          "acquisition_standardized": 1.8537091256442202
+        },
+        {
+          "candidate": "candidate-07",
+          "tested": false,
+          "mean_log1p_score": 8.048054502112057,
+          "std_log1p_score": 0.6399730022049086,
+          "acquisition_standardized": 1.4569790362836221
+        },
+        {
+          "candidate": "candidate-08",
+          "tested": false,
+          "mean_log1p_score": 8.517162176706558,
+          "std_log1p_score": 0.6664716317467027,
+          "acquisition_standardized": 2.2296922496142138
+        },
+        {
+          "candidate": "candidate-09",
+          "tested": false,
+          "mean_log1p_score": 9.02760497509237,
+          "std_log1p_score": 0.317585680757341,
+          "acquisition_standardized": 1.952445925646575
+        },
+        {
+          "candidate": "candidate-10",
+          "tested": false,
+          "mean_log1p_score": 8.250046991327018,
+          "std_log1p_score": 0.46122610161533195,
+          "acquisition_standardized": 1.2268377166096365
+        },
+        {
+          "candidate": "candidate-11",
+          "tested": false,
+          "mean_log1p_score": 8.725232520630964,
+          "std_log1p_score": 0.45352571300380196,
+          "acquisition_standardized": 1.9073173104682262
+        }
+      ],
+      "rationale": "I select candidate-02 (n=6, \u03b8=0\u00b0, r=2.1, t=1.05) next because its high predicted performance (mean_log1p_score = 8.41) and geometric proximity to candidate-05 (tested) offer a strong exploration-exploration tradeoff\u2014balancing potential for high energy absorption with minimal risk by probing a promising region near already validated designs. This choice prioritizes exploration of a low-n, high-r regime that may reveal performance limits or new optima without introducing excessive uncertainty."
+    }
+  ],
+  "batches": [
+    {
+      "index": 0,
+      "name": "batch-000",
+      "status": "completed",
+      "started_utc": "2026-10-22T02:23:53.714133+00:00",
+      "candidates": [
+        "candidate-03",
+        "candidate-00"
+      ],
+      "selection_finished_utc": "2026-10-22T02:24:01.319908+00:00",
+      "finished_utc": "2026-10-22T02:41:02.574638+00:00"
+    },
+    {
+      "index": 1,
+      "name": "batch-001",
+      "status": "completed",
+      "started_utc": "2026-10-22T02:41:02.574806+00:00",
+      "candidates": [
+        "candidate-01",
+        "candidate-05"
+      ],
+      "selection_finished_utc": "2026-10-22T02:41:10.668100+00:00",
+      "finished_utc": "2026-10-22T02:57:27.493635+00:00"
+    },
+    {
+      "index": 2,
+      "name": "batch-002",
+      "status": "completed",
+      "started_utc": "2026-10-22T02:57:27.493904+00:00",
+      "candidates": [
+        "candidate-07",
+        "candidate-02"
+      ],
+      "selection_finished_utc": "2026-10-22T02:57:36.162810+00:00",
+      "finished_utc": "2026-10-22T03:13:51.367070+00:00"
+    }
+  ],
+  "completed_trials": [
+    {
+      "candidate": "candidate-03",
+      "batch": 0,
+      "world": 0,
+      "physical_run": "reports/native-materials-campaign-002/batches/batch-000/session/physical",
+      "physics_steps": 58008,
+      "peak_monitored_contact_N": 0.0,
+      "success": true,
+      "mass_kg": 0.004276100076504642,
+      "author_reported_energy_J": 38.70371517,
+      "score_J_per_kg": 9051.171506172299,
+      "recorded_measurement": {
+        "record": "RawData_2/n12_theta175_r1.6_t1.4.csv",
+        "source": "https://www.kablab.org/data",
+        "doi": "10.1126/sciadv.aaz1708",
+        "curve_sha256": "e9ccc2d6715fb2eaefc71aefcbdaf2ee63c8f7f29c5d0ef0ae951a411c67bd13",
+        "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+        "curve_rows": 14717,
+        "curve_artifact": {
+          "path": "recorded-curves/74d7d3d3caa2820c580fc0b5cead40c0c10b467e17c69130e9f67f5ab9eb12c1.json",
+          "sha256": "74d7d3d3caa2820c580fc0b5cead40c0c10b467e17c69130e9f67f5ab9eb12c1"
+        },
+        "diagnostics": {
+          "peak_force_N": 4800.0,
+          "acquisition_duration_s": 294.293,
+          "machine_travel_m": 0.014710699999999993,
+          "signed_machine_work_J": 38.703715165,
+          "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+        }
+      }
+    },
+    {
+      "candidate": "candidate-00",
+      "batch": 0,
+      "world": 1,
+      "physical_run": "reports/native-materials-campaign-002/batches/batch-000/session/physical",
+      "physics_steps": 58008,
+      "peak_monitored_contact_N": 0.0,
+      "success": true,
+      "mass_kg": 0.0030122000269650036,
+      "author_reported_energy_J": 4.31146103,
+      "score_J_per_kg": 1431.3329099675,
+      "recorded_measurement": {
+        "record": "RawData_2/n10_theta75_r1.6_t1.4.csv",
+        "source": "https://www.kablab.org/data",
+        "doi": "10.1126/sciadv.aaz1708",
+        "curve_sha256": "26e61f3358dd3d271f5960a5c2d2d756bedf460ec0c6b3834d0eadc8d0471b2c",
+        "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+        "curve_rows": 18517,
+        "curve_artifact": {
+          "path": "recorded-curves/9d994763a951433337d0ab987dbc6c7563bf5f82aa52f3ad9872fb51d432b557.json",
+          "sha256": "9d994763a951433337d0ab987dbc6c7563bf5f82aa52f3ad9872fb51d432b557"
+        },
+        "diagnostics": {
+          "peak_force_N": 4800.0,
+          "acquisition_duration_s": 369.51,
+          "machine_travel_m": 0.018471899999999986,
+          "signed_machine_work_J": 13.041646839999963,
+          "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+        }
+      }
+    },
+    {
+      "candidate": "candidate-01",
+      "batch": 1,
+      "world": 0,
+      "physical_run": "reports/native-materials-campaign-002/batches/batch-001/session/physical",
+      "physics_steps": 56248,
+      "peak_monitored_contact_N": 0.0,
+      "success": true,
+      "mass_kg": 0.0031657998725098486,
+      "author_reported_energy_J": 13.71296025,
+      "score_J_per_kg": 4331.594163319097,
+      "recorded_measurement": {
+        "record": "RawData_2/n10_theta125_r1.6_t1.05.csv",
+        "source": "https://www.kablab.org/data",
+        "doi": "10.1126/sciadv.aaz1708",
+        "curve_sha256": "1c86066fc9d32323e7951ea8b8c403b3bcb59c02ddca07c39d180a3600d6c069",
+        "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+        "curve_rows": 16669,
+        "curve_artifact": {
+          "path": "recorded-curves/8b9d9a39532770adc154a4e73dc81df798fa4e5eaa9774b1336e851b272d5557.json",
+          "sha256": "8b9d9a39532770adc154a4e73dc81df798fa4e5eaa9774b1336e851b272d5557"
+        },
+        "diagnostics": {
+          "peak_force_N": 4800.0,
+          "acquisition_duration_s": 333.335,
+          "machine_travel_m": 0.01666319999999999,
+          "signed_machine_work_J": 13.71296025499998,
+          "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+        }
+      }
+    },
+    {
+      "candidate": "candidate-05",
+      "batch": 1,
+      "world": 1,
+      "physical_run": "reports/native-materials-campaign-002/batches/batch-001/session/physical",
+      "physics_steps": 56248,
+      "peak_monitored_contact_N": 0.0,
+      "success": true,
+      "mass_kg": 0.0031494997970878853,
+      "author_reported_energy_J": 17.49258419,
+      "score_J_per_kg": 5554.083288455559,
+      "recorded_measurement": {
+        "record": "RawData_2/n6_theta50_r2.3_t1.4.csv",
+        "source": "https://www.kablab.org/data",
+        "doi": "10.1126/sciadv.aaz1708",
+        "curve_sha256": "bdcf9969baa612166261861f13ea1191aa44437d34619502369830f630d6947a",
+        "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+        "curve_rows": 16261,
+        "curve_artifact": {
+          "path": "recorded-curves/2647332f836e75aef846de289fc6f9c0dcaa1caa48580008a58ab20bc8555860.json",
+          "sha256": "2647332f836e75aef846de289fc6f9c0dcaa1caa48580008a58ab20bc8555860"
+        },
+        "diagnostics": {
+          "peak_force_N": 4800.0,
+          "acquisition_duration_s": 325.178,
+          "machine_travel_m": 0.0162553,
+          "signed_machine_work_J": 17.492584190000034,
+          "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+        }
+      }
+    },
+    {
+      "candidate": "candidate-07",
+      "batch": 2,
+      "world": 0,
+      "physical_run": "reports/native-materials-campaign-002/batches/batch-002/session/physical",
+      "physics_steps": 56080,
+      "peak_monitored_contact_N": 0.0,
+      "success": true,
+      "mass_kg": 0.002645800017374857,
+      "author_reported_energy_J": 17.35790708,
+      "score_J_per_kg": 6560.551427171879,
+      "recorded_measurement": {
+        "record": "RawData_2/n6_theta150_r1.5_t1.4.csv",
+        "source": "https://www.kablab.org/data",
+        "doi": "10.1126/sciadv.aaz1708",
+        "curve_sha256": "3d2289f37a313c76f71140a048ddaa0be011c118934a3f068b6f65b2a144ebbb",
+        "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+        "curve_rows": 16755,
+        "curve_artifact": {
+          "path": "recorded-curves/d3bd4085cebe91fbed56f815a47d3c89cc790fda4eca2422eadf4ae85932d872.json",
+          "sha256": "d3bd4085cebe91fbed56f815a47d3c89cc790fda4eca2422eadf4ae85932d872"
+        },
+        "diagnostics": {
+          "peak_force_N": 4800.099999999999,
+          "acquisition_duration_s": 334.95,
+          "machine_travel_m": 0.016743099999999983,
+          "signed_machine_work_J": 17.357907074999947,
+          "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+        }
+      }
+    },
+    {
+      "candidate": "candidate-02",
+      "batch": 2,
+      "world": 1,
+      "physical_run": "reports/native-materials-campaign-002/batches/batch-002/session/physical",
+      "physics_steps": 56080,
+      "peak_monitored_contact_N": 0.0,
+      "success": true,
+      "mass_kg": 0.0026017999845502167,
+      "author_reported_energy_J": 9.14252845,
+      "score_J_per_kg": 3513.9244001419675,
+      "recorded_measurement": {
+        "record": "RawData_2/n6_theta0_r2.1_t1.05.csv",
+        "source": "https://www.kablab.org/data",
+        "doi": "10.1126/sciadv.aaz1708",
+        "curve_sha256": "2451981a691baa6e5fa5b996acf021ec53c94e173c74ed0db2ca7e44bf6896f0",
+        "parameters_sha256": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+        "curve_rows": 18356,
+        "curve_artifact": {
+          "path": "recorded-curves/8ede4a4706d731b56d080abffe10f8ec3f57f88e6a450c4414e15ee1593afe8f.json",
+          "sha256": "8ede4a4706d731b56d080abffe10f8ec3f57f88e6a450c4414e15ee1593afe8f"
+        },
+        "diagnostics": {
+          "peak_force_N": 4800.0,
+          "acquisition_duration_s": 367.07,
+          "machine_travel_m": 0.018348299999999984,
+          "signed_machine_work_J": 17.842838464999957,
+          "interpretation": "Machine-coordinate integral includes apparatus effects; it is not validated specimen toughness or strain."
+        }
+      }
+    }
+  ],
+  "released_scores": {
+    "candidate-03": 9051.171506172299,
+    "candidate-00": 1431.3329099675,
+    "candidate-01": 4331.594163319097,
+    "candidate-05": 5554.083288455559,
+    "candidate-07": 6560.551427171879,
+    "candidate-02": 3513.9244001419675
+  },
+  "result": {
+    "candidate": "candidate-03",
+    "score_J_per_kg": 9051.171506172299,
+    "experiments_used": 6,
+    "operational_completions": 6,
+    "best_tested_selected": true,
+    "relative_simple_regret": 0.09275325181588234,
+    "selected_best_tested_by_source_truth": true,
+    "analysis_correct": true
+  },
+  "roles": "Model chooses specimens; public-sensor reference policy operates equipment and performs analysis/submission.",
+  "limitations": [
+    "Finite published compression replay, not buckling/fracture or a discovery.",
+    "Mass-matched rigid cuboids, not reconstructed printed shapes or inertias.",
+    "New owned physical sessions provision external-library specimens between batches; no in-scene fabrication.",
+    "GP predictions are not empirically calibrated; no acquisition advantage assumed."
+  ],
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 620815,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "finished_utc": "2026-10-22T03:13:51.367483+00:00"
+}

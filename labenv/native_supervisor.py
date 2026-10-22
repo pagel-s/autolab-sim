@@ -36,7 +36,11 @@ def process_identity(pid):
 def validate_spec(spec):
     if not isinstance(spec,dict) or set(spec)!={'kind','worlds','provider'}:
         raise ValueError('kind, worlds and provider required; no extra fields')
-    if spec['kind'] not in ('reference','agent_rehearsal','agent_design','materials_scientist'):raise ValueError('Unknown operator preset')
+    if spec['kind'] not in ('reference','agent_rehearsal','agent_design','materials_scientist','native_materials'):raise ValueError('Unknown operator preset')
+    if spec['kind']=='native_materials':
+        if type(spec['worlds'])is not int or spec['worlds']!=2 or spec['provider']!='recorded':
+            raise ValueError('Native materials preset uses batches of two mobile labs and recorded compression curves')
+        return dict(spec)
     if spec['kind']=='materials_scientist':
         if type(spec['worlds'])is not int or spec['worlds']!=1 or spec['provider']!='recorded':
             raise ValueError('Materials scientist preset uses one physical cell and recorded compression curves')
@@ -49,6 +53,10 @@ def validate_spec(spec):
 
 
 def build_command(root,spec,output):
+    if spec['kind']=='native_materials':
+        return [str(root/'vendor/IsaacLab/.venv/bin/python'),str(root/'scripts/run_native_materials_campaign.py'),
+                '--split','validation','--seed','403','--budget','6','--candidate-count','12',
+                '--batch-size','2','--output',str(output)]
     if spec['kind']=='materials_scientist':
         return [sys.executable,str(root/'scripts/run_materials_scientist.py'),'--split','validation',
                 '--seed','403','--budget','6','--candidate-count','12','--output',str(output)]
@@ -83,7 +91,7 @@ class NativeSupervisor:
 
     def launch(self,spec):
         spec=validate_spec(spec);job=uuid.uuid4().hex[:12]
-        name=('materials-scientist-operator-' if spec['kind']=='materials_scientist' else 'native-labs-operator-' if spec['kind']=='reference' else 'native-rehearsal-operator-')+job
+        name=('native-materials-campaign-operator-' if spec['kind']=='native_materials' else 'materials-scientist-operator-' if spec['kind']=='materials_scientist' else 'native-labs-operator-' if spec['kind']=='reference' else 'native-rehearsal-operator-')+job
         output=self.root/'reports'/name;command=build_command(self.root,spec,output)
         (self.base/(job+'-supervisor-source.py')).write_bytes(SUPERVISOR_SOURCE)
         env={k:v for k,v in os.environ.items() if k not in (ENVIRONMENT_KEY,PARENT_KEY)}
@@ -112,14 +120,27 @@ class NativeSupervisor:
     def _public(self,record,live):
         result={k:record.get(k) for k in ('id','spec','pid','status','created_utc','output','error','audit_status','stop_requested_utc')}
         result['live_process_verified']=live
-        result['viewer_url']=('/?view=materialsSearch&materials='+record['output'] if record['spec']['kind']=='materials_scientist'
+        result['viewer_url']=('/?view=materialsSearch&materials='+record['output'] if record['spec']['kind'] in ('materials_scientist','native_materials')
             else '/?view=nativeLabs&native='+record['output']+('/final-execution' if record['spec']['kind']!='reference' else ''))
         if record['status']=='failed' and record['spec']['kind']!='reference':
             try:
-                campaign=json.loads((self.root/record['output']/('qualification.json' if record['spec']['kind']=='materials_scientist' else 'campaign.json')).read_text())
+                campaign=json.loads((self.root/record['output']/('qualification.json' if record['spec']['kind'] in ('materials_scientist','native_materials') else 'campaign.json')).read_text())
                 result['error']=campaign.get('error') or result['error']
             except (OSError,ValueError):pass
         return result
+
+    def _finalize_native_materials(self,output):
+        coordinator=json.loads((output/'qualification.json').read_text())
+        if coordinator.get('status')!='completed':raise ValueError(coordinator.get('error') or 'Native materials coordinator did not finalize')
+        audited=subprocess.run([str(self.root/'vendor/IsaacLab/.venv/bin/python'),
+            str(self.root/'scripts/audit_native_materials.py'),str(output)],cwd=self.root,
+            stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=120)
+        (output/'audit_native_materials.py.operator.log').write_text(audited.stdout)
+        if audited.returncode:raise ValueError('Independent native materials audit failed')
+        result=json.loads((output/'campaign-audit.json').read_text())
+        if not result.get('execution_integrity_passed') or not result.get('complete_mobile_campaign'):
+            raise ValueError('Complete mobile campaign integrity did not pass')
+        return result['status']
 
     def _finalize_materials(self,output):
         coordinator=json.loads((output/'qualification.json').read_text())
@@ -145,7 +166,7 @@ class NativeSupervisor:
             if live:
                 if record['status']!='stopping':
                     output=self.root/record['output']
-                    files=['qualification.json'] if record['spec']['kind']=='materials_scientist' else ['scene.json'] if record['spec']['kind']=='reference' else ['campaign.json']
+                    files=['qualification.json'] if record['spec']['kind'] in ('materials_scientist','native_materials') else ['scene.json'] if record['spec']['kind']=='reference' else ['campaign.json']
                     state=None
                     for name in files:
                         try:state=json.loads((output/name).read_text()).get('status')
@@ -155,11 +176,14 @@ class NativeSupervisor:
                 continue
             child=self.children.pop(record['id'],None)
             if child is not None:record['observed_returncode']=child.poll()
-            if record['status'] in ('completed','failed','stopped','completed_invalid_science'):continue
+            if record['status'] in ('completed','failed','stopped','completed_invalid_science','completed_unscored'):continue
             output=self.root/record['output']
             try:
                 if record.get('stop_requested_utc'):
                     record['status']='stopped'
+                elif record['spec']['kind']=='native_materials':
+                    assessed=self._finalize_native_materials(output)
+                    record.update(audit_status=assessed,status='completed' if assessed=='passed' else 'completed_invalid_science' if assessed=='invalid_science' else 'completed_unscored')
                 elif record['spec']['kind']=='materials_scientist':
                     assessed=self._finalize_materials(output)
                     record.update(audit_status=assessed,status='completed')
@@ -187,7 +211,7 @@ class NativeSupervisor:
                     record.update(audit_status=assessed['status'],status='completed' if assessed['status']=='passed' else 'completed_invalid_science' if assessed['status']=='invalid_science' else 'failed')
             except (OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired) as exc:
                 try:
-                    campaign=json.loads((output/('qualification.json' if record['spec']['kind']=='materials_scientist' else 'campaign.json')).read_text())
+                    campaign=json.loads((output/('qualification.json' if record['spec']['kind'] in ('materials_scientist','native_materials') else 'campaign.json')).read_text())
                     error=campaign.get('error') or str(exc)
                 except (OSError,ValueError):error=str(exc)
                 record.update(status='failed',error=error)
