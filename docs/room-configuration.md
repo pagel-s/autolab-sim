@@ -1,6 +1,6 @@
 # Configurable native laboratory room family
 
-Updated 22 October 2026. Construction and software checks passed; new layout variants still require native workflow qualification.
+Updated 22 October 2026. The distributed variant passed complete native workflow and physical-detour qualification; compact remains statically checked only.
 
 ## What is configurable
 
@@ -11,7 +11,7 @@ The first family uses four unrotated +X-facing ports in the furnished 12 × 10 m
 | Configuration | Main difference | Current construction |
 |---|---|---|
 | Compact | Weighing/compression/archive move to different X positions and 1.7 m row spacing | 18 static checks passed |
-| Distributed | Wider/longer route, different X positions, and a physical aisle service cart | 18 static checks passed; native execution running |
+| Distributed | Wider/longer route, different X positions, and a stationary aisle-equipment box proxy | 18 static, 51 full-room integration and 23 layout/detour checks passed |
 
 Both retain the four-port workflow and the existing diagnostic return routes. They do not invent unsupported instrument handoffs. This is a family compiler, not an arbitrary-room or learned-policy claim.
 
@@ -53,4 +53,4 @@ Use fresh output directories. Preserve failed attempts. Do not alter the source/
 
 These configurations prepare reusable development/evaluation variations. They do not yet demonstrate model-selected rehearsal benefit, perception-based docking, unexpected-obstacle recovery, arbitrary layouts, empirically calibrated material prediction or learned general manipulation. All ten hackathon workstreams remain active.
 
-Current distributed physical run: `reports/native-room-spatial-variant-distributed-001`, launched at 09:16 UTC on 22 October with template `native-room-variant-distributed-template-004`. Real preparation/navigation has executed; final physical, detour and scientific qualification remains pending. The completed detailed base separately passed all 51 checks. Heterogeneous layouts in the same native GPU batch remain a further required development step.
+Completed distributed physical run: `reports/native-room-spatial-variant-distributed-001`, launched at 09:16 UTC on 22 October with template `native-room-variant-distributed-template-004`. Both worlds completed preparation → weighing → guarded compression → archive with valid science over 95,240 shared physics steps. The 51-check core audit and additional 23-check layout audit passed; both owned workers exited normally. Each recorded detour reached the compiled waypoints, with at least 0.566 m sampled base clearance from the obstacle and zero monitored robot/workstation-contact peaks. These are reference-controller results. Heterogeneous layouts in the same native GPU batch remain a further required development step.

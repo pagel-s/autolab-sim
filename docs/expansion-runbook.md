@@ -13,12 +13,13 @@ the same GPU lease and can be queued while the observer stays open.
 
 To see the large environment work rather than the earlier small cells:
 
-1. Open [the completed furnished-room route](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-development-004%2Fsession%2Fphysical).
-   Two 10 × 7 m rooms completed with valid science and 45 independent checks.
-2. Open [the four-port spatial-room attempt](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-workflow-001%2Fsession%2Fphysical).
-   Two new 12 × 10 m rooms completed preparation → balance → compression → archive,
-   with two valid conclusions and 37 integration checks. Read its terminal report
-   and spatial audit; a progressing camera alone is not success.
+1. Open [the latest completed furnished laboratories](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-variant-distributed-001%2Fsession%2Fphysical).
+   Two 12 × 10 m rooms completed preparation → balance → guarded compression → archive,
+   with two valid conclusions, 51 integration checks and 23 additional layout/detour checks.
+   Four of eight present workstations are connected; public reference skills execute the route.
+2. Open [that room's actual BCC instrument-job replay](http://127.0.0.1:8788/spatial.html?run=native-room-spatial-variant-distributed-001%2Fsession%2Fphysical%2Fspatial-batches%2Fbatch-000%2Fjob-1).
+   Drag to orbit, scrub snapshots or play the recorded GPU deformation, force and energy.
+   This is exact solver output from the completed experiment; playback does not launch new physics.
 3. Select **Focus laboratory 0/1** for a large room image. After compression views
    exist, **Inspect camera** selects the instrument snapshots. The actual job's
    orbit link exposes its solved 3D mesh, force and energy. Read the process/room
@@ -378,4 +379,4 @@ The current owned run is `native-room-spatial-detailed-001`; inspect its launch 
 
 ## Configured room variants
 
-See [room configuration](room-configuration.md). Compile/check a declared layout with `scripts/build_room_variant.py` and `scripts/check_room_variant.py`, then run the same full spatial workflow. After its core audit passes, run `scripts/audit_room_variant.py` to bind the physical trajectory and delivered waypoints to the compiled configuration. The current distributed run is `native-room-spatial-variant-distributed-001`; do not restart it merely because a poll expires. Its raw output is still being written.
+See [room configuration](room-configuration.md). Compile/check a declared layout with `scripts/build_room_variant.py` and `scripts/check_room_variant.py`, then run the same full spatial workflow. After its core audit passes, run `scripts/audit_room_variant.py` to bind the physical trajectory and delivered waypoints to the compiled configuration. The distributed run `native-room-spatial-variant-distributed-001` has completed with 51 core and 23 layout checks; preserve its raw evidence and use fresh directories for new runs. A poll timeout is never evidence that a running worker has stopped.
