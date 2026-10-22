@@ -1,0 +1,134 @@
+{
+  "status": "executed",
+  "profile": "room_episodes",
+  "episode_profile": "reset",
+  "stage": "workflow",
+  "num_worlds": 4,
+  "episodes_per_world": 2,
+  "command_budget": 12,
+  "controller": "independent_public_sensor_reference",
+  "coordinator_pid": 2553400,
+  "bundle_sha256": "44051075864ad60e06df9232bbfc50f8dcdfa0810ce40a196ee9ccaf0f843af2",
+  "source_sha256": {
+    "qualify_room_episodes.py": "bbe806353f77a6ff46b56426e99758985865aef7f0cbac4e802cd3a94117e981",
+    "room_episode_policy.py": "3e912965d365e2ec74901bd182dbe468bff58014854ecc053c9f7ab64911c653",
+    "room_episode_audit.py": "a8d60a3f540f5f2d1e66ff3d1fe3831c6451c829dc0f057340ef4edf78748dea"
+  },
+  "scope": "Physically qualify independent episodes/resets in heterogeneous furnished labs.\n\nReference control is explicit. The reset profile spends world 0's first budget\non refused premature acceptance, then physically resets that room while other\nrooms continue. Every other episode attempts its full scientific workflow.\n",
+  "controllers": [
+    {
+      "world": 0,
+      "episodes": [
+        {
+          "world": 0,
+          "epoch": 0,
+          "terminated": false,
+          "truncated": true,
+          "operational_success": false,
+          "scientifically_valid": null,
+          "reward": 0.0,
+          "termination_reason": "command_budget",
+          "status": "budget_exhausted"
+        },
+        {
+          "world": 0,
+          "epoch": 1,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "archived"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "episodes": [
+        {
+          "world": 1,
+          "epoch": 0,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "archived"
+        },
+        {
+          "world": 1,
+          "epoch": 1,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "archived"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "episodes": [
+        {
+          "world": 2,
+          "epoch": 0,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "archived"
+        },
+        {
+          "world": 2,
+          "epoch": 1,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "archived"
+        }
+      ]
+    },
+    {
+      "world": 3,
+      "episodes": [
+        {
+          "world": 3,
+          "epoch": 0,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "archived"
+        },
+        {
+          "world": 3,
+          "epoch": 1,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "archived"
+        }
+      ]
+    }
+  ],
+  "seconds": 7322.006195012989,
+  "shutdown": {
+    "pid": 2711195,
+    "stopped": true,
+    "returncode": 0
+  }
+}

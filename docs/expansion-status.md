@@ -14,7 +14,8 @@ it no longer targets the standalone instrument library.
 
 **Overall checkpoint, 22 October:** the strongest completed integrated environment
 is four furnished 12 × 10 m native laboratories, two layouts and two specimen
-architectures, with four valid archived experiments and 269 passed workflow checks.
+architectures, with seven valid archived experiments, one intentional unscored
+control, four independent resets and 395 passed multi-episode checks.
 This uses reference motion/scientific controllers. Eight simpler complete mobile
 labs and successful local-model procedure transfer are separate completed records;
 they are not a single eight-room autonomous demonstration. The central remaining
@@ -33,12 +34,15 @@ masses were **3.23 → 8.75 g** and **3.05 → 8.26 g**; monitored workstation-c
 peaks were zero. Owned workers exited cleanly. These are reference controllers,
 not a demonstration of model-selected scientific recovery.
 
-Four furnished rooms across compact/distributed layouts are **currently executing
-two epochs each** at `native-room-episodes-001`; seven valid experiments and one
-deliberate unscored budget failure are targets, not results. The actual local-model
-room actors at `native-room-model-episodes-001` are implemented and **waiting for
-that physical prerequisite**. The MPM solver diagnostic is separately queued
-after the model run. Neither queued stage has produced a new scientific result.
+Four furnished rooms across compact/distributed layouts have **completed two
+epochs each** at `native-room-episodes-001`: **395 checks passed, seven valid
+archives and one deliberate unscored budget failure**, over **192,208 shared
+physics steps**. All four physical resets preserved active sibling state;
+monitored workstation-contact peaks were zero. The SDK exited 0 and both owned
+workers stopped cleanly. The actual local-model actors at
+`native-room-model-episodes-001` have now started with the pinned 4B checkpoint
+loaded. Model decision quality and final scientific outcomes remain unqualified.
+The MPM diagnostic and 14B rehearsal campaign are separately queued afterward.
 
 The completed full-progress room replay now has **480 exact recorded robot-pose
 samples per world**, including manipulation, with **86 correspondence checks**.
@@ -143,11 +147,11 @@ open. Active native sources stay frozen until their owners exit.
 
 **New independent-room development:** the multi-episode furnished-room launcher,
 auditor, operator audit discovery and current-source readiness gate are implemented.
-Four heterogeneous rooms/two epochs are executing at `native-room-episodes-001`
-after the completed range workflow. Seven valid workflows and one deliberately
-unscored refusal-budget control are acceptance targets, not results. Actual own-room
-reset positions, sibling preservation, exact epoch/journal/job identity and science
-are checked independently. See [the episode runbook](independent-room-episodes.md).
+Four heterogeneous rooms/two epochs at `native-room-episodes-001` completed after
+the range workflow. The 395-check audit verifies seven valid workflows and the
+deliberate unscored refusal-budget control, actual own-room reset positions,
+active-sibling preservation, exact epoch/journal/job identity and independent
+science. See [the episode runbook](independent-room-episodes.md).
 
 **New live environment capability:** [inspect all four furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
 Actual native root/link/sample poses, commands, mass lineage, OS-verified ownership
@@ -165,8 +169,8 @@ successful single-epoch room run as multi-epoch evidence. Current recorded-viewe
 checks passed 132/44 checks for the successful four-room and unsuccessful
 articulated bundles respectively. These are separate software/inspection scopes.
 
-**Highest-impact work still to close, in order:** finish multi-epoch furnished-room
-qualification and validate the queued independent local-model actors; demonstrate
+**Highest-impact work still to close, in order:** validate the running independent
+local-model actors after the completed multi-epoch physical gate; demonstrate
 model-selected diagnosis/rehearsal and valid revised execution in those rooms; qualify richer
 material processes without relaxing numerical controls; connect independent
 scientific episodes/resets to heterogeneous rooms and the complete Arena runner;
@@ -213,7 +217,7 @@ The latest completed full laboratory batch is [native-room-spatial-heterogeneous
 
 | Stretch capability | Actual current state | Still open |
 |---|---|---|
-| Furnished room-scale laboratories | Two 12 × 10 m rooms completed preparation → weighing → guarded compression → archive. Eight workstations are present; four ports are connected. Distributed layout completed with 51 integration and 23 layout/detour checks. Compact/distributed assignments passed 29 native initialization checks | Four complete heterogeneous workflows subsequently passed 269 checks. Heterogeneous resets remain unqualified. More connected devices and runtime-qualified variants remain open; arbitrary layouts are not automatically supported |
+| Furnished room-scale laboratories | Four 12 × 10 m rooms completed two epochs with seven valid archives, one intentional unscored control and 395 checks. Four own-layout resets preserved active siblings. Eight workstations are present; four ports are connected | More functional devices, qualified configurations and useful model scientific control. Arbitrary layouts are not automatically supported |
 | Detailed functional instruments | An original detailed native compression frame has attached crosshead/guard details, two additional monitored housing colliders and scene-readable force/height/phase digits. Twelve construction checks and the complete two-room dynamic/display/camera workflow passed (51 checks) | Detailed functional conversion of other devices; The browser gallery is not the native laboratory |
 | Visible 3D material physics | BCC/Schwarz-P meshes passed 49 numerical checks, then 45 complete room checks: geometry-derived mass/inertia, real loading, refusals, online deformation, native mesh images and independent science. Prior solid-grid numerical/provider suites remain separate evidence | More material cases, continuum mesh convergence and experimental grounding; plasticity, fracture and fluidics. Rigid handling and separate deformation remain distinct |
 | GPU-parallel full facilities | Four full furnished laboratories with two layouts and both specimen types completed together with reference controllers; eight simpler cells and Arena fixtures remain separately qualified | Qualified room variations at scale, mobile Arena manager/runner integration, independent useful model actors and controlled throughput measurements |
@@ -413,11 +417,11 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 
 | Goal | Where we are | What remains |
 |---|---|---|
-| **Configurable biology/materials labs** | Room-family compilation and declared-map routing work; four furnished 12 × 10 m rooms using compact/distributed layouts completed four valid archives with 269 historical full-workflow checks. A fresh two-room range-driven workflow passed 118 checks | Qualify further configurations and sourced device/workflow providers; the four-room/two-epoch reset run is executing. Arbitrary layouts remain unsupported |
+| **Configurable biology/materials labs** | Four furnished 12 × 10 m rooms using compact/distributed layouts completed two epochs with seven valid archives, one intentional unscored control and 395 current-source checks. A separate range-driven pair passed 118 checks | Further configurations and sourced device/workflow providers. Arbitrary layouts remain unsupported |
 | **Mobile laboratory execution** | Furnished rooms complete preparation → balance → guarded spatial compression → archive with actual custody, detailed native displays/cameras and separate outcomes. The latest two-room run additionally completed sensor-driven detours and diagnostic fresh weighing | Additional functional instruments and qualified variations; perception-based docking and general manipulation. Current control uses privileged state/IK |
 | **Physical recovery** | Full-room sensor-selected cart detour, guarded approaches/departures, diagnostic reweighing, compression and archive now passed 118 checks with two valid conclusions and zero monitored workstation-contact peaks. Regrasp/reseat retains separate 88/92-check evidence | Moving-obstacle sensing, broader custody-preserving recovery and scientifically successful model use of recovery. Cosmos-selected regrasp has not yet produced valid completion |
 | **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases, with 52 transfer checks. Separately, a local 4B model authored its initial procedure, declined rehearsal and passed all four full mobile cases with 95 campaign checks | Actually agent-selected rehearsal use and evidence-driven revision in the new refusal-aware campaign, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
-| **Parallel laboratories** | Four heterogeneous furnished assignments passed 29 initialization and 269 full-workflow checks, with four valid archives. Four rooms/two epochs are executing now. Independent local-model room actors are queued. A full-room Gym VectorEnv/external Arena runner bridge is implemented and CPU tested; its actual upstream/native validation awaits license approval | Actual heterogeneous reset/model-actor/runner results; useful independent scientific decisions, larger complete-room batches, native Arena manager/action-manager registration and throughput measurements |
+| **Parallel laboratories** | Four complete furnished rooms/two epochs passed 395 checks: seven valid archives, one deliberate unscored control and four independent resets. Actual local-model room actors are running. A full-room Gym VectorEnv/external Arena runner bridge is implemented and CPU tested; upstream/native validation awaits license approval | Actual model-actor/runner results, useful independent scientific decisions, larger batches, native Arena manager/action-manager registration and throughput measurements |
 | **GPU scientific simulation** | Online Newton 3D deformation/contact jobs run in furnished rooms, including BCC/Schwarz-P architectures, matched mass/inertia, loading, actuation, readouts and native cameras. Separate cyclic MPM contact probes now executed, with failed controls retained | MPM numerical recovery/contrast/convergence and native coupling remain unqualified. Architecture-directed adaptive campaigns, broader deformation, empirical grounding, fracture/fluidics and shared deformable manipulation remain open |
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |

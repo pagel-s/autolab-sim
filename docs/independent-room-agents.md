@@ -2,9 +2,11 @@
 
 This new development lets a pinned local model choose each scientific/transfer
 command independently in each furnished world and epoch. It is implemented but
-has not yet run with the real checkpoint in the furnished rooms. The physical
-four-room/two-epoch prerequisite is currently executing. Passing software transport
-tests does not qualify model execution or scientific success.
+has now started with the pinned 4B checkpoint in the furnished rooms. The physical
+four-room/two-epoch prerequisite passed 395 checks with seven valid archives and
+one intentional unscored control. The owned model service is loaded; native
+motion and model decisions require their own final audit. Passing software tests
+or model loading does not qualify scientific success.
 
 The existing optional-rehearsal room campaign remains a separate interface.
 This live actor interface has no rehearsal credit and does not establish useful
@@ -32,10 +34,10 @@ seven-valid/one-deliberately-unscored reset qualification. It rechecks after GPU
 lease acquisition. A frozen gate snapshot is saved; the model never receives it.
 No external model endpoint or account token is required.
 
-The already launched actor coordinator is waiting on the exact prerequisite owner
-record through `--after-owner-record reports/development-owned-qualification-008/launch.json`.
-It verifies OS process identity and waits for that owner to exit, then independently
-requires a passed physical qualification. Owner exit alone never implies success.
+The already launched actor coordinator waited on the exact prerequisite owner
+through `--after-owner-record reports/development-owned-qualification-008/launch.json`.
+It verified owner exit and the independent physical gate before starting the new
+session. Owner exit alone never implies success.
 Use a fresh output directory for any subsequent launch, rather than the active
 directory shown above.
 

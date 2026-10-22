@@ -4,8 +4,10 @@ Updated 22 October 2026. Four native world assignments passed 29 initialization 
 
 The [independent room-episode qualifier](independent-room-episodes.md) now connects
 these furnished assignments to two epochs per world and an explicit unscored
-budget-control episode. Its first physical run is executing; heterogeneous resets
-remain unqualified until that run and its independent audit complete.
+budget-control episode. It passed **395 checks**, with seven valid archives, one
+intentional unscored episode and four physical resets preserving active siblings
+over **192,208 shared steps**. Monitored workstation-contact peaks were zero and
+owned workers exited cleanly. Independent model validation is running separately.
 
 ## Implemented environment
 
@@ -13,7 +15,7 @@ The bundle contains four furnished 12 × 10 m rooms: compact/BCC, distributed/Sc
 
 The scene loads assigned USD files through `MultiUsdFileCfg`, uses sequential clone assignment and disables homogeneous physics replication so PhysX parses each actual geometry. Routes, docking targets, balance geometry, actuators, instrument cameras and specimen parameters follow each world's network. Handling uses privileged odometry/IK and rigid specimen envelopes; the separate Newton process owns porous free-node deformation/contact.
 
-The runtime records the installed SDK's actual clone mask/source rows and snapshots relevant SDK modules. The SDK in use is `vendor/IsaacLab-Arena/submodules/IsaacLab`, whose clone-plan API differs from the separate developer checkout at `vendor/IsaacLab`. Actual post-settling body poses, SDK masses/inertias and native images are checked against each world's frozen network/USD. Explicit retained pose tensors declare initial state before simulation; no specimen poses are injected during transport/recovery. Reset code retains own-world initial poses, but heterogeneous multi-episode resets remain physically unqualified.
+The runtime records the installed SDK's actual clone mask/source rows and snapshots relevant SDK modules. The SDK in use is `vendor/IsaacLab-Arena/submodules/IsaacLab`, whose clone-plan API differs from the separate developer checkout at `vendor/IsaacLab`. Actual post-settling body poses, SDK masses/inertias and native images are checked against each world's frozen network/USD. Explicit retained pose tensors declare initial state before simulation; no specimen poses are injected during transport/recovery. The completed multi-episode qualification verifies resets at each world's own layout while siblings remain active.
 
 ## Reproduce
 
@@ -58,4 +60,4 @@ The [orbitable room observer](native-room-observer.md) now exposes all four froz
 
 The workflow auditor combines command/custody/science checks with clone/body assignment, exact own-room routes, all three deposits and sampled clearance from declared obstacles. Per-step contact monitoring is separate and bounded. Acceptance requires four valid archive outcomes; scene passes cannot close it.
 
-Useful model-selected rehearsal/revision, independent scientific actors, heterogeneous resets, full mobile Arena integration, perception-based docking, online obstacle recovery, additional functional instruments, calibrated materials, fracture/fluidics and biology extensions remain active hackathon work. No learned policy, empirical fidelity, discovery or rehearsal benefit is claimed.
+Useful model-selected rehearsal/revision, successful independent scientific actors, full mobile Arena integration, perception-based docking, broader obstacle recovery, additional functional instruments, calibrated materials, fracture/fluidics and biology extensions remain active hackathon work. Bounded heterogeneous resets and the separate range/cart workflow are now qualified. No learned policy, empirical fidelity, discovery or rehearsal benefit is claimed.

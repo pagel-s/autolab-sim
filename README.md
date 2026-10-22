@@ -1,20 +1,24 @@
 # Autonomous lab benchmark — materials and biology
 
-**New live full-room inspector:** [inspect the four actual running laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
+**Current local-model validation:** [inspect the four running laboratories](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical). The pinned model service and owned native worker are running; this does not establish successful model decisions or scientific completion.
+
+**Completed reference room inspector:** [inspect the four recorded laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
 Select a world, orbit the furnished room, focus its actual articulated robot, or
 pause/resume inspection. Native command/mass events, pose age, OS-verified ownership
 and a separately timestamped actual camera are exposed. Its point-in-time
-correspondence assessment passed 76 checks. This is reference-controlled execution;
-the current four-room/two-epoch reset qualification is still executing. See the
+correspondence assessment passed 76 checks while those workers were live. That
+reference run has now completed; this export labels the workers as exited. See the
 [live inspection guide](docs/live-native-room.md).
 
 New [independent furnished-room episodes](docs/independent-room-episodes.md) connect
 four heterogeneous rooms to separate command budgets, physical resets and an
-epoch-aware independent audit. The first two-epoch qualification is executing;
-seven valid workflows plus one unscored control are targets, not observed results.
+epoch-aware independent audit. The two-epoch qualification passed **395 checks**:
+**seven valid archives, one intentional unscored control, four own-world resets,
+192,208 shared physics steps**, zero monitored workstation-contact peaks and clean
+owned shutdown. This is reference engineering qualification, not an LLM result.
 
 [Independent local-model room actors](docs/independent-room-agents.md) are implemented
-and queued behind that exact physical prerequisite. They use separate world/epoch
+and running after that exact physical prerequisite passed. They use separate world/epoch
 contexts and preserve refused commands, wrong-strain outcomes and failed tasks.
 Actual model execution and scientific success remain unqualified. Software
 qualification 096 passed **515 tests** on unchanged sources.

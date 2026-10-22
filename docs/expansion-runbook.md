@@ -10,21 +10,25 @@ the [full-room procedure-tools guide](room-rehearsal-tools.md). It retains all
 authored commands and has separate authenticity and useful-recovery gates. Its
 real-model/full-room campaign remains pending behind physical qualification.
 
-For actual ongoing furnished-room execution, open the [live native inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
+For actual ongoing local-model furnished-room execution, open the
+[native camera/evidence wall](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical).
+The existing [room inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-006)
+is bound to the now completed reference qualification.
 Its [guide](live-native-room.md) covers world selection, orbit/focus, pause/resume,
 pose age, observed commands/mass lineage and independently timestamped native
-camera images. It inspects four reference-controlled rooms/two epochs at
-`native-room-episodes-001`; a live pose is not
+camera images. It inspects the last records from four reference-controlled
+rooms/two epochs at `native-room-episodes-001`; a live pose is not
 a qualified complete experiment. Camera inspection does not control the robot.
 
 For independent epochs/resets in the heterogeneous furnished rooms, use the
 [new room-episode qualifier](independent-room-episodes.md). The implementation,
-auditor and operator discovery are ready; the first physical run is executing and
-does not yet close the reset gate. It retains deliberate unscored episodes.
+auditor and operator discovery passed the 395-check physical run: seven valid
+archives and one deliberate unscored episode, with four own-world resets
+preserving active siblings. This closes the bounded heterogeneous reset gate.
 
 For the unmapped-obstacle profile, follow the [native range-navigation guide](native-range-navigation.md). Complete attempt 009 passed 118 checks with two valid archived experiments, sensor-selected detours and diagnostic fresh weighing. Earlier navigation stops, initialization failures and interrupted development attempts remain preserved.
 
-For full-progress robot replay, open [the completed recovery workflow](http://127.0.0.1:8788/room.html?bundle=native-room-observer-005), select **Robot & recovery** and scrub its exact recorded states. Its 86 correspondence checks are separate from the workflow audit. The [local-model room actors](independent-room-agents.md) are queued behind the physical reset prerequisite; waiting does not establish model execution or useful rehearsal.
+For full-progress robot replay, open [the completed recovery workflow](http://127.0.0.1:8788/room.html?bundle=native-room-observer-005), select **Robot & recovery** and scrub its exact recorded states. Its 86 correspondence checks are separate from the workflow audit. The [local-model room actors](independent-room-agents.md) are now running after the physical prerequisite passed; model loading does not establish scientific completion or useful rehearsal.
 
 For an orbitable native environment, open the [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003). Its [guide](native-room-observer.md) covers geometry export, recorded positions and instrument-state verification. It observes completed evidence; it does not launch live physics.
 

@@ -1,13 +1,18 @@
 # Live native laboratory inspection
 
-The [live full-room inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-006)
-is connected to `native-room-episodes-001`. It shows the selected furnished
+The [room inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-006)
+is connected to the now completed `native-room-episodes-001`. It shows the selected furnished
 12 × 10 m laboratory, actual last recorded robot-link/sample poses, the native
 command, measured-mass lineage and a separate actual Isaac camera image.
 
 This run uses reference wheel/IK and device controllers. It is not a successful
-LLM campaign or a completed reset qualification. Four rooms across two layouts
-are executing two epochs each; their final independent audit remains pending.
+LLM campaign. Four rooms across two layouts completed two epochs each with
+395 passed checks, seven valid archives and one intentional unscored control.
+Those workers have exited; their last native records remain inspectable.
+For the currently running local-model session, use
+[its native camera/evidence wall](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical).
+Export a fresh bundle for that session using the command below to bind an orbit
+view to its own frozen inputs and current records.
 The preceding range workflow 009 completed separately with 118 checks and two
 valid archived experiments; its workers have exited.
 

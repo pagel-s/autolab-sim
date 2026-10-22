@@ -5,10 +5,13 @@ to the heterogeneous furnished-room workflow. It is an engineering qualification
 with public-sensor reference controllers. Model autonomy, learned motion and
 rehearsal benefit are separate goals.
 
-The new physical qualification was queued at 16:01 UTC on 22 October behind the
-owned range-recovery run, under the shared GPU lease. It has not yet qualified
-heterogeneous resets. The earlier four-room pass contains one episode per room
-and cannot establish this capability. Launch identity is retained at
+The physical qualification completed with **395 passed checks**, **seven valid
+archived experiments and one deliberate unscored budget-control episode** across
+**192,208 shared physics steps**. Four own-world resets preserved active sibling
+state; monitored workstation-contact peaks were zero in every room. Both owned
+workers exited cleanly. These are reference controllers, not model success.
+The earlier four-room pass contains one episode per room and cannot establish
+this reset capability. Launch identity is retained at
 `reports/development-owned-qualification-008/launch.json`.
 
 ## Run
@@ -33,10 +36,11 @@ that room to reset while another room remains active. Every other episode
 attempts weighing, public support diagnosis, any required intervention/reweighing,
 physical compression loading, the actual GPU assay and archive transfer.
 
-The acceptance target is **seven valid complete episodes and one deliberately
-unscored budget control**, with four own-world physical resets and no changed
-sibling poses/targets/cursors/jobs at the reset instant. That is a target, not
-an observed result.
+The acceptance target of **seven valid complete episodes and one deliberately
+unscored budget control** is now met, with four own-world physical resets and
+unchanged sibling state at each reset instant. The independent audit is
+`reports/native-room-episodes-001/room-episode-audit.json`; its status is
+`qualified_with_truncations`, retaining the intentionally unscored episode.
 
 ## Inspect and assess
 
@@ -49,6 +53,9 @@ sources; a valid epoch does not overwrite the deliberate failure.
 After `scene.json` and native articulation progress exist, export a fresh live
 bundle using [the live inspector guide](live-native-room.md). Inspection remains
 read-only. Native process identity is independent of the progress files.
+The existing live export 006 now shows this completed reference run; it no longer
+has live physical workers. Independent local-model validation has started in the
+separate `native-room-model-episodes-001` session.
 
 The independent assessment reuses the room experiment auditor for custody,
 contact loading, mesh/material correspondence, actual camera/display states,
