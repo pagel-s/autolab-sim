@@ -55,11 +55,18 @@ def assess(bundle):
         check(prefix+'exact_recorded_position_samples_and_boundaries',evidence['frames']==want and evidence['trajectory_sha256']==sha(physical/'trajectory.jsonl'))
         episodes=[e for e in q['completed_episodes'] if e['id']==i];check(prefix+'original_episode_events_and_outcomes',evidence['episodes']==episodes)
         if world.get('robot'):
-            robot=read(bundle/world['robot']);rows=[json.loads(line) for line in (physical/f'range-scans-world-{i}.jsonl').read_text().splitlines() if line]
+            robot=read(bundle/world['robot'])
             want=[]
-            for row in rows:
-                e=row.get('robot_collision_envelope')
-                if e:want.append(dict(step=row['step'],scan_id=row['scan_id'],root_pose_m_xyzw=e['root_pose_m_xyzw'],body_poses_m_xyzw=e['body_poses_m_xyzw'],sample_pose_m_xyzw=e['sample_pose_m_xyzw']))
+            if evidence.get('robot_sample_source')=='trajectory_progress':
+                for index,frame in enumerate(original_frames):
+                    own=next(w for w in frame['worlds'] if w['id']==i);p=own['articulation']
+                    want.append(dict(step=frame['steps'],trajectory_index=index,epoch=own.get('epoch'),command=own['command'],boundary=frame.get('boundary'),**p))
+                check(prefix+'articulation_covers_every_recorded_phase_and_boundary',len(want)==len(original_frames) and any(s['command']['kind']!='navigate' for s in want))
+            else:
+                rows=[json.loads(line) for line in (physical/f'range-scans-world-{i}.jsonl').read_text().splitlines() if line]
+                for row in rows:
+                    e=row.get('robot_collision_envelope')
+                    if e:want.append(dict(step=row['step'],scan_id=row['scan_id'],root_pose_m_xyzw=e['root_pose_m_xyzw'],body_poses_m_xyzw=e['body_poses_m_xyzw'],sample_pose_m_xyzw=e['sample_pose_m_xyzw']))
             check(prefix+'exact_recorded_articulation_without_interpolation',bool(want) and evidence['robot_samples']==want and robot['body_names']==q['robot_bodies'])
             check(prefix+'source_matched_sample_and_runtime_wheel_dimensions',robot['sample_dimensions_m']==q['specimen_dynamics']['dimensions_m'] and robot['runtime_geometry_overrides']=={key:q['backend_config'][key] for key in ('wheel_radius_m','caster_radius_m')})
             for name in ('left','right'):UsdGeom.Cylinder(stage.GetPrimAtPath('/World/Mobile/'+name)).GetRadiusAttr().Set(q['backend_config']['wheel_radius_m'])
@@ -88,7 +95,7 @@ def assess(bundle):
                     and snapshot['step']==state['step'] and snapshot['provider_time_s']==state['provider_time_s'] and snapshot['force_N']==f['upper_reaction_N'][2] and snapshot['height_m']==f['height_m'] and snapshot['energy_J']==f['energy_J']
                     and snapshot['image']=='/'+str((physical/capture['path']).relative_to(ROOT)) and snapshot['image_sha256']==capture['image_sha256']==sha(physical/capture['path']))
     return dict(status='passed' if all(c['passed'] for c in checks) else 'failed',checks=checks,scope=__doc__,workflow_qualification_inferred=False,
-        source_sha256={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'labenv/room_observer.py',ROOT/'scripts/export_room_observer.py',ROOT/'viewer/room.html',ROOT/'viewer/room.js',ROOT/'viewer/room.css']},manifest_sha256=sha(bundle/'manifest.json'))
+        source_sha256={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'labenv/room_observer.py',ROOT/'labenv/room_pose_records.py',ROOT/'scripts/export_room_observer.py',ROOT/'viewer/room.html',ROOT/'viewer/room.js',ROOT/'viewer/room-evidence.js',ROOT/'viewer/room.css']},manifest_sha256=sha(bundle/'manifest.json'))
 
 
 if __name__=='__main__':

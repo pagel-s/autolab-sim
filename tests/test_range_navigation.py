@@ -121,9 +121,12 @@ class RangeNavigationTests(unittest.TestCase):
             for _ in range(20000):
                 v,angular,done=align.step(x,y,yaw)
                 if done:break
-                x+=v*math.cos(yaw)*dt+.001*abs(angular)*dt
-                y+=v*math.sin(yaw)*dt-slip*abs(angular)*dt
-                yaw+=angular*dt
+                # Independent actuator dead zone: small requested turns do
+                # not necessarily produce any actual wheel/base rotation.
+                actual_angular=angular if abs(angular)>=.03 else 0.
+                x+=v*math.cos(yaw)*dt+.001*abs(actual_angular)*dt
+                y+=v*math.sin(yaw)*dt-slip*abs(actual_angular)*dt
+                yaw+=actual_angular*dt
                 self.assertLessEqual(math.dist([x,y],align.start),.05)
             self.assertTrue(done)
             self.assertLess(abs(y-goal_y),.0015);self.assertLess(abs(yaw),.006)

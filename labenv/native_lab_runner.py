@@ -367,8 +367,8 @@ def run(args, report):
     report['instrument_batches']=instrument_jobs.batches
     def command(kind, **kw):
         return dict(kind=kind, **kw)
-    def pickup(station):
-        return [command('fingers', value=.04), command('tcp', station=station, z=.18),
+    def pickup(station,approach_offset=.18):
+        return [command('fingers', value=.04), command('tcp', station=station, z=approach_offset),
                 command('tcp', station=station, z=.021), command('fingers', value=0.),
                 command('check_grasp'), command('tcp', station=station, z=.121), command('check_lift')]
     def transfer(route):
@@ -719,7 +719,8 @@ def run(args, report):
                     event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='qualified_loaded_route_required')
                     s.update(index=s['index']+1,initialized=False,age=0);continue
                 retract=local_stations[destination].get('placement_retract_offset_m',.18)
-                operations=[] if route is None else pickup(s['loaded_station'])+transfer(route)+place(destination,retract_offset=retract)+[command('tcp',transport=True)]
+                approach=local_stations[s['loaded_station']].get('pickup_approach_offset_m',.18)
+                operations=[] if route is None else pickup(s['loaded_station'],approach_offset=approach)+transfer(route)+place(destination,retract_offset=retract)+[command('tcp',transport=True)]
                 marker=command('move_complete',destination=destination,**(dict(attempt_id=q['attempt_id']) if 'attempt_id' in q else {}))
                 queues[i][s['index']:s['index']+1]=operations+[marker]
                 s.update(initialized=False,age=0);continue
@@ -805,6 +806,11 @@ def run(args, report):
                     if bool((torch.linalg.vector_norm(contact[i,:2],dim=-1)<.005).any()) or float(sample_pos[i,2])<.35:
                         raise RuntimeError(f'World {i} lost physical grasp during transit')
                 if age > (36000 if i in range_navigators else 24000 if dock else 12000):
+                    if session_control:
+                        event(i,outcome='navigation_timeout',distance_m=dist,yaw_rad=yaw)
+                        velocity[i,wheel_ids]=0.
+                        finish_episode(i,status='aborted',reason='navigation_timeout')
+                        continue
                     raise RuntimeError(f'World {i} navigation timeout: {dist}, yaw {yaw}')
             elif kind == 'tcp':
                 t=min(1.,age/1440); t=t*t*(3-2*t)
@@ -818,6 +824,9 @@ def run(args, report):
                     event(i,outcome='tcp_reached',error_m=err)
                 if age>3840:
                     event(i,outcome='tcp_failed',error_m=err,tcp_world_m=hand_pos[i].tolist(),target_world_m=s['target_tcp'].tolist())
+                    if session_control:
+                        finish_episode(i,status='aborted',reason='tcp_tracking_failed')
+                        continue
                     raise RuntimeError(f'World {i} TCP tracking failed: {err}')
             elif kind == 'check_grasp':
                 forces=torch.linalg.vector_norm(contact[i,:2],dim=-1)

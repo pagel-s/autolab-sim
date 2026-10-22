@@ -101,7 +101,7 @@ def native_session_bound(d,name):
  inputs=d.get('input_sha256',{})
  return (d.get('execution_integrity_passed') is True and bool(d.get('checks')) and all(c.get('passed') is True for c in d['checks'])
          and bool(inputs) and all((folder/path).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/path).read_bytes()).hexdigest()==sha for path,sha in inputs.items())
-         and all(inputs.get('session-auditor/'+name)==hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest() for name in ('native_session_audit.py','native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py','native_placement.py','native_placement_audit.py'))
+         and all(inputs.get('session-auditor/'+name)==hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest() for name in ('native_session_audit.py','native_numeric_audit.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py','native_placement.py','native_placement_audit.py'))
          and inputs.get('session-auditor/recorded_materials.py')==hashlib.sha256((ROOT/'scripts/recorded_materials.py').read_bytes()).hexdigest())
 def furnished_room_bound(d):
  folder=ROOT/'reports'/a.native_room_run
@@ -240,11 +240,11 @@ def room_observer_bound(d,name='native-room-observer-003'):
  if hashlib.sha256(manifest.read_bytes()).hexdigest()!=d.get('manifest_sha256'):return False
  exported=json.loads(manifest.read_text())
  return all((folder/name).resolve().is_relative_to(folder) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in exported['files_sha256'].items()) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in exported['input_sha256'].items())
-artifact('interactive_native_room_observer','reports/native-room-observer-check-008/qualification.json',room_observer_bound,
+artifact('interactive_native_room_observer','reports/native-room-observer-check-011/qualification.json',room_observer_bound,
  'Orbitable frozen native room, exact recorded base/TCP/sample centres, original events and six native applied mesh/crosshead states per job, checked against original evidence. Recorded observer only; no live physics, reconstructed articulation or new workflow-success claim.')
-artifact('native_recorded_articulation_observer','reports/native-room-observer-check-007/qualification.json',lambda d:room_observer_bound(d,'native-room-observer-004'),
+artifact('native_recorded_articulation_observer','reports/native-room-observer-check-012/qualification.json',lambda d:room_observer_bound(d,'native-room-observer-004'),
  'Original visual robot geometry driven by actual recorded native link poses, own-world sample poses and runtime dimensions. Discrete navigation samples from an explicitly unsuccessful terminal run; correspondence only, not recovery or scientific success.')
-range_sources={name:ROOT/'labenv'/name for name in ('native_range_audit.py','native_footprint.py','range_navigation.py','room_layout.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_control_audit.py','spatial_fem.py','architected_geometry.py')}
+range_sources={name:ROOT/'labenv'/name for name in ('native_range_audit.py','native_footprint.py','range_navigation.py','room_layout.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py')}
 range_sources['build_room_variant.py']=ROOT/'scripts/build_room_variant.py'
 def native_range_bound(d,name,scene_only):
  folder=ROOT/'reports'/name
@@ -254,10 +254,28 @@ def native_range_bound(d,name,scene_only):
   path=ROOT/('scripts' if source in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/source
   if hashlib.sha256(path.read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'session/physical'/source).read_bytes()).hexdigest()!=sha:return False
  return bool(q.get('range_sensor_sdk',{}).get('scene_query_support')) and (scene_only or d.get('online_range_workflow_qualified')is True)
-artifact('native_horizontal_range_sensor','reports/native-range-room-scene-008/range-scene-audit.json',lambda d:native_range_bound(d,'native-range-room-scene-008',True),
+artifact('native_horizontal_range_sensor','reports/native-range-room-scene-012/range-scene-audit.json',lambda d:native_range_bound(d,'native-range-room-scene-012',True),
  'Actual native PhysX returns in two furnished labs, analytic unknown-cart intersections, geometry-bound actual link collision envelopes, supported explicit cart-contact filtering, strict model-property readbacks and journal-bound scans. Ideal single-plane ranging/exact odometry; no online completion or moving-object perception claim.')
-artifact('native_online_unknown_obstacle_recovery','reports/native-room-spatial-range-006/room-plan-audit.json',lambda d:native_range_bound(d,'native-room-spatial-range-006',False),
+artifact('native_online_unknown_obstacle_recovery','reports/native-room-spatial-range-008/room-plan-audit.json',lambda d:native_range_bound(d,'native-room-spatial-range-008',False),
  'Two complete native room workflows with an unmapped physical cart, sensor-selected occupancy, online replanning, actual sampled clearance/contact custody and valid compression/archive science. Planned routes alone cannot close this gate.')
+def live_room_observer_bound(d):
+ if d.get('status')!='passed' or d.get('workflow_qualification_inferred')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
+ if not d.get('source_sha256') or not all((ROOT/name).resolve().is_relative_to(ROOT) and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['source_sha256'].items()):return False
+ return bool(d.get('input_sha256')) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items())
+artifact('native_live_room_inspection','reports/native-room-live-check-003/qualification.json',live_room_observer_bound,
+ 'Point-in-time read-only live room correspondence: frozen USD, own native link/sample/command records, independently verified coordinator/SDK identities, and native PNG transport. Pose/event/camera clocks are separate. A passed observer check does not qualify the workflow or promise a still-running worker.')
+artifact('native_absolute_support_endpoint','reports/native-support-endpoint-003/session-audit.json',
+ lambda d:native_session_bound(d,'native-support-endpoint-003') and d.get('scientific_valid_episodes')==4 and d.get('scientific_unscored_episodes')==0,
+ 'Two native Gym laboratories, two epochs each: actual 30 mm absolute withdrawal, repeated observed no-effect, unchanged fresh mass/assay, refused acceptance when measurements are missing and per-world resets. Reference fixture qualification; not model improvement or furnished-room success.')
+def mpm_numerical_bound(d):
+ folder=ROOT/'reports/mpm-cyclic-matrix-003';audit_folder=ROOT/'reports/mpm-independent-audit-003'
+ return (d.get('status')=='passed' and d.get('numerically_qualified')is True and bool(d.get('checks')) and all(c.get('passed')is True for c in d['checks'])
+         and d.get('integrated_native_instrument')is False and d.get('empirically_validated')is False
+         and d.get('audit_sources_sha256',{}).get('mpm_compression_audit.py')==hashlib.sha256((ROOT/'labenv/mpm_compression_audit.py').read_bytes()).hexdigest()
+         and hashlib.sha256((audit_folder/'mpm_compression_audit.py').read_bytes()).hexdigest()==d['audit_sources_sha256']['mpm_compression_audit.py']
+         and bool(d.get('input_sha256')) and all((folder/name).resolve().is_relative_to(folder) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items()))
+artifact('cyclic_mpm_numerical_matrix','reports/mpm-independent-audit-003/qualification.json',mpm_numerical_bound,
+ 'Independent synthetic MPM contact recovery/contrast, complete raw platen/parcel evidence, duplicate worlds and timestep/particle sensitivity. The current matrix failed five checks; no numerical qualification, empirical material validity or loaded native-device integration claimed.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

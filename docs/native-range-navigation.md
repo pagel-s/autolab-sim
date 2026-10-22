@@ -1,6 +1,6 @@
 # Native range sensing and online transit recovery
 
-Updated 22 October 2026. Native sensor initialization is qualified. Complete recovery is **not qualified**. Attempt `reports/native-room-spatial-range-002` detected the cart and physically detoured, then aborted both episodes before reaching the balance.
+Updated 22 October 2026. Native sensor initialization is qualified. Complete recovery is **not qualified**. Scene 012 passed 23 native checks; complete attempt 008 is executing. Earlier unsuccessful attempts remain retained and unscored.
 
 ## Current version-4 development
 
@@ -18,15 +18,24 @@ Version 4 replaces correction quarter-turns with a small-angle, 25 mm forward an
 return manoeuvre. Every live position still requires a clear rotation disk. The
 50 mm anchor region, two-correction budget, 1.5 mm lateral and 0.006 rad settled
 heading limits are retained. Odometry/kinematic-slip tests passed; this is not a
-native physical pass. Template 006 configures a 140 mm placement retraction,
-reusing the loading-approach offset that actually succeeded. Instrument/sample
+native physical pass. Template 008 configures 140 mm placement retraction and
+pickup approach, reusing the loading-approach offset that actually succeeded. Instrument/sample
 geometry, the cart, corrected dock and collision guard remain unchanged.
 
-Scene 009 is queued behind the numerical and support-actuator qualifications.
-Source changes reopen current-source physical gates. The new progress records
-also capture actual root/link/sample poses through manipulation; connection of
-that telemetry to the room browser remains open. Software qualification 078
-passed 455 tests. No version-4 complete workflow has run yet.
+Attempt 007 stopped after 45,696 shared steps: very small turn commands did not
+complete its second alignment manoeuvre. A bounded 0.06 rad/s minimum angular
+command now addresses the observed low-speed stall while preserving the 4 mrad
+phase threshold and existing final limits. Scene 012 passed 23 native checks.
+Attempt 008 has physically completed both measurement-station alignments below
+0.13 mm lateral error; full recovery, compression and archive remain pending.
+No failed attempt has been rescored.
+
+Source changes reopen current-source physical gates. Native progress now records
+actual root/link/sample poses through manipulation. The [live room inspector](live-native-room.md)
+displays those poses, own-world commands and separately timestamped native camera
+evidence; its point-in-time correspondence assessment passed 55 checks. Software
+qualification 083 passed 465 tests on unchanged sources. Inspection and software
+checks do not establish complete native workflow success.
 
 ## Current version-3 qualification
 

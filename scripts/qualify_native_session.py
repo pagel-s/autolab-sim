@@ -8,6 +8,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import signal
 from pathlib import Path
 import sys
 import time
@@ -16,6 +17,7 @@ import traceback
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from labenv.native_session_client import NativeLabSession
+from labenv.gpu_lease import watch_owning_parent
 
 
 def reference_command(obs):
@@ -68,6 +70,10 @@ def main():
         report['arena_scope']='Actual upstream PolicyBase interface with a high-level Gym client. Not Arena manager registration or the upstream rollout_policy runner.'
     def save():
         temp=output/'qualification.tmp';temp.write_text(json.dumps(report,indent=2)+'\n');temp.replace(output/'qualification.json')
+    def interrupted(signum,_frame):
+        report['interruption_signal']=signum
+        raise KeyboardInterrupt('Owned native session interrupted by signal '+str(signum))
+    signal.signal(signal.SIGINT,interrupted);signal.signal(signal.SIGTERM,interrupted);watch_owning_parent()
     save();session=NativeLabSession(output/'session',num_worlds=args.num_worlds,
         episodes_per_world=epochs,command_budget=args.command_budget,stage=args.stage,
         port=args.port,cameras=args.cameras,process_provider=args.process_provider)

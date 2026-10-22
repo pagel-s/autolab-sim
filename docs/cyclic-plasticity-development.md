@@ -71,7 +71,13 @@ laboratory scientific decisions.
 that solver when contacts were active. The original rejection and sources remain
 retained; no numerical result was accepted. Matrix 003 now uses supported
 `gs-batched` contact solving with 1,000 maximum iterations and 1e-7 tolerance.
-Its numerical acceptance limits are unchanged. It is running, not qualified.
+Its numerical acceptance limits are unchanged. It completed but failed five checks:
+half-timestep elastic recovery, half-timestep elastic loading-work sensitivity,
+plastic residual sensitivity and refined-particle elastic residual/loading-work
+sensitivity. The independent assessment at `reports/mpm-independent-audit-003`
+passed 191/196 checks and refused numerical qualification. Its baseline elastic
+loading work was approximately 0.02953 J, versus 0.03895 J at half timestep and
+0.02294 J after refinement. No validated laboratory provider is inferred.
 
 ## Qualification before integration
 

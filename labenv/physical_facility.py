@@ -38,9 +38,10 @@ def validate_station_network(config):
         for k in ('bench_center_m','bench_size_m','sample_position_m'):vector(s[k],3)
         vector(s['dock_xy_m'],2)
         if min(s['bench_size_m'])<=0:raise ValueError('Positive bench dimensions required')
-        if 'placement_retract_offset_m' in s:
-            value=s['placement_retract_offset_m']
-            if type(value)not in(int,float) or not math.isfinite(value) or not .10<=value<=.25:raise ValueError('Placement retraction clearance must be finite and within 0.10..0.25 m')
+        for field in ('placement_retract_offset_m','pickup_approach_offset_m'):
+            if field in s:
+                value=s[field]
+                if type(value)not in(int,float) or not math.isfinite(value) or not .10<=value<=.25:raise ValueError('Station retraction/approach clearance must be finite and within 0.10..0.25 m')
     by_id={s['id']:s for s in stations}
     for obstacle in c.get('obstacles',[]):
         vector(obstacle['center_m'],3);vector(obstacle['size_m'],3)

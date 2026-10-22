@@ -24,6 +24,7 @@ def build(source,output):
     # was outside the current arm/controller workspace. Reuse the 140 mm
     # loading approach clearance, already reached in that execution.
     compression['placement_retract_offset_m']=.14
+    compression['pickup_approach_offset_m']=.14
     # The former port left only ~35 mm at a stabilizer against the pedestal.
     # Retain the 40 mm guard and yaw envelope by moving the actual commanded
     # port 20 mm backward, not by reducing clearance or changing the cart.
@@ -51,6 +52,7 @@ def build(source,output):
     paths=[Path(__file__),ROOT/'labenv/range_navigation.py',ROOT/'labenv/room_layout.py',source/'native-room.usdc',source/'station-network.json'];result=dict(status='built_unqualified',scope=__doc__,unmapped_obstacle=cart,nominal_collider_sources=known,
         compression_dock_adjustment=dict(original_xy_m=old_dock,qualified_target_xy_m=compression['dock_xy_m'],reason='Former port cannot certify the preserved 40 mm own-collider/yaw guard against the fixed pedestal. Commanded dock and visual marker moved 20 mm backward; instrument/sample targets and cart unchanged. New physical qualification required.'),
         compression_retraction_adjustment=dict(offset_m=.14,prior_offset_m=.18,reason='Attempt 006 deposited at the correct target but failed the higher arm retraction. Reuse the reached 140 mm loading approach; specimen target, instrument geometry and contact requirements unchanged. Needs new physical qualification.'),
+        compression_pickup_approach_adjustment=dict(offset_m=.14,prior_offset_m=.18,reason='Apply the same declared reachable hover clearance during subsequent archive pickup; no sample relocation or custody bypass. Needs full workflow qualification.'),
         cart_physics='Fixed kinematic rigid body; unchanged geometry, no scripted cart movement. Engineering mass 30 kg, inactive for kinematic response.',
         input_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},output_sha256={name:hashlib.sha256((output/name).read_bytes()).hexdigest() for name in ('native-room.usdc','station-network.json')})
     (output/'build.json').write_text(json.dumps(result,indent=2)+'\n');return result

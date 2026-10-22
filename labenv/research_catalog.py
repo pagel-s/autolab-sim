@@ -35,12 +35,18 @@ def handler_for(console,supervisor=None):
         def do_GET(self):
             spatial_files={'/spatial.html':('spatial.html','text/html'),'/spatial.js':('spatial.js','text/javascript'),
                 '/spatial.css':('spatial.css','text/css'),'/spatial-three.js':('vendor/three-r128.min.js','text/javascript'),
-                '/room.html':('room.html','text/html'),'/room.js':('room.js','text/javascript'),'/room.css':('room.css','text/css')}
+                '/room.html':('room.html','text/html'),'/room.js':('room.js','text/javascript'),'/room.css':('room.css','text/css'),'/room-evidence.js':('room-evidence.js','text/javascript')}
             spatial_path=unquote(urlparse(self.path).path)
             if spatial_path in spatial_files:
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 filename,mime=spatial_files[spatial_path]
                 return self.reply((ROOT/'viewer'/filename).read_bytes(),content_type=mime+'; charset=utf-8')
+            if spatial_path=='/api/room-live':
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                from .room_live_observer import state
+                query=parse_qs(urlparse(self.path).query)
+                try:return self.reply(state(ROOT,query.get('bundle',[''])[0],int(query.get('world',['0'])[0])))
+                except (OSError,ValueError,KeyError) as exc:return self.reply(dict(error=str(exc)),400)
             if unquote(urlparse(self.path).path)=='/api/native/jobs':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(supervisor.snapshot() if supervisor else dict(enabled=False,jobs=[]))

@@ -2,6 +2,14 @@
 
 The [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003) is a freely orbitable browser view exported from the frozen USD of the completed heterogeneous laboratories. It joins the room, recorded handling positions, compression frame, actual applied lattice snapshots and scientific evidence. It does not start a new simulation.
 
+For ongoing execution, use the separate [live native inspector](live-native-room.md)
+and [open its current furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-004).
+It displays actual sampled articulation poses through manipulation, commands,
+epoch, observed mass lineage, owner identity and an independently timestamped
+native camera. Its 55-check snapshot assessment does not qualify the workflow.
+New recorded exports prefer this full progress channel when available and keep
+equal-step reset boundaries distinct; legacy range-only records remain labelled.
+
 ## Use
 
 1. Start `python3 scripts/serve_research.py --port 8788 --operator` if the localhost observer is stopped.
@@ -53,8 +61,10 @@ The current export contains four completed rooms: compact/BCC, distributed/Schwa
 Browser rendering differs from Isaac: preview materials and triangle-fan
 tessellation are used; textures, subdivision and per-face materials are not a
 fidelity claim. Actual articulation samples occur at range queries, mainly during
-navigation; unrecorded pickup/placement is not reconstructed. Full motion telemetry
-through manipulation, live operation, additional functional instruments and
-broader scientific stretch goals remain open.
+navigation in the older bundle; unrecorded pickup/placement is not reconstructed.
+New full-progress telemetry and read-only live inspection are implemented as
+described above. A completed furnished-room export using that new full channel,
+interactive device control, additional functional instruments and broader
+scientific stretch goals remain open.
 
 Software qualification 062 passed 410 tests on unchanged execution/viewer sources. Browser reviews at `reports/native-room-observer-ui-001` and `-002` verify orbiting, specimen/world switching, native image loading and correct own-job readouts.

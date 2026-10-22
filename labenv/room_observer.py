@@ -10,17 +10,12 @@ import math
 from pathlib import Path
 
 from pxr import Usd,UsdGeom,UsdShade,UsdPhysics
+from .room_pose_records import owned,progress_robot_samples
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def owned(path,base):
-    path=Path(path).resolve();base=Path(base).resolve()
-    if not path.is_relative_to(base):raise ValueError('Observer input escaped its owned directory')
-    return path
 
 
 def write_json(path,data):Path(path).write_text(json.dumps(data,separators=(',',':'),allow_nan=False)+'\n')
@@ -172,19 +167,21 @@ def export_run(physical,output,include_unsuccessful=False):
                 closed=next(e for e in episode['events'] if e.get('outcome')=='compression_guard_closed' and e['step']<snapshots[0]['step'])
                 jobs.append(dict(job_id=event['job_id'],epoch=episode['epoch'],specimen_id=result['specimen_id'],triangles=trace['surface_triangles'],snapshots=snapshots,
                     guard_closed_z_m=closed['guard_z_m'],trace_sha256=result['trace_sha256'],trace='/'+str(trace_path.relative_to(ROOT)),result=result))
-        robot=None;robot_samples=[];range_path=physical/f'range-scans-world-{i}.jsonl'
-        if range_path.is_file():
+        robot=None;robot_samples=progress_robot_samples(frames,i,len(data['robot_bodies']));range_path=physical/f'range-scans-world-{i}.jsonl'
+        sample_source='trajectory_progress' if robot_samples else 'range_queries'
+        if not robot_samples and range_path.is_file():
             rows=[json.loads(line) for line in bind(range_path).read_text().splitlines() if line]
             for row in rows:
                 if not row.get('robot_collision_envelope'):continue
                 e=row['robot_collision_envelope']
                 if row['world']!=i or len(e['body_poses_m_xyzw'])!=len(data['robot_bodies']):raise ValueError('Wrong recorded articulation identity')
                 robot_samples.append(dict(step=row['step'],scan_id=row['scan_id'],root_pose_m_xyzw=e['root_pose_m_xyzw'],body_poses_m_xyzw=e['body_poses_m_xyzw'],sample_pose_m_xyzw=e['sample_pose_m_xyzw']))
-            if robot_samples:
-                if sha not in robot_cache:robot_cache[sha]=asset(f'robot-{len(robot_cache)}.json',export_robot(template,data['robot_bodies'],data['backend_config'],data['specimen_dynamics']['dimensions_m']))
-                robot=robot_cache[sha]
+        if robot_samples:
+            if sha not in robot_cache:robot_cache[sha]=asset(f'robot-{len(robot_cache)}.json',export_robot(template,data['robot_bodies'],data['backend_config'],data['specimen_dynamics']['dimensions_m']))
+            robot=robot_cache[sha]
         evidence=asset(f'evidence-{i}.json',dict(frames=[dict(steps=f['steps'],boundary=f.get('boundary'),world=next(w for w in f['worlds'] if w['id']==i)) for f in frames],
-            episodes=episodes,jobs=jobs,trajectory_sha256=digest(trajectory),**(dict(robot_samples=robot_samples,robot_sample_scope='Actual discrete link/root/sample states captured at range queries, mainly during navigation. Manipulation between captures is not reconstructed.') if robot_samples else {})))
+            episodes=episodes,jobs=jobs,trajectory_sha256=digest(trajectory),**(dict(robot_samples=robot_samples,robot_sample_source=sample_source,
+            robot_sample_scope=('Actual discrete root/link/sample states and commands from progress records, including manipulation and reset boundaries. Gaps are not interpolated.' if sample_source=='trajectory_progress' else 'Actual discrete link/root/sample states captured at range queries, mainly during navigation. Manipulation between captures is not reconstructed.')) if robot_samples else {})))
         worlds.append(dict(world=i,scene=scene_cache[sha],template='/'+str(template.relative_to(ROOT)),template_sha256=sha,network=networks[i],evidence=evidence,
             scientific_valid_episodes=sum(e['terminal_evaluation'].get('scientifically_valid')is True for e in episodes),**(dict(robot=robot) if robot else {})))
     sources=[Path(__file__),ROOT/'scripts/export_room_observer.py']

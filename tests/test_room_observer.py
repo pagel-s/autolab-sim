@@ -3,13 +3,38 @@ from pathlib import Path
 import tempfile
 import unittest
 from pxr import Usd,UsdGeom,Gf,UsdShade,Sdf
-from labenv.room_observer import export_scene,export_robot,export_run,owned
+from labenv.room_observer import export_scene,export_robot,export_run,owned,progress_robot_samples
 import json
+from copy import deepcopy
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 class RoomObserverTests(unittest.TestCase):
+    def progress(self):
+        p=[1.,2.,.18,0.,0.,0.,1.];sample=[1.5,2.,.85,0.,0.,0.,1.]
+        row=dict(id=0,base_m=p[:3],sample_m=sample[:3],epoch=0,command=dict(kind='tcp'),articulation=dict(root_pose_m_xyzw=p,body_poses_m_xyzw=[p,p],sample_pose_m_xyzw=sample))
+        before=dict(steps=80,boundary=dict(kind='episode_end'),worlds=[row]);after=deepcopy(before)
+        after['boundary']=dict(kind='episode_reset');after['worlds'][0]['epoch']=1;after['worlds'][0]['command']=dict(kind='wait')
+        return [before,after]
+
+    def test_progress_articulation_keeps_equal_step_reset_and_own_commands(self):
+        frames=self.progress();samples=progress_robot_samples(frames,0,2)
+        self.assertEqual([s['trajectory_index'] for s in samples],[0,1]);self.assertEqual([s['step'] for s in samples],[80,80])
+        self.assertEqual([s['epoch'] for s in samples],[0,1]);self.assertEqual([s['command']['kind'] for s in samples],['tcp','wait'])
+        self.assertEqual(samples[1]['boundary']['kind'],'episode_reset')
+
+    def test_partial_inconsistent_or_nonfinite_articulation_cannot_be_invented(self):
+        frames=self.progress();del frames[1]['worlds'][0]['articulation']
+        with self.assertRaisesRegex(ValueError,'partial channels'):progress_robot_samples(frames,0,2)
+        frames=self.progress();frames[0]['worlds'][0]['articulation']['sample_pose_m_xyzw'][0]=100.
+        with self.assertRaisesRegex(ValueError,'disagree'):progress_robot_samples(frames,0,2)
+        frames=self.progress();frames[0]['worlds'][0]['articulation']['body_poses_m_xyzw'][0][0]=float('nan')
+        with self.assertRaisesRegex(ValueError,'Finite native'):progress_robot_samples(frames,0,2)
+        frames=self.progress()
+        for f in frames:del f['worlds'][0]['articulation']
+        self.assertEqual(progress_robot_samples(frames,0,2),[])
+
     def test_unsuccessful_terminal_run_requires_explicit_negative_evidence_mode(self):
         with tempfile.TemporaryDirectory(dir=ROOT/'reports',prefix='.observer-negative-test-') as tmp:
             output=Path(tmp)/'export'

@@ -1,0 +1,2800 @@
+{
+  "status": "failed",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 2,
+  "process_provider": "spatial",
+  "requested_stage": "workflow",
+  "start_docked": true,
+  "template_sha256": "2dc028623827a1f21d9625fd95be41bdb43a4ceb993ed718271ccb93ae983efd",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "9a4f65bd029165031699aa879a2ab9fb70d59dbff218bece2cc142814c57a96e",
+    "native_lab_runner.py": "b2b62e515db3268e8a928cd45b30c2ccd0e6a89b6d843d2461417896089b673f",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "d36b00e51ef9014985b5c9b8447cbf10c26fbe65e2a28c147a134ef60d08cb52",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "ed24c61b7e3f37c3c22bf71366a908abe8a5ff13d23f870da3d7749adccf6bbc",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "68af2b1e3a85902d494b6e9f5356e62b59261f486159dfa01ed080de17fcc7df",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "90e6cfb010584ed4d6791a8a96c6ba89280657093b8ecfe811d695b63824de0d",
+    "native_session_control.py": "f72fa8116bc013aa4f4d3d45484c372c961445020e6e6999be95ba12733f7024",
+    "native_specimens.py": "72e3f333939cb4ab39e57208e30f5cba49d85f68804e266645ba5b1838ec156f",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136",
+    "native_placement.py": "3b8c25e67f332c2480bc5311fc29eacb030464aacea3ab25c9b6b8a3398f5efd",
+    "native_dynamics.py": "c0cb872c31ec11e484215fc8cccbf01e8177f3aff531728c8fe752edb6ad0195",
+    "native_support.py": "aa0c0fbc0a8499c1cbeb508c6a6a40a32022a9e9bcd330f22d1973564581c6f2",
+    "native_support_audit.py": "83ddb407fd653aa326cf75de56f6122cc31ddd4e1f8191f22d2f557179d94092",
+    "room_scientific.py": "cb0bdcbcd1006ac658397525aba29a78d6a2f5324e50a5d9224f8be7abb1e865",
+    "room_instrument_runtime.py": "959b1235c14ff5b126c284921f74d971b96388bcdf6e53b7926f80307a30ea06",
+    "spatial_process.py": "7ceba9e675b089fc8f5a4163429ea3506292d7c3c8e2d2d19d51ea8950b32109",
+    "spatial_process_kernels.py": "792aecd14412e53f666890fb3509b6af26c7798ccc8d37a29fee6ff75d2824a8",
+    "spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "architected_geometry.py": "ddd2e85c2cc75d6670b0ab7eb8a4ced85ccc01a21ccf884d6ca8e5e31396ee99",
+    "room_architectures.py": "09020b8c54b584666bf51a1455f5c1f1a1cc393720332412afb35a01f463bb92",
+    "native_instrument_detail.py": "d601e303ac2920d2d1805338e4a1b7cbfd89ab48996c9db0dc7ed6082663c507",
+    "room_worlds.py": "e475ba662defe38731b028c56f33a4d39d67d886e093554f2a32ee8a42aa0bb0",
+    "range_navigation.py": "23e0e98f627ee2d7d2b9e5677e8f3ee3cbaa5aa1c0d5ccca00076ef477751ed1",
+    "native_footprint.py": "c7e41cf5a306fadbc7c527cf5f60490ceafa889532ec38d98bc6253beb8f1286",
+    "room_layout.py": "10827e86c747bcc82f49ae16d72d27344a849075d5401da01774ed072661ee9d"
+  },
+  "execution_mode": "public_scientific_control",
+  "control_protocol_version": 2,
+  "command_budget": 12,
+  "episodes_per_world": 1,
+  "control_session_id": "99d446f201c34d3186ba1d3fe1f1b22f",
+  "requested_scientific_plans": {
+    "0": [],
+    "1": []
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 2354511,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "specimens": {
+    "schema_version": "native-specimens-1",
+    "specimens": [
+      {
+        "id": "bcc-porous-001",
+        "mass_kg": 0.008749999646097418
+      },
+      {
+        "id": "schwarz_p-porous-001",
+        "mass_kg": 0.008263888554647563
+      }
+    ]
+  },
+  "architected_specimens": [
+    {
+      "world": 0,
+      "geometry": {
+        "type": "bcc",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "relative_radius": 0.16
+      },
+      "mesh_sha256": "ff73a4485f90694f5c333db1accd3f660aff19febd389ea53c8409d376cb5c4a",
+      "volume_m3": 1.7499999292194836e-05,
+      "inertia_per_kg_m2": [
+        [
+          0.00024143710340442142,
+          -1.5232679307088765e-21,
+          -2.200799041642097e-19
+        ],
+        [
+          -1.5232679307088765e-21,
+          0.00026792485830518176,
+          -4.422970007868716e-20
+        ],
+        [
+          -2.200799041642097e-19,
+          -4.422970007868716e-20,
+          0.00017318913723156815
+        ]
+      ],
+      "artifact": "architecture-world-0.json",
+      "handling_collider": "rigid cuboid envelope",
+      "physical_material_binding_unchanged": true
+    },
+    {
+      "world": 1,
+      "geometry": {
+        "type": "schwarz_p",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "level_band": 0.65
+      },
+      "mesh_sha256": "1f410333c1d729383ae606813c0e4e9dafb38d86d343d9f4d10870a8b0eab464",
+      "volume_m3": 1.6527777109295126e-05,
+      "inertia_per_kg_m2": [
+        [
+          0.00024336259805327227,
+          1.1375634573448906e-20,
+          -4.420246575625861e-19
+        ],
+        [
+          1.1375634573448906e-20,
+          0.00027048797673716004,
+          -5.656292880598113e-21
+        ],
+        [
+          -4.420246575625861e-19,
+          -5.656292880598113e-21,
+          0.00017735821510519924
+        ]
+      ],
+      "artifact": "architecture-world-1.json",
+      "handling_collider": "rigid cuboid envelope",
+      "physical_material_binding_unchanged": true
+    }
+  ],
+  "architected_handling_scope": "Opt-in porous specimen provisioning and visual geometry for furnished rooms.\n\nThe physical handling collider remains the explicitly declared rigid envelope.\nMass and inertia follow actual tetrahedral material volume. The mesh below is\nattached to that rigid body for handling; the separate spatial process deforms it\nonly after qualified instrument loading. This is not soft-body manipulation.\n",
+  "specimen_property_provisioning": {
+    "method": "Retained device cache updates, Warp synchronization, explicit retained CPU model-property arrays, native PhysX setters; no readback substitution",
+    "sdk_sources": {
+      "rigid_object.py": {
+        "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab_physx/isaaclab_physx/assets/rigid_object/rigid_object.py",
+        "sha256": "0fd17152d133805412776d8cc90eebe85159a383a2e052dafc2eafdd14e54390"
+      },
+      "tensor_api.py": {
+        "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/isaacsim/extscache/omni.physics.tensors-110.3.2+110.3.0.lx64.r.cp312.u7f4/omni/physics/tensors/api.py",
+        "sha256": "1ba654210857a63b98236512e5f225723c3eb1dee64e867eaa4fade0578ccb7b"
+      }
+    }
+  },
+  "specimen_dynamics": {
+    "body_mass_kg": [
+      0.008750000037252903,
+      0.008263888768851757
+    ],
+    "body_inertia_kg_m2": [
+      [
+        2.112574520651833e-06,
+        0.0,
+        0.0,
+        0.0,
+        2.344342419746681e-06,
+        0.0,
+        0.0,
+        0.0,
+        1.5154048469412373e-06
+      ],
+      [
+        2.0111212961637648e-06,
+        0.0,
+        0.0,
+        0.0,
+        2.2352824089466594e-06,
+        0.0,
+        0.0,
+        0.0,
+        1.4656685607405961e-06
+      ]
+    ],
+    "dimensions_m": [
+      0.035,
+      0.03,
+      0.04
+    ],
+    "sdk_backend": "isaaclab_physx.assets.rigid_object.rigid_object",
+    "readback": "Actual PhysX root_view get_masses/get_inertias after setter calls",
+    "scope": "Rigid envelope collider with mass and inertia from explicit porous tetrahedral volume; separate deformable process."
+  },
+  "minimum_loaded_contact_N": 0.005,
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      7.0,
+      0.0,
+      0.0
+    ],
+    [
+      -7.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; live independent public scientific controllers; no learned robot policy",
+  "steps": 45696,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [
+        {
+          "step": 240,
+          "outcome": "instrument_display_phase",
+          "phase": "setup",
+          "rendered": {
+            "force": {
+              "digits": "----",
+              "decimal_after": []
+            },
+            "height": {
+              "digits": "----",
+              "decimal_after": []
+            },
+            "phase": [
+              "setup"
+            ]
+          }
+        },
+        {
+          "step": 240,
+          "outcome": "episode_started",
+          "epoch": 0,
+          "command_budget": 12
+        },
+        {
+          "step": 240,
+          "outcome": "support_actuator_calibrated",
+          "contract": "native-support-absolute-1",
+          "episode_initial_pose_m_xyzw": [
+            11.09000015258789,
+            2.9000000953674316,
+            0.9111999869346619,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "step": 240,
+          "outcome": "specimen_dynamics_observation",
+          "specimen_id": "bcc-porous-001",
+          "mass_kg": 0.008750000037252903,
+          "inertia_kg_m2": [
+            2.112574520651833e-06,
+            0.0,
+            0.0,
+            0.0,
+            2.344342419746681e-06,
+            0.0,
+            0.0,
+            0.0,
+            1.5154048469412373e-06
+          ]
+        },
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 0
+          }
+        },
+        {
+          "step": 248,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 736,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 984,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2664,
+          "outcome": "tcp_reached",
+          "error_m": 2.378135650360491e-05
+        },
+        {
+          "step": 2672,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4352,
+          "outcome": "tcp_reached",
+          "error_m": 1.3135218978277408e-05
+        },
+        {
+          "step": 4360,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4608,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4608,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.9990556240081787,
+            3.013054847717285
+          ]
+        },
+        {
+          "step": 4616,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6296,
+          "outcome": "tcp_reached",
+          "error_m": 3.985946750617586e-05
+        },
+        {
+          "step": 6304,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6304,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.10000365972518921
+        },
+        {
+          "step": 6312,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 7992,
+          "outcome": "tcp_reached",
+          "error_m": 3.9040722185745835e-05
+        },
+        {
+          "step": 8000,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8488,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              3.0,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 8488,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 2,
+          "new_cells": 17,
+          "total_cells": 17
+        },
+        {
+          "step": 8568,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 3,
+          "new_cells": 11,
+          "total_cells": 28
+        },
+        {
+          "step": 8648,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 4,
+          "new_cells": 4,
+          "total_cells": 32
+        },
+        {
+          "step": 8728,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 5,
+          "new_cells": 4,
+          "total_cells": 36
+        },
+        {
+          "step": 8808,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 6,
+          "new_cells": 3,
+          "total_cells": 39
+        },
+        {
+          "step": 8888,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 7,
+          "new_cells": 1,
+          "total_cells": 40
+        },
+        {
+          "step": 8968,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 8,
+          "new_cells": 1,
+          "total_cells": 41
+        },
+        {
+          "step": 9048,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 9,
+          "new_cells": 2,
+          "total_cells": 43
+        },
+        {
+          "step": 9128,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 10,
+          "new_cells": 1,
+          "total_cells": 44
+        },
+        {
+          "step": 9208,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 11,
+          "new_cells": 2,
+          "total_cells": 46
+        },
+        {
+          "step": 9288,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 12,
+          "new_cells": 4,
+          "total_cells": 50
+        },
+        {
+          "step": 9680,
+          "outcome": "waypoint",
+          "error_m": 0.004830250831554419,
+          "yaw_rad": 0.0004090470480164214
+        },
+        {
+          "step": 9688,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              3.2,
+              2.7
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9688,
+          "outcome": "range_replanned",
+          "scan_id": 17,
+          "start_m": [
+            3.003683090209961,
+            0.9973452687263489
+          ],
+          "goal_m": [
+            3.2,
+            2.7
+          ],
+          "waypoints_m": [
+            [
+              3.003683090209961,
+              0.9973452687263489
+            ],
+            [
+              2.0500000000000007,
+              1.0500000000000003
+            ],
+            [
+              2.1500000000000004,
+              2.75
+            ],
+            [
+              3.2,
+              2.7
+            ]
+          ],
+          "aligned_final_segment": false,
+          "rotation_radius_m": 0.6238322307708649,
+          "aligned_bounds_xy_m": [
+            -0.4739314273372805,
+            -0.42423065392308706,
+            0.4728005957745639,
+            0.4242308119948019
+          ],
+          "occupied_cells": [
+            [
+              285,
+              177
+            ],
+            [
+              286,
+              177
+            ],
+            [
+              287,
+              177
+            ],
+            [
+              288,
+              177
+            ],
+            [
+              289,
+              177
+            ],
+            [
+              290,
+              177
+            ],
+            [
+              291,
+              177
+            ],
+            [
+              292,
+              177
+            ],
+            [
+              293,
+              177
+            ],
+            [
+              294,
+              177
+            ],
+            [
+              295,
+              177
+            ],
+            [
+              296,
+              177
+            ],
+            [
+              297,
+              177
+            ],
+            [
+              298,
+              177
+            ],
+            [
+              299,
+              177
+            ],
+            [
+              300,
+              177
+            ],
+            [
+              301,
+              177
+            ],
+            [
+              302,
+              177
+            ],
+            [
+              303,
+              177
+            ],
+            [
+              304,
+              177
+            ],
+            [
+              305,
+              177
+            ],
+            [
+              306,
+              177
+            ],
+            [
+              307,
+              177
+            ],
+            [
+              308,
+              177
+            ],
+            [
+              309,
+              177
+            ],
+            [
+              310,
+              177
+            ],
+            [
+              311,
+              177
+            ],
+            [
+              312,
+              177
+            ],
+            [
+              313,
+              177
+            ],
+            [
+              314,
+              177
+            ],
+            [
+              315,
+              177
+            ],
+            [
+              316,
+              177
+            ],
+            [
+              317,
+              177
+            ],
+            [
+              318,
+              177
+            ],
+            [
+              319,
+              177
+            ],
+            [
+              320,
+              177
+            ],
+            [
+              321,
+              177
+            ],
+            [
+              322,
+              177
+            ],
+            [
+              323,
+              177
+            ],
+            [
+              324,
+              177
+            ],
+            [
+              325,
+              177
+            ],
+            [
+              326,
+              177
+            ],
+            [
+              327,
+              177
+            ],
+            [
+              328,
+              177
+            ],
+            [
+              329,
+              177
+            ],
+            [
+              330,
+              177
+            ],
+            [
+              331,
+              177
+            ],
+            [
+              332,
+              177
+            ],
+            [
+              333,
+              177
+            ],
+            [
+              334,
+              177
+            ]
+          ],
+          "planner_input": "Nominal map + measured range endpoint cells + own measured collision envelope + exact odometry; no obstacle identities/poses/sizes",
+          "replans": 1
+        },
+        {
+          "step": 12888,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 57,
+          "new_cells": 1,
+          "total_cells": 51
+        },
+        {
+          "step": 12968,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 58,
+          "new_cells": 2,
+          "total_cells": 53
+        },
+        {
+          "step": 12968,
+          "outcome": "range_replanned",
+          "scan_id": 58,
+          "start_m": [
+            2.7314453125,
+            1.0220500230789185
+          ],
+          "goal_m": [
+            3.2,
+            2.7
+          ],
+          "waypoints_m": [
+            [
+              2.7314453125,
+              1.0220500230789185
+            ],
+            [
+              2.0500000000000007,
+              1.0500000000000003
+            ],
+            [
+              2.1,
+              2.7
+            ],
+            [
+              3.2,
+              2.7
+            ]
+          ],
+          "aligned_final_segment": true,
+          "rotation_radius_m": 0.6238324449349776,
+          "aligned_bounds_xy_m": [
+            -0.47397591319436605,
+            -0.42423166556859665,
+            0.47277530057566786,
+            0.42423172636337614
+          ],
+          "occupied_cells": [
+            [
+              285,
+              177
+            ],
+            [
+              285,
+              183
+            ],
+            [
+              285,
+              186
+            ],
+            [
+              285,
+              215
+            ],
+            [
+              286,
+              177
+            ],
+            [
+              287,
+              177
+            ],
+            [
+              288,
+              177
+            ],
+            [
+              289,
+              177
+            ],
+            [
+              290,
+              177
+            ],
+            [
+              291,
+              177
+            ],
+            [
+              292,
+              177
+            ],
+            [
+              293,
+              177
+            ],
+            [
+              294,
+              177
+            ],
+            [
+              295,
+              177
+            ],
+            [
+              296,
+              177
+            ],
+            [
+              297,
+              177
+            ],
+            [
+              298,
+              177
+            ],
+            [
+              299,
+              177
+            ],
+            [
+              300,
+              177
+            ],
+            [
+              301,
+              177
+            ],
+            [
+              302,
+              177
+            ],
+            [
+              303,
+              177
+            ],
+            [
+              304,
+              177
+            ],
+            [
+              305,
+              177
+            ],
+            [
+              306,
+              177
+            ],
+            [
+              307,
+              177
+            ],
+            [
+              308,
+              177
+            ],
+            [
+              309,
+              177
+            ],
+            [
+              310,
+              177
+            ],
+            [
+              311,
+              177
+            ],
+            [
+              312,
+              177
+            ],
+            [
+              313,
+              177
+            ],
+            [
+              314,
+              177
+            ],
+            [
+              315,
+              177
+            ],
+            [
+              316,
+              177
+            ],
+            [
+              317,
+              177
+            ],
+            [
+              318,
+              177
+            ],
+            [
+              319,
+              177
+            ],
+            [
+              320,
+              177
+            ],
+            [
+              321,
+              177
+            ],
+            [
+              322,
+              177
+            ],
+            [
+              323,
+              177
+            ],
+            [
+              324,
+              177
+            ],
+            [
+              325,
+              177
+            ],
+            [
+              326,
+              177
+            ],
+            [
+              327,
+              177
+            ],
+            [
+              328,
+              177
+            ],
+            [
+              329,
+              177
+            ],
+            [
+              330,
+              177
+            ],
+            [
+              331,
+              177
+            ],
+            [
+              332,
+              177
+            ],
+            [
+              333,
+              177
+            ],
+            [
+              334,
+              177
+            ]
+          ],
+          "planner_input": "Nominal map + measured range endpoint cells + own measured collision envelope + exact odometry; no obstacle identities/poses/sizes",
+          "replans": 2
+        },
+        {
+          "step": 13048,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 59,
+          "new_cells": 2,
+          "total_cells": 55
+        },
+        {
+          "step": 13128,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 60,
+          "new_cells": 2,
+          "total_cells": 57
+        },
+        {
+          "step": 13208,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 61,
+          "new_cells": 2,
+          "total_cells": 59
+        },
+        {
+          "step": 13288,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 62,
+          "new_cells": 4,
+          "total_cells": 63
+        },
+        {
+          "step": 13368,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 63,
+          "new_cells": 2,
+          "total_cells": 65
+        },
+        {
+          "step": 13448,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 64,
+          "new_cells": 3,
+          "total_cells": 68
+        },
+        {
+          "step": 13528,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 65,
+          "new_cells": 3,
+          "total_cells": 71
+        },
+        {
+          "step": 13608,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 66,
+          "new_cells": 3,
+          "total_cells": 74
+        },
+        {
+          "step": 13688,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 67,
+          "new_cells": 3,
+          "total_cells": 77
+        },
+        {
+          "step": 13768,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 68,
+          "new_cells": 2,
+          "total_cells": 79
+        },
+        {
+          "step": 13848,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 69,
+          "new_cells": 4,
+          "total_cells": 83
+        },
+        {
+          "step": 13928,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 70,
+          "new_cells": 2,
+          "total_cells": 85
+        },
+        {
+          "step": 14008,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 71,
+          "new_cells": 2,
+          "total_cells": 87
+        },
+        {
+          "step": 14088,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 72,
+          "new_cells": 1,
+          "total_cells": 88
+        },
+        {
+          "step": 14168,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 73,
+          "new_cells": 2,
+          "total_cells": 90
+        },
+        {
+          "step": 14408,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 76,
+          "new_cells": 1,
+          "total_cells": 91
+        },
+        {
+          "step": 14568,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 78,
+          "new_cells": 1,
+          "total_cells": 92
+        },
+        {
+          "step": 14648,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 79,
+          "new_cells": 1,
+          "total_cells": 93
+        },
+        {
+          "step": 14808,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 81,
+          "new_cells": 1,
+          "total_cells": 94
+        },
+        {
+          "step": 16328,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 100,
+          "new_cells": 1,
+          "total_cells": 95
+        },
+        {
+          "step": 19208,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 136,
+          "new_cells": 1,
+          "total_cells": 96
+        },
+        {
+          "step": 19288,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 137,
+          "new_cells": 1,
+          "total_cells": 97
+        },
+        {
+          "step": 19368,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 138,
+          "new_cells": 2,
+          "total_cells": 99
+        },
+        {
+          "step": 19448,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 139,
+          "new_cells": 2,
+          "total_cells": 101
+        },
+        {
+          "step": 19528,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 140,
+          "new_cells": 2,
+          "total_cells": 103
+        },
+        {
+          "step": 19608,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 141,
+          "new_cells": 3,
+          "total_cells": 106
+        },
+        {
+          "step": 19688,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 142,
+          "new_cells": 4,
+          "total_cells": 110
+        },
+        {
+          "step": 19768,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 143,
+          "new_cells": 1,
+          "total_cells": 111
+        },
+        {
+          "step": 19848,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 144,
+          "new_cells": 2,
+          "total_cells": 113
+        },
+        {
+          "step": 19928,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 145,
+          "new_cells": 3,
+          "total_cells": 116
+        },
+        {
+          "step": 20008,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 146,
+          "new_cells": 1,
+          "total_cells": 117
+        },
+        {
+          "step": 20088,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 147,
+          "new_cells": 3,
+          "total_cells": 120
+        },
+        {
+          "step": 20168,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 148,
+          "new_cells": 2,
+          "total_cells": 122
+        },
+        {
+          "step": 20248,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 149,
+          "new_cells": 2,
+          "total_cells": 124
+        },
+        {
+          "step": 20408,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 151,
+          "new_cells": 3,
+          "total_cells": 127
+        },
+        {
+          "step": 20488,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 152,
+          "new_cells": 2,
+          "total_cells": 129
+        },
+        {
+          "step": 20512,
+          "outcome": "range_alignment_started",
+          "scan_id": 152,
+          "base_m": [
+            2.0998430252075195,
+            2.695667266845703
+          ],
+          "goal_y_m": 2.7
+        },
+        {
+          "step": 20568,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 153,
+          "new_cells": 1,
+          "total_cells": 130
+        },
+        {
+          "step": 21368,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 163,
+          "new_cells": 1,
+          "total_cells": 131
+        },
+        {
+          "step": 23016,
+          "outcome": "range_alignment_phase",
+          "phase": "small_translate",
+          "corrections": 0,
+          "base_m": [
+            2.0959558486938477,
+            2.6901609897613525
+          ],
+          "yaw_rad": 0.1755890874154269,
+          "observed_turn_drift_y_m": null,
+          "lateral_target_y_m": 2.7
+        },
+        {
+          "step": 23208,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 186,
+          "new_cells": 1,
+          "total_cells": 132
+        },
+        {
+          "step": 23288,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 187,
+          "new_cells": 3,
+          "total_cells": 135
+        },
+        {
+          "step": 23368,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 188,
+          "new_cells": 1,
+          "total_cells": 136
+        },
+        {
+          "step": 23864,
+          "outcome": "range_alignment_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_m": [
+            2.1243600845336914,
+            2.6951379776000977
+          ],
+          "yaw_rad": 0.17312624219929285,
+          "observed_turn_drift_y_m": null,
+          "lateral_target_y_m": 2.7
+        },
+        {
+          "step": 24496,
+          "outcome": "range_alignment_phase",
+          "phase": "small_return",
+          "corrections": 0,
+          "base_m": [
+            2.123660087585449,
+            2.6949844360351562
+          ],
+          "yaw_rad": 0.003959533959107353,
+          "observed_turn_drift_y_m": null,
+          "lateral_target_y_m": 2.7
+        },
+        {
+          "step": 25200,
+          "outcome": "range_alignment_phase",
+          "phase": "settle",
+          "corrections": 0,
+          "base_m": [
+            2.100338935852051,
+            2.694927215576172
+          ],
+          "yaw_rad": 0.0013380111582328327,
+          "observed_turn_drift_y_m": null,
+          "lateral_target_y_m": 2.7
+        },
+        {
+          "step": 25680,
+          "outcome": "range_alignment_phase",
+          "phase": "small_align",
+          "corrections": 1,
+          "base_m": [
+            2.1003293991088867,
+            2.6949193477630615
+          ],
+          "yaw_rad": 0.0013380111582328327,
+          "observed_turn_drift_y_m": -0.0002186298370361328,
+          "lateral_target_y_m": 2.7002186298370363
+        }
+      ],
+      "status": "running",
+      "epoch": 0
+    },
+    {
+      "id": 1,
+      "events": [
+        {
+          "step": 240,
+          "outcome": "instrument_display_phase",
+          "phase": "setup",
+          "rendered": {
+            "force": {
+              "digits": "----",
+              "decimal_after": []
+            },
+            "height": {
+              "digits": "----",
+              "decimal_after": []
+            },
+            "phase": [
+              "setup"
+            ]
+          }
+        },
+        {
+          "step": 240,
+          "outcome": "episode_started",
+          "epoch": 0,
+          "command_budget": 12
+        },
+        {
+          "step": 240,
+          "outcome": "support_actuator_calibrated",
+          "contract": "native-support-absolute-1",
+          "episode_initial_pose_m_xyzw": [
+            -2.9099998474121094,
+            2.9000000953674316,
+            0.9111999869346619,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "step": 240,
+          "outcome": "specimen_dynamics_observation",
+          "specimen_id": "schwarz_p-porous-001",
+          "mass_kg": 0.008263888768851757,
+          "inertia_kg_m2": [
+            2.0111212961637648e-06,
+            0.0,
+            0.0,
+            0.0,
+            2.2352824089466594e-06,
+            0.0,
+            0.0,
+            0.0,
+            1.4656685607405961e-06
+          ]
+        },
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 48
+          }
+        },
+        {
+          "step": 296,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 784,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 1032,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2712,
+          "outcome": "tcp_reached",
+          "error_m": 1.685789720795583e-05
+        },
+        {
+          "step": 2720,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4400,
+          "outcome": "tcp_reached",
+          "error_m": 1.3815554666507524e-05
+        },
+        {
+          "step": 4408,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4656,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4656,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            3.0173754692077637,
+            2.996594190597534
+          ]
+        },
+        {
+          "step": 4664,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6344,
+          "outcome": "tcp_reached",
+          "error_m": 4.304932735976763e-05
+        },
+        {
+          "step": 6352,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6352,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.09999728202819824
+        },
+        {
+          "step": 6360,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 8040,
+          "outcome": "tcp_reached",
+          "error_m": 3.75381059711799e-05
+        },
+        {
+          "step": 8048,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8536,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              3.0,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 8536,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 2,
+          "new_cells": 17,
+          "total_cells": 17
+        },
+        {
+          "step": 8616,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 3,
+          "new_cells": 12,
+          "total_cells": 29
+        },
+        {
+          "step": 8696,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 4,
+          "new_cells": 2,
+          "total_cells": 31
+        },
+        {
+          "step": 8776,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 5,
+          "new_cells": 7,
+          "total_cells": 38
+        },
+        {
+          "step": 8936,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 7,
+          "new_cells": 2,
+          "total_cells": 40
+        },
+        {
+          "step": 9016,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 8,
+          "new_cells": 1,
+          "total_cells": 41
+        },
+        {
+          "step": 9096,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 9,
+          "new_cells": 2,
+          "total_cells": 43
+        },
+        {
+          "step": 9256,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 11,
+          "new_cells": 2,
+          "total_cells": 45
+        },
+        {
+          "step": 9336,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 12,
+          "new_cells": 5,
+          "total_cells": 50
+        },
+        {
+          "step": 9728,
+          "outcome": "waypoint",
+          "error_m": 0.00447692323411304,
+          "yaw_rad": -0.0002148651745050991
+        },
+        {
+          "step": 9736,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              3.2,
+              2.7
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9736,
+          "outcome": "range_replanned",
+          "scan_id": 17,
+          "start_m": [
+            3.0041146278381348,
+            0.999823272228241
+          ],
+          "goal_m": [
+            3.2,
+            2.7
+          ],
+          "waypoints_m": [
+            [
+              3.0041146278381348,
+              0.999823272228241
+            ],
+            [
+              2.0500000000000007,
+              1.0500000000000003
+            ],
+            [
+              2.1500000000000004,
+              2.75
+            ],
+            [
+              3.2,
+              2.7
+            ]
+          ],
+          "aligned_final_segment": false,
+          "rotation_radius_m": 0.6238321494570699,
+          "aligned_bounds_xy_m": [
+            -0.4739320400197261,
+            -0.4242307785962071,
+            0.472800405520538,
+            0.4242308535040857
+          ],
+          "occupied_cells": [
+            [
+              285,
+              177
+            ],
+            [
+              286,
+              177
+            ],
+            [
+              287,
+              177
+            ],
+            [
+              288,
+              177
+            ],
+            [
+              289,
+              177
+            ],
+            [
+              290,
+              177
+            ],
+            [
+              291,
+              177
+            ],
+            [
+              292,
+              177
+            ],
+            [
+              293,
+              177
+            ],
+            [
+              294,
+              177
+            ],
+            [
+              295,
+              177
+            ],
+            [
+              296,
+              177
+            ],
+            [
+              297,
+              177
+            ],
+            [
+              298,
+              177
+            ],
+            [
+              299,
+              177
+            ],
+            [
+              300,
+              177
+            ],
+            [
+              301,
+              177
+            ],
+            [
+              302,
+              177
+            ],
+            [
+              303,
+              177
+            ],
+            [
+              304,
+              177
+            ],
+            [
+              305,
+              177
+            ],
+            [
+              306,
+              177
+            ],
+            [
+              307,
+              177
+            ],
+            [
+              308,
+              177
+            ],
+            [
+              309,
+              177
+            ],
+            [
+              310,
+              177
+            ],
+            [
+              311,
+              177
+            ],
+            [
+              312,
+              177
+            ],
+            [
+              313,
+              177
+            ],
+            [
+              314,
+              177
+            ],
+            [
+              315,
+              177
+            ],
+            [
+              316,
+              177
+            ],
+            [
+              317,
+              177
+            ],
+            [
+              318,
+              177
+            ],
+            [
+              319,
+              177
+            ],
+            [
+              320,
+              177
+            ],
+            [
+              321,
+              177
+            ],
+            [
+              322,
+              177
+            ],
+            [
+              323,
+              177
+            ],
+            [
+              324,
+              177
+            ],
+            [
+              325,
+              177
+            ],
+            [
+              326,
+              177
+            ],
+            [
+              327,
+              177
+            ],
+            [
+              328,
+              177
+            ],
+            [
+              329,
+              177
+            ],
+            [
+              330,
+              177
+            ],
+            [
+              331,
+              177
+            ],
+            [
+              332,
+              177
+            ],
+            [
+              333,
+              177
+            ],
+            [
+              334,
+              177
+            ]
+          ],
+          "planner_input": "Nominal map + measured range endpoint cells + own measured collision envelope + exact odometry; no obstacle identities/poses/sizes",
+          "replans": 1
+        },
+        {
+          "step": 12936,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 57,
+          "new_cells": 2,
+          "total_cells": 52
+        },
+        {
+          "step": 12936,
+          "outcome": "range_replanned",
+          "scan_id": 57,
+          "start_m": [
+            2.766813278198242,
+            1.021868348121643
+          ],
+          "goal_m": [
+            3.2,
+            2.7
+          ],
+          "waypoints_m": [
+            [
+              2.766813278198242,
+              1.021868348121643
+            ],
+            [
+              2.0500000000000007,
+              1.0500000000000003
+            ],
+            [
+              2.1,
+              2.7
+            ],
+            [
+              3.2,
+              2.7
+            ]
+          ],
+          "aligned_final_segment": true,
+          "rotation_radius_m": 0.623832199011536,
+          "aligned_bounds_xy_m": [
+            -0.47397575847924,
+            -0.42423166870532675,
+            0.47277564786976534,
+            0.424231758012652
+          ],
+          "occupied_cells": [
+            [
+              284,
+              181
+            ],
+            [
+              284,
+              221
+            ],
+            [
+              285,
+              177
+            ],
+            [
+              286,
+              177
+            ],
+            [
+              287,
+              177
+            ],
+            [
+              288,
+              177
+            ],
+            [
+              289,
+              177
+            ],
+            [
+              290,
+              177
+            ],
+            [
+              291,
+              177
+            ],
+            [
+              292,
+              177
+            ],
+            [
+              293,
+              177
+            ],
+            [
+              294,
+              177
+            ],
+            [
+              295,
+              177
+            ],
+            [
+              296,
+              177
+            ],
+            [
+              297,
+              177
+            ],
+            [
+              298,
+              177
+            ],
+            [
+              299,
+              177
+            ],
+            [
+              300,
+              177
+            ],
+            [
+              301,
+              177
+            ],
+            [
+              302,
+              177
+            ],
+            [
+              303,
+              177
+            ],
+            [
+              304,
+              177
+            ],
+            [
+              305,
+              177
+            ],
+            [
+              306,
+              177
+            ],
+            [
+              307,
+              177
+            ],
+            [
+              308,
+              177
+            ],
+            [
+              309,
+              177
+            ],
+            [
+              310,
+              177
+            ],
+            [
+              311,
+              177
+            ],
+            [
+              312,
+              177
+            ],
+            [
+              313,
+              177
+            ],
+            [
+              314,
+              177
+            ],
+            [
+              315,
+              177
+            ],
+            [
+              316,
+              177
+            ],
+            [
+              317,
+              177
+            ],
+            [
+              318,
+              177
+            ],
+            [
+              319,
+              177
+            ],
+            [
+              320,
+              177
+            ],
+            [
+              321,
+              177
+            ],
+            [
+              322,
+              177
+            ],
+            [
+              323,
+              177
+            ],
+            [
+              324,
+              177
+            ],
+            [
+              325,
+              177
+            ],
+            [
+              326,
+              177
+            ],
+            [
+              327,
+              177
+            ],
+            [
+              328,
+              177
+            ],
+            [
+              329,
+              177
+            ],
+            [
+              330,
+              177
+            ],
+            [
+              331,
+              177
+            ],
+            [
+              332,
+              177
+            ],
+            [
+              333,
+              177
+            ],
+            [
+              334,
+              177
+            ]
+          ],
+          "planner_input": "Nominal map + measured range endpoint cells + own measured collision envelope + exact odometry; no obstacle identities/poses/sizes",
+          "replans": 2
+        },
+        {
+          "step": 13016,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 58,
+          "new_cells": 2,
+          "total_cells": 54
+        },
+        {
+          "step": 13096,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 59,
+          "new_cells": 2,
+          "total_cells": 56
+        },
+        {
+          "step": 13176,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 60,
+          "new_cells": 2,
+          "total_cells": 58
+        },
+        {
+          "step": 13256,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 61,
+          "new_cells": 2,
+          "total_cells": 60
+        },
+        {
+          "step": 13336,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 62,
+          "new_cells": 4,
+          "total_cells": 64
+        },
+        {
+          "step": 13416,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 63,
+          "new_cells": 3,
+          "total_cells": 67
+        },
+        {
+          "step": 13496,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 64,
+          "new_cells": 2,
+          "total_cells": 69
+        },
+        {
+          "step": 13576,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 65,
+          "new_cells": 2,
+          "total_cells": 71
+        },
+        {
+          "step": 13656,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 66,
+          "new_cells": 2,
+          "total_cells": 73
+        },
+        {
+          "step": 13736,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 67,
+          "new_cells": 2,
+          "total_cells": 75
+        },
+        {
+          "step": 13816,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 68,
+          "new_cells": 3,
+          "total_cells": 78
+        },
+        {
+          "step": 13896,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 69,
+          "new_cells": 2,
+          "total_cells": 80
+        },
+        {
+          "step": 13976,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 70,
+          "new_cells": 4,
+          "total_cells": 84
+        },
+        {
+          "step": 14056,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 71,
+          "new_cells": 3,
+          "total_cells": 87
+        },
+        {
+          "step": 14136,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 72,
+          "new_cells": 5,
+          "total_cells": 92
+        },
+        {
+          "step": 14216,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 73,
+          "new_cells": 1,
+          "total_cells": 93
+        },
+        {
+          "step": 14696,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 79,
+          "new_cells": 1,
+          "total_cells": 94
+        },
+        {
+          "step": 14776,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 80,
+          "new_cells": 1,
+          "total_cells": 95
+        },
+        {
+          "step": 16376,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 100,
+          "new_cells": 1,
+          "total_cells": 96
+        },
+        {
+          "step": 19256,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 136,
+          "new_cells": 1,
+          "total_cells": 97
+        },
+        {
+          "step": 19336,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 137,
+          "new_cells": 2,
+          "total_cells": 99
+        },
+        {
+          "step": 19416,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 138,
+          "new_cells": 2,
+          "total_cells": 101
+        },
+        {
+          "step": 19496,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 139,
+          "new_cells": 2,
+          "total_cells": 103
+        },
+        {
+          "step": 19576,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 140,
+          "new_cells": 1,
+          "total_cells": 104
+        },
+        {
+          "step": 19656,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 141,
+          "new_cells": 4,
+          "total_cells": 108
+        },
+        {
+          "step": 19736,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 142,
+          "new_cells": 3,
+          "total_cells": 111
+        },
+        {
+          "step": 19816,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 143,
+          "new_cells": 2,
+          "total_cells": 113
+        },
+        {
+          "step": 19896,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 144,
+          "new_cells": 3,
+          "total_cells": 116
+        },
+        {
+          "step": 19976,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 145,
+          "new_cells": 3,
+          "total_cells": 119
+        },
+        {
+          "step": 20056,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 146,
+          "new_cells": 1,
+          "total_cells": 120
+        },
+        {
+          "step": 20136,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 147,
+          "new_cells": 3,
+          "total_cells": 123
+        },
+        {
+          "step": 20216,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 148,
+          "new_cells": 3,
+          "total_cells": 126
+        },
+        {
+          "step": 20296,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 149,
+          "new_cells": 4,
+          "total_cells": 130
+        },
+        {
+          "step": 20376,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 150,
+          "new_cells": 1,
+          "total_cells": 131
+        },
+        {
+          "step": 20456,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 151,
+          "new_cells": 2,
+          "total_cells": 133
+        },
+        {
+          "step": 20536,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 152,
+          "new_cells": 4,
+          "total_cells": 137
+        },
+        {
+          "step": 20560,
+          "outcome": "range_alignment_started",
+          "scan_id": 152,
+          "base_m": [
+            2.0998268127441406,
+            2.695624589920044
+          ],
+          "goal_y_m": 2.7
+        },
+        {
+          "step": 20616,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 153,
+          "new_cells": 1,
+          "total_cells": 138
+        },
+        {
+          "step": 21416,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 163,
+          "new_cells": 1,
+          "total_cells": 139
+        },
+        {
+          "step": 23152,
+          "outcome": "range_alignment_phase",
+          "phase": "small_translate",
+          "corrections": 0,
+          "base_m": [
+            2.0967183113098145,
+            2.690741777420044
+          ],
+          "yaw_rad": 0.17724331756186584,
+          "observed_turn_drift_y_m": null,
+          "lateral_target_y_m": 2.7
+        },
+        {
+          "step": 23336,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 187,
+          "new_cells": 1,
+          "total_cells": 140
+        },
+        {
+          "step": 23496,
+          "outcome": "range_occupancy_updated",
+          "scan_id": 189,
+          "new_cells": 1,
+          "total_cells": 141
+        },
+        {
+          "step": 23984,
+          "outcome": "range_alignment_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_m": [
+            2.1243391036987305,
+            2.6956348419189453
+          ],
+          "yaw_rad": 0.17482335310937122,
+          "observed_turn_drift_y_m": null,
+          "lateral_target_y_m": 2.7
+        },
+        {
+          "step": 24616,
+          "outcome": "range_alignment_phase",
+          "phase": "small_return",
+          "corrections": 0,
+          "base_m": [
+            2.1238479614257812,
+            2.6954994201660156
+          ],
+          "yaw_rad": 0.003976372478941943,
+          "observed_turn_drift_y_m": null,
+          "lateral_target_y_m": 2.7
+        },
+        {
+          "step": 25336,
+          "outcome": "range_alignment_phase",
+          "phase": "settle",
+          "corrections": 0,
+          "base_m": [
+            2.1003055572509766,
+            2.6954429149627686
+          ],
+          "yaw_rad": 0.0013055823703529844,
+          "observed_turn_drift_y_m": null,
+          "lateral_target_y_m": 2.7
+        },
+        {
+          "step": 25816,
+          "outcome": "range_alignment_phase",
+          "phase": "small_align",
+          "corrections": 1,
+          "base_m": [
+            2.100283145904541,
+            2.6954309940338135
+          ],
+          "yaw_rad": 0.0013055823703529844,
+          "observed_turn_drift_y_m": -0.00020384788513183594,
+          "lateral_target_y_m": 2.700203847885132
+        }
+      ],
+      "status": "running",
+      "epoch": 0
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2",
+      "Bench3",
+      "Bench4",
+      "Bench5",
+      "Bench6",
+      "Bench7",
+      "RoomShell",
+      "CompressionPad",
+      "CompressionCrosshead",
+      "CompressionGuard",
+      "TargetTray",
+      "DiagnosticSupport",
+      "TransferPad1",
+      "RoomShell/UnmappedServiceCart"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  },
+  "room": {
+    "size_m": [
+      12.0,
+      10.0
+    ],
+    "physical_route": [
+      "preparation",
+      "measurement",
+      "compression",
+      "archive"
+    ],
+    "workstations": [
+      {
+        "id": "preparation",
+        "process_connected": true
+      },
+      {
+        "id": "measurement",
+        "process_connected": true
+      },
+      {
+        "id": "compression",
+        "process_connected": true
+      },
+      {
+        "id": "archive",
+        "process_connected": true
+      },
+      {
+        "id": "printer_a",
+        "process_connected": false
+      },
+      {
+        "id": "printer_b",
+        "process_connected": false
+      },
+      {
+        "id": "supplies",
+        "process_connected": false
+      },
+      {
+        "id": "quarantine",
+        "process_connected": false
+      }
+    ],
+    "geometry_status": "Original unbranded detailed compression frame, two added monitored housing colliders; dynamic qualification required",
+    "process_limits": "Capped voxel-resolved synthetic elastic architectures, <=10% strain; rigid envelope handling collider, separate spatial process; no self-contact/fracture/plasticity calibration",
+    "render_adaptation": "Lower-opacity, smoother preview-surface guard for mechanism visibility; physical collision/material bindings unchanged; native camera review required",
+    "layout_configuration": {
+      "schema_version": "native-room-layout-1",
+      "id": "materials-compact-room-v1",
+      "offsets_xy_m": {
+        "preparation": [
+          0.0,
+          0.0
+        ],
+        "measurement": [
+          0.2,
+          -0.3
+        ],
+        "compression": [
+          0.4,
+          -0.6
+        ],
+        "archive": [
+          -0.1,
+          -0.9
+        ]
+      },
+      "obstacles": []
+    },
+    "layout_qualification": "Built configuration; native physics qualification required",
+    "route_compilation": {
+      "provider": "declared_geometry_visibility_graph_v1",
+      "transit_radius_m": 0.55,
+      "corner_buffer_m": 0.02,
+      "straight_docking_half_extent_m": [
+        0.4,
+        0.36
+      ],
+      "scope": "Configuration geometry only; no online sensing, learned control or manipulation qualification",
+      "routes": [
+        {
+          "source": "preparation",
+          "destination": "measurement",
+          "path_length_m": 2.311724276862369,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "measurement",
+          "destination": "compression",
+          "path_length_m": 2.3095028517086478,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "compression",
+          "destination": "archive",
+          "path_length_m": 2.3717699916729313,
+          "transit_waypoints": 3,
+          "straight_transit_blocked": true
+        },
+        {
+          "source": "compression",
+          "destination": "measurement",
+          "path_length_m": 2.3095028517086478,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "measurement",
+          "destination": "archive",
+          "path_length_m": 4.013209633175201,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        }
+      ]
+    }
+  },
+  "peak_workstation_contact_N": [
+    0.0,
+    0.0
+  ],
+  "initial_sample_positions_m": [
+    [
+      3.8500003814697266,
+      0.8999999761581421,
+      0.8560000061988831
+    ],
+    [
+      3.8499999046325684,
+      0.8999999761581421,
+      0.8560000061988831
+    ]
+  ],
+  "contact_matrix_shape": [
+    2,
+    1,
+    6,
+    3
+  ],
+  "range_sensor_sdk": {
+    "interface": "omni.physx.PhysXSceneQuery.raycast_all",
+    "source_path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/isaacsim/extscache/omni.physx-110.3.2+110.3.0.lx64.r.cp312.u7f4/omni/physx/bindings/_physx.pyi",
+    "source_sha256": "23ea6ea0070a56fccee5d90843186e2b1a430f5112800a9549b8becdb88480b4",
+    "scene_query_support": true
+  },
+  "initial_range_scans": [
+    {
+      "world": 0,
+      "scan_id": 1,
+      "hit_count": 54
+    },
+    {
+      "world": 1,
+      "scan_id": 1,
+      "hit_count": 54
+    }
+  ],
+  "range_robot_collision_models": [
+    {
+      "world": 0,
+      "path": "range-robot-collision-model-world-0.json",
+      "sha256": "16117b526e444441a98a780524d2a12f6368836fd7d558acbfd22802c1552e97",
+      "collider_count": 22
+    },
+    {
+      "world": 1,
+      "path": "range-robot-collision-model-world-1.json",
+      "sha256": "7a164873f7fb90be27b628ff7fb5ff7dfcf71bc2ddd9d89a8880b496eda4e6c7",
+      "collider_count": 22
+    }
+  ],
+  "completed_episodes": [],
+  "episode_resets": [],
+  "session_evidence_version": 4,
+  "public_control": {
+    "endpoint": "http://127.0.0.1:38221",
+    "worlds": 2,
+    "scope": "Released per-world instrument events only. Independent asynchronous scientific commands; privileged odometry/IK transport skills."
+  },
+  "spatial_process_batch_delay_steps": 960,
+  "instrument_batches": [],
+  "spatial_process_scope": "Native room actuator/render bridge for online spatial compression jobs.\n\nRobot custody/loading is physical in PhysX. Newton owns the separate deformable\nprocess and platen contacts. A filtered rigid proxy retains custody while exact\nonline-computed mesh snapshots and actuator positions are applied in the room.\nThis is an instrument model bridge, not fully coupled soft-body manipulation.\n",
+  "error": "RuntimeError('World 0 navigation timeout: 1.0990703034696203, yaw 0.2042057319721103')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py\", line 165, in <module>\n    run(args, report)\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/native_lab_runner.py\", line 809, in run\n    raise RuntimeError(f'World {i} navigation timeout: {dist}, yaw {yaw}')\nRuntimeError: World 0 navigation timeout: 1.0990703034696203, yaw 0.2042057319721103\n"
+}

@@ -1,5 +1,11 @@
 # Experiment runbook
 
+For actual ongoing furnished-room execution, open the [live native inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-004).
+Its [guide](live-native-room.md) covers world selection, orbit/focus, pause/resume,
+pose age, observed commands/mass lineage and independently timestamped native
+camera images. It inspects reference-controlled attempt 008; a live pose is not
+a qualified complete experiment. Camera inspection does not control the robot.
+
 For the new unmapped-obstacle profile, follow the [native range-navigation guide](native-range-navigation.md). Sensor qualification and actual complete recovery are separate gates. Attempt `native-room-spatial-range-002` ended with two unscored navigation stops; its coordinator interruption and attempt 001's initialization failure are preserved. Complete recovery remains open.
 
 For an orbitable native environment, open the [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003). Its [guide](native-room-observer.md) covers geometry export, recorded positions and instrument-state verification. It observes completed evidence; it does not launch live physics.
@@ -17,9 +23,9 @@ the same GPU lease and can be queued while the observer stays open.
 
 To see the large environment work rather than the earlier small cells:
 
-1. Open [the latest completed furnished laboratories](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-variant-distributed-001%2Fsession%2Fphysical).
-   Two 12 × 10 m rooms completed preparation → balance → guarded compression → archive,
-   with two valid conclusions, 51 integration checks and 23 additional layout/detour checks.
+1. Open [the latest completed furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003).
+   Four 12 × 10 m rooms completed preparation → balance → guarded compression → archive,
+   with four valid conclusions and 269 workflow checks across two layouts and two architectures.
    Four of eight present workstations are connected; public reference skills execute the route.
 2. Open [that room's actual BCC instrument-job replay](http://127.0.0.1:8788/spatial.html?run=native-room-spatial-variant-distributed-001%2Fsession%2Fphysical%2Fspatial-batches%2Fbatch-000%2Fjob-1).
    Drag to orbit, scrub snapshots or play the recorded GPU deformation, force and energy.

@@ -249,6 +249,16 @@ class SmallAngleStationAlignment(StationAlignment):
     def __init__(self,base,goal_y):
         super().__init__(base,goal_y);self.phase='small_align';self.cycle_x=None;self.angle=None
 
+    @staticmethod
+    def turn(error):
+        angular,error=StationAlignment.turn(error)
+        # Native attempt 007 stalled at ~4.6 mrad of residual yaw: wheel
+        # targets below the platform's friction dead zone made negligible
+        # progress. A bounded minimum effort crosses the unchanged 4 mrad
+        # phase threshold; at the control period it commands at most 2 mrad.
+        if abs(error)>=.004 and abs(angular)<.06:angular=math.copysign(.06,error)
+        return angular,error
+
     def step(self,x,y,yaw):
         if math.dist([x,y],self.start)>.05:raise ValueError('Station alignment left its bounded anchor region')
         if self.phase=='small_align':

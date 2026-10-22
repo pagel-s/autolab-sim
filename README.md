@@ -1,8 +1,16 @@
 # Autonomous lab benchmark — materials and biology
 
-Current physical development: [native range-based online recovery](docs/native-range-navigation.md). Attempt 006 passed the earlier reverse-departure failure, then stopped after 94,032 steps on docking-alignment and arm-retraction failures. It did not complete an experiment. Version 4 adds bounded small-angle alignment and a configured 140 mm retraction; the cart and 40 mm guard remain unchanged. Fresh native scene qualification is queued. Previous four-room execution retains its recorded source version.
+**New live full-room inspector:** [inspect the actual running laboratory](http://127.0.0.1:8788/room.html?bundle=native-room-live-004).
+Select a world, orbit the furnished room, focus its actual articulated robot, or
+pause/resume inspection. Native command/mass events, pose age, OS-verified ownership
+and a separately timestamped actual camera are exposed. Its point-in-time
+correspondence assessment passed 55 checks. This is reference-controlled execution;
+the current complete workflow remains unqualified. See the
+[live inspection guide](docs/live-native-room.md).
 
-New [cyclic plasticity development](docs/cyclic-plasticity-development.md) is a separate experimental MPM contact process. A regularized probe recovered its elastic control and retained plastic deformation, but the subsequent matrix failed numerical sensitivity checks. Tighter convergence is being tested. Numerical qualification and native-device integration remain open.
+Current physical development: [native range-based online recovery](docs/native-range-navigation.md). Attempts 006/007 remain retained failures. Scene 012 passed 23 native initialization checks, and complete attempt 008 is executing on frozen sources with bounded small-angle alignment and configured 140 mm pickup/retraction clearances. Both robots have completed measurement-station alignment below 0.13 mm lateral error; the complete workflow remains unqualified. The cart and 40 mm guard remain unchanged. Previous four-room execution retains its recorded source version.
+
+New [cyclic plasticity development](docs/cyclic-plasticity-development.md) is a separate experimental MPM contact process. A regularized probe recovered its elastic control and retained plastic deformation, but both subsequent numerical matrices failed sensitivity checks. The tighter supported-contact matrix's independent assessment passed 191/196 checks and rejected qualification. Numerical qualification and native-device integration remain open.
 
 **Actual articulated replay:** [inspect the robot in the furnished laboratory](http://127.0.0.1:8788/room.html?bundle=native-room-observer-004), select **Robot & recovery**, scrub native states and switch worlds. Original visual meshes follow actual recorded link poses, without interpolation. This retained attempt is explicitly labelled unsuccessful; its 44-check correspondence qualification does not qualify recovery. The separate four-room observer below was rechecked with 132 correspondence checks under the updated viewer.
 

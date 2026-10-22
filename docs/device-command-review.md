@@ -1,10 +1,13 @@
-# Absolute support endpoint — implemented, physical qualification pending
+# Absolute support endpoint — bounded physical qualification passed
 
 The new `native-support-absolute-1` contract is implemented in the native runner,
-public observations, Gym encoding and independent episode/room audits. It has
-**not yet been physically qualified**. The two-world/two-epoch Gym profile at
-`reports/native-support-endpoint-001` is queued behind the material matrix.
-Keep all active and queued sources frozen until their owners exit.
+public observations, Gym encoding and independent episode/room audits. The
+two-world/two-epoch Gym profiles at `reports/native-support-endpoint-002` and
+`-003` each passed **83 checks and four scientifically valid episodes** under
+their captured sources. This does not establish model improvement or a full-room
+scientific pass. Attempt 001 was interrupted while queued, before physical work;
+its stale original status and verified exit are retained in `interruption.json`.
+Keep all active sources frozen until their owners exit.
 
 The previous `native_lab_runner.py` implemented `withdraw_support` by subtracting
 30 mm from the support's position at the start of **each command**. Repetition
@@ -21,7 +24,7 @@ revision. Public state and evaluators use versioned physical-effect events;
 legacy journals keep their original action-count semantics. Gym result code 4
 exposes no-effect separately while retaining earlier result/action codes.
 
-The physical qualification must establish:
+The passed bounded physical checks establish:
 
 1. First withdrawal physically moves the support, changes the relevant dependency
    revision and requires a fresh measurement. Actual actuator pose/contact
@@ -37,7 +40,7 @@ The physical qualification must establish:
 5. Per-world reset restores the endpoint, fixture and dependency history without
    affecting sibling laboratories.
 
-After reference-policy physical qualification, execute the model's actual retained
+Next, execute the model's actual retained
 procedure under the new interface in fresh cases. Do not substitute commands or
 promise improved model performance before observing it. This is a device-semantics
 change, so comparisons must use consistent interfaces and source versions.

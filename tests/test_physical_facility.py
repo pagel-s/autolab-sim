@@ -11,6 +11,12 @@ class StationNetworkTests(unittest.TestCase):
         for value in (float('nan'),True,.09,.3):
             config['stations'][0]['placement_retract_offset_m']=value
             with self.assertRaisesRegex(ValueError,'retraction'):validate_station_network(config)
+        config['stations'][0]['placement_retract_offset_m']=.14
+        for value in (float('nan'),True,.09,.3):
+            config['stations'][0]['pickup_approach_offset_m']=value
+            with self.assertRaisesRegex(ValueError,'approach'):validate_station_network(config)
+        config['stations'][0]['pickup_approach_offset_m']=.14
+        validate_station_network(config)
 
     def setUp(self):
         self.c=json.loads((Path(__file__).resolve().parents[1]/'configs/facilities/materials.physical-network.json').read_text())
