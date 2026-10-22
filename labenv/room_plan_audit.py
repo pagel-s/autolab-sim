@@ -69,6 +69,13 @@ def audit_job(physical,episode,job,assay,network,base,read,bind,check,*,cameras_
         and .8<r['external_platen_work_J']/energy<1.2 and equilibrium)
     check('independent_3d_energy_and_accepted_numerical_domain',domain and r['within_declared_domain']is True and math.isclose(r['elastic_strain_energy_J'],energy,rel_tol=1e-6))
     port=next(s for s in network['stations'] if s['id']==cfg['station'])['sample_position_m']
+    from pxr import Usd,UsdGeom
+    template=base.parent/'frozen-worlds'/physical['world_bundle']['manifest']['worlds'][i]['template'] if physical.get('world_bundle') else base.parent/'frozen-template.usdc'
+    stage=Usd.Stage.Open(str(template));cache=UsdGeom.XformCache()
+    crosshead_xy=list(cache.GetLocalToWorldTransform(stage.GetPrimAtPath('/World/'+cfg['crosshead_prim'])).ExtractTranslation())[:2]
+    if physical.get('world_bundle'):
+        guard_xy=list(cache.GetLocalToWorldTransform(stage.GetPrimAtPath('/World/'+network['compression_guard']['prim'])).ExtractTranslation())[:2]
+        check('own_world_guard_xy_during_interlock',all(len(event.get('guard_position_m',[]))==3 and np.allclose(event['guard_position_m'][:2],guard_xy,rtol=0,atol=1e-6) for event in (closed,opened)))
     captures=[c for c in episode.get('spatial_camera_records',[]) if c['job_id']==job['job_id']]
     detail_captures=[c for c in episode.get('instrument_camera_records',[]) if c['job_id']==job['job_id']]
     check('actual_native_solver_cameras',not cameras_required or {c['frame'] for c in captures}=={0,21,27,32,48,60})
@@ -79,6 +86,7 @@ def audit_job(physical,episode,job,assay,network,base,read,bind,check,*,cameras_
         if not capture.get('view'):
             check('native_applied_mesh_and_platen_'+str(capture['frame']),state.get('mesh_visibility')=='inherited' and state.get('proxy_visibility')=='invisible'
                 and np.allclose(state['mesh_points_m'],np.asarray(f['positions_m'])+[port[0],port[1],cfg['lower_surface_z_m']],atol=1e-6)
+                and np.allclose(state['crosshead_pose_m'][:2],crosshead_xy,rtol=0,atol=1e-6)
                 and abs(state['crosshead_pose_m'][2]-(cfg['lower_surface_z_m']+f['upper_platen_center_m'][2]-cfg['upper_offset_z_m']))<.001)
         if capture.get('view')in('instrument_context','instrument_panel'):
             expected=dict(force=dict(digits=f'{abs(f["upper_reaction_N"][2]):05.2f}'.replace('.',''),decimal_after=[1]),
@@ -93,7 +101,11 @@ def audit_episode(physical,episode,trace,network,base,read,bind,*,cameras_requir
     checks=[]
     def check(name,value):checks.append(dict(name=f'world-{episode["id"]}-{name}',passed=bool(value)))
     i=episode['id'];epoch=episode['epoch'];events=episode['events'];commands=episode['requested_commands']
-    compile_room_plan(dict(schema_version='native-scientific-plan-1',commands=commands))
+    syntax=True
+    for command in commands:
+        try:compile_room_plan(dict(schema_version='native-scientific-plan-1',commands=[command] if command.get('action')=='accept_result' else [command,dict(action='accept_result')]))
+        except (ValueError,TypeError,AttributeError):syntax=False
+    check('attempt_syntax_without_prescribed_terminal_action',syntax)
     actions=[r for r in trace['events'] if r.get('kind')=='action' and r.get('epoch')==epoch]
     operations=[e for e in events if e.get('command',{}).get('requested_action')]
     finished=[e for e in events if e.get('outcome')=='operation_finished'];gates=[k for k,e in enumerate(events) if e.get('action')=='await_scientific_action']
@@ -174,6 +186,16 @@ def audit_run(folder):
         for name,digest in owner['scene_input_sha256'].items():check('frozen_scene_'+name,bind(folder/'session'/name)==digest)
         check('actual_network_matches_frozen_input',bind(base/'station-network.json')==owner['scene_input_sha256']['frozen-station-network.json'])
         n=physical['num_envs'];episodes=physical['completed_episodes']
+        networks=[network]*n
+        if physical.get('world_bundle'):
+            from .room_worlds import load_bundle
+            from scripts.audit_room_world_scene import assess
+            world_file=folder/'session/frozen-worlds/worlds.json';bundle=load_bundle(world_file,n);networks=bundle['networks']
+            assignment=assess(base,world_file,scene_only=False)
+            checks.extend(dict(name='heterogeneous-'+c['name'],passed=c['passed']) for c in assignment['checks'])
+            for name,digest in assignment['input_sha256'].items():
+                path=Path(__file__).resolve().parents[1]/name
+                check('world_assignment_evidence_bound_'+str(path.relative_to(folder)),bind(path)==digest)
         check('exact_independent_world_set',n>0 and len(episodes)==n and physical['episodes_per_world']==1 and Counter((e['id'],e['epoch']) for e in episodes)==Counter((i,0) for i in range(n)))
         check('complete_contact_monitor_coverage',physical['contact_monitoring']['partners']==network['contact_partners'] and len(physical['contact_monitoring']['bodies'])==19)
         check('monitored_contact_bounds',len(physical['peak_workstation_contact_N'])==n and all(finite(v) and 0<=v<=1 for v in physical['peak_workstation_contact_N']))
@@ -190,7 +212,7 @@ def audit_run(folder):
                 and handling['mesh_sha256']==mesh['mesh_sha256'])
         for episode in episodes:
             i=episode['id'];check(f'world-{i}-unchanged_closed_journal',read(base/f'episodes/world-{i}-epoch-0.json')==episode)
-            result=audit_episode(physical,episode,read(folder/f'session/client-world-{i}.json'),network,base,read,bind,cameras_required='--cameras'in owner['command'])
+            result=audit_episode(physical,episode,read(folder/f'session/client-world-{i}.json'),networks[i],base,read,bind,cameras_required='--cameras'in owner['command'])
             checks.extend(result.pop('checks'));results.append(result)
         check('separate_terminal_evaluations',sorted(read(base/'terminal-evaluations.json'),key=lambda e:e['world'])==sorted([e['terminal_evaluation'] for e in episodes],key=lambda e:e['world']))
         if (folder/'plan.json').exists():
@@ -207,6 +229,8 @@ def audit_run(folder):
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_run(folder);destination=folder/'room-plan-auditor';destination.mkdir(exist_ok=True)
     sources=[Path(__file__),*(Path(__file__).with_name(name) for name in ('room_scientific.py','native_scientific_plan.py','native_control_audit.py','spatial_fem.py','architected_geometry.py'))]
+    if json.loads((folder/'session/physical/qualification.json').read_text()).get('world_bundle'):
+        sources.extend([Path(__file__).with_name('room_worlds.py'),Path(__file__).resolve().parents[1]/'scripts/audit_room_world_scene.py'])
     for path in sources:(destination/path.name).write_bytes(path.read_bytes())
     result['audit_sources_sha256']={path.name:hashlib.sha256(path.read_bytes()).hexdigest() for path in sources}
     (folder/'room-plan-audit.json').write_text(json.dumps(result,indent=2)+'\n');return result

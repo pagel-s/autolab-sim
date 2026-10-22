@@ -44,7 +44,8 @@ class RoomArchitecturesTests(unittest.TestCase):
     def test_outside_architecture_strain_domain_refuses_without_touching_physics(self):
         from labenv.room_instrument_runtime import RoomSpatialInstrument
         runtime=object.__new__(RoomSpatialInstrument);runtime.config=dict(station='compression')
-        runtime.network=dict(stations=[dict(id='compression')],spatial_architectures=self.rows())
+        runtime.network=dict(stations=[dict(id='compression')],spatial_architectures=self.rows(),spatial_instrument=runtime.config)
+        runtime.networks=[runtime.network]*2
         events=[];runtime.event=lambda i,**data:events.append((i,data));state={}
         result=runtime.handle(1,state,dict(spatial_compression=True,strain=.3,attempt_id='test'),sample_position=None,hand_position=None,contacts=None,jobs=None,epoch=0)
         self.assertEqual(result,('refused','architected_strain_limit_0_10'));self.assertEqual(state,{})

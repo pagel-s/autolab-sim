@@ -1,0 +1,90 @@
+{
+  "status": "waiting_for_gpu_lease",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 4,
+  "process_provider": "spatial",
+  "requested_stage": "scene",
+  "start_docked": true,
+  "template_sha256": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "516bde3e0b3f4379cf5eed3f788c2f94e5b3a8e18a941367a27a1ed094f5900b",
+    "native_lab_runner.py": "4403d5a76458bcf8f3874f5b1d49841d78fd6342ddcd0e9f8748c42d631ffef0",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "3b6c542947e3fa3e15d98d9d59251644fb70cedc789569f5fd945654764e6fee",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "ed24c61b7e3f37c3c22bf71366a908abe8a5ff13d23f870da3d7749adccf6bbc",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "68af2b1e3a85902d494b6e9f5356e62b59261f486159dfa01ed080de17fcc7df",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "90e6cfb010584ed4d6791a8a96c6ba89280657093b8ecfe811d695b63824de0d",
+    "native_session_control.py": "f72fa8116bc013aa4f4d3d45484c372c961445020e6e6999be95ba12733f7024",
+    "native_specimens.py": "72e3f333939cb4ab39e57208e30f5cba49d85f68804e266645ba5b1838ec156f",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136",
+    "native_placement.py": "3b8c25e67f332c2480bc5311fc29eacb030464aacea3ab25c9b6b8a3398f5efd",
+    "room_scientific.py": "236f857a85a682c774382be78166b8ab287a468c04396ed15fe3ad09c58c6754",
+    "room_instrument_runtime.py": "021139de8abbb9439c37cf03f3cbe847ffcf61f2b01f44f3ce6200613bee6d6d",
+    "spatial_process.py": "7ceba9e675b089fc8f5a4163429ea3506292d7c3c8e2d2d19d51ea8950b32109",
+    "spatial_process_kernels.py": "792aecd14412e53f666890fb3509b6af26c7798ccc8d37a29fee6ff75d2824a8",
+    "spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "architected_geometry.py": "ddd2e85c2cc75d6670b0ab7eb8a4ced85ccc01a21ccf884d6ca8e5e31396ee99",
+    "room_architectures.py": "09020b8c54b584666bf51a1455f5c1f1a1cc393720332412afb35a01f463bb92",
+    "native_instrument_detail.py": "d601e303ac2920d2d1805338e4a1b7cbfd89ab48996c9db0dc7ed6082663c507",
+    "room_worlds.py": "8c14f9b864177cb97e17f5033cfdd2d18561a57f696340cfd9b15561de5c5d99",
+    "room_world_scene.py": "7ac5882605c9387f4ea37d6e39dac8e36caef2b11016fbc6ada169c1878682e1"
+  },
+  "world_bundle": {
+    "sha256": "44051075864ad60e06df9232bbfc50f8dcdfa0810ce40a196ee9ccaf0f843af2",
+    "manifest": {
+      "schema_version": "native-room-worlds-1",
+      "worlds": [
+        {
+          "world": 0,
+          "template": "world-0/native-room.usdc",
+          "network": "world-0/station-network.json"
+        },
+        {
+          "world": 1,
+          "template": "world-1/native-room.usdc",
+          "network": "world-1/station-network.json"
+        },
+        {
+          "world": 2,
+          "template": "world-2/native-room.usdc",
+          "network": "world-2/station-network.json"
+        },
+        {
+          "world": 3,
+          "template": "world-3/native-room.usdc",
+          "network": "world-3/station-network.json"
+        }
+      ],
+      "files_sha256": {
+        "world-0/native-room.usdc": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+        "world-0/station-network.json": "9fdc412a417af29c9dca7931e1fd5ca45750855c0dd0fdea46cd2fb30e874fc6",
+        "world-1/native-room.usdc": "ce203eefaf453a294ae1645ad5235f42a95e2a3e5fc38cc2cf654bf5d2f2a27c",
+        "world-1/station-network.json": "f0bcdfad59a2c8da2ddc7f4e46f1905765cd7bc732fca99621e918104d3b88ad",
+        "world-2/native-room.usdc": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+        "world-2/station-network.json": "9fdc412a417af29c9dca7931e1fd5ca45750855c0dd0fdea46cd2fb30e874fc6",
+        "world-3/native-room.usdc": "ce203eefaf453a294ae1645ad5235f42a95e2a3e5fc38cc2cf654bf5d2f2a27c",
+        "world-3/station-network.json": "f0bcdfad59a2c8da2ddc7f4e46f1905765cd7bc732fca99621e918104d3b88ad"
+      }
+    },
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-worlds-template-001/worlds.json"
+  }
+}

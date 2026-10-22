@@ -20,6 +20,7 @@ from labenv.gpu_lease import GpuLease,watch_owning_parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--template', type=Path, default=ROOT/'reports/native-lab-template-001/native-lab.usdc')
 parser.add_argument('--network', type=Path, default=ROOT/'configs/facilities/materials.physical-network-archive.json')
+parser.add_argument('--world-bundle',type=Path,help='Frozen explicit per-world spatial room scenes/networks; sequential native cloning')
 parser.add_argument('--backend-config', type=Path, default=ROOT/'configs/facilities/native-mobile-backend.json')
 parser.add_argument('--num-envs', type=int, default=2)
 parser.add_argument('--stage', choices=('scene', 'drive', 'balance', 'pickup', 'archive', 'workflow'), default='workflow')
@@ -52,6 +53,13 @@ if args.control_protocol==2:
     if not args.control_session_id.isalnum() or len(args.control_session_id)>64:parser.error('Alphanumeric session id required')
 if not 1 <= args.num_envs <= 64:
     parser.error('num-envs must be 1..64')
+args.world_bundle_data=None
+if args.world_bundle:
+    from labenv.room_worlds import load_bundle
+    if args.process_provider!='spatial' or args.stage not in ('scene','workflow'):parser.error('Room-world bundles require spatial scene/workflow execution')
+    args.world_bundle_data=load_bundle(args.world_bundle,args.num_envs)
+    args.template=args.world_bundle_data['templates'][0]
+    args.network=args.world_bundle.parent/args.world_bundle_data['manifest']['worlds'][0]['network']
 if args.science_plan:
     from labenv.native_scientific_plan import compile_plan
     args.science_plan_data = json.loads(args.science_plan.read_text())
@@ -85,7 +93,7 @@ args.output.mkdir(parents=True, exist_ok=False)
 if args.process_provider=='spatial':
     from labenv.room_scientific import validate_room_network
     validate_room_network(json.loads(args.network.read_text()))
-    if args.control_protocol!=2:parser.error('Spatial room profile requires independently controlled protocol 2')
+    if args.control_protocol!=2 and args.stage!='scene':parser.error('Spatial room profile requires independently controlled protocol 2')
 sources = {p.name: p.read_bytes() for p in
            (Path(__file__), ROOT/'labenv/native_lab_runner.py', ROOT/'labenv/native_jobs.py',
             ROOT/'labenv/elastic_process.py', ROOT/'labenv/mobile_science.py',
@@ -97,14 +105,18 @@ sources['native_session_control.py']=(ROOT/'labenv/native_session_control.py').r
 for name,path in [('native_specimens.py',ROOT/'labenv/native_specimens.py'),('native_recorded_process.py',ROOT/'labenv/native_recorded_process.py'),('recorded_materials.py',ROOT/'scripts/recorded_materials.py')]:sources[name]=path.read_bytes()
 sources['native_placement.py']=(ROOT/'labenv/native_placement.py').read_bytes()
 if args.process_provider=='spatial':
-    for name in ('room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py','architected_geometry.py','room_architectures.py','native_instrument_detail.py'):
+    for name in ('room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py','architected_geometry.py','room_architectures.py','native_instrument_detail.py','room_worlds.py'):
         sources[name]=(ROOT/'labenv'/name).read_bytes()
+if args.world_bundle:
+    sources['room_world_scene.py']=(ROOT/'labenv/room_world_scene.py').read_bytes()
 report = dict(status='starting', scope=__doc__, num_envs=args.num_envs,
               process_provider=args.process_provider,
               requested_stage=args.stage, start_docked=args.start_docked,
               template_sha256=hashlib.sha256(args.template.read_bytes()).hexdigest(),
               backend_config=json.loads(args.backend_config.read_text()),
               source_sha256={name: hashlib.sha256(data).hexdigest() for name,data in sources.items()})
+if args.world_bundle:
+    report['world_bundle']=dict(sha256=args.world_bundle_data['sha256'],manifest=args.world_bundle_data['manifest'],path=str(args.world_bundle.resolve()))
 if args.science_plan_data is not None:
     plan_bytes=json.dumps(args.science_plan_data,sort_keys=True).encode()
     report.update(scientific_plan=args.science_plan_data,scientific_plan_sha256=hashlib.sha256(plan_bytes).hexdigest(),

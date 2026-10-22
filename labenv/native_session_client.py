@@ -176,7 +176,7 @@ class NativeSessionClient:
 class NativeLabSession:
     def __init__(self,output,*,num_worlds=2,episodes_per_world=1,command_budget=20,
                  stage='workflow',port=8794,cameras=False,physical_cases=None,process_provider='linear',specimens=None,
-                 placement_cases=None,diagnostic_views=False,template=None,network=None,root=ROOT):
+                 placement_cases=None,diagnostic_views=False,template=None,network=None,world_bundle=None,root=ROOT):
         if type(num_worlds) is not int or not 1<=num_worlds<=16:raise ValueError('World count must be 1..16')
         if type(episodes_per_world) is not int or not 1<=episodes_per_world<=64:raise ValueError('Episode cap must be 1..64')
         if type(command_budget) is not int or not 1<=command_budget<=20:raise ValueError('Command budget must be 1..20')
@@ -192,6 +192,12 @@ class NativeLabSession:
         self.diagnostic_views=diagnostic_views
         self.template=Path(template).resolve() if template else None
         self.network=Path(network).resolve() if network else None
+        self.world_bundle=Path(world_bundle).resolve() if world_bundle else None
+        if self.world_bundle:
+            from .room_worlds import load_bundle
+            if process_provider!='spatial' or stage!='workflow' or template is not None or network is not None:raise ValueError('World bundle owns its spatial workflow scene/network inputs')
+            bundle=load_bundle(self.world_bundle,num_worlds)
+            self.template=bundle['templates'][0];self.network=self.world_bundle.parent/bundle['manifest']['worlds'][0]['network']
         if diagnostic_views and not cameras:raise ValueError('Diagnostic views require actual cameras')
         if type(port) is not int or not 0<=port<=65535:raise ValueError('Valid local port required')
         self.process=None;self.log=None;self.clients={};self.lease=GpuLease.from_environment(self.root/'reports/.lab-gpu-owner.lock',legacy_flock=True)
@@ -226,6 +232,15 @@ class NativeLabSession:
                     raw=path.read_bytes();(self.output/name).write_bytes(raw)
                     self.report.setdefault('scene_input_sha256',{})[name]=hashlib.sha256(raw).hexdigest()
                     command+=[flag,str(self.output/name)]
+            if self.world_bundle:
+                from .room_worlds import load_bundle
+                bundle=load_bundle(self.world_bundle,self.count);dest=self.output/'frozen-worlds';dest.mkdir()
+                for name in bundle['manifest']['files_sha256']:
+                    target=dest/name;target.parent.mkdir(parents=True,exist_ok=True);raw=(self.world_bundle.parent/name).read_bytes();target.write_bytes(raw)
+                    self.report['scene_input_sha256'][str(target.relative_to(self.output))]=hashlib.sha256(raw).hexdigest()
+                raw=self.world_bundle.read_bytes();(dest/'worlds.json').write_bytes(raw)
+                self.report['scene_input_sha256']['frozen-worlds/worlds.json']=hashlib.sha256(raw).hexdigest()
+                load_bundle(dest/'worlds.json',self.count);command+=['--world-bundle',str(dest/'worlds.json')]
             if self.cases:
                 raw=self.cases.read_bytes();(self.output/'frozen-physical-cases.json').write_bytes(raw)
                 command+=['--physical-cases',str(self.output/'frozen-physical-cases.json')]

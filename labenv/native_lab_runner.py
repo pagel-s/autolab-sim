@@ -34,6 +34,12 @@ def run(args, report):
     if spatial_profile:
         from labenv.room_scientific import validate_room_network
         network=validate_room_network(network)
+    world_bundle=getattr(args,'world_bundle_data',None)
+    networks=world_bundle['networks'] if world_bundle else [network]*n
+    world_contexts=None
+    if spatial_profile:
+        from labenv.room_worlds import world_context
+        world_contexts=[world_context(value,backend_config,args.stage) for value in networks]
     stations = {s['id']: s for s in network['stations']}
     source = stations[network['transfer']['source']]
     measurement = stations[network['transfer']['destination']]
@@ -86,6 +92,9 @@ def run(args, report):
     sim_cfg = sim_utils.SimulationCfg(dt=1/240, device='cuda:0')
     sim = sim_utils.SimulationContext(sim_cfg)
     scene_cfg = NativeLabScene(num_envs=n, env_spacing=network.get('environment_spacing_m',8.), replicate_physics=True)
+    if world_bundle:
+        from labenv.room_world_scene import configure
+        configure(scene_cfg,world_bundle)
     if spatial_profile:
         from pxr import Usd,UsdGeom
         authored=Usd.Stage.Open(str(args.template.resolve()))
@@ -118,10 +127,11 @@ def run(args, report):
         for name in ('caster0','caster1'):
             UsdGeom.Sphere(sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/Mobile/'+name)).GetRadiusAttr().Set(backend_config['caster_radius_m'])
         pan=sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/TargetTray')
+        pan_measurement=world_contexts[i]['measurement'] if world_contexts else measurement
         pan.GetAttribute('xformOp:scale').Set(Gf.Vec3d(backend_config['balance_pan_width_m'],.12,.01))
         pan.GetAttribute('xformOp:translate').Set(Gf.Vec3d(
-            measurement['sample_position_m'][0]+backend_config['balance_pan_center_offset_x_m'],
-            measurement['sample_position_m'][1],measurement['sample_position_m'][2]-.025))
+            pan_measurement['sample_position_m'][0]+backend_config['balance_pan_center_offset_x_m'],
+            pan_measurement['sample_position_m'][1],pan_measurement['sample_position_m'][2]-.025))
         specimen=sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/PickSample')
         # A body may sleep with residual velocity above the acquisition limit.
         # Keep the specimen's contact dynamics awake rather than zeroing its
@@ -166,6 +176,12 @@ def run(args, report):
         verify_dynamics_readback(report['specimen_dynamics']['body_mass_kg'],report['specimen_dynamics']['body_inertia_kg_m2'],[row['mass_kg'] for row in variable_specimens['specimens']],inertias)
         report['minimum_loaded_contact_N']=loaded_contact_floor
     origins = scene.env_origins.torch if hasattr(scene.env_origins, 'torch') else scene.env_origins
+    if world_bundle:
+        from labenv.room_world_scene import initialize_defaults,verify_mapping
+        report['native_world_mapping'],report['native_sdk_world_sources']=verify_mapping(sim,scene_cfg,world_bundle,origins.cpu().tolist(),backend_config,args.output)
+        report['world_initialization']=initialize_defaults(world_contexts,world_bundle['templates'],start_docked=args.start_docked)
+        report['world_networks']=networks
+        report['physics_replication_enabled']=scene_cfg.replicate_physics
     arm_ids, _ = robot.find_joints('panda_joint[1-7]')
     finger_ids, _ = robot.find_joints('panda_finger_joint.*')
     wheel_ids, _ = robot.find_joints(['leftJoint', 'rightJoint'], preserve_order=True)
@@ -177,16 +193,22 @@ def run(args, report):
     robot.write_joint_velocity_to_sim_index(velocity=torch.zeros_like(joint_pos))
     # Root writes occur only at episode initialization/reset, never navigation.
     root = robot.data.default_root_state.torch[:, :7].clone()
+    if world_bundle:root[:,:3]=torch.tensor([row['local_default_positions_m']['robot'] for row in report['world_initialization']],device=device)
     root[:, :3] += origins
+    initialization_poses={'robot':root.clone()}
     robot.write_root_pose_to_sim_index(root_pose=root)
     for asset in (sample, support,*([scene['compression_crosshead'],scene['compression_guard']] if spatial_profile else [])):
         pose = asset.data.default_root_state.torch[:, :7].clone()
+        if world_bundle:
+            asset_name=next(name for name in ('sample','support','compression_crosshead','compression_guard') if scene[name]is asset)
+            pose[:,:3]=torch.tensor([row['local_default_positions_m'][asset_name] for row in report['world_initialization']],device=device)
         if asset is support and getattr(args,'physical_cases_data',None) is not None:
             for i,case in enumerate(args.physical_cases_data['cases']):
                 pose[i,2]+=case['support_height_delta_m']
         if asset is sample and placement_cases is not None and args.stage=='balance':
             for i,case in enumerate(placement_cases['cases']):pose[i,0]+=case['placement_offset_x_m']
         pose[:, :3] += origins
+        if world_bundle:initialization_poses[asset_name]=pose
         asset.write_root_pose_to_sim_index(root_pose=pose)
         if asset is support:
             support_episode_initial_pose=pose.clone()
@@ -257,6 +279,15 @@ def run(args, report):
 
     for _ in range(240):
         tick()
+    if world_bundle:
+        observations=[]
+        for i in range(n):
+            actual={name:(scene[name].data.root_pose_w.torch[i,:3]-origins[i]).cpu().tolist() for name in initialization_poses}
+            wanted={name:(pose[i,:3]-origins[i]).cpu().tolist() for name,pose in initialization_poses.items()}
+            xy_error={name:math.dist(actual[name][:2],wanted[name][:2]) for name in actual}
+            if max(xy_error.values())>.005 or any(abs(actual[name][2]-wanted[name][2])>1e-5 for name in ('support','compression_crosshead','compression_guard')):raise RuntimeError('Native per-world bodies did not initialize at their declared room ports')
+            observations.append(dict(world=i,actual_local_body_positions_m=actual,declared_local_body_positions_m=wanted,xy_error_m=xy_error))
+        report['world_initialization_readbacks']=observations
     report['peak_workstation_contact_N'] = peak_obstacle.cpu().tolist()
     report['initial_sample_positions_m'] = (sample.data.root_pose_w.torch[:, :3]-origins).cpu().tolist()
     report['contact_matrix_shape'] = list(sensor.data.normal_force_matrix_w.torch.shape)
@@ -332,20 +363,23 @@ def run(args, report):
                 command('fingers', value=.04), command('tcp', station=station, z=.18,**options),
                 command('deposit', station=station,**({} if loading_offset is None else dict(perturbed_loading=True)))]
     def episode_queue(i,settling_ticks=0):
+        if world_contexts:
+            context=world_contexts[i];local_network=context['network'];local_measurement=context['measurement'];local_source=context['source'];local_archive=context['archive']
+        else:local_network=network;local_measurement=measurement;local_source=source;local_archive=archive
         q=[command('wait',ticks=i*48+settling_ticks)]
         if args.stage=='archive':
-            return q+[command('feet',value=-.03)]+pickup(measurement['id'])+transfer(network['subsequent_transfers'][0])+place(archive['id'])
+            return q+[command('feet',value=-.03)]+pickup(local_measurement['id'])+transfer(local_network['subsequent_transfers'][0])+place(local_archive['id'])
         if args.stage=='balance':
             if placement_cases is not None:q+=[command('feet',value=-.03)]
             q+=deepcopy(science_commands)
         elif not args.start_docked:
             q += [command('navigate', goal=g, dock=k==3) for k,g in enumerate(
-                ((.8,.2),(1.6,.2),(1.65,1.),tuple(source['dock_xy_m'])))]
-        if args.stage!='balance':q += [command('feet',value=-.03)]+pickup(source['id'])
+                ((.8,.2),(1.6,.2),(1.65,1.),tuple(local_source['dock_xy_m'])))]
+        if args.stage!='balance':q += [command('feet',value=-.03)]+pickup(local_source['id'])
         if args.stage not in ('pickup','balance'):
             loading_offset=placement_cases['cases'][i]['placement_offset_x_m'] if placement_cases is not None else None
-            q += transfer(network['transfer'])+place(measurement['id'],loading_offset)+deepcopy(science_commands)
-            q += [command('archive_from_loaded')] if spatial_profile else pickup(measurement['id'])+transfer(network['subsequent_transfers'][0])+place(archive['id'])
+            q += transfer(local_network['transfer'])+place(local_measurement['id'],loading_offset)+deepcopy(science_commands)
+            q += [command('archive_from_loaded')] if spatial_profile else pickup(local_measurement['id'])+transfer(local_network['subsequent_transfers'][0])+place(local_archive['id'])
         return q
     def episode_state():
         return dict(index=0,age=0,initialized=False,done=False,sample_start_z=None,
@@ -380,7 +414,7 @@ def run(args, report):
     spatial_runtime=None
     if spatial_profile:
         from labenv.room_instrument_runtime import RoomSpatialInstrument
-        spatial_runtime=RoomSpatialInstrument(network=network,scene=scene,sim=sim,sample=sample,origins=origins,report=report,output=args.output,event=event)
+        spatial_runtime=RoomSpatialInstrument(network=network,networks=networks,scene=scene,sim=sim,sample=sample,origins=origins,report=report,output=args.output,event=event)
 
     def capture_spatial_views():
         if spatial_runtime is None or not spatial_runtime.render_requests:return
@@ -388,8 +422,7 @@ def run(args, report):
         if camera is None:return
         from PIL import Image
         from pxr import UsdGeom
-        station=stations[network['spatial_instrument']['station']]
-        center=torch.tensor(station['sample_position_m'],device=device)
+        center=torch.tensor([next(s for s in value['stations'] if s['id']==value['spatial_instrument']['station'])['sample_position_m'] for value in networks],device=device)
         camera.set_world_poses_from_view(origins+center+torch.tensor([-.22,-.24,.18],device=device),origins+center)
         sim.render();camera.update(dt,force_recompute=True);rgb=camera.data.output['rgb']
         if hasattr(rgb,'torch'):rgb=rgb.torch
@@ -439,7 +472,7 @@ def run(args, report):
         step=report['steps']
         if diagnostic_cache.get('step')!=step:
             diagnostic_cache.clear();diagnostic_cache.update(step=step,worlds=[{} for _ in range(n)])
-            center=origins+torch.tensor(measurement['sample_position_m'],device=device)
+            center=origins+torch.tensor([context['measurement']['sample_position_m'] for context in world_contexts],device=device) if world_contexts else origins+torch.tensor(measurement['sample_position_m'],device=device)
             for name,eye in {'oblique':(.18,-.20,.16),'side':(-.16,-.16,.05),'overhead':(.03,-.015,.28)}.items():
                 camera.set_world_poses_from_view(center+torch.tensor(eye,device=device),center-torch.tensor([0.,0.,.008],device=device))
                 sim.render();camera.update(dt,force_recompute=True)
@@ -508,14 +541,16 @@ def run(args, report):
         before_results=deepcopy({k:v for k,v in instrument_jobs.results.items() if not k.startswith(f'world-{i}-')})
         instrument_jobs.reset(i)
         if spatial_runtime is not None:spatial_runtime.reset(i)
-        pose=robot.data.default_root_state.torch[i:i+1,:7].clone();pose[:,:3]+=origins[i:i+1]
+        pose=initialization_poses['robot'][i:i+1].clone() if world_bundle else robot.data.default_root_state.torch[i:i+1,:7].clone()
+        if not world_bundle:pose[:,:3]+=origins[i:i+1]
         robot.write_root_pose_to_sim_index(root_pose=pose,env_ids=[i])
         robot.write_root_velocity_to_sim_index(root_velocity=torch.zeros((1,6),device=device),env_ids=[i])
         joint_pos[i]=robot.data.default_joint_pos.torch[i];velocity[i]=0.
         robot.write_joint_position_to_sim_index(position=joint_pos[i:i+1],env_ids=[i])
         robot.write_joint_velocity_to_sim_index(velocity=torch.zeros_like(joint_pos[i:i+1]),env_ids=[i])
         for asset in (sample,support):
-            pose=asset.data.default_root_state.torch[i:i+1,:7].clone();pose[:,:3]+=origins[i:i+1]
+            pose=initialization_poses['sample' if asset is sample else 'support'][i:i+1].clone() if world_bundle else asset.data.default_root_state.torch[i:i+1,:7].clone()
+            if not world_bundle:pose[:,:3]+=origins[i:i+1]
             if asset is support:pose=support_episode_initial_pose[i:i+1].clone()
             if asset is sample and placement_cases is not None:pose=sample_episode_initial_pose[i:i+1].clone()
             asset.write_root_pose_to_sim_index(root_pose=pose,env_ids=[i])
@@ -574,6 +609,11 @@ def run(args, report):
         ik_goal = torch.cat((hand_pos.clone(), hand_pose[:, 3:].clone()), dim=-1)
         active_ik = []
         for i, s in enumerate(states):
+            context=world_contexts[i] if world_contexts else None
+            local_network=context['network'] if context else network
+            local_stations=context['stations'] if context else stations
+            local_measurement=context['measurement'] if context else measurement
+            local_archive=context['archive'] if context else archive
             if s['done']:
                 continue
             if session_control:
@@ -591,11 +631,11 @@ def run(args, report):
                     s['start_quat'] = hand_pose[i,3:].clone()
                     if q.get('transport'):
                         target = local_base[i].clone(); target[2] = 0.
-                        target += torch.tensor(network['transport_tcp_offset_m'], device=device)
+                        target += torch.tensor(local_network['transport_tcp_offset_m'], device=device)
                     elif 'target_m' in q:
                         target=torch.tensor(q['target_m'],device=device)
                     else:
-                        target = torch.tensor(stations[q['station']]['sample_position_m'], device=device)
+                        target = torch.tensor(local_stations[q['station']]['sample_position_m'], device=device)
                         target[2] += q['z']
                         target[0] += q.get('placement_offset_x_m',0.)
                     s['target_tcp'] = target + origins[i]
@@ -619,7 +659,7 @@ def run(args, report):
                     s['assay']=None
                 if kind=='navigate' and q.get('dock'):
                     from labenv.native_navigation import NativeDockController
-                    s['dock_controller']=NativeDockController(q['goal'],staging_clearance_m=network.get('dock_staging_clearance_m',.15))
+                    s['dock_controller']=NativeDockController(q['goal'],staging_clearance_m=local_network.get('dock_staging_clearance_m',.15))
                 if kind=='await_scientific_action':
                     available=bridge.ready(i,report['worlds'][i]['events'],diagnostic_views(i))
                     if session_control and not available:
@@ -631,11 +671,11 @@ def run(args, report):
                 finished = age >= q['ticks']
             elif kind in ('move_sample','archive_from_loaded'):
                 from labenv.room_scientific import route_for
-                destination=q['destination'] if kind=='move_sample' else archive['id']
+                destination=q['destination'] if kind=='move_sample' else local_archive['id']
                 try:
                     if not spatial_profile:raise ValueError('Specimen transfer profile unavailable')
                     if s.get('loaded_station') is None:raise ValueError('Released source custody required')
-                    route=route_for(network,s['loaded_station'],destination)
+                    route=route_for(local_network,s['loaded_station'],destination)
                 except ValueError:
                     if kind=='archive_from_loaded':raise RuntimeError('No qualified archive route from current custody')
                     event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='qualified_loaded_route_required')
@@ -728,9 +768,9 @@ def run(args, report):
                 finished=True
             elif kind == 'deposit':
                 if age>=240:
-                    target=torch.tensor(stations[q['station']]['sample_position_m'],device=device)
+                    target=torch.tensor(local_stations[q['station']]['sample_position_m'],device=device)
                     err=float(torch.linalg.vector_norm(sample_pos[i]-target))
-                    indices=[2,4] if q['station']==measurement['id'] else [5] if spatial_profile and q['station']==network['spatial_instrument']['station'] else [3]
+                    indices=[2,4] if q['station']==local_measurement['id'] else [5] if spatial_profile and q['station']==local_network['spatial_instrument']['station'] else [3]
                     force=float(torch.linalg.vector_norm(contact[i,indices],dim=-1).sum())
                     if force<loaded_contact_floor:
                         raise RuntimeError(f'World {i} unverified deposit: {err} m, {force} N')
@@ -742,7 +782,7 @@ def run(args, report):
                     s['loaded_station']=q['station'] if err<=.01 else None
                     finished=True
             elif kind == 'weigh':
-                if spatial_profile and s.get('loaded_station')!=measurement['id']:
+                if spatial_profile and s.get('loaded_station')!=local_measurement['id']:
                     event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='balance_loading_required')
                     s.update(index=s['index']+1,initialized=False,age=0);continue
                 finger_force=float(torch.linalg.vector_norm(contact[i,:2]))
@@ -777,12 +817,12 @@ def run(args, report):
                 from labenv.native_placement import recenter_steps
                 x,y,z,w=root_pose[i,3:].tolist()
                 heading=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
-                if math.dist(local_base[i,:2].tolist(),measurement['dock_xy_m'])>.015 or abs(heading)>.03:
+                if math.dist(local_base[i,:2].tolist(),local_measurement['dock_xy_m'])>.015 or abs(heading)>.03:
                     event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='regrasp_requires_measurement_dock')
                     s.update(index=s['index']+1,initialized=False,age=0)
                     continue
                 try:
-                    recovery=recenter_steps(sample_pos[i].tolist(),measurement['sample_position_m'])
+                    recovery=recenter_steps(sample_pos[i].tolist(),local_measurement['sample_position_m'])
                 except ValueError:
                     event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='outside_regrasp_capture_volume')
                     s.update(index=s['index']+1,initialized=False,age=0)
@@ -806,7 +846,7 @@ def run(args, report):
                     if status=='refused':event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason=reason)
                     else:event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='completed')
                     s.update(index=s['index']+1,initialized=False,age=0);continue
-                target=torch.tensor(measurement['sample_position_m'],device=device)
+                target=torch.tensor(local_measurement['sample_position_m'],device=device)
                 if (float(torch.linalg.vector_norm(sample_pos[i]-target))>.01
                         or float(torch.linalg.vector_norm(contact[i,:2]))>.001
                         or float(torch.linalg.vector_norm(contact[i,2]))<.005

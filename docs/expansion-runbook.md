@@ -25,7 +25,9 @@ To see the large environment work rather than the earlier small cells:
    orbit link exposes its solved 3D mesh, force and energy. Read the process/room
    distinction: a completed process batch can belong to a failed room experiment.
 
-For real local-model planning and optional physical rehearsal in those furnished rooms, use the [full-room model planning guide](native-room-planning.md). `scripts/run_room_plan_campaign.py` freezes physically qualified development/evaluation layouts and cases before inference, then executes the model's exact procedure. The first campaign is running; its initial model declined rehearsal, so this is not yet proof of useful rehearsal in the richer rooms. Invalid conclusions and truncations must remain visible.
+For real local-model planning and optional physical rehearsal, use the [full-room model planning guide](native-room-planning.md). `scripts/run_room_plan_campaign.py` freezes development/evaluation layouts and cases before inference, then executes the exact model procedure. The first campaign completed with qualified execution and failed scientific completion; it declined rehearsal. Invalid conclusions and truncations remain visible.
+
+The first full-room model campaign has now completed with 106 integrity checks and two unscored budget failures; the environment refused stale-mass acceptance. For the next native environment revision, use the [heterogeneous-room guide](heterogeneous-native-labs.md): four actual assignments passed 29 scene/body checks, and complete four-room reference workflows are running at [this view](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-heterogeneous-001%2Fsession%2Fphysical). Native initialization, full scientific completion and model success are separate gates. Keep every failed attempt and do not alter a live run's imported sources.
 
 The new browser operator preset is **Furnished rooms · guarded 3D compression**.
 It requires the completed source-matched full workflow and independent audit;

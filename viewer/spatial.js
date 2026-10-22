@@ -67,8 +67,8 @@ async function readRoomJob(){
  }
  const roomLink=document.createElement('a');roomLink.href='/?view=nativeLabs&native='+encodeURIComponent('reports/'+roomJob[1]+'/session/physical');roomLink.textContent='Return to this room and its execution evidence';el('variants').append(roomLink);
  const rootResponse=await fetch('/reports/'+roomJob[1]+'/qualification.json',{cache:'no-store'});
- if(rootResponse.ok){const root=await rootResponse.json();el('qualification').textContent='Process batch: '+batch.status+' · room execution: '+root.status+' · independent room audit not verified';}
- const roomAuditName=roomJob[1].startsWith('native-room-plan-campaign-')?'room-plan-audit.json':'spatial-room-audit.json';
+ let roomAuditName='spatial-room-audit.json';
+ if(rootResponse.ok){const root=await rootResponse.json();el('qualification').textContent='Process batch: '+batch.status+' · room execution: '+root.status+' · independent room audit not verified';if(['room_plan','room_worlds'].includes(root.profile))roomAuditName='room-plan-audit.json';}
  const auditResponse=await fetch('/reports/'+roomJob[1]+'/'+roomAuditName,{cache:'no-store'});
  if(auditResponse.ok){
   const audit=await auditResponse.json(),traceName='session/physical/spatial-batches/'+roomJob[2]+'/job-'+jobIndex+'/spatial-trace.json';

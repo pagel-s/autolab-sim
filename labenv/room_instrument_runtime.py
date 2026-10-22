@@ -19,12 +19,14 @@ def set_visibility(prim,visible):
 
 
 class RoomSpatialInstrument:
-    def __init__(self,*,network,scene,sim,sample,origins,report,output,event):
+    def __init__(self,*,network,scene,sim,sample,origins,report,output,event,networks=None):
         import torch
         from pxr import UsdGeom,UsdShade,Sdf
         self.torch=torch;self.network=network;self.config=network['spatial_instrument'];self.guard_config=network['compression_guard']
+        self.networks=networks or [network]*len(origins)
         self.scene=scene;self.sim=sim;self.sample=sample;self.origins=origins;self.report=report;self.output=Path(output);self.event=event
         self.crosshead=scene['compression_crosshead'];self.guard=scene['compression_guard'];self.device=sim.device
+        self.reset_poses={id(asset):asset.data.root_pose_w.torch.clone() for asset in (self.crosshead,self.guard)}
         self.render_requests=[];self.meshes={};self.UsdGeom=UsdGeom;self.display_states={}
         material=UsdShade.Material.Define(sim.stage,'/World/SpatialLooks/Specimen')
         shader=UsdShade.Shader.Define(sim.stage,'/World/SpatialLooks/Specimen/Shader');shader.CreateIdAttr('UsdPreviewSurface')
@@ -50,7 +52,7 @@ class RoomSpatialInstrument:
 
     def reset(self,i):
         for asset in (self.crosshead,self.guard):
-            pose=asset.data.default_root_state.torch[i:i+1,:7].clone();pose[:,:3]+=self.origins[i:i+1]
+            pose=self.reset_poses[id(asset)][i:i+1,:7].clone()
             asset.write_root_pose_to_sim_index(root_pose=pose,env_ids=[i])
         if i in self.meshes:set_visibility(self.meshes[i],False)
         set_visibility(self.sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/PickSample'),True)
@@ -72,9 +74,9 @@ class RoomSpatialInstrument:
         """Return pending/completed or a public refusal reason; never accept science."""
         from .spatial_process import validate_job
         import math
-        cfg=self.config;station=next(s for s in self.network['stations'] if s['id']==cfg['station'])
+        network=self.networks[i];cfg=network['spatial_instrument'];station=next(s for s in network['stations'] if s['id']==cfg['station'])
         if not command.get('spatial_compression'):return 'refused','provider_command_not_supported'
-        if self.network.get('spatial_architectures')is not None and command['strain']>.1:
+        if network.get('spatial_architectures')is not None and command['strain']>.1:
             self._display(i,'fault')
             self.event(i,outcome='spatial_request_refused',attempt_id=command.get('attempt_id'),reason='architected_strain_limit',maximum_supported_strain=.1)
             return 'refused','architected_strain_limit_0_10'
@@ -89,8 +91,8 @@ class RoomSpatialInstrument:
             mass=float(self.sample.root_view.get_masses().numpy().reshape(len(self.origins))[i])
             identity=self.report.get('specimens',{}).get('specimens',[{} for _ in range(len(self.origins))])[i].get('id',f'world-{i}-epoch-{epoch}-specimen')
             parameters=dict(specimen_id=identity,dimensions_m=[float(v) for v in scale],mass_kg=mass,max_strain=command['strain'],**cfg['material'])
-            if self.network.get('spatial_architectures')is not None:
-                row=self.network['spatial_architectures'][i];parameters.pop('cells')
+            if network.get('spatial_architectures')is not None:
+                row=network['spatial_architectures'][i];parameters.pop('cells')
                 parameters.update(geometry=row['geometry'],solid_density_kg_m3=row['solid_density_kg_m3'])
             parameters=validate_job(parameters)
             self.event(i,outcome='spatial_loading_observation',attempt_id=command.get('attempt_id'),station=cfg['station'],sample_position_m=sample_position.tolist(),position_error_m=error,
@@ -105,7 +107,7 @@ class RoomSpatialInstrument:
         elif phase=='verify_guard':
             actual=float(self.guard.data.root_pose_w.torch[i,2]-self.origins[i,2])
             if abs(actual-self.guard_config['closed_z_m'])>.001:raise RuntimeError('Compression guard did not reach its interlocked position')
-            c['phase']='approach';self.event(i,outcome='compression_guard_closed',guard_z_m=actual)
+            c['phase']='approach';self.event(i,outcome='compression_guard_closed',guard_z_m=actual,guard_position_m=(self.guard.data.root_pose_w.torch[i,:3]-self.origins[i]).tolist())
         elif phase=='approach':
             height=c['parameters']['dimensions_m'][2]
             target=cfg['lower_surface_z_m']+height+.0006+.003+.003-cfg['upper_offset_z_m']
@@ -162,7 +164,7 @@ class RoomSpatialInstrument:
         elif phase=='verify_open':
             actual=float(self.guard.data.root_pose_w.torch[i,2]-self.origins[i,2])
             if abs(actual-self.guard_config['open_z_m'])>.001:raise RuntimeError('Compression guard did not physically reopen')
-            self.event(i,outcome='compression_guard_opened',guard_z_m=actual)
+            self.event(i,outcome='compression_guard_opened',guard_z_m=actual,guard_position_m=(self.guard.data.root_pose_w.torch[i,:3]-self.origins[i]).tolist())
             if not c['quality_passed']:
                 self._display(i,'fault',c['trace']['frames'][-1])
                 self.event(i,outcome='spatial_result_refused',job_id=c['job_id'],reason='numerical_quality',maximum_force_imbalance_fraction=c['maximum_force_imbalance_fraction'],trace_sha256=c['result']['trace_sha256'])

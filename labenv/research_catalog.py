@@ -184,12 +184,12 @@ def native_lab_catalog(root=ROOT):
             try:
                 try:owner_report=json.loads((owner/'qualification.json').read_text());owner_kind=owner_report.get('controller');owner_profile=owner_report.get('profile')
                 except (OSError,ValueError):owner_kind=owner_profile=None
-                session_audit_name='room-plan-audit.json' if owner_profile=='room_plan' else 'spatial-room-audit.json' if owner_profile=='spatial_room' else 'visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
+                session_audit_name='room-plan-audit.json' if owner_profile in ('room_plan','room_worlds') else 'spatial-room-audit.json' if owner_profile=='spatial_room' else 'visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
                 assessed=json.loads((owner/session_audit_name).read_text());inputs=assessed.get('input_sha256',{})
                 bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
-                if owner_profile in ('spatial_room','room_plan'):
+                if owner_profile in ('spatial_room','room_plan','room_worlds'):
                     audit_sources=assessed.get('audit_sources_sha256',{})
-                    audit_dir='room-plan-auditor' if owner_profile=='room_plan' else 'spatial-room-auditor'
+                    audit_dir='room-plan-auditor' if owner_profile in ('room_plan','room_worlds') else 'spatial-room-auditor'
                     bound=bound and bool(audit_sources) and all((owner/audit_dir/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/audit_dir/name).read_bytes()).hexdigest()==sha for name,sha in audit_sources.items())
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/session_audit_name).relative_to(root)))
             except (OSError,ValueError,TypeError):pass
@@ -201,6 +201,7 @@ def native_lab_catalog(root=ROOT):
             except (OSError,ValueError,TypeError):pass
         worlds=data.get('worlds',[])
         for world in worlds:
+            if data.get('world_networks') and type(world.get('id'))is int and 0<=world['id']<len(data['world_networks']):world['room_layout_id']=data['world_networks'][world['id']]['id']
             world['agent']=native_agent_summary(owner,world.get('id'),root,epoch=world.get('epoch') if session_run else None)
             if session_run:
                 history=[]
@@ -237,6 +238,7 @@ def native_lab_catalog(root=ROOT):
             gpu_dynamics_enabled=data.get('gpu_dynamics_enabled'),steps=data.get('steps'),
             control=data.get('control'),error=data.get('error'),worlds=worlds,
             contact_monitoring=data.get('contact_monitoring'),peak_workstation_contact_N=data.get('peak_workstation_contact_N'),room=data.get('room'),
+            room_layouts=[network['id'] for network in data.get('world_networks',[])],
             progress=progress,frames=frames,reset_isolation=data.get('reset_isolation'),
             operations_completed=data.get('operations_completed'),scientific_plan=scientific_plan,
             execution_mode=data.get('execution_mode'),requested_scientific_plans=data.get('requested_scientific_plans'),

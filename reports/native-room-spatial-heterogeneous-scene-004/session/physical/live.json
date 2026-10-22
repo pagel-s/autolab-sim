@@ -1,0 +1,2885 @@
+{
+  "status": "running",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 4,
+  "process_provider": "spatial",
+  "requested_stage": "scene",
+  "start_docked": true,
+  "template_sha256": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "516bde3e0b3f4379cf5eed3f788c2f94e5b3a8e18a941367a27a1ed094f5900b",
+    "native_lab_runner.py": "05e3818ec8835aacb13c33bfab938842aa7dd52d328b276a6df405a56cc65011",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "3b6c542947e3fa3e15d98d9d59251644fb70cedc789569f5fd945654764e6fee",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "ed24c61b7e3f37c3c22bf71366a908abe8a5ff13d23f870da3d7749adccf6bbc",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "68af2b1e3a85902d494b6e9f5356e62b59261f486159dfa01ed080de17fcc7df",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "90e6cfb010584ed4d6791a8a96c6ba89280657093b8ecfe811d695b63824de0d",
+    "native_session_control.py": "f72fa8116bc013aa4f4d3d45484c372c961445020e6e6999be95ba12733f7024",
+    "native_specimens.py": "72e3f333939cb4ab39e57208e30f5cba49d85f68804e266645ba5b1838ec156f",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136",
+    "native_placement.py": "3b8c25e67f332c2480bc5311fc29eacb030464aacea3ab25c9b6b8a3398f5efd",
+    "room_scientific.py": "236f857a85a682c774382be78166b8ab287a468c04396ed15fe3ad09c58c6754",
+    "room_instrument_runtime.py": "959b1235c14ff5b126c284921f74d971b96388bcdf6e53b7926f80307a30ea06",
+    "spatial_process.py": "7ceba9e675b089fc8f5a4163429ea3506292d7c3c8e2d2d19d51ea8950b32109",
+    "spatial_process_kernels.py": "792aecd14412e53f666890fb3509b6af26c7798ccc8d37a29fee6ff75d2824a8",
+    "spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "architected_geometry.py": "ddd2e85c2cc75d6670b0ab7eb8a4ced85ccc01a21ccf884d6ca8e5e31396ee99",
+    "room_architectures.py": "09020b8c54b584666bf51a1455f5c1f1a1cc393720332412afb35a01f463bb92",
+    "native_instrument_detail.py": "d601e303ac2920d2d1805338e4a1b7cbfd89ab48996c9db0dc7ed6082663c507",
+    "room_worlds.py": "e475ba662defe38731b028c56f33a4d39d67d886e093554f2a32ee8a42aa0bb0",
+    "room_world_scene.py": "275662490661a4c40ab4c48fc4fea4363389873a3266bcbba5f54c08ff4f2ff4"
+  },
+  "world_bundle": {
+    "sha256": "44051075864ad60e06df9232bbfc50f8dcdfa0810ce40a196ee9ccaf0f843af2",
+    "manifest": {
+      "schema_version": "native-room-worlds-1",
+      "worlds": [
+        {
+          "world": 0,
+          "template": "world-0/native-room.usdc",
+          "network": "world-0/station-network.json"
+        },
+        {
+          "world": 1,
+          "template": "world-1/native-room.usdc",
+          "network": "world-1/station-network.json"
+        },
+        {
+          "world": 2,
+          "template": "world-2/native-room.usdc",
+          "network": "world-2/station-network.json"
+        },
+        {
+          "world": 3,
+          "template": "world-3/native-room.usdc",
+          "network": "world-3/station-network.json"
+        }
+      ],
+      "files_sha256": {
+        "world-0/native-room.usdc": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+        "world-0/station-network.json": "9fdc412a417af29c9dca7931e1fd5ca45750855c0dd0fdea46cd2fb30e874fc6",
+        "world-1/native-room.usdc": "ce203eefaf453a294ae1645ad5235f42a95e2a3e5fc38cc2cf654bf5d2f2a27c",
+        "world-1/station-network.json": "f0bcdfad59a2c8da2ddc7f4e46f1905765cd7bc732fca99621e918104d3b88ad",
+        "world-2/native-room.usdc": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+        "world-2/station-network.json": "9fdc412a417af29c9dca7931e1fd5ca45750855c0dd0fdea46cd2fb30e874fc6",
+        "world-3/native-room.usdc": "ce203eefaf453a294ae1645ad5235f42a95e2a3e5fc38cc2cf654bf5d2f2a27c",
+        "world-3/station-network.json": "f0bcdfad59a2c8da2ddc7f4e46f1905765cd7bc732fca99621e918104d3b88ad"
+      }
+    },
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-spatial-heterogeneous-scene-004/session/frozen-worlds/worlds.json"
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1835251,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "specimens": {
+    "schema_version": "native-specimens-1",
+    "specimens": [
+      {
+        "id": "world-0-bcc-porous-001",
+        "mass_kg": 0.008749999646097418
+      },
+      {
+        "id": "world-1-schwarz_p-porous-001",
+        "mass_kg": 0.008263888554647563
+      },
+      {
+        "id": "world-2-schwarz_p-porous-001",
+        "mass_kg": 0.008263888554647563
+      },
+      {
+        "id": "world-3-bcc-porous-001",
+        "mass_kg": 0.008749999646097418
+      }
+    ]
+  },
+  "architected_specimens": [
+    {
+      "world": 0,
+      "geometry": {
+        "type": "bcc",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "relative_radius": 0.16
+      },
+      "mesh_sha256": "ff73a4485f90694f5c333db1accd3f660aff19febd389ea53c8409d376cb5c4a",
+      "volume_m3": 1.7499999292194836e-05,
+      "inertia_per_kg_m2": [
+        [
+          0.00024143710340442142,
+          -1.5232679307088765e-21,
+          -2.200799041642097e-19
+        ],
+        [
+          -1.5232679307088765e-21,
+          0.00026792485830518176,
+          -4.422970007868716e-20
+        ],
+        [
+          -2.200799041642097e-19,
+          -4.422970007868716e-20,
+          0.00017318913723156815
+        ]
+      ],
+      "artifact": "architecture-world-0.json",
+      "handling_collider": "rigid cuboid envelope",
+      "physical_material_binding_unchanged": true
+    },
+    {
+      "world": 1,
+      "geometry": {
+        "type": "schwarz_p",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "level_band": 0.65
+      },
+      "mesh_sha256": "1f410333c1d729383ae606813c0e4e9dafb38d86d343d9f4d10870a8b0eab464",
+      "volume_m3": 1.6527777109295126e-05,
+      "inertia_per_kg_m2": [
+        [
+          0.00024336259805327227,
+          1.1375634573448906e-20,
+          -4.420246575625861e-19
+        ],
+        [
+          1.1375634573448906e-20,
+          0.00027048797673716004,
+          -5.656292880598113e-21
+        ],
+        [
+          -4.420246575625861e-19,
+          -5.656292880598113e-21,
+          0.00017735821510519924
+        ]
+      ],
+      "artifact": "architecture-world-1.json",
+      "handling_collider": "rigid cuboid envelope",
+      "physical_material_binding_unchanged": true
+    },
+    {
+      "world": 2,
+      "geometry": {
+        "type": "schwarz_p",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "level_band": 0.65
+      },
+      "mesh_sha256": "1f410333c1d729383ae606813c0e4e9dafb38d86d343d9f4d10870a8b0eab464",
+      "volume_m3": 1.6527777109295126e-05,
+      "inertia_per_kg_m2": [
+        [
+          0.00024336259805327227,
+          1.1375634573448906e-20,
+          -4.420246575625861e-19
+        ],
+        [
+          1.1375634573448906e-20,
+          0.00027048797673716004,
+          -5.656292880598113e-21
+        ],
+        [
+          -4.420246575625861e-19,
+          -5.656292880598113e-21,
+          0.00017735821510519924
+        ]
+      ],
+      "artifact": "architecture-world-2.json",
+      "handling_collider": "rigid cuboid envelope",
+      "physical_material_binding_unchanged": true
+    },
+    {
+      "world": 3,
+      "geometry": {
+        "type": "bcc",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "relative_radius": 0.16
+      },
+      "mesh_sha256": "ff73a4485f90694f5c333db1accd3f660aff19febd389ea53c8409d376cb5c4a",
+      "volume_m3": 1.7499999292194836e-05,
+      "inertia_per_kg_m2": [
+        [
+          0.00024143710340442142,
+          -1.5232679307088765e-21,
+          -2.200799041642097e-19
+        ],
+        [
+          -1.5232679307088765e-21,
+          0.00026792485830518176,
+          -4.422970007868716e-20
+        ],
+        [
+          -2.200799041642097e-19,
+          -4.422970007868716e-20,
+          0.00017318913723156815
+        ]
+      ],
+      "artifact": "architecture-world-3.json",
+      "handling_collider": "rigid cuboid envelope",
+      "physical_material_binding_unchanged": true
+    }
+  ],
+  "architected_handling_scope": "Opt-in porous specimen provisioning and visual geometry for furnished rooms.\n\nThe physical handling collider remains the explicitly declared rigid envelope.\nMass and inertia follow actual tetrahedral material volume. The mesh below is\nattached to that rigid body for handling; the separate spatial process deforms it\nonly after qualified instrument loading. This is not soft-body manipulation.\n",
+  "specimen_dynamics": {
+    "body_mass_kg": [
+      0.008750000037252903,
+      0.008263888768851757,
+      0.008263888768851757,
+      0.008750000037252903
+    ],
+    "body_inertia_kg_m2": [
+      [
+        2.112574520651833e-06,
+        0.0,
+        0.0,
+        0.0,
+        2.344342419746681e-06,
+        0.0,
+        0.0,
+        0.0,
+        1.5154048469412373e-06
+      ],
+      [
+        2.0111212961637648e-06,
+        0.0,
+        0.0,
+        0.0,
+        2.2352824089466594e-06,
+        0.0,
+        0.0,
+        0.0,
+        1.4656685607405961e-06
+      ],
+      [
+        2.0111212961637648e-06,
+        0.0,
+        0.0,
+        0.0,
+        2.2352824089466594e-06,
+        0.0,
+        0.0,
+        0.0,
+        1.4656685607405961e-06
+      ],
+      [
+        2.112574520651833e-06,
+        0.0,
+        0.0,
+        0.0,
+        2.344342419746681e-06,
+        0.0,
+        0.0,
+        0.0,
+        1.5154048469412373e-06
+      ]
+    ],
+    "dimensions_m": [
+      0.035,
+      0.03,
+      0.04
+    ],
+    "sdk_backend": "isaaclab_physx.assets.rigid_object.rigid_object",
+    "readback": "Actual PhysX root_view get_masses/get_inertias after setter calls",
+    "scope": "Rigid envelope collider with mass and inertia from explicit porous tetrahedral volume; separate deformable process."
+  },
+  "minimum_loaded_contact_N": 0.005,
+  "native_world_mapping": [
+    {
+      "world": 0,
+      "world_prototype": 0,
+      "clone_row": 0,
+      "clone_source_prim": "/World/envs/env_0/Cell",
+      "clone_destination_template": "/World/envs/env_{}/Cell",
+      "actual_source_templates": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-spatial-heterogeneous-scene-004/session/frozen-worlds/world-0/native-room.usdc"
+      ],
+      "template_sha256": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+      "layout_id": "materials-compact-room-v1",
+      "actual_usd_port_positions_m": {
+        "TargetTray": [
+          4.024999999999999,
+          2.9000000000000004,
+          0.911
+        ],
+        "CompressionPad": [
+          4.452500000000001,
+          4.4,
+          0.821
+        ],
+        "TransferPad1": [
+          3.75,
+          6.3,
+          0.831
+        ]
+      }
+    },
+    {
+      "world": 1,
+      "world_prototype": 1,
+      "clone_row": 1,
+      "clone_source_prim": "/World/envs/env_1/Cell",
+      "clone_destination_template": "/World/envs/env_{}/Cell",
+      "actual_source_templates": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-spatial-heterogeneous-scene-004/session/frozen-worlds/world-1/native-room.usdc"
+      ],
+      "template_sha256": "ce203eefaf453a294ae1645ad5235f42a95e2a3e5fc38cc2cf654bf5d2f2a27c",
+      "layout_id": "materials-distributed-room-v1",
+      "actual_usd_port_positions_m": {
+        "TargetTray": [
+          4.175000000000001,
+          3.5,
+          0.911
+        ],
+        "CompressionPad": [
+          4.602499999999999,
+          5.800000000000001,
+          0.821
+        ],
+        "TransferPad1": [
+          4.1,
+          8.2,
+          0.831
+        ]
+      }
+    },
+    {
+      "world": 2,
+      "world_prototype": 2,
+      "clone_row": 2,
+      "clone_source_prim": "/World/envs/env_2/Cell",
+      "clone_destination_template": "/World/envs/env_{}/Cell",
+      "actual_source_templates": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-spatial-heterogeneous-scene-004/session/frozen-worlds/world-2/native-room.usdc"
+      ],
+      "template_sha256": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+      "layout_id": "materials-compact-room-v1",
+      "actual_usd_port_positions_m": {
+        "TargetTray": [
+          4.0249999999999995,
+          2.9000000000000004,
+          0.911
+        ],
+        "CompressionPad": [
+          4.452500000000001,
+          4.4,
+          0.821
+        ],
+        "TransferPad1": [
+          3.7499999999999996,
+          6.3,
+          0.831
+        ]
+      }
+    },
+    {
+      "world": 3,
+      "world_prototype": 3,
+      "clone_row": 3,
+      "clone_source_prim": "/World/envs/env_3/Cell",
+      "clone_destination_template": "/World/envs/env_{}/Cell",
+      "actual_source_templates": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-spatial-heterogeneous-scene-004/session/frozen-worlds/world-3/native-room.usdc"
+      ],
+      "template_sha256": "ce203eefaf453a294ae1645ad5235f42a95e2a3e5fc38cc2cf654bf5d2f2a27c",
+      "layout_id": "materials-distributed-room-v1",
+      "actual_usd_port_positions_m": {
+        "TargetTray": [
+          4.175,
+          3.5,
+          0.911
+        ],
+        "CompressionPad": [
+          4.6025,
+          5.800000000000001,
+          0.821
+        ],
+        "TransferPad1": [
+          4.1,
+          8.2,
+          0.831
+        ]
+      }
+    }
+  ],
+  "native_sdk_world_sources": {
+    "isaaclab.cloner.clone_plan": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab/isaaclab/cloner/clone_plan.py",
+      "artifact": "sdk-worlds-sources/isaaclab__cloner__clone_plan.py",
+      "sha256": "d02745d4abaf99bd3a1848751f58ccc1c7f7b7a1cb3b574b651da5ab67965941"
+    },
+    "isaaclab.cloner.replicate_session": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab/isaaclab/cloner/replicate_session.py",
+      "artifact": "sdk-worlds-sources/isaaclab__cloner__replicate_session.py",
+      "sha256": "3c54c4970432f20fd0f923ba6ed4d990f8bd34ec2a0881274fad5454d856d6e3"
+    },
+    "isaaclab.scene.interactive_scene": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab/isaaclab/scene/interactive_scene.py",
+      "artifact": "sdk-worlds-sources/isaaclab__scene__interactive_scene.py",
+      "sha256": "f78f2a7859beb3384da460bfaca7a6069647163680e53e6e8472cc258199d606"
+    },
+    "isaaclab.sim.spawners.wrappers.wrappers": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab/isaaclab/sim/spawners/wrappers/wrappers.py",
+      "artifact": "sdk-worlds-sources/isaaclab__sim__spawners__wrappers__wrappers.py",
+      "sha256": "14f81c43b8244ac89eea758782d5d03ace3a8cead64e1e48f791730662bffa68"
+    }
+  },
+  "world_initialization": [
+    {
+      "world": 0,
+      "local_default_positions_m": {
+        "robot": [
+          3.3,
+          1.0,
+          0.18
+        ],
+        "sample": [
+          3.85,
+          0.9,
+          0.856
+        ],
+        "support": [
+          4.09,
+          2.9000000000000004,
+          0.9112
+        ],
+        "compression_crosshead": [
+          4.550000000000001,
+          4.4,
+          1.75
+        ],
+        "compression_guard": [
+          4.12,
+          4.4,
+          1.99
+        ]
+      },
+      "scope": "Initialization defaults before gravity/transport; not runtime pose correction"
+    },
+    {
+      "world": 1,
+      "local_default_positions_m": {
+        "robot": [
+          3.3,
+          1.0,
+          0.18
+        ],
+        "sample": [
+          3.85,
+          0.9,
+          0.856
+        ],
+        "support": [
+          4.24,
+          3.5,
+          0.9112
+        ],
+        "compression_crosshead": [
+          4.7,
+          5.8,
+          1.75
+        ],
+        "compression_guard": [
+          4.2700000000000005,
+          5.8,
+          1.99
+        ]
+      },
+      "scope": "Initialization defaults before gravity/transport; not runtime pose correction"
+    },
+    {
+      "world": 2,
+      "local_default_positions_m": {
+        "robot": [
+          3.3,
+          1.0,
+          0.18
+        ],
+        "sample": [
+          3.85,
+          0.9,
+          0.856
+        ],
+        "support": [
+          4.09,
+          2.9000000000000004,
+          0.9112
+        ],
+        "compression_crosshead": [
+          4.550000000000001,
+          4.4,
+          1.75
+        ],
+        "compression_guard": [
+          4.12,
+          4.4,
+          1.99
+        ]
+      },
+      "scope": "Initialization defaults before gravity/transport; not runtime pose correction"
+    },
+    {
+      "world": 3,
+      "local_default_positions_m": {
+        "robot": [
+          3.3,
+          1.0,
+          0.18
+        ],
+        "sample": [
+          3.85,
+          0.9,
+          0.856
+        ],
+        "support": [
+          4.24,
+          3.5,
+          0.9112
+        ],
+        "compression_crosshead": [
+          4.7,
+          5.8,
+          1.75
+        ],
+        "compression_guard": [
+          4.2700000000000005,
+          5.8,
+          1.99
+        ]
+      },
+      "scope": "Initialization defaults before gravity/transport; not runtime pose correction"
+    }
+  ],
+  "world_networks": [
+    {
+      "schema_version": "physical-station-network-1",
+      "id": "materials-compact-room-v1",
+      "stations": [
+        {
+          "id": "preparation",
+          "bench_center_m": [
+            4.3,
+            1.0,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            3.85,
+            0.9,
+            0.856
+          ],
+          "dock_xy_m": [
+            3.3,
+            1.0
+          ]
+        },
+        {
+          "id": "measurement",
+          "bench_center_m": [
+            4.5,
+            2.7,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            4.05,
+            2.9000000000000004,
+            0.936
+          ],
+          "dock_xy_m": [
+            3.5,
+            2.7
+          ]
+        },
+        {
+          "id": "compression",
+          "bench_center_m": [
+            4.7,
+            4.4,
+            0.412
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.824
+          ],
+          "sample_position_m": [
+            4.452500000000001,
+            4.4,
+            0.844
+          ],
+          "dock_xy_m": [
+            3.6999999999999997,
+            4.4
+          ]
+        },
+        {
+          "id": "archive",
+          "bench_center_m": [
+            4.2,
+            6.1,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            3.75,
+            6.3,
+            0.856
+          ],
+          "dock_xy_m": [
+            3.1999999999999997,
+            6.1
+          ]
+        }
+      ],
+      "transfer": {
+        "source": "preparation",
+        "destination": "measurement",
+        "waypoints_m": [
+          [
+            3.0,
+            1.0
+          ],
+          [
+            3.2,
+            2.7
+          ],
+          [
+            3.5,
+            2.7
+          ]
+        ]
+      },
+      "subsequent_transfers": [
+        {
+          "source": "measurement",
+          "destination": "compression",
+          "waypoints_m": [
+            [
+              3.2,
+              2.7
+            ],
+            [
+              3.4,
+              4.4
+            ],
+            [
+              3.6999999999999997,
+              4.4
+            ]
+          ]
+        },
+        {
+          "source": "compression",
+          "destination": "archive",
+          "waypoints_m": [
+            [
+              3.4,
+              4.4
+            ],
+            [
+              3.1725000001490113,
+              4.902500000149012
+            ],
+            [
+              2.9,
+              6.1
+            ],
+            [
+              3.1999999999999997,
+              6.1
+            ]
+          ]
+        }
+      ],
+      "additional_transfers": [
+        {
+          "source": "compression",
+          "destination": "measurement",
+          "waypoints_m": [
+            [
+              3.4,
+              4.4
+            ],
+            [
+              3.2,
+              2.7
+            ],
+            [
+              3.5,
+              2.7
+            ]
+          ]
+        },
+        {
+          "source": "measurement",
+          "destination": "archive",
+          "waypoints_m": [
+            [
+              3.2,
+              2.7
+            ],
+            [
+              2.9,
+              6.1
+            ],
+            [
+              3.1999999999999997,
+              6.1
+            ]
+          ]
+        }
+      ],
+      "transport_tcp_offset_m": [
+        0.3,
+        0.0,
+        0.95
+      ],
+      "environment_spacing_m": 14.0,
+      "dock_staging_clearance_m": 0.3,
+      "contact_partners": [
+        "Bench0",
+        "Bench1",
+        "Bench2",
+        "Bench3",
+        "Bench4",
+        "Bench5",
+        "Bench6",
+        "Bench7",
+        "RoomShell",
+        "CompressionPad",
+        "CompressionCrosshead",
+        "CompressionGuard",
+        "TargetTray",
+        "DiagnosticSupport",
+        "TransferPad1"
+      ],
+      "observer_camera": {
+        "eye_m": [
+          -6.0,
+          -3.0,
+          8.0
+        ],
+        "target_m": [
+          2.5,
+          4.0,
+          0.75
+        ],
+        "resolution_px": [
+          1200,
+          900
+        ]
+      },
+      "spatial_instrument": {
+        "station": "compression",
+        "archive_station": "archive",
+        "pad_prim": "CompressionPad",
+        "crosshead_prim": "CompressionCrosshead",
+        "lower_surface_z_m": 0.824,
+        "open_crosshead_z_m": 1.75,
+        "upper_offset_z_m": -0.16,
+        "material": {
+          "young_pa": 50000.0,
+          "poisson": 0.3,
+          "cells": 5
+        },
+        "representation": "rigid_handling_proxy_with_separate_spatial_process"
+      },
+      "compression_guard": {
+        "prim": "CompressionGuard",
+        "open_z_m": 1.99,
+        "closed_z_m": 1.09
+      },
+      "room": {
+        "size_m": [
+          12.0,
+          10.0
+        ],
+        "physical_route": [
+          "preparation",
+          "measurement",
+          "compression",
+          "archive"
+        ],
+        "workstations": [
+          {
+            "id": "preparation",
+            "process_connected": true
+          },
+          {
+            "id": "measurement",
+            "process_connected": true
+          },
+          {
+            "id": "compression",
+            "process_connected": true
+          },
+          {
+            "id": "archive",
+            "process_connected": true
+          },
+          {
+            "id": "printer_a",
+            "process_connected": false
+          },
+          {
+            "id": "printer_b",
+            "process_connected": false
+          },
+          {
+            "id": "supplies",
+            "process_connected": false
+          },
+          {
+            "id": "quarantine",
+            "process_connected": false
+          }
+        ],
+        "geometry_status": "Original unbranded detailed compression frame, two added monitored housing colliders; dynamic qualification required",
+        "process_limits": "Capped voxel-resolved synthetic elastic architectures, <=10% strain; rigid envelope handling collider, separate spatial process; no self-contact/fracture/plasticity calibration",
+        "render_adaptation": "Lower-opacity, smoother preview-surface guard for mechanism visibility; physical collision/material bindings unchanged; native camera review required",
+        "layout_configuration": {
+          "schema_version": "native-room-layout-1",
+          "id": "materials-compact-room-v1",
+          "offsets_xy_m": {
+            "preparation": [
+              0.0,
+              0.0
+            ],
+            "measurement": [
+              0.2,
+              -0.3
+            ],
+            "compression": [
+              0.4,
+              -0.6
+            ],
+            "archive": [
+              -0.1,
+              -0.9
+            ]
+          },
+          "obstacles": []
+        },
+        "layout_qualification": "Built configuration; native physics qualification required",
+        "route_compilation": {
+          "provider": "declared_geometry_visibility_graph_v1",
+          "transit_radius_m": 0.55,
+          "corner_buffer_m": 0.02,
+          "straight_docking_half_extent_m": [
+            0.4,
+            0.36
+          ],
+          "scope": "Configuration geometry only; no online sensing, learned control or manipulation qualification",
+          "routes": [
+            {
+              "source": "preparation",
+              "destination": "measurement",
+              "path_length_m": 2.311724276862369,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "measurement",
+              "destination": "compression",
+              "path_length_m": 2.3117242768623685,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "compression",
+              "destination": "archive",
+              "path_length_m": 2.3797133361051848,
+              "transit_waypoints": 3,
+              "straight_transit_blocked": true
+            },
+            {
+              "source": "compression",
+              "destination": "measurement",
+              "path_length_m": 2.3117242768623685,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "measurement",
+              "destination": "archive",
+              "path_length_m": 4.013209633175201,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            }
+          ]
+        }
+      },
+      "spatial_architectures": [
+        {
+          "id": "world-0-bcc-porous-001",
+          "geometry": {
+            "type": "bcc",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "relative_radius": 0.16
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-1-schwarz_p-porous-001",
+          "geometry": {
+            "type": "schwarz_p",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "level_band": 0.65
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-2-schwarz_p-porous-001",
+          "geometry": {
+            "type": "schwarz_p",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "level_band": 0.65
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-3-bcc-porous-001",
+          "geometry": {
+            "type": "bcc",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "relative_radius": 0.16
+          },
+          "solid_density_kg_m3": 500.0
+        }
+      ],
+      "instrument_detail": {
+        "schema_version": "native-instrument-detail-1",
+        "monitor": "compression_frame",
+        "live_readout": true
+      }
+    },
+    {
+      "schema_version": "physical-station-network-1",
+      "id": "materials-distributed-room-v1",
+      "stations": [
+        {
+          "id": "preparation",
+          "bench_center_m": [
+            4.3,
+            1.0,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            3.85,
+            0.9,
+            0.856
+          ],
+          "dock_xy_m": [
+            3.3,
+            1.0
+          ]
+        },
+        {
+          "id": "measurement",
+          "bench_center_m": [
+            4.6499999999999995,
+            3.3,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            4.2,
+            3.5,
+            0.936
+          ],
+          "dock_xy_m": [
+            3.65,
+            3.3
+          ]
+        },
+        {
+          "id": "compression",
+          "bench_center_m": [
+            4.85,
+            5.8,
+            0.412
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.824
+          ],
+          "sample_position_m": [
+            4.6025,
+            5.8,
+            0.844
+          ],
+          "dock_xy_m": [
+            3.8499999999999996,
+            5.8
+          ]
+        },
+        {
+          "id": "archive",
+          "bench_center_m": [
+            4.55,
+            8.0,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            4.1,
+            8.2,
+            0.856
+          ],
+          "dock_xy_m": [
+            3.55,
+            8.0
+          ]
+        }
+      ],
+      "transfer": {
+        "source": "preparation",
+        "destination": "measurement",
+        "waypoints_m": [
+          [
+            3.0,
+            1.0
+          ],
+          [
+            3.35,
+            3.3
+          ],
+          [
+            3.65,
+            3.3
+          ]
+        ]
+      },
+      "subsequent_transfers": [
+        {
+          "source": "measurement",
+          "destination": "compression",
+          "waypoints_m": [
+            [
+              3.35,
+              3.3
+            ],
+            [
+              1.8800000059604642,
+              3.3299999940395355
+            ],
+            [
+              1.8800000059604642,
+              5.270000005960464
+            ],
+            [
+              3.55,
+              5.8
+            ],
+            [
+              3.8499999999999996,
+              5.8
+            ]
+          ]
+        },
+        {
+          "source": "compression",
+          "destination": "archive",
+          "waypoints_m": [
+            [
+              3.55,
+              5.8
+            ],
+            [
+              3.25,
+              8.0
+            ],
+            [
+              3.55,
+              8.0
+            ]
+          ]
+        }
+      ],
+      "additional_transfers": [
+        {
+          "source": "compression",
+          "destination": "measurement",
+          "waypoints_m": [
+            [
+              3.55,
+              5.8
+            ],
+            [
+              1.8800000059604642,
+              5.270000005960464
+            ],
+            [
+              1.8800000059604642,
+              3.3299999940395355
+            ],
+            [
+              3.35,
+              3.3
+            ],
+            [
+              3.65,
+              3.3
+            ]
+          ]
+        },
+        {
+          "source": "measurement",
+          "destination": "archive",
+          "waypoints_m": [
+            [
+              3.35,
+              3.3
+            ],
+            [
+              1.8800000059604642,
+              3.3299999940395355
+            ],
+            [
+              1.8800000059604642,
+              5.270000005960464
+            ],
+            [
+              3.25,
+              8.0
+            ],
+            [
+              3.55,
+              8.0
+            ]
+          ]
+        }
+      ],
+      "transport_tcp_offset_m": [
+        0.3,
+        0.0,
+        0.95
+      ],
+      "environment_spacing_m": 14.0,
+      "dock_staging_clearance_m": 0.3,
+      "contact_partners": [
+        "Bench0",
+        "Bench1",
+        "Bench2",
+        "Bench3",
+        "Bench4",
+        "Bench5",
+        "Bench6",
+        "Bench7",
+        "RoomShell",
+        "CompressionPad",
+        "CompressionCrosshead",
+        "CompressionGuard",
+        "TargetTray",
+        "DiagnosticSupport",
+        "TransferPad1"
+      ],
+      "observer_camera": {
+        "eye_m": [
+          -6.0,
+          -3.0,
+          8.0
+        ],
+        "target_m": [
+          2.5,
+          4.0,
+          0.75
+        ],
+        "resolution_px": [
+          1200,
+          900
+        ]
+      },
+      "spatial_instrument": {
+        "station": "compression",
+        "archive_station": "archive",
+        "pad_prim": "CompressionPad",
+        "crosshead_prim": "CompressionCrosshead",
+        "lower_surface_z_m": 0.824,
+        "open_crosshead_z_m": 1.75,
+        "upper_offset_z_m": -0.16,
+        "material": {
+          "young_pa": 50000.0,
+          "poisson": 0.3,
+          "cells": 5
+        },
+        "representation": "rigid_handling_proxy_with_separate_spatial_process"
+      },
+      "compression_guard": {
+        "prim": "CompressionGuard",
+        "open_z_m": 1.99,
+        "closed_z_m": 1.09
+      },
+      "room": {
+        "size_m": [
+          12.0,
+          10.0
+        ],
+        "physical_route": [
+          "preparation",
+          "measurement",
+          "compression",
+          "archive"
+        ],
+        "workstations": [
+          {
+            "id": "preparation",
+            "process_connected": true
+          },
+          {
+            "id": "measurement",
+            "process_connected": true
+          },
+          {
+            "id": "compression",
+            "process_connected": true
+          },
+          {
+            "id": "archive",
+            "process_connected": true
+          },
+          {
+            "id": "printer_a",
+            "process_connected": false
+          },
+          {
+            "id": "printer_b",
+            "process_connected": false
+          },
+          {
+            "id": "supplies",
+            "process_connected": false
+          },
+          {
+            "id": "quarantine",
+            "process_connected": false
+          }
+        ],
+        "geometry_status": "Original unbranded detailed compression frame, two added monitored housing colliders; dynamic qualification required",
+        "process_limits": "Capped voxel-resolved synthetic elastic architectures, <=10% strain; rigid envelope handling collider, separate spatial process; no self-contact/fracture/plasticity calibration",
+        "render_adaptation": "Lower-opacity, smoother preview-surface guard for mechanism visibility; physical collision/material bindings unchanged; native camera review required",
+        "layout_configuration": {
+          "schema_version": "native-room-layout-1",
+          "id": "materials-distributed-room-v1",
+          "offsets_xy_m": {
+            "preparation": [
+              0.0,
+              0.0
+            ],
+            "measurement": [
+              0.35,
+              0.3
+            ],
+            "compression": [
+              0.55,
+              0.8
+            ],
+            "archive": [
+              0.25,
+              1.0
+            ]
+          },
+          "obstacles": [
+            {
+              "id": "AisleServiceCart",
+              "center_m": [
+                2.8,
+                4.3,
+                0.45
+              ],
+              "size_m": [
+                0.7,
+                0.8,
+                0.9
+              ]
+            }
+          ]
+        },
+        "layout_qualification": "Built configuration; native physics qualification required",
+        "route_compilation": {
+          "provider": "declared_geometry_visibility_graph_v1",
+          "transit_radius_m": 0.55,
+          "corner_buffer_m": 0.02,
+          "straight_docking_half_extent_m": [
+            0.4,
+            0.36
+          ],
+          "scope": "Configuration geometry only; no online sensing, learned control or manipulation qualification",
+          "routes": [
+            {
+              "source": "preparation",
+              "destination": "measurement",
+              "path_length_m": 2.926478024826368,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "measurement",
+              "destination": "compression",
+              "path_length_m": 5.7623905617864,
+              "transit_waypoints": 4,
+              "straight_transit_blocked": true
+            },
+            {
+              "source": "compression",
+              "destination": "archive",
+              "path_length_m": 2.8203603311174517,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "compression",
+              "destination": "measurement",
+              "path_length_m": 5.7623905617864,
+              "transit_waypoints": 4,
+              "straight_transit_blocked": true
+            },
+            {
+              "source": "measurement",
+              "destination": "archive",
+              "path_length_m": 7.064778219575113,
+              "transit_waypoints": 4,
+              "straight_transit_blocked": true
+            }
+          ]
+        }
+      },
+      "spatial_architectures": [
+        {
+          "id": "world-0-bcc-porous-001",
+          "geometry": {
+            "type": "bcc",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "relative_radius": 0.16
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-1-schwarz_p-porous-001",
+          "geometry": {
+            "type": "schwarz_p",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "level_band": 0.65
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-2-schwarz_p-porous-001",
+          "geometry": {
+            "type": "schwarz_p",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "level_band": 0.65
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-3-bcc-porous-001",
+          "geometry": {
+            "type": "bcc",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "relative_radius": 0.16
+          },
+          "solid_density_kg_m3": 500.0
+        }
+      ],
+      "instrument_detail": {
+        "schema_version": "native-instrument-detail-1",
+        "monitor": "compression_frame",
+        "live_readout": true
+      }
+    },
+    {
+      "schema_version": "physical-station-network-1",
+      "id": "materials-compact-room-v1",
+      "stations": [
+        {
+          "id": "preparation",
+          "bench_center_m": [
+            4.3,
+            1.0,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            3.85,
+            0.9,
+            0.856
+          ],
+          "dock_xy_m": [
+            3.3,
+            1.0
+          ]
+        },
+        {
+          "id": "measurement",
+          "bench_center_m": [
+            4.5,
+            2.7,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            4.05,
+            2.9000000000000004,
+            0.936
+          ],
+          "dock_xy_m": [
+            3.5,
+            2.7
+          ]
+        },
+        {
+          "id": "compression",
+          "bench_center_m": [
+            4.7,
+            4.4,
+            0.412
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.824
+          ],
+          "sample_position_m": [
+            4.452500000000001,
+            4.4,
+            0.844
+          ],
+          "dock_xy_m": [
+            3.6999999999999997,
+            4.4
+          ]
+        },
+        {
+          "id": "archive",
+          "bench_center_m": [
+            4.2,
+            6.1,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            3.75,
+            6.3,
+            0.856
+          ],
+          "dock_xy_m": [
+            3.1999999999999997,
+            6.1
+          ]
+        }
+      ],
+      "transfer": {
+        "source": "preparation",
+        "destination": "measurement",
+        "waypoints_m": [
+          [
+            3.0,
+            1.0
+          ],
+          [
+            3.2,
+            2.7
+          ],
+          [
+            3.5,
+            2.7
+          ]
+        ]
+      },
+      "subsequent_transfers": [
+        {
+          "source": "measurement",
+          "destination": "compression",
+          "waypoints_m": [
+            [
+              3.2,
+              2.7
+            ],
+            [
+              3.4,
+              4.4
+            ],
+            [
+              3.6999999999999997,
+              4.4
+            ]
+          ]
+        },
+        {
+          "source": "compression",
+          "destination": "archive",
+          "waypoints_m": [
+            [
+              3.4,
+              4.4
+            ],
+            [
+              3.1725000001490113,
+              4.902500000149012
+            ],
+            [
+              2.9,
+              6.1
+            ],
+            [
+              3.1999999999999997,
+              6.1
+            ]
+          ]
+        }
+      ],
+      "additional_transfers": [
+        {
+          "source": "compression",
+          "destination": "measurement",
+          "waypoints_m": [
+            [
+              3.4,
+              4.4
+            ],
+            [
+              3.2,
+              2.7
+            ],
+            [
+              3.5,
+              2.7
+            ]
+          ]
+        },
+        {
+          "source": "measurement",
+          "destination": "archive",
+          "waypoints_m": [
+            [
+              3.2,
+              2.7
+            ],
+            [
+              2.9,
+              6.1
+            ],
+            [
+              3.1999999999999997,
+              6.1
+            ]
+          ]
+        }
+      ],
+      "transport_tcp_offset_m": [
+        0.3,
+        0.0,
+        0.95
+      ],
+      "environment_spacing_m": 14.0,
+      "dock_staging_clearance_m": 0.3,
+      "contact_partners": [
+        "Bench0",
+        "Bench1",
+        "Bench2",
+        "Bench3",
+        "Bench4",
+        "Bench5",
+        "Bench6",
+        "Bench7",
+        "RoomShell",
+        "CompressionPad",
+        "CompressionCrosshead",
+        "CompressionGuard",
+        "TargetTray",
+        "DiagnosticSupport",
+        "TransferPad1"
+      ],
+      "observer_camera": {
+        "eye_m": [
+          -6.0,
+          -3.0,
+          8.0
+        ],
+        "target_m": [
+          2.5,
+          4.0,
+          0.75
+        ],
+        "resolution_px": [
+          1200,
+          900
+        ]
+      },
+      "spatial_instrument": {
+        "station": "compression",
+        "archive_station": "archive",
+        "pad_prim": "CompressionPad",
+        "crosshead_prim": "CompressionCrosshead",
+        "lower_surface_z_m": 0.824,
+        "open_crosshead_z_m": 1.75,
+        "upper_offset_z_m": -0.16,
+        "material": {
+          "young_pa": 50000.0,
+          "poisson": 0.3,
+          "cells": 5
+        },
+        "representation": "rigid_handling_proxy_with_separate_spatial_process"
+      },
+      "compression_guard": {
+        "prim": "CompressionGuard",
+        "open_z_m": 1.99,
+        "closed_z_m": 1.09
+      },
+      "room": {
+        "size_m": [
+          12.0,
+          10.0
+        ],
+        "physical_route": [
+          "preparation",
+          "measurement",
+          "compression",
+          "archive"
+        ],
+        "workstations": [
+          {
+            "id": "preparation",
+            "process_connected": true
+          },
+          {
+            "id": "measurement",
+            "process_connected": true
+          },
+          {
+            "id": "compression",
+            "process_connected": true
+          },
+          {
+            "id": "archive",
+            "process_connected": true
+          },
+          {
+            "id": "printer_a",
+            "process_connected": false
+          },
+          {
+            "id": "printer_b",
+            "process_connected": false
+          },
+          {
+            "id": "supplies",
+            "process_connected": false
+          },
+          {
+            "id": "quarantine",
+            "process_connected": false
+          }
+        ],
+        "geometry_status": "Original unbranded detailed compression frame, two added monitored housing colliders; dynamic qualification required",
+        "process_limits": "Capped voxel-resolved synthetic elastic architectures, <=10% strain; rigid envelope handling collider, separate spatial process; no self-contact/fracture/plasticity calibration",
+        "render_adaptation": "Lower-opacity, smoother preview-surface guard for mechanism visibility; physical collision/material bindings unchanged; native camera review required",
+        "layout_configuration": {
+          "schema_version": "native-room-layout-1",
+          "id": "materials-compact-room-v1",
+          "offsets_xy_m": {
+            "preparation": [
+              0.0,
+              0.0
+            ],
+            "measurement": [
+              0.2,
+              -0.3
+            ],
+            "compression": [
+              0.4,
+              -0.6
+            ],
+            "archive": [
+              -0.1,
+              -0.9
+            ]
+          },
+          "obstacles": []
+        },
+        "layout_qualification": "Built configuration; native physics qualification required",
+        "route_compilation": {
+          "provider": "declared_geometry_visibility_graph_v1",
+          "transit_radius_m": 0.55,
+          "corner_buffer_m": 0.02,
+          "straight_docking_half_extent_m": [
+            0.4,
+            0.36
+          ],
+          "scope": "Configuration geometry only; no online sensing, learned control or manipulation qualification",
+          "routes": [
+            {
+              "source": "preparation",
+              "destination": "measurement",
+              "path_length_m": 2.311724276862369,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "measurement",
+              "destination": "compression",
+              "path_length_m": 2.3117242768623685,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "compression",
+              "destination": "archive",
+              "path_length_m": 2.3797133361051848,
+              "transit_waypoints": 3,
+              "straight_transit_blocked": true
+            },
+            {
+              "source": "compression",
+              "destination": "measurement",
+              "path_length_m": 2.3117242768623685,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "measurement",
+              "destination": "archive",
+              "path_length_m": 4.013209633175201,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            }
+          ]
+        }
+      },
+      "spatial_architectures": [
+        {
+          "id": "world-0-bcc-porous-001",
+          "geometry": {
+            "type": "bcc",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "relative_radius": 0.16
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-1-schwarz_p-porous-001",
+          "geometry": {
+            "type": "schwarz_p",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "level_band": 0.65
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-2-schwarz_p-porous-001",
+          "geometry": {
+            "type": "schwarz_p",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "level_band": 0.65
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-3-bcc-porous-001",
+          "geometry": {
+            "type": "bcc",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "relative_radius": 0.16
+          },
+          "solid_density_kg_m3": 500.0
+        }
+      ],
+      "instrument_detail": {
+        "schema_version": "native-instrument-detail-1",
+        "monitor": "compression_frame",
+        "live_readout": true
+      }
+    },
+    {
+      "schema_version": "physical-station-network-1",
+      "id": "materials-distributed-room-v1",
+      "stations": [
+        {
+          "id": "preparation",
+          "bench_center_m": [
+            4.3,
+            1.0,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            3.85,
+            0.9,
+            0.856
+          ],
+          "dock_xy_m": [
+            3.3,
+            1.0
+          ]
+        },
+        {
+          "id": "measurement",
+          "bench_center_m": [
+            4.6499999999999995,
+            3.3,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            4.2,
+            3.5,
+            0.936
+          ],
+          "dock_xy_m": [
+            3.65,
+            3.3
+          ]
+        },
+        {
+          "id": "compression",
+          "bench_center_m": [
+            4.85,
+            5.8,
+            0.412
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.824
+          ],
+          "sample_position_m": [
+            4.6025,
+            5.8,
+            0.844
+          ],
+          "dock_xy_m": [
+            3.8499999999999996,
+            5.8
+          ]
+        },
+        {
+          "id": "archive",
+          "bench_center_m": [
+            4.55,
+            8.0,
+            0.41
+          ],
+          "bench_size_m": [
+            1.0,
+            1.4,
+            0.82
+          ],
+          "sample_position_m": [
+            4.1,
+            8.2,
+            0.856
+          ],
+          "dock_xy_m": [
+            3.55,
+            8.0
+          ]
+        }
+      ],
+      "transfer": {
+        "source": "preparation",
+        "destination": "measurement",
+        "waypoints_m": [
+          [
+            3.0,
+            1.0
+          ],
+          [
+            3.35,
+            3.3
+          ],
+          [
+            3.65,
+            3.3
+          ]
+        ]
+      },
+      "subsequent_transfers": [
+        {
+          "source": "measurement",
+          "destination": "compression",
+          "waypoints_m": [
+            [
+              3.35,
+              3.3
+            ],
+            [
+              1.8800000059604642,
+              3.3299999940395355
+            ],
+            [
+              1.8800000059604642,
+              5.270000005960464
+            ],
+            [
+              3.55,
+              5.8
+            ],
+            [
+              3.8499999999999996,
+              5.8
+            ]
+          ]
+        },
+        {
+          "source": "compression",
+          "destination": "archive",
+          "waypoints_m": [
+            [
+              3.55,
+              5.8
+            ],
+            [
+              3.25,
+              8.0
+            ],
+            [
+              3.55,
+              8.0
+            ]
+          ]
+        }
+      ],
+      "additional_transfers": [
+        {
+          "source": "compression",
+          "destination": "measurement",
+          "waypoints_m": [
+            [
+              3.55,
+              5.8
+            ],
+            [
+              1.8800000059604642,
+              5.270000005960464
+            ],
+            [
+              1.8800000059604642,
+              3.3299999940395355
+            ],
+            [
+              3.35,
+              3.3
+            ],
+            [
+              3.65,
+              3.3
+            ]
+          ]
+        },
+        {
+          "source": "measurement",
+          "destination": "archive",
+          "waypoints_m": [
+            [
+              3.35,
+              3.3
+            ],
+            [
+              1.8800000059604642,
+              3.3299999940395355
+            ],
+            [
+              1.8800000059604642,
+              5.270000005960464
+            ],
+            [
+              3.25,
+              8.0
+            ],
+            [
+              3.55,
+              8.0
+            ]
+          ]
+        }
+      ],
+      "transport_tcp_offset_m": [
+        0.3,
+        0.0,
+        0.95
+      ],
+      "environment_spacing_m": 14.0,
+      "dock_staging_clearance_m": 0.3,
+      "contact_partners": [
+        "Bench0",
+        "Bench1",
+        "Bench2",
+        "Bench3",
+        "Bench4",
+        "Bench5",
+        "Bench6",
+        "Bench7",
+        "RoomShell",
+        "CompressionPad",
+        "CompressionCrosshead",
+        "CompressionGuard",
+        "TargetTray",
+        "DiagnosticSupport",
+        "TransferPad1"
+      ],
+      "observer_camera": {
+        "eye_m": [
+          -6.0,
+          -3.0,
+          8.0
+        ],
+        "target_m": [
+          2.5,
+          4.0,
+          0.75
+        ],
+        "resolution_px": [
+          1200,
+          900
+        ]
+      },
+      "spatial_instrument": {
+        "station": "compression",
+        "archive_station": "archive",
+        "pad_prim": "CompressionPad",
+        "crosshead_prim": "CompressionCrosshead",
+        "lower_surface_z_m": 0.824,
+        "open_crosshead_z_m": 1.75,
+        "upper_offset_z_m": -0.16,
+        "material": {
+          "young_pa": 50000.0,
+          "poisson": 0.3,
+          "cells": 5
+        },
+        "representation": "rigid_handling_proxy_with_separate_spatial_process"
+      },
+      "compression_guard": {
+        "prim": "CompressionGuard",
+        "open_z_m": 1.99,
+        "closed_z_m": 1.09
+      },
+      "room": {
+        "size_m": [
+          12.0,
+          10.0
+        ],
+        "physical_route": [
+          "preparation",
+          "measurement",
+          "compression",
+          "archive"
+        ],
+        "workstations": [
+          {
+            "id": "preparation",
+            "process_connected": true
+          },
+          {
+            "id": "measurement",
+            "process_connected": true
+          },
+          {
+            "id": "compression",
+            "process_connected": true
+          },
+          {
+            "id": "archive",
+            "process_connected": true
+          },
+          {
+            "id": "printer_a",
+            "process_connected": false
+          },
+          {
+            "id": "printer_b",
+            "process_connected": false
+          },
+          {
+            "id": "supplies",
+            "process_connected": false
+          },
+          {
+            "id": "quarantine",
+            "process_connected": false
+          }
+        ],
+        "geometry_status": "Original unbranded detailed compression frame, two added monitored housing colliders; dynamic qualification required",
+        "process_limits": "Capped voxel-resolved synthetic elastic architectures, <=10% strain; rigid envelope handling collider, separate spatial process; no self-contact/fracture/plasticity calibration",
+        "render_adaptation": "Lower-opacity, smoother preview-surface guard for mechanism visibility; physical collision/material bindings unchanged; native camera review required",
+        "layout_configuration": {
+          "schema_version": "native-room-layout-1",
+          "id": "materials-distributed-room-v1",
+          "offsets_xy_m": {
+            "preparation": [
+              0.0,
+              0.0
+            ],
+            "measurement": [
+              0.35,
+              0.3
+            ],
+            "compression": [
+              0.55,
+              0.8
+            ],
+            "archive": [
+              0.25,
+              1.0
+            ]
+          },
+          "obstacles": [
+            {
+              "id": "AisleServiceCart",
+              "center_m": [
+                2.8,
+                4.3,
+                0.45
+              ],
+              "size_m": [
+                0.7,
+                0.8,
+                0.9
+              ]
+            }
+          ]
+        },
+        "layout_qualification": "Built configuration; native physics qualification required",
+        "route_compilation": {
+          "provider": "declared_geometry_visibility_graph_v1",
+          "transit_radius_m": 0.55,
+          "corner_buffer_m": 0.02,
+          "straight_docking_half_extent_m": [
+            0.4,
+            0.36
+          ],
+          "scope": "Configuration geometry only; no online sensing, learned control or manipulation qualification",
+          "routes": [
+            {
+              "source": "preparation",
+              "destination": "measurement",
+              "path_length_m": 2.926478024826368,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "measurement",
+              "destination": "compression",
+              "path_length_m": 5.7623905617864,
+              "transit_waypoints": 4,
+              "straight_transit_blocked": true
+            },
+            {
+              "source": "compression",
+              "destination": "archive",
+              "path_length_m": 2.8203603311174517,
+              "transit_waypoints": 2,
+              "straight_transit_blocked": false
+            },
+            {
+              "source": "compression",
+              "destination": "measurement",
+              "path_length_m": 5.7623905617864,
+              "transit_waypoints": 4,
+              "straight_transit_blocked": true
+            },
+            {
+              "source": "measurement",
+              "destination": "archive",
+              "path_length_m": 7.064778219575113,
+              "transit_waypoints": 4,
+              "straight_transit_blocked": true
+            }
+          ]
+        }
+      },
+      "spatial_architectures": [
+        {
+          "id": "world-0-bcc-porous-001",
+          "geometry": {
+            "type": "bcc",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "relative_radius": 0.16
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-1-schwarz_p-porous-001",
+          "geometry": {
+            "type": "schwarz_p",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "level_band": 0.65
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-2-schwarz_p-porous-001",
+          "geometry": {
+            "type": "schwarz_p",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "level_band": 0.65
+          },
+          "solid_density_kg_m3": 500.0
+        },
+        {
+          "id": "world-3-bcc-porous-001",
+          "geometry": {
+            "type": "bcc",
+            "unit_cells": 2,
+            "resolution": 24,
+            "cap_layers": 1,
+            "relative_radius": 0.16
+          },
+          "solid_density_kg_m3": 500.0
+        }
+      ],
+      "instrument_detail": {
+        "schema_version": "native-instrument-detail-1",
+        "monitor": "compression_frame",
+        "live_readout": true
+      }
+    }
+  ],
+  "physics_replication_enabled": false,
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      7.0,
+      -7.0,
+      0.0
+    ],
+    [
+      7.0,
+      7.0,
+      0.0
+    ],
+    [
+      -7.0,
+      -7.0,
+      0.0
+    ],
+    [
+      -7.0,
+      7.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; reference scientific sequence; no learned robot policy",
+  "steps": 240,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [],
+      "status": "running"
+    },
+    {
+      "id": 1,
+      "events": [],
+      "status": "running"
+    },
+    {
+      "id": 2,
+      "events": [],
+      "status": "running"
+    },
+    {
+      "id": 3,
+      "events": [],
+      "status": "running"
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2",
+      "Bench3",
+      "Bench4",
+      "Bench5",
+      "Bench6",
+      "Bench7",
+      "RoomShell",
+      "CompressionPad",
+      "CompressionCrosshead",
+      "CompressionGuard",
+      "TargetTray",
+      "DiagnosticSupport",
+      "TransferPad1"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  },
+  "room": {
+    "size_m": [
+      12.0,
+      10.0
+    ],
+    "physical_route": [
+      "preparation",
+      "measurement",
+      "compression",
+      "archive"
+    ],
+    "workstations": [
+      {
+        "id": "preparation",
+        "process_connected": true
+      },
+      {
+        "id": "measurement",
+        "process_connected": true
+      },
+      {
+        "id": "compression",
+        "process_connected": true
+      },
+      {
+        "id": "archive",
+        "process_connected": true
+      },
+      {
+        "id": "printer_a",
+        "process_connected": false
+      },
+      {
+        "id": "printer_b",
+        "process_connected": false
+      },
+      {
+        "id": "supplies",
+        "process_connected": false
+      },
+      {
+        "id": "quarantine",
+        "process_connected": false
+      }
+    ],
+    "geometry_status": "Original unbranded detailed compression frame, two added monitored housing colliders; dynamic qualification required",
+    "process_limits": "Capped voxel-resolved synthetic elastic architectures, <=10% strain; rigid envelope handling collider, separate spatial process; no self-contact/fracture/plasticity calibration",
+    "render_adaptation": "Lower-opacity, smoother preview-surface guard for mechanism visibility; physical collision/material bindings unchanged; native camera review required",
+    "layout_configuration": {
+      "schema_version": "native-room-layout-1",
+      "id": "materials-compact-room-v1",
+      "offsets_xy_m": {
+        "preparation": [
+          0.0,
+          0.0
+        ],
+        "measurement": [
+          0.2,
+          -0.3
+        ],
+        "compression": [
+          0.4,
+          -0.6
+        ],
+        "archive": [
+          -0.1,
+          -0.9
+        ]
+      },
+      "obstacles": []
+    },
+    "layout_qualification": "Built configuration; native physics qualification required",
+    "route_compilation": {
+      "provider": "declared_geometry_visibility_graph_v1",
+      "transit_radius_m": 0.55,
+      "corner_buffer_m": 0.02,
+      "straight_docking_half_extent_m": [
+        0.4,
+        0.36
+      ],
+      "scope": "Configuration geometry only; no online sensing, learned control or manipulation qualification",
+      "routes": [
+        {
+          "source": "preparation",
+          "destination": "measurement",
+          "path_length_m": 2.311724276862369,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "measurement",
+          "destination": "compression",
+          "path_length_m": 2.3117242768623685,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "compression",
+          "destination": "archive",
+          "path_length_m": 2.3797133361051848,
+          "transit_waypoints": 3,
+          "straight_transit_blocked": true
+        },
+        {
+          "source": "compression",
+          "destination": "measurement",
+          "path_length_m": 2.3117242768623685,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "measurement",
+          "destination": "archive",
+          "path_length_m": 4.013209633175201,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        }
+      ]
+    }
+  },
+  "world_initialization_readbacks": [
+    {
+      "world": 0,
+      "actual_local_body_positions_m": {
+        "robot": [
+          3.300840377807617,
+          0.997429370880127,
+          0.18199755251407623
+        ],
+        "sample": [
+          3.8500003814697266,
+          0.9000000953674316,
+          0.8560000061988831
+        ],
+        "support": [
+          4.090000152587891,
+          2.9000000953674316,
+          0.9111999869346619
+        ],
+        "compression_crosshead": [
+          4.550000190734863,
+          4.400000095367432,
+          1.75
+        ],
+        "compression_guard": [
+          4.119999885559082,
+          4.400000095367432,
+          1.9900000095367432
+        ]
+      },
+      "declared_local_body_positions_m": {
+        "robot": [
+          3.3000001907348633,
+          1.0,
+          0.18000000715255737
+        ],
+        "sample": [
+          3.8500003814697266,
+          0.9000000953674316,
+          0.8560000061988831
+        ],
+        "support": [
+          4.090000152587891,
+          2.9000000953674316,
+          0.9111999869346619
+        ],
+        "compression_crosshead": [
+          4.550000190734863,
+          4.400000095367432,
+          1.75
+        ],
+        "compression_guard": [
+          4.119999885559082,
+          4.400000095367432,
+          1.9900000095367432
+        ]
+      },
+      "xy_error_m": {
+        "robot": 0.0027044497387013968,
+        "sample": 0.0,
+        "support": 0.0,
+        "compression_crosshead": 0.0,
+        "compression_guard": 0.0
+      }
+    },
+    {
+      "world": 1,
+      "actual_local_body_positions_m": {
+        "robot": [
+          3.3008928298950195,
+          0.9974331855773926,
+          0.1819976568222046
+        ],
+        "sample": [
+          3.8500003814697266,
+          0.9000000953674316,
+          0.8560000061988831
+        ],
+        "support": [
+          4.239999771118164,
+          3.5,
+          0.9111999869346619
+        ],
+        "compression_crosshead": [
+          4.699999809265137,
+          5.800000190734863,
+          1.75
+        ],
+        "compression_guard": [
+          4.270000457763672,
+          5.800000190734863,
+          1.9900000095367432
+        ]
+      },
+      "declared_local_body_positions_m": {
+        "robot": [
+          3.3000001907348633,
+          1.0,
+          0.18000000715255737
+        ],
+        "sample": [
+          3.8500003814697266,
+          0.9000000953674316,
+          0.8560000061988831
+        ],
+        "support": [
+          4.239999771118164,
+          3.5,
+          0.9111999869346619
+        ],
+        "compression_crosshead": [
+          4.699999809265137,
+          5.800000190734863,
+          1.75
+        ],
+        "compression_guard": [
+          4.270000457763672,
+          5.800000190734863,
+          1.9900000095367432
+        ]
+      },
+      "xy_error_m": {
+        "robot": 0.002717598379148385,
+        "sample": 0.0,
+        "support": 0.0,
+        "compression_crosshead": 0.0,
+        "compression_guard": 0.0
+      }
+    },
+    {
+      "world": 2,
+      "actual_local_body_positions_m": {
+        "robot": [
+          3.3008642196655273,
+          0.9974279403686523,
+          0.18199941515922546
+        ],
+        "sample": [
+          3.8499999046325684,
+          0.9000000953674316,
+          0.8560000061988831
+        ],
+        "support": [
+          4.090000152587891,
+          2.9000000953674316,
+          0.9111999869346619
+        ],
+        "compression_crosshead": [
+          4.550000190734863,
+          4.400000095367432,
+          1.75
+        ],
+        "compression_guard": [
+          4.119999885559082,
+          4.400000095367432,
+          1.9900000095367432
+        ]
+      },
+      "declared_local_body_positions_m": {
+        "robot": [
+          3.299999952316284,
+          1.0,
+          0.18000000715255737
+        ],
+        "sample": [
+          3.8499999046325684,
+          0.9000000953674316,
+          0.8560000061988831
+        ],
+        "support": [
+          4.090000152587891,
+          2.9000000953674316,
+          0.9111999869346619
+        ],
+        "compression_crosshead": [
+          4.550000190734863,
+          4.400000095367432,
+          1.75
+        ],
+        "compression_guard": [
+          4.119999885559082,
+          4.400000095367432,
+          1.9900000095367432
+        ]
+      },
+      "xy_error_m": {
+        "robot": 0.0027133832752075492,
+        "sample": 0.0,
+        "support": 0.0,
+        "compression_crosshead": 0.0,
+        "compression_guard": 0.0
+      }
+    },
+    {
+      "world": 3,
+      "actual_local_body_positions_m": {
+        "robot": [
+          3.300931930541992,
+          0.997434139251709,
+          0.18199948966503143
+        ],
+        "sample": [
+          3.8499999046325684,
+          0.9000000953674316,
+          0.8560000061988831
+        ],
+        "support": [
+          4.239999771118164,
+          3.5,
+          0.9111999869346619
+        ],
+        "compression_crosshead": [
+          4.699999809265137,
+          5.800000190734863,
+          1.75
+        ],
+        "compression_guard": [
+          4.269999980926514,
+          5.800000190734863,
+          1.9900000095367432
+        ]
+      },
+      "declared_local_body_positions_m": {
+        "robot": [
+          3.299999952316284,
+          1.0,
+          0.18000000715255737
+        ],
+        "sample": [
+          3.8499999046325684,
+          0.9000000953674316,
+          0.8560000061988831
+        ],
+        "support": [
+          4.239999771118164,
+          3.5,
+          0.9111999869346619
+        ],
+        "compression_crosshead": [
+          4.699999809265137,
+          5.800000190734863,
+          1.75
+        ],
+        "compression_guard": [
+          4.269999980926514,
+          5.800000190734863,
+          1.9900000095367432
+        ]
+      },
+      "xy_error_m": {
+        "robot": 0.002729876332879271,
+        "sample": 0.0,
+        "support": 0.0,
+        "compression_crosshead": 0.0,
+        "compression_guard": 0.0
+      }
+    }
+  ],
+  "peak_workstation_contact_N": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "initial_sample_positions_m": [
+    [
+      3.8500003814697266,
+      0.9000000953674316,
+      0.8560000061988831
+    ],
+    [
+      3.8500003814697266,
+      0.9000000953674316,
+      0.8560000061988831
+    ],
+    [
+      3.8499999046325684,
+      0.9000000953674316,
+      0.8560000061988831
+    ],
+    [
+      3.8499999046325684,
+      0.9000000953674316,
+      0.8560000061988831
+    ]
+  ],
+  "contact_matrix_shape": [
+    4,
+    1,
+    6,
+    3
+  ]
+}

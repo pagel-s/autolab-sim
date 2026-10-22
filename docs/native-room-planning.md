@@ -1,6 +1,6 @@
 # Model planning in furnished spatial-material laboratories
 
-Updated 22 October 2026. Implementation and software checks passed. The first real-model physical campaign is running; no completed campaign or rehearsal benefit is claimed.
+Updated 22 October 2026. The first real-model campaign completed with two unscored budget failures and 106 passed integrity checks. No scientific completion or rehearsal benefit is claimed.
 
 ## What this connects
 
@@ -43,12 +43,12 @@ The new physical-plan auditor passed 83 checks on unchanged completed distribute
 
 Software qualification `native-labs-software-056` passed 402 tests before launch; qualification 057 renewed all 402 on the final readiness-gate revision. Undefined-name and both modified viewer JavaScript syntax checks passed. These checks do not substitute for a completed new physical/model campaign.
 
-Readiness separately tracks `furnished_room_real_model_plan_execution` and `furnished_room_model_selected_rehearsal_revision`. The first can accept an honestly audited invalid/unscored model outcome; the second requires actual model-selected rehearsal, a changed procedure and two valid target-strain evaluation episodes. Both are pending during the current run. Use `--room-plan-campaign` on `check_lab_readiness.py` to explicitly select a later campaign; do not relabel an earlier direct run as rehearsal.
+Readiness separately tracks `furnished_room_real_model_plan_execution` and `furnished_room_model_selected_rehearsal_revision`. The first can accept honestly audited invalid/unscored outcomes; the second requires actual selected rehearsal, revision and two valid target-strain evaluation episodes. The first passed under the campaign's recorded source; the second did not. Its readiness snapshot was preserved before the heterogeneous runtime revision; source changes can reopen gates. Use `--room-plan-campaign` to explicitly select later evidence; do not relabel a direct run as rehearsal.
 
 ## Current execution and viewing
 
-`native-room-plan-campaign-001` started at 10:05 UTC on 22 October. The pinned 4B model authored eleven commands and declined rehearsal. Its model service exited normally and the two furnished evaluation rooms are executing. The plan repeats support withdrawal after a fresh weighing; the real environment will assess the resulting freshness and acceptance. No correction was inserted. The run is not yet qualified, and this campaign cannot establish model-selected rehearsal use because it declined that branch.
+`native-room-plan-campaign-001` completed after starting at 10:05 UTC on 22 October. The pinned 4B model authored eleven commands and declined rehearsal (773 input / 220 output tokens, 3.38 s inference). Both rooms reached and ran the real 3D instrument. Its second support withdrawal invalidated the fresh mass; acceptance was refused and both budgets exhausted. There were zero valid/invalid accepted conclusions and two unscored outcomes over 68,880 shared physics steps, with zero monitored robot/workstation contacts. The physical audit passed 87 checks and campaign audit passed 106. SDK/model ownership closed normally. No repair was inserted: scientific completion failed while execution integrity passed. This cannot establish selected rehearsal use.
 
 [Open the actual full-room model run](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-plan-campaign-001%2Ffinal-execution%2Fsession%2Fphysical). The observer shows model rationale as an unverified statement, exact submitted actions, room cameras and eventual evidence. On completed instrument jobs, **Orbit this actual instrument job in 3D** opens exact solver snapshots. A progress file alone never proves liveness; a completed process does not establish scientific success.
 
-Agent-selected rehearsal/revision in these rooms, scientifically useful autonomy, heterogeneous room layouts in one GPU batch, full mobile Arena integration, Cosmos recovery, richer functional instruments and the remaining biology/material extensions all remain active work.
+Agent-selected rehearsal/revision, scientifically useful autonomy, full mobile Arena integration, Cosmos recovery, richer instruments and biology/material extensions remain active. [Heterogeneous rooms](heterogeneous-native-labs.md) passed native scene/body qualification; their complete four-room workflow is running and unqualified.

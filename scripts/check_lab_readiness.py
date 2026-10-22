@@ -212,6 +212,27 @@ artifact('furnished_room_real_model_plan_execution','reports/'+a.room_plan_campa
  'Actual cached local model authors its own procedure for complete furnished spatial-material rooms; exact commands, public-only inputs, owned services, 3D physics and independent scoring are bound. Invalid/unscored model outcomes may satisfy integrity; useful rehearsal is a separate gate.')
 artifact('furnished_room_model_selected_rehearsal_revision','reports/'+a.room_plan_campaign+'/campaign-audit.json',lambda d:room_plan_campaign_bound(d,True),
  'The local model must actually choose independent whole-room rehearsal, revise its own procedure from public development evidence and complete at least two scientifically valid separate evaluation episodes at the stated target strain. No comparative benefit or calibrated material prediction is implied.')
+def heterogeneous_scene_bound(d):
+ folder=ROOT/'reports/native-room-spatial-heterogeneous-scene-004'
+ if d.get('status')!='passed' or d.get('workflow_qualified')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
+ if not d.get('input_sha256') or not all((ROOT/name).resolve().is_relative_to(ROOT) and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items()):return False
+ for name,sha in d.get('source_sha256',{}).items():
+  current=ROOT/('scripts' if name=='audit_room_world_scene.py' else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'scene-audit'/name).read_bytes()).hexdigest()!=sha:return False
+ physical=json.loads((folder/'session/physical/qualification.json').read_text())
+ if physical.get('num_envs')!=4 or physical.get('physics_replication_enabled')is not False:return False
+ for name,sha in physical['source_sha256'].items():
+  current=ROOT/('scripts' if name in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ return len({network['id'] for network in physical['world_networks']})>=2 and len(physical.get('world_initialization_readbacks',[]))==4
+artifact('heterogeneous_native_scene_and_body_assignment','reports/native-room-spatial-heterogeneous-scene-004/scene-audit/qualification.json',heterogeneous_scene_bound,
+ 'Four actual GPU PhysX rooms with two scene geometries, native clone-mask/source readback, own-port movable-body initialization and geometry-derived masses/inertias. Scene and initialization only; does not qualify complete workflows or resets.')
+heterogeneous_sources={name:ROOT/'labenv'/name for name in ('room_world_workflow_audit.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_control_audit.py','spatial_fem.py','architected_geometry.py','room_worlds.py')}
+heterogeneous_sources.update({name:ROOT/'scripts'/name for name in ('audit_room_world_scene.py','build_room_variant.py')})
+artifact('heterogeneous_native_complete_furnished_labs','reports/native-room-spatial-heterogeneous-001/room-plan-audit.json',
+ lambda d:bound_audit(d,ROOT/'reports/native-room-spatial-heterogeneous-001','room-plan-auditor',heterogeneous_sources)
+     and d.get('heterogeneous_workflow_qualified')is True and d.get('scientific_valid_episodes')==4,
+ 'Four complete furnished laboratory workflows with two physically distinct layouts in one native GPU process: own routing/custody/guards, online 3D compression, displays/cameras and independent scientific archive outcomes. Reference public controllers; not learned policies, useful LLM rehearsal or online unexpected-obstacle sensing.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

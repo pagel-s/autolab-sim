@@ -22,7 +22,8 @@ for(const [label,path] of [
  ['Schwarz-P · qualified numerical replay','/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-1'],
  ['Architected rooms · completed workflow','/?view=nativeLabs&native=reports%2Fnative-room-spatial-architected-002%2Fsession%2Fphysical'],
  ['Detailed native frame · completed workflow','/?view=nativeLabs&native=reports%2Fnative-room-spatial-detailed-001%2Fsession%2Fphysical'],
- ['Distributed room · inspect qualification','/?view=nativeLabs&native=reports%2Fnative-room-spatial-variant-distributed-001%2Fsession%2Fphysical']
+ ['Distributed room · inspect qualification','/?view=nativeLabs&native=reports%2Fnative-room-spatial-variant-distributed-001%2Fsession%2Fphysical'],
+ ['Four rooms · heterogeneous workflow qualification','/?view=nativeLabs&native=reports%2Fnative-room-spatial-heterogeneous-001%2Fsession%2Fphysical']
 ]){const link=nativeText('a',label);link.href=path;nativeStretchLinks.append(link);}
 $('nativeSelect').before(nativeStretchLinks);
 const nativePlanningDetails=document.createElement('details'),nativePlanningRationale=nativeText('p','','caption'),nativePlanningLink=nativeText('a','Original model reply, input and costs');
@@ -31,7 +32,7 @@ nativePlanningLink.target='_blank';nativePlanningLink.rel='noopener';
 nativePlanningDetails.append(nativeText('summary','Recorded model rationale · unverified statement'),nativePlanningRationale,nativePlanningLink);
 $('nativeDecision').after(nativePlanningDetails);
 function nativeCard(id){
- const card=nativeText('article','','card'),phase=nativeText('h3','Initializing'),img=document.createElement('img'),caption=nativeText('p','','caption');
+ const card=nativeText('article','','card'),phase=nativeText('h3','Initializing'),layout=nativeText('p','','caption'),img=document.createElement('img'),caption=nativeText('p','','caption');
  img.alt='Actual native simulator camera, world '+id;img.decoding='async';
  const cameraLabel=nativeText('label','Inspect camera '),cameraChoice=document.createElement('select');
  cameraLabel.className='native-camera-choice';cameraLabel.hidden=true;cameraChoice.setAttribute('aria-label','World '+id+' camera view');
@@ -53,8 +54,8 @@ function nativeCard(id){
  const details=document.createElement('details'),trace=nativeText('pre','');details.append(nativeText('summary','Command, trajectory and measurement evidence'),trace);
  const ledger=document.createElement('details'),ledgerRows=nativeText('ol','','evidence-ledger');
  ledger.append(nativeText('summary','Scientific evidence timeline'),nativeText('p','Recorded device events in execution order. A fresh reading can still be scientifically biased; final validity is assessed separately.','caption'),ledgerRows);
- card.append(nativeText('div','WORLD '+id,'label'),phase,cameraLabel,img,caption,processOrbit,metrics,contactCoverage,lineage,acquisition,consequence,loading,initialViews,agent,decisions,visual,milestones,spatialViews,ledger,episodes,details);
- $('nativeWorlds').append(card);return {element:card,phase,img,caption,cameraLabel,cameraChoice,processOrbit,values,lineage,acquisition,consequence,loading,contactCoverage,initialViews,initialGrid,agent,visual,visualGrid,spatialViews,spatialGrid,chips,trace,episodes,decisions,decisionRows,decisionTitle,ledger,ledgerRows};
+ card.append(nativeText('div','WORLD '+id,'label'),phase,layout,cameraLabel,img,caption,processOrbit,metrics,contactCoverage,lineage,acquisition,consequence,loading,initialViews,agent,decisions,visual,milestones,spatialViews,ledger,episodes,details);
+ $('nativeWorlds').append(card);return {element:card,phase,layout,img,caption,cameraLabel,cameraChoice,processOrbit,values,lineage,acquisition,consequence,loading,contactCoverage,initialViews,initialGrid,agent,visual,visualGrid,spatialViews,spatialGrid,chips,trace,episodes,decisions,decisionRows,decisionTitle,ledger,ledgerRows};
 }
 async function pollNativeLabs(){
  if(document.getElementById('nativeLabs').classList.contains('hidden')||nativeBusy)return;
@@ -83,7 +84,8 @@ async function pollNativeLabs(){
   if(run.session_summary)$('nativeSummary').textContent+=` · ${run.session_summary.episodes} closed episodes: ${run.session_summary.valid??'?'} valid, ${run.session_summary.invalid??'?'} invalid, ${run.session_summary.unscored??'?'} unscored · ${run.session_summary.resets.length} per-world resets`;
   if(run.process_provider==='recorded_compression')$('nativeSummary').textContent+=' · published compression replay with physical weighing; no simulated buckling/fracture';
   if(run.room)$('nativeSummary').textContent+=' · '+run.room.size_m.join(' × ')+' m furnished room · '+run.room.physical_route.length+' routed / '+run.room.workstations.length+' present workstations';
-  if(run.room?.layout_configuration)$('nativeSummary').textContent+=' · layout '+run.room.layout_configuration.id+' · '+run.room.layout_configuration.obstacles.length+' declared obstacle(s) · routes compiled from configuration geometry';
+  if(run.room?.layout_configuration&&!run.room_layouts?.length)$('nativeSummary').textContent+=' · layout '+run.room.layout_configuration.id+' · '+run.room.layout_configuration.obstacles.length+' declared obstacle(s) · routes compiled from configuration geometry';
+  if(run.room_layouts?.length)$('nativeSummary').textContent+=' · '+new Set(run.room_layouts).size+' distinct room layouts in this native batch';
   $('nativeControl').textContent=run.control||'Controller not initialized';
   $('nativeDecision').hidden=!run.model_rationale;
   $('nativeDecision').textContent=run.model_rationale?'Model decision · '+run.model_decision_stage+' · rehearsal '+(run.rehearsal_requested?'requested':'not requested')+
@@ -97,6 +99,7 @@ async function pollNativeLabs(){
    const p=run.progress?.worlds?.find(x=>x.id===world.id),frame=run.frames.find(x=>x.world===world.id),events=world.events||[];
    if(!nativeCards.has(world.id))nativeCards.set(world.id,nativeCard(world.id));
    const card=nativeCards.get(world.id);
+   card.layout.hidden=!world.room_layout_id;card.layout.textContent=world.room_layout_id?'Layout · '+({'materials-compact-room-v1':'Compact room','materials-distributed-room-v1':'Distributed room'}[world.room_layout_id]||world.room_layout_id):'';
    const spatialArtifact=events.filter(e=>e.outcome==='assay'&&e.result?.provider==='newton_spatial_neo_hookean_v1').at(-1)?.result.trace_artifact;
    const artifactTail=spatialArtifact?.split('/reports/').at(-1),spatialRun=artifactTail?.replace(/\/spatial-trace\.json$/,'');
    card.processOrbit.hidden=!spatialRun?.match(/^(?:native-room-spatial-[a-z0-9-]+|native-room-plan-campaign-[a-z0-9-]+\/(?:development-rehearsal|final-execution))\/session\/physical\/spatial-batches\/batch-[0-9]{3}\/job-[0-9]+$/);
