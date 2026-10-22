@@ -15,6 +15,7 @@ p.add_argument('--spatial-room-run',default='native-room-spatial-detailed-001',h
 p.add_argument('--room-plan-campaign',default='native-room-plan-campaign-001',help='Explicit local-model furnished-room campaign; execution integrity and useful rehearsal are separate gates')
 p.add_argument('--room-episode-run',default='native-room-episodes-001',help='Explicit multi-epoch heterogeneous furnished-room qualification')
 p.add_argument('--room-agent-run',default='native-room-model-episodes-001',help='Explicit independent local-model furnished-room episodes')
+p.add_argument('--room-tool-campaign',default='native-room-plan-campaign-tools-001',help='Explicit tool-authored full-room rehearsal and transfer campaign')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -214,6 +215,31 @@ artifact('furnished_room_real_model_plan_execution','reports/'+a.room_plan_campa
  'Actual cached local model authors its own procedure for complete furnished spatial-material rooms; exact commands, public-only inputs, owned services, 3D physics and independent scoring are bound. Invalid/unscored model outcomes may satisfy integrity; useful rehearsal is a separate gate.')
 artifact('furnished_room_model_selected_rehearsal_revision','reports/'+a.room_plan_campaign+'/campaign-audit.json',lambda d:room_plan_campaign_bound(d,True),
  'The local model must actually choose independent whole-room rehearsal, revise its own procedure from public development evidence and complete at least two scientifically valid separate evaluation episodes at the stated target strain. No comparative benefit or calibrated material prediction is implied.')
+def room_tool_campaign_bound(d,require_recovery=False):
+ folder=ROOT/'reports'/a.room_tool_campaign
+ if d.get('schema_version')!='room-tool-campaign-audit-1' or d.get('execution_integrity_passed')is not True or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
+ if not d.get('input_sha256') or not all((folder/name).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items()):return False
+ sources=d.get('audit_sources_sha256',{})
+ if 'room_rehearsal_tool_audit.py'not in sources or not all(hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()==sha and hashlib.sha256((folder/'tool-campaign-auditor'/name).read_bytes()).hexdigest()==sha for name,sha in sources.items()):return False
+ root=json.loads((folder/'campaign.json').read_text())
+ if root.get('status')!='completed' or root.get('profile')!='room_tool_campaign' or root.get('local_models_only')is not True:return False
+ for name,sha in root['source_sha256'].items():
+  current=ROOT/('scripts' if name in ('run_room_tool_campaign.py','run_room_session_agents.py','run_native_session_agents.py','serve_local_quantized_agent.py','audit_room_world_scene.py') else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ for phase in root['phases']:
+  if phase['name']not in ('development-rehearsal','final-execution'):continue
+  physical=json.loads((folder/phase['name']/'session/physical/qualification.json').read_text())
+  if physical.get('num_envs')!=4 or physical.get('requested_stage')!='workflow' or not physical.get('world_bundle'):return False
+  for name,sha in physical['source_sha256'].items():
+   if hashlib.sha256((ROOT/('scripts' if name in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/name).read_bytes()).hexdigest()!=sha:return False
+ if require_recovery:
+  dev=d.get('development_summary')or{}
+  return root.get('rehearsal_requested')is True and root.get('procedure_changed')is True and bool(d.get('requested_public_inspections')) and d.get('task_valid_episodes')==4 and dev.get('scientific_invalid_episodes',0)+dev.get('scientific_unscored_episodes',0)>0
+ return True
+artifact('full_room_model_procedure_tools','reports/'+a.room_tool_campaign+'/campaign-audit.json',room_tool_campaign_bound,
+ 'Actual local model authors every procedure command, chooses whether to rehearse, requests its own public development-world records and transfers unchanged final commands into four heterogeneous native rooms. Wire prompts, exact observations, costs and independent science are bound. Integrity permits failed science.')
+artifact('full_room_agent_selected_rehearsal_recovery','reports/'+a.room_tool_campaign+'/campaign-audit.json',lambda d:room_tool_campaign_bound(d,True),
+ 'The model must choose rehearsal, inspect requested public records and revise a procedure with an invalid/unscored development outcome, then complete all four separate frozen evaluation experiments at the requested strain. This does not establish comparative benefit, causal visual benefit or empirical material fidelity.')
 def heterogeneous_scene_bound(d):
  folder=ROOT/'reports/native-room-spatial-heterogeneous-scene-004'
  if d.get('status')!='passed' or d.get('workflow_qualified')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
@@ -264,7 +290,7 @@ def live_room_observer_bound(d):
  if d.get('status')!='passed' or d.get('workflow_qualification_inferred')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
  if not d.get('source_sha256') or not all((ROOT/name).resolve().is_relative_to(ROOT) and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['source_sha256'].items()):return False
  return bool(d.get('input_sha256')) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items())
-artifact('native_live_room_inspection','reports/native-room-live-check-005/qualification.json',live_room_observer_bound,
+artifact('native_live_room_inspection','reports/native-room-live-check-006/qualification.json',live_room_observer_bound,
  'Point-in-time read-only live room correspondence: frozen USD, own native link/sample/command records, independently verified coordinator/SDK identities, and native PNG transport. Pose/event/camera clocks are separate. A passed observer check does not qualify the workflow or promise a still-running worker.')
 artifact('native_absolute_support_endpoint','reports/native-support-endpoint-003/session-audit.json',
  lambda d:native_session_bound(d,'native-support-endpoint-003') and d.get('scientific_valid_episodes')==4 and d.get('scientific_unscored_episodes')==0,

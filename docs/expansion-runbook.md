@@ -1,5 +1,10 @@
 # Experiment runbook
 
+For model-chosen rehearsal and requested public development-room inspection, use
+the [full-room procedure-tools guide](room-rehearsal-tools.md). It retains all
+authored commands and has separate authenticity and useful-recovery gates. Its
+real-model/full-room campaign remains pending behind physical qualification.
+
 For actual ongoing furnished-room execution, open the [live native inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
 Its [guide](live-native-room.md) covers world selection, orbit/focus, pause/resume,
 pose age, observed commands/mass lineage and independently timestamped native

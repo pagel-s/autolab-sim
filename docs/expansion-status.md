@@ -43,10 +43,25 @@ after the model run. Neither queued stage has produced a new scientific result.
 The completed full-progress room replay now has **480 exact recorded robot-pose
 samples per world**, including manipulation, with **86 correspondence checks**.
 The live four-room inspector passed **76 point-in-time checks**. Software
-qualification 090 passed **493 tests**, with no failures, errors or skips and
+qualification 093 passed **503 tests**, with no failures, errors or skips and
 unchanged sources. All ten goals remain active; the central missing integration
 is useful model-selected rehearsal/diagnosis and successful visual recovery in
 these furnished laboratories.
+
+**New conclusion-protection integration:** [full-room rehearsal tools](room-rehearsal-tools.md)
+now let the model author its own procedure, choose physical rehearsal, request
+individual public development-room records and author a final procedure for fresh
+frozen evaluation cases. Actual HTTP request/response hashes, inspections, command
+delivery, inference cost and science are independently assessed. Invalid commands,
+premature acceptance and refusal budgets remain active; nothing repairs the model's
+procedure. The real 14B/furnished-room campaign is now queued at
+`native-room-plan-campaign-tools-001` after the exact MPM diagnostic owner exits;
+the four-room physical prerequisite must still pass. Its coordinator identity and
+dependency wait were verified. Eight new transport/mutation tests plus nested-owner
+and catalog tests passed; final software qualification 093 passed **503 tests** on
+unchanged sources. Live inspection was renewed under the refreshed CPU observer
+with 76 checks at `native-room-live-check-006`. Waiting does not close useful
+rehearsal, authentic model execution or scientific recovery.
 
 **Earlier room-development attempts, retained as failure evidence:** attempt 006 executed both sensor-selected detours,
 balance deposits, diagnostic fresh weighing and reverse departures. It failed after
@@ -392,7 +407,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. Latest software qualification passed 493 tests | Unified device control and decision/rehearsal inspection, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. Tool-authored planning/inspection choices are discoverable; latest software qualification passed 503 tests | Actual new campaign/decision integration results, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

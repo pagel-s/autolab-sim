@@ -8,6 +8,17 @@ from labenv.research_catalog import native_lab_catalog, facility_catalog
 
 
 class NativeCatalogTests(unittest.TestCase):
+    def test_tool_authorship_is_discovered_as_actual_planning_decisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);campaign=root/'reports/native-room-plan-campaign-tools-test';owner=campaign/'final-execution';base=owner/'session/physical';base.mkdir(parents=True)
+            (campaign/'campaign.json').write_text(json.dumps(dict(profile='room_tool_campaign',initial_proposal_model_authored=True,rehearsal_requested=True)))
+            planning=campaign/'revised-planning';planning.mkdir();author=planning/'author.json'
+            author.write_text(json.dumps(dict(decisions=[dict(status='selected',explanation='Read the actual second development room.',selected=dict(tool='inspect_rehearsal_world',world=1))])))
+            (base/'qualification.json').write_text(json.dumps(dict(status='evaluated',requested_stage='workflow',worlds=[dict(id=0)],completed_episodes=[])))
+            row=native_lab_catalog(root)['runs'][0]
+            self.assertIn('Read the actual second development room.',row['model_rationale']);self.assertIn('inspect_rehearsal_world',row['model_rationale'])
+            self.assertEqual(row['model_planning_artifact'],str(author.relative_to(root)));self.assertEqual(row['model_decision_stage'],'after physical rehearsal')
+
     def test_furnished_room_episode_audit_and_epochs_retain_separate_binding(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);owner=root/'reports/native-room-episodes-test';base=owner/'session/physical';base.mkdir(parents=True)

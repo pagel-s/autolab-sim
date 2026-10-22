@@ -237,6 +237,13 @@ def native_lab_catalog(root=ROOT):
                 planning_file=campaign_folder/planning_phase/'planning.json'
                 rationale=json.loads(planning_file.read_text())['decision']['rationale'];planning_artifact=str(planning_file.relative_to(root))
             except (OSError,ValueError,KeyError):pass
+            if campaign and campaign.get('profile')=='room_tool_campaign':
+                try:
+                    planning_file=campaign_folder/planning_phase/'author.json';authored=json.loads(planning_file.read_text())
+                    rationale='\n'.join('Planning decision '+str(i+1)+': '+d['explanation']+' Selected '+json.dumps(d['selected'])
+                        for i,d in enumerate(authored.get('decisions',[])) if d.get('status')=='selected')
+                    planning_artifact=str(planning_file.relative_to(root))
+                except (OSError,ValueError,KeyError,TypeError):pass
             try:scientific_plan=json.loads((owner/'plan.json').read_text())
             except (OSError,ValueError):pass
         runs.append(dict(id=str(base.relative_to(root)),name=base.parent.parent.parent.parent.name+'/'+owner.name if material_session else campaign_folder.name+'/'+owner.name if plan_session else owner.name+'/session' if session_run else base.parent.name+'/'+base.name if nested else base.name,

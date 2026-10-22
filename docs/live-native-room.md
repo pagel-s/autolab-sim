@@ -64,7 +64,8 @@ vendor/IsaacLab/.venv/bin/python scripts/qualify_live_room.py \
   --bundle YOUR-LIVE-BUNDLE --output reports/YOUR-LIVE-CHECK
 ```
 
-`reports/native-room-live-check-005` passed **76 checks** at its observation time:
+`reports/native-room-live-check-006` passed **76 checks** after the CPU observer
+was refreshed for nested campaign ownership. At its observation time it checked:
 frozen geometry/source bytes, native USD correspondence, own-world pose/command
 records, independently verified owner identities and PNG transport. It does not
 qualify experiment success or promise the worker remains live afterward.

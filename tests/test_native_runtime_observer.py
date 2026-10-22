@@ -7,6 +7,18 @@ from labenv.native_runtime_observer import room_runtime
 
 
 class NativeRuntimeObserverTests(unittest.TestCase):
+    def test_campaign_owner_must_match_exact_nested_physical_phase(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);campaign=root/'reports/native-room-plan-campaign-tools-test';physical=campaign/'development-rehearsal/session/physical';physical.mkdir(parents=True)
+            (physical.parent/'session.json').write_text(json.dumps(dict(coordinator_pid=100,owned_pid=200,session_id='ownphase')))
+            a=['python','-u',str(root/'scripts/run_room_tool_campaign.py'),'--output',str(campaign)]
+            b=['python',str(root/'scripts/qualify_native_labs.py'),'--output',str(physical),'--control-session-id','ownphase','--control-protocol','2']
+            identities={100:dict(command=a,start_ticks=10),200:dict(command=b,start_ticks=20)}
+            with patch('labenv.native_runtime_observer.process_identity',side_effect=identities.get),patch('labenv.native_runtime_observer.parent_pid',return_value=100):
+                self.assertTrue(room_runtime(root,physical)['both_processes_verified'])
+                a[-1]=str(campaign.parent/'another-campaign');self.assertFalse(room_runtime(root,physical)['both_processes_verified'])
+                a[-1]=str(campaign);a[2]=str(root/'scripts/qualify_room_episodes.py');self.assertFalse(room_runtime(root,physical)['both_processes_verified'])
+
     def test_liveness_requires_both_commands_uuid_output_and_os_parent(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);physical=root/'reports/native-room-test/session/physical';physical.mkdir(parents=True)

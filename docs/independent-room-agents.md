@@ -10,6 +10,9 @@ The existing optional-rehearsal room campaign remains a separate interface.
 This live actor interface has no rehearsal credit and does not establish useful
 rehearsal or a comparative benefit. It supplies the independent scientific actors
 needed for the larger parallel laboratory setup.
+The new [procedure-tools campaign](room-rehearsal-tools.md) separately adds
+model-chosen full-room rehearsal and requested public-record inspection before
+final transfer; its actual campaign remains unqualified.
 
 ## Execute after physical qualification
 
