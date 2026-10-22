@@ -12,6 +12,15 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Live Arena observation:** [inspect the current four furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).
+The refreshed read-only observer recognizes the exact Arena coordinator, native
+child, output directory and session UUID. All **76 point-in-time checks** passed;
+world switching, robot/room focus and pause/resume were browser reviewed. The
+full runner is still executing. This does not qualify its eventual episode
+outcomes. Live export/check evidence remains local until the active owner stops;
+code and launch records can be shared now. Latest current-source software
+qualification 102 passed **548 tests**, zero failures/errors/skips.
+
 **Current development, 22 October:** model explanations, exact public inputs,
 selected commands and native refusals are now inspectable beside the furnished
 room and actual recorded robot poses. The new [decision observer](model-decisions-in-room-observer.md)
@@ -528,7 +537,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations executed with distinct simulated endpoint observations. A 4096-preparation study verified conditional sampling with 15 checks and six auditor checks; empirical comparison had only one compatible recipe and missing controls | Empirical validity of the endpoint surrogate remains open; obtain compatible independent data/controls. General agent-selected repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. The new four-room model decision replay passed 205 correspondence and five mutation checks, preserving failed/unscored tasks. Optional evidence-ledger model prompts are independently audited; latest software qualification passed 547 tests | Fresh physical campaign/decision integration, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. The new four-room model decision replay passed 205 correspondence and five mutation checks, preserving failed/unscored tasks. Optional evidence-ledger model prompts are independently audited; latest software qualification passed 548 tests | Fresh physical campaign/decision integration, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

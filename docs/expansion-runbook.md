@@ -1,5 +1,14 @@
 # Experiment runbook
 
+Current live view: [four furnished Arena laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).
+Select a laboratory, use **Whole room** or **Robot & recovery**, and pause/resume
+actual pose updates. CPU observer owner record:
+`reports/observer-native-range-010/launch.json`. GPU owner remains
+`reports/development-owned-qualification-016/launch.json`. The 76-check point-in-time
+assessment verifies observation/ownership, not full workflow success. The active
+run and its live bundle are published together after terminal cleanup. Software
+qualification 102 passed 548 tests on unchanged captured sources.
+
 The [model decision observer](model-decisions-in-room-observer.md) now shows
 original explanations, released observations, selected commands and native
 refusals inside the furnished rooms. [Open it](http://127.0.0.1:8788/room.html?bundle=native-room-model-observer-001).

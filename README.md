@@ -1,5 +1,12 @@
 # Autonomous lab benchmark — materials and biology
 
+**Watch the current four-room Arena validation:** [live furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).
+Actual native poses/cameras and exact OS ownership passed 76 point-in-time checks.
+Whole-room/robot focus, world selection and pause/resume were reviewed in the browser.
+Complete Arena execution remains pending. This local live bundle and assessment
+will be published with the owning run after it stops; current code is available.
+Latest unchanged-source regression: **548 tests passed**.
+
 **New: [actual model decisions inside the furnished room](docs/model-decisions-in-room-observer.md).**
 [Open the decision replay](http://127.0.0.1:8788/room.html?bundle=native-room-model-observer-001)
 to inspect original explanations, released observations, selected commands and native

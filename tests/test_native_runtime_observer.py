@@ -7,6 +7,20 @@ from labenv.native_runtime_observer import room_runtime
 
 
 class NativeRuntimeObserverTests(unittest.TestCase):
+    def test_upstream_arena_owner_requires_exact_output_uuid_and_native_child(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);physical=root/'reports/arena/session/physical';physical.mkdir(parents=True)
+            (physical.parent/'session.json').write_text(json.dumps(dict(coordinator_pid=100,owned_pid=200,session_id='arena-session')))
+            a=['python','-u',str(root/'scripts/qualify_room_arena_runner.py'),'--output',str(physical.parent.parent)]
+            b=['python',str(root/'scripts/qualify_native_labs.py'),'--output',str(physical),'--control-session-id','arena-session','--control-protocol','2']
+            identities={100:dict(command=a,start_ticks=10),200:dict(command=b,start_ticks=20)}
+            with patch('labenv.native_runtime_observer.process_identity',side_effect=identities.get),patch('labenv.native_runtime_observer.parent_pid',return_value=100):
+                self.assertTrue(room_runtime(root,physical)['both_processes_verified'])
+                for command,old,new in ((a,str(physical.parent.parent),str(root/'reports/another-arena')),(b,'arena-session','another-session')):
+                    index=command.index(old);command[index]=new
+                    self.assertFalse(room_runtime(root,physical)['both_processes_verified']);command[index]=old
+                with patch('labenv.native_runtime_observer.parent_pid',return_value=999):self.assertFalse(room_runtime(root,physical)['both_processes_verified'])
+
     def test_campaign_owner_must_match_exact_nested_physical_phase(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);campaign=root/'reports/native-room-plan-campaign-tools-test';physical=campaign/'development-rehearsal/session/physical';physical.mkdir(parents=True)

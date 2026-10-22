@@ -33,7 +33,7 @@ def room_runtime(root,physical):
         if command.count(flag)!=1:return None
         index=command.index(flag)+1;return command[index] if index<len(command) else None
     a=owner['command'];b=worker['command'];output=argument(a,'--output');native_output=argument(b,'--output')
-    scripts={root/'scripts'/name for name in ('qualify_range_room.py','qualify_spatial_room.py','qualify_room_worlds.py','qualify_room_episodes.py','run_room_session_agents.py')}
+    scripts={root/'scripts'/name for name in ('qualify_range_room.py','qualify_spatial_room.py','qualify_room_worlds.py','qualify_room_episodes.py','run_room_session_agents.py','qualify_room_arena_runner.py')}
     nested_scripts={root/'scripts'/name for name in ('run_room_plan_campaign.py','run_room_tool_campaign.py')}
     owns_phase=script(a) in scripts and output is not None and absolute(output)==physical.parent.parent
     if script(a) in nested_scripts:
