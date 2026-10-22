@@ -1,0 +1,1 @@
+Initial build stopped before scene authoring because the local USD binding requires a string path rather than pathlib.Path. No room template or physical run was produced. Fresh attempt 002 applies that conversion. An earlier import check also established that CPU asset construction must author PhysX API metadata without importing the SDK-only PhysxSchema module.

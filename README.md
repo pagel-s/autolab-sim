@@ -1,5 +1,11 @@
 # Autonomous lab benchmark — materials and biology
 
+Latest environment/physics development: [furnished native rooms and actual 3D
+tetrahedral material compression](docs/spatial-material-physics.md). The spatial
+solver has real rigid–soft contact and an interactive solved-mesh replay; its
+room-instrument integration remains open. Terminal run evidence and limitations
+are linked in that guide and the overall tracker.
+
 ## Hackathon demo and evaluation
 
 New development and qualification:

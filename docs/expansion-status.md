@@ -12,22 +12,24 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — explicit reality check
 
-The current native lab wall shows simplified three-station physics cells. It is
-not the fully furnished room-scale laboratory envisaged for the hackathon demo.
+The earlier native lab wall showed simplified three-station physics cells. A new
+furnished-room execution and actual spatial-deformation development now exist,
+with their integration still open. They are not the completed full laboratory.
 Passing integration gates must not be presented as completion of these stretches.
 
 | Stretch capability | Actual current state | Missing integration |
 |---|---|---|
-| Furnished room-scale laboratories | Materials/biology 10 × 7 m USD room designs and renders exist, with workflow contracts | Real mobile execution, reachable instrument loading, contacts and scientific scoring in those furnished rooms |
+| Furnished room-scale laboratories | New 10 × 7 m native room with eight furnished workstations and 216 colliders. First attempt picked, transported and reweighed but failed retreat; second exhausted docking corrections. Corrected two-room development 004 is running | Terminal qualification of the complete route; connect the other five workstation processes and qualify room variants |
 | Detailed functional instruments | Simplified USD device assets and a separate browser instrument gallery exist | Detailed geometry, physical interfaces and device behavior combined in the executed native scene |
-| Visible 3D material physics | Rigid-body contact handling and reduced axial/neo-Hookean numerical instrument providers work | A spatially deforming 3D specimen, instrument contact/loading, numerical validation and appropriate experimental grounding; fracture/fluidics remain unimplemented |
-| GPU-parallel full facilities | Eight simplified complete mobile cells have executed | Furnished full-room worlds with independently controlled instruments, meaningful process physics and qualified configurations |
+| Visible 3D material physics | Actual Newton GPU 3D compression with rigid–soft contact, transverse deformation, measured reaction/work and elastic recovery. Four fresh cases including 2,560-tet refinement passed 23 numerical checks; interactive solved-mesh replay works | Connect the spatial process to room instrument loading; architected specimens and appropriate experimental grounding. Fracture/plasticity/fluidics remain unimplemented |
+| GPU-parallel full facilities | Eight simplified complete mobile cells have executed; two furnished native rooms are now running with independent public controllers | Complete-room terminal qualification, additional connected instrument jobs, meaningful spatial process physics in those rooms and qualified room variants |
 | Integrated scientific control room | Several evidence/replay/operator views work | One coherent live full-lab demonstration connecting agent decisions, physical processes, scientific consequences and parallel variations |
 
-The [existing larger-room designs](modular-facility.md) explicitly record their
-render-only physical qualification. The nonlinear provider is a reduced
-constitutive solve, not a completed 3D deformation stretch. These are substantial
-remaining engineering tasks, not hidden features available through another tab.
+The [earlier larger-room designs](modular-facility.md) explicitly record their
+render-only physical qualification. The existing native nonlinear provider is a
+reduced constitutive solve. The new spatial Newton process is a separate, actual
+3D solver, not yet an integrated room instrument. See the
+[room/spatial physics evidence and runbook](spatial-material-physics.md).
 
 On 22 October the user explicitly redirected development toward these visible
 large-scale physics/environment goals. The next integrated development target is
@@ -217,7 +219,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Physical recovery** | Failed-dock correction, declared-obstacle detour and mobile support withdrawal qualified; physical regrasp/reseat passed 88 fixture and 92 full mobile checks, including fresh measurements and archive handoff. Cosmos actually selected/executed regrasp, then failed scientific completion | Unexpected-obstacle detection and online replanning; scientifically successful model use of recovery; broader custody-preserving recovery and per-world isolation of other command failures |
 | **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases, with 52 transfer checks. Separately, a local 4B model authored its initial procedure, declined rehearsal and passed all four full mobile cases with 95 campaign checks | Actually agent-selected rehearsal use and evidence-driven revision in the new refusal-aware campaign, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
 | **Parallel laboratories** | Eight complete native labs passed with public reference controllers. Two mobile/Gym labs ran two episodes each with 74 checks and active-sibling resets. The opt-in Gym regrasp fixture passed 97 checks. Actual 14B agents completed both physical workflows with one valid/one invalid conclusion and 53 provenance checks. Upstream Arena PolicyBase fixture passed 77 checks | Scale beyond eight; reliable scientific decisions across actors, complete mobile Arena manager/runner integration and controlled throughput comparisons |
-| **GPU scientific simulation** | Linear/nonlinear Warp providers connect to physically loaded jobs. Nonlinear provider passed 43 CPU/43 GPU checks and four complete robot-delivered workflows. New per-world range refusal and raw loading observations passed 42 native fixture checks | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the nonlinear provider is a reduced homogeneous constitutive solve |
+| **GPU scientific simulation** | Reduced Warp providers connect to physically loaded jobs. Separate actual 3D Newton compression with rigid–soft contacts, transverse deformation, contact work and elastic recovery passed 23 numerical checks across four GPU cases, including time/mesh refinement and doubled stiffness | Connect spatial deformation to physically delivered room instrument jobs; architected/adaptive campaigns, fracture/fluidics and empirical validation. Existing room assays still use the reduced provider |
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |

@@ -176,7 +176,7 @@ class NativeSessionClient:
 class NativeLabSession:
     def __init__(self,output,*,num_worlds=2,episodes_per_world=1,command_budget=20,
                  stage='workflow',port=8794,cameras=False,physical_cases=None,process_provider='linear',specimens=None,
-                 placement_cases=None,diagnostic_views=False,root=ROOT):
+                 placement_cases=None,diagnostic_views=False,template=None,network=None,root=ROOT):
         if type(num_worlds) is not int or not 1<=num_worlds<=16:raise ValueError('World count must be 1..16')
         if type(episodes_per_world) is not int or not 1<=episodes_per_world<=64:raise ValueError('Episode cap must be 1..64')
         if type(command_budget) is not int or not 1<=command_budget<=20:raise ValueError('Command budget must be 1..20')
@@ -190,6 +190,8 @@ class NativeLabSession:
         self.specimens=Path(specimens).resolve() if specimens else None
         self.placement_cases=Path(placement_cases).resolve() if placement_cases else None
         self.diagnostic_views=diagnostic_views
+        self.template=Path(template).resolve() if template else None
+        self.network=Path(network).resolve() if network else None
         if diagnostic_views and not cameras:raise ValueError('Diagnostic views require actual cameras')
         if type(port) is not int or not 0<=port<=65535:raise ValueError('Valid local port required')
         self.process=None;self.log=None;self.clients={};self.lease=GpuLease.from_environment(self.root/'reports/.lab-gpu-owner.lock',legacy_flock=True)
@@ -219,6 +221,11 @@ class NativeLabSession:
                 '--max-steps',str(180000*self.episodes),'--output',str(self.output/'physical')]
             if self.cameras:command+=['--cameras']
             if self.diagnostic_views:command+=['--diagnostic-views']
+            for name,path,flag in [('frozen-template.usdc',self.template,'--template'),('frozen-station-network.json',self.network,'--network')]:
+                if path is not None:
+                    raw=path.read_bytes();(self.output/name).write_bytes(raw)
+                    self.report.setdefault('scene_input_sha256',{})[name]=hashlib.sha256(raw).hexdigest()
+                    command+=[flag,str(self.output/name)]
             if self.cases:
                 raw=self.cases.read_bytes();(self.output/'frozen-physical-cases.json').write_bytes(raw)
                 command+=['--physical-cases',str(self.output/'frozen-physical-cases.json')]

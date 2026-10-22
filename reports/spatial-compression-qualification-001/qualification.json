@@ -1,0 +1,197 @@
+{
+  "status": "failed",
+  "scope": "Independent sensitivity/energy checks of real GPU spatial compression traces.\n\nNot experimental calibration. Refinement and constitutive sensitivity checks\napply only to this bounded synthetic elastic coupon and prescribed loading.\n",
+  "checks": [
+    {
+      "name": "baseline_source_and_trace_binding",
+      "passed": true
+    },
+    {
+      "name": "baseline_development_physics_checks",
+      "passed": true
+    },
+    {
+      "name": "baseline_independent_platen_force_equilibrium",
+      "passed": true
+    },
+    {
+      "name": "baseline_energy_recomputed_from_actual_3d_nodes",
+      "passed": true
+    },
+    {
+      "name": "baseline_loading_work_matches_spatial_elastic_energy",
+      "passed": false
+    },
+    {
+      "name": "time-refined_source_and_trace_binding",
+      "passed": true
+    },
+    {
+      "name": "time-refined_development_physics_checks",
+      "passed": true
+    },
+    {
+      "name": "time-refined_independent_platen_force_equilibrium",
+      "passed": true
+    },
+    {
+      "name": "time-refined_energy_recomputed_from_actual_3d_nodes",
+      "passed": true
+    },
+    {
+      "name": "time-refined_loading_work_matches_spatial_elastic_energy",
+      "passed": true
+    },
+    {
+      "name": "stiffer_source_and_trace_binding",
+      "passed": true
+    },
+    {
+      "name": "stiffer_development_physics_checks",
+      "passed": true
+    },
+    {
+      "name": "stiffer_independent_platen_force_equilibrium",
+      "passed": true
+    },
+    {
+      "name": "stiffer_energy_recomputed_from_actual_3d_nodes",
+      "passed": true
+    },
+    {
+      "name": "stiffer_loading_work_matches_spatial_elastic_energy",
+      "passed": true
+    },
+    {
+      "name": "mesh-refined_source_and_trace_binding",
+      "passed": true
+    },
+    {
+      "name": "mesh-refined_development_physics_checks",
+      "passed": true
+    },
+    {
+      "name": "mesh-refined_independent_platen_force_equilibrium",
+      "passed": true
+    },
+    {
+      "name": "mesh-refined_energy_recomputed_from_actual_3d_nodes",
+      "passed": true
+    },
+    {
+      "name": "mesh-refined_loading_work_matches_spatial_elastic_energy",
+      "passed": false
+    },
+    {
+      "name": "time_step_refinement_within_five_percent",
+      "passed": true
+    },
+    {
+      "name": "double_elastic_modulus_produces_double_force_within_ten_percent",
+      "passed": true
+    },
+    {
+      "name": "mesh_refinement_within_fifteen_percent",
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "baseline",
+      "pid": 1162179,
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_spatial_compression.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/spatial-compression-qualification-001/baseline"
+      ],
+      "returncode": 0,
+      "mean_hold_force_N": 24.77394458225795,
+      "force_balance_relative_error": 0.0004249829014392026,
+      "loading_work_J": 0.14365373794337133,
+      "mean_hold_energy_J": 0.11731411568965937,
+      "work_energy_ratio": 1.2245221906917862,
+      "trace_sha256": "bf7c6ba3a94a9910562ff336f0c183d4264b97e5ede67cadc40d0736392ac709"
+    },
+    {
+      "name": "time-refined",
+      "pid": 1162298,
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_spatial_compression.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/spatial-compression-qualification-001/time-refined",
+        "--substeps",
+        "16"
+      ],
+      "returncode": 0,
+      "mean_hold_force_N": 24.77235003880092,
+      "force_balance_relative_error": 0.0006093933823925395,
+      "loading_work_J": 0.13976447987498153,
+      "mean_hold_energy_J": 0.11731410620544276,
+      "work_energy_ratio": 1.191369771255157,
+      "trace_sha256": "4dccdd35f30a951562f1648cc4ef978fd9aee98c866497eb74893b4e740abc3b"
+    },
+    {
+      "name": "stiffer",
+      "pid": 1162398,
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_spatial_compression.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/spatial-compression-qualification-001/stiffer",
+        "--young-pa",
+        "100000"
+      ],
+      "returncode": 0,
+      "mean_hold_force_N": 49.537550245012554,
+      "force_balance_relative_error": 0.0003453875779990654,
+      "loading_work_J": 0.24762594405526617,
+      "mean_hold_energy_J": 0.2345399638919794,
+      "work_energy_ratio": 1.055794244810721,
+      "trace_sha256": "0da8e0c43f54cf05817361246a96da7e65c561cbf3f0740c1e9cc6df6d5061af"
+    },
+    {
+      "name": "mesh-refined",
+      "pid": 1162524,
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_spatial_compression.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/spatial-compression-qualification-001/mesh-refined",
+        "--cells",
+        "8"
+      ],
+      "returncode": 0,
+      "mean_hold_force_N": 24.78341211591448,
+      "force_balance_relative_error": 0.0014685265440285815,
+      "loading_work_J": 0.17932737035829005,
+      "mean_hold_energy_J": 0.11733963216150996,
+      "work_energy_ratio": 1.5282762273488144,
+      "trace_sha256": "c1357022579700bd7e69a073a30381110eb8eb02ae039ec22753d5519891a60f"
+    }
+  ],
+  "source_sha256": {
+    "scripts/qualify_spatial_suite.py": "eb871b62940b0e9089b4793fb18bbab2396af02be923da21590161e50bf19cc6",
+    "scripts/qualify_spatial_compression.py": "7781124fbc0669083d5bfc439e0a5c1fcc0c99cd0e7c7cf0a1d421d4463bd98f",
+    "labenv/spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "labenv/spatial_platen.py": "351eb5908143363b725eeab3bd2b05f07f1e92d970141956a39d3c0d94331083"
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1136702,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "force_ratios": {
+    "time-refined": 0.9999356362709323,
+    "stiffer": 1.9995826696282049,
+    "mesh-refined": 1.000382156891693
+  },
+  "limitations": "Numerical/contact consistency only. No experimental calibration, fracture, plasticity, architected lattice or room instrument integration."
+}

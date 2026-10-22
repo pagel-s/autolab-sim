@@ -10,6 +10,7 @@ p.add_argument('--native-run',default='reports/native-labs-operator-377890044d0f
 p.add_argument('--native-campaign',default='reports/native-rehearsal-005',help='Explicit native model-revision campaign, relative to repository root')
 p.add_argument('--native-agent-session',default='native-session-local-agents-002',help='Explicit local-model episode session directory name under reports')
 p.add_argument('--native-materials-campaign',default='native-materials-campaign-002',help='Explicit native adaptive qualification; interrupted attempt 001 is preserved')
+p.add_argument('--native-room-run',default='native-room-development-004',help='Explicit furnished-room physical qualification; failed earlier attempts stay preserved')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -100,6 +101,36 @@ def native_session_bound(d,name):
          and bool(inputs) and all((folder/path).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/path).read_bytes()).hexdigest()==sha for path,sha in inputs.items())
          and all(inputs.get('session-auditor/'+name)==hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest() for name in ('native_session_audit.py','native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py','native_placement.py','native_placement_audit.py'))
          and inputs.get('session-auditor/recorded_materials.py')==hashlib.sha256((ROOT/'scripts/recorded_materials.py').read_bytes()).hexdigest())
+def furnished_room_bound(d):
+ folder=ROOT/'reports'/a.native_room_run
+ physical=json.loads((folder/'session/physical/qualification.json').read_text())
+ room=physical.get('room',{})
+ return (native_session_bound(d,a.native_room_run) and d.get('scientific_valid_episodes')==2
+         and physical.get('num_envs')==2 and physical.get('requested_stage')=='workflow'
+         and room.get('size_m')==[10.,7.] and len(room.get('workstations',[]))==8
+         and len(physical.get('contact_monitoring',{}).get('partners',[]))==9)
+artifact('furnished_native_room_complete_route','reports/'+a.native_room_run+'/session-audit.json',furnished_room_bound,
+         'Two independently controlled 10 x 7 m furnished rooms, actual preparation-to-balance-to-archive custody and valid science, all nine furniture/shell collision groups monitored. Only three of eight workstation process routes connected; not spatial compression integration or arbitrary room variants.')
+def spatial_compression_bound(d):
+ folder=ROOT/'reports/spatial-compression-qualification-002'
+ if d.get('status')!='passed' or len(d.get('checks',[]))!=23 or not all(c.get('passed') is True for c in d['checks']):return False
+ for name,sha in d.get('source_sha256',{}).items():
+  if not (ROOT/name).resolve().is_relative_to(ROOT):return False
+  if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/Path(name).name).read_bytes()).hexdigest()!=sha:return False
+ if {row.get('name') for row in d.get('cases',[])}!={'baseline','time-refined','stiffer','mesh-refined'}:return False
+ for row in d['cases']:
+  base=folder/row['name'];q=json.loads((base/'qualification.json').read_text());raw=(base/'spatial-trace.json').read_bytes()
+  if q.get('status')!='passed' or q.get('device')!='cuda:0' or q.get('trace_sha256')!=hashlib.sha256(raw).hexdigest() or row.get('trace_sha256')!=q.get('trace_sha256'):return False
+  if len(q.get('checks',[]))!=9 or not all(c.get('passed') is True for c in q['checks']):return False
+  for name,sha in q.get('source_sha256',{}).items():
+   if d['source_sha256'].get(name)!=sha or hashlib.sha256((base/Path(name).name).read_bytes()).hexdigest()!=sha:return False
+  trace=json.loads(raw)
+  if not trace.get('tetrahedra') or not all(type(frame.get('external_platen_work_J')) in (int,float) for frame in trace.get('frames',[])):return False
+ return bool(d.get('source_sha256'))
+artifact('spatial_3d_tetrahedral_compression','reports/spatial-compression-qualification-002/qualification.json',spatial_compression_bound,
+         'Actual Newton GPU 3D free-node deformation/contact and per-substep work, four fresh mesh/time/modulus cases, energy/stress and equilibrium checks. Synthetic elastic solid only; not experimental calibration, fracture or a room-integrated instrument.')
+checks.append(dict(name='furnished_room_spatial_instrument_integration',status='pending',artifact=None,
+ scope='Still unimplemented: physically deliver an identified specimen to a qualified room compression port, invoke the spatial solver from verified loading and show its actual deformed mesh/results in that room. Neither a furnished-room run nor a standalone spatial qualification closes this gate.'))
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

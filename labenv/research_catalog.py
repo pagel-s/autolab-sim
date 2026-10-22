@@ -32,6 +32,13 @@ def catalog(root=ROOT):
 def handler_for(console,supervisor=None):
     class CatalogHandler(legacy_handler_for(console)):
         def do_GET(self):
+            spatial_files={'/spatial.html':('spatial.html','text/html'),'/spatial.js':('spatial.js','text/javascript'),
+                '/spatial.css':('spatial.css','text/css'),'/spatial-three.js':('vendor/three-r128.min.js','text/javascript')}
+            spatial_path=unquote(urlparse(self.path).path)
+            if spatial_path in spatial_files:
+                if not self.allowed_host():return self.reply({'error':'Local host required'},403)
+                filename,mime=spatial_files[spatial_path]
+                return self.reply((ROOT/'viewer'/filename).read_bytes(),content_type=mime+'; charset=utf-8')
             if unquote(urlparse(self.path).path)=='/api/native/jobs':
                 if not self.allowed_host():return self.reply({'error':'Local host required'},403)
                 return self.reply(supervisor.snapshot() if supervisor else dict(enabled=False,jobs=[]))
@@ -127,7 +134,7 @@ def facility_catalog(root=ROOT):
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
-    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))+list((root/'reports').glob('native-specimens-*/session/physical'))+list((root/'reports').glob('native-placement-*/session/physical'))+list((root/'reports').glob('native-materials-campaign-*/batches/batch-*/session/physical'))
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))+list((root/'reports').glob('native-specimens-*/session/physical'))+list((root/'reports').glob('native-placement-*/session/physical'))+list((root/'reports').glob('native-room-*/session/physical'))+list((root/'reports').glob('native-materials-campaign-*/batches/batch-*/session/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -162,7 +169,7 @@ def native_lab_catalog(root=ROOT):
                 scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
             break
         campaign_audit=None
-        session_run=plan_session or material_session or base.parent.name=='session' and base.parent.parent.name.startswith(('native-session-','native-specimens-','native-placement-'))
+        session_run=plan_session or material_session or base.parent.name=='session' and base.parent.parent.name.startswith(('native-session-','native-specimens-','native-placement-','native-room-'))
         owner=base.parent.parent if session_run else base.parent
         audit_name=('campaign-audit.json' if (base.parent/'campaign-audit.json').exists() else 'transfer-audit.json') if base.name=='final-execution' else 'control-audit.json' if base.name=='physical' else None
         if audit_name:
@@ -224,7 +231,7 @@ def native_lab_catalog(root=ROOT):
             workflow_qualified=data.get('workflow_qualified',False),num_envs=data.get('num_envs'),
             gpu_dynamics_enabled=data.get('gpu_dynamics_enabled'),steps=data.get('steps'),
             control=data.get('control'),error=data.get('error'),worlds=worlds,
-            contact_monitoring=data.get('contact_monitoring'),peak_workstation_contact_N=data.get('peak_workstation_contact_N'),
+            contact_monitoring=data.get('contact_monitoring'),peak_workstation_contact_N=data.get('peak_workstation_contact_N'),room=data.get('room'),
             progress=progress,frames=frames,reset_isolation=data.get('reset_isolation'),
             operations_completed=data.get('operations_completed'),scientific_plan=scientific_plan,
             execution_mode=data.get('execution_mode'),requested_scientific_plans=data.get('requested_scientific_plans'),
@@ -245,7 +252,7 @@ def native_trajectory(root,run):
     """Human-only recorded poses; no interpolation or replay of camera pixels."""
     import math
     root=Path(root).resolve();base=(root/run).resolve()
-    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-','native-plan-campaign-','native-specimens-','native-materials-campaign-','native-placement-')) for p in base.relative_to(root/'reports').parts):
+    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-','native-plan-campaign-','native-specimens-','native-materials-campaign-','native-placement-','native-room-')) for p in base.relative_to(root/'reports').parts):
         raise ValueError('Expected a native run inside repository reports')
     file=(base/'trajectory.jsonl').resolve()
     if not file.is_relative_to(root/'reports'):raise ValueError('Trajectory cannot leave reports')

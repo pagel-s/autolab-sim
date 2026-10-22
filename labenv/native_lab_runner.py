@@ -79,11 +79,13 @@ def run(args, report):
 
     sim_cfg = sim_utils.SimulationCfg(dt=1/240, device='cuda:0')
     sim = sim_utils.SimulationContext(sim_cfg)
-    scene_cfg = NativeLabScene(num_envs=n, env_spacing=8., replicate_physics=True)
+    scene_cfg = NativeLabScene(num_envs=n, env_spacing=network.get('environment_spacing_m',8.), replicate_physics=True)
+    monitored_partners=network.get('contact_partners',['Bench'+str(k) for k in range(len(stations))])
     if args.cameras:
         from isaaclab.sensors import CameraCfg
+        camera_resolution=network.get('observer_camera',{}).get('resolution_px',[640,480])
         scene_cfg.camera = CameraCfg(prim_path='{ENV_REGEX_NS}/Camera', update_period=0.,
-            width=640, height=480, data_types=['rgb'],
+            width=camera_resolution[0], height=camera_resolution[1], data_types=['rgb'],
             spawn=sim_utils.PinholeCameraCfg(focal_length=24.,horizontal_aperture=20.955,clipping_range=(.05,40.)))
     monitored_bodies = ['Mobile/'+name for name in ('chassis','left','right','caster0','caster1')]
     monitored_bodies += ['Arm/panda_link'+str(i) for i in range(1,8)]
@@ -92,7 +94,7 @@ def run(args, report):
     for j, path in enumerate(monitored_bodies):
         setattr(scene_cfg, 'obstacle_contact_'+str(j), ContactSensorCfg(
             prim_path='{ENV_REGEX_NS}/Cell/'+path, update_period=0., max_contact_data_count_per_prim=128,
-            filter_prim_paths_expr=['{ENV_REGEX_NS}/Cell/Bench'+str(k) for k in range(len(stations))]))
+            filter_prim_paths_expr=['{ENV_REGEX_NS}/Cell/'+path for path in monitored_partners]))
     scene = InteractiveScene(scene_cfg)
     from pxr import PhysxSchema, UsdPhysics, UsdGeom, Gf
     for i in range(n):
@@ -174,8 +176,9 @@ def run(args, report):
                     **({} if args.process_provider=='recorded_compression' else dict(assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1))))) for i in range(n)])
     obstacle_sensors = [scene['obstacle_contact_'+str(j)] for j in range(len(monitored_bodies))]
     peak_obstacle = torch.zeros(n, device=device)
-    report['contact_monitoring'] = dict(bodies=monitored_bodies, partners=['Bench'+str(k) for k in range(len(stations))],
+    report['contact_monitoring'] = dict(bodies=monitored_bodies, partners=monitored_partners,
         threshold_N=1., scope='Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence.')
+    if network.get('room') is not None:report['room']=network['room']
     (args.output/'scene.json').write_text(json.dumps(report, indent=2)+'\n')
     print('NATIVE scene initialized', robot.num_instances, 'articulations', flush=True)
     camera=scene['camera'] if args.cameras else None
@@ -187,8 +190,13 @@ def run(args, report):
         if camera is not None:
             from PIL import Image
             base=robot.data.root_pose_w.torch[:,:3]
-            camera.set_world_poses_from_view(base+torch.tensor([1.8,-2.2,1.65],device=device),
-                                             base+torch.tensor([.35,.1,.35],device=device))
+            observer=network.get('observer_camera')
+            if observer:
+                camera.set_world_poses_from_view(origins+torch.tensor(observer['eye_m'],device=device),
+                    origins+torch.tensor(observer['target_m'],device=device))
+            else:
+                camera.set_world_poses_from_view(base+torch.tensor([1.8,-2.2,1.65],device=device),
+                                                 base+torch.tensor([.35,.1,.35],device=device))
             sim.render()
             camera.update(dt,force_recompute=True)
             rgb=camera.data.output['rgb']
@@ -518,7 +526,7 @@ def run(args, report):
                     s['assay']=None
                 if kind=='navigate' and q.get('dock'):
                     from labenv.native_navigation import NativeDockController
-                    s['dock_controller']=NativeDockController(q['goal'])
+                    s['dock_controller']=NativeDockController(q['goal'],staging_clearance_m=network.get('dock_staging_clearance_m',.15))
                 if kind=='await_scientific_action':
                     available=bridge.ready(i,report['worlds'][i]['events'],diagnostic_views(i))
                     if session_control and not available:

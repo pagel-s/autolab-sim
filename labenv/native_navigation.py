@@ -27,8 +27,10 @@ def dock_velocity(dx,dy,yaw):
 
 class NativeDockController:
     """Bounded odometry-based correction at a qualified staging clearance."""
-    def __init__(self,goal,max_corrections=2):
-        self.goal=tuple(goal);self.staging_x=goal[0]-.15
+    def __init__(self,goal,max_corrections=2,staging_clearance_m=.15):
+        if type(staging_clearance_m)not in(int,float) or not math.isfinite(staging_clearance_m) or not .15<=staging_clearance_m<=.6:
+            raise ValueError('Qualified staging clearance within 0.15..0.6 m required')
+        self.goal=tuple(goal);self.staging_x=goal[0]-staging_clearance_m
         self.phase='initialize';self.corrections=0;self.max_corrections=max_corrections
 
     @staticmethod

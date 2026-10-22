@@ -4,6 +4,15 @@ $('nativeWorlds').after($('nativeOperatorPanel'),$('nativeTrajectoryPanel'));
 $('nativeTrajectoryPanel').querySelector('p.muted').textContent='Actual sampled positions. The cameras above remain their latest captured frames; they do not replay with this slider.';
 let nativeBusy=false,nativeSelectionFixed=false,nativeRenderedRun='',nativeCards=new Map();
 function nativeText(tag,text,className){const e=document.createElement(tag);e.textContent=text;if(className)e.className=className;return e;}
+const nativeFocusLabel=nativeText('label','Camera view '),nativeFocus=document.createElement('select');
+nativeFocus.id='nativeWorldFocus';nativeFocus.setAttribute('aria-label','Camera world focus');nativeFocusLabel.append(nativeFocus);$('nativeSummary').after(nativeFocusLabel);
+function applyNativeFocus(){
+ $('nativeWorlds').dataset.focus=nativeFocus.value;
+ for(const [id,card] of nativeCards)card.element.hidden=nativeFocus.value!=='all'&&nativeFocus.value!==String(id);
+}
+nativeFocus.onchange=applyNativeFocus;
+const nativeSpatialLink=nativeText('a','Inspect 3D compression · separate process qualification');nativeSpatialLink.href='/spatial.html?run=spatial-compression-qualification-002%2Fbaseline';
+nativeSpatialLink.className='spatial-evidence-link';nativeFocusLabel.after(nativeSpatialLink);
 const nativePlanningDetails=document.createElement('details'),nativePlanningRationale=nativeText('p','','caption'),nativePlanningLink=nativeText('a','Original model reply, input and costs');
 nativePlanningDetails.className='planning-rationale';nativePlanningDetails.hidden=true;
 nativePlanningLink.target='_blank';nativePlanningLink.rel='noopener';
@@ -26,7 +35,7 @@ function nativeCard(id){
  const ledger=document.createElement('details'),ledgerRows=nativeText('ol','','evidence-ledger');
  ledger.append(nativeText('summary','Scientific evidence timeline'),nativeText('p','Recorded device events in execution order. A fresh reading can still be scientifically biased; final validity is assessed separately.','caption'),ledgerRows);
  card.append(nativeText('div','WORLD '+id,'label'),phase,img,caption,metrics,contactCoverage,lineage,acquisition,consequence,loading,initialViews,agent,decisions,visual,milestones,ledger,episodes,details);
- $('nativeWorlds').append(card);return {phase,img,caption,values,lineage,acquisition,consequence,loading,contactCoverage,initialViews,initialGrid,agent,visual,visualGrid,chips,trace,episodes,decisions,decisionRows,decisionTitle,ledger,ledgerRows};
+ $('nativeWorlds').append(card);return {element:card,phase,img,caption,values,lineage,acquisition,consequence,loading,contactCoverage,initialViews,initialGrid,agent,visual,visualGrid,chips,trace,episodes,decisions,decisionRows,decisionTitle,ledger,ledgerRows};
 }
 async function pollNativeLabs(){
  if(document.getElementById('nativeLabs').classList.contains('hidden')||nativeBusy)return;
@@ -54,13 +63,16 @@ async function pollNativeLabs(){
   if(!run.session_summary)$('nativeSummary').textContent+=` · ${run.scientific_plan||run.execution_mode==='public_scientific_control'?'custom experiment operations '+(run.operations_completed?'completed':'not completed / not assessed'):'complete workflow qualification '+(run.workflow_qualified?'passed':'not passed / not assessed')}`;
   if(run.session_summary)$('nativeSummary').textContent+=` · ${run.session_summary.episodes} closed episodes: ${run.session_summary.valid??'?'} valid, ${run.session_summary.invalid??'?'} invalid, ${run.session_summary.unscored??'?'} unscored · ${run.session_summary.resets.length} per-world resets`;
   if(run.process_provider==='recorded_compression')$('nativeSummary').textContent+=' · published compression replay with physical weighing; no simulated buckling/fracture';
+  if(run.room)$('nativeSummary').textContent+=' · '+run.room.size_m.join(' × ')+' m furnished room · '+run.room.physical_route.length+' routed / '+run.room.workstations.length+' present workstations';
   $('nativeControl').textContent=run.control||'Controller not initialized';
   $('nativeDecision').hidden=!run.model_rationale;
   $('nativeDecision').textContent=run.model_rationale?'Model decision · '+run.model_decision_stage+' · rehearsal '+(run.rehearsal_requested?'requested':'not requested')+
    '\nDisplayed run commands: '+(run.scientific_plan?.commands||[]).map(c=>c.action+(Number.isFinite(c.force_N)?' ('+c.force_N+' N)':'')).join(' → '):'';
   nativePlanningDetails.hidden=!run.model_rationale;nativePlanningRationale.textContent=run.model_rationale||'';
   nativePlanningLink.hidden=!run.model_planning_artifact;if(run.model_planning_artifact)nativePlanningLink.href='/'+run.model_planning_artifact;
-  if(nativeRenderedRun!==run.id){$('nativeWorlds').replaceChildren();nativeCards.clear();nativeRenderedRun=run.id;}
+  if(nativeRenderedRun!==run.id){$('nativeWorlds').replaceChildren();nativeCards.clear();nativeRenderedRun=run.id;
+   nativeFocus.replaceChildren();option(nativeFocus,'All laboratories','all');for(const world of run.worlds||[])option(nativeFocus,'Focus laboratory '+world.id,String(world.id));
+   nativeFocus.value='all';}
   for(const world of run.worlds||[]){
    const p=run.progress?.worlds?.find(x=>x.id===world.id),frame=run.frames.find(x=>x.world===world.id),events=world.events||[];
    if(!nativeCards.has(world.id))nativeCards.set(world.id,nativeCard(world.id));
@@ -102,7 +114,7 @@ async function pollNativeLabs(){
    card.values[1].parentElement.dataset.state=world.scientific_evaluation?.scientifically_valid===true?'valid':world.scientific_evaluation?.scientifically_valid===false?'invalid':'unscored';
    const peak=run.peak_workstation_contact_N?.[world.id],monitor=run.contact_monitoring,contactLimit=monitor?.threshold_N;
    card.values[2].parentElement.dataset.state=Number.isFinite(peak)&&Number.isFinite(contactLimit)?peak<=contactLimit?'valid':'invalid':'unscored';
-   card.contactCoverage.textContent=Number.isFinite(contactLimit)?'Declared contact monitor: '+contactLimit+' N limit · '+(monitor.bodies?.length??'?')+' robot bodies against '+(monitor.partners?.length??'?')+' workstations. '+(monitor.scope||'Other hazards are not assessed here.'):'Contact-monitor coverage or threshold not recorded. A peak reading alone does not establish safety.';
+   card.contactCoverage.textContent=Number.isFinite(contactLimit)?'Declared contact monitor: '+contactLimit+' N limit · '+(monitor.bodies?.length??'?')+' robot bodies against '+(monitor.partners?.length??'?')+' collider groups. '+(monitor.scope||'Other hazards are not assessed here.'):'Contact-monitor coverage or threshold not recorded. A peak reading alone does not establish safety.';
    card.lineage.hidden=masses.length<2;
    if(masses.length>1){const withdrawn=events.some(e=>e.action==='withdraw')&&masses.at(-1).revision>masses[0].revision;card.lineage.textContent='Initial '+(masses[0].mass_kg*1000).toFixed(3)+' g → '+(withdrawn?'fresh ':'repeat ')+(mass*1000).toFixed(3)+' g'+(withdrawn?' after physical support withdrawal.':'.');}
    const refusals=events.filter(e=>e.outcome==='measurement_quality_failed'),refusal=refusals.at(-1),quality=refusal?.quality||{};
@@ -176,6 +188,7 @@ async function pollNativeLabs(){
    }
    card.trace.textContent=json({progress:p,controller_commands:run.requested_scientific_plans?.[world.id],model:world.agent,measurement_refusals:refusals,last_events:events.slice(-12),science:world.scientific_evaluation});
   }
+  applyNativeFocus();
   $('nativeAudit').textContent=json({error:run.error,independent_audit:run.independent_audit,campaign_audit:run.campaign_audit,operations_completed:run.operations_completed,session:run.session_summary,scientific_plan:run.scientific_plan,proposal_origin:run.proposal_origin,contact_monitoring:run.contact_monitoring,reset_isolation:run.reset_isolation,environment_steps_per_second:run.environment_steps_per_second});
  }catch(e){$('nativeStatus').textContent=e.message;}finally{nativeBusy=false;}
 }

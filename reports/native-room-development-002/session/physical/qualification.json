@@ -1,0 +1,990 @@
+{
+  "status": "failed",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 2,
+  "process_provider": "linear",
+  "requested_stage": "workflow",
+  "start_docked": true,
+  "template_sha256": "e68cba5ef4725fb4b7b6ecae81491e246ffaf617b238d1340fd6d4113d1a8681",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "dab9f2b279bbcd36115a50dce3e2639353cf79214eee7edb352fbfa4c4ee8f8a",
+    "native_lab_runner.py": "bcfee4722f2739fb310de5d3c5271f019acbe6cdf4250f3337615d58e647b5aa",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "3b6c542947e3fa3e15d98d9d59251644fb70cedc789569f5fd945654764e6fee",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "ed24c61b7e3f37c3c22bf71366a908abe8a5ff13d23f870da3d7749adccf6bbc",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "e60832619fcfaaaaf7e70ea32babb67158ed56e8e5e8aa2ca0eaea36b35069b9",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "90e6cfb010584ed4d6791a8a96c6ba89280657093b8ecfe811d695b63824de0d",
+    "native_session_control.py": "2149462edb407b599ba638b24d2f9abe1908f53a9cf195f859586d9409bdb29d",
+    "native_specimens.py": "757d546af413a95eb0cfa995d9aed81b2cf0f56242296c758a342b532b0a6834",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136",
+    "native_placement.py": "3b8c25e67f332c2480bc5311fc29eacb030464aacea3ab25c9b6b8a3398f5efd"
+  },
+  "execution_mode": "public_scientific_control",
+  "control_protocol_version": 2,
+  "command_budget": 12,
+  "episodes_per_world": 1,
+  "control_session_id": "617c3d8a893d4446851431bb0fd00450",
+  "requested_scientific_plans": {
+    "0": [],
+    "1": []
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1128695,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      6.0,
+      0.0,
+      0.0
+    ],
+    [
+      -6.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; live independent public scientific controllers; no learned robot policy",
+  "steps": 29392,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [
+        {
+          "step": 240,
+          "outcome": "episode_started",
+          "epoch": 0,
+          "command_budget": 12
+        },
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 0
+          }
+        },
+        {
+          "step": 248,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 736,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 984,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2664,
+          "outcome": "tcp_reached",
+          "error_m": 2.5322084184153937e-05
+        },
+        {
+          "step": 2672,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4352,
+          "outcome": "tcp_reached",
+          "error_m": 1.331546991423238e-05
+        },
+        {
+          "step": 4360,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4608,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4608,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            3.008788824081421,
+            3.003157615661621
+          ]
+        },
+        {
+          "step": 4616,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6296,
+          "outcome": "tcp_reached",
+          "error_m": 3.8147205486893654e-05
+        },
+        {
+          "step": 6304,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6304,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.10000407695770264
+        },
+        {
+          "step": 6312,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 7992,
+          "outcome": "tcp_reached",
+          "error_m": 3.586718958104029e-05
+        },
+        {
+          "step": 8000,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8488,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.7,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9680,
+          "outcome": "waypoint",
+          "error_m": 0.004453788858815534,
+          "yaw_rad": -0.0001672089530059681
+        },
+        {
+          "step": 9688,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.7,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 14856,
+          "outcome": "waypoint",
+          "error_m": 0.004203248154828506,
+          "yaw_rad": 1.5865071845960588
+        },
+        {
+          "step": 14864,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.85,
+              3.0
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16584,
+          "outcome": "waypoint",
+          "error_m": 0.004517444794866948,
+          "yaw_rad": 1.261799612952685
+        },
+        {
+          "step": 16592,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              2.0,
+              3.0
+            ],
+            "reverse": false,
+            "dock": true,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16592,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 0,
+          "base_position_m": [
+            1.8487310409545898,
+            2.9960639476776123,
+            0.1819978952407837
+          ],
+          "yaw_rad": 1.2617991234032508
+        },
+        {
+          "step": 17000,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 0,
+          "base_position_m": [
+            1.8487024307250977,
+            2.997014284133911,
+            0.18199791014194489
+          ],
+          "yaw_rad": 1.5522333285533805
+        },
+        {
+          "step": 17120,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_position_m": [
+            1.8487234115600586,
+            2.9990363121032715,
+            0.18199791014194489
+          ],
+          "yaw_rad": 1.5625994771612184
+        },
+        {
+          "step": 18688,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 0,
+          "base_position_m": [
+            1.8402528762817383,
+            2.9899470806121826,
+            0.18199792504310608
+          ],
+          "yaw_rad": 0.018339832920791957
+        },
+        {
+          "step": 19536,
+          "outcome": "dock_phase",
+          "phase": "retreat",
+          "corrections": 1,
+          "base_position_m": [
+            1.9971508979797363,
+            2.995295524597168,
+            0.18199783563613892
+          ],
+          "yaw_rad": 0.038641467834172286
+        },
+        {
+          "step": 20480,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 1,
+          "base_position_m": [
+            1.8510546684265137,
+            2.994561195373535,
+            0.18199791014194489
+          ],
+          "yaw_rad": 0.0012482930761825285
+        },
+        {
+          "step": 22008,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 1,
+          "base_position_m": [
+            1.8520474433898926,
+            2.996835231781006,
+            0.18199795484542847
+          ],
+          "yaw_rad": 1.550901079831428
+        },
+        {
+          "step": 22144,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 1,
+          "base_position_m": [
+            1.8520636558532715,
+            2.999150514602661,
+            0.18199793994426727
+          ],
+          "yaw_rad": 1.5630968655186983
+        },
+        {
+          "step": 23712,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 1,
+          "base_position_m": [
+            1.843419075012207,
+            2.9899864196777344,
+            0.18199791014194489
+          ],
+          "yaw_rad": 0.018504880416517912
+        },
+        {
+          "step": 24552,
+          "outcome": "dock_phase",
+          "phase": "retreat",
+          "corrections": 2,
+          "base_position_m": [
+            1.9973292350769043,
+            2.995241403579712,
+            0.18199793994426727
+          ],
+          "yaw_rad": 0.03858186199928863
+        },
+        {
+          "step": 25496,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 2,
+          "base_position_m": [
+            1.851297378540039,
+            2.9945013523101807,
+            0.18199792504310608
+          ],
+          "yaw_rad": 0.0012345262572724862
+        },
+        {
+          "step": 27024,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 2,
+          "base_position_m": [
+            1.8532538414001465,
+            2.9978036880493164,
+            0.18199795484542847
+          ],
+          "yaw_rad": 1.551422318146545
+        },
+        {
+          "step": 27104,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 2,
+          "base_position_m": [
+            1.8532681465148926,
+            2.9990460872650146,
+            0.18199791014194489
+          ],
+          "yaw_rad": 1.5604882170283538
+        },
+        {
+          "step": 28664,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 2,
+          "base_position_m": [
+            1.8444232940673828,
+            2.9901769161224365,
+            0.18199783563613892
+          ],
+          "yaw_rad": 0.019558461399515965
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -10.0,
+      "epoch": 0
+    },
+    {
+      "id": 1,
+      "events": [
+        {
+          "step": 240,
+          "outcome": "episode_started",
+          "epoch": 0,
+          "command_budget": 12
+        },
+        {
+          "step": 240,
+          "action": "wait",
+          "command": {
+            "kind": "wait",
+            "ticks": 48
+          }
+        },
+        {
+          "step": 296,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": -0.03
+          }
+        },
+        {
+          "step": 784,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 1032,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 2712,
+          "outcome": "tcp_reached",
+          "error_m": 1.674254053796176e-05
+        },
+        {
+          "step": 2720,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.021
+          }
+        },
+        {
+          "step": 4400,
+          "outcome": "tcp_reached",
+          "error_m": 1.3975986803416163e-05
+        },
+        {
+          "step": 4408,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 4656,
+          "action": "check_grasp",
+          "command": {
+            "kind": "check_grasp"
+          }
+        },
+        {
+          "step": 4656,
+          "outcome": "bilateral_grasp",
+          "finger_forces_N": [
+            2.9885475635528564,
+            3.023789405822754
+          ]
+        },
+        {
+          "step": 4664,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "preparation",
+            "z": 0.121
+          }
+        },
+        {
+          "step": 6344,
+          "outcome": "tcp_reached",
+          "error_m": 4.491679646889679e-05
+        },
+        {
+          "step": 6352,
+          "action": "check_lift",
+          "command": {
+            "kind": "check_lift"
+          }
+        },
+        {
+          "step": 6352,
+          "outcome": "lift_verified",
+          "measured_lift_m": 0.09999680519104004
+        },
+        {
+          "step": 6360,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "transport": true
+          }
+        },
+        {
+          "step": 8040,
+          "outcome": "tcp_reached",
+          "error_m": 3.592217035475187e-05
+        },
+        {
+          "step": 8048,
+          "action": "feet",
+          "command": {
+            "kind": "feet",
+            "value": 0.0
+          }
+        },
+        {
+          "step": 8536,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.7,
+              1.0
+            ],
+            "reverse": true,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 9720,
+          "outcome": "waypoint",
+          "error_m": 0.004967121642703921,
+          "yaw_rad": -0.0001573110421282542
+        },
+        {
+          "step": 9728,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.7,
+              2.5
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 14888,
+          "outcome": "waypoint",
+          "error_m": 0.004823023065146945,
+          "yaw_rad": 1.5861160485828814
+        },
+        {
+          "step": 14896,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              1.85,
+              3.0
+            ],
+            "reverse": false,
+            "dock": false,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16608,
+          "outcome": "waypoint",
+          "error_m": 0.004555879171814292,
+          "yaw_rad": 1.2595092189309398
+        },
+        {
+          "step": 16616,
+          "action": "navigate",
+          "command": {
+            "kind": "navigate",
+            "goal": [
+              2.0,
+              3.0
+            ],
+            "reverse": false,
+            "dock": true,
+            "carrying": true
+          }
+        },
+        {
+          "step": 16616,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 0,
+          "base_position_m": [
+            1.8486928939819336,
+            2.9960286617279053,
+            0.18199948966503143
+          ],
+          "yaw_rad": 1.2594781016004923
+        },
+        {
+          "step": 17024,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 0,
+          "base_position_m": [
+            1.8486084938049316,
+            2.996537923812866,
+            0.18199953436851501
+          ],
+          "yaw_rad": 1.5511341369893195
+        },
+        {
+          "step": 17168,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 0,
+          "base_position_m": [
+            1.8486299514770508,
+            2.9990010261535645,
+            0.18199951946735382
+          ],
+          "yaw_rad": 1.5633780204499288
+        },
+        {
+          "step": 18728,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 0,
+          "base_position_m": [
+            1.839881420135498,
+            2.9897005558013916,
+            0.18199951946735382
+          ],
+          "yaw_rad": 0.019006358516587843
+        },
+        {
+          "step": 19576,
+          "outcome": "dock_phase",
+          "phase": "retreat",
+          "corrections": 1,
+          "base_position_m": [
+            1.997145175933838,
+            2.995070457458496,
+            0.18199953436851501
+          ],
+          "yaw_rad": 0.03859372022492809
+        },
+        {
+          "step": 20520,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 1,
+          "base_position_m": [
+            1.8510122299194336,
+            2.9943339824676514,
+            0.18199950456619263
+          ],
+          "yaw_rad": 0.0012382958869330014
+        },
+        {
+          "step": 22056,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 1,
+          "base_position_m": [
+            1.854142189025879,
+            2.998816728591919,
+            0.18199948966503143
+          ],
+          "yaw_rad": 1.55148994906525
+        },
+        {
+          "step": 22080,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 1,
+          "base_position_m": [
+            1.854142665863037,
+            2.999011516571045,
+            0.18199938535690308
+          ],
+          "yaw_rad": 1.5558860314539518
+        },
+        {
+          "step": 23632,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 1,
+          "base_position_m": [
+            1.8453431129455566,
+            2.989793062210083,
+            0.1819995641708374
+          ],
+          "yaw_rad": 0.019267767039532167
+        },
+        {
+          "step": 24464,
+          "outcome": "dock_phase",
+          "phase": "retreat",
+          "corrections": 2,
+          "base_position_m": [
+            1.9971880912780762,
+            2.995004653930664,
+            0.1819995641708374
+          ],
+          "yaw_rad": 0.038640391622284324
+        },
+        {
+          "step": 25408,
+          "outcome": "dock_phase",
+          "phase": "cross_align",
+          "corrections": 2,
+          "base_position_m": [
+            1.8511428833007812,
+            2.994278907775879,
+            0.18199950456619263
+          ],
+          "yaw_rad": 0.0012519968323186981
+        },
+        {
+          "step": 26944,
+          "outcome": "dock_phase",
+          "phase": "cross_translate",
+          "corrections": 2,
+          "base_position_m": [
+            1.8530759811401367,
+            2.9982287883758545,
+            0.18199948966503143
+          ],
+          "yaw_rad": 1.551786365668947
+        },
+        {
+          "step": 27000,
+          "outcome": "dock_phase",
+          "phase": "face_forward",
+          "corrections": 2,
+          "base_position_m": [
+            1.853083610534668,
+            2.999023199081421,
+            0.1819995641708374
+          ],
+          "yaw_rad": 1.5584024525191145
+        },
+        {
+          "step": 28560,
+          "outcome": "dock_phase",
+          "phase": "advance",
+          "corrections": 2,
+          "base_position_m": [
+            1.8444299697875977,
+            2.9897377490997314,
+            0.18199948966503143
+          ],
+          "yaw_rad": 0.018555924283305898
+        }
+      ],
+      "status": "running",
+      "assay_force_N": -20.0,
+      "epoch": 0
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2",
+      "Bench3",
+      "Bench4",
+      "Bench5",
+      "Bench6",
+      "Bench7",
+      "RoomShell"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  },
+  "room": {
+    "size_m": [
+      10.0,
+      7.0
+    ],
+    "workstations": [
+      {
+        "id": "preparation",
+        "process_connected": true
+      },
+      {
+        "id": "measurement",
+        "process_connected": true
+      },
+      {
+        "id": "archive",
+        "process_connected": true
+      },
+      {
+        "id": "compression",
+        "process_connected": false
+      },
+      {
+        "id": "printer_a",
+        "process_connected": false
+      },
+      {
+        "id": "printer_b",
+        "process_connected": false
+      },
+      {
+        "id": "supplies",
+        "process_connected": false
+      },
+      {
+        "id": "quarantine",
+        "process_connected": false
+      }
+    ],
+    "physical_route": [
+      "preparation",
+      "measurement",
+      "archive"
+    ],
+    "arm_mount_height_m": 0.68,
+    "geometry_status": "Reference-inspired simplified instruments; engineering dimensions, no hardware calibration",
+    "process_limits": "No physical printing/cooling/deformation in this room qualification"
+  },
+  "peak_workstation_contact_N": [
+    0.0,
+    0.0
+  ],
+  "initial_sample_positions_m": [
+    [
+      2.5500001907348633,
+      0.8999999761581421,
+      0.8559999465942383
+    ],
+    [
+      2.549999952316284,
+      0.8999999761581421,
+      0.8559999465942383
+    ]
+  ],
+  "contact_matrix_shape": [
+    2,
+    1,
+    5,
+    3
+  ],
+  "completed_episodes": [],
+  "episode_resets": [],
+  "session_evidence_version": 4,
+  "public_control": {
+    "endpoint": "http://127.0.0.1:44265",
+    "worlds": 2,
+    "scope": "Released per-world instrument events only. Independent asynchronous scientific commands; privileged odometry/IK transport skills."
+  },
+  "instrument_batches": [],
+  "error": "RuntimeError('Native dock exhausted physical correction budget')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py\", line 142, in <module>\n    run(args, report)\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/native_lab_runner.py\", line 579, in run\n    v,angular,finished=controller.step(float(local_base[i,0]),float(local_base[i,1]),yaw)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/native_navigation.py\", line 73, in step\n    raise RuntimeError('Native dock exhausted physical correction budget')\nRuntimeError: Native dock exhausted physical correction budget\n"
+}

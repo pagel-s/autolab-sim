@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "scope": "Actual GPU 3D tetrahedral compression between rigid contacting platens.\n\nDevelopment qualification of a synthetic elastic material. All nodal coordinates\ncome from Newton VBD; only the instrument platen is position controlled. Contact\nreaction uses the pinned solver's contact-force harvesting kernel. This process\njob is not yet connected to room-scale specimen delivery, and does not simulate\nfracture, plasticity, printing or a measured real material.\n",
+  "checks": [
+    {
+      "name": "gpu_work_integrator_matches_analytic_trapezoid",
+      "passed": true
+    },
+    {
+      "name": "actual_gpu_tetrahedral_dynamics",
+      "passed": true
+    },
+    {
+      "name": "conserves_authored_material_mass",
+      "passed": true
+    },
+    {
+      "name": "finite_noninverted_tetrahedra",
+      "passed": true
+    },
+    {
+      "name": "contacting_platens_compress_spatial_specimen",
+      "passed": true
+    },
+    {
+      "name": "transverse_deformation_is_not_scalar_height_animation",
+      "passed": true
+    },
+    {
+      "name": "actual_contact_reaction",
+      "passed": true
+    },
+    {
+      "name": "unloading_recovers_elastic_shape",
+      "passed": true
+    },
+    {
+      "name": "bounded_positive_strain_energy",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/qualify_spatial_compression.py": "7a219cd32c791bb170fa23a60967cb40cadc9f458d17f990576c682fb1c6b815",
+    "labenv/spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "labenv/spatial_platen.py": "dc4b5a82631e686a4b3352cf6b621d35a409ee14dbea30b6a4ef03485b715fc7"
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1163383,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "runtime": {
+    "newton": "1.5.2",
+    "warp-lang": "1.16.0"
+  },
+  "runtime_source_sha256": {
+    "solver_vbd.py": "ebfff7b37a260e7068586a57c20404ba08d7269905de48af9a51f9a0d4d23d87",
+    "vbd_coupling_kernels.py": "e87823fecc2adfd301b0b30d57fa1356e6112f0d3079d36e6cfa3262928a616f",
+    "particle_vbd_kernels.py": "095faac8c2d76ba14e02e534910206e98f7b97404c159256e69b91413eef8bcf"
+  },
+  "particle_count": 729,
+  "tetrahedron_count": 2560,
+  "surface_triangle_count": 768,
+  "dt_s": 0.0020833333333333333,
+  "iterations": 12,
+  "total_frames": 120,
+  "material": {
+    "young_pa": 50000.0,
+    "poisson": 0.3,
+    "density_kg_m3": 250.0,
+    "model": "Newton VBD stable Neo-Hookean; synthetic bounded elastic solid"
+  },
+  "mass_kg": 0.01600000075995922,
+  "rest_volume_m3": 6.399999256245792e-05,
+  "device": "cuda:0",
+  "completed_frames": 120,
+  "last_observation": {
+    "frame": 119,
+    "time_s": 2.0,
+    "upper_platen_center_m": [
+      0.0,
+      0.0,
+      0.04659999907016754
+    ],
+    "upper_reaction_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lower_reaction_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "external_platen_work_J": -0.0002764250966720283,
+    "kinetic_energy_J": 1.6562441373935144e-07,
+    "contact_count": 0,
+    "height_m": 0.04016478732228279,
+    "width_x_m": 0.04007638245820999,
+    "width_y_m": 0.04009592533111572,
+    "energy_J": 2.6227110202929253e-13,
+    "min_volume_ratio": 0.9999987623810469,
+    "max_volume_ratio": 1.0000010059688773,
+    "mean_first_piola_pa": [
+      [
+        -0.00045160981765819674,
+        -5.378800802031673e-05,
+        0.00030819801722007387
+      ],
+      [
+        -5.299375863217996e-05,
+        -0.0005097840305214085,
+        -4.408981380918914e-06
+      ],
+      [
+        0.0003049571543220893,
+        -6.386867602353876e-08,
+        -0.0014017529972441063
+      ]
+    ],
+    "rest_volume_m3": 6.399999785050746e-05
+  },
+  "wall_time_s": 2.6715818629963906,
+  "trace_sha256": "aef2b861e93d2279bea5f1ec291000987ed456257406592b519940338b4c7da9"
+}

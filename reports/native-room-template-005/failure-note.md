@@ -1,0 +1,1 @@
+USD build failed before exporting a scene: the pinned CPU binding does not expose Cube.ComputeExtent(size). Template 006 sets analytic cube extents explicitly and built successfully. No physics was run with template 005.

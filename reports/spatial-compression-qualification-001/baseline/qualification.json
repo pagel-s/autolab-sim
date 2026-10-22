@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "scope": "Actual GPU 3D tetrahedral compression between rigid contacting platens.\n\nDevelopment qualification of a synthetic elastic material. All nodal coordinates\ncome from Newton VBD; only the instrument platen is position controlled. Contact\nreaction uses the pinned solver's contact-force harvesting kernel. This process\njob is not yet connected to room-scale specimen delivery, and does not simulate\nfracture, plasticity, printing or a measured real material.\n",
+  "checks": [
+    {
+      "name": "actual_gpu_tetrahedral_dynamics",
+      "passed": true
+    },
+    {
+      "name": "conserves_authored_material_mass",
+      "passed": true
+    },
+    {
+      "name": "finite_noninverted_tetrahedra",
+      "passed": true
+    },
+    {
+      "name": "contacting_platens_compress_spatial_specimen",
+      "passed": true
+    },
+    {
+      "name": "transverse_deformation_is_not_scalar_height_animation",
+      "passed": true
+    },
+    {
+      "name": "actual_contact_reaction",
+      "passed": true
+    },
+    {
+      "name": "unloading_recovers_elastic_shape",
+      "passed": true
+    },
+    {
+      "name": "bounded_positive_strain_energy",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/qualify_spatial_compression.py": "7781124fbc0669083d5bfc439e0a5c1fcc0c99cd0e7c7cf0a1d421d4463bd98f",
+    "labenv/spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "labenv/spatial_platen.py": "351eb5908143363b725eeab3bd2b05f07f1e92d970141956a39d3c0d94331083"
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1162179,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "runtime": {
+    "newton": "1.5.2",
+    "warp-lang": "1.16.0"
+  },
+  "runtime_source_sha256": {
+    "solver_vbd.py": "ebfff7b37a260e7068586a57c20404ba08d7269905de48af9a51f9a0d4d23d87",
+    "vbd_coupling_kernels.py": "e87823fecc2adfd301b0b30d57fa1356e6112f0d3079d36e6cfa3262928a616f",
+    "particle_vbd_kernels.py": "095faac8c2d76ba14e02e534910206e98f7b97404c159256e69b91413eef8bcf"
+  },
+  "particle_count": 216,
+  "tetrahedron_count": 625,
+  "surface_triangle_count": 300,
+  "dt_s": 0.0020833333333333333,
+  "iterations": 12,
+  "total_frames": 120,
+  "material": {
+    "young_pa": 50000.0,
+    "poisson": 0.3,
+    "density_kg_m3": 250.0,
+    "model": "Newton VBD stable Neo-Hookean; synthetic bounded elastic solid"
+  },
+  "mass_kg": 0.01600000075995922,
+  "rest_volume_m3": 6.399999256245792e-05,
+  "device": "cuda:0",
+  "completed_frames": 120,
+  "last_observation": {
+    "frame": 119,
+    "time_s": 2.0,
+    "upper_platen_center_m": [
+      0.0,
+      0.0,
+      0.04659999907016754
+    ],
+    "upper_reaction_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lower_reaction_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "contact_count": 28,
+    "height_m": 0.040522679686546326,
+    "width_x_m": 0.040164731442928314,
+    "width_y_m": 0.04037002474069595,
+    "energy_J": 1.1533340069065375e-13,
+    "min_volume_ratio": 0.9999994000245805,
+    "max_volume_ratio": 1.0000006165033923,
+    "mean_first_piola_pa": [
+      [
+        9.163327747928195e-06,
+        -4.7809084568228975e-05,
+        -0.0003984489555144443
+      ],
+      [
+        -5.18668288471358e-05,
+        0.0004556430239853321,
+        -8.375238430044882e-05
+      ],
+      [
+        -0.00039823863603743694,
+        -8.749969700621176e-05,
+        -7.463158757978048e-05
+      ]
+    ],
+    "rest_volume_m3": 6.399999785050749e-05
+  },
+  "wall_time_s": 2.169797768998251,
+  "trace_sha256": "bf7c6ba3a94a9910562ff336f0c183d4264b97e5ede67cadc40d0736392ac709"
+}

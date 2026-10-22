@@ -5,6 +5,12 @@ prepared, pinned runtimes and local model weights. Run **one GPU experiment at a
 time**; the observer/operator can stay open. Second-machine reproduction
 is deferred and portability is not yet qualified.
 
+For the current large environment/physics stretch work, start with the
+[furnished-room and actual 3D material physics runbook](spatial-material-physics.md).
+It distinguishes the new full-room execution, the spatial compression replay and
+their remaining instrument integration. The native room and spatial solver use
+the same GPU lease and can be queued while the observer stays open.
+
 For independently controlled episodes, real physical resets, typed Gym actions,
 budget refusal/truncation and local-only agent launch, use the
 [native scientific session guide](native-scientific-sessions.md). Qualification

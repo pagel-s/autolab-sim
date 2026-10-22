@@ -26,6 +26,24 @@ class StationNetworkTests(unittest.TestCase):
         self.c['transfer']['destination']='preparation'
         with self.assertRaises(ValueError):validate_station_network(self.c)
 
+    def test_native_rooms_require_nonoverlapping_world_spacing(self):
+        self.c.update(room=dict(size_m=[10.,7.]),environment_spacing_m=8.)
+        with self.assertRaisesRegex(ValueError,'overlap'):validate_station_network(self.c)
+        self.c['environment_spacing_m']=12.
+        self.assertEqual(validate_station_network(self.c)['room']['size_m'],[10.,7.])
+
+    def test_bad_contact_filters_cannot_drop_collision_monitoring(self):
+        for names in ([],['Bench0','Bench0'],['Bench.*'],[['Bench0']],['../Bench0']):
+            self.c['contact_partners']=names
+            with self.assertRaises(ValueError):validate_station_network(self.c)
+
+    def test_observer_configuration_is_bounded(self):
+        self.c['observer_camera']=dict(eye_m=[9.,-5.,7.5],target_m=[1.2,3.,.7],resolution_px=[1200,900])
+        validate_station_network(self.c)
+        for resolution in ([12000,900],[640.5,480],[0,0]):
+            self.c['observer_camera']['resolution_px']=resolution
+            with self.assertRaises(ValueError):validate_station_network(self.c)
+
     def test_archive_chain_preserves_custody(self):
         path=Path(__file__).resolve().parents[1]/'configs/facilities/materials.physical-network-archive.json'
         config=validate_station_network(json.loads(path.read_text()))
