@@ -168,6 +168,11 @@ def native_scientific_campaign(d):
          and all(s.get('stopped') is True for s in d['owned_model_shutdowns'])
          and audit.get('scientific_valid_worlds')==4 and bound_audit(audit,run,'transfer-auditor',sources))
 artifact('native_model_scientific_plan_transfer',a.native_campaign+'/campaign.json',native_scientific_campaign,'Supplied proposal physically rehearsed; real model chooses its final plan from public observations; separate four-world mobile execution on frozen fixture variations. All four must be scientifically valid. Not an agent-chosen initial proposal or comparative benefit claim')
+plan_campaign_sources={name:ROOT/'labenv'/name for name in ('native_plan_campaign_audit.py','native_campaign_audit.py','native_control_audit.py','native_session_audit.py','native_scientific_plan.py','native_numeric_audit.py','native_experiment_audit.py')}
+plan_campaign_sources['plan_native_experiment.py']=ROOT/'scripts/plan_native_experiment.py'
+artifact('native_model_initial_plan_and_optional_rehearsal','reports/native-plan-campaign-001/campaign-audit.json',
+         lambda d:bound_audit(d,ROOT/'reports/native-plan-campaign-001','campaign-auditor',plan_campaign_sources,statuses=('passed','qualified_with_truncations','invalid_science')) and d.get('initial_proposal_model_authored') is True,
+         'Pinned local checkpoint authors initial plan and chooses whether to rehearse; exact commands execute through refusal-aware sessions in frozen separate mobile cases. This gate permits declining rehearsal, invalid conclusions and truncation; branch use and scientific validity reported separately.')
 artifact('physical_facility_external_control','reports/physical-api-001/qualification.json',lambda d:d['status']=='passed' and d['facility_scheduler']['success'] and bool(d.get('control_interface')),'Separate HTTP reference client controls actual robot and instrument jobs; not an LLM performance claim')
 def current_facility_audit(d):
  return (d['status']=='passed' and len(d['checks'])>=20 and all(c['passed'] for c in d['checks'])

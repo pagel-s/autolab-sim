@@ -4,6 +4,11 @@ $('nativeWorlds').after($('nativeOperatorPanel'),$('nativeTrajectoryPanel'));
 $('nativeTrajectoryPanel').querySelector('p.muted').textContent='Actual sampled positions. The cameras above remain their latest captured frames; they do not replay with this slider.';
 let nativeBusy=false,nativeSelectionFixed=false,nativeRenderedRun='',nativeCards=new Map();
 function nativeText(tag,text,className){const e=document.createElement(tag);e.textContent=text;if(className)e.className=className;return e;}
+const nativePlanningDetails=document.createElement('details'),nativePlanningRationale=nativeText('p','','caption'),nativePlanningLink=nativeText('a','Original model reply, input and costs');
+nativePlanningDetails.className='planning-rationale';nativePlanningDetails.hidden=true;
+nativePlanningLink.target='_blank';nativePlanningLink.rel='noopener';
+nativePlanningDetails.append(nativeText('summary','Recorded model rationale · unverified statement'),nativePlanningRationale,nativePlanningLink);
+$('nativeDecision').after(nativePlanningDetails);
 function nativeCard(id){
  const card=nativeText('article','','card'),phase=nativeText('h3','Initializing'),img=document.createElement('img'),caption=nativeText('p','','caption');
  img.alt='Actual native simulator camera, world '+id;img.decoding='async';
@@ -33,7 +38,7 @@ async function pollNativeLabs(){
    $('nativeSummary').textContent='Waiting for '+requested+'. Planning or a queued job is not a running laboratory.';
    $('nativeControl').textContent='Use the operator job status below to inspect planning, failure or queue state.';
    $('nativeWorlds').replaceChildren();nativeCards.clear();nativeRenderedRun='';
-   $('nativeDecision').hidden=true;$('nativeAudit').textContent='No native qualification is available for this requested run.';return;
+   $('nativeDecision').hidden=true;nativePlanningDetails.hidden=true;$('nativeAudit').textContent='No native qualification is available for this requested run.';return;
   }
   select.value=(!nativeSelectionFixed&&requestedRun)?requestedRun.id:(data.runs.some(r=>r.id===prior)?prior:(requestedRun?.id||data.runs.at(-1)?.id||''));
   if(requestedRun)nativeSelectionFixed=true;
@@ -46,8 +51,10 @@ async function pollNativeLabs(){
   if(run.session_summary)$('nativeSummary').textContent+=` · ${run.session_summary.episodes} closed episodes: ${run.session_summary.valid??'?'} valid, ${run.session_summary.invalid??'?'} invalid, ${run.session_summary.unscored??'?'} unscored · ${run.session_summary.resets.length} per-world resets`;
   $('nativeControl').textContent=run.control||'Controller not initialized';
   $('nativeDecision').hidden=!run.model_rationale;
-  $('nativeDecision').textContent=run.model_rationale?'Model decision · '+run.model_decision_stage+' · rehearsal '+(run.rehearsal_requested?'requested':'not requested')+': '+run.model_rationale+
+  $('nativeDecision').textContent=run.model_rationale?'Model decision · '+run.model_decision_stage+' · rehearsal '+(run.rehearsal_requested?'requested':'not requested')+
    '\nDisplayed run commands: '+(run.scientific_plan?.commands||[]).map(c=>c.action+(Number.isFinite(c.force_N)?' ('+c.force_N+' N)':'')).join(' → '):'';
+  nativePlanningDetails.hidden=!run.model_rationale;nativePlanningRationale.textContent=run.model_rationale||'';
+  nativePlanningLink.hidden=!run.model_planning_artifact;if(run.model_planning_artifact)nativePlanningLink.href='/'+run.model_planning_artifact;
   if(nativeRenderedRun!==run.id){$('nativeWorlds').replaceChildren();nativeCards.clear();nativeRenderedRun=run.id;}
   for(const world of run.worlds||[]){
    const p=run.progress?.worlds?.find(x=>x.id===world.id),frame=run.frames.find(x=>x.world===world.id),events=world.events||[];

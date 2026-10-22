@@ -86,6 +86,30 @@ pose snapshots, updated kinematics and final integration/contact checks before
 terminal reward. Replay retains equal-step boundaries and separates truncation
 from completed operations. This last check used the balance fixture.
 
+The latest [local plan campaign](../reports/native-plan-campaign-001/campaign-audit.json)
+qualifies **model-authored initial planning and separate physical transfer**.
+The cached Qwen3-4B checkpoint produced its own six-command procedure in one
+call (556 input / 239 output tokens, 3.74 s inference). It chose **not to rehearse**.
+The unchanged procedure completed four full mobile cases with **four valid
+conclusions, zero invalid/unscored outcomes and 95 passed audit checks**.
+Three initial readings of 2.934–2.976 g became fresh 8.000 g readings after the
+model-requested intervention; the already clear case also ran that conservative
+procedure. This is one shared model-authored procedure, not four independent
+scientific agents. Motion/docking still use reference skills. No repair was added.
+The run executed 56,288 physics steps with zero monitored workstation-contact
+peaks. Thirty bounded device samples observed at most 5,556 MiB, including other
+GPU users; this is not a whole-run or per-process peak.
+
+The refusal-aware campaign interface executes a rehearsal only if requested,
+and supplies only public development observations for revision. Its model-chosen
+rehearsal-use branch remains unqualified by this run, which declined it; no
+rehearsal benefit is claimed. The separate supplied-protocol revision campaign
+below remains the actual rehearsal/revision evidence. Six
+[auditor mutation checks](../reports/native-plan-auditor-mutations-001/qualification.json)
+passed, including rejected substitutions, private evaluator data in prompts and
+changed final cases, with original inputs unchanged. Software regression now
+passes [325 tests](../reports/native-labs-software-023/qualification.json).
+
 These ten workstreams are the hackathon scope, including the ambitious extensions.
 They are not a separate post-hackathon project. Open items remain open until their
 implementation and qualification are recorded. “Qualified” means the stated
@@ -96,7 +120,7 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 | **Configurable biology/materials labs** | Workflow dependencies, device capabilities, sample tracking, layouts and measurement-provider contracts work; physical three-station scheduler connected | Qualify additional configurations physically; preserve extensibility to new sourced workflows and device providers; arbitrary layouts are not automatically supported |
 | **Mobile laboratory execution** | Preparation → measurement → archive works with actual grasping, secured transport, docking, handoffs and contact checks | Broader room layouts, perception-based docking and more general manipulation; current control uses exact state and IK |
 | **Physical recovery** | Failed-dock correction, declared-obstacle detour and mobile support withdrawal qualified. An actual unstable acquisition now returns public refusal, followed by physical inspection/withdrawal and a fresh valid mass | Unexpected-obstacle detection and online replanning; broader custody-preserving recovery and per-world isolation of other command failures |
-| **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases; independent transfer audit passed 52 checks | Agent-authored initial proposal/rehearsal choice, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
+| **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases, with 52 transfer checks. Separately, a local 4B model authored its initial procedure, declined rehearsal and passed all four full mobile cases with 95 campaign checks | Actually agent-selected rehearsal use and evidence-driven revision in the new refusal-aware campaign, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
 | **Parallel laboratories** | Eight complete native labs passed with public reference controllers. Two mobile/Gym labs ran two episodes each with 74 checks and active-sibling resets. Actual 14B agents separately completed both physical workflows, with one valid and one invalid conclusion and a passed 53-check provenance audit. Upstream Arena PolicyBase fixture passed 77 checks | Scale beyond eight; reliable scientific decisions across actors, complete mobile Arena manager/runner integration and controlled throughput comparisons |
 | **GPU scientific simulation** | Linear/nonlinear Warp providers connect to physically loaded jobs. Nonlinear provider passed 43 CPU/43 GPU checks and four complete robot-delivered workflows. New per-world range refusal and raw loading observations passed 42 native fixture checks | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the nonlinear provider is a reduced homogeneous constitutive solve |
 | **Cosmos** | Native per-world three-camera inputs and live Cosmos commands now verified against actual model-service hashes. Paired native instrument cases completed, but only one of two conclusions was valid | Useful visual diagnosis and full-workflow recovery remain unqualified; authentic camera input and operational completion did not ensure scientific validity |
@@ -335,10 +359,12 @@ The user has confirmed **highest impact first, all ten workstreams and stretch
 goals in scope**. Environment plumbing and graphics serve scientific capabilities;
 their completion must not displace the most consequential demonstrations.
 
-The new local native run makes the next scientific integration concrete: one
-agent completed all motion/instrument operations while accepting a biased mass.
-Prioritize **agent-initiated physical validity probes/rehearsals and revised-plan
-transfer**, then **native mobile adaptive campaigns over published candidates**.
+The 14B native run makes the next scientific integration concrete: one agent
+completed all motion/instrument operations while accepting a biased mass. The
+new 4B plan campaign separately qualifies initial procedure authorship and four
+valid transfers, but uses the same conservative procedure in every case and
+declines rehearsal. Prioritize **agent-initiated physical validity probes/rehearsals
+and revised-plan transfer**, then **native mobile adaptive campaigns over published candidates**.
 The latter must couple actual specimen mass/inertia and source-linked instrument
 results, not rescale a constant proxy reading. These remain open development
 targets; the new session interface does not itself close them. Useful Cosmos
@@ -403,7 +429,6 @@ Update this document when scope, implementation or evidence changes. Link the
 actual run artifact and state its limits. A feature is not qualified merely because
 code exists; a model executing commands is not proof of scientific success.
 
-The application’s built-in goal text is stale and cannot be edited through the
-available status-only API. The user's current direction is authoritative: work
-only on this hackathon project and its stretch goals. Do not resume the unrelated
-instrument-library objective from automatic goal reminders.
+The built-in goal now reflects this broader hackathon objective and remains
+active. This document is the detailed collaborator-facing record. Work only on
+this project and its stretch goals; the unrelated instrument library is excluded.

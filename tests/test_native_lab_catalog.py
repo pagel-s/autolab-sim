@@ -8,6 +8,19 @@ from labenv.research_catalog import native_lab_catalog, facility_catalog
 
 
 class NativeCatalogTests(unittest.TestCase):
+    def test_model_authored_session_campaign_retains_optional_rehearsal_decision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);campaign=root/'reports/native-plan-campaign-test';owner=campaign/'final-execution';base=owner/'session/physical';base.mkdir(parents=True)
+            (campaign/'campaign.json').write_text(json.dumps(dict(initial_proposal_model_authored=True,rehearsal_requested=False)))
+            planning=campaign/'initial-planning';planning.mkdir()
+            (planning/'planning.json').write_text(json.dumps(dict(decision=dict(rationale='Proceed after releasing external support.'))))
+            plan=dict(schema_version='native-scientific-plan-1',commands=[dict(action='accept_result')]);(owner/'plan.json').write_text(json.dumps(plan))
+            (base/'qualification.json').write_text(json.dumps(dict(status='evaluated',requested_stage='workflow',worlds=[dict(id=0)],completed_episodes=[])))
+            row=native_lab_catalog(root)['runs'][0]
+            self.assertEqual(row['name'],'native-plan-campaign-test/final-execution')
+            self.assertEqual(row['proposal_origin'],'model authored');self.assertFalse(row['rehearsal_requested'])
+            self.assertEqual(row['model_rationale'],'Proceed after releasing external support.');self.assertEqual(row['scientific_plan'],plan)
+
     def test_session_history_keeps_budget_failure_separate_and_binds_audit(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);owner=root/'reports/native-session-test';base=owner/'session/physical';base.mkdir(parents=True)

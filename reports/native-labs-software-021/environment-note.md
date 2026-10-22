@@ -1,0 +1,1 @@
+The sandboxed run completed 324 tests with 19 errors, all PermissionError on local socket creation. The same source snapshot was rerun with local socket access in native-labs-software-022: all 324 tests passed. The original failure log is retained.

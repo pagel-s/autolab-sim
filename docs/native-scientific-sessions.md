@@ -81,7 +81,44 @@ records remain distinct. The first boundary-recording prototype is retained at
 `native-session-boundary-trace-001`. Both are balance fixtures, not additional
 complete mobile executions.
 
+`reports/native-plan-campaign-001` now qualifies a local model's own initial
+procedure in four complete mobile labs. Qwen3-4B chose a six-command plan and
+declined rehearsal. All four final cases completed with valid scientific scores;
+the independent campaign audit passed **95 checks**. It corrected the three
+supported cases to fresh 8.000 g readings and also applied its conservative
+intervention in the clear case. One planning call used 556 input / 239 output
+tokens and 3.74 seconds of inference. Robot skills remain reference controllers.
+This is not adaptive per-case scientific decision-making or rehearsal benefit.
+The optional rehearsal-use branch was not taken in this run. A six-check qualification
+also rejected four altered-evidence cases for the auditor; actual model and physics records remain unchanged.
+
 ## Run and inspect
+
+For model-authored initial plans, use the local-only campaign launcher:
+
+```bash
+python3 scripts/run_native_plan_campaign.py --checkpoint 4b --cameras \
+  --output reports/native-plan-campaign-my-run
+python3 scripts/audit_native_plan_campaign.py reports/native-plan-campaign-my-run
+python3 scripts/qualify_native_plan_auditor.py reports/native-plan-campaign-my-run \
+  --output reports/native-plan-auditor-my-run
+```
+
+The local model authors the initial procedure and chooses whether to spend one
+physical rehearsal. If requested, development observations alone are supplied
+for revision. The final plan executes unchanged in separate frozen evaluation
+cases. The simulator and checkpoint use the GPU sequentially, allowing actual
+camera capture during physics. The command budget equals the submitted plan
+length: a refused last acceptance truncates the episode; it never causes a
+replacement recovery. Scientific validity is independently scored afterward.
+
+The launcher freezes both case sets before planning. The default development
+stage is the balance fixture; final execution is the full mobile workflow. Use
+`--development-stage workflow` for full-workflow rehearsal. `--final-stage balance`
+is an explicitly smaller integration check. The model can decline rehearsal;
+that is recorded, and does not qualify use of the rehearsal branch or demonstrate
+a rehearsal benefit. Each output directory is new, and all calls, refusals,
+source snapshots, costs and owned shutdowns remain available for re-audit.
 
 Use fresh output directories. Waiting for the GPU lease is not physical execution.
 

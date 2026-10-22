@@ -36,13 +36,32 @@ handling and analysis. Native mobile adaptive execution remains unqualified.
 
 ## Latest model-transfer qualification
 
+[The refusal-aware local plan campaign](../reports/native-plan-campaign-001/campaign-audit.json)
+passed **95 checks and four valid complete mobile workflows**. The cached 4B
+model authored the initial procedure and declined rehearsal. This qualifies one
+shared conservative procedure across frozen support variations, without an
+inserted recovery. It does not qualify agent-selected rehearsal use or its benefit.
+Its native cameras, plan, rationale, trajectories and outcomes are available at
+`http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-plan-campaign-001%2Ffinal-execution%2Fsession%2Fphysical`.
+
+```bash
+python3 scripts/run_native_plan_campaign.py --checkpoint 4b --cameras \
+  --output reports/native-plan-campaign-my-run
+python3 scripts/audit_native_plan_campaign.py reports/native-plan-campaign-my-run
+```
+
+The new campaign uses local cached checkpoints only. Its optional rehearsal branch
+passes public development observations to revision; refused final acceptance
+truncates the case rather than inserting a repair. See the session guide for
+case files, stage selection and the independent auditor mutation check.
+
 [Campaign 005](../reports/native-rehearsal-005/transfer-audit.json) passed 52
 independent checks and four valid final mobile workflows after actual model
 revision. Its supplied initial protocol and mandatory rehearsal must remain
 explicit. The model explanation was inconsistent with its corrective commands;
 no comparative rehearsal advantage is established.
 
-The newer optional-initial-planning path ran with no supplied protocol: its model
+The earlier legacy optional-initial-planning attempt ran with no supplied protocol: its model
 skipped rehearsal and proposed stale measurement lineage. It failed physical
 execution, with no accepted results. `audit_native_campaign.py` supports both
 paths, preserves the choice to skip rehearsal and separates actual model
@@ -54,9 +73,11 @@ python3 scripts/audit_native_campaign.py reports/native-rehearsal-005
 ```
 
 [Live agent and camera guide](live-native-agents.md) documents independent model
-contexts, verified image inputs, retained failed attempts and optional external
-text endpoints. Public-only reference controllers passed all eight complete native
-mobile worlds; the live 4B and Cosmos diagnostic actors did not pass science.
+contexts, verified image inputs and retained failed attempts. Optional external
+endpoint code is retained, but the current hackathon run policy is local models
+only. Public-only reference controllers passed all eight complete native mobile
+worlds; the earlier live 4B and Cosmos diagnostic actors did not pass those science
+checks. The newer 4B plan-transfer result above is a separate campaign.
 
 The observer's **Materials scientist** tab shows budgeted campaign decisions and
 measured performance. It distinguishes published compression records from actual

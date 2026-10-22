@@ -127,7 +127,7 @@ def facility_catalog(root=ROOT):
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
     runs=[]
-    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))
+    bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))
     for base in sorted(bases):
         def read(name):
             try:return json.loads((base/name).read_text())
@@ -140,9 +140,14 @@ def native_lab_catalog(root=ROOT):
         for frame in sorted(base.glob('world-*/live-frame.png')):
             frames.append(dict(world=int(frame.parent.name.split('-')[-1]),
                                path=str(frame.relative_to(root)),updated_s=frame.stat().st_mtime))
+        plan_session=base.parent.name=='session' and base.parent.parent.parent.name.startswith('native-plan-campaign-')
+        campaign_folder=base.parent.parent.parent if plan_session else base.parent
         campaign=None
         if base.parent.name.startswith(('native-rehearsal-','native-autonomous-')):
             try:campaign=json.loads((base.parent/'campaign.json').read_text())
+            except (OSError,ValueError):pass
+        if plan_session:
+            try:campaign=json.loads((campaign_folder/'campaign.json').read_text())
             except (OSError,ValueError):pass
         independent=None
         for audit_name in ('native-audit.json','operator-audit.json','experiment-audit.json','recovery-audit.json'):
@@ -156,7 +161,7 @@ def native_lab_catalog(root=ROOT):
                 scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
             break
         campaign_audit=None
-        session_run=base.parent.name=='session' and base.parent.parent.name.startswith('native-session-')
+        session_run=plan_session or base.parent.name=='session' and base.parent.parent.name.startswith('native-session-')
         owner=base.parent.parent if session_run else base.parent
         audit_name=('campaign-audit.json' if (base.parent/'campaign-audit.json').exists() else 'transfer-audit.json') if base.name=='final-execution' else 'control-audit.json' if base.name=='physical' else None
         if audit_name:
@@ -171,6 +176,12 @@ def native_lab_catalog(root=ROOT):
                 assessed=json.loads((owner/'session-audit.json').read_text());inputs=assessed.get('input_sha256',{})
                 bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/'session-audit.json').relative_to(root)))
+            except (OSError,ValueError,TypeError):pass
+        if plan_session and (campaign_folder/'campaign-audit.json').is_file():
+            try:
+                assessed=json.loads((campaign_folder/'campaign-audit.json').read_text());inputs=assessed.get('input_sha256',{})
+                bound=bool(inputs) and all((campaign_folder/name).resolve().is_relative_to(campaign_folder.resolve()) and hashlib.sha256((campaign_folder/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
+                campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((campaign_folder/'campaign-audit.json').relative_to(root)))
             except (OSError,ValueError,TypeError):pass
         worlds=data.get('worlds',[])
         for world in worlds:
@@ -191,7 +202,17 @@ def native_lab_catalog(root=ROOT):
         if campaign and not rationale:
             try:rationale=json.loads((base.parent/'initial-planning/planning.json').read_text())['decision']['rationale']
             except (OSError,ValueError,KeyError):pass
-        runs.append(dict(id=str(base.relative_to(root)),name=owner.name+'/session' if session_run else base.parent.name+'/'+base.name if nested else base.name,
+        scientific_plan=data.get('scientific_plan');planning_artifact=None
+        if plan_session:
+            planning_phase='revised-planning' if owner.name=='final-execution' and campaign and campaign.get('rehearsal_requested') else 'initial-planning'
+            decision_stage='after physical rehearsal' if planning_phase=='revised-planning' else 'initial planning'
+            try:
+                planning_file=campaign_folder/planning_phase/'planning.json'
+                rationale=json.loads(planning_file.read_text())['decision']['rationale'];planning_artifact=str(planning_file.relative_to(root))
+            except (OSError,ValueError,KeyError):pass
+            try:scientific_plan=json.loads((owner/'plan.json').read_text())
+            except (OSError,ValueError):pass
+        runs.append(dict(id=str(base.relative_to(root)),name=campaign_folder.name+'/'+owner.name if plan_session else owner.name+'/session' if session_run else base.parent.name+'/'+base.name if nested else base.name,
             status=data.get('status','unfinalized') if final else 'unfinalized',
             finalized=bool(final),requested_stage=data.get('requested_stage'),
             independent_audit=independent,
@@ -201,11 +222,12 @@ def native_lab_catalog(root=ROOT):
             control=data.get('control'),error=data.get('error'),worlds=worlds,
             contact_monitoring=data.get('contact_monitoring'),peak_workstation_contact_N=data.get('peak_workstation_contact_N'),
             progress=progress,frames=frames,reset_isolation=data.get('reset_isolation'),
-            operations_completed=data.get('operations_completed'),scientific_plan=data.get('scientific_plan'),
+            operations_completed=data.get('operations_completed'),scientific_plan=scientific_plan,
             execution_mode=data.get('execution_mode'),requested_scientific_plans=data.get('requested_scientific_plans'),
             model_rationale=rationale,model_decision_stage=decision_stage,
+            model_planning_artifact=planning_artifact,
             rehearsal_requested=campaign.get('rehearsal_requested') if campaign else None,
-            proposal_origin=campaign.get('proposal_origin') if campaign else None,
+            proposal_origin=('model authored' if campaign.get('initial_proposal_model_authored') else campaign.get('proposal_origin')) if campaign else None,
             session_summary=(dict(episodes=len(data.get('completed_episodes',[])),valid=sum(e.get('terminal_evaluation',{}).get('scientifically_valid') is True for e in data.get('completed_episodes',[])),
                 invalid=sum(e.get('terminal_evaluation',{}).get('scientifically_valid') is False for e in data.get('completed_episodes',[])),unscored=sum(e.get('terminal_evaluation',{}).get('scientifically_valid') is None for e in data.get('completed_episodes',[])),
                 resets=data.get('episode_resets',[]),protocol=data.get('control_protocol_version')) if session_run else None),
@@ -218,7 +240,7 @@ def native_trajectory(root,run):
     """Human-only recorded poses; no interpolation or replay of camera pixels."""
     import math
     root=Path(root).resolve();base=(root/run).resolve()
-    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-')) for p in base.relative_to(root/'reports').parts):
+    if not base.is_relative_to(root/'reports') or not any(p.startswith(('native-labs-','native-rehearsal-','native-autonomous-','native-live-','native-session-','native-plan-campaign-')) for p in base.relative_to(root/'reports').parts):
         raise ValueError('Expected a native run inside repository reports')
     file=(base/'trajectory.jsonl').resolve()
     if not file.is_relative_to(root/'reports'):raise ValueError('Trajectory cannot leave reports')
