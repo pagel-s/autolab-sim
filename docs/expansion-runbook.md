@@ -1,5 +1,13 @@
 # Experiment runbook
 
+For the current shared model-authored procedure, use the
+[procedure-to-physics observer guide](live-procedure-evidence.md) and
+[open its live furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-010).
+It separates recorded authorship, requested commands, native device refusals,
+actual poses/cameras and scientific outcomes. Observer 015 is current; 014's
+218-check correspondence assessment and software qualification 124's 593 tests
+are the latest versions. No physical success follows from those observer checks.
+
 Current supervised queue: exact model-procedure transfer 003 → predeclared MPM
 coordinate/isolation diagnosis 001 → actual upstream Arena room runner 003.
 Owner records are `development-owned-qualification-028/verified-owner.json`,

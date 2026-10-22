@@ -1,5 +1,13 @@
 # Autonomous lab benchmark — materials and biology
 
+The [new live procedure view](http://127.0.0.1:8788/room.html?bundle=native-room-live-010)
+shows the exact recorded model-authored procedure beside own-world requested,
+completed and refused device operations, actual robot poses and native cameras.
+One shared procedure and reference motion are explicitly labeled. Live
+correspondence passed 218 checks; current-source software qualification passed
+593 tests. This is observer evidence, not scientific success. See the
+[procedure observer guide](docs/live-procedure-evidence.md).
+
 New [device contracts, whole-procedure proposals and explicit local reasoning](docs/procedure-tools-and-reasoning.md)
 are implemented with reserved evaluation cases and independently bound HTTP
 requests. The local 4B model actually used the proposal tool; its 427-check audit

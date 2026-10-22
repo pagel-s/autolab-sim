@@ -14,6 +14,7 @@ import time
 from .room_pose_records import owned,progress_robot_samples
 from .native_runtime_observer import room_runtime
 from .observer_digest_cache import sha256_file
+from .room_procedure_evidence import evidence_input
 
 CONFIG_FIELDS=('num_envs','robot_bodies','backend_config','specimen_dynamics',
                'environment_origins_m','room','control_session_id','source_sha256')
@@ -51,10 +52,14 @@ def export_live(root,physical,output):
     else:
         networks=[_read(physical.parent/'frozen-station-network.json')]*data['num_envs'];templates=[physical.parent/'frozen-template.usdc']*data['num_envs']
     output.mkdir(parents=True,exist_ok=False);files={};worlds=[];scenes={};robots={}
-    for source in (Path(__file__),root/'scripts/export_live_room.py',root/'labenv/room_pose_records.py',root/'labenv/room_observer.py'):
+    for source in (Path(__file__),root/'scripts/export_live_room.py',root/'labenv/room_pose_records.py',root/'labenv/room_observer.py',root/'labenv/room_procedure_evidence.py'):
         name='source-'+source.name;(output/name).write_bytes(source.read_bytes());files[name]=sha256_file(output/name)
     def asset(name,value):
         write_json(output/name,value);files[name]=sha256_file(output/name);return name
+    from .room_procedure_evidence import export_procedure
+    procedure,procedure_bindings=export_procedure(root,physical)
+    bound.update(procedure_bindings)
+    procedure_name=asset('procedure.json',procedure)if procedure is not None else None
     config={k:data[k] for k in CONFIG_FIELDS};config_name=asset('runtime-configuration.json',config)
     for i,(network,template) in enumerate(zip(networks,templates)):
         digest=sha256_file(template);bind(template)
@@ -62,8 +67,8 @@ def export_live(root,physical,output):
         if digest not in robots:robots[digest]=asset(f'robot-{len(robots)}.json',export_robot(template,data['robot_bodies'],data['backend_config'],data['specimen_dynamics']['dimensions_m']))
         worlds.append(dict(world=i,scene=scenes[digest],robot=robots[digest],network=network,template=str(template.relative_to(root)),template_sha256=digest))
     manifest=dict(schema_version='native-live-room-observer-1',scope=__doc__,physical_run=str(physical.relative_to(root)),
-        num_worlds=data['num_envs'],worlds=worlds,files_sha256=files,input_sha256=bound,runtime_configuration=config_name,
-        source_sha256={str(Path(__file__).relative_to(root)):sha256_file(Path(__file__))},
+        num_worlds=data['num_envs'],worlds=worlds,files_sha256=files,input_sha256=bound,runtime_configuration=config_name,procedure_evidence=procedure_name,
+        source_sha256={str(p.relative_to(root)):sha256_file(p)for p in(Path(__file__),root/'labenv/room_procedure_evidence.py')},
         limits=['Read-only human observer; no robot or device commands',
           'Robot/sample meshes use actual last recorded native poses; no interpolated motion',
           'Other room/instrument geometry remains authored; native camera is separate evidence',
@@ -82,7 +87,7 @@ def state(root,bundle,world=0):
     for name,digest in manifest['files_sha256'].items():
         if sha256_file(owned(folder/name,folder))!=digest:raise ValueError('Changed live observer assets')
     for name,digest in manifest['input_sha256'].items():
-        if sha256_file(owned(root/name,root/'reports'))!=digest:raise ValueError('Changed frozen native scene/source evidence')
+        if sha256_file(evidence_input(root,name))!=digest:raise ValueError('Changed frozen native scene/source evidence')
     physical=owned(root/manifest['physical_run'],root/'reports');config=_read(owned(folder/manifest['runtime_configuration'],folder))
     runtime=room_runtime(root,physical)
     report=_read(owned(physical/'live.json',physical))
@@ -95,13 +100,24 @@ def state(root,bundle,world=0):
     current=next((w for w in report.get('worlds',[]) if w['id']==world and w.get('epoch')==own.get('epoch')),None)
     ended=next((w for w in report.get('completed_episodes',[]) if w['id']==world and w.get('epoch')==own.get('epoch')),None)
     evidence=ended or current or {}
+    procedure=None;procedure_execution=None
+    if manifest.get('procedure_evidence')is not None:
+        from .room_procedure_evidence import client_boundaries
+        if manifest['procedure_evidence']not in manifest['files_sha256']:raise ValueError('Procedure asset has no bound digest')
+        procedure=_read(owned(folder/manifest['procedure_evidence'],folder))
+        client_path=owned(physical.parent/f'client-world-{world}.json',physical.parent)
+        if client_path.is_file():
+            client,client_digest,_=_snapshot(client_path)
+            procedure_execution=client_boundaries(client,procedure,world,own.get('epoch'))
+            procedure_execution['client_snapshot_sha256']=client_digest
     now=time.time();age=max(0.,now-progress_stat.st_mtime)
     result=dict(schema_version='native-live-room-state-1',world=world,steps=progress['steps'],epoch=own.get('epoch'),
         status='verified_owner_with_recent_pose' if runtime['both_processes_verified'] and age<10 else 'verified_owner_pose_delayed' if runtime['both_processes_verified'] else 'no_verified_live_owner',
         runtime=runtime,pose_age_s=age,observed_unix_s=now,progress_sha256=progress_digest,
         pose=samples[0],base_m=own['base_m'],tcp_m=own['tcp_m'],sample_m=own['sample_m'],
         event_evidence_step=report.get('steps'),events=evidence.get('events',[]),episode_status=own.get('episode_status'),execution_status=report.get('status'),execution_error=report.get('error'),
-        terminal_evaluation=(ended or {}).get('terminal_evaluation'),workflow_qualification_inferred=False,native_image=None,scope=__doc__)
+        terminal_evaluation=(ended or {}).get('terminal_evaluation'),workflow_qualification_inferred=False,native_image=None,
+        procedure=procedure,procedure_execution=procedure_execution,scope=__doc__)
     # The PNG is replaced before metadata is written. Refuse a newer image with
     # old or changing metadata, instead of claiming an unverified camera step.
     image=owned(physical/f'world-{world}/live-frame.png',physical);metadata=owned(image.with_name('frame.json'),physical)

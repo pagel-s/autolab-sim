@@ -1,6 +1,6 @@
 # Autonomous scientific laboratory — overall goal and progress
 
-Updated: 22 October 2026. **Overall status: implemented in bounded scenarios; broader goals remain open.**
+Updated: 23 October 2026. **Overall status: implemented in bounded scenarios; broader goals remain open.**
 
 This is the authoritative, collaborator-facing project tracker. It covers the
 hackathon project: environment development, scientific workflows, infrastructure,
@@ -11,6 +11,43 @@ The built-in goal tracker now carries this broader hackathon objective as well;
 it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
+
+**Recorded-view compatibility renewed:** the shared viewer's current source now
+passed **132 frozen-room, 86 articulation and 205 historical model-decision
+correspondence checks** at assessments 022, 021 and model 005. Earlier assessment
+020 already existed and was preserved when the fresh-output guard rejected its
+reuse. Readiness defaults now select these exact fresh assessments and live 014,
+plus actual reasoning probe 007/audit 009. No physical or scientific acceptance
+criterion changed. The original eight failed/unscored model episodes stay failed.
+Final default-selection software qualification **124 passed 593 tests**. The
+maintained readiness report again records **53 passed, 36 not passed and two
+pending gates**; unresolved physical/scientific goals are not closed by these
+observer renewals.
+
+A 30-s read-only profile of the actual four-room return segment observed 1,048
+shared physics steps in 29.0 s (**36.1 shared steps/s**), with 1.31 CPU-core
+equivalents consumed by the native process. Device GPU utilization averaged
+56.2% across samples and includes all GPU users. This is one observed segment,
+not whole-workflow throughput, scaling efficiency or a proven bottleneck.
+`native-room-runtime-profile-001` retains every sampled progress record and raw
+GPU readings. No simulator state or action changed.
+
+**Procedure-to-physics observability, 22 October:** the new
+[recorded-procedure observer](live-procedure-evidence.md) binds actual model calls
+and the unchanged seven-command execution, with separate own-world client
+requests and native device results. It visibly preserves the refused weighing
+attempt at compression. It labels one shared recorded procedure, reference motion
+and separate scientific evaluation; no live reasoning is invented. Input admission
+is bounded to reports/public experiment JSON. Fresh live assessments **013/014
+passed 218 correspondence checks each**. Eight targeted boundary/binding tests and
+JavaScript syntax checking passed; full qualification **123 passed 593 tests**.
+Supervised CPU observer **015** is current. Source/scene guards of the ongoing
+physical run and the queued MPM/Arena jobs are unchanged.
+
+All four rooms have now recorded completed compression assays during unchanged
+model-procedure run 003. Return transport, weighing and archive/scientific
+outcomes are still in progress. This is intermediate execution evidence, not a
+claim of a valid conclusion or successful rehearsal-based revision.
 
 **Owned development queue, 22 October:** the exact model-procedure validation 003
 continues in four furnished rooms. The new [MPM coordinate/isolation controls](mpm-coordinate-isolation.md)
@@ -714,7 +751,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations executed with distinct simulated endpoint observations. A 4096-preparation study verified conditional sampling with 15 checks and six auditor checks; empirical comparison had only one compatible recipe and missing controls | Empirical validity of the endpoint surrogate remains open; obtain compatible independent data/controls. General agent-selected repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. The new four-room model decision replay passed 205 correspondence and five mutation checks, preserving failed/unscored tasks. Optional evidence-ledger model prompts are independently audited; latest software qualification passed 585 tests | Fresh physical campaign/decision integration, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Completed full-progress room replay passed 86 correspondence checks; the four-room live inspector passed 76 point-in-time checks. Actual commands, mass lineage, articulation and native images are inspectable. The new four-room model decision replay passed 205 correspondence and five mutation checks, preserving failed/unscored tasks. Optional evidence-ledger model prompts are independently audited; latest software qualification passed 593 tests | Fresh physical campaign/decision integration, unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

@@ -14,6 +14,7 @@ from pxr import Usd,UsdGeom
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from labenv.native_runtime_observer import room_runtime
 from labenv.room_pose_records import owned
+from labenv.room_procedure_evidence import evidence_input
 
 
 def main():
@@ -22,13 +23,20 @@ def main():
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);folder=owned(ROOT/'reports'/a.bundle,ROOT/'reports');manifest=json.loads((folder/'manifest.json').read_text());physical=owned(ROOT/manifest['physical_run'],ROOT/'reports');checks=[];inputs={}
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
     def bind(path):
-        path=owned(path,ROOT/'reports');inputs[str(path.relative_to(ROOT))]=hashlib.sha256(path.read_bytes()).hexdigest()
+        path=evidence_input(ROOT,str(Path(path).relative_to(ROOT)));inputs[str(path.relative_to(ROOT))]=hashlib.sha256(path.read_bytes()).hexdigest()
     check('explicit_live_scope_without_workflow_promotion',manifest['schema_version']=='native-live-room-observer-1')
     bind(folder/'manifest.json')
     for name,digest in manifest['files_sha256'].items():
         path=owned(folder/name,folder);check('asset-'+name,hashlib.sha256(path.read_bytes()).hexdigest()==digest);bind(path)
     for name,digest in manifest['input_sha256'].items():
-        path=owned(ROOT/name,ROOT/'reports');check('frozen-'+name,hashlib.sha256(path.read_bytes()).hexdigest()==digest);bind(path)
+        path=evidence_input(ROOT,name);check('frozen-'+name,hashlib.sha256(path.read_bytes()).hexdigest()==digest);bind(path)
+    from labenv.room_procedure_evidence import export_procedure,client_boundaries
+    expected_procedure=None
+    if manifest.get('procedure_evidence')is not None:
+        expected_procedure,bindings=export_procedure(ROOT,physical)
+        check('procedure_asset_exact_actual_model_and_bound_plan',expected_procedure is not None
+            and json.loads((folder/manifest['procedure_evidence']).read_text())==expected_procedure
+            and all(manifest['input_sha256'].get(name)==digest for name,digest in bindings.items()))
     for w in manifest['worlds']:
         i=w['world'];scene=json.loads((folder/w['scene']).read_text());stage=Usd.Stage.Open(str(ROOT/w['template']));cache=UsdGeom.XformCache();valid=True
         for obj in scene['objects']:
@@ -57,12 +65,19 @@ def main():
             time.sleep(.05)
         check(f'world-{i}-exact-actual-pose-command-and-sample-record',any(v['command']==data['pose']['command'] and v.get('articulation')=={k:data['pose'][k] for k in ('root_pose_m_xyzw','body_poses_m_xyzw','sample_pose_m_xyzw')} for v in candidates))
         check(f'world-{i}-separate-observation-timestamps',type(data['event_evidence_step'])is int and type(data['steps'])is int and data['pose_age_s']>=0)
+        if expected_procedure is not None:
+            check(f'world-{i}-exact_shared_recorded_model_procedure',data.get('procedure')==expected_procedure)
+            client_raw=(physical.parent/f'client-world-{i}.json').read_bytes();client_digest=hashlib.sha256(client_raw).hexdigest()
+            (out/f'client-world-{i}.json').write_bytes(client_raw)
+            expected_client=client_boundaries(json.loads(client_raw),expected_procedure,i,data['epoch'])
+            expected_client['client_snapshot_sha256']=client_digest
+            check(f'world-{i}-exact_own_world_client_request_and_native_result_projection',data.get('procedure_execution')==expected_client)
         camera=data.get('native_image')
         if camera:
             raw=base64.b64decode(camera['png_base64'],validate=True);(out/f'world-{i}-native-camera.png').write_bytes(raw)
             check(f'world-{i}-actual-native-png-transport',raw.startswith(b'\x89PNG\r\n\x1a\n') and hashlib.sha256(raw).hexdigest()==camera['sha256'] and type(camera['step'])is int)
         else:check(f'world-{i}-actual-native-png-transport',False)
-    sources=[Path(__file__),ROOT/'labenv/room_live_observer.py',ROOT/'labenv/room_pose_records.py',ROOT/'labenv/native_runtime_observer.py',ROOT/'viewer/room.js',ROOT/'viewer/room-evidence.js',ROOT/'viewer/room.html']
+    sources=[Path(__file__),ROOT/'labenv/room_live_observer.py',ROOT/'labenv/room_pose_records.py',ROOT/'labenv/native_runtime_observer.py',ROOT/'labenv/room_procedure_evidence.py',ROOT/'viewer/room.js',ROOT/'viewer/room-evidence.js',ROOT/'viewer/room.html']
     for source in sources:(out/source.name).write_bytes(source.read_bytes())
     result=dict(status='passed' if all(c['passed'] for c in checks) else 'failed',scope=__doc__,workflow_qualification_inferred=False,checks=checks,input_sha256=inputs,source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources})
     (out/'qualification.json').write_text(json.dumps(result,indent=2)+'\n');print('LIVE OBSERVER',result['status'],len(checks),'checks')
