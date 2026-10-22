@@ -37,6 +37,13 @@ class StationNetworkTests(unittest.TestCase):
             self.c['contact_partners']=names
             with self.assertRaises(ValueError):validate_station_network(self.c)
 
+    def test_explicit_nested_shape_contact_monitoring_cannot_escape_cell(self):
+        self.c['contact_partners']=['Bench0','RoomShell/UnmappedServiceCart']
+        validate_station_network(self.c)
+        for name in ('RoomShell/../Bench0','/World/Bench0','RoomShell/.*','RoomShell//Cart'):
+            self.c['contact_partners']=[name]
+            with self.assertRaises(ValueError):validate_station_network(self.c)
+
     def test_observer_configuration_is_bounded(self):
         self.c['observer_camera']=dict(eye_m=[9.,-5.,7.5],target_m=[1.2,3.,.7],resolution_px=[1200,900])
         validate_station_network(self.c)

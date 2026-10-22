@@ -1,14 +1,15 @@
 """Export frozen native rooms and exact recorded evidence for a browser observer.
 
-This does not run physics, reconstruct robot link poses or invent intermediate
-samples. USD geometry is rendered by the browser, separately from Isaac pixels.
+This does not run physics or invent intermediate samples. Robot articulation is
+shown only where actual link poses were recorded. USD geometry is rendered by
+the browser, separately from Isaac pixels.
 """
 import hashlib
 import json
 import math
 from pathlib import Path
 
-from pxr import Usd,UsdGeom,UsdShade
+from pxr import Usd,UsdGeom,UsdShade,UsdPhysics
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -86,20 +87,47 @@ def export_scene(path):
         omitted=omitted,unsupported=unsupported,scope='Frozen USD geometry, not recorded dynamic body poses. Robot geometry and sample proxy omitted: only recorded position markers are shown. Browser tessellation/shading differs from Isaac.')
 
 
-def export_run(physical,output):
+def export_robot(path,body_names,backend,sample_dimensions):
+    """Visual shapes in their own rigid-link frames; actual poses stay separate."""
+    stage=Usd.Stage.Open(str(path));cache=UsdGeom.XformCache();objects=[]
+    for name in ('left','right'):UsdGeom.Cylinder(stage.GetPrimAtPath('/World/Mobile/'+name)).GetRadiusAttr().Set(backend['wheel_radius_m'])
+    for name in ('caster0','caster1'):UsdGeom.Sphere(stage.GetPrimAtPath('/World/Mobile/'+name)).GetRadiusAttr().Set(backend['caster_radius_m'])
+    for prim in Usd.PrimRange.Stage(stage,Usd.TraverseInstanceProxies()):
+        name=str(prim.GetPath())
+        if not prim.IsA(UsdGeom.Gprim) or not name.startswith(('/World/Mobile/','/World/Arm/')):continue
+        image=UsdGeom.Imageable(prim)
+        if image.ComputeVisibility()=='invisible' or image.ComputePurpose()not in ('default','render'):continue
+        body=prim
+        while body and not body.HasAPI(UsdPhysics.RigidBodyAPI):body=body.GetParent()
+        if not body or body.GetName()not in body_names:raise ValueError('Visual robot shape lacks a measured link frame')
+        shape=geometry(prim)
+        if shape is None:raise ValueError('Unsupported native robot visual geometry')
+        matrix=cache.GetLocalToWorldTransform(prim)*cache.GetLocalToWorldTransform(body).GetInverse()
+        objects.append(dict(path=name,body=body.GetName(),body_index=body_names.index(body.GetName()),matrix=[float(matrix[r][c]) for r in range(4) for c in range(4)],geometry=shape,material=surface(prim)))
+    if not objects:raise ValueError('No native robot visual geometry')
+    return dict(schema_version='native-recorded-robot-1',body_names=body_names,objects=objects,
+        sample_dimensions_m=list(sample_dimensions),runtime_geometry_overrides=dict(wheel_radius_m=backend['wheel_radius_m'],caster_radius_m=backend['caster_radius_m']),
+        scope='Authored visual meshes in rigid-link frames. Apply only actual recorded native xyzw link poses, without interpolation. Sample uses the executed rigid-envelope dimensions.')
+
+
+def export_run(physical,output,include_unsuccessful=False):
     physical=owned(physical,ROOT/'reports');folder=physical.parent.parent;output=owned(output,ROOT/'reports')
     data=json.loads((physical/'qualification.json').read_text());owner=json.loads((physical.parent/'session.json').read_text())
     if data.get('status')!='evaluated' or not data.get('all_episodes_terminal') or owner.get('status')!='completed' or owner.get('returncode')!=0 or not owner.get('shutdown',{}).get('stopped'):raise ValueError('A completed, cleanly stopped native run is required')
     audit_path=next((folder/name for name in ('room-plan-audit.json','spatial-room-audit.json') if (folder/name).is_file()),None)
     if audit_path is None:raise ValueError('Independent room audit is required')
     audit=json.loads(audit_path.read_text())
-    if audit.get('status')!='passed' or not audit.get('checks') or not all(c['passed'] for c in audit['checks']):raise ValueError('Passed independent room audit is required')
+    successful=audit.get('status')=='passed' and bool(audit.get('checks')) and all(c['passed'] for c in audit['checks'])
+    if not successful and not (include_unsuccessful and audit.get('status')=='failed' and bool(audit.get('checks'))):raise ValueError('Passed independent room audit required unless unsuccessful terminal evidence is explicitly requested')
     inputs={}
     def bind(path):
         path=owned(path,ROOT/'reports');inputs[str(path.relative_to(ROOT))]=digest(path);return path
     def read(path):return json.loads(bind(path).read_text())
     for name,sha in audit['input_sha256'].items():
         if digest(owned(folder/name,folder))!=sha:raise ValueError('Changed independent room evidence')
+    auditor=folder/('room-plan-auditor' if audit_path.name=='room-plan-audit.json' else 'spatial-room-auditor')
+    for name,sha in audit.get('audit_sources_sha256',{}).items():
+        if digest(bind(owned(auditor/name,auditor)))!=sha:raise ValueError('Changed original room auditor snapshot')
     bind(audit_path);read(physical/'qualification.json');read(physical.parent/'session.json')
     for name,sha in owner['scene_input_sha256'].items():
         if digest(bind(physical.parent/name))!=sha:raise ValueError('Changed frozen native scene')
@@ -120,7 +148,7 @@ def export_run(physical,output):
             if type(world.get('id'))is not int or not 0<=world['id']<n:raise ValueError('Unknown recorded world')
             for key in ('base_m','sample_m','tcp_m'):
                 if len(world[key])!=3 or not all(type(v)in(int,float) and math.isfinite(v) for v in world[key]):raise ValueError('Invalid recorded position')
-    output.mkdir(parents=True,exist_ok=False);assets={};worlds=[];scene_cache={}
+    output.mkdir(parents=True,exist_ok=False);assets={};worlds=[];scene_cache={};robot_cache={}
     def asset(name,value):
         write_json(output/name,value);assets[name]=digest(output/name);return name
     for i in range(n):
@@ -144,13 +172,26 @@ def export_run(physical,output):
                 closed=next(e for e in episode['events'] if e.get('outcome')=='compression_guard_closed' and e['step']<snapshots[0]['step'])
                 jobs.append(dict(job_id=event['job_id'],epoch=episode['epoch'],specimen_id=result['specimen_id'],triangles=trace['surface_triangles'],snapshots=snapshots,
                     guard_closed_z_m=closed['guard_z_m'],trace_sha256=result['trace_sha256'],trace='/'+str(trace_path.relative_to(ROOT)),result=result))
+        robot=None;robot_samples=[];range_path=physical/f'range-scans-world-{i}.jsonl'
+        if range_path.is_file():
+            rows=[json.loads(line) for line in bind(range_path).read_text().splitlines() if line]
+            for row in rows:
+                if not row.get('robot_collision_envelope'):continue
+                e=row['robot_collision_envelope']
+                if row['world']!=i or len(e['body_poses_m_xyzw'])!=len(data['robot_bodies']):raise ValueError('Wrong recorded articulation identity')
+                robot_samples.append(dict(step=row['step'],scan_id=row['scan_id'],root_pose_m_xyzw=e['root_pose_m_xyzw'],body_poses_m_xyzw=e['body_poses_m_xyzw'],sample_pose_m_xyzw=e['sample_pose_m_xyzw']))
+            if robot_samples:
+                if sha not in robot_cache:robot_cache[sha]=asset(f'robot-{len(robot_cache)}.json',export_robot(template,data['robot_bodies'],data['backend_config'],data['specimen_dynamics']['dimensions_m']))
+                robot=robot_cache[sha]
         evidence=asset(f'evidence-{i}.json',dict(frames=[dict(steps=f['steps'],boundary=f.get('boundary'),world=next(w for w in f['worlds'] if w['id']==i)) for f in frames],
-            episodes=episodes,jobs=jobs,trajectory_sha256=digest(trajectory)))
+            episodes=episodes,jobs=jobs,trajectory_sha256=digest(trajectory),**(dict(robot_samples=robot_samples,robot_sample_scope='Actual discrete link/root/sample states captured at range queries, mainly during navigation. Manipulation between captures is not reconstructed.') if robot_samples else {})))
         worlds.append(dict(world=i,scene=scene_cache[sha],template='/'+str(template.relative_to(ROOT)),template_sha256=sha,network=networks[i],evidence=evidence,
-            scientific_valid_episodes=sum(e['terminal_evaluation'].get('scientifically_valid')is True for e in episodes)))
+            scientific_valid_episodes=sum(e['terminal_evaluation'].get('scientifically_valid')is True for e in episodes),**(dict(robot=robot) if robot else {})))
     sources=[Path(__file__),ROOT/'scripts/export_room_observer.py']
     manifest=dict(schema_version='native-room-observer-1',status='exported_recorded_evidence',physical_run=str(physical.relative_to(ROOT)),num_worlds=n,worlds=worlds,
-        files_sha256=assets,input_sha256=inputs,source_sha256={str(p.relative_to(ROOT)):digest(p) for p in sources},room_audit=dict(path='/'+str(audit_path.relative_to(ROOT)),sha256=digest(audit_path),checks=len(audit['checks'])),
-        scope=__doc__,limits=['Recorded observer; no new physics or live control','Static authored room geometry; robot base/TCP/sample markers use exact recorded samples, not reconstructed articulation',
+        files_sha256=assets,input_sha256=inputs,source_sha256={str(p.relative_to(ROOT)):digest(p) for p in sources},room_audit=dict(path='/'+str(audit_path.relative_to(ROOT)),sha256=digest(audit_path),checks=len(audit['checks']),status=audit['status']),
+        evidence_kind='passed_workflow_record' if successful else 'unsuccessful_terminal_record',
+        scope=__doc__,limits=['Recorded observer; no new physics or live control','Static authored room geometry; position-marker and actual articulation modes use their own discrete recorded samples; no interpolation or invented motion',
             'Instrument replay uses six native applied-state snapshots per job; no interpolation','Rigid handling and separate synthetic elastic deformation remain distinct','Browser geometry/shading is not Isaac camera output; no empirical material fidelity claim'])
+    if not successful:manifest['limits'].insert(0,'Original workflow audit FAILED. This export only exposes its retained terminal evidence; it does not qualify recovery, scientific success or the failed workflow.')
     write_json(output/'manifest.json',manifest);return manifest

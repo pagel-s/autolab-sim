@@ -64,13 +64,17 @@ function drawNativeRange(card,scan,events){
  card.rangeDetails.hidden=!scan;if(!scan)return;const ctx=card.rangeCanvas.getContext('2d'),cx=210,cy=150,scale=40;
  ctx.fillStyle='#172d35';ctx.fillRect(0,0,420,300);ctx.strokeStyle='#44636a';ctx.lineWidth=1;
  for(const radius of [1,2,3]){ctx.beginPath();ctx.arc(cx,cy,radius*scale,0,Math.PI*2);ctx.stroke();}
- ctx.setLineDash([4,4]);ctx.strokeStyle='#6caeff';ctx.beginPath();ctx.arc(cx,cy,.55*scale,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+ const envelope=scan.robot_collision_envelope,radius=envelope?.rotation_radius_m??.55;
+ ctx.setLineDash([4,4]);ctx.strokeStyle='#6caeff';ctx.beginPath();ctx.arc(cx,cy,radius*scale,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+ if(envelope){const b=envelope.bounds_xy_m,[x,y,z,w]=envelope.root_pose_m_xyzw.slice(3),yaw=Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z)),c=Math.cos(yaw),s=Math.sin(yaw);
+  ctx.strokeStyle='#6caeff';ctx.lineWidth=2;ctx.beginPath();[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].forEach(([px,py],i)=>{const q=[cx+(c*px-s*py)*scale,cy-(s*px+c*py)*scale];i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();ctx.stroke();
+ }
  const xy=p=>[cx+(p[0]-scan.origin_m[0])*scale,cy-(p[1]-scan.origin_m[1])*scale];ctx.fillStyle='#f4bc79';
  for(const ray of scan.rays||[]){if(!ray.hit||!ray.hit.point_m?.every(Number.isFinite))continue;const p=xy(ray.hit.point_m);ctx.beginPath();ctx.arc(...p,2,0,Math.PI*2);ctx.fill();}
  const replans=events.filter(e=>e.outcome==='range_replanned'),latest=replans.at(-1);
  if(latest){ctx.strokeStyle='#8de1c1';ctx.lineWidth=2;ctx.beginPath();latest.waypoints_m.forEach((p,i)=>{const q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.stroke();}
- ctx.fillStyle='#6caeff';ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d4e5e0';ctx.font='12px system-ui';ctx.fillText('3 m range · orange: actual returns',12,19);ctx.fillText('Green: last planned route · blue: base/disk proxy',12,286);
- card.rangeCaption.textContent='Recorded PhysX range scan '+scan.scan_id+' · physics step '+scan.step+' · '+replans.length+' online route revision(s). Ideal horizontal plane at 0.38 m, exact odometry; no camera perception or moving-object tracking. A planned route is not proof it was executed.';
+ ctx.fillStyle='#6caeff';ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d4e5e0';ctx.font='12px system-ui';ctx.fillText('3 m range · orange: actual returns',12,19);ctx.fillText(envelope?'Blue: measured self envelope / turn radius':'Blue: base / legacy 0.55 m disk proxy',12,268);ctx.fillText('Green: last planned route; execution assessed separately',12,286);
+ card.rangeCaption.textContent='Recorded PhysX range scan '+scan.scan_id+' · physics step '+scan.step+' · '+replans.length+' online route revision(s). '+(envelope?'Self-collider envelope from '+envelope.body_poses_m_xyzw.length+' actual link poses; enclosing rotation radius '+radius.toFixed(3)+' m. ':'')+'Ideal horizontal plane at 0.38 m, exact odometry; no camera perception or moving-object tracking. A planned route is not proof it was executed.';
 }
 async function pollNativeLabs(){
  if(document.getElementById('nativeLabs').classList.contains('hidden')||nativeBusy)return;
@@ -91,7 +95,7 @@ async function pollNativeLabs(){
   select.value=(!nativeSelectionFixed&&requestedRun)?requestedRun.id:(data.runs.some(r=>r.id===prior)?prior:(requestedRun?.id||data.runs.at(-1)?.id||''));
   if(requestedRun)nativeSelectionFixed=true;
   const run=data.runs.find(r=>r.id===select.value);if(!run){$('nativeStatus').textContent='No native laboratory evidence yet';return;}
-  $('nativeStatus').textContent=(run.finalized?'Recorded · '+run.status:'Unfinalized · a progress file does not prove the process is running')+
+  $('nativeStatus').textContent=(run.finalized?'Recorded · '+run.status:run.runtime?.both_processes_verified?'Matching coordinator + SDK processes verified · result unfinalized':'Unfinalized · a progress file does not prove the process is running')+
    ' · independent audit '+(run.independent_audit?.bound_to_qualification?run.independent_audit.status:run.campaign_audit?.bound_to_inputs?run.campaign_audit.status+' ('+run.campaign_audit.checks+' checks)':'not verified');
   const displaySteps=run.finalized?run.steps:(run.progress?.steps??run.steps);
   $('nativeSummary').textContent=`${run.num_envs??'?'} worlds · GPU dynamics ${run.gpu_dynamics_enabled===true?'enabled':run.gpu_dynamics_enabled===false?'disabled':'not recorded'} · ${displaySteps??'?'} physics steps`;

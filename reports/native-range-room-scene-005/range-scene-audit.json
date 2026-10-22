@@ -1,0 +1,140 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "executed_frozen_scene_identity",
+      "passed": true
+    },
+    {
+      "name": "unmapped_physical_cart_absent_from_nominal_map",
+      "passed": true
+    },
+    {
+      "name": "nominal_route_consequentially_blocked",
+      "passed": true
+    },
+    {
+      "name": "actual_native_scene_query_api",
+      "passed": true
+    },
+    {
+      "name": "native_gpu_execution_mode",
+      "passed": true
+    },
+    {
+      "name": "explicit_native_model_property_provisioning_sources",
+      "passed": true
+    },
+    {
+      "name": "strict_actual_mass_and_finite_inertia_readbacks",
+      "passed": true
+    },
+    {
+      "name": "scene_owned_shutdown",
+      "passed": true
+    },
+    {
+      "name": "world-0-self-collision-model-matches-executed-geometry",
+      "passed": true
+    },
+    {
+      "name": "world-1-self-collision-model-matches-executed-geometry",
+      "passed": true
+    },
+    {
+      "name": "explicit_unmapped_cart_contact_monitoring",
+      "passed": true
+    },
+    {
+      "name": "no_unsupported_gpu_cart_contact_filter",
+      "passed": true
+    },
+    {
+      "name": "world-0-real_range_returns_match_physical_cart",
+      "passed": true
+    },
+    {
+      "name": "world-0-latest_observer_scan_matches_actual_journal",
+      "passed": true
+    },
+    {
+      "name": "world-0-no_invented_initial_map_pose",
+      "passed": true
+    },
+    {
+      "name": "world-0-collision-envelopes-bound-to-measured-link-poses",
+      "passed": true
+    },
+    {
+      "name": "world-0-sampled-actual-robot-envelope-cart-clearance",
+      "passed": true
+    },
+    {
+      "name": "world-1-real_range_returns_match_physical_cart",
+      "passed": true
+    },
+    {
+      "name": "world-1-latest_observer_scan_matches_actual_journal",
+      "passed": true
+    },
+    {
+      "name": "world-1-no_invented_initial_map_pose",
+      "passed": true
+    },
+    {
+      "name": "world-1-collision-envelopes-bound-to-measured-link-poses",
+      "passed": true
+    },
+    {
+      "name": "world-1-sampled-actual-robot-envelope-cart-clearance",
+      "passed": true
+    }
+  ],
+  "input_sha256": {
+    "qualification.json": "f8a288ed9b7f80e47796386247e8f1d0829fce447d4240d3de50ea3621e8c31e",
+    "session/physical/qualification.json": "844b2276ae4c8f5ab91119cec3fbdf3e2d5bde586973297d1fbf2c3ccf1ab04a",
+    "session/physical/station-network.json": "dbc952f966c73be3c9c677f78e3f4925402ce816b06cdc21db6aa100248e9bec",
+    "builder.json": "098077abc69730fbf042337f7e189b98460bf2272e01d6886077bb4e4b0195b2",
+    "session/frozen-template.usdc": "a41d4a7b2d676b812894cc16dde4340ef200e05588abc5474786429ae55e48ae",
+    "session/physical/range-scene-query-api.pyi": "23ea6ea0070a56fccee5d90843186e2b1a430f5112800a9549b8becdb88480b4",
+    "session/physical/dynamics-sdk-sources/rigid_object.py": "0fd17152d133805412776d8cc90eebe85159a383a2e052dafc2eafdd14e54390",
+    "session/physical/dynamics-sdk-sources/tensor_api.py": "1ba654210857a63b98236512e5f225723c3eb1dee64e867eaa4fade0578ccb7b",
+    "session/physical/range-robot-collision-model-world-0.json": "16117b526e444441a98a780524d2a12f6368836fd7d558acbfd22802c1552e97",
+    "session/physical/range-robot-collision-model-world-1.json": "7a164873f7fb90be27b628ff7fb5ff7dfcf71bc2ddd9d89a8880b496eda4e6c7",
+    "native.log": "f11bc27db6917a7c3def4e5797c248448cb33d11c7248c5bf141d3d3b5dc46ea",
+    "session/physical/range-scans-world-0.jsonl": "db8f5b765f9c6d17c0c84fc01ea558eec07e93abafba726f4fa135fefa1f90a7",
+    "session/physical/range-scan-world-0.json": "db8f5b765f9c6d17c0c84fc01ea558eec07e93abafba726f4fa135fefa1f90a7",
+    "session/physical/range-scans-world-1.jsonl": "ceba53c39f29f17f3cd17a75aba9a6da1b23cdb5e10cf0358dfcbff462cf1266",
+    "session/physical/range-scan-world-1.json": "ceba53c39f29f17f3cd17a75aba9a6da1b23cdb5e10cf0358dfcbff462cf1266"
+  },
+  "scope": "Independent range/unknown-obstacle evidence layered on room science audits.\n\nNative ray returns are checked analytically against the actual private cart\ncollider. The planner is checked against released endpoint occupancy, while\nphysical custody/contact/archive science remain separate requirements.\n",
+  "online_range_workflow_qualified": false,
+  "scene_only": true,
+  "collision_clearance": [
+    {
+      "world": 0,
+      "minimum_sampled_robot_collider_clearance_m": 0.3627858342901158,
+      "guard_margin_m": 0.04,
+      "scope": "Conservative per-shape bounds at actual range sampling instants; not continuous swept collision proof"
+    },
+    {
+      "world": 1,
+      "minimum_sampled_robot_collider_clearance_m": 0.36023343723050005,
+      "guard_margin_m": 0.04,
+      "scope": "Conservative per-shape bounds at actual range sampling instants; not continuous swept collision proof"
+    }
+  ],
+  "audit_sources_sha256": {
+    "native_range_audit.py": "52c6c8b8a839bed392a2d5b701dc74dc76cfccc93ecb298c41b1b4c6f3054eea",
+    "native_footprint.py": "134035ba9ba687849dcc2996ccd27c127f3f4c7d4ecc664ff5c687368f039cae",
+    "range_navigation.py": "171c7ad4f27fa10dc41687411241217f0acda2205623f4791c82cbd4fba6db96",
+    "room_layout.py": "10827e86c747bcc82f49ae16d72d27344a849075d5401da01774ed072661ee9d",
+    "room_plan_audit.py": "092594ea7307b2607dab624c23afe96658141393191a20e16b317d78f14f4069",
+    "room_scientific.py": "cb0bdcbcd1006ac658397525aba29a78d6a2f5324e50a5d9224f8be7abb1e865",
+    "native_scientific_plan.py": "3b6c542947e3fa3e15d98d9d59251644fb70cedc789569f5fd945654764e6fee",
+    "native_control_audit.py": "7401147923b9788e2109705093db147bdd78e0e463fd967638746946f6c79f03",
+    "spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "architected_geometry.py": "ddd2e85c2cc75d6670b0ab7eb8a4ced85ccc01a21ccf884d6ca8e5e31396ee99",
+    "build_room_variant.py": "98b2c2cb849d4a7776fb75e81d47f76e6003b7be7e08e015167b84e3cb7f9dff"
+  }
+}

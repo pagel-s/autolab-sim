@@ -134,6 +134,7 @@ def facility_catalog(root=ROOT):
 
 def native_lab_catalog(root=ROOT):
     """Read-only native-world evidence. A progress file does not prove liveness."""
+    from .native_runtime_observer import room_runtime
     runs=[]
     bases=list((root/'reports').glob('native-labs-*'))+list((root/'reports').glob('native-rehearsal-*/*'))+list((root/'reports').glob('native-autonomous-*/*'))+list((root/'reports').glob('native-live-*/physical'))+list((root/'reports').glob('native-session-*/session/physical'))+list((root/'reports').glob('native-plan-campaign-*/*/session/physical'))+list((root/'reports').glob('native-specimens-*/session/physical'))+list((root/'reports').glob('native-placement-*/session/physical'))+list((root/'reports').glob('native-room-*/session/physical'))+list((root/'reports').glob('native-materials-campaign-*/batches/batch-*/session/physical'))
     bases+=list((root/'reports').glob('native-room-plan-campaign-*/*/session/physical'))
@@ -233,7 +234,7 @@ def native_lab_catalog(root=ROOT):
             except (OSError,ValueError):pass
         runs.append(dict(id=str(base.relative_to(root)),name=base.parent.parent.parent.parent.name+'/'+owner.name if material_session else campaign_folder.name+'/'+owner.name if plan_session else owner.name+'/session' if session_run else base.parent.name+'/'+base.name if nested else base.name,
             status=data.get('status','unfinalized') if final else 'unfinalized',
-            finalized=bool(final),requested_stage=data.get('requested_stage'),
+            finalized=bool(final),requested_stage=data.get('requested_stage'),runtime=room_runtime(root,base),
             independent_audit=independent,
             campaign_audit=campaign_audit,
             workflow_qualified=data.get('workflow_qualified',False),num_envs=data.get('num_envs'),

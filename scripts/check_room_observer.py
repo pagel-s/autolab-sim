@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import sys
 import numpy as np
-from pxr import Usd,UsdGeom
+from pxr import Usd,UsdGeom,UsdPhysics
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 
@@ -26,7 +26,9 @@ def assess(bundle):
     for name,digest in manifest['files_sha256'].items():
         path=(bundle/name).resolve();check('exported_bytes_'+name,path.is_relative_to(bundle) and sha(path)==digest)
     physical=ROOT/manifest['physical_run'];q=read(physical/'qualification.json');folder=physical.parent.parent
-    native_audit=read(ROOT/manifest['room_audit']['path'].lstrip('/'));check('bound_original_audit',sha(ROOT/manifest['room_audit']['path'].lstrip('/'))==manifest['room_audit']['sha256'] and native_audit['status']=='passed')
+    native_audit=read(ROOT/manifest['room_audit']['path'].lstrip('/'));negative=manifest.get('evidence_kind')=='unsuccessful_terminal_record'
+    check('bound_original_audit',sha(ROOT/manifest['room_audit']['path'].lstrip('/'))==manifest['room_audit']['sha256'] and native_audit['status']==('failed' if negative else 'passed') and manifest['room_audit'].get('status',native_audit['status'])==native_audit['status'])
+    if negative:check('unsuccessful_workflow_explicitly_not_promoted',not q.get('operations_completed') and any('audit FAILED' in limit for limit in manifest['limits']))
     check('world_identity',manifest['num_worlds']==q['num_envs'] and [w['world'] for w in manifest['worlds']]==list(range(q['num_envs'])))
     frozen=read(physical/'station-network.json')
     bundle_worlds=read(physical.parent/'frozen-worlds/worlds.json') if q.get('world_bundle') else None
@@ -52,6 +54,30 @@ def assess(bundle):
         want=[dict(steps=f['steps'],boundary=f.get('boundary'),world=next(w for w in f['worlds'] if w['id']==i)) for f in original_frames]
         check(prefix+'exact_recorded_position_samples_and_boundaries',evidence['frames']==want and evidence['trajectory_sha256']==sha(physical/'trajectory.jsonl'))
         episodes=[e for e in q['completed_episodes'] if e['id']==i];check(prefix+'original_episode_events_and_outcomes',evidence['episodes']==episodes)
+        if world.get('robot'):
+            robot=read(bundle/world['robot']);rows=[json.loads(line) for line in (physical/f'range-scans-world-{i}.jsonl').read_text().splitlines() if line]
+            want=[]
+            for row in rows:
+                e=row.get('robot_collision_envelope')
+                if e:want.append(dict(step=row['step'],scan_id=row['scan_id'],root_pose_m_xyzw=e['root_pose_m_xyzw'],body_poses_m_xyzw=e['body_poses_m_xyzw'],sample_pose_m_xyzw=e['sample_pose_m_xyzw']))
+            check(prefix+'exact_recorded_articulation_without_interpolation',bool(want) and evidence['robot_samples']==want and robot['body_names']==q['robot_bodies'])
+            check(prefix+'source_matched_sample_and_runtime_wheel_dimensions',robot['sample_dimensions_m']==q['specimen_dynamics']['dimensions_m'] and robot['runtime_geometry_overrides']=={key:q['backend_config'][key] for key in ('wheel_radius_m','caster_radius_m')})
+            for name in ('left','right'):UsdGeom.Cylinder(stage.GetPrimAtPath('/World/Mobile/'+name)).GetRadiusAttr().Set(q['backend_config']['wheel_radius_m'])
+            for name in ('caster0','caster1'):UsdGeom.Sphere(stage.GetPrimAtPath('/World/Mobile/'+name)).GetRadiusAttr().Set(q['backend_config']['caster_radius_m'])
+            valid=True
+            for obj in robot['objects']:
+                prim=stage.GetPrimAtPath(obj['path']);body=prim
+                while body and not body.HasAPI(UsdPhysics.RigidBodyAPI):body=body.GetParent()
+                if not body:valid=False;continue
+                matrix=cache.GetLocalToWorldTransform(prim)*cache.GetLocalToWorldTransform(body).GetInverse();g=obj['geometry']
+                valid=valid and obj['body']==body.GetName() and obj['body_index']==q['robot_bodies'].index(body.GetName()) and exact(obj['matrix'],[matrix[r][c] for r in range(4) for c in range(4)])
+                if g['kind']=='mesh':valid=valid and exact(g['points'],[list(p) for p in UsdGeom.Mesh(prim).GetPointsAttr().Get()])
+                elif g['kind']=='cylinder':valid=valid and g['radius']==UsdGeom.Cylinder(prim).GetRadiusAttr().Get() and g['height']==UsdGeom.Cylinder(prim).GetHeightAttr().Get() and g['axis']==UsdGeom.Cylinder(prim).GetAxisAttr().Get()
+                elif g['kind']=='sphere':valid=valid and g['radius']==UsdGeom.Sphere(prim).GetRadiusAttr().Get()
+                elif g['kind']=='box':valid=valid and g['size']==UsdGeom.Cube(prim).GetSizeAttr().Get()
+                else:valid=False
+            check(prefix+'source_visual_geometry_in_actual_link_frames',valid and len(robot['objects'])>=22)
+        else:check(prefix+'absent_articulation_is_not_invented',not evidence.get('robot_samples'))
         for job in evidence['jobs']:
             episode=next(e for e in episodes if e['epoch']==job['epoch']);trace=read(ROOT/job['trace'].lstrip('/'));captures={c['frame']:c for c in episode['spatial_camera_records'] if c['job_id']==job['job_id']}
             check(prefix+job['job_id']+'-actual_solver_topology',job['triangles']==trace['surface_triangles'] and job['trace_sha256']==sha(ROOT/job['trace'].lstrip('/')))

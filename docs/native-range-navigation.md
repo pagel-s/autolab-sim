@@ -2,6 +2,74 @@
 
 Updated 22 October 2026. Native sensor initialization is qualified. Complete recovery is **not qualified**. Attempt `reports/native-room-spatial-range-002` detected the cart and physically detoured, then aborted both episodes before reaching the balance.
 
+## Measured-footprint approach development
+
+The opt-in version-2 planner now derives its rotation envelope from all 22 actual
+robot collision shapes, including instance-proxy arm meshes and stabilizer
+corners. Native articulation link poses transform those bounds; a carried sample
+is included during transport. Turns use at least the enclosing measured radius
+(approximately 0.624 m in the parked probe), never a smaller circle chosen to fit.
+Straight +X station approaches use a separate footprint envelope over the complete
+±0.02 rad yaw interval, with the original 0.04 m guard margin. A rotation-clear
+anchor must precede a turn; an already aligned robot can continue straight.
+Persistent endpoint cells are 0.01 m while the transit search grid remains 0.1 m.
+The controller must refuse an occupied approach or a heading outside its envelope.
+
+The cart centre, dimensions and nominal map are unchanged. The same cart collider
+now belongs to a fixed kinematic rigid body so native GPU contact filters can
+monitor it explicitly. Its engineering mass is 30 kg; the kinematic body is not
+driven or moved. Its geometry is still unavailable to the planner. Range journals
+also retain actual link/root/sample poses and the derived self-collision envelope.
+That records real articulated states at range-sampling instants; the old room
+observer has not yet been extended to display those states.
+
+Scene 004's worker exited normally, but its independent audit failed on exact
+equality of clone-local floating-point transforms (differences around 1e-15 m).
+The log also exposed unsupported contact filtering of a static cart. Both failures
+are retained. Geometry identities remain exact; the auditor now permits only an
+explicit 1e-12 m absolute arithmetic tolerance for transformed own-shape corners.
+Scene 005 passed **22 native checks** with supported cart filtering, independently
+matched self-collision geometry, actual range/link poses and clean shutdown.
+Complete workflow attempt `native-room-spatial-range-003` stopped after 21,408
+shared steps: both robots detoured and selected an aligned route, then refused
+its corridor after millimetre-scale anchor drift during turning. Its 63-check
+workflow audit failed; neither episode reached the balance. Independently
+recomputed sampled self-collider/cart clearances were at least 0.148 m, and
+monitored robot/workstation contacts were zero. Both episodes remained unscored.
+The SDK exited normally and the repaired terminal-before-action client also
+returned cleanly; no coordinator kill was needed. This physically verifies that
+client repair without qualifying successful recovery.
+
+Attempt 004 added a bounded lateral correction, heading alignment and settling
+phase. It stopped after 35,544 steps when both worlds exhausted the two-correction
+budget; its original failed 63-check audit is retained. The recorded near-90° to
+near-zero-heading transitions shifted the base laterally by approximately 4.3–6.5
+mm. [The raw-journal analysis](../reports/native-alignment-review-001/analysis.json)
+records those actual observations, not an inferred scientific result.
+
+The new revision estimates each robot's turn displacement from its own observed
+before/settled positions and compensates the next lateral target. It retains the
+0.05 m anchor-motion bound, two-correction limit, 0.02 m compensation bound,
+geometry-derived rotation disk and 0.04 m guard margin. No cart metadata reaches
+this feedback controller. Native phase events record its observations and target
+changes. Software qualification 070 passed **428 tests** on unchanged sources,
+including an observed-turn-drift regression. Scene 006 passed 22 checks under the
+preceding controller; scene 007 passed a fresh 22-check initialization qualification
+for this revision. Full attempt `native-room-spatial-range-005` has started on these
+source-frozen inputs; its scientific/workflow outcome remains unqualified.
+The historical version-1 results below retain their original contracts.
+
+## Inspect actual articulated states
+
+[The new robot replay](http://127.0.0.1:8788/room.html?bundle=native-room-observer-004)
+places the original robot visual meshes using actual recorded native link poses.
+Choose **Robot & recovery**, scrub the discrete states and switch laboratories.
+World 0 has 163 samples; world 1 has its own 162. These come from retained failed
+attempt 003, which stays explicitly marked unsuccessful and unscored. No new
+physics, interpolation or unrecorded manipulation is shown. Its 44-check observer
+correspondence qualification does not promote the failed workflow to success.
+The existing four-room successful-workflow view remains separate.
+
 The new profile adds an unmapped, collision-active service-cart proxy to a furnished materials room **after** freezing the nominal map. The robot uses actual `PhysXSceneQuery.raycast_all` returns. Collider identities remain private audit fields; the planner receives endpoint cells and exact odometry alongside the nominal room map. It never reads the cart's pose, size or live USD geometry.
 
 A persistent endpoint occupancy map and conservative A* planner guard forward transit. Newly blocked paths trigger a stop command and a revised route. Reference wheel/IK skills still perform physical transport; this is not learned navigation or LLM-authored recovery. Straight undocking and final +X docking retain their separately bounded controllers.

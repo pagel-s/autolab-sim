@@ -288,6 +288,7 @@ def run(args, report):
     report['initial_sample_positions_m'] = (sample.data.root_pose_w.torch[:, :3]-origins).cpu().tolist()
     report['contact_matrix_shape'] = list(sensor.data.normal_force_matrix_w.torch.shape)
     range_sensors={}
+    range_collision_models={}
     if range_enabled:
         from labenv.range_navigation import NativeRangeSensor
         from pathlib import Path
@@ -298,7 +299,15 @@ def run(args, report):
         for i,value in enumerate(networks):
             if not value.get('online_navigation'):continue
             range_sensors[i]=NativeRangeSensor(value['online_navigation'],origins[i].tolist(),i,args.output)
-            scan=range_sensors[i].scan((robot.data.root_pose_w.torch[i,:3]-origins[i]).tolist(),report['steps'])
+            envelope=None
+            if value['online_navigation']['schema_version']=='native-range-navigation-2':
+                from labenv.native_footprint import collision_model,capture
+                model=collision_model(sim.stage,f'/World/envs/env_{i}/Cell',robot.body_names);range_collision_models[i]=model
+                raw=(json.dumps(model,indent=2)+'\n').encode();name=f'range-robot-collision-model-world-{i}.json';(args.output/name).write_bytes(raw)
+                report.setdefault('range_robot_collision_models',[]).append(dict(world=i,path=name,sha256=hashlib.sha256(raw).hexdigest(),collider_count=len(model['colliders'])))
+                pose=robot.data.root_pose_w.torch[i].clone();pose[:3]-=origins[i];bodies=robot.data.body_pose_w.torch[i].clone();bodies[:,:3]-=origins[i]
+                envelope=capture(model,pose.cpu().tolist(),bodies.cpu().tolist())
+            scan=range_sensors[i].scan((robot.data.root_pose_w.torch[i,:3]-origins[i]).tolist(),report['steps'],envelope)
             report['initial_range_scans'].append(dict(world=i,scan_id=scan['scan_id'],hit_count=sum(ray['hit']is not None for ray in scan['rays'])))
     save_live()
     if args.stage == 'scene':
@@ -676,6 +685,8 @@ def run(args, report):
                     s['dock_controller']=NativeDockController(q['goal'],staging_clearance_m=local_network.get('dock_staging_clearance_m',.15))
                 if kind=='navigate':
                     s.pop('online_path',None);s.pop('online_path_index',None)
+                    s.pop('online_aligned',None);s.pop('online_mode',None)
+                    s.pop('online_alignment',None);s.pop('online_alignment_velocity',None)
                 if kind=='await_scientific_action':
                     available=bridge.ready(i,report['worlds'][i]['events'],diagnostic_views(i))
                     if session_control and not available:
@@ -724,8 +735,15 @@ def run(args, report):
                 x,y,z,w = root_pose[i,3:].tolist()
                 yaw = math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
                 goal=q['goal'];hold=False
-                if i in range_navigators and not q.get('dock') and not q.get('reverse'):
-                    try:goal,hold=range_navigators[i].target(s,local_base[i,:2].tolist(),q['goal'],report['steps'])
+                oriented_range=i in range_collision_models
+                if i in range_navigators and (oriented_range or not q.get('dock') and not q.get('reverse')):
+                    def own_footprint():
+                        pose=root_pose[i].clone();pose[:3]-=origins[i];bodies=robot.data.body_pose_w.torch[i].clone();bodies[:,:3]-=origins[i]
+                        carried=None
+                        if q.get('carrying'):
+                            carried=sample.data.root_pose_w.torch[i].clone();carried[:3]-=origins[i];carried=carried.cpu().tolist()
+                        return capture(range_collision_models[i],pose.cpu().tolist(),bodies.cpu().tolist(),carried)
+                    try:goal,hold=range_navigators[i].target(s,local_base[i,:2].tolist(),q['goal'],report['steps'],yaw=yaw,footprint=own_footprint,reverse=q.get('reverse',False))
                     except ValueError as exc:
                         velocity[i,wheel_ids]=0.;event(i,outcome='range_navigation_stopped',reason=str(exc))
                         if not session_control:raise
@@ -748,7 +766,16 @@ def run(args, report):
                 angular = max(-.3,min(.3,2*error))
                 if abs(error)>math.radians(1.) and abs(angular)<.06:
                     angular=math.copysign(.06,angular)
-                if dock:
+                mode=s.get('online_mode') if oriented_range else None
+                if mode=='align_at_anchor':
+                    v,angular=s['online_alignment_velocity'];finished=False
+                if mode=='aligned':
+                    wanted=0. if dist<.005 else max(-.01,min(.01,10*dy))
+                    error=math.atan2(math.sin(wanted-yaw),math.cos(wanted-yaw))
+                    angular=max(-.2,min(.2,2*error))
+                    v=min(.06,max(.01,dx)) if dist>=.005 and dx>.002 and abs(yaw)<.02 else 0.
+                    finished=dist<.005 and abs(yaw)<.008
+                if dock and not oriented_range:
                     controller=s['dock_controller'];prior_phase=controller.phase
                     v,angular,finished=controller.step(float(local_base[i,0]),float(local_base[i,1]),yaw)
                     if controller.phase!=prior_phase:

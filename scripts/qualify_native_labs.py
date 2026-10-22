@@ -111,7 +111,7 @@ if args.process_provider=='spatial':
 if args.world_bundle:
     sources['room_world_scene.py']=(ROOT/'labenv/room_world_scene.py').read_bytes()
 if any(value.get('online_navigation') for value in (args.world_bundle_data['networks'] if args.world_bundle_data else [json.loads(args.network.read_text())])):
-    for name in ('range_navigation.py','room_layout.py'):sources[name]=(ROOT/'labenv'/name).read_bytes()
+    for name in ('range_navigation.py','native_footprint.py','room_layout.py'):sources[name]=(ROOT/'labenv'/name).read_bytes()
 report = dict(status='starting', scope=__doc__, num_envs=args.num_envs,
               process_provider=args.process_provider,
               requested_stage=args.stage, start_docked=args.start_docked,

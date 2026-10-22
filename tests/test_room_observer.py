@@ -3,10 +3,29 @@ from pathlib import Path
 import tempfile
 import unittest
 from pxr import Usd,UsdGeom,Gf,UsdShade,Sdf
-from labenv.room_observer import export_scene,owned
+from labenv.room_observer import export_scene,export_robot,export_run,owned
+import json
+
+ROOT=Path(__file__).resolve().parents[1]
 
 
 class RoomObserverTests(unittest.TestCase):
+    def test_unsuccessful_terminal_run_requires_explicit_negative_evidence_mode(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/'reports',prefix='.observer-negative-test-') as tmp:
+            output=Path(tmp)/'export'
+            with self.assertRaisesRegex(ValueError,'unsuccessful terminal evidence'):
+                export_run(ROOT/'reports/native-room-spatial-range-003/session/physical',output)
+            self.assertFalse(output.exists())
+
+    def test_robot_instance_geometry_uses_actual_body_frames_and_runtime_wheels(self):
+        base=ROOT/'reports/native-range-room-scene-006';q=json.loads((base/'session/physical/qualification.json').read_text())
+        model=export_robot(base/'session/frozen-template.usdc',q['robot_bodies'],q['backend_config'],q['specimen_dynamics']['dimensions_m'])
+        self.assertEqual(model['body_names'],q['robot_bodies']);self.assertEqual(model['sample_dimensions_m'],q['specimen_dynamics']['dimensions_m'])
+        self.assertTrue(any(o['path'].endswith('/geometry/panda_link7') and o['geometry']['kind']=='mesh' for o in model['objects']))
+        for obj in model['objects']:
+            self.assertEqual(q['robot_bodies'][obj['body_index']],obj['body'])
+            if obj['path'].endswith(('/Mobile/left','/Mobile/right')):self.assertEqual(obj['geometry']['radius'],.102)
+
     def test_transformed_cylinder_preserves_axis_and_full_affine_transform(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'scene.usda';stage=Usd.Stage.CreateNew(str(path));shape=UsdGeom.Cylinder.Define(stage,'/World/Frame/Axis')

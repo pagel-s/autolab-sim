@@ -1,0 +1,34 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from labenv.native_runtime_observer import room_runtime
+
+
+class NativeRuntimeObserverTests(unittest.TestCase):
+    def test_liveness_requires_both_commands_uuid_output_and_os_parent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);physical=root/'reports/native-room-test/session/physical';physical.mkdir(parents=True)
+            (physical.parent/'session.json').write_text(json.dumps(dict(status='running',coordinator_pid=100,owned_pid=200,session_id='actualsession')))
+            a=['python','-u',str(root/'scripts/qualify_range_room.py'),'--output',str(physical.parent.parent)]
+            b=['python',str(root/'scripts/qualify_native_labs.py'),'--output',str(physical),'--control-session-id','actualsession','--control-protocol','2']
+            identities={100:dict(command=a,start_ticks=10),200:dict(command=b,start_ticks=20)}
+            with patch('labenv.native_runtime_observer.process_identity',side_effect=identities.get),patch('labenv.native_runtime_observer.parent_pid',return_value=100):
+                self.assertTrue(room_runtime(root,physical)['both_processes_verified'])
+                for old,new in [('actualsession','another-session'),(str(physical),str(physical.parent)),(str(root/'scripts/qualify_native_labs.py'),'unrelated.py')]:
+                    index=b.index(old);b[index]=new
+                    self.assertFalse(room_runtime(root,physical)['both_processes_verified']);b[index]=old
+                b+=['--output',str(physical)];self.assertFalse(room_runtime(root,physical)['both_processes_verified']);del b[-2:]
+                saved=identities.pop(100);self.assertFalse(room_runtime(root,physical)['both_processes_verified']);identities[100]=saved
+                with patch('labenv.native_runtime_observer.parent_pid',return_value=999):self.assertFalse(room_runtime(root,physical)['both_processes_verified'])
+
+    def test_recorded_running_status_alone_never_establishes_liveness(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);physical=root/'reports/native-room-test/session/physical';physical.mkdir(parents=True)
+            (physical.parent/'session.json').write_text(json.dumps(dict(status='running',coordinator_pid=100,owned_pid=200,session_id='actualsession')))
+            with patch('labenv.native_runtime_observer.process_identity',return_value=None):self.assertFalse(room_runtime(root,physical)['both_processes_verified'])
+            self.assertFalse(room_runtime(root,root/'outside/session/physical')['both_processes_verified'])
+
+
+if __name__=='__main__':unittest.main()

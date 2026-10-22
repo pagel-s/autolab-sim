@@ -1,0 +1,224 @@
+"""Online transit from native PhysX range returns and a frozen nominal map.
+
+No obstacle pose/size, collider name or live USD geometry reaches the planner.
+One ideal horizontal 360-degree range plane, exact odometry and a conservative
+disk footprint are used. This is not camera navigation or moving-obstacle SLAM.
+"""
+from copy import deepcopy
+import heapq
+import json
+import math
+from pathlib import Path
+
+from .room_layout import expanded,segment_hits
+
+
+def validate_config(config):
+    if not isinstance(config,dict) or set(config)!={'schema_version','nominal_map','sensor','planner'} or config['schema_version']not in ('native-range-navigation-1','native-range-navigation-2'):raise ValueError('Explicit range-navigation contract required')
+    m=config['nominal_map'];s=config['sensor'];p=config['planner']
+    if set(m)!={'bounds_xy_m','rectangles_xy_m'} or len(m['bounds_xy_m'])!=4 or not isinstance(m['rectangles_xy_m'],list):raise ValueError('Explicit nominal map required')
+    for r in [m['bounds_xy_m'],*m['rectangles_xy_m']]:
+        if not isinstance(r,list) or len(r)!=4 or any(type(v)not in(int,float) or not math.isfinite(v) for v in r) or r[0]>=r[2] or r[1]>=r[3]:raise ValueError('Finite ordered map rectangles required')
+    if s!=dict(range_m=3.,height_m=.38,angular_step_degrees=2,period_steps=80,min_range_m=.05):raise ValueError('Supported ideal 3 Hz horizontal range sensor required')
+    expected=dict(grid_m=.1,robot_radius_m=.55,guard_margin_m=.04,max_replans=16,lookahead_m=1.3)
+    if config['schema_version']=='native-range-navigation-2':expected.update(endpoint_grid_m=.01,aligned_yaw_rad=.02)
+    if p!=expected:raise ValueError('Supported conservative disk/grid planning contract required')
+    return deepcopy(config)
+
+
+class OnlineMap:
+    """Persistent endpoint occupancy. Unknown space is not assumed occupied.
+
+    Repeated scans guard transit while new occupied cells trigger replanning.
+    No free-space clearing or moving-object tracking is implemented.
+    """
+    def __init__(self,config):
+        self.cfg=validate_config(config);self.cells=set();self.grid=config['planner'].get('endpoint_grid_m',config['planner']['grid_m']);self.map=config['nominal_map'];self.footprint=None;self.radius=config['planner']['robot_radius_m']
+
+    def use_footprint(self,footprint):
+        from .native_footprint import yaw_envelope
+        b=footprint['bounds_xy_m'];r=footprint['rotation_radius_m']
+        if len(b)!=4 or any(not math.isfinite(v) for v in [*b,r]) or b[0]>=b[2] or b[1]>=b[3] or not 0<r<1.5:raise ValueError('Bounded measured robot collision envelope required')
+        self.footprint=yaw_envelope(b,self.cfg['planner']['aligned_yaw_rad']);self.radius=max(self.radius,r)
+
+    def clear(self,start,goal,aligned=False):
+        margin=self.cfg['planner']['guard_margin_m'];bounds=self.map['bounds_xy_m']
+        if aligned:
+            if self.footprint is None:raise ValueError('Measured footprint required before aligned planning')
+            x0,y0,x1,y1=self.footprint
+            interior=[bounds[0]-x0+margin,bounds[1]-y0+margin,bounds[2]-x1-margin,bounds[3]-y1-margin]
+            obstacles=[[r[0]-x1-margin,r[1]-y1-margin,r[2]-x0+margin,r[3]-y0+margin] for r in [*self.map['rectangles_xy_m'],*self.measured_rectangles()]]
+        else:
+            radius=self.radius+margin;interior=[bounds[0]+radius,bounds[1]+radius,bounds[2]-radius,bounds[3]-radius];obstacles=self.blockers()
+        return all(interior[k]<=q[k]<=interior[k+2] for q in (start,goal) for k in range(2)) and not any(segment_hits(start,goal,r) for r in obstacles)
+
+    def plan_aligned(self,start,goal):
+        """Rotation-clear transit to an anchor, then guarded straight +X travel.
+
+        Anchors are searched from measured occupancy, not obstacle metadata.
+        The enclosing rotation disk is never reduced to obtain a path.
+        """
+        if not self.clear(goal,goal,aligned=True):raise ValueError('Observed aligned goal is occupied')
+        for distance in (.2,.3,.4,.5,.6,.7,.8,.9,1.,1.1,1.2,1.3,1.4,1.5,1.6):
+            anchor=[goal[0]-distance,goal[1]]
+            if not self.clear(anchor,goal,aligned=True) or not self.clear(anchor,anchor):continue
+            try:return self.plan(start,anchor)+[list(goal)]
+            except ValueError:continue
+        raise ValueError('No rotation-clear anchor for the observed aligned approach')
+
+    def update(self,points):
+        old=len(self.cells)
+        for point in points:
+            if len(point)!=3 or any(type(v)not in(int,float) or not math.isfinite(v) for v in point):raise ValueError('Finite measured endpoints required')
+            x,y=point[:2]
+            if any(r[0]-.025<=x<=r[2]+.025 and r[1]-.025<=y<=r[3]+.025 for r in self.map['rectangles_xy_m']):continue
+            self.cells.add((math.floor(x/self.grid),math.floor(y/self.grid)))
+        return len(self.cells)-old
+
+    def measured_rectangles(self):
+        g=self.grid
+        return [[x*g,y*g,(x+1)*g,(y+1)*g] for x,y in sorted(self.cells)]
+
+    def blockers(self,extra=0.):
+        p=self.cfg['planner'];radius=self.radius+p['guard_margin_m']+extra
+        return [expanded(r,radius) for r in [*self.map['rectangles_xy_m'],*self.measured_rectangles()]]
+
+    def blocked(self,start,goal):
+        distance=math.dist(start,goal);look=self.cfg['planner']['lookahead_m']
+        end=[start[k]+(goal[k]-start[k])*min(1.,look/max(distance,1e-12)) for k in range(2)]
+        p=self.cfg['planner'];margin=self.radius+p['guard_margin_m']
+        return any(segment_hits(start,end,expanded(r,margin)) for r in self.measured_rectangles())
+
+    def plan(self,start,goal):
+        """A* with explicit endpoints, conservative cells and exact shortcuts."""
+        g=self.cfg['planner']['grid_m'];bounds=self.map['bounds_xy_m'];radius=self.radius+self.cfg['planner']['guard_margin_m']
+        obstacles=self.blockers();conservative=self.blockers(g/math.sqrt(2));interior=[bounds[0]+radius,bounds[1]+radius,bounds[2]-radius,bounds[3]-radius]
+        def clear(a,b):return all(interior[k]<=q[k]<=interior[k+2] for q in (a,b) for k in range(2)) and not any(segment_hits(a,b,r) for r in obstacles)
+        if not clear(start,start) or not clear(goal,goal):raise ValueError('Online route endpoint is occupied')
+        if clear(start,goal):return [list(start),list(goal)]
+        nx=math.ceil((bounds[2]-bounds[0])/g);ny=math.ceil((bounds[3]-bounds[1])/g)
+        if nx*ny>20000:raise ValueError('Online grid budget exceeded')
+        def xy(k):return [bounds[0]+(k[0]+.5)*g,bounds[1]+(k[1]+.5)*g]
+        blocked=set()
+        for r in conservative:
+            for x in range(max(0,math.floor((r[0]-bounds[0])/g)),min(nx,math.ceil((r[2]-bounds[0])/g)+1)):
+                for y in range(max(0,math.floor((r[1]-bounds[1])/g)),min(ny,math.ceil((r[3]-bounds[1])/g)+1)):blocked.add((x,y))
+        def free(k):return 0<=k[0]<nx and 0<=k[1]<ny and k not in blocked and all(interior[a]<=xy(k)[a]<=interior[a+2] for a in range(2))
+        starts=[];ends=set()
+        for point,result in ((start,starts),(goal,ends)):
+            cx=int((point[0]-bounds[0])/g);cy=int((point[1]-bounds[1])/g)
+            for x in range(cx-3,cx+4):
+                for y in range(cy-3,cy+4):
+                    k=(x,y)
+                    if free(k) and math.dist(point,xy(k))<=4*g and clear(point,xy(k)):
+                        if isinstance(result,list):result.append(k)
+                        else:result.add(k)
+        queue=[];cost={};parent={};closed=set()
+        for k in starts:cost[k]=math.dist(start,xy(k));parent[k]=None;heapq.heappush(queue,(cost[k]+math.dist(xy(k),goal),cost[k],k))
+        terminal=None
+        while queue:
+            _,value,k=heapq.heappop(queue)
+            if k in closed:continue
+            closed.add(k)
+            if k in ends:terminal=k;break
+            for dx,dy in ((-1,0),(1,0),(0,-1),(0,1),(-1,-1),(-1,1),(1,-1),(1,1)):
+                other=(k[0]+dx,k[1]+dy)
+                if not free(other) or dx and dy and (not free((k[0]+dx,k[1])) or not free((k[0],k[1]+dy))):continue
+                candidate=value+g*math.hypot(dx,dy)
+                if candidate<cost.get(other,math.inf):cost[other]=candidate;parent[other]=k;heapq.heappush(queue,(candidate+math.dist(xy(other),goal),candidate,other))
+        if terminal is None:raise ValueError('No route through observed occupancy and nominal map')
+        path=[list(goal)];k=terminal
+        while k is not None:path.append(xy(k));k=parent[k]
+        path.append(list(start));path.reverse();result=[path[0]];i=0
+        while i<len(path)-1:
+            j=len(path)-1
+            while j>i+1 and not clear(path[i],path[j]):j-=1
+            if not clear(path[i],path[j]):raise ValueError('Grid edge failed exact final clearance')
+            result.append(path[j]);i=j
+        return result
+
+
+class NativeRangeSensor:
+    """Actual PhysX raycasts; names stay in private scan evidence only."""
+    def __init__(self,config,origin,world,output,query=None):
+        self.cfg=validate_config(config)['sensor'];self.origin=list(origin);self.world=world;self.output=Path(output);self.serial=0
+        if query is None:
+            from omni.physx import get_physx_scene_query_interface
+            query=get_physx_scene_query_interface()
+        self.query=query
+
+    def scan(self,base,step,footprint=None):
+        local=[base[0],base[1],self.cfg['height_m']];origin=[local[k]+self.origin[k] for k in range(3)];rays=[]
+        for degree in range(0,360,self.cfg['angular_step_degrees']):
+            angle=math.radians(degree);direction=[math.cos(angle),math.sin(angle),0.];hits=[]
+            def report(hit):
+                path=hit.collision
+                if '/Mobile/' not in path and '/Arm/' not in path and '/PickSample' not in path and self.cfg['min_range_m']<=hit.distance<=self.cfg['range_m']:
+                    hits.append(dict(distance_m=float(hit.distance),point_m=[float(hit.position[k])-self.origin[k] for k in range(3)],collision=path))
+                return True
+            self.query.raycast_all(tuple(origin),tuple(direction),self.cfg['range_m'],report)
+            rays.append(dict(degrees=degree,hit=min(hits,key=lambda h:h['distance_m']) if hits else None))
+        self.serial+=1;scan=dict(world=self.world,scan_id=self.serial,step=step,origin_m=local,range_m=self.cfg['range_m'],rays=rays,
+            scope='Native PhysX ray queries. Ideal horizontal range returns; own-body hits excluded. Collision identities are private audit fields, not planner inputs.')
+        if footprint is not None:scan['robot_collision_envelope']=footprint
+        with (self.output/f'range-scans-world-{self.world}.jsonl').open('a') as stream:stream.write(json.dumps(scan)+'\n')
+        latest=self.output/f'range-scan-world-{self.world}.json';temp=latest.with_suffix('.tmp');temp.write_text(json.dumps(scan)+'\n');temp.replace(latest)
+        return scan
+
+
+class OnlineTransit:
+    def __init__(self,config,sensor,event):
+        self.cfg=validate_config(config);self.sensor=sensor;self.map=OnlineMap(config);self.event=event;self.last_scan=-10**9;self.last_scan_id=None;self.replans=0
+
+    def target(self,state,base,goal,step,yaw=None,footprint=None,reverse=False):
+        if self.cfg['schema_version']=='native-range-navigation-2':return self.oriented_target(state,base,goal,step,yaw,footprint,reverse)
+        if 'online_path'not in state:state.update(online_path=[list(goal)],online_path_index=0)
+        if step-self.last_scan>=self.cfg['sensor']['period_steps']:
+            scan=self.sensor.scan(base,step);self.last_scan=step;self.last_scan_id=scan['scan_id']
+            added=self.map.update([ray['hit']['point_m'] for ray in scan['rays'] if ray['hit']])
+            if added:self.event(outcome='range_occupancy_updated',scan_id=scan['scan_id'],new_cells=added,total_cells=len(self.map.cells))
+        path=state['online_path'];index=state['online_path_index']
+        while index<len(path)-1 and math.dist(base,path[index])<.005:index+=1
+        state['online_path_index']=index;target=path[index]
+        if self.map.blocked(base,target):
+            self.replans+=1
+            if self.replans>self.cfg['planner']['max_replans']:raise ValueError('Online replan budget exhausted')
+            path=self.map.plan(base,goal);state.update(online_path=path[1:],online_path_index=0)
+            self.event(outcome='range_replanned',scan_id=self.last_scan_id,start_m=list(base),goal_m=list(goal),waypoints_m=path,
+                occupied_cells=[list(c) for c in sorted(self.map.cells)],planner_input='Nominal map + range endpoint cells + exact odometry; no obstacle identities/poses/sizes',replans=self.replans)
+            return path[1],True
+        return target,False
+
+    def oriented_target(self,state,base,goal,step,yaw,footprint,reverse):
+        fresh='online_path'not in state
+        if fresh:state.update(online_path=[list(goal)],online_path_index=0,online_mode='transit')
+        if fresh or step-self.last_scan>=self.cfg['sensor']['period_steps']:
+            envelope=footprint();self.map.use_footprint(envelope)
+            scan=self.sensor.scan(base,step,envelope);self.last_scan=step;self.last_scan_id=scan['scan_id']
+            added=self.map.update([r['hit']['point_m'] for r in scan['rays'] if r['hit']])
+            if added:self.event(outcome='range_occupancy_updated',scan_id=scan['scan_id'],new_cells=added,total_cells=len(self.map.cells))
+        if reverse:
+            state['online_mode']='aligned_reverse'
+            if abs(yaw)>self.cfg['planner']['aligned_yaw_rad'] or not self.map.clear(base,goal,aligned=True):raise ValueError('Observed reverse corridor or heading is uncertified')
+            return goal,False
+        path=state['online_path'];index=state['online_path_index']
+        while index<len(path)-1 and math.dist(base,path[index])<.005:index+=1
+        state['online_path_index']=index;target=path[index]
+        if state.get('online_aligned') and index==len(path)-1:
+            if not self.map.clear(base,goal,aligned=True):raise ValueError('Observed aligned corridor became occupied')
+            if state['online_mode']=='transit':state['online_mode']='face_forward'
+            if state['online_mode']=='face_forward' and abs(yaw)<.008:state['online_mode']='aligned'
+            if state['online_mode']=='aligned' and abs(yaw)>self.cfg['planner']['aligned_yaw_rad']:raise ValueError('Aligned approach exceeded qualified yaw envelope')
+            return target,False
+        if (not state.get('online_aligned') and not self.map.clear(goal,goal)) or self.map.blocked(base,target):
+            self.replans+=1
+            if self.replans>self.cfg['planner']['max_replans']:raise ValueError('Online replan budget exhausted')
+            aligned=not self.map.clear(goal,goal)
+            if aligned and abs(yaw)<.008 and self.map.clear(base,goal,aligned=True):path=[list(base),list(goal)]
+            else:path=self.map.plan_aligned(base,goal) if aligned else self.map.plan(base,goal)
+            state.update(online_path=path[1:],online_path_index=0,online_aligned=aligned,online_mode='transit')
+            self.event(outcome='range_replanned',scan_id=self.last_scan_id,start_m=list(base),goal_m=list(goal),waypoints_m=path,aligned_final_segment=aligned,
+                rotation_radius_m=self.map.radius,aligned_bounds_xy_m=self.map.footprint,occupied_cells=[list(c) for c in sorted(self.map.cells)],
+                planner_input='Nominal map + measured range endpoint cells + own measured collision envelope + exact odometry; no obstacle identities/poses/sizes',replans=self.replans)
+            return path[1],True
+        return target,False

@@ -25,7 +25,7 @@ def validate_station_network(config):
     if 'contact_partners' in c:
         names=c['contact_partners']
         if (not isinstance(names,list) or not 1<=len(names)<=32
-                or any(not isinstance(name,str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',name) for name in names)
+                or any(not isinstance(name,str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(?:/[A-Za-z][A-Za-z0-9_]*){0,3}',name) for name in names)
                 or len(set(names))!=len(names)):
             raise ValueError('Bounded distinct root collider names required')
     if 'observer_camera' in c:
