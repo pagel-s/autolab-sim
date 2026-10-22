@@ -25,10 +25,15 @@ The new diagnostic launcher records the installed SDK's actual verbose iteration
 counts and residuals for every integration step. It captures the additional
 `solve_rheology.py` source that defines their scaling, raw stdout and parsed
 reports. Missing output remains missing and causes the probe to fail; it is
-never interpreted as zero residual or convergence. This code is implemented and
-software tested; its first GPU execution is queued after the independent local-model
+never interpreted as zero residual or convergence. The first GPU diagnostic at
+`reports/mpm-solver-diagnostics-001` executed after the independent local-model
 room actors, using exact owned-process dependency records and the common GPU lease.
-Waiting does not establish any new numerical result.
+All **960 integration-step reports** were captured; **822 solves reached their
+iteration budget**. Largest reported L2/Linf values were approximately 0.001352 /
+0.008272. Residual scaling follows the captured SDK implementation; these values
+alone do not establish tolerance satisfaction, a solver defect or numerical
+qualification. The independent sensitivity matrix remains failed. The diagnostic
+owner exited; no laboratory instrument consumes this experimental process.
 
 ```bash
 vendor/IsaacLab-Arena/.venv/bin/python scripts/probe_mpm_solver_diagnostics.py \

@@ -3,9 +3,12 @@
 Updated 22 October 2026. This integration is implemented and software tested;
 its actual local-model/full-room campaign is not yet qualified. It does not
 establish successful revision, rehearsal benefit or a material discovery.
-The first 14B campaign is queued with a verified dependency wait at
-`reports/native-room-plan-campaign-tools-001`; launch ownership is recorded in
-`reports/development-owned-qualification-011/launch.json`.
+The first 14B campaign at `reports/native-room-plan-campaign-tools-001` has failed
+during initial authorship: it exhausted the 20-command procedure limit without
+choosing terminal acceptance. It never reached rehearsal selection, development
+physics or final evaluation. The original 20 decisions and error are retained;
+no command was inserted. Launch ownership is recorded in
+`reports/development-owned-qualification-011/launch.json`. All owned jobs exited.
 
 The model authors a shared procedure one command at a time through numbered
 syntax choices. Every device command stays selectable, including premature

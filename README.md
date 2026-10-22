@@ -1,6 +1,6 @@
 # Autonomous lab benchmark — materials and biology
 
-**Current local-model validation:** [inspect the four running laboratories](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical). The pinned model service and owned native worker are running; this does not establish successful model decisions or scientific completion.
+**Latest local-model result:** [inspect the four completed laboratories](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-model-episodes-001%2Fsession%2Fphysical). All eight 4B-model episodes exhausted their command budgets: zero task completions, eight unscored outcomes. The 649-check audit passed execution/provenance integrity, not scientific success. Model and native workers exited. The separate 14B procedure-tools campaign also exhausted authorship before a terminal acceptance command; no rehearsal or final physical phase ran.
 
 **Completed reference room inspector:** [inspect the four recorded laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
 Select a world, orbit the furnished room, focus its actual articulated robot, or
@@ -18,16 +18,17 @@ epoch-aware independent audit. The two-epoch qualification passed **395 checks**
 owned shutdown. This is reference engineering qualification, not an LLM result.
 
 [Independent local-model room actors](docs/independent-room-agents.md) are implemented
-and running after that exact physical prerequisite passed. They use separate world/epoch
+and executed after that exact physical prerequisite passed. They use separate world/epoch
 contexts and preserve refused commands, wrong-strain outcomes and failed tasks.
-Actual model execution and scientific success remain unqualified. Software
+Actual model execution passed 649 integrity checks; all eight scientific tasks failed
+to complete within budget. Software
 qualification 096 passed **515 tests** on unchanged sources.
 
 New [full-room rehearsal tools](docs/room-rehearsal-tools.md) connect procedure
 authorship, optional physical rehearsal, agent-requested public room inspection
 and unchanged final execution in fresh frozen cases. The actual local-model
-14B campaign is queued behind the existing physical/model/MPM jobs; software
-transport checks and queued ownership do not establish useful rehearsal.
+14B campaign failed at its 20-command authorship limit without terminal acceptance.
+It never reached rehearsal selection or physical execution; useful rehearsal remains open.
 
 New [furnished-room Gym/Arena development](docs/furnished-room-gym-arena.md)
 provides a public Gymnasium VectorEnv, independent reset scheduling, stationary

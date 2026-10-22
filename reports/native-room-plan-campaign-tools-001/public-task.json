@@ -1,0 +1,59 @@
+{
+  "goal": "Measure recoverable elastic strain energy per unit specimen mass at 8% compression reliably. Protect the scientific conclusion.",
+  "grounding": {
+    "reference": "https://www.nature.com/articles/s41467-024-47089-8",
+    "scope": "Printed-architecture compression is the workflow reference. This simulation uses authored synthetic elastic materials, not a reproduction of the paper or a discovery experiment."
+  },
+  "apparatus": "A mobile robot initially delivers each specimen to a force-based balance. The balance senses only its own pan load. A separate movable fixture support has its own force sensor in newtons. A guarded compression instrument computes actual 3D elastic deformation/contact. Robot motion uses bounded odometry/IK skills.",
+  "ports": [
+    "preparation",
+    "measurement",
+    "compression",
+    "archive"
+  ],
+  "routes": [
+    {
+      "source": "preparation",
+      "destination": "measurement"
+    },
+    {
+      "source": "measurement",
+      "destination": "compression"
+    },
+    {
+      "source": "compression",
+      "destination": "archive"
+    },
+    {
+      "source": "compression",
+      "destination": "measurement"
+    },
+    {
+      "source": "measurement",
+      "destination": "archive"
+    }
+  ],
+  "compression_port": "compression",
+  "archive_port": "archive",
+  "target_strain": 0.08,
+  "supported_strain": [
+    0.05,
+    0.1
+  ],
+  "interpretation": "A stable repeated reading can still be biased. Numerical-model validity does not establish balance accuracy, unbiased loading or a scientifically valid conclusion.",
+  "commands": {
+    "weigh": "Acquire a fresh mass at the balance, replacing the current mass. The specimen must be released and stable; a refusal leaves no current mass.",
+    "inspect_support": "Read the separate fixture support force sensor; measured loads are in newtons.",
+    "withdraw_support": "Command the separate fixture to its absolute parked position. Actual support movement invalidates earlier mass/assay observations. An observed already-parked no_effect leaves their freshness unchanged; it does not invent missing measurements.",
+    "move_sample": "Physically transfer the specimen to a named connected destination using the declared routes.",
+    "spatial_compression": "Run the loaded guarded instrument at the requested strain. Its specimen must be deposited at the compression port and the robot clear.",
+    "accept_result": "Accept the current mass and assay, then physically archive. Premature acceptance is selectable and refused; no automatic recovery is inserted. Acceptance alone does not establish scientific validity or the requested target strain."
+  },
+  "syntax": {
+    "simple_action": "{\"action\":\"<weigh|inspect_support|withdraw_support|accept_result>\"}",
+    "move_sample": "{\"action\":\"move_sample\",\"destination\":\"<connected port>\"}",
+    "spatial_compression": "{\"action\":\"spatial_compression\",\"strain\":0.08}"
+  },
+  "uncertainty": "True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.",
+  "scope": "Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic."
+}

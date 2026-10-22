@@ -1,12 +1,15 @@
 # Independent local agents in furnished laboratories
 
 This new development lets a pinned local model choose each scientific/transfer
-command independently in each furnished world and epoch. It is implemented but
-has now started with the pinned 4B checkpoint in the furnished rooms. The physical
+command independently in each furnished world and epoch. The first pinned 4B
+execution has completed in the furnished rooms. The physical
 four-room/two-epoch prerequisite passed 395 checks with seven valid archives and
-one intentional unscored control. The owned model service is loaded; native
-motion and model decisions require their own final audit. Passing software tests
-or model loading does not qualify scientific success.
+one intentional unscored control. The actual-model audit passed **649 integrity
+checks**, but **all eight episodes exhausted their 12-command budgets**, with zero
+task completions and eight unscored outcomes. Repeated weighing/inspection and
+refused compression requests are retained. Eight separate contexts made 192
+actual inference calls (explanation plus syntax selection). Both owned workers
+exited cleanly. Integrity qualification does not qualify scientific success.
 
 The existing optional-rehearsal room campaign remains a separate interface.
 This live actor interface has no rehearsal credit and does not establish useful
@@ -38,7 +41,7 @@ The already launched actor coordinator waited on the exact prerequisite owner
 through `--after-owner-record reports/development-owned-qualification-008/launch.json`.
 It verified owner exit and the independent physical gate before starting the new
 session. Owner exit alone never implies success.
-Use a fresh output directory for any subsequent launch, rather than the active
+Use a fresh output directory for any subsequent launch, rather than the completed
 directory shown above.
 
 Each epoch creates a fresh agent and public conversation. The checkpoint is

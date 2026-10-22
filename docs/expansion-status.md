@@ -40,9 +40,23 @@ archives and one deliberate unscored budget failure**, over **192,208 shared
 physics steps**. All four physical resets preserved active sibling state;
 monitored workstation-contact peaks were zero. The SDK exited 0 and both owned
 workers stopped cleanly. The actual local-model actors at
-`native-room-model-episodes-001` have now started with the pinned 4B checkpoint
-loaded. Model decision quality and final scientific outcomes remain unqualified.
-The MPM diagnostic and 14B rehearsal campaign are separately queued afterward.
+`native-room-model-episodes-001` have completed: **649 execution/provenance checks
+passed, zero task completions and eight unscored budget-exhausted episodes**.
+There were eight independent contexts and 192 actual inference calls, including
+explanation and syntax selection. Repeated inspections and refused compression
+requests consumed the budgets; no recovery was inserted. Owned workers exited.
+The subsequent MPM diagnostic and 14B procedure-tools campaign also finished.
+
+**Latest development checkpoint:** the 14B campaign at
+`native-room-plan-campaign-tools-001` exhausted its 20-command procedure budget
+without choosing terminal acceptance. It failed before rehearsal selection; no
+development rehearsal or final physical execution ran. The MPM diagnostic at
+`mpm-solver-diagnostics-001` captured all **960 solver reports**, with **822 solves
+at the iteration budget**. This motivates convergence investigation; it does not
+qualify numerical accuracy or establish a solver defect. The independent MPM
+matrix still fails five checks. Biology repeat-model validation is being built,
+but has no executed study or new qualification yet. The CPU observer remains
+available; none of these three simulation/model jobs is still running.
 
 The completed full-progress room replay now has **480 exact recorded robot-pose
 samples per world**, including manipulation, with **86 correspondence checks**.
@@ -58,10 +72,10 @@ individual public development-room records and author a final procedure for fres
 frozen evaluation cases. Actual HTTP request/response hashes, inspections, command
 delivery, inference cost and science are independently assessed. Invalid commands,
 premature acceptance and refusal budgets remain active; nothing repairs the model's
-procedure. The real 14B/furnished-room campaign is now queued at
-`native-room-plan-campaign-tools-001` after the exact MPM diagnostic owner exits;
-the four-room physical prerequisite must still pass. Its coordinator identity and
-dependency wait were verified. Eight new transport/mutation tests plus nested-owner
+procedure. The real 14B campaign at `native-room-plan-campaign-tools-001` passed
+its prerequisite and ownership waits, then failed during initial authorship as
+recorded above. Queue integrity did not imply successful planning or rehearsal.
+Eight new transport/mutation tests plus nested-owner
 and catalog tests passed; final software qualification 093 passed **503 tests** on
 unchanged sources. Live inspection was renewed under the refreshed CPU observer
 with 76 checks at `native-room-live-check-006`. Waiting does not close useful
@@ -169,8 +183,8 @@ successful single-epoch room run as multi-epoch evidence. Current recorded-viewe
 checks passed 132/44 checks for the successful four-room and unsuccessful
 articulated bundles respectively. These are separate software/inspection scopes.
 
-**Highest-impact work still to close, in order:** validate the running independent
-local-model actors after the completed multi-epoch physical gate; demonstrate
+**Highest-impact work still to close, in order:** address the observed local-model
+planning/decision failures without inserting a recovery procedure; demonstrate
 model-selected diagnosis/rehearsal and valid revised execution in those rooms; qualify richer
 material processes without relaxing numerical controls; connect independent
 scientific episodes/resets to heterogeneous rooms and the complete Arena runner;
