@@ -363,3 +363,15 @@ completion separately from scientific validity; limited navigation-contact
 evidence must not be read as comprehensive laboratory safety certification.
 
 Physical loading recovery, actual regrasp qualification and the guarded local Cosmos launcher are documented in [native placement recovery](native-placement-recovery.md). Full mobile/visual gates remain separate from fixture success.
+
+## Detailed native frame and process display
+
+See [native instrument detail](native-instrument-detail.md) for original reference-inspired geometry, collider changes, live readout semantics and evidence. Template `reports/native-detailed-room-template-003` passed 12 construction checks; full dynamic qualification is separate. Do not edit a running worker's imported core/provider/auditor source.
+
+```bash
+OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/qualify_spatial_room.py \
+  --room reports/native-detailed-room-template-003 --num-worlds 2 --stage workflow \
+  --strain 0.08 --probe-limits --output reports/my-detailed-workflow
+```
+
+The current owned run is `native-room-spatial-detailed-001`; inspect its launch record and real PID identity before acting. A timeout or progress file alone does not establish completion or liveness. The completed architecture run `native-room-spatial-architected-002` passed 45 checks and is retained independently.

@@ -143,11 +143,13 @@ def spatial_room_bound(d,name=None):
  architected=bool(network.get('spatial_architectures'))
  auditors={'room_spatial_audit.py','spatial_fem.py','room_scientific.py'}
  if architected:auditors.add('architected_geometry.py')
+ if network.get('instrument_detail'):auditors.add('native_instrument_detail.py')
  if set(d.get('audit_sources_sha256',{}))!=auditors:return False
  for name,sha in d['audit_sources_sha256'].items():
   if hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'spatial-room-auditor'/name).read_bytes()).hexdigest()!=sha:return False
  current=['native_lab_runner.py','native_session_control.py','room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py','native_specimens.py']
  if architected:current+=['architected_geometry.py','room_architectures.py']
+ if network.get('instrument_detail'):current+=['native_instrument_detail.py']
  for name in current:
   sha=physical.get('source_sha256',{}).get(name)
   if not sha or hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'session/physical'/name).read_bytes()).hexdigest()!=sha:return False
@@ -173,6 +175,8 @@ artifact('architected_spatial_numerical_matrix','reports/architected-spatial-qua
  'Actual capped porous BCC/Schwarz-P tetrahedral GPU jobs: SI geometry, mass, independent energy/force checks, timestep/contact sensitivity and separate single-world reference. Fixed voxel geometries only; no continuum convergence, empirical calibration, crush, self-contact or fracture claim.')
 artifact('architected_complete_furnished_rooms','reports/native-room-spatial-architected-002/spatial-room-audit.json',lambda d:spatial_room_bound(d,'native-room-spatial-architected-002'),
  'Fresh complete furnished-room execution of two distinct geometry-derived mass/inertia specimens, handled as rigid envelopes, followed by online spatial deformation and scientific scoring. Failed startup or in-progress motion cannot close this gate.')
+artifact('detailed_native_furnished_rooms','reports/native-room-spatial-detailed-001/spatial-room-audit.json',lambda d:spatial_room_bound(d,'native-room-spatial-detailed-001'),
+ 'Actual two-room execution with the detailed native frame and two extra monitored housing colliders, own-world force/height display segments, native instrument/panel views, online deformation, interlocks and scientific archive completion. Construction checks alone cannot close this gate.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

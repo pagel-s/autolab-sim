@@ -1,6 +1,6 @@
 # Architected specimens in the furnished laboratory
 
-Updated 22 October 2026. **Numerical qualification passed; complete new room execution is still being qualified.** All ten hackathon goals remain active.
+Updated 22 October 2026. **Numerical and complete furnished-room qualification passed under the recorded source version.** All ten hackathon goals remain active.
 
 ## Published examples and our scope
 
@@ -35,11 +35,11 @@ Baseline holding forces were about 0.466 N and 0.654 N; elastic energies were ab
 
 ## Run and inspect
 
-[Room attempt 002](../reports/native-room-spatial-architected-002/qualification.json) started at 07:55 UTC on 22 October. Actual initial PhysX readbacks matched both masses and nonzero geometry-derived inertias; grasping and transport have executed. **The complete route, new limit refusals, online instrument coupling and final independent audit remain unqualified until this run terminates and passes.** Core source and scene inputs are frozen while it runs.
+[Room attempt 002](../reports/native-room-spatial-architected-002/qualification.json) completed: **45 independent checks passed**, two valid archived experiments, 106,328 shared physics steps and zero monitored robot/workstation contact. Mass/inertia readbacks, bilateral grasps, lifts, every handoff, fresh contact weighing, refused 30% strain, online 8% compression, six native images per world and final independent science were verified. Both owned workers exited cleanly. Its readiness snapshot was preserved before the next detailed-frame source revision. New device/controller versions still need their own physical qualification.
 
 - [BCC exact-trace replay](http://127.0.0.1:8788/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-0)
 - [Schwarz-P exact-trace replay](http://127.0.0.1:8788/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-1)
-- [Current furnished-room attempt](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-architected-002%2Fsession%2Fphysical)
+- [Completed furnished-room workflow](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-architected-002%2Fsession%2Fphysical)
 
 The viewer verifies actual trace hashes and links the numerical matrix. A numerical fixture does not qualify robot delivery. Room camera captures, execution, monitored contacts and scientific validity are separate evidence.
 

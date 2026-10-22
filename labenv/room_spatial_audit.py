@@ -84,6 +84,20 @@ def audit_run(folder):
             mapped=mapped and raw.get('mesh_visibility')=='inherited' and raw.get('proxy_visibility')=='invisible' and np.allclose(raw['mesh_points_m'],wanted,atol=1e-6) and abs(raw['crosshead_pose_m'][2]-(cfg['lower_surface_z_m']+f['upper_platen_center_m'][2]-cfg['upper_offset_z_m']))<.001
         check(prefix+'captured_images_and_raw_mesh_states_bound',image_bound)
         check(prefix+'solver_nodes_and_platen_actually_applied_in_room',mapped and bool(captures))
+        if network.get('instrument_detail'):
+            detail_captures=episode.get('instrument_camera_records',[]);display_bound=True
+            check(prefix+'actual_native_instrument_and_panel_views',len(detail_captures)==2 and {c.get('view') for c in detail_captures}=={'instrument_context','instrument_panel'} and all(c['frame']==27 for c in detail_captures))
+            for capture in detail_captures:
+                raw=read(base/capture['state_path']);image=base/capture['path'];inputs[str(image.relative_to(folder))]=hashlib.sha256(image.read_bytes()).hexdigest()
+                f=data['frames'][capture['frame']];force=f['upper_reaction_N'][2];height=f['height_m']
+                expected=dict(force=dict(digits=f'{abs(force):05.2f}'.replace('.',''),decimal_after=[1]),
+                    height=dict(digits=f'{height*1000:05.1f}'.replace('.',''),decimal_after=[2]),phase=['testing'])
+                values=raw['process_readout']
+                display_bound=display_bound and inputs[str(image.relative_to(folder))]==capture['image_sha256'] and inputs[str((base/capture['state_path']).relative_to(folder))]==capture['state_sha256']
+                display_bound=display_bound and raw['rendered_readout']==expected and math.isclose(values['force_N'],force,rel_tol=1e-8,abs_tol=1e-10) and math.isclose(values['height_m'],height,abs_tol=1e-10)
+            check(prefix+'actual_scene_display_segments_bound_to_own_solver_frame',display_bound and bool(detail_captures))
+            phases=[e['phase'] for e in events if e.get('outcome')=='instrument_display_phase']
+            check(prefix+'display_refusal_test_and_completion_states_executed',all(phase in phases for phase in ('fault','testing','complete')) and phases[-1]=='complete')
         masses=[e for e in events if e.get('outcome')=='mass'];accepted=next(e for e in events if e.get('outcome')=='result_accepted')
         independent_valid=abs(accepted['mass_kg']/load['body_mass_kg']-1)<=.05 and math.isclose(accepted['energy_J'],energy,rel_tol=1e-6)
         check(prefix+'scientific_conclusion_independently_scored',independent_valid and episode['terminal_evaluation']['scientifically_valid'] is True and episode['terminal_evaluation']['reward']==1. and masses[-1]['revision']>masses[0]['revision'])
@@ -96,6 +110,7 @@ def audit_run(folder):
 def write_audit(folder):
     folder=Path(folder).resolve();report=audit_run(folder)
     files=[Path(__file__),Path(__file__).with_name('spatial_fem.py'),Path(__file__).with_name('room_scientific.py'),Path(__file__).with_name('architected_geometry.py')]
+    if json.loads((folder/'session/physical/station-network.json').read_text()).get('instrument_detail'):files.append(Path(__file__).with_name('native_instrument_detail.py'))
     destination=folder/'spatial-room-auditor';destination.mkdir(exist_ok=True)
     for p in files:(destination/p.name).write_bytes(p.read_bytes())
     report['audit_sources_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}

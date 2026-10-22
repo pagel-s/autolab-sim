@@ -405,6 +405,30 @@ def run(args, report):
             state_file=folder/(stem+'.json');state_file.write_text(json.dumps(actual)+'\n')
             report['worlds'][i].setdefault('spatial_camera_records',[]).append(dict(**request,step=report['steps'],path=str(file.relative_to(args.output)),
                 image_sha256=actual['image_sha256'],state_path=str(state_file.relative_to(args.output)),state_sha256=hashlib.sha256(state_file.read_bytes()).hexdigest()))
+        if network.get('instrument_detail'):
+            from labenv.native_instrument_detail import read_rendered_readout,DETAIL
+            # Same native state, two additional camera poses; no physics step,
+            # replay interpolation or substitute scene is introduced here.
+            selected=[r for r in requested if r['frame']==27]
+            for view in ('instrument_context','instrument_panel') if selected else ():
+                if view=='instrument_context':
+                    targets=origins+center+torch.tensor([.1,0.,.5],device=device)
+                    eyes=origins+center+torch.tensor([-2.4,-1.6,1.4],device=device)
+                else:
+                    transform_cache=UsdGeom.XformCache()
+                    centers=[list(transform_cache.GetLocalToWorldTransform(sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell'+DETAIL.removeprefix('/World')+'/Monitor')).ExtractTranslation()) for i in range(args.num_envs)]
+                    targets=torch.tensor(centers,device=device);eyes=targets+torch.tensor([-.62,-.3,.18],device=device)
+                camera.set_world_poses_from_view(eyes,targets);sim.render();camera.update(dt,force_recompute=True)
+                pixels=camera.data.output['rgb'];pixels=pixels.torch if hasattr(pixels,'torch') else pixels
+                for request in selected:
+                    i=request['world'];folder=args.output/f'world-{i}';stem=request['job_id']+f'-frame-{request["frame"]}-'+view
+                    file=folder/(stem+'.png');Image.fromarray(pixels[i,:,:,:3].cpu().numpy().astype('uint8')).save(file)
+                    state=dict(**request,view=view,step=report['steps'],camera_eye_m=eyes[i].tolist(),camera_target_m=targets[i].tolist(),
+                        rendered_readout=read_rendered_readout(sim.stage,f'/World/envs/env_{i}/Cell'),
+                        process_readout=spatial_runtime.display_states[i]['values'],image_sha256=hashlib.sha256(file.read_bytes()).hexdigest())
+                    state_file=folder/(stem+'.json');state_file.write_text(json.dumps(state)+'\n')
+                    report['worlds'][i].setdefault('instrument_camera_records',[]).append(dict(**request,view=view,step=report['steps'],path=str(file.relative_to(args.output)),
+                        image_sha256=state['image_sha256'],state_path=str(state_file.relative_to(args.output)),state_sha256=hashlib.sha256(state_file.read_bytes()).hexdigest()))
         save_live()
 
     diagnostic_cache={}

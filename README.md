@@ -1,31 +1,14 @@
 # Autonomous lab benchmark — materials and biology
 
-Latest environment/physics milestone: **two complete furnished 12 × 10 m rooms**
-executed preparation → balance → guarded 3D compression → archive concurrently.
-Both experiments were scientifically valid, with **37 independent integration
-checks**, 106,272 shared physics steps and zero monitored robot/workstation-contact
-peaks. Actual GPU tetrahedral deformation runs from verified specimen loading;
-its solved mesh and platen motion appear inside the native instrument. Six
-state-bound native images per room and an orbitable job replay are available.
+Latest environment/physics milestone: **two complete furnished 12 × 10 m rooms with distinct porous BCC/Schwarz-P specimens** completed preparation → balance → guarded 3D compression → archive concurrently. Both experiments were scientifically valid, with **45 independent integration checks**, 106,328 shared physics steps and zero monitored robot/workstation-contact peaks. Geometry-derived mass/inertia, actual contact custody, fresh weighing, unsupported-strain refusals, online GPU deformation and state-bound native instrument images were verified.
 
-See [the room/spatial evidence and runbook](docs/spatial-material-physics.md).
-Equipment geometry is simplified. Rigid handling and the synthetic elastic
-process remain distinct; architected materials, empirical calibration, fracture,
-plasticity, fluidics and useful autonomous room-scale diagnosis remain open.
-The failed first fixture is preserved. This milestone does not complete every
-hackathon goal.
+See the [architected-material guide](docs/architected-materials.md), [room/spatial runbook](docs/spatial-material-physics.md) and [45-check integration audit](reports/native-room-spatial-architected-002/spatial-room-audit.json). The separate numerical timestep/contact/reference matrix passed 49 checks. The earlier uniform-coupon room passed 37 checks under its own executed source version.
 
-With the observer on port 8788, use the **Environment & physics evidence** links
-on the native lab wall. They separate completed furnished rooms, numerically
-qualified spatial replay and the integrated qualification attempt. A room job's
-**Orbit this actual instrument job in 3D** link inspects its computed specimen,
-not a precomputed decorative animation. Room completion and scientific validity
-remain separate from process-batch completion.
+New [detailed native instrument development](docs/native-instrument-detail.md) adds an original unbranded compression frame, attached moving details, two monitored display-housing colliders and an actual process-driven force/height readout. Twelve construction checks and **389 software tests** passed. A fresh complete two-room run started at 08:38 UTC on 22 October; its full dynamic and camera/readout qualification remains pending. The preceding software run crashed in native code; the unchanged-source diagnostic rerun passed, and the unexplained failure is retained.
 
-New development: [porous BCC/Schwarz-P specimens](docs/architected-materials.md)
-with actual tetrahedral geometry, geometry-derived physical mass/inertia and a
-49-check numerical sensitivity qualification. Fresh furnished-room execution is
-in progress; it is not yet a passed complete architecture workflow.
+The native lab wall's **Environment & physics evidence** links expose completed room workflows, numerical replays and the new detailed-frame execution separately. Each completed job has an **Orbit this actual instrument job in 3D** link. Native cameras show executed scene states; the orbit viewer shows exact recorded solver nodes.
+
+Rigid handling and synthetic elastic deformation remain separate representations. Detailed conversion of the other instruments, qualified room variants, empirical calibration, fracture, plasticity, fluidics and useful autonomous room-scale diagnosis remain open. Historical passes are version-bound; they do not automatically qualify new controller/device revisions. All ten hackathon workstreams remain active.
 
 ## Hackathon demo and evaluation
 

@@ -76,6 +76,10 @@ def validate_room_network(config):
     if network.get('spatial_architectures')is not None:
         from .room_architectures import validate_architectures
         validate_architectures(network['spatial_architectures'])
+    if network.get('instrument_detail')is not None:
+        detail=network['instrument_detail']
+        if detail!=dict(schema_version='native-instrument-detail-1',monitor='compression_frame',live_readout=True) or type(detail.get('live_readout'))is not bool:
+            raise ValueError('Explicit supported native instrument readout contract required')
     return network
 
 

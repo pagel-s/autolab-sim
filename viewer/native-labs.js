@@ -20,7 +20,8 @@ for(const [label,path] of [
  ['Spatial solid · orbit numerical replay','/spatial.html?run=spatial-compression-qualification-002%2Fmesh-refined'],
  ['BCC lattice · qualified numerical replay','/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-0'],
  ['Schwarz-P · qualified numerical replay','/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-1'],
- ['Architected rooms · inspect qualification','/?view=nativeLabs&native=reports%2Fnative-room-spatial-architected-002%2Fsession%2Fphysical']
+ ['Architected rooms · completed workflow','/?view=nativeLabs&native=reports%2Fnative-room-spatial-architected-002%2Fsession%2Fphysical'],
+ ['Detailed native frame · inspect execution','/?view=nativeLabs&native=reports%2Fnative-room-spatial-detailed-001%2Fsession%2Fphysical']
 ]){const link=nativeText('a',label);link.href=path;nativeStretchLinks.append(link);}
 $('nativeSelect').before(nativeStretchLinks);
 const nativePlanningDetails=document.createElement('details'),nativePlanningRationale=nativeText('p','','caption'),nativePlanningLink=nativeText('a','Original model reply, input and costs');
@@ -98,12 +99,13 @@ async function pollNativeLabs(){
    const artifactTail=spatialArtifact?.split('/reports/').at(-1),spatialRun=artifactTail?.replace(/\/spatial-trace\.json$/,'');
    card.processOrbit.hidden=!spatialRun?.match(/^native-room-spatial-[a-z0-9-]+\/session\/physical\/spatial-batches\/batch-[0-9]{3}\/job-[0-9]+$/);
    if(!card.processOrbit.hidden)card.processOrbit.href='/spatial.html?run='+encodeURIComponent(spatialRun);
-   const processImages=world.spatial_camera_records||[],processSignature=processImages.map(c=>c.image_sha256).join('|');card.spatialViews.hidden=!processImages.length;
+   const processImages=[...(world.spatial_camera_records||[]),...(world.instrument_camera_records||[])],processSignature=processImages.map(c=>c.image_sha256).join('|');card.spatialViews.hidden=!processImages.length;
+   const cameraKey=record=>record.view?record.view+'-'+record.frame:String(record.frame);
    card.cameraLabel.hidden=!processImages.length;
    if(card.spatialGrid.dataset.signature!==processSignature){card.spatialGrid.dataset.signature=processSignature;card.spatialGrid.replaceChildren();
     const choice=card.cameraChoice.value;card.cameraChoice.replaceChildren();option(card.cameraChoice,'Room overview','room');
-    for(const record of processImages)option(card.cameraChoice,'Compression · '+record.provider_time_s.toFixed(3)+' s · snapshot '+record.frame,String(record.frame));
-    card.cameraChoice.value=processImages.some(record=>String(record.frame)===choice)?choice:'room';
+    for(const record of processImages)option(card.cameraChoice,(record.view?record.view.replaceAll('_',' '):'Compression')+' · '+record.provider_time_s.toFixed(3)+' s · snapshot '+record.frame,cameraKey(record));
+    card.cameraChoice.value=processImages.some(record=>cameraKey(record)===choice)?choice:'room';
     for(const record of processImages){const figure=document.createElement('figure'),picture=document.createElement('img');picture.src='/'+run.id+'/'+record.path;picture.alt='Actual native compression camera, world '+world.id+', solver snapshot '+record.frame;
      const caption=nativeText('figcaption',record.provider_time_s.toFixed(3)+' s solver cycle · native step '+record.step,'caption'),link=nativeText('a',' · raw applied mesh/actuator state');link.href='/'+run.id+'/'+record.state_path;link.target='_blank';link.rel='noopener';caption.append(link);figure.append(picture,caption);card.spatialGrid.append(figure);}}
    const recovery=events.filter(e=>e.outcome==='loading_recovery_completed').at(-1),recoveryStart=events.find(e=>e.outcome==='loading_recovery_started'&&e.attempt_id===recovery?.attempt_id);
@@ -133,12 +135,12 @@ async function pollNativeLabs(){
    const phase=world.operations_completed?'Operations completed':world.terminal_evaluation?.truncated?'Episode ended · '+world.terminal_evaluation.status.replaceAll('_',' '):run.finalized?(world.status==='passed'?(run.requested_stage||'Recorded')+' stage passed':'Stage ended · '+run.status):(p?.command?.kind?.replaceAll('_',' ')||'Initializing');
    card.phase.textContent=phase;
    card.element.refreshCamera=()=>{
-    const chosen=processImages.find(record=>String(record.frame)===card.cameraChoice.value);
+    const chosen=processImages.find(record=>cameraKey(record)===card.cameraChoice.value);
     card.img.hidden=!frame&&!chosen;
     if(chosen){
      const src='/'+run.id+'/'+chosen.path;if(card.img.getAttribute('src')!==src)card.img.src=src;
-     card.img.alt='Actual native compression camera, world '+world.id+', solver snapshot '+chosen.frame;
-     card.caption.textContent='Recorded instrument view · '+chosen.provider_time_s.toFixed(3)+' s solver cycle · native physics step '+chosen.step+'. Exact solved mesh applied in Isaac; separate rigid handling proxy. This is not a live control or a qualification result.';
+     card.img.alt='Actual native '+(chosen.view||'compression')+' camera, world '+world.id+', solver snapshot '+chosen.frame;
+     card.caption.textContent='Recorded '+(chosen.view||'instrument')+' view · '+chosen.provider_time_s.toFixed(3)+' s solver cycle · native physics step '+chosen.step+'. Exact solved mesh applied in Isaac; separate rigid handling proxy. This is not a live control or a qualification result.';
     }else if(frame){
      const src='/'+frame.path+'?t='+frame.updated_s;if(card.img.getAttribute('src')!==src)card.img.src=src;
      card.img.alt='Actual native simulator camera, world '+world.id;
