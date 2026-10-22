@@ -1,6 +1,6 @@
 import math
 import unittest
-from labenv.mpm_compression import packing,validate_job,platen_height,cycle_work
+from labenv.mpm_compression import packing,validate_job,platen_height,cycle_work,solver_reports,solve
 
 
 def job():
@@ -8,6 +8,17 @@ def job():
 
 
 class MpmCompressionTests(unittest.TestCase):
+    def test_solver_diagnostics_preserve_budget_and_missing_evidence(self):
+        text='Warp initialization notice\nGauss-Seidel batched terminated after 1000 iterations with residuals 1.25e-5, 4.0e-6\n'
+        reports=solver_reports(text)
+        self.assertEqual(reports,[dict(solver='Gauss-Seidel batched',iterations=1000,residual_l2=1.25e-5,residual_linf=4e-6)])
+        self.assertEqual(solver_reports('Compilation finished; no residual report was produced.'),[])
+        with self.assertRaisesRegex(ValueError,'Nonfinite'):solver_reports('Gauss-Seidel terminated after 20 iterations with residuals nan, 0.0')
+
+    def test_unsupported_discretization_fails_before_creating_gpu_work(self):
+        with self.assertRaisesRegex(ValueError,'supported MPM'):solve([job()],'/not-created',integration_scheme='undeclared')
+        with self.assertRaisesRegex(ValueError,'supported MPM'):solve([job()],'/not-created',diagnostics=1)
+
     def test_particle_parcels_match_declared_volume_mass_and_dimensions(self):
         j=job();p=packing(j);self.assertEqual(p['counts'],[14,12,16]);self.assertEqual(len(p['points_m']),2688)
         self.assertAlmostEqual(p['particle_mass_kg']*len(p['points_m']),j['mass_kg'])

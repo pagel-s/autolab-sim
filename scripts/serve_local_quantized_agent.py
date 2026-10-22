@@ -12,7 +12,7 @@ p=argparse.ArgumentParser();p.add_argument('--thinking',action='store_true');p.a
 p.add_argument('--max-output-tokens',type=int,choices=(1024,2048),default=1024);a=p.parse_args()
 if not 0<=a.thought_token_cap<=1024:p.error('Thought token cap must be 0..1024')
 a.output.mkdir(parents=True,exist_ok=False)
-report=dict(status='loading',model=a.model_id,revision=a.revision,path=str(Path(a.model_path).resolve()),quantization='bitsandbytes NF4 double quantization, BF16 compute',thinking=a.thinking,thought_token_cap=a.thought_token_cap if a.thinking else None,max_output_tokens=a.max_output_tokens,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),calls=0)
+report=dict(status='loading',model=a.model_id,revision=a.revision,path=str(Path(a.model_path).resolve()),quantization='bitsandbytes NF4 double quantization, BF16 compute',thinking=a.thinking,thought_token_cap=a.thought_token_cap if a.thinking else None,max_output_tokens=a.max_output_tokens,source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),calls=0,message_digest_schema='json-utf8-sorted-compact-1')
 def save():
  t=a.output/'runtime.tmp';t.write_text(json.dumps(report,indent=2)+'\n');t.replace(a.output/'runtime.json')
 save();(a.output/'source.py').write_bytes(Path(__file__).read_bytes())
@@ -48,7 +48,8 @@ try:
    try:
     length=int(self.headers.get('Content-Length','0'))
     if not 0<length<=1000000:raise ValueError('Request size invalid')
-    body=json.loads(self.rfile.read(length))
+    request_bytes=self.rfile.read(length);body=json.loads(request_bytes)
+    message_digest=hashlib.sha256(json.dumps(body['messages'],sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
     if body['model']!=a.model_id:raise ValueError('Requested model does not match pinned deployment')
     if body.get('temperature',0)!=0:raise ValueError('This benchmark endpoint uses greedy decoding')
     cap=body.get('max_tokens',384)
@@ -84,7 +85,7 @@ try:
      boundary=token_suffix.index(ending[0]);text=tokenizer.decode(token_suffix[boundary+1:],skip_special_tokens=True).strip()
     else:boundary=0;text=raw
     usage=dict(prompt_tokens=n,completion_tokens=int(generated.shape[-1]-n),completion_tokens_details=dict(reasoning_tokens=boundary if a.thinking else 0));report['calls']+=1;save()
-    with (a.output/'calls.jsonl').open('a') as f:f.write(json.dumps(dict(call=report['calls'],usage=usage,seconds=seconds,constrained_choices=constrained,thinking=a.thinking,thought_token_cap=thought_cap,raw_generated_text=raw,reasoning_text=tokenizer.decode(token_suffix[:boundary],skip_special_tokens=True) if a.thinking else None,response=text))+'\n')
+    with (a.output/'calls.jsonl').open('a') as f:f.write(json.dumps(dict(call=report['calls'],request_sha256=hashlib.sha256(request_bytes).hexdigest(),request_messages_sha256=message_digest,usage=usage,seconds=seconds,constrained_choices=constrained,thinking=a.thinking,thought_token_cap=thought_cap,raw_generated_text=raw,reasoning_text=tokenizer.decode(token_suffix[:boundary],skip_special_tokens=True) if a.thinking else None,response=text))+'\n')
     self.reply(200,dict(model=a.model_id,model_revision=a.revision,choices=[dict(message=dict(role='assistant',content=text))],usage=usage))
    except Exception as exc:self.reply(400,dict(error=repr(exc)))
  with HTTPServer(('127.0.0.1',a.port),Handler) as server:

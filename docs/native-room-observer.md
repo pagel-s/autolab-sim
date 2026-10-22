@@ -3,12 +3,20 @@
 The [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003) is a freely orbitable browser view exported from the frozen USD of the completed heterogeneous laboratories. It joins the room, recorded handling positions, compression frame, actual applied lattice snapshots and scientific evidence. It does not start a new simulation.
 
 For ongoing execution, use the separate [live native inspector](live-native-room.md)
-and [open its current furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-005).
+and [open its current four furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
 It displays actual sampled articulation poses through manipulation, commands,
 epoch, observed mass lineage, owner identity and an independently timestamped
-native camera. Its 55-check snapshot assessment does not qualify the workflow.
+native camera. Its 76-check snapshot assessment does not qualify the workflow.
 New recorded exports prefer this full progress channel when available and keep
 equal-step reset boundaries distinct; legacy range-only records remain labelled.
+
+The [completed full-progress replay](http://127.0.0.1:8788/room.html?bundle=native-room-observer-005)
+comes from range workflow 009, whose independent workflow audit passed 118 checks
+with two valid archives. Select **Robot & recovery** for 480 exact samples per
+world through recorded manipulation and navigation, or **Inside material** for
+the actual applied solver snapshots. Its separate correspondence assessment
+passed 86 checks. Browser review at `native-room-observer-ui-007` verified the
+rendered robot, 8.750 g diagnostic reading and the live distributed-room selection.
 
 ## Use
 

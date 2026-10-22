@@ -19,6 +19,30 @@ separation of energy supplied and energy returned. This matters for the material
 workflow: peak elastic strain energy does not by itself establish irreversible
 energy absorption.
 
+## Native solver diagnostics
+
+The new diagnostic launcher records the installed SDK's actual verbose iteration
+counts and residuals for every integration step. It captures the additional
+`solve_rheology.py` source that defines their scaling, raw stdout and parsed
+reports. Missing output remains missing and causes the probe to fail; it is
+never interpreted as zero residual or convergence. This code is implemented and
+software tested; its first GPU execution is queued after the independent local-model
+room actors, using exact owned-process dependency records and the common GPU lease.
+Waiting does not establish any new numerical result.
+
+```bash
+vendor/IsaacLab-Arena/.venv/bin/python scripts/probe_mpm_solver_diagnostics.py \
+  --integration-scheme pic --collider-basis S2 \
+  --output reports/mpm-solver-diagnostics-001
+```
+
+The default repeats the same synthetic elastic/plastic controls, 4 s platen
+cycle, timestep, material values and solver limits. The exposed SDK alternatives
+`gimp` and `pic8` permit later controlled discretization probes; neither is
+qualified by being an available argument. A diagnostic probe is not the
+timestep/particle/duplicate-world numerical matrix, native-device coupling or
+experimental material validation. All three remain separate acceptance layers.
+
 ## Implementation and scientific limits
 
 `labenv/mpm_compression.py` uses the installed Newton `SolverImplicitMPM`, with

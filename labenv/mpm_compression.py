@@ -5,11 +5,14 @@ Isaac instrument. Only rigid platens are driven; material particles are never
 prescribed or reset during a cycle. Numerical/physical qualification is separate.
 """
 from copy import deepcopy
+from contextlib import redirect_stdout
 import hashlib
 import inspect
+import io
 import json
 import math
 from pathlib import Path
+import re
 
 
 def validate_job(job):
@@ -56,11 +59,25 @@ def cycle_work(frames):
                 scope='Signed measured platen work; numerical damping, gravity, kinetic energy and plasticity are not automatically separated.')
 
 
-def solve(jobs,output,*,dt=1/240):
+def solver_reports(text):
+    """Parse the installed SDK's verbose reports; missing output stays missing."""
+    result=[]
+    pattern=r'^(.+?) terminated after (\d+) iterations with residuals ([^,]+),\s*(\S+)\s*$'
+    for line in text.splitlines():
+        match=re.match(pattern,line)
+        if not match:continue
+        a,b=float(match[3]),float(match[4])
+        if not all(math.isfinite(v) and v>=0 for v in (a,b)):raise ValueError('Nonfinite/negative native solver residual')
+        result.append(dict(solver=match[1],iterations=int(match[2]),residual_l2=a,residual_linf=b))
+    return result
+
+
+def solve(jobs,output,*,dt=1/240,diagnostics=False,integration_scheme='pic',collider_basis='S2'):
     if not isinstance(jobs,list) or not 1<=len(jobs)<=4:raise ValueError('One to four independent MPM jobs required')
     jobs=[validate_job(j) for j in jobs]
     if len({j['id'] for j in jobs})!=len(jobs):raise ValueError('Distinct MPM job identities required')
     if dt not in (1/120,1/240,1/480):raise ValueError('Declared MPM timestep required')
+    if type(diagnostics)is not bool or integration_scheme not in ('pic','gimp') or collider_basis not in ('S2','pic8'):raise ValueError('Explicit supported MPM diagnostic/discretization options required')
     output=Path(output);output.mkdir(parents=True,exist_ok=False);report=dict(status='initializing',scope=__doc__,inputs=jobs,dt_s=dt,integrated_native_instrument=False,empirically_validated=False)
     def save():
         p=output/'process.tmp';p.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');p.replace(output/'process.json')
@@ -93,8 +110,8 @@ def solve(jobs,output,*,dt=1/240):
             array=np.empty(model.particle_count,dtype=np.float32)
             for value,(lo,hi) in zip(values,particle_ranges):array[lo:hi]=value
             getattr(model.mpm,field).assign(array)
-        cfg=SolverImplicitMPM.Config(voxel_size=2*min(j['particle_pitch_m'] for j in jobs),grid_type='fixed',grid_padding=3,separate_worlds=True,max_iterations=1000,tolerance=1e-7,solver='gs-batched',air_drag=1.,warmstart_mode='particles',velocity_basis='B2',strain_basis='P1d')
-        solver=SolverImplicitMPM(model,config=cfg,enable_timers=False)
+        cfg=SolverImplicitMPM.Config(voxel_size=2*min(j['particle_pitch_m'] for j in jobs),grid_type='fixed',grid_padding=3,separate_worlds=True,max_iterations=1000,tolerance=1e-7,solver='gs-batched',air_drag=1.,warmstart_mode='particles',velocity_basis='B2',strain_basis='P1d',integration_scheme=integration_scheme,collider_basis=collider_basis)
+        solver=SolverImplicitMPM(model,config=cfg,enable_timers=False,verbose=diagnostics)
         state=model.state();other=model.state()
         material_frames=wp.full(model.particle_count,wp.mat33(1.,0.,0.,0.,1.,0.,0.,0.,1.),dtype=wp.mat33,device='cuda:0');other_frames=wp.empty_like(material_frames)
         sdk=Path(inspect.getfile(SolverImplicitMPM));sdk_folder=output/'mpm-sdk-sources';sdk_folder.mkdir()
@@ -102,10 +119,14 @@ def solve(jobs,output,*,dt=1/240):
         report['sdk_sources']={}
         for name in names:
             p=sdk.parent/name;raw=p.read_bytes();(sdk_folder/name).write_bytes(raw);report['sdk_sources'][name]=dict(path=str(p),sha256=hashlib.sha256(raw).hexdigest())
+        if diagnostics:
+            p=sdk.parent/'solve_rheology.py';raw=p.read_bytes();(sdk_folder/p.name).write_bytes(raw)
+            report['sdk_diagnostic_sources']={p.name:dict(path=str(p),sha256=hashlib.sha256(raw).hexdigest())}
+        report.update(diagnostics_enabled=diagnostics,solver_diagnostics=[],diagnostics_scope='Unmodified SDK verbose iteration/residual reports, largest batch residuals; no inferred convergence or numerical qualification.')
         report.update(status='running',solver='Newton SolverImplicitMPM',world_count=model.world_count,particle_count=model.particle_count,
                       particle_ranges=particle_ranges,upper_body_ids=upper_ids,lower_body_ids=lower_ids,
                       model_particle_world=model.particle_world.numpy().tolist(),model_body_world=model.body_world.numpy().tolist(),
-                      config=dict(voxel_size_m=cfg.voxel_size,separate_worlds=cfg.separate_worlds,grid_type=cfg.grid_type,grid_padding=cfg.grid_padding,max_iterations=cfg.max_iterations,tolerance=cfg.tolerance,solver=cfg.solver,gravity_m_s2=[0.,0.,-9.81],velocity_basis=cfg.velocity_basis,strain_basis=cfg.strain_basis,air_drag=cfg.air_drag,warmstart_mode=cfg.warmstart_mode),
+                      config=dict(voxel_size_m=cfg.voxel_size,separate_worlds=cfg.separate_worlds,grid_type=cfg.grid_type,grid_padding=cfg.grid_padding,max_iterations=cfg.max_iterations,tolerance=cfg.tolerance,solver=cfg.solver,gravity_m_s2=[0.,0.,-9.81],velocity_basis=cfg.velocity_basis,strain_basis=cfg.strain_basis,air_drag=cfg.air_drag,warmstart_mode=cfg.warmstart_mode,integration_scheme=cfg.integration_scheme,collider_basis=cfg.collider_basis),
                       source_documentation='https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverImplicitMPM.html',
                       particle_mass_kg=model.particle_mass.numpy().tolist(),particle_radius_m=model.particle_radius.numpy().tolist(),
                       actual_material_readbacks={name:getattr(model.mpm,name).numpy().tolist() for name in ('young_modulus','poisson_ratio','yield_stress','yield_pressure','tensile_yield_ratio','friction','damping')},
@@ -143,7 +164,14 @@ def solve(jobs,output,*,dt=1/240):
                     name=f'world-{i}-step-{step}.json';record=dict(world=i,step=step,time_s=t,positions_m=local.tolist(),cauchy_stress_Pa=stress[lo:hi].tolist(),elastic_strain=elastic[lo:hi].tolist(),deformation_gradient=deformation[lo:hi].tolist(),upper_body_pose_m_xyzw=body_poses[upper_ids[i]].tolist(),upper_bottom_z_m=frames[i][-1]['upper_bottom_z_m'])
                     (output/name).write_text(json.dumps(record,separators=(',',':'),allow_nan=False)+'\n');snapshots[i].append(dict(path=name,sha256=hashlib.sha256((output/name).read_bytes()).hexdigest(),step=step,time_s=t))
             if step==steps:break
-            state.clear_forces();solver.step(state,other,None,None,dt)
+            state.clear_forces()
+            if diagnostics:
+                stream=io.StringIO()
+                with redirect_stdout(stream):solver.step(state,other,None,None,dt)
+                text=stream.getvalue();row=dict(step=step,time_s=t,end_time_s=t+dt,raw_sdk_output=text,reports=solver_reports(text))
+                report['solver_diagnostics'].append(row)
+                with (output/'solver-diagnostics.jsonl').open('a') as log:log.write(json.dumps(row,allow_nan=False)+'\n')
+            else:solver.step(state,other,None,None,dt)
             wp.launch(integrate_material_frames,dim=model.particle_count,inputs=[dt,other.mpm.particle_qd_grad,material_frames],outputs=[other_frames],device='cuda:0')
             state,other=other,state;material_frames,other_frames=other_frames,material_frames
             if step%120==0:report['steps']=step;save();print('MPM',step,'/',steps,flush=True)

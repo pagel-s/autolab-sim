@@ -14,6 +14,7 @@ p.add_argument('--native-room-run',default='native-room-development-004',help='E
 p.add_argument('--spatial-room-run',default='native-room-spatial-detailed-001',help='Explicit complete furnished-room spatial instrument qualification; fixtures cannot close this gate')
 p.add_argument('--room-plan-campaign',default='native-room-plan-campaign-001',help='Explicit local-model furnished-room campaign; execution integrity and useful rehearsal are separate gates')
 p.add_argument('--room-episode-run',default='native-room-episodes-001',help='Explicit multi-epoch heterogeneous furnished-room qualification')
+p.add_argument('--room-agent-run',default='native-room-model-episodes-001',help='Explicit independent local-model furnished-room episodes')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -243,8 +244,8 @@ def room_observer_bound(d,name='native-room-observer-003'):
  return all((folder/name).resolve().is_relative_to(folder) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in exported['files_sha256'].items()) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in exported['input_sha256'].items())
 artifact('interactive_native_room_observer','reports/native-room-observer-check-011/qualification.json',room_observer_bound,
  'Orbitable frozen native room, exact recorded base/TCP/sample centres, original events and six native applied mesh/crosshead states per job, checked against original evidence. Recorded observer only; no live physics, reconstructed articulation or new workflow-success claim.')
-artifact('native_recorded_articulation_observer','reports/native-room-observer-check-012/qualification.json',lambda d:room_observer_bound(d,'native-room-observer-004'),
- 'Original visual robot geometry driven by actual recorded native link poses, own-world sample poses and runtime dimensions. Discrete navigation samples from an explicitly unsuccessful terminal run; correspondence only, not recovery or scientific success.')
+artifact('native_recorded_articulation_observer','reports/native-room-observer-check-013/qualification.json',lambda d:room_observer_bound(d,'native-room-observer-005'),
+ 'Original visual robot geometry driven by 480 actual recorded pose samples per world through all recorded phases, with own-world sample poses, commands/epochs and runtime dimensions. Source workflow independently passed; this gate checks correspondence, not new scientific success.')
 range_sources={name:ROOT/'labenv'/name for name in ('native_range_audit.py','native_footprint.py','range_navigation.py','room_layout.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py')}
 range_sources['build_room_variant.py']=ROOT/'scripts/build_room_variant.py'
 def native_range_bound(d,name,scene_only):
@@ -263,7 +264,7 @@ def live_room_observer_bound(d):
  if d.get('status')!='passed' or d.get('workflow_qualification_inferred')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
  if not d.get('source_sha256') or not all((ROOT/name).resolve().is_relative_to(ROOT) and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['source_sha256'].items()):return False
  return bool(d.get('input_sha256')) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items())
-artifact('native_live_room_inspection','reports/native-room-live-check-004/qualification.json',live_room_observer_bound,
+artifact('native_live_room_inspection','reports/native-room-live-check-005/qualification.json',live_room_observer_bound,
  'Point-in-time read-only live room correspondence: frozen USD, own native link/sample/command records, independently verified coordinator/SDK identities, and native PNG transport. Pose/event/camera clocks are separate. A passed observer check does not qualify the workflow or promise a still-running worker.')
 artifact('native_absolute_support_endpoint','reports/native-support-endpoint-003/session-audit.json',
  lambda d:native_session_bound(d,'native-support-endpoint-003') and d.get('scientific_valid_episodes')==4 and d.get('scientific_unscored_episodes')==0,
@@ -290,6 +291,29 @@ def room_episodes_bound(d):
  return bool(physical.get('source_sha256')) and bool(root.get('source_sha256'))
 artifact('heterogeneous_furnished_room_episode_resets','reports/'+a.room_episode_run+'/room-episode-audit.json',room_episodes_bound,
  'Four furnished GPU rooms, two layouts/architectures and two independent epochs each: one deliberate unscored refusal-budget control, seven valid complete workflows, actual own-room reset poses and concurrent sibling preservation. Reference scientific/robot controllers; no autonomous model success inferred.')
+room_agent_sources={name:ROOT/'labenv'/name for name in ('room_agent_audit.py','room_agent.py','native_agent.py','room_planning.py','room_episode_audit.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py','room_worlds.py','model_choice.py')}
+room_agent_sources['audit_room_world_scene.py']=ROOT/'scripts/audit_room_world_scene.py'
+def room_agents_bound(d,require_task_success=False):
+ folder=ROOT/'reports'/a.room_agent_run
+ if not bound_audit(d,folder,'room-episode-auditor',room_agent_sources,statuses=('passed','qualified_with_truncations','invalid_science')) or d.get('execution_integrity_passed')is not True:return False
+ root=json.loads((folder/'qualification.json').read_text());physical=json.loads((folder/'session/physical/qualification.json').read_text())
+ if root.get('controller')!='local_model_room' or root.get('local_models_only')is not True or physical.get('num_envs')!=4 or physical.get('episodes_per_world')!=2:return False
+ for name,sha in physical.get('source_sha256',{}).items():
+  current=ROOT/('scripts' if name in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ for name,sha in root.get('source_sha256',{}).items():
+  current=ROOT/('scripts' if name.startswith(('run_','serve_')) else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ runtime=json.loads((folder/'model/service/runtime.json').read_text())
+ if runtime.get('source_sha256')!=hashlib.sha256((ROOT/'scripts/serve_local_quantized_agent.py').read_bytes()).hexdigest():return False
+ if not require_task_success:return d.get('independent_model_contexts')==8
+ successful=[o for o in d.get('task_outcomes',[]) if o.get('task_valid')is True]
+ layouts=physical.get('world_networks',[])
+ return len(successful)>=2 and len({layouts[o['world']]['id'] for o in successful})>=2
+artifact('independent_furnished_room_real_model_execution','reports/'+a.room_agent_run+'/room-episode-audit.json',room_agents_bound,
+ 'Actual cached local model chooses every scientific/transfer command in four furnished rooms/two epochs, with separate public contexts, real HTTP prompt/response hashes, physical custody and independent scoring. Invalid conclusions/truncations may satisfy execution integrity; no fallback or rehearsal benefit claimed.')
+artifact('independent_furnished_room_model_task_completion','reports/'+a.room_agent_run+'/room-episode-audit.json',lambda d:room_agents_bound(d,True),
+ 'At least two model-controlled archived experiments across both declared layouts must have independently valid measurements at the requested 8% compression. All eight outcomes remain reported; this bounded gate does not establish reliable general autonomy.')
 def mpm_numerical_bound(d):
  folder=ROOT/'reports/mpm-cyclic-matrix-003';audit_folder=ROOT/'reports/mpm-independent-audit-003'
  return (d.get('status')=='passed' and d.get('numerically_qualified')is True and bool(d.get('checks')) and all(c.get('passed')is True for c in d['checks'])

@@ -1,6 +1,14 @@
 # Native range sensing and online transit recovery
 
-Updated 22 October 2026. Native sensor initialization is qualified. Complete recovery is **not qualified**. Scene 013 passed 23 native checks; complete attempt 009 is executing. Earlier unsuccessful attempts remain retained and unscored.
+Updated 22 October 2026. Native sensor initialization and the bounded complete
+recovery workflow are qualified. Scene 013 passed 23 native checks; complete
+attempt 009 passed **118 checks**, with **two valid archived experiments over
+134,184 shared physics steps**, zero monitored workstation-contact peaks and
+clean owned shutdown. Both robots completed sensor-selected cart detours,
+diagnostic reweighing and guarded 3D compression. Masses changed from
+3.23 → 8.75 g and 3.05 → 8.26 g. These are reference controllers, not autonomous
+LLM recovery or moving-obstacle perception. Earlier unsuccessful attempts remain
+retained and unscored.
 
 ## Current version-4 development
 
@@ -34,21 +42,21 @@ advance in that mode. Development explicitly stopped the owned run after 113,037
 shared steps, before timeout; no terminal scientific success is fabricated.
 The preserved run and `native-range-failure-review-003` bind that diagnosis and
 48 independent checks on the two actual process jobs. Full recovery/archive
-remain unqualified.
+remained unqualified at that attempt; the later 009 run closes this bounded gate.
 
 The shortcut now requires actual forward +X reachability under the existing
 heading/lateral tolerances. Clearance of a fixed-heading swept footprint alone
 does not establish differential-drive reachability. The actual retained scan and
 waypoint now produce a rotation-clear approach anchor in the regression test.
-Scene 013 passed 23 native checks on the repaired sources; full attempt 009 is
-running. The template, cart and 40 mm guard are unchanged. No failed attempt has
+Scene 013 passed 23 native checks on the repaired sources; full attempt 009 then
+passed the complete workflow. The template, cart and 40 mm guard are unchanged. No failed attempt has
 been rescored.
 
 Source changes reopen current-source physical gates. Native progress now records
 actual root/link/sample poses through manipulation. The [live room inspector](live-native-room.md)
 displays those poses, own-world commands and separately timestamped native camera
-evidence; its point-in-time correspondence assessment passed 55 checks. Software
-qualification 087 passed 477 tests on unchanged sources. Inspection and software
+evidence; the current four-room inspector's point-in-time correspondence assessment
+passed 76 checks. Software qualification 090 passed 493 tests on unchanged sources. Inspection and software
 checks do not establish complete native workflow success.
 
 ## Current version-3 qualification

@@ -1,17 +1,19 @@
 # Live native laboratory inspection
 
-The [live full-room inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-005)
-is connected to `native-room-spatial-range-009`. It shows the selected furnished
+The [live full-room inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-006)
+is connected to `native-room-episodes-001`. It shows the selected furnished
 12 × 10 m laboratory, actual last recorded robot-link/sample poses, the native
 command, measured-mass lineage and a separate actual Isaac camera image.
 
 This run uses reference wheel/IK and device controllers. It is not a successful
-LLM campaign or a qualified complete workflow. Its independently checked native
-initialization passed 23 checks; full execution is still running.
+LLM campaign or a completed reset qualification. Four rooms across two layouts
+are executing two epochs each; their final independent audit remains pending.
+The preceding range workflow 009 completed separately with 118 checks and two
+valid archived experiments; its workers have exited.
 
 ## Inspect
 
-- Choose laboratory 0 or 1. Each selection reads that world's own pose, epoch,
+- Choose laboratory 0 through 3. Each selection reads that world's own pose, epoch,
   command, events and camera; measurements are cleared while its data loads.
 - Drag to orbit, right drag to pan, and scroll to zoom. **Whole room** and
   **Robot & recovery** change the human inspection camera.
@@ -62,7 +64,7 @@ vendor/IsaacLab/.venv/bin/python scripts/qualify_live_room.py \
   --bundle YOUR-LIVE-BUNDLE --output reports/YOUR-LIVE-CHECK
 ```
 
-`reports/native-room-live-check-004` passed **55 checks** at its observation time:
+`reports/native-room-live-check-005` passed **76 checks** at its observation time:
 frozen geometry/source bytes, native USD correspondence, own-world pose/command
 records, independently verified owner identities and PNG transport. It does not
 qualify experiment success or promise the worker remains live afterward.

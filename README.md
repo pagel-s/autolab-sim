@@ -1,23 +1,29 @@
 # Autonomous lab benchmark — materials and biology
 
-**New live full-room inspector:** [inspect the actual running laboratory](http://127.0.0.1:8788/room.html?bundle=native-room-live-005).
+**New live full-room inspector:** [inspect the four actual running laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-006).
 Select a world, orbit the furnished room, focus its actual articulated robot, or
 pause/resume inspection. Native command/mass events, pose age, OS-verified ownership
 and a separately timestamped actual camera are exposed. Its point-in-time
-correspondence assessment passed 55 checks. This is reference-controlled execution;
-the current complete workflow remains unqualified. See the
+correspondence assessment passed 76 checks. This is reference-controlled execution;
+the current four-room/two-epoch reset qualification is still executing. See the
 [live inspection guide](docs/live-native-room.md).
 
 New [independent furnished-room episodes](docs/independent-room-episodes.md) connect
 four heterogeneous rooms to separate command budgets, physical resets and an
-epoch-aware independent audit. The first two-epoch qualification is queued;
+epoch-aware independent audit. The first two-epoch qualification is executing;
 seven valid workflows plus one unscored control are targets, not observed results.
 
-Current physical development: [native range-based online recovery](docs/native-range-navigation.md). Attempt 008 executed diagnostic reweighings and two guarded compression jobs, then was explicitly stopped after 113,037 steps when archive transport exposed an unreachable forward-only waypoint. Its separate partial-job review passed 48 checks; no archived experiment is claimed. The repaired path-admission check passed actual-scan replay; fresh scene 013 passed 23 native checks. Complete attempt 009 is executing with the same template, cart and 40 mm guard. Previous four-room execution retains its recorded source version.
+[Independent local-model room actors](docs/independent-room-agents.md) are implemented
+and queued behind that exact physical prerequisite. They use separate world/epoch
+contexts and preserve refused commands, wrong-strain outcomes and failed tasks.
+Actual model execution and scientific success remain unqualified. Software
+qualification 090 passed **493 tests** on unchanged sources.
+
+Latest physical qualification: [native range-based online recovery](docs/native-range-navigation.md). Complete attempt 009 passed **118 checks**, with **two valid archived experiments over 134,184 shared physics steps**. Both robots performed sensor-selected cart detours, diagnostic reweighing and guarded 3D compression, with zero monitored workstation-contact peaks and clean owned shutdown. Masses changed from 3.23 → 8.75 g and 3.05 → 8.26 g after the physical intervention. This uses reference controllers. Earlier failures, including attempt 008's interrupted archive transport, remain retained and unrescored.
 
 New [cyclic plasticity development](docs/cyclic-plasticity-development.md) is a separate experimental MPM contact process. A regularized probe recovered its elastic control and retained plastic deformation, but both subsequent numerical matrices failed sensitivity checks. The tighter supported-contact matrix's independent assessment passed 191/196 checks and rejected qualification. Numerical qualification and native-device integration remain open.
 
-**Actual articulated replay:** [inspect the robot in the furnished laboratory](http://127.0.0.1:8788/room.html?bundle=native-room-observer-004), select **Robot & recovery**, scrub native states and switch worlds. Original visual meshes follow actual recorded link poses, without interpolation. This retained attempt is explicitly labelled unsuccessful; its 44-check correspondence qualification does not qualify recovery. The separate four-room observer below was rechecked with 132 correspondence checks under the updated viewer.
+**Actual articulated replay:** [inspect the completed recovery workflow](http://127.0.0.1:8788/room.html?bundle=native-room-observer-005), select **Robot & recovery**, scrub native states and switch worlds. Original visual meshes follow **480 actual pose samples per world through all recorded phases**, without interpolation; 86 correspondence checks passed. The separate four-room observer below was rechecked with 132 correspondence checks. Earlier unsuccessful articulated records remain available with their failed workflow outcomes visible.
 
 **New interactive environment view:** [orbit the actual native room](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003), follow recorded base/tool/sample positions, then select **Inside material** to inspect native applied lattice/crosshead snapshots at the instrument. See the [observer guide](docs/native-room-observer.md). This is frozen USD and recorded evidence; live physics and articulated robot motion are not reconstructed.
 
@@ -31,7 +37,7 @@ See the [architected-material guide](docs/architected-materials.md), [room/spati
 
 [Detailed native instrument development](docs/native-instrument-detail.md) has now completed its two-room workflow: **51 independent checks passed**, two valid archived experiments, 106,328 steps and zero monitored robot/workstation contacts. Actual force/height display segments and native panel/context images were bound to each world's own solver frames. Owned workers exited cleanly. The earlier 45-check architecture run remains separate evidence.
 
-New [room configuration support](docs/room-configuration.md) compiles translated workstations, sensor/actuator geometry and obstacle-aware routes from JSON. Compact and distributed layouts each passed 18 static checks; software qualification 055 passed **395 tests**. The distributed two-room workflow completed and its additional 23-check audit binds the actual scene, delivered routes and observed detour to the configuration. A declared stationary box obstacle represents aisle equipment; online unexpected-obstacle sensing is not implemented. Compact/distributed native body assignments subsequently passed 29 initialization checks; complete four-room execution then passed 269 checks.
+New [room configuration support](docs/room-configuration.md) compiles translated workstations, sensor/actuator geometry and obstacle-aware routes from JSON. Compact and distributed layouts each passed 18 static checks; software qualification 055 passed **395 tests**. The distributed two-room workflow completed and its additional 23-check audit binds the actual scene, delivered routes and observed detour to the configuration. That run uses a declared stationary obstacle; the newer range workflow separately qualifies a sensor-selected detour around an unmapped stationary cart. Compact/distributed native body assignments subsequently passed 29 initialization checks; complete four-room execution then passed 269 checks.
 
 The native lab wall's **Environment & physics evidence** links expose completed room workflows, numerical replays and the new detailed-frame execution separately. Each completed job has an **Orbit this actual instrument job in 3D** link. Native cameras show executed scene states; the orbit viewer shows exact recorded solver nodes.
 
