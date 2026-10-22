@@ -48,19 +48,24 @@ def collision_model(stage,cell,body_names):
 def capture(model,root_pose,body_poses,sample_pose=None,sample_dimensions=(.035,.03,.04)):
     root=np.asarray(root_pose,dtype=float);poses=np.asarray(body_poses,dtype=float)
     if root.shape!=(7,) or poses.shape!=(len(model['body_names']),7) or not np.isfinite(poses).all():raise ValueError('Actual root/link poses required')
-    world=[]
+    world=[];pieces=[]
     for record in model['colliders']:
         pose=poses[record['body_index']]
-        world.extend(rotate(record['corners_body_m'],pose[3:])+pose[:3])
+        points=rotate(record['corners_body_m'],pose[3:])+pose[:3];world.extend(points);pieces.append(points)
     if sample_pose is not None:
         p=np.asarray(sample_pose,dtype=float);h=np.asarray(sample_dimensions)/2
         corners=[[x,y,z] for x in (-h[0],h[0]) for y in (-h[1],h[1]) for z in (-h[2],h[2])]
-        world.extend(rotate(corners,p[3:])+p[:3])
+        points=rotate(corners,p[3:])+p[:3];world.extend(points);pieces.append(points)
     x,y,z,w=root[3:];yaw=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
     xy=(np.asarray(world)-root[:3])[:,:2];c=math.cos(yaw);s=math.sin(yaw)
     local=xy@np.asarray([[c,-s],[s,c]])
     bounds=[*local.min(axis=0).tolist(),*local.max(axis=0).tolist()]
+    layers=[]
+    for points in pieces:
+        xy=(np.asarray(points)-root[:3])[:,:2]@np.asarray([[c,-s],[s,c]])
+        layers.append([*xy.min(axis=0).tolist(),float(np.min(points[:,2])),*xy.max(axis=0).tolist(),float(np.max(points[:,2]))])
     return dict(bounds_xy_m=bounds,rotation_radius_m=float(np.linalg.norm(local,axis=1).max()),
+                colliders_local_bounds_xyz_m=layers,
                 root_pose_m_xyzw=root.tolist(),body_poses_m_xyzw=poses.tolist(),
                 sample_pose_m_xyzw=list(sample_pose) if sample_pose is not None else None,
                 source='Authored self-collider bounds transformed by actual native articulation link poses')

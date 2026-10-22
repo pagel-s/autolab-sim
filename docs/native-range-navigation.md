@@ -2,6 +2,35 @@
 
 Updated 22 October 2026. Native sensor initialization is qualified. Complete recovery is **not qualified**. Attempt `reports/native-room-spatial-range-002` detected the cart and physically detoured, then aborted both episodes before reaching the balance.
 
+## Current version-3 qualification
+
+Full attempt 005 completed the sensor-selected detour, observed-turn compensation,
+aligned approach, both actual balance deposits and diagnostic support withdrawal /
+fresh reweighing. It then aborted on departure before compression. Both outcomes
+remain unscored after 53,024 shared steps; its 65-check workflow audit failed, with
+58 individual checks passing. SDK/session shutdown was clean. This is successful
+execution of those intermediate operations, not a successful complete experiment.
+
+Version 3 adds a guarded straight reverse departure to an observed rotation-clear
+anchor before turning. It also uses frozen individual collider heights for known
+benches, matched to each measured self-collider height. Unknown range cells still
+block the full robot envelope: no hidden cart height or shape reaches planning.
+The known map is frozen before adding the cart and independently checked against
+the executed template. Turning still uses the full measured rotation disk.
+
+The 3D check also exposed a port-definition issue: the former compression dock
+left about 35 mm between a stabilizer and the fixed pedestal, below the preserved
+40 mm guard. In template 005 the commanded dock and its visual marker move 20 mm
+backward. The instrument, specimen target and cart do not move. Routes are
+recompiled. This is an explicit configuration correction requiring new physical
+qualification, not a pass for the original port configuration.
+
+Scene 008 passed **23 native initialization checks**, including the complete
+known-collider height map and its exclusion of the cart. Software qualifications
+073/074 passed 437 tests. Full attempt `native-room-spatial-range-006` is now running
+against that source-frozen configuration. Complete recovery, compression and valid
+archive outcomes remain unqualified until its independent workflow assessment.
+
 ## Measured-footprint approach development
 
 The opt-in version-2 planner now derives its rotation envelope from all 22 actual
@@ -55,8 +84,10 @@ this feedback controller. Native phase events record its observations and target
 changes. Software qualification 070 passed **428 tests** on unchanged sources,
 including an observed-turn-drift regression. Scene 006 passed 22 checks under the
 preceding controller; scene 007 passed a fresh 22-check initialization qualification
-for this revision. Full attempt `native-room-spatial-range-005` has started on these
-source-frozen inputs; its scientific/workflow outcome remains unqualified.
+for this revision. Full attempt `native-room-spatial-range-005` subsequently
+completed detour, alignment and fresh reweighing, then stopped on departure;
+its failed complete-workflow audit is retained. See the version-3 section above
+for current attempt 006.
 The historical version-1 results below retain their original contracts.
 
 ## Inspect actual articulated states

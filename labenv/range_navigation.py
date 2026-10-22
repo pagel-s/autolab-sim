@@ -1,6 +1,6 @@
 """Online transit from native PhysX range returns and a frozen nominal map.
 
-No obstacle pose/size, collider name or live USD geometry reaches the planner.
+No unmapped obstacle pose/size, collider name or live USD geometry reaches the planner.
 One ideal horizontal 360-degree range plane, exact odometry and a conservative
 disk footprint are used. This is not camera navigation or moving-obstacle SLAM.
 """
@@ -14,14 +14,19 @@ from .room_layout import expanded,segment_hits
 
 
 def validate_config(config):
-    if not isinstance(config,dict) or set(config)!={'schema_version','nominal_map','sensor','planner'} or config['schema_version']not in ('native-range-navigation-1','native-range-navigation-2'):raise ValueError('Explicit range-navigation contract required')
+    if not isinstance(config,dict) or set(config)!={'schema_version','nominal_map','sensor','planner'} or config['schema_version']not in ('native-range-navigation-1','native-range-navigation-2','native-range-navigation-3'):raise ValueError('Explicit range-navigation contract required')
     m=config['nominal_map'];s=config['sensor'];p=config['planner']
-    if set(m)!={'bounds_xy_m','rectangles_xy_m'} or len(m['bounds_xy_m'])!=4 or not isinstance(m['rectangles_xy_m'],list):raise ValueError('Explicit nominal map required')
+    fields={'bounds_xy_m','rectangles_xy_m'}|({'colliders_xyz_m'} if config['schema_version']=='native-range-navigation-3' else set())
+    if set(m)!=fields or len(m['bounds_xy_m'])!=4 or not isinstance(m['rectangles_xy_m'],list):raise ValueError('Explicit nominal map required')
+    if 'colliders_xyz_m'in m:
+        if not isinstance(m['colliders_xyz_m'],list) or not m['colliders_xyz_m']:raise ValueError('Frozen known collider heights required')
+        for b in m['colliders_xyz_m']:
+            if not isinstance(b,list) or len(b)!=6 or any(type(v)not in(int,float) or not math.isfinite(v) for v in b) or any(b[k]>=b[k+3] for k in range(3)):raise ValueError('Finite ordered known collider bounds required')
     for r in [m['bounds_xy_m'],*m['rectangles_xy_m']]:
         if not isinstance(r,list) or len(r)!=4 or any(type(v)not in(int,float) or not math.isfinite(v) for v in r) or r[0]>=r[2] or r[1]>=r[3]:raise ValueError('Finite ordered map rectangles required')
     if s!=dict(range_m=3.,height_m=.38,angular_step_degrees=2,period_steps=80,min_range_m=.05):raise ValueError('Supported ideal 3 Hz horizontal range sensor required')
     expected=dict(grid_m=.1,robot_radius_m=.55,guard_margin_m=.04,max_replans=16,lookahead_m=1.3)
-    if config['schema_version']=='native-range-navigation-2':expected.update(endpoint_grid_m=.01,aligned_yaw_rad=.02)
+    if config['schema_version']!='native-range-navigation-1':expected.update(endpoint_grid_m=.01,aligned_yaw_rad=.02)
     if p!=expected:raise ValueError('Supported conservative disk/grid planning contract required')
     return deepcopy(config)
 
@@ -33,13 +38,20 @@ class OnlineMap:
     No free-space clearing or moving-object tracking is implemented.
     """
     def __init__(self,config):
-        self.cfg=validate_config(config);self.cells=set();self.grid=config['planner'].get('endpoint_grid_m',config['planner']['grid_m']);self.map=config['nominal_map'];self.footprint=None;self.radius=config['planner']['robot_radius_m']
+        self.cfg=validate_config(config);self.cells=set();self.grid=config['planner'].get('endpoint_grid_m',config['planner']['grid_m']);self.map=config['nominal_map'];self.footprint=None;self.layers=None;self.radius=config['planner']['robot_radius_m']
 
     def use_footprint(self,footprint):
         from .native_footprint import yaw_envelope
         b=footprint['bounds_xy_m'];r=footprint['rotation_radius_m']
         if len(b)!=4 or any(not math.isfinite(v) for v in [*b,r]) or b[0]>=b[2] or b[1]>=b[3] or not 0<r<1.5:raise ValueError('Bounded measured robot collision envelope required')
         self.footprint=yaw_envelope(b,self.cfg['planner']['aligned_yaw_rad']);self.radius=max(self.radius,r)
+        if self.cfg['schema_version']=='native-range-navigation-3':
+            pieces=footprint.get('colliders_local_bounds_xyz_m')
+            if not isinstance(pieces,list) or not pieces:raise ValueError('Measured own-collider height layers required')
+            self.layers=[]
+            for p in pieces:
+                if len(p)!=6 or any(not math.isfinite(v) for v in p) or any(p[k]>=p[k+3] for k in range(3)):raise ValueError('Finite nondegenerate own collision bounds required')
+                self.layers.append((yaw_envelope([p[0],p[1],p[3],p[4]],self.cfg['planner']['aligned_yaw_rad']),p[2],p[5]))
 
     def clear(self,start,goal,aligned=False):
         margin=self.cfg['planner']['guard_margin_m'];bounds=self.map['bounds_xy_m']
@@ -47,7 +59,13 @@ class OnlineMap:
             if self.footprint is None:raise ValueError('Measured footprint required before aligned planning')
             x0,y0,x1,y1=self.footprint
             interior=[bounds[0]-x0+margin,bounds[1]-y0+margin,bounds[2]-x1-margin,bounds[3]-y1-margin]
-            obstacles=[[r[0]-x1-margin,r[1]-y1-margin,r[2]-x0+margin,r[3]-y0+margin] for r in [*self.map['rectangles_xy_m'],*self.measured_rectangles()]]
+            def inflate(r,b):return [r[0]-b[2]-margin,r[1]-b[3]-margin,r[2]-b[0]+margin,r[3]-b[1]+margin]
+            if self.layers is None:obstacles=[inflate(r,self.footprint) for r in self.map['rectangles_xy_m']]
+            else:
+                obstacles=[inflate([r[0],r[1],r[3],r[4]],b) for r in self.map['colliders_xyz_m'] for b,z0,z1 in self.layers if z0-margin<=r[5] and z1+margin>=r[2]]
+            # Unknown returns remain full-height obstacles. No hidden cart
+            # height or shape is used to make a corridor appear free.
+            obstacles.extend(inflate(r,self.footprint) for r in self.measured_rectangles())
         else:
             radius=self.radius+margin;interior=[bounds[0]+radius,bounds[1]+radius,bounds[2]-radius,bounds[3]-radius];obstacles=self.blockers()
         return all(interior[k]<=q[k]<=interior[k+2] for q in (start,goal) for k in range(2)) and not any(segment_hits(start,goal,r) for r in obstacles)
@@ -65,6 +83,17 @@ class OnlineMap:
             try:return self.plan(start,anchor)+[list(goal)]
             except ValueError:continue
         raise ValueError('No rotation-clear anchor for the observed aligned approach')
+
+    def plan_departure(self,start,goal):
+        """Reverse with fixed heading until a complete rotation disk is clear."""
+        for distance in (.2,.3,.4,.5,.6,.7,.8,.9,1.,1.1,1.2,1.3,1.4,1.5,1.6):
+            anchor=[start[0]-distance,start[1]]
+            if not self.clear(start,anchor,aligned=True) or not self.clear(anchor,anchor):continue
+            aligned=not self.clear(goal,goal)
+            try:path=self.plan_aligned(anchor,goal) if aligned else self.plan(anchor,goal)
+            except ValueError:continue
+            return [list(start),*path],aligned
+        raise ValueError('No observed rotation-clear departure corridor')
 
     def update(self,points):
         old=len(self.cells)
@@ -215,7 +244,7 @@ class OnlineTransit:
         self.cfg=validate_config(config);self.sensor=sensor;self.map=OnlineMap(config);self.event=event;self.last_scan=-10**9;self.last_scan_id=None;self.replans=0
 
     def target(self,state,base,goal,step,yaw=None,footprint=None,reverse=False):
-        if self.cfg['schema_version']=='native-range-navigation-2':return self.oriented_target(state,base,goal,step,yaw,footprint,reverse)
+        if self.cfg['schema_version']!='native-range-navigation-1':return self.oriented_target(state,base,goal,step,yaw,footprint,reverse)
         if 'online_path'not in state:state.update(online_path=[list(goal)],online_path_index=0)
         if step-self.last_scan>=self.cfg['sensor']['period_steps']:
             scan=self.sensor.scan(base,step);self.last_scan=step;self.last_scan_id=scan['scan_id']
@@ -245,6 +274,24 @@ class OnlineTransit:
             state['online_mode']='aligned_reverse'
             if abs(yaw)>self.cfg['planner']['aligned_yaw_rad'] or not self.map.clear(base,goal,aligned=True):raise ValueError('Observed reverse corridor or heading is uncertified')
             return goal,False
+        if state['online_mode']=='aligned_departure':
+            anchor=state['online_path'][0]
+            if abs(yaw)>self.cfg['planner']['aligned_yaw_rad'] or not self.map.clear(base,anchor,aligned=True):raise ValueError('Observed aligned departure became uncertified')
+            if math.dist(base,anchor)<.005:
+                state.update(online_mode='transit',online_path_index=1)
+                self.event(outcome='range_departure_completed',scan_id=self.last_scan_id,base_m=list(base),yaw_rad=yaw)
+                return state['online_path'][1],True
+            return anchor,False
+        if fresh and not self.map.clear(base,base):
+            if abs(yaw)>.008:raise ValueError('Departure requires an already aligned heading')
+            self.replans+=1
+            if self.replans>self.cfg['planner']['max_replans']:raise ValueError('Online replan budget exhausted')
+            path,aligned=self.map.plan_departure(base,goal)
+            state.update(online_path=path[1:],online_path_index=0,online_aligned=aligned,online_mode='aligned_departure')
+            self.event(outcome='range_replanned',scan_id=self.last_scan_id,start_m=list(base),goal_m=list(goal),waypoints_m=path,aligned_departure_segment=True,aligned_final_segment=aligned,
+                rotation_radius_m=self.map.radius,aligned_bounds_xy_m=self.map.footprint,occupied_cells=[list(c) for c in sorted(self.map.cells)],
+                planner_input='Frozen nominal map + measured endpoints and own collision envelope; reverse before rotation. No unmapped obstacle geometry.',replans=self.replans)
+            return path[1],True
         path=state['online_path'];index=state['online_path_index']
         while index<len(path)-1 and math.dist(base,path[index])<.005:index+=1
         state['online_path_index']=index;target=path[index]

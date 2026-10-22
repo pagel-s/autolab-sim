@@ -1,0 +1,70 @@
+{
+  "schema_version": "mpm-numerical-audit-1",
+  "status": "not_qualified",
+  "numerically_qualified": false,
+  "integrated_native_instrument": false,
+  "empirically_validated": false,
+  "scope": "Independent, fail-closed assessment of the cyclic MPM numerical matrix.\n\nNo simulator, production work integrator or runner scoring is imported. A pass\nestablishes only the declared synthetic numerical controls; never empirical\nfidelity, plastic dissipation accounting or native laboratory integration.\n",
+  "checks": [
+    {
+      "name": "complete_predeclared_matrix",
+      "passed": false
+    },
+    {
+      "name": "no_empirical_or_native_integration_claim",
+      "passed": true
+    },
+    {
+      "name": "baseline-production_sources_captured",
+      "passed": true
+    },
+    {
+      "name": "baseline-solver_sources_captured",
+      "passed": true
+    },
+    {
+      "name": "baseline-executed_complete_separate_worlds",
+      "passed": false
+    },
+    {
+      "name": "baseline-recorded_measurement_scope",
+      "passed": true
+    },
+    {
+      "name": "baseline-world-0-predeclared_material_and_packing",
+      "passed": true
+    },
+    {
+      "name": "baseline-world-0-particle_identity_mass_and_volume",
+      "passed": true
+    },
+    {
+      "name": "baseline-world-0-native_platen_world_identity",
+      "passed": true
+    },
+    {
+      "name": "baseline-world-0-actual_material_readbacks",
+      "passed": false
+    },
+    {
+      "name": "complete_readable_finite_evidence",
+      "passed": false,
+      "detail": "Finite actual force, height, pose-readback and time samples required"
+    }
+  ],
+  "recomputed_measurements": {},
+  "input_sha256": {
+    "qualification.json": "7e6c1d69494f65fca7312db1df3f907bc6035407a495c1387a594aa60156fd91",
+    "qualify_mpm_compression.py": "2390a394a1b0129ef1afc25961d9a85a8d56da8f3f2d9119ed10b707c6d4b452",
+    "baseline/process.json": "a574b2eb72ce8902b22d053e43223df135acaa33fcfd2388abf6933f7b7b76d5",
+    "baseline/mpm_compression.py": "d9afc911524d035cfb1f858b6d33b5689a64a2ed71c5ca201e23fc72de282b53",
+    "baseline/mpm_compression_kernels.py": "3efd249bbc5d884d753fc55c6470142c8caae49880debfd61bcc0c412a0da020",
+    "baseline/mpm-sdk-sources/solver_implicit_mpm.py": "215aac53fb8427ed56ee7d15492ecbee78cfb2f8c298a84b41f395199ca952aa",
+    "baseline/mpm-sdk-sources/implicit_mpm_model.py": "7dc1eacf89707b3eee7961c560026b91be1c38cc2c69e9abfa119cc6d6676465",
+    "baseline/mpm-sdk-sources/implicit_mpm_solver_kernels.py": "f2fab9e1a3cf27bdf68adc71c32a101d10cdc43e1433ceda0aeb19161c72a150",
+    "baseline/mpm-sdk-sources/rheology_solver_kernels.py": "66baec554b7b4a849323cbe4d8c0b860546ddbf2e2b394b4d659a409c13bae69"
+  },
+  "audit_sources_sha256": {
+    "mpm_compression_audit.py": "9f3e11cba3416dc3b47350535a7ca96ad752779f6df41be71944f7bb74647627"
+  }
+}

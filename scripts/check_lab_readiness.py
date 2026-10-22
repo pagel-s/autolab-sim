@@ -254,9 +254,9 @@ def native_range_bound(d,name,scene_only):
   path=ROOT/('scripts' if source in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/source
   if hashlib.sha256(path.read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'session/physical'/source).read_bytes()).hexdigest()!=sha:return False
  return bool(q.get('range_sensor_sdk',{}).get('scene_query_support')) and (scene_only or d.get('online_range_workflow_qualified')is True)
-artifact('native_horizontal_range_sensor','reports/native-range-room-scene-007/range-scene-audit.json',lambda d:native_range_bound(d,'native-range-room-scene-007',True),
+artifact('native_horizontal_range_sensor','reports/native-range-room-scene-008/range-scene-audit.json',lambda d:native_range_bound(d,'native-range-room-scene-008',True),
  'Actual native PhysX returns in two furnished labs, analytic unknown-cart intersections, geometry-bound actual link collision envelopes, supported explicit cart-contact filtering, strict model-property readbacks and journal-bound scans. Ideal single-plane ranging/exact odometry; no online completion or moving-object perception claim.')
-artifact('native_online_unknown_obstacle_recovery','reports/native-room-spatial-range-005/room-plan-audit.json',lambda d:native_range_bound(d,'native-room-spatial-range-005',False),
+artifact('native_online_unknown_obstacle_recovery','reports/native-room-spatial-range-006/room-plan-audit.json',lambda d:native_range_bound(d,'native-room-spatial-range-006',False),
  'Two complete native room workflows with an unmapped physical cart, sensor-selected occupancy, online replanning, actual sampled clearance/contact custody and valid compression/archive science. Planned routes alone cannot close this gate.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,

@@ -8,6 +8,7 @@ import hashlib
 from pathlib import Path
 from urllib.parse import unquote,urlparse,parse_qs
 from .research_viewer import ROOT,handler_for as legacy_handler_for
+from .observer_digest_cache import sha256_file
 
 def catalog(root=ROOT):
     paths=[root/'reports/contact-agent/results.json',root/'reports/contact-agent-live/results.json',
@@ -164,9 +165,9 @@ def native_lab_catalog(root=ROOT):
         for audit_name in ('native-audit.json','operator-audit.json','experiment-audit.json','recovery-audit.json'):
             audit=read(audit_name)
             if not audit:continue
-            bound=bool(final) and audit.get('qualification_sha256')==hashlib.sha256((base/'qualification.json').read_bytes()).hexdigest()
+            bound=bool(final) and audit.get('qualification_sha256')==sha256_file(base/'qualification.json')
             executed=data.get('source_sha256',{})
-            intact=bool(executed) and all((base/name).is_file() and hashlib.sha256((base/name).read_bytes()).hexdigest()==sha for name,sha in executed.items())
+            intact=bool(executed) and all((base/name).is_file() and sha256_file(base/name)==sha for name,sha in executed.items())
             independent=dict(status=audit.get('status'),artifact=str((base/audit_name).relative_to(root)),
                 bound_to_qualification=bound and intact,executed_source_snapshots_intact=intact,
                 scope='Recorded independent assessment bound to these qualification bytes and executed sources; not a general safety certification')
@@ -178,7 +179,7 @@ def native_lab_catalog(root=ROOT):
         if audit_name:
             try:
                 assessed=json.loads((base.parent/audit_name).read_text());inputs=assessed.get('input_sha256',{})
-                bound=bool(inputs) and all((base.parent/name).resolve().is_relative_to(base.parent.resolve()) and hashlib.sha256((base.parent/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
+                bound=bool(inputs) and all((base.parent/name).resolve().is_relative_to(base.parent.resolve()) and sha256_file(base.parent/name)==sha for name,sha in inputs.items())
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),
                     artifact=str((base.parent/audit_name).relative_to(root)))
             except (OSError,ValueError,TypeError):pass
@@ -188,17 +189,17 @@ def native_lab_catalog(root=ROOT):
                 except (OSError,ValueError):owner_kind=owner_profile=None
                 session_audit_name='room-plan-audit.json' if owner_profile in ('room_plan','room_worlds') else 'spatial-room-audit.json' if owner_profile=='spatial_room' else 'visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
                 assessed=json.loads((owner/session_audit_name).read_text());inputs=assessed.get('input_sha256',{})
-                bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
+                bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and sha256_file(owner/name)==sha for name,sha in inputs.items())
                 if owner_profile in ('spatial_room','room_plan','room_worlds'):
                     audit_sources=assessed.get('audit_sources_sha256',{})
                     audit_dir='room-plan-auditor' if owner_profile in ('room_plan','room_worlds') else 'spatial-room-auditor'
-                    bound=bound and bool(audit_sources) and all((owner/audit_dir/name).resolve().is_relative_to(owner.resolve()) and hashlib.sha256((owner/audit_dir/name).read_bytes()).hexdigest()==sha for name,sha in audit_sources.items())
+                    bound=bound and bool(audit_sources) and all((owner/audit_dir/name).resolve().is_relative_to(owner.resolve()) and sha256_file(owner/audit_dir/name)==sha for name,sha in audit_sources.items())
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/session_audit_name).relative_to(root)))
             except (OSError,ValueError,TypeError):pass
         if plan_session and (campaign_folder/'campaign-audit.json').is_file():
             try:
                 assessed=json.loads((campaign_folder/'campaign-audit.json').read_text());inputs=assessed.get('input_sha256',{})
-                bound=bool(inputs) and all((campaign_folder/name).resolve().is_relative_to(campaign_folder.resolve()) and hashlib.sha256((campaign_folder/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items())
+                bound=bool(inputs) and all((campaign_folder/name).resolve().is_relative_to(campaign_folder.resolve()) and sha256_file(campaign_folder/name)==sha for name,sha in inputs.items())
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((campaign_folder/'campaign-audit.json').relative_to(root)))
             except (OSError,ValueError,TypeError):pass
         worlds=data.get('worlds',[])

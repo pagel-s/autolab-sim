@@ -300,7 +300,7 @@ def run(args, report):
             if not value.get('online_navigation'):continue
             range_sensors[i]=NativeRangeSensor(value['online_navigation'],origins[i].tolist(),i,args.output)
             envelope=None
-            if value['online_navigation']['schema_version']=='native-range-navigation-2':
+            if value['online_navigation']['schema_version']!='native-range-navigation-1':
                 from labenv.native_footprint import collision_model,capture
                 model=collision_model(sim.stage,f'/World/envs/env_{i}/Cell',robot.body_names);range_collision_models[i]=model
                 raw=(json.dumps(model,indent=2)+'\n').encode();name=f'range-robot-collision-model-world-{i}.json';(args.output/name).write_bytes(raw)
@@ -769,6 +769,9 @@ def run(args, report):
                 mode=s.get('online_mode') if oriented_range else None
                 if mode=='align_at_anchor':
                     v,angular=s['online_alignment_velocity'];finished=False
+                if mode=='aligned_departure':
+                    error=math.atan2(math.sin(-yaw),math.cos(-yaw));angular=max(-.2,min(.2,2*error))
+                    v=-min(.06,max(.01,dist)) if abs(yaw)<.02 else 0.;finished=False
                 if mode=='aligned':
                     wanted=0. if dist<.005 else max(-.01,min(.01,10*dy))
                     error=math.atan2(math.sin(wanted-yaw),math.cos(wanted-yaw))

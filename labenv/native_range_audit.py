@@ -52,8 +52,16 @@ def assess(folder,scene_only=False):
     check('strict_actual_mass_and_finite_inertia_readbacks',len(masses)==len(expected)==2 and all(math.isfinite(x) and math.isclose(x,y,rel_tol=1e-5,abs_tol=1e-9) for x,y in zip(masses,expected)) and len(dynamics.get('body_inertia_kg_m2',[]))==2 and all(len(row)==9 and all(math.isfinite(v) for v in row) and all(row[k]>0 for k in (0,4,8)) for row in dynamics['body_inertia_kg_m2']))
     if scene_only:
         check('scene_owned_shutdown',root['status']=='executed' and root.get('shutdown',{}).get('stopped')is True and root['shutdown'].get('returncode')==0 and q['status']=='scene_passed' and q['workflow_qualified']is False)
-    oriented=cfg['schema_version']=='native-range-navigation-2'
+    oriented=cfg['schema_version']!='native-range-navigation-1'
     models={};clearance=[]
+    if cfg['schema_version']=='native-range-navigation-3':
+        from pxr import UsdPhysics
+        known=[]
+        for name in [*(f'Bench{k}' for k in range(8)),'RoomShell']:
+            for prim in Usd.PrimRange(stage.GetPrimAtPath('/World/'+name)):
+                if prim.HasAPI(UsdPhysics.CollisionAPI) and str(prim.GetPath())!=builder['unmapped_obstacle']['path']:
+                    a,b=bounds(prim);known.append([*a,*b])
+        check('frozen_known_collider_heights_complete_and_cart_excluded',known==cfg['nominal_map']['colliders_xyz_m'])
     if oriented:
         from .native_footprint import collision_model,capture
         for name in ('left','right'):UsdGeom.Cylinder(stage.GetPrimAtPath('/World/Mobile/'+name)).GetRadiusAttr().Set(q['backend_config']['wheel_radius_m'])
@@ -89,6 +97,7 @@ def assess(folder,scene_only=False):
                 envelope=row.get('robot_collision_envelope',{});model=models.get(i)
                 if not model or not envelope:envelope_valid=False;continue
                 recomputed=capture(model,envelope['root_pose_m_xyzw'],envelope['body_poses_m_xyzw'],envelope['sample_pose_m_xyzw'])
+                if 'colliders_local_bounds_xyz_m'not in envelope:recomputed.pop('colliders_local_bounds_xyz_m',None)
                 envelope_valid=envelope_valid and recomputed==envelope and math.dist(envelope['root_pose_m_xyzw'][:2],row['origin_m'][:2])<1e-6
                 # Independent Gf transforms of actual link-local shape bounds.
                 # This uses the private cart geometry only in the evaluator.
@@ -122,8 +131,12 @@ def assess(folder,scene_only=False):
             if oriented:
                 snapshot.use_footprint(scan['robot_collision_envelope']);snapshot.radius=event['rotation_radius_m']
                 qualified=qualified and event['rotation_radius_m']>=scan['robot_collision_envelope']['rotation_radius_m'] and snapshot.footprint==event['aligned_bounds_xy_m']
-            aligned=event.get('aligned_final_segment',False);transit=path[:-1] if aligned else path
+            aligned=event.get('aligned_final_segment',False);departure=event.get('aligned_departure_segment',False);transit=path[1:] if departure else path
+            if aligned:transit=transit[:-1]
             qualified=qualified and len(path)>=2 and all(not segment_hits(a,b,r) for a,b in zip(transit,transit[1:]) for r in snapshot.blockers())
+            if departure:
+                root_pose=scan['robot_collision_envelope']['root_pose_m_xyzw'];x,y,z,w=root_pose[3:];yaw=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
+                qualified=qualified and path[1][0]<path[0][0] and path[1][1]==path[0][1] and abs(yaw)<.008 and snapshot.clear(path[0],path[1],aligned=True) and snapshot.clear(path[1],path[1])
             if aligned:
                 root_pose=scan['robot_collision_envelope']['root_pose_m_xyzw'];x,y,z,w=root_pose[3:];yaw=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
                 qualified=qualified and snapshot.clear(path[-2],path[-1],aligned=True) and (snapshot.clear(path[-2],path[-2]) or len(path)==2 and abs(yaw)<.008)
@@ -137,6 +150,9 @@ def assess(folder,scene_only=False):
                 phases=[e for e in episode['events'] if e.get('outcome')=='range_alignment_phase' and start['step']<=e['step']<=end['step'] and e.get('corrections',0)>0]
                 alignments=alignments and all(e['observed_turn_drift_y_m']is not None and abs(e['observed_turn_drift_y_m'])<=.02 and math.isclose(e['lateral_target_y_m'],start['goal_y_m']-e['observed_turn_drift_y_m'],rel_tol=0.,abs_tol=1e-12) for e in phases)
             check(f'world-{i}-bounded_observed_alignment_before_corridor',alignments)
+            departures=[e for e in replans if e.get('aligned_departure_segment')];completed_departures=[e for e in episode['events'] if e.get('outcome')=='range_departure_completed']
+            if departures:
+                check(f'world-{i}-observed_reverse_departure_before_rotation',len(departures)==len(completed_departures) and all(end['step']>start['step'] and math.dist(end['base_m'],start['waypoints_m'][1])<.005 and abs(end['yaw_rad'])<cfg['planner']['aligned_yaw_rad'] for start,end in zip(departures,completed_departures)))
         samples=[r['origin_m'][:2] for r in rows]
         distances=[math.hypot(max(low[0]-p[0],0,p[0]-high[0]),max(low[1]-p[1],0,p[1]-high[1])) for p in samples]
         if not oriented:check(f'world-{i}-sampled_base_clearance_from_actual_unmapped_cart',min(distances)>=.5)

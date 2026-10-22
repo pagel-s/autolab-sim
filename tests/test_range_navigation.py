@@ -14,6 +14,39 @@ def config():
 
 
 class RangeNavigationTests(unittest.TestCase):
+    def test_cart_corridor_departure_reverses_before_any_rotation(self):
+        c=config();c['schema_version']='native-range-navigation-2';c['planner'].update(endpoint_grid_m=.01,aligned_yaw_rad=.02)
+        points=[[2.85+k*.01,y,.38] for k in range(51) for y in (1.775,2.225)]
+        class Sensor:
+            serial=0
+            def scan(self,base,step,envelope):
+                self.serial+=1;return dict(scan_id=self.serial,rays=[dict(hit=dict(point_m=p)) for p in points])
+        events=[];nav=OnlineTransit(c,Sensor(),lambda **e:events.append(e));state={};start=[3.2044,2.7];goal=[3.4,4.4]
+        own=lambda:dict(bounds_xy_m=[-.465,-.415,.465,.415],rotation_radius_m=math.hypot(.465,.415))
+        anchor,hold=nav.target(state,start,goal,100,yaw=0.,footprint=own)
+        self.assertTrue(hold);self.assertEqual(state['online_mode'],'aligned_departure');self.assertLess(anchor[0],start[0]);self.assertEqual(anchor[1],start[1])
+        self.assertTrue(nav.map.clear(start,anchor,aligned=True));self.assertTrue(nav.map.clear(anchor,anchor))
+        nav.target(state,anchor,goal,101,yaw=0.,footprint=own)
+        self.assertEqual(state['online_mode'],'transit');self.assertEqual(events[-1]['outcome'],'range_departure_completed')
+
+    def test_known_collider_heights_never_shrink_unmapped_obstacle_envelopes(self):
+        c=config();c['schema_version']='native-range-navigation-3';c['planner'].update(endpoint_grid_m=.01,aligned_yaw_rad=.02)
+        c['nominal_map']['rectangles_xy_m']=[[2.,-.5,3.,.5]];c['nominal_map']['colliders_xyz_m']=[[2.,-.5,0.,3.,.5,.2],[2.,-.5,1.3,3.,.5,1.4]]
+        m=OnlineMap(c);m.use_footprint(dict(bounds_xy_m=[-.7,-.3,.7,.3],rotation_radius_m=.77,colliders_local_bounds_xyz_m=[[-.4,-.3,.02,.4,.3,.1],[-.7,-.1,.8,.7,.1,1.1]]))
+        self.assertTrue(m.clear([1.45,0.],[1.45,0.],aligned=True))
+        # A newly observed cell outside known XY footprints is always full height.
+        m.update([[1.95,0.,.38]]);self.assertFalse(m.clear([1.45,0.],[1.45,0.],aligned=True))
+
+    def test_corrected_compression_port_preserves_guard_and_original_cart(self):
+        from labenv.native_footprint import capture
+        root=Path(__file__).resolve().parents[1];base=root/'reports/native-room-spatial-range-005/session/physical'
+        old=json.loads((base/'range-scan-world-0.json').read_text())['robot_collision_envelope'];model=json.loads((base/'range-robot-collision-model-world-0.json').read_text())
+        own=capture(model,old['root_pose_m_xyzw'],old['body_poses_m_xyzw'],old['sample_pose_m_xyzw'])
+        network=json.loads((root/'reports/native-range-room-template-005/station-network.json').read_text());m=OnlineMap(network['online_navigation']);m.use_footprint(own)
+        for station in network['stations']:self.assertTrue(m.clear(station['dock_xy_m'],station['dock_xy_m'],aligned=True),station['id'])
+        self.assertFalse(m.clear([3.7,4.4],[3.7,4.4],aligned=True));self.assertEqual(m.cfg['planner']['guard_margin_m'],.04)
+        before=json.loads((root/'reports/native-range-room-template-003/build.json').read_text())['unmapped_obstacle'];after=json.loads((root/'reports/native-range-room-template-005/build.json').read_text())['unmapped_obstacle'];self.assertEqual(before,after)
+
     def test_same_cart_goal_needs_measured_orientation_not_reduced_rotation_radius(self):
         c=config();c['schema_version']='native-range-navigation-2';c['planner'].update(endpoint_grid_m=.01,aligned_yaw_rad=.02)
         planner=OnlineMap(c);planner.use_footprint(dict(bounds_xy_m=[-.465,-.415,.465,.415],rotation_radius_m=math.hypot(.465,.415)))

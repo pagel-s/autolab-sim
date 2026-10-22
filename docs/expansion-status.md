@@ -12,7 +12,51 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
-**Latest development:** version-2 range navigation derives its rotation disk and
+**Overall checkpoint, 22 October:** the strongest completed integrated environment
+is four furnished 12 × 10 m native laboratories, two layouts and two specimen
+architectures, with four valid archived experiments and 269 passed workflow checks.
+This uses reference motion/scientific controllers. Eight simpler complete mobile
+labs and successful local-model procedure transfer are separate completed records;
+they are not a single eight-room autonomous demonstration. The central remaining
+integration is useful agent-selected rehearsal/diagnosis, visual recovery and richer
+scientific processes in the furnished rooms, exposed through a coherent operator
+view. Historical qualifications retain their executed source versions; recent
+controller changes require fresh current-source physical qualification. All ten
+workstreams and their stretch goals remain active.
+
+**Current room execution:** attempt 005 completed both sensor-selected detours,
+sub-millimetre alignment, balance deposits and diagnostic fresh reweighing, then
+aborted on departure after 53,024 steps. Both outcomes remain unscored; the original
+65-check workflow audit failed. Version 3 now adds reverse departure before turning
+and frozen, individually height-aware known bench geometry. The cart remains
+unchanged. The compression dock moves 20 mm backward to preserve the 40 mm guard
+which its former definition could not certify. Scene 008 passed 23 native checks;
+full attempt `native-room-spatial-range-006` is running on those frozen sources.
+This new configuration still needs complete physical/scientific qualification.
+
+**New scientific-physics development:** a separate contact-driven MPM compression /
+unloading prototype ran two numerical worlds, but its elastic control did not
+recover appropriately. Higher-order attempts failed on nonfinite states, with the
+actual failed arrays retained. It is **not numerically qualified or integrated into
+the laboratory**. A regularized probe is queued behind the full-room run. See
+[cyclic plasticity development](cyclic-plasticity-development.md); numerical
+controls, sensitivity checks and native coupling remain open.
+
+**Independent numerical assessment:** the new MPM auditor recomputes measured
+work, residual height and sensitivity without importing production scoring.
+The first retained probe was rejected; no plasticity qualification is claimed.
+Software qualification 075 passed **443 tests** on unchanged sources, and the
+pinned undefined-name check passed. The [device-command review](device-command-review.md)
+records the next physical interface correction: an absolute support-withdrawal
+endpoint and explicit no-effect handling for repetition. This remains unimplemented;
+active native sources stay frozen until their owning processes exit.
+
+**Observer infrastructure:** metadata-invalidated digest reuse reduced measured
+warm catalogue refresh from about 1.14 s to 0.38 s without changing static audit
+signatures. Mutation/deletion/race checks passed. This is an observer timing
+measurement, not a physics-throughput claim. See [the profile](observer-performance.md).
+
+**Earlier version-2 development:** range navigation derives its rotation disk and
 aligned approach envelope from 22 own-robot collision shapes and actual link poses.
 The cart geometry, 0.04 m guard margin and physical custody/scientific checks are
 retained. Scene probes 005/006 passed 22 checks. Full attempts 003/004 physically
@@ -21,9 +65,9 @@ both pairs remain unscored and their 63-check workflow audits failed. Clean
 terminal-before-action shutdown now works physically. The observed 4.3–6.5 mm
 turn displacement motivated bounded own-observation feedback, not cart relocation
 or reduced clearance. The revision passed 428 software tests and scene 007's fresh
-22 native initialization checks. Full attempt `native-room-spatial-range-005` is
-now running on those frozen sources; its outcome is unqualified. Full recovery
-remains open. See the
+22 native initialization checks. Full attempt `native-room-spatial-range-005`
+subsequently stopped on departure after fresh reweighing, as recorded above.
+Full recovery remains open; attempt 006 is the current physical run. See the
 [range-development guide](native-range-navigation.md).
 
 **New visible environment capability:** [articulated robot replay in the furnished
@@ -248,7 +292,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Physical recovery** | Failed-dock correction, declared-obstacle detour and mobile support withdrawal qualified; physical regrasp/reseat passed 88 fixture and 92 full mobile checks, including fresh measurements and archive handoff. Cosmos actually selected/executed regrasp, then failed scientific completion | Complete range-driven recovery after the new native detection/detour/stop case; orientation-aware station approach, moving-obstacle sensing and scientifically successful model use of recovery; broader custody-preserving recovery and per-world isolation of other command failures |
 | **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases, with 52 transfer checks. Separately, a local 4B model authored its initial procedure, declined rehearsal and passed all four full mobile cases with 95 campaign checks | Actually agent-selected rehearsal use and evidence-driven revision in the new refusal-aware campaign, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
 | **Parallel laboratories** | Two complete furnished rooms passed 51 integration checks. Four heterogeneous furnished assignments passed 29 initialization and 269 full-workflow checks, with four valid archives. Eight simpler labs, mobile/Gym resets, actual local agents and upstream Arena fixtures retain their separate versioned evidence | Heterogeneous reset qualification; scale beyond eight, useful independent scientific actors, complete mobile Arena runner integration and throughput measurements |
-| **GPU scientific simulation** | Online Newton 3D deformation/contact jobs run in the furnished rooms, including BCC and Schwarz-P architectures, geometry-derived body mass/inertia, physical loading, guard/crosshead motion, readouts and native cameras | Architecture-directed adaptive campaigns, broader deformation/convergence and empirical material validation; plasticity/fracture/fluidics and shared deformable manipulation. Rigid handling and synthetic process physics remain distinct |
+| **GPU scientific simulation** | Online Newton 3D deformation/contact jobs run in furnished rooms, including BCC/Schwarz-P architectures, matched mass/inertia, loading, actuation, readouts and native cameras. Separate cyclic MPM contact probes now executed, with failed controls retained | MPM numerical recovery/contrast/convergence and native coupling remain unqualified. Architecture-directed adaptive campaigns, broader deformation, empirical grounding, fracture/fluidics and shared deformable manipulation remain open |
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
