@@ -21,7 +21,8 @@ for(const [label,path] of [
  ['BCC lattice · qualified numerical replay','/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-0'],
  ['Schwarz-P · qualified numerical replay','/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-1'],
  ['Architected rooms · completed workflow','/?view=nativeLabs&native=reports%2Fnative-room-spatial-architected-002%2Fsession%2Fphysical'],
- ['Detailed native frame · inspect execution','/?view=nativeLabs&native=reports%2Fnative-room-spatial-detailed-001%2Fsession%2Fphysical']
+ ['Detailed native frame · completed workflow','/?view=nativeLabs&native=reports%2Fnative-room-spatial-detailed-001%2Fsession%2Fphysical'],
+ ['Distributed room · inspect qualification','/?view=nativeLabs&native=reports%2Fnative-room-spatial-variant-distributed-001%2Fsession%2Fphysical']
 ]){const link=nativeText('a',label);link.href=path;nativeStretchLinks.append(link);}
 $('nativeSelect').before(nativeStretchLinks);
 const nativePlanningDetails=document.createElement('details'),nativePlanningRationale=nativeText('p','','caption'),nativePlanningLink=nativeText('a','Original model reply, input and costs');
@@ -82,6 +83,7 @@ async function pollNativeLabs(){
   if(run.session_summary)$('nativeSummary').textContent+=` · ${run.session_summary.episodes} closed episodes: ${run.session_summary.valid??'?'} valid, ${run.session_summary.invalid??'?'} invalid, ${run.session_summary.unscored??'?'} unscored · ${run.session_summary.resets.length} per-world resets`;
   if(run.process_provider==='recorded_compression')$('nativeSummary').textContent+=' · published compression replay with physical weighing; no simulated buckling/fracture';
   if(run.room)$('nativeSummary').textContent+=' · '+run.room.size_m.join(' × ')+' m furnished room · '+run.room.physical_route.length+' routed / '+run.room.workstations.length+' present workstations';
+  if(run.room?.layout_configuration)$('nativeSummary').textContent+=' · layout '+run.room.layout_configuration.id+' · '+run.room.layout_configuration.obstacles.length+' declared obstacle(s) · routes compiled from configuration geometry';
   $('nativeControl').textContent=run.control||'Controller not initialized';
   $('nativeDecision').hidden=!run.model_rationale;
   $('nativeDecision').textContent=run.model_rationale?'Model decision · '+run.model_decision_stage+' · rehearsal '+(run.rehearsal_requested?'requested':'not requested')+

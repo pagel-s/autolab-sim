@@ -1,0 +1,61 @@
+{
+  "status": "built_unqualified",
+  "scope": "Build a self-contained detailed native frame; dynamic qualification is separate.",
+  "detail": {
+    "visual_gprims": 211,
+    "additional_colliders": 2,
+    "monitor_root": "/World/Bench3/Device/Base/Detail/Monitor",
+    "display_path": "/World/Bench3/Device/Base/Detail/Monitor/Readout"
+  },
+  "source_room": "reports/native-architected-room-template-001",
+  "original_collision_shapes_unchanged": true,
+  "added_monitored_colliders": [
+    "/World/Bench3/Device/Base/Detail/Monitor/Housing",
+    "/World/Bench3/Device/Base/Detail/MonitorArm"
+  ],
+  "source_sha256": {
+    "scripts/build_detailed_room.py": "fb1053bcb286feb18940c13d30f61922c010a67b4cbdc7f2dd8c1c0a6bfc3c2f",
+    "labenv/native_instrument_detail.py": "d601e303ac2920d2d1805338e4a1b7cbfd89ab48996c9db0dc7ed6082663c507",
+    "scripts/refine_native_glass.py": "8f31c037c9549e8ea5860db81fb7cb2e99655f551ea34ddc32b6af959e823d87"
+  },
+  "input_sha256": {
+    "reports/native-architected-room-template-001/native-room.usdc": "108baf83a4253de05e2f6d6e076d42fad2156c833205b3206c0dad2d88c532ab",
+    "reports/native-architected-room-template-001/station-network.json": "39d66bfee211d5019bf378102ca0a1b0a4dc341579f969612cd634df1404b895",
+    "reports/native-detailed-room-template-003/native-room.usdc": "fb2d562a8e096ba5a5dc501c7c9da0bbf7da6bdc25680cf06a9e478ce66bf9c4",
+    "reports/native-detailed-room-template-003/station-network.json": "63d01e44c0cd43de188e8b711aeca2ee36451cbe308edbb0862c066ad43c352c",
+    "reports/native-detailed-room-template-003/build.json": "32a6c5c3b4d4dcef7b2df257e283e22e4dc863c537ce3c11b52d5c5cb4c55a27"
+  },
+  "output_sha256": {
+    "native-room.usdc": "d64445a3d90b8d33d930c29a0045baf46bfb77c78f0563571c30792da4dc51a8",
+    "station-network.json": "2c77cd68dddefe1adc6997334d6e7f4be49270dcdc4de6cd364d2c90738cf8e7"
+  },
+  "references": [
+    {
+      "url": "https://www.instron.com/en/products/testing-systems/universal-testing-systems/6800-series/",
+      "scope": "Frame, ball screws, crosshead, load cell and controls; authored original geometry, no manufacturer CAD/textures/logos"
+    },
+    {
+      "url": "https://www.instron.com/en/resources/literature/68tm-5-dual-column-table-model-preinstallation-manual/",
+      "scope": "Web-extracted component/layout information; PDF pixel fetch unavailable, no full visual review claim"
+    }
+  ],
+  "render_adaptation": {
+    "parent": "reports/native-detailed-room-template-003",
+    "changes": [
+      {
+        "path": "/World/Bench3/Device/Looks/guardGlass/Shader",
+        "input": "opacity",
+        "before": 0.20000000298023224,
+        "after": 0.045
+      },
+      {
+        "path": "/World/Bench3/Device/Looks/guardGlass/Shader",
+        "input": "roughness",
+        "before": 0.15000000596046448,
+        "after": 0.025
+      }
+    ],
+    "all_physical_shapes_unchanged": true,
+    "scope": "Optical preview-surface parameter fork only; no experimental calibration or native image-quality qualification from construction"
+  }
+}

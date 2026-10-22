@@ -1,0 +1,365 @@
+{
+  "schema_version": "physical-station-network-1",
+  "id": "materials-detailed-architected-room-v1",
+  "stations": [
+    {
+      "id": "preparation",
+      "bench_center_m": [
+        4.3,
+        1.0,
+        0.41
+      ],
+      "bench_size_m": [
+        1.0,
+        1.4,
+        0.82
+      ],
+      "sample_position_m": [
+        3.85,
+        0.9,
+        0.856
+      ],
+      "dock_xy_m": [
+        3.3,
+        1.0
+      ]
+    },
+    {
+      "id": "measurement",
+      "bench_center_m": [
+        4.3,
+        3.0,
+        0.41
+      ],
+      "bench_size_m": [
+        1.0,
+        1.4,
+        0.82
+      ],
+      "sample_position_m": [
+        3.85,
+        3.2,
+        0.936
+      ],
+      "dock_xy_m": [
+        3.3,
+        3.0
+      ]
+    },
+    {
+      "id": "compression",
+      "bench_center_m": [
+        4.3,
+        5.0,
+        0.412
+      ],
+      "bench_size_m": [
+        1.0,
+        1.4,
+        0.824
+      ],
+      "sample_position_m": [
+        4.0525,
+        5.0,
+        0.844
+      ],
+      "dock_xy_m": [
+        3.3,
+        5.0
+      ]
+    },
+    {
+      "id": "archive",
+      "bench_center_m": [
+        4.3,
+        7.0,
+        0.41
+      ],
+      "bench_size_m": [
+        1.0,
+        1.4,
+        0.82
+      ],
+      "sample_position_m": [
+        3.85,
+        7.2,
+        0.856
+      ],
+      "dock_xy_m": [
+        3.3,
+        7.0
+      ]
+    }
+  ],
+  "transfer": {
+    "source": "preparation",
+    "destination": "measurement",
+    "waypoints_m": [
+      [
+        3.0,
+        1.0
+      ],
+      [
+        2.8,
+        1.0
+      ],
+      [
+        2.8,
+        2.5
+      ],
+      [
+        3.15,
+        3.0
+      ],
+      [
+        3.3,
+        3.0
+      ]
+    ]
+  },
+  "subsequent_transfers": [
+    {
+      "source": "measurement",
+      "destination": "compression",
+      "waypoints_m": [
+        [
+          3.0,
+          3.0
+        ],
+        [
+          2.8,
+          3.0
+        ],
+        [
+          2.8,
+          4.5
+        ],
+        [
+          3.15,
+          5.0
+        ],
+        [
+          3.3,
+          5.0
+        ]
+      ]
+    },
+    {
+      "source": "compression",
+      "destination": "archive",
+      "waypoints_m": [
+        [
+          3.0,
+          5.0
+        ],
+        [
+          2.8,
+          5.0
+        ],
+        [
+          2.8,
+          6.5
+        ],
+        [
+          3.15,
+          7.0
+        ],
+        [
+          3.3,
+          7.0
+        ]
+      ]
+    }
+  ],
+  "additional_transfers": [
+    {
+      "source": "compression",
+      "destination": "measurement",
+      "waypoints_m": [
+        [
+          3.0,
+          5.0
+        ],
+        [
+          2.8,
+          5.0
+        ],
+        [
+          2.8,
+          3.5
+        ],
+        [
+          3.15,
+          3.0
+        ],
+        [
+          3.3,
+          3.0
+        ]
+      ]
+    },
+    {
+      "source": "measurement",
+      "destination": "archive",
+      "waypoints_m": [
+        [
+          3.0,
+          3.0
+        ],
+        [
+          2.8,
+          3.0
+        ],
+        [
+          2.8,
+          6.5
+        ],
+        [
+          3.15,
+          7.0
+        ],
+        [
+          3.3,
+          7.0
+        ]
+      ]
+    }
+  ],
+  "transport_tcp_offset_m": [
+    0.3,
+    0.0,
+    0.95
+  ],
+  "environment_spacing_m": 14.0,
+  "dock_staging_clearance_m": 0.3,
+  "contact_partners": [
+    "Bench0",
+    "Bench1",
+    "Bench2",
+    "Bench3",
+    "Bench4",
+    "Bench5",
+    "Bench6",
+    "Bench7",
+    "RoomShell",
+    "CompressionPad",
+    "CompressionCrosshead",
+    "CompressionGuard",
+    "TargetTray",
+    "DiagnosticSupport",
+    "TransferPad1"
+  ],
+  "observer_camera": {
+    "eye_m": [
+      -6.0,
+      -3.0,
+      8.0
+    ],
+    "target_m": [
+      2.5,
+      4.0,
+      0.75
+    ],
+    "resolution_px": [
+      1200,
+      900
+    ]
+  },
+  "spatial_instrument": {
+    "station": "compression",
+    "archive_station": "archive",
+    "pad_prim": "CompressionPad",
+    "crosshead_prim": "CompressionCrosshead",
+    "lower_surface_z_m": 0.824,
+    "open_crosshead_z_m": 1.75,
+    "upper_offset_z_m": -0.16,
+    "material": {
+      "young_pa": 50000.0,
+      "poisson": 0.3,
+      "cells": 5
+    },
+    "representation": "rigid_handling_proxy_with_separate_spatial_process"
+  },
+  "compression_guard": {
+    "prim": "CompressionGuard",
+    "open_z_m": 1.99,
+    "closed_z_m": 1.09
+  },
+  "room": {
+    "size_m": [
+      12.0,
+      10.0
+    ],
+    "physical_route": [
+      "preparation",
+      "measurement",
+      "compression",
+      "archive"
+    ],
+    "workstations": [
+      {
+        "id": "preparation",
+        "process_connected": true
+      },
+      {
+        "id": "measurement",
+        "process_connected": true
+      },
+      {
+        "id": "compression",
+        "process_connected": true
+      },
+      {
+        "id": "archive",
+        "process_connected": true
+      },
+      {
+        "id": "printer_a",
+        "process_connected": false
+      },
+      {
+        "id": "printer_b",
+        "process_connected": false
+      },
+      {
+        "id": "supplies",
+        "process_connected": false
+      },
+      {
+        "id": "quarantine",
+        "process_connected": false
+      }
+    ],
+    "geometry_status": "Original unbranded detailed compression frame, two added monitored housing colliders; dynamic qualification required",
+    "process_limits": "Capped voxel-resolved synthetic elastic architectures, <=10% strain; rigid envelope handling collider, separate spatial process; no self-contact/fracture/plasticity calibration"
+  },
+  "spatial_architectures": [
+    {
+      "id": "bcc-porous-001",
+      "geometry": {
+        "type": "bcc",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "relative_radius": 0.16
+      },
+      "solid_density_kg_m3": 500.0
+    },
+    {
+      "id": "schwarz_p-porous-001",
+      "geometry": {
+        "type": "schwarz_p",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "level_band": 0.65
+      },
+      "solid_density_kg_m3": 500.0
+    }
+  ],
+  "instrument_detail": {
+    "schema_version": "native-instrument-detail-1",
+    "monitor": "compression_frame",
+    "live_readout": true
+  }
+}

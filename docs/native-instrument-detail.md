@@ -1,6 +1,6 @@
 # Detailed functional instrument development
 
-Updated 22 October 2026. Construction/interface checks and 389 software tests passed; complete native dynamic qualification is running.
+Updated 22 October 2026. The complete native two-room workflow passed 51 independent checks; broader device conversion remains open.
 
 ## Original model and real references
 
@@ -24,7 +24,7 @@ The existing emergency-stop representation is not an interactive native button. 
 - `reports/native-detailed-room-static-001/qualification.json` passed 12 construction checks: source/input hashes, original colliders unchanged, precisely two added monitored colliders, no external layer/texture dependencies, missing/actual readings, sibling isolation and actuator attachment.
 - Three focused interface tests passed, including out-of-range/NaN cases and direct inspection of rendered USD segments.
 
-The next required proof is an actual native two-room workflow with the detailed frame and online display, including captured room/instrument/panel views bound to solver output. Static construction and tests do not establish grasping, clearance, guard behavior, successful science or visual quality in Isaac.
+The original pending dynamic proof described here has now completed; see the completed qualification below. Static construction and tests alone do not establish grasping, clearance, guard behavior or successful science.
 
 Build and inspect:
 
@@ -35,4 +35,10 @@ vendor/IsaacLab/.venv/bin/python scripts/check_detailed_room.py --room reports/m
 
 All ten hackathon workstreams remain active. More detailed functional devices, independent room variations, useful model diagnosis/rehearsal and the remaining scientific providers are still required.
 
-The detailed two-room workflow started at 08:38 UTC on 22 October as `reports/native-room-spatial-detailed-001`. Both actual native displays initialized with setup indicators and dashes, and physical preparation began. Full physical/scientific and captured readout qualification remains pending. Software run 052 crashed by SIGSEGV; unchanged-source diagnostic run 053 passed all 389 tests. The unexplained failure is preserved.
+The detailed two-room workflow started at 08:38 UTC on 22 October as `reports/native-room-spatial-detailed-001`. Both actual native displays initialized with setup indicators and dashes. The full physical/scientific and captured readout qualification subsequently passed as recorded below. Software run 052 crashed by SIGSEGV; unchanged-source diagnostic run 053 passed all 389 tests. The unexplained failure is preserved.
+
+## Completed native qualification
+
+`native-room-spatial-detailed-001` completed at the recorded source version with 51/51 independent checks, two valid archived experiments, 106,328 shared physics steps and zero monitored robot/workstation contacts. Own-world scene segment readbacks, exact numerical values and native context/panel images were verified against each actual job trace. Both owned workers exited normally. The preserved current-source readiness snapshot accepts the complete-room and detailed-device gates.
+
+The separate optical template 004 reduces the guard's preview-surface opacity/roughness, preserving all physical shapes and physical material bindings (12 construction checks passed). Native visual qualification of that fork is part of the new distributed layout execution, not inherited from the detailed run above. Source/physics/data validation and optical presentation remain distinct.

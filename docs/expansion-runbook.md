@@ -375,3 +375,7 @@ OMNI_KIT_ACCEPT_EULA=yes vendor/IsaacLab/.venv/bin/python scripts/qualify_spatia
 ```
 
 The current owned run is `native-room-spatial-detailed-001`; inspect its launch record and real PID identity before acting. A timeout or progress file alone does not establish completion or liveness. The completed architecture run `native-room-spatial-architected-002` passed 45 checks and is retained independently.
+
+## Configured room variants
+
+See [room configuration](room-configuration.md). Compile/check a declared layout with `scripts/build_room_variant.py` and `scripts/check_room_variant.py`, then run the same full spatial workflow. After its core audit passes, run `scripts/audit_room_variant.py` to bind the physical trajectory and delivered waypoints to the compiled configuration. The current distributed run is `native-room-spatial-variant-distributed-001`; do not restart it merely because a poll expires. Its raw output is still being written.

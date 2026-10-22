@@ -11,7 +11,7 @@ p.add_argument('--native-campaign',default='reports/native-rehearsal-005',help='
 p.add_argument('--native-agent-session',default='native-session-local-agents-002',help='Explicit local-model episode session directory name under reports')
 p.add_argument('--native-materials-campaign',default='native-materials-campaign-002',help='Explicit native adaptive qualification; interrupted attempt 001 is preserved')
 p.add_argument('--native-room-run',default='native-room-development-004',help='Explicit furnished-room physical qualification; failed earlier attempts stay preserved')
-p.add_argument('--spatial-room-run',default='native-room-spatial-workflow-001',help='Explicit complete furnished-room spatial instrument qualification; fixtures cannot close this gate')
+p.add_argument('--spatial-room-run',default='native-room-spatial-detailed-001',help='Explicit complete furnished-room spatial instrument qualification; fixtures cannot close this gate')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -177,6 +177,17 @@ artifact('architected_complete_furnished_rooms','reports/native-room-spatial-arc
  'Fresh complete furnished-room execution of two distinct geometry-derived mass/inertia specimens, handled as rigid envelopes, followed by online spatial deformation and scientific scoring. Failed startup or in-progress motion cannot close this gate.')
 artifact('detailed_native_furnished_rooms','reports/native-room-spatial-detailed-001/spatial-room-audit.json',lambda d:spatial_room_bound(d,'native-room-spatial-detailed-001'),
  'Actual two-room execution with the detailed native frame and two extra monitored housing colliders, own-world force/height display segments, native instrument/panel views, online deformation, interlocks and scientific archive completion. Construction checks alone cannot close this gate.')
+def room_variant_bound(d):
+ folder=ROOT/'reports/native-room-spatial-variant-distributed-001/layout-audit'
+ if d.get('status')!='passed' or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
+ if not d.get('input_sha256') or not all((ROOT/name).resolve().is_relative_to(ROOT) and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items()):return False
+ sources={'audit_room_variant.py':ROOT/'scripts/audit_room_variant.py','build_room_variant.py':ROOT/'scripts/build_room_variant.py','room_layout.py':ROOT/'labenv/room_layout.py'}
+ if set(d.get('audit_sources_sha256',{}))!=set(sources):return False
+ if not all(hashlib.sha256(path.read_bytes()).hexdigest()==d['audit_sources_sha256'][name] and hashlib.sha256((folder/name).read_bytes()).hexdigest()==d['audit_sources_sha256'][name] for name,path in sources.items()):return False
+ core=json.loads((folder.parent/'spatial-room-audit.json').read_text())
+ return spatial_room_bound(core,folder.parent.name) and len(d.get('worlds',[]))>=2 and all(w.get('scientifically_valid')is True and w.get('compiled_detours',0)>0 and bool(w.get('cart_clearance_m')) for w in d['worlds'])
+artifact('distributed_native_room_configuration_and_detour','reports/native-room-spatial-variant-distributed-001/layout-audit/qualification.json',room_variant_bound,
+ 'Fresh two-world workflow in physically relocated ports with the actual declared aisle obstacle, exact compiled/delivered waypoints, sampled detour trajectory, per-step contact monitoring and scientific archive completion. Offline geometry planning, not unexpected-obstacle sensing or arbitrary-layout generalization.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

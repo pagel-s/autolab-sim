@@ -1,0 +1,238 @@
+{
+  "status": "built_unqualified",
+  "scope": "Compile translated device/port geometry and declared-obstacle native routes.",
+  "checks": [
+    {
+      "name": "Bench0_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "PickSample_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "Bench1_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "TargetTray_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "DiagnosticSupport_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "Bench3_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "CompressionPad_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "CompressionCrosshead_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "CompressionGuard_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "Bench2_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "TransferPad1_exact_declared_translation",
+      "passed": true
+    },
+    {
+      "name": "preserved_robot_joint_and_source_sample_initialization",
+      "passed": true
+    }
+  ],
+  "configuration": {
+    "schema_version": "native-room-layout-1",
+    "id": "materials-compact-room-v1",
+    "offsets_xy_m": {
+      "preparation": [
+        0.0,
+        0.0
+      ],
+      "measurement": [
+        0.2,
+        -0.3
+      ],
+      "compression": [
+        0.4,
+        -0.6
+      ],
+      "archive": [
+        -0.1,
+        -0.9
+      ]
+    },
+    "obstacles": []
+  },
+  "obstacle_map": [
+    {
+      "id": "Bench0",
+      "bounds_xy_m": [
+        3.8425000001490117,
+        0.37250000014901163,
+        4.757499999850989,
+        1.6274999998509885
+      ]
+    },
+    {
+      "id": "Bench1",
+      "bounds_xy_m": [
+        4.042500000149012,
+        2.0725000001490117,
+        4.957499999850988,
+        3.3274999998509887
+      ]
+    },
+    {
+      "id": "Bench2",
+      "bounds_xy_m": [
+        3.742500000149011,
+        5.472500000149012,
+        4.657499999850988,
+        6.727499999850988
+      ]
+    },
+    {
+      "id": "Bench3",
+      "bounds_xy_m": [
+        4.132499999813736,
+        3.967499999813736,
+        4.950000005960465,
+        4.832500000186265
+      ]
+    },
+    {
+      "id": "Bench4",
+      "bounds_xy_m": [
+        -1.4574999998509883,
+        0.3725000001490115,
+        -0.5425000001490117,
+        1.6274999998509885
+      ]
+    },
+    {
+      "id": "Bench5",
+      "bounds_xy_m": [
+        -1.4574999998509883,
+        3.372500000149012,
+        -0.5425000001490117,
+        4.627499999850988
+      ]
+    },
+    {
+      "id": "Bench6",
+      "bounds_xy_m": [
+        -1.457499999850988,
+        6.372500000149012,
+        -0.5425000001490119,
+        7.627499999850988
+      ]
+    },
+    {
+      "id": "Bench7",
+      "bounds_xy_m": [
+        6.542500000149012,
+        2.3725000001490115,
+        7.457499999850988,
+        3.6274999998509885
+      ]
+    },
+    {
+      "id": "/World/RoomShell/BackWall",
+      "bounds_xy_m": [
+        -3.0,
+        8.940000001341105,
+        9.0,
+        9.059999998658895
+      ]
+    },
+    {
+      "id": "/World/RoomShell/LeftWall",
+      "bounds_xy_m": [
+        -3.0599999986588955,
+        -1.0,
+        -2.9400000013411045,
+        9.0
+      ]
+    }
+  ],
+  "navigation_bounds_m": [
+    -3.0,
+    -1.0,
+    9.0,
+    9.0
+  ],
+  "source_room": "reports/native-detailed-room-template-004",
+  "original_port_count": 4,
+  "route_compilation": {
+    "provider": "declared_geometry_visibility_graph_v1",
+    "transit_radius_m": 0.55,
+    "corner_buffer_m": 0.02,
+    "straight_docking_half_extent_m": [
+      0.4,
+      0.36
+    ],
+    "scope": "Configuration geometry only; no online sensing, learned control or manipulation qualification",
+    "routes": [
+      {
+        "source": "preparation",
+        "destination": "measurement",
+        "path_length_m": 2.311724276862369,
+        "transit_waypoints": 2,
+        "straight_transit_blocked": false
+      },
+      {
+        "source": "measurement",
+        "destination": "compression",
+        "path_length_m": 2.3117242768623685,
+        "transit_waypoints": 2,
+        "straight_transit_blocked": false
+      },
+      {
+        "source": "compression",
+        "destination": "archive",
+        "path_length_m": 2.3797133361051848,
+        "transit_waypoints": 3,
+        "straight_transit_blocked": true
+      },
+      {
+        "source": "compression",
+        "destination": "measurement",
+        "path_length_m": 2.3117242768623685,
+        "transit_waypoints": 2,
+        "straight_transit_blocked": false
+      },
+      {
+        "source": "measurement",
+        "destination": "archive",
+        "path_length_m": 4.013209633175201,
+        "transit_waypoints": 2,
+        "straight_transit_blocked": false
+      }
+    ]
+  },
+  "source_sha256": {
+    "scripts/build_room_variant.py": "98b2c2cb849d4a7776fb75e81d47f76e6003b7be7e08e015167b84e3cb7f9dff",
+    "labenv/room_layout.py": "10827e86c747bcc82f49ae16d72d27344a849075d5401da01774ed072661ee9d"
+  },
+  "input_sha256": {
+    "configs/rooms/compact.room-layout.json": "4e164e2e02c7f4fa0d4c40fc0f704c8aab5ac8dde002cfe6bb25e9f91e567565",
+    "reports/native-detailed-room-template-004/native-room.usdc": "d64445a3d90b8d33d930c29a0045baf46bfb77c78f0563571c30792da4dc51a8",
+    "reports/native-detailed-room-template-004/station-network.json": "2c77cd68dddefe1adc6997334d6e7f4be49270dcdc4de6cd364d2c90738cf8e7"
+  },
+  "output_sha256": {
+    "native-room.usdc": "16a8eb3695c39362f7a5a62d962ad2e90f77c58042a792c4a85b178746588c9d",
+    "station-network.json": "030c41916b0142262b5e80b27025e00f86b24e94800cd3c8f36cd740dcbe9c96",
+    "layout.json": "4e164e2e02c7f4fa0d4c40fc0f704c8aab5ac8dde002cfe6bb25e9f91e567565"
+  }
+}
