@@ -1,13 +1,37 @@
 # Experiment runbook
 
-Current live view: [four furnished Arena laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).
+For model-selected undo/clear and explicit frozen rehearsal reads, see
+[editable procedure drafts](editable-procedure-drafts.md). Software qualification
+109 passed 561 tests. Actual local 14B revision probe 004 completed with 249
+independent provenance checks over 20 calls. It requested no rehearsal-world
+inspection and authored an incomplete four-command plan; there is no new recovery
+result. The [unchanged-plan handoff](editable-procedure-drafts.md#physical-continuation)
+completed at `native-room-probe-transfer-001`, under owner record
+`development-owned-qualification-021/launch.json`: 165 delivery checks passed,
+but all four experiments remain unscored after refused final acceptance. Separate
+review passed 11 chain checks and both workers exited. Matrix 004 (owner 022) is
+now executing on the same GPU lease.
+Preserve captured sources/inputs and verify exact
+PIDs/handles before acting. Earlier probe 003 and contact diagnostic 001 were
+interrupted while waiting; their failures remain unchanged.
+
+
+Recorded last-state view: [four furnished Arena laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).
 Select a laboratory, use **Whole room** or **Robot & recovery**, and pause/resume
-actual pose updates. CPU observer owner record:
-`reports/observer-native-range-010/launch.json`. GPU owner remains
-`reports/development-owned-qualification-016/launch.json`. The 76-check point-in-time
-assessment verifies observation/ownership, not full workflow success. The active
-run and its live bundle are published together after terminal cleanup. Software
-qualification 102 passed 548 tests on unchanged captured sources.
+inspection updates. CPU observer owner record:
+`reports/observer-native-range-011/launch.json`. Arena owner 016 has exited after
+signal 15, with native cleanup confirmed at `arena-interruption-review-002`.
+The 76-check point-in-time assessment verified earlier observation/ownership,
+not eventual workflow success. The viewer now reports no verified live owner
+and the native cancellation. No complete Arena qualification is claimed.
+
+The new [model-plan physical record](http://127.0.0.1:8788/room.html?bundle=native-room-live-008)
+uses live export 008. Its 76-check point-in-time assessment is
+`native-room-live-check-010`. Motion is by reference skills, the procedure is
+the exact original local-model revision. All four scientific outcomes are unscored;
+the viewer now reports no verified live owner and terminal status rather than
+claiming continuing execution. The export and assessment can be published after
+the verified owner exit.
 
 The [model decision observer](model-decisions-in-room-observer.md) now shows
 original explanations, released observations, selected commands and native

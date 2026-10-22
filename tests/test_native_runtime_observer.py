@@ -7,6 +7,23 @@ from labenv.native_runtime_observer import room_runtime
 
 
 class NativeRuntimeObserverTests(unittest.TestCase):
+    def test_probe_transfer_owner_requires_exact_execution_phase_and_parent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);transfer=root/'reports/transfer';physical=transfer/'execution/session/physical';physical.mkdir(parents=True)
+            (physical.parent/'session.json').write_text(json.dumps(dict(coordinator_pid=100,owned_pid=200,session_id='transfer-session')))
+            a=['python','-u',str(root/'scripts/execute_room_probe.py'),'--output',str(transfer)]
+            b=['python',str(root/'scripts/qualify_native_labs.py'),'--output',str(physical),'--control-session-id','transfer-session','--control-protocol','2']
+            identities={100:dict(command=a,start_ticks=10),200:dict(command=b,start_ticks=20)}
+            with patch('labenv.native_runtime_observer.process_identity',side_effect=identities.get),patch('labenv.native_runtime_observer.parent_pid',return_value=100):
+                self.assertTrue(room_runtime(root,physical)['both_processes_verified'])
+                a[-1]=str(transfer.parent/'another-transfer');self.assertFalse(room_runtime(root,physical)['both_processes_verified'])
+                a[-1]=str(transfer);b[-3]='another-session';self.assertFalse(room_runtime(root,physical)['both_processes_verified'])
+                b[-3]='transfer-session'
+                with patch('labenv.native_runtime_observer.parent_pid',return_value=999):self.assertFalse(room_runtime(root,physical)['both_processes_verified'])
+                wrong=transfer/'final-execution/session/physical';wrong.mkdir(parents=True)
+                (wrong.parent/'session.json').write_text((physical.parent/'session.json').read_text());b[3]=str(wrong)
+                self.assertFalse(room_runtime(root,wrong)['both_processes_verified'])
+
     def test_upstream_arena_owner_requires_exact_output_uuid_and_native_child(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);physical=root/'reports/arena/session/physical';physical.mkdir(parents=True)

@@ -9,7 +9,7 @@ import json
 
 from .native_control_audit import contains_private_fields
 
-PRESENTATIONS=('structured-json-1','evidence-ledger-2','evidence-ledger-3')
+PRESENTATIONS=('structured-json-1','evidence-ledger-2','evidence-ledger-3','evidence-ledger-4')
 
 
 def private_fields(value):
@@ -46,7 +46,7 @@ def actor_messages(observation,task,menu):
             choices={i:c for i,c in enumerate(menu)})))]
 
 
-def author_messages(task,commands,history,menu,*,previous=None,world_count=0,view=None,max_commands=20,max_decisions=32,draft_view=None):
+def author_messages(task,commands,history,menu,*,previous=None,world_count=0,view=None,max_commands=20,max_decisions=32,draft_view=None,editing=False,last_edit=None,inspection_receipts=None):
     packet=dict(task=deepcopy(task),draft_commands=deepcopy(commands),previous_plan=deepcopy(previous),
         most_recent_requested_public_rehearsal_world=deepcopy(view))
     if private_fields(packet):raise ValueError('Private fields cannot enter draft workspace')
@@ -61,4 +61,14 @@ def author_messages(task,commands,history,menu,*,previous=None,world_count=0,vie
     if any(c.get('tool')=='inspect_draft' for c in menu):
         if private_fields(draft_view):raise ValueError('Private fields in draft inspection')
         messages.insert(-1,dict(role='user',content=json.dumps(dict(optional_draft_tool='inspect_draft checks the current prefix against declared operational contracts. It does not run physics, guarantee safety or assess measurement validity. It never edits commands. Its report is available only if you request it.',last_requested_draft_inspection=deepcopy(draft_view)))))
+    if editing:
+        if private_fields([last_edit,inspection_receipts]):raise ValueError('Only public draft edits and read receipts accepted')
+        messages[0]['content']='Author an executable procedure in an unexecuted draft. Append a command, explicitly undo its last command, or clear the draft yourself. No edit executes a device or changes a past experiment. Choose your own diagnostics and final procedure. No recovery sequence or scientific verdict is supplied.'
+        messages[2]['content']=f'Current unexecuted draft ({len(commands)} commands):\n{ledger}\n\nAppend or explicitly edit this draft. Selecting accept_result appends that terminal command and finishes drafting; it does not execute or validate the draft.\n'+json.dumps(dict(previous_plan=previous,most_recent_requested_public_rehearsal_world=view))
+        messages.insert(-1,dict(role='user',content=json.dumps(dict(
+            draft_tools='undo_last_draft_command removes exactly the last drafted command; clear_draft removes all drafted commands. Empty edits return no_effect. Each choice consumes one authoring decision. Device choices stay available; an append at capacity is refused without a replacement.',
+            rehearsal_records=('Rehearsal has already produced these frozen input records. Reading a world again returns that same record; it does not run, resume or wait for an experiment. completed=false denotes incomplete workflow operations in the recorded run, not an unfinished read. No new observation arrives by rereading.' if world_count else 'No rehearsal records are supplied to this initial draft. Its commands have not executed.'),
+            inspection_receipts=deepcopy(inspection_receipts or []),last_requested_draft_edit=deepcopy(last_edit),
+            requested_inspection_matches_current_draft=None if draft_view is None else [r['command'] for r in draft_view['operations']]==commands,
+            selection_ledger=[dict(decision=i,selected=deepcopy(r['selected'])) for i,r in enumerate(history)]))))
     return messages

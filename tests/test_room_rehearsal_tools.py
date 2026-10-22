@@ -139,5 +139,47 @@ class RoomRehearsalToolTests(unittest.TestCase):
         validate_physical_cases(dev,4);validate_physical_cases(evaluation,4)
         self.assertFalse({c['id'] for c in dev['cases']}&{c['id'] for c in evaluation['cases']})
 
+    def test_explicit_v4_edits_preserve_unsafe_choices_and_stale_requested_inspection(self):
+        task=planning_task(self.network,presentation='evidence-ledger-4')
+        self.selections=[self.append('weigh'),dict(tool='inspect_draft'),dict(tool='undo_last_draft_command'),
+            self.append('spatial_compression',strain=.25),dict(tool='clear_draft'),self.append('accept_result'),dict(tool='execute_final')]
+        author=RoomProcedureAuthor(self.model,self.output,task,presentation='evidence-ledger-4');plan=author.run();author.request_rehearsal(plan)
+        self.assertEqual(plan['commands'],[dict(action='accept_result')])
+        report=json.loads(self.output.read_text());checks,_=assess_author(report,task,'unit-stub-only');self.assertTrue(all(c['passed']for c in checks),checks)
+        packet=next(json.loads(m['content'])for m in report['decisions'][3]['messages']if m['role']=='user'and m['content'].startswith('{')and '"requested_inspection_matches_current_draft"'in m['content'])
+        self.assertFalse(packet['requested_inspection_matches_current_draft'])
+        for row in report['decisions']:self.assertIn(self.append('spatial_compression',strain=.25),row['choices'])
+        report['decisions'][2]['draft_edit']['commands_after']=[dict(action='withdraw_support')]
+        checks,_=assess_author(report,task,'unit-stub-only');self.assertFalse(all(c['passed']for c in checks))
+
+    def test_v4_capacity_refusal_allows_model_selected_undo_without_inserted_acceptance(self):
+        task=planning_task(self.network,presentation='evidence-ledger-4')
+        self.selections=[self.append('weigh')]*21+[dict(tool='undo_last_draft_command'),self.append('accept_result'),dict(tool='execute_final')]
+        author=RoomProcedureAuthor(self.model,self.output,task,presentation='evidence-ledger-4');plan=author.run();author.request_rehearsal(plan)
+        self.assertEqual(plan['commands'],[dict(action='weigh')]*19+[dict(action='accept_result')])
+        report=json.loads(self.output.read_text());self.assertEqual(report['decisions'][20]['draft_append_result']['status'],'refused')
+        self.assertEqual(len(report['decisions']),23)
+        checks,_=assess_author(report,task,'unit-stub-only');self.assertTrue(all(c['passed']for c in checks),checks)
+
+    def test_v4_frozen_reread_receipts_do_not_create_new_physics_or_extra_credit(self):
+        task=planning_task(self.network,presentation='evidence-ledger-4')
+        previous=dict(schema_version='native-scientific-plan-1',commands=[dict(action='accept_result')])
+        self.selections=[dict(tool='inspect_rehearsal_world',world=1),dict(tool='inspect_rehearsal_world',world=1),dict(tool='undo_last_draft_command'),self.append('accept_result')]
+        author=RoomProcedureAuthor(self.model,self.output,task,previous=previous,rehearsal=self.public,presentation='evidence-ledger-4');author.run()
+        report=json.loads(self.output.read_text());a=report['decisions'][0]['rehearsal_inspection_receipt'];b=report['decisions'][1]['rehearsal_inspection_receipt']
+        self.assertFalse(a['identical_to_previous_read']);self.assertTrue(b['identical_to_previous_read']);self.assertEqual(b['request_number_for_world'],2)
+        self.assertEqual(a['record_sha256'],b['record_sha256']);self.assertFalse(b['advances_execution'])
+        self.assertEqual(report['decisions'][2]['draft_edit']['status'],'no_effect')
+        checks,_=assess_author(report,task,'unit-stub-only',previous=previous,rehearsal=self.public);self.assertTrue(all(c['passed']for c in checks),checks)
+        with self.assertRaises(ValueError):author.request_rehearsal(report['plan'])
+        report['decisions'][1]['rehearsal_inspection_receipt']['advances_execution']=True
+        checks,_=assess_author(report,task,'unit-stub-only',previous=previous,rehearsal=self.public);self.assertFalse(all(c['passed']for c in checks))
+
+    def test_historical_v3_wire_prompts_stay_identical_after_edit_tools_are_added(self):
+        record=json.loads((ROOT/'reports/room-decision-workspace-002/author.json').read_text())
+        task=planning_task(self.network,presentation='evidence-ledger-3')
+        checks,_=assess_author(record,task,'qwen3-14b-nf4');self.assertTrue(all(c['passed']for c in checks),checks)
+        self.assertNotIn(dict(tool='clear_draft'),authoring_menu(task,0,presentation='evidence-ledger-3'))
+
 
 if __name__=='__main__':unittest.main()

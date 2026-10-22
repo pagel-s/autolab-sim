@@ -25,26 +25,31 @@ from labenv.room_rehearsal_author import RoomProcedureAuthor,planning_task
 from labenv.room_rehearsal_tool_audit import assess_author
 from scripts.run_native_session_agents import CHECKPOINTS
 from labenv.room_decision_workspace import PRESENTATIONS
+from labenv.room_revision_context import load_revision_context
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--checkpoint',choices=CHECKPOINTS,default='14b');p.add_argument('--model-port',type=int,default=8790)
-    p.add_argument('--public-presentation',choices=PRESENTATIONS[1:],default='evidence-ledger-2');a=p.parse_args()
+    p.add_argument('--public-presentation',choices=PRESENTATIONS[1:],default='evidence-ledger-2')
+    p.add_argument('--revision-from',type=Path,help='Completed audited physical phase supplying its original plan and fixed public records; no new physical execution')
+    a=p.parse_args()
     if not 1<=a.model_port<=65535:p.error('Valid localhost port required')
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     names=('room_decision_workspace.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','room_agent.py','room_agent_audit.py','native_agent.py','room_planning.py','room_scientific.py','native_control_audit.py','model_choice.py','remote_model.py','owned_local_model.py','choice_reasoning.py','gpu_lease.py')
-    names=(*names,'room_draft_contract.py')
+    names=(*names,'room_draft_contract.py','room_draft_revision.py','room_revision_context.py','room_worlds.py','room_architectures.py','architected_geometry.py')
     sources=[Path(__file__),*(ROOT/'labenv'/n for n in names),ROOT/'scripts/serve_local_quantized_agent.py',ROOT/'scripts/run_native_session_agents.py']
     for source in sources:(out/source.name).write_bytes(source.read_bytes())
     model,_,revision=CHECKPOINTS[a.checkpoint]
     report=dict(status='preparing',scope=__doc__,started_utc=datetime.now(timezone.utc).isoformat(),model=model,model_revision=revision,
         local_models_only=True,public_presentation=a.public_presentation,physical_execution=False,scientific_task_completion_evaluated=False,
-        coordinator_pid=os.getpid(),source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources},input_sha256={},replay_cases=[])
+        coordinator_pid=os.getpid(),source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources},input_sha256={},replay_cases=[],frozen_probe_inputs_sha256={})
     def save():
         tmp=out/'probe.tmp';tmp.write_text(json.dumps(report,indent=2)+'\n');tmp.replace(out/'probe.json')
     def guard():
         if any(hashlib.sha256(s.read_bytes()).hexdigest()!=report['source_sha256'][s.name] for s in sources):raise RuntimeError('Probe sources changed')
+        if any(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=sha for name,sha in report['input_sha256'].items()):raise RuntimeError('Original probe inputs changed while queued or executing')
+        if any(hashlib.sha256((out/name).read_bytes()).hexdigest()!=sha for name,sha in report['frozen_probe_inputs_sha256'].items()):raise RuntimeError('Frozen revision inputs changed')
     def stop(signum,_frame):raise KeyboardInterrupt(f'Owned workspace probe interrupted {signum}')
     signal.signal(signal.SIGINT,stop);signal.signal(signal.SIGTERM,stop)
     base=ROOT/'reports/native-room-model-episodes-001'
@@ -59,6 +64,15 @@ def main():
         report['replay_cases'].append(case)
         for f in (source,network):report['input_sha256'][str(f.relative_to(ROOT))]=hashlib.sha256(f.read_bytes()).hexdigest()
     network=json.loads((network_base/'world-0/station-network.json').read_text())
+    context=None
+    if a.revision_from:
+        try:
+            context=load_revision_context(a.revision_from,ROOT);network=context['network'];report['input_sha256'].update(context['input_sha256'])
+            names=dict(previous_plan='frozen-revision-plan.json',public_rehearsal='frozen-revision-public.json',network='frozen-author-network.json')
+            for key,value in (('previous_plan',context['previous']),('public_rehearsal',context['rehearsal']),('network',network)):
+                target=out/names[key];target.write_text(json.dumps(value,indent=2)+'\n');report['frozen_probe_inputs_sha256'][names[key]]=hashlib.sha256(target.read_bytes()).hexdigest()
+            report['revision_context']=dict(source_phase=context['source_phase'],**names)
+        except BaseException as exc:report.update(status='failed',error=repr(exc));save();raise
     save();expected=[];checks=[]
     lease=GpuLease(ROOT/'reports/.lab-gpu-owner.lock')
     try:
@@ -66,14 +80,16 @@ def main():
         with OwnedLocalModel(out/'model',lease,checkpoint=a.checkpoint,port=a.model_port) as owned:
             report['owned_model_pid']=owned.process.pid;save()
             remote=RemoteTextModel(f'http://127.0.0.1:{a.model_port}/v1',model,key_environment='AUTOLAB_LOCAL_NO_KEY')
-            author=RoomProcedureAuthor(remote,out/'author.json',planning_task(network,presentation=a.public_presentation),presentation=a.public_presentation)
+            author=RoomProcedureAuthor(remote,out/'author.json',planning_task(network,presentation=a.public_presentation),presentation=a.public_presentation,
+                **(dict(previous=context['previous'],rehearsal=context['rehearsal'])if context else {}))
             try:
-                plan=author.run();requested=author.request_rehearsal(plan)
+                plan=author.run();requested=author.request_rehearsal(plan)if context is None else False
                 report.update(authorship_status='authored',plan=plan,rehearsal_requested=requested)
             except ValueError as exc:report.update(authorship_status='failed',authorship_error=repr(exc))
             author_record=json.loads((out/'author.json').read_text())
             if report['authorship_status']=='authored':
-                rows,_=assess_author(author_record,planning_task(network,presentation=a.public_presentation),model);checks.extend(rows)
+                rows,_=assess_author(author_record,planning_task(network,presentation=a.public_presentation),model,
+                    **(dict(previous=context['previous'],rehearsal=context['rehearsal'])if context else {}));checks.extend(rows)
             for row in [*author_record['decisions'],*([author_record['rehearsal_choice']] if 'rehearsal_choice'in author_record else [])]:
                 expected.extend(request_identity(call,model) for call in row.get('calls',[]) if call.get('status')=='completed')
             save()

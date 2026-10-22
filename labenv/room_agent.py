@@ -33,7 +33,7 @@ def command_menu(task,world,revision):
 
 def public_messages(observation,task,menu,history,*,presentation='structured-json-1'):
     if presentation not in PRESENTATIONS:raise ValueError('Unknown public presentation')
-    if presentation in ('evidence-ledger-2','evidence-ledger-3'):return actor_messages(observation,task,menu)
+    if presentation in ('evidence-ledger-2','evidence-ledger-3','evidence-ledger-4'):return actor_messages(observation,task,menu)
     episode=next(o for o in observation['observations'] if o['type']=='episode')
     if contains_private_fields(observation):raise ValueError('Private evaluator fields are not public observations')
     packet=dict(task=deepcopy(task),observation=deepcopy(observation),previous_public_decisions=deepcopy(history[-8:]),

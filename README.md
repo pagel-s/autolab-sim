@@ -1,11 +1,28 @@
 # Autonomous lab benchmark — materials and biology
 
-**Watch the current four-room Arena validation:** [live furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).
+New [editable procedure drafts](docs/editable-procedure-drafts.md) let the model
+undo/clear its own unexecuted prefix and identify repeated frozen rehearsal reads.
+Exact edits and input identities are independently checked; no recovery is supplied.
+Current software qualification 110 passed **561 tests**. Actual local 14B revision
+probe 004 passed **249 independent provenance checks over 20 calls**, but selected
+no rehearsal-record inspection and authored another incomplete procedure. No
+recovery benefit is claimed. Its exact unchanged procedure completed physical
+execution in four fresh furnished rooms at `native-room-probe-transfer-001`:
+**165 delivery checks passed; all four experiments remain unscored**. Separate
+review verified 11 authorship-to-physics chain checks and clean owned shutdown.
+Paired contact
+diagnostic 002 completed with a 64-check read-only evidence review: elastic residual
+height error improved from 2.39% to 0.75%, but numerical qualification remains open.
+The unchanged-acceptance matrix 004 is running. Earlier failures are preserved.
+
+
+**Inspect the interrupted four-room Arena attempt:** [furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-007).
 Actual native poses/cameras and exact OS ownership passed 76 point-in-time checks.
 Whole-room/robot focus, world selection and pause/resume were reviewed in the browser.
-Complete Arena execution remains pending. This local live bundle and assessment
-will be published with the owning run after it stops; current code is available.
-Latest unchanged-source regression: **548 tests passed**.
+Attempt 002 received signal 15 during its second episodes and stopped at
+183,145 physics steps. Exact workers exited; its first-epoch three valid archives
+and intentional unscored control do not qualify the complete eight-episode run.
+The viewer now identifies the stopped workers and shows last recorded poses.
 
 **New: [actual model decisions inside the furnished room](docs/model-decisions-in-room-observer.md).**
 [Open the decision replay](http://127.0.0.1:8788/room.html?bundle=native-room-model-observer-001)
@@ -22,8 +39,8 @@ compression transfer and a fresh reweigh. This is interface evidence, not useful
 physical rehearsal. The version-3 full-room campaign physically rehearsed that draft in four rooms
 (four unscored outcomes, 165 execution checks) and then exhausted revision decisions.
 All 78 calls and the failed combined assessment are retained; no final execution ran.
-The first Arena attempt received a termination signal during setup and stopped
-with confirmed cleanup; a fresh attempt is now running. NVIDIA license
+Both Arena attempts received termination signals and stopped
+with confirmed cleanup; complete upstream runner qualification remains open. NVIDIA license
 approval was explicitly received and runner import passed. Native Arena manager
 registration remains open.
 
@@ -73,7 +90,7 @@ provides a public Gymnasium VectorEnv, independent reset scheduling, stationary
 unmasked skills and preserved terminal observations. CPU contracts/audits pass;
 explicit SDK license approval and the actual upstream runner import are now
 recorded at `reports/arena-runtime-import-002`. First native attempt 001 was interrupted during initial reset; fresh attempt
-`native-room-arena-runner-002` is running after the model campaign exited. The external bridge does not register the scene in
+`native-room-arena-runner-002` was interrupted during the second episodes. The external bridge does not register the scene in
 Arena's native manager/action-manager environment.
 
 Latest physical qualification: [native range-based online recovery](docs/native-range-navigation.md). Complete attempt 009 passed **118 checks**, with **two valid archived experiments over 134,184 shared physics steps**. Both robots performed sensor-selected cart detours, diagnostic reweighing and guarded 3D compression, with zero monitored workstation-contact peaks and clean owned shutdown. Masses changed from 3.23 → 8.75 g and 3.05 → 8.26 g after the physical intervention. This uses reference controllers. Earlier failures, including attempt 008's interrupted archive transport, remain retained and unrescored.
@@ -212,12 +229,13 @@ broader embodied recovery and the full control-room frontend remain open.
 
 Use the [execution tracker](docs/expansion-status.md) and [experimental runbook](docs/expansion-runbook.md) for the current work. The goal is **Rehearse before you experiment**: evaluate whether an agent can use independent simulation to protect the scientific validity of its final laboratory experiment.
 
-The [readiness audit](reports/lab-readiness.json) now passes **60 of 64 named gates**.
-Three remain failed: reliable local-agent scientific completion, useful native
-visual recovery and the earlier scientific-recovery stretch closure. External
-reproduction is deferred. These bounded gates do not close all ten workstreams.
-Eight complete native GPU-batched labs, contact-based mobile recovery, numerical
-instrument coupling and current browser lifecycle controls are qualified.
+The refreshed [readiness audit](reports/lab-readiness.json) passes **53 of 91 named
+gates**; 36 do not pass and two are pending, including deferred external
+reproduction. This current-source assessment leaves historical/version-bound
+runs separate: old source hashes do not automatically qualify revised interfaces.
+Useful furnished-room model recovery, useful visual recovery, complete upstream
+Arena execution and cyclic MPM numerical qualification remain open. These bounded
+gates do not close all ten workstreams.
 
 The earlier twelve-case study recorded zero fatal motion errors or unintended
 contacts, with scientifically valid counts of direct 1/4, extra reasoning 2/4 and

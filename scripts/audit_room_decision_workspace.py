@@ -12,20 +12,25 @@ from labenv.room_agent import public_messages,command_menu,room_task
 from labenv.room_agent_audit import request_identity
 from labenv.room_rehearsal_author import planning_task
 from labenv.room_rehearsal_tool_audit import assess_author
+from labenv.room_scientific import public_room_evidence
+from labenv.room_worlds import load_bundle
 
 
 def audit_run(folder):
     folder=Path(folder).resolve();checks=[];files={};expected=[];error=None
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
-    def read(path,lines=False):
+    def bind(path):
         path=Path(path).resolve()
         if not path.is_relative_to(ROOT):raise ValueError('Workspace evidence escaped repository')
         raw=path.read_bytes();files[str(path.relative_to(ROOT))]=hashlib.sha256(raw).hexdigest()
+        return raw
+    def read(path,lines=False):
+        raw=bind(path)
         return [json.loads(line) for line in raw.splitlines() if line] if lines else json.loads(raw)
     try:
         probe=read(folder/'probe.json')
         presentation=probe['public_presentation']
-        check('executed_inference_only_without_physical_success_claim',probe['status']=='executed' and probe['physical_execution']is False and probe['scientific_task_completion_evaluated']is False and presentation in ('evidence-ledger-2','evidence-ledger-3'))
+        check('executed_inference_only_without_physical_success_claim',probe['status']=='executed' and probe['physical_execution']is False and probe['scientific_task_completion_evaluated']is False and presentation in ('evidence-ledger-2','evidence-ledger-3','evidence-ledger-4'))
         for name,sha in probe['source_sha256'].items():
             path=folder/name
             check('preserved_source_'+name,hashlib.sha256(path.read_bytes()).hexdigest()==sha)
@@ -33,10 +38,26 @@ def audit_run(folder):
         original=ROOT/'reports/native-room-model-episodes-001';worlds=original/'session/frozen-worlds'
         check('predeclared_developmental_case_set',[r['id'] for r in probe['replay_cases']]==[f'world-{w}-decision-{i}' for w,i in [(0,0),(0,3),(0,11),(1,11),(2,11),(3,11)]])
         for name,sha in probe['input_sha256'].items():
-            path=(ROOT/name).resolve();read(path);check('original_input_'+name,files[str(path.relative_to(ROOT))]==sha)
+            path=(ROOT/name).resolve();bind(path);check('original_input_'+name,files[str(path.relative_to(ROOT))]==sha)
         author=read(folder/'author.json');network=read(worlds/'world-0/station-network.json')
-        rows,calls=assess_author(author,planning_task(network,presentation=presentation),probe['model']);checks.extend(rows);expected.extend(calls)
-        check('reported_authorship_and_rehearsal_choice_are_actual',probe.get('authorship_status')=='authored' and probe.get('plan')==author['plan'] and probe.get('rehearsal_requested')is author['rehearsal_requested'])
+        previous=None;rehearsal=None
+        for name,sha in probe.get('frozen_probe_inputs_sha256',{}).items():check('frozen_probe_input_'+name,hashlib.sha256(bind(folder/name)).hexdigest()==sha)
+        if probe.get('revision_context'):
+            context=probe['revision_context'];phase=(ROOT/context['source_phase']).resolve()
+            if not phase.is_relative_to(ROOT/'reports'):raise ValueError('Revision phase escaped reports')
+            physical=read(phase/'session/physical/qualification.json');owner=read(phase/'session/session.json');audit=read(phase/'room-plan-audit.json');execution=read(phase/'qualification.json')
+            check('revision_uses_audited_terminal_physics_not_live_or_unscoped_records',audit['execution_integrity_passed']is True and audit['checks'] and all(c['passed']for c in audit['checks']) and audit['status']in('passed','qualified_with_truncations','invalid_science')
+                and physical['status']=='evaluated' and physical['all_episodes_terminal']is True and physical.get('error')is None and owner['status']=='completed' and owner['returncode']==0 and owner['shutdown']['stopped']is True and execution['status']=='executed')
+            for name,sha in audit['input_sha256'].items():
+                path=(phase/name).resolve()
+                if not path.is_relative_to(phase):raise ValueError('Audited revision evidence escaped owning phase')
+                check('revision_audited_'+name,hashlib.sha256(bind(path)).hexdigest()==sha)
+            previous=read(folder/context['previous_plan']);rehearsal=read(folder/context['public_rehearsal']);network=read(folder/context['network'])
+            source_plan=read(phase/'plan.json');source_public=read(phase/'public-observations.json');bundle=load_bundle(phase/'session/frozen-worlds/worlds.json',physical['num_envs'])
+            check('exact_original_plan_and_public_only_revision_observations',previous==source_plan and hashlib.sha256((phase/'plan.json').read_bytes()).hexdigest()==execution['plan_sha256'] and rehearsal==source_public==public_room_evidence(physical) and network==bundle['networks'][0])
+        rows,calls=assess_author(author,planning_task(network,presentation=presentation),probe['model'],previous=previous,rehearsal=rehearsal);checks.extend(rows);expected.extend(calls)
+        check('reported_authorship_and_rehearsal_choice_are_actual',probe.get('authorship_status')=='authored' and probe.get('plan')==author['plan'] and
+            (probe.get('rehearsal_requested')is author['rehearsal_requested']if previous is None else probe.get('rehearsal_requested')is False and 'rehearsal_requested'not in author))
         for case in probe['replay_cases']:
             world=case['observation']['id'];index=int(case['id'].rsplit('-',1)[1]);historical=read(original/f'agent-world-{world}-epoch-0.json')['decisions'][index]
             task=room_task(read(worlds/f'world-{world}/station-network.json'))
@@ -66,7 +87,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--probe',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);source=Path(__file__).read_bytes();(out/Path(__file__).name).write_bytes(source)
     result=audit_run(a.probe);result['audit_source_sha256']=hashlib.sha256(source).hexdigest()
-    helpers=('room_decision_workspace.py','room_draft_contract.py','room_agent.py','room_agent_audit.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','model_choice.py','room_planning.py','native_control_audit.py')
+    helpers=('room_decision_workspace.py','room_draft_contract.py','room_draft_revision.py','room_revision_context.py','room_worlds.py','room_architectures.py','architected_geometry.py','room_agent.py','room_agent_audit.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','room_scientific.py','model_choice.py','room_planning.py','native_control_audit.py')
     result['audit_sources_sha256']={}
     for name in helpers:
         raw=(ROOT/'labenv'/name).read_bytes();(out/name).write_bytes(raw);result['audit_sources_sha256'][name]=hashlib.sha256(raw).hexdigest()

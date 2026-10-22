@@ -1,5 +1,9 @@
 # Public decision workspace
 
+Optional [version-4 editable drafting](editable-procedure-drafts.md) adds explicit
+undo/clear, frozen-record receipts and a source-bound offline revision probe. Its
+new model validation is queued; version-2/3 results below remain historical.
+
 Updated 22 October 2026. Optional `evidence-ledger-2` separates device capabilities,
 the ordered draft or released state, and selectable operations. It supplies no
 recovery procedure, action mask, inferred validity or evaluator truth. The

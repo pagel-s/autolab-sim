@@ -49,7 +49,7 @@ def main():
     for label,data in cases.items():(out/f'frozen-{label}-cases.json').write_text(json.dumps(data,indent=2)+'\n')
     frozen=[out/'frozen-worlds/worlds.json',*(out/'frozen-worlds'/n for n in bundle['manifest']['files_sha256']),*(out/f'frozen-{label}-cases.json' for label in cases)]
     names=('room_rehearsal_author.py','room_rehearsal_session.py','room_decision_workspace.py','room_rehearsal_tool_audit.py','room_plan_session.py','room_agent_audit.py','room_agent.py','native_agent.py','room_planning.py','room_plan_audit.py','room_episode_audit.py','room_scientific.py','room_worlds.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py','owned_local_model.py','remote_model.py','owned_job_dependency.py','model_choice.py','choice_reasoning.py','gpu_lease.py')
-    names=(*names,'room_draft_contract.py')
+    names=(*names,'room_draft_contract.py','room_draft_revision.py')
     sources=[Path(__file__),*(ROOT/'labenv'/n for n in names),*(ROOT/'scripts'/n for n in ('run_room_session_agents.py','run_native_session_agents.py','serve_local_quantized_agent.py','audit_room_world_scene.py'))]
     for s in sources:(out/s.name).write_bytes(s.read_bytes())
     model,_,revision=CHECKPOINTS[a.checkpoint]

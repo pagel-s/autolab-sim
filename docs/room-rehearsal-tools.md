@@ -1,5 +1,11 @@
 # Model-chosen rehearsal and public inspection in furnished laboratories
 
+Optional [version-4 editable drafting](editable-procedure-drafts.md) supports
+model-selected undo/clear and exact frozen-record reread receipts. Existing menus
+and default retain their versions. Validate current-source offline authoring
+before another physical campaign; no revision success is inferred from software
+checks.
+
 An additional opt-in [public draft-inspection tool](protocol-draft-inspection.md)
 is available as `--public-presentation evidence-ledger-3`. It checks declared
 operational constraints only when the model requests it, retains uncertainty

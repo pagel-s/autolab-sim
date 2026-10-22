@@ -1,5 +1,40 @@
 # Cyclic material physics — experimental, not qualified
 
+The controlled probe `mpm-contact-basis-paired-002` completed after exact
+local-model revision owner 019 exited. Interrupted predecessor 001 is preserved;
+it produced no solver results. The fresh run compared an S2 control and particle-based `pic8`
+contact with the same captured production/SDK implementation, original materials,
+packing, 1/240 s timestep, 1000-iteration budget and 4 s loading/unloading cycle.
+Only collider interpolation changes. The launcher records every solver report,
+independently recomputes cycle work/height and measures actual centre/parcel
+intrusion at the end of loading. This diagnostic does not replace the original
+recovery, timestep/resolution and duplicate-world matrix. No numerical result,
+new acceptance definition or native instrument integration is claimed from this
+comparison. Each case captured 960 solves; S2/pic8 reached the unchanged
+1000-iteration budget 822/759 times. Read-only review
+`mpm-contact-basis-review-001` independently recomputed work, height and actual
+parcels from hashed solver records and passed **64 evidence checks**.
+
+| Elastic-control observation | S2 | Particle contact (`pic8`) |
+| --- | ---: | ---: |
+| Signed residual height strain | −0.023889 | −0.007486 |
+| Peak particle-centre intrusion at end of loading | 1.449 mm | 0.219 mm |
+| Peak parcel-extent intrusion at end of loading | 3.416 mm | 1.555 mm |
+| Loading platen work | 0.029561 J | 0.016573 J |
+
+These diagnostic improvements do not establish convergence. Full matrix
+`mpm-cyclic-matrix-004` is running under exact owner 022, after model-plan
+physical transfer owner 021 exited. It uses the original
+elastic recovery, plastic contrast, independent duplicate world, timestep and
+resolution limits, with PIC/pic8/1000 iterations. Native coupling and empirical
+validity remain open even if that matrix eventually passes.
+
+```bash
+vendor/IsaacLab-Arena/.venv/bin/python scripts/probe_mpm_contact_basis.py \
+  --after-owner-record reports/development-owned-qualification-019/launch.json \
+  --output reports/my-contact-basis-diagnostic
+```
+
 The 5000-iteration PIC/S2 diagnostic completed at
 `reports/mpm-solver-diagnostics-iterations-5000-001`. It captured all 960 reports;
 800 reached the iteration budget. Largest reported L2/Linf decreased to

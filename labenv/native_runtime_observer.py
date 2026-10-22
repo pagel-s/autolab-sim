@@ -39,6 +39,9 @@ def room_runtime(root,physical):
     if script(a) in nested_scripts:
         owns_phase=(output is not None and absolute(output)==physical.parent.parent.parent
             and physical.parent.parent.name in ('development-rehearsal','final-execution'))
+    if script(a)==root/'scripts/execute_room_probe.py':
+        owns_phase=(output is not None and absolute(output)==physical.parent.parent.parent
+            and physical.parent.parent.name=='execution')
     verified=(owns_phase
               and script(b)==root/'scripts/qualify_native_labs.py' and native_output is not None and absolute(native_output)==physical
               and argument(b,'--control-session-id')==session and argument(b,'--control-protocol')=='2'

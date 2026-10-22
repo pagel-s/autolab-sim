@@ -1,0 +1,63 @@
+{
+  "status": "failed",
+  "profile": "room_episodes",
+  "episode_profile": "reset",
+  "stage": "workflow",
+  "controller": "public_sensor_reference",
+  "interface": "arena_external_full_room_runner",
+  "native_action_manager_registration": false,
+  "num_worlds": 4,
+  "episodes_per_world": 2,
+  "command_budget": 12,
+  "coordinator_pid": 3425811,
+  "started_utc": "2026-10-22T19:38:26.449107+00:00",
+  "source_sha256": {
+    "qualify_room_arena_runner.py": "bf64cf818cf97919da1deee2eadd81ba75176982cb26d7aac534d8a21f6cf1f7",
+    "room_gym.py": "ac91cc1093552054486d9ebf9fb78f69a9830796b2704cc49c1e3f60db95c87b",
+    "room_gym_policy.py": "df90e1cb52d1e6e2dc9f0278cdd75d7360311f141f3da593446326b443e0cfc6",
+    "room_arena_audit.py": "90a5548636612ada90f2ce2318ad0360a8222064bb496cadca9a1604277155de",
+    "room_episode_audit.py": "a8d60a3f540f5f2d1e66ff3d1fe3831c6451c829dc0f057340ef4edf78748dea",
+    "room_plan_audit.py": "a076fb3ff401b78870dcf2105f65323565ad6e5db8d88624cefed8affb00af06",
+    "native_gym.py": "6fedea230682b2607ad9c3e9109f61419c901c10f1d619ad2ce5b100fde3943b",
+    "native_session_client.py": "52653fd5132160ffcbc7068127aa0a1fc5cd1d164d9ffb2d0301ce40c18f4ec9",
+    "native_control_audit.py": "7401147923b9788e2109705093db147bdd78e0e463fd967638746946f6c79f03",
+    "native_scientific_plan.py": "d36b00e51ef9014985b5c9b8447cbf10c26fbe65e2a28c147a134ef60d08cb52",
+    "native_support_audit.py": "83ddb407fd653aa326cf75de56f6122cc31ddd4e1f8191f22d2f557179d94092",
+    "room_scientific.py": "cb0bdcbcd1006ac658397525aba29a78d6a2f5324e50a5d9224f8be7abb1e865",
+    "room_worlds.py": "e475ba662defe38731b028c56f33a4d39d67d886e093554f2a32ee8a42aa0bb0",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "owned_job_dependency.py": "6e6484bbdab86bc6d292db7adaf5bfaf9db2f2599a27db45a672d46a150c8f2a",
+    "furnished_room.py": "21bd563411ee35d71c3f8341eb44b643aa846a3d27d6db7344c81cf62e848e36",
+    "run_room_session_agents.py": "35bb941ae786ef4724cc67141188722e3dbb5490d1dd27b765eb1fddba8e2ae8"
+  },
+  "scope": "Qualify the actual upstream Arena policy runner over furnished native rooms.\n\nThis is an external full-workflow Gym bridge. The native simulator remains an\nowned GPU backend; it is not an Arena ManagerBasedRLEnv scene registration.\nThe launcher does not accept an SDK license or set acceptance variables.\n",
+  "dependency": {
+    "status": "owner_exited",
+    "pid": 3340489,
+    "start_ticks": 9629500,
+    "record": "reports/development-owned-qualification-015/launch.json",
+    "record_sha256": "de30fec2db3ae80681050bea56a6a285ef3371bb054efb66e9334b1ae4522851",
+    "scientific_success_inferred": false
+  },
+  "upstream_sources_sha256": {
+    "policy_runner.py": "2495d6fdfe817ee21ae8b0cdc9a9b226fd20b99170b2fc2dad94f0756dd5f7bc",
+    "policy_base.py": "d522a6e5f6d3622f91449f3797609548b2ecd38dade8a7ab0e885a409ea5011f",
+    "metric_data.py": "d414571e605323ac263071e9048868aceffe95940b27214f7f4445f944e5ad14",
+    "metric_term_cfg.py": "b5d145d733fe0186c8e763286f2782c4a677c1460715a79f5e2b18160c47db29",
+    "metrics_logger.py": "124ffd13297f08404937d9455aa742ed5628afe4473d3a69e9da21a7acfb8274"
+  },
+  "runner_function": "isaaclab_arena.evaluation.policy_runner.rollout_policy",
+  "runner_profile_events": [
+    "call",
+    "return"
+  ],
+  "interruption_signal": 15,
+  "error": "KeyboardInterrupt('Owned Arena room runner interrupted')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_room_arena_runner.py\", line 77, in main\n    sys.setprofile(profile);metrics=rollout_policy(env,policy,num_steps=None,num_episodes=count*a.episodes_per_world)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/isaaclab_arena/evaluation/policy_runner.py\", line 98, in rollout_policy\n    obs, _, terminated, truncated, _ = env.step(actions)\n                                       ^^^^^^^^^^^^^^^^^\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/integrations/arena/furnished_room.py\", line 30, in step\n    return super().step(actions)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/room_gym.py\", line 191, in step\n    results=[f.result() for f in [self._pool.submit(step_world,i) for i in range(self.num_envs)]]\n             ^^^^^^^^^^\n  File \"/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py\", line 451, in result\n    self._condition.wait(timeout)\n  File \"/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py\", line 355, in wait\n    waiter.acquire()\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_room_arena_runner.py\", line 43, in interrupted\n    def interrupted(signum,_frame):report['interruption_signal']=signum;raise KeyboardInterrupt('Owned Arena room runner interrupted')\n                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyboardInterrupt: Owned Arena room runner interrupted\n",
+  "finished_utc": "2026-10-22T20:44:56.465189+00:00",
+  "shutdown": {
+    "pid": 3450955,
+    "stopped": true,
+    "returncode": 1
+  }
+}

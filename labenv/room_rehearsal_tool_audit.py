@@ -24,7 +24,7 @@ from .room_draft_contract import inspect_draft
 
 
 def assess_author(author,task,model,*,previous=None,rehearsal=None):
-    checks=[];expected=[];commands=[];history=[];view=None;draft_view=None;count=len(rehearsal['worlds']) if rehearsal is not None else 0
+    checks=[];expected=[];commands=[];history=[];view=None;draft_view=None;last_edit=None;receipts=[];count=len(rehearsal['worlds']) if rehearsal is not None else 0
     presentation=author.get('presentation','structured-json-1')
     if presentation not in PRESENTATIONS:raise ValueError('Unknown declared public presentation')
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
@@ -50,17 +50,38 @@ def assess_author(author,task,model,*,previous=None,rehearsal=None):
             and author.get('task')==task and author.get('previous_plan')==previous)
         decisions=author['decisions'];check('bounded_authoring_decisions',0<len(decisions)<=MAX_DECISIONS)
         for k,row in enumerate(decisions):
-            menu=authoring_menu(task,k,count,presentation=presentation);messages=messages_for_authoring(task,commands,history,menu,previous=previous,world_count=count,view=view,presentation=presentation,draft_view=draft_view)
+            menu=authoring_menu(task,k,count,presentation=presentation);messages=messages_for_authoring(task,commands,history,menu,previous=previous,world_count=count,view=view,presentation=presentation,draft_view=draft_view,
+                last_edit=last_edit,inspection_receipts=receipts)
             selection=choice(row,messages,menu,'decision-'+str(k));history.append(dict(selected=selection,explanation=row['explanation']))
-            if selection['tool']=='inspect_rehearsal_world':view=deepcopy(rehearsal['worlds'][selection['world']])
+            if selection['tool']=='inspect_rehearsal_world':
+                view=deepcopy(rehearsal['worlds'][selection['world']])
+                if presentation=='evidence-ledger-4':
+                    digest=hashlib.sha256(json.dumps(view,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+                    own=[r for r in receipts if r['world']==view['id']]
+                    receipt=dict(world=view['id'],request_number_for_world=len(own)+1,record_sha256=digest,
+                        identical_to_previous_read=any(r['record_sha256']==digest for r in own),source_kind='frozen_post_execution_record',advances_execution=False,
+                        completion_flag_meaning='completed reports whether the recorded workflow operations completed; false does not mean this read is waiting for a running experiment.')
+                    check('decision-'+str(k)+'_exact_frozen_record_and_repeat_receipt',row.get('rehearsal_inspection_receipt')==receipt);receipts.append(receipt)
             elif selection['tool']=='inspect_draft':
                 draft_view=inspect_draft(task,commands)
                 check('decision-'+str(k)+'_exact_requested_unexecuted_draft_inspection',row.get('draft_inspection')==draft_view)
+            elif presentation=='evidence-ledger-4' and selection['tool']in('undo_last_draft_command','clear_draft'):
+                before=deepcopy(commands);commands=commands[:-1] if selection['tool']=='undo_last_draft_command' else []
+                last_edit=dict(tool=selection['tool'],status='applied' if before!=commands else 'no_effect',commands_before=before,commands_after=deepcopy(commands),execution='not_executed')
+                check('decision-'+str(k)+'_exact_model_requested_edit_without_inserted_commands',row.get('draft_edit')==last_edit)
             else:
-                commands.append(selection['command'])
+                if presentation=='evidence-ledger-4':
+                    before=deepcopy(commands);full=len(commands)>=MAX_COMMANDS
+                    if not full:commands.append(selection['command'])
+                    result=dict(tool='append_command',requested_command=deepcopy(selection['command']),status='refused' if full else 'appended',reason='draft_command_capacity' if full else None,
+                        commands_before=before,commands_after=deepcopy(commands),execution='not_executed')
+                    check('decision-'+str(k)+'_exact_append_or_capacity_refusal_without_repair',row.get('draft_append_result')==result)
+                    if full:continue
+                else:commands.append(selection['command'])
                 check('decision-'+str(k)+'_terminal_only_at_authored_end',selection['command']['action']!='accept_result' or k==len(decisions)-1)
         plan=dict(schema_version='native-scientific-plan-1',commands=commands);compile_room_plan(plan)
         check('exact_authored_plan_with_no_inserted_commands',author['plan']==plan and len(commands)<=MAX_COMMANDS)
+        if presentation=='evidence-ledger-4':check('reported_final_unexecuted_draft_matches_explicit_edits',author.get('draft_commands')==commands)
         if previous is None:
             selected=choice(author['rehearsal_choice'],rehearsal_choice_messages(task,plan),[dict(tool='execute_final'),dict(tool='rehearse_plan')],'rehearsal')
             check('actual_model_rehearsal_choice',author.get('rehearsal_requested')is (selected['tool']=='rehearse_plan'))
@@ -141,7 +162,7 @@ def audit_campaign(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_campaign(folder);dest=folder/'tool-campaign-auditor';dest.mkdir(exist_ok=True)
-    names=('room_rehearsal_tool_audit.py','room_rehearsal_author.py','room_decision_workspace.py','room_draft_contract.py','room_agent_audit.py','room_agent.py','room_episode_audit.py','room_plan_audit.py','room_planning.py','room_scientific.py','room_worlds.py','model_choice.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py')
+    names=('room_rehearsal_tool_audit.py','room_rehearsal_author.py','room_decision_workspace.py','room_draft_contract.py','room_draft_revision.py','room_agent_audit.py','room_agent.py','room_episode_audit.py','room_plan_audit.py','room_planning.py','room_scientific.py','room_worlds.py','model_choice.py','native_control_audit.py','native_scientific_plan.py','native_support_audit.py','spatial_fem.py','architected_geometry.py')
     sources=[Path(__file__).with_name(n) for n in names]
     for s in sources:
         target=dest/s.name;target.write_bytes(s.read_bytes());result['input_sha256'][str(target.relative_to(folder))]=hashlib.sha256(target.read_bytes()).hexdigest()

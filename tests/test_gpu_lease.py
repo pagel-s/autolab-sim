@@ -52,7 +52,11 @@ try:
  watch_owning_parent();pathlib.Path(sys.argv[2]).write_text("ready")
  while True:time.sleep(.05)
 except KeyboardInterrupt:pass
-finally:pathlib.Path(sys.argv[3]).write_text("preserved")
+finally:
+ with pathlib.Path(sys.argv[3]).open("w") as marker:
+  marker.flush()
+  time.sleep(.08)  # File existence alone must not count as completed cleanup.
+  marker.write("preserved")
 '''
             owner='''from labenv.gpu_lease import GpuLease
 import pathlib,subprocess,sys,time
@@ -66,8 +70,13 @@ else:p.kill();raise RuntimeError("Worker not ready")
             result=subprocess.run([sys.executable,'-c',owner,str(lock),str(ready),str(marker),worker],timeout=10,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
             import time
+            observed=None;released=False
             for _ in range(100):
-                if marker.exists():break
+                if marker.is_file():observed=marker.read_text()
+                if observed=='preserved':
+                    try:probe=GpuLease(lock).acquire(blocking=False)
+                    except BlockingIOError:pass
+                    else:probe.close();released=True;break
                 time.sleep(.02)
-            self.assertEqual(marker.read_text(),'preserved')
-            with GpuLease(lock):pass
+            self.assertEqual(observed,'preserved')
+            self.assertTrue(released,'Owned child did not release its actual kernel lease after finally')

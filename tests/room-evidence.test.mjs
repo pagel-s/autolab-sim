@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {massLineageAt} from '../viewer/room-evidence.js';
+import {readFileSync} from 'node:fs';
+import {massLineageAt,decisionPublicEvidence} from '../viewer/room-evidence.js';
 
 test('observed no-effect keeps fresh measured mass without correcting its value',()=>{
  const events=[{step:0,outcome:'support_actuator_calibrated',contract:'native-support-absolute-1'},
@@ -28,4 +29,28 @@ test('an unknown actuator contract cannot imply known freshness',()=>{
  const r=massLineageAt([{epoch:0,events:[{step:0,outcome:'support_actuator_calibrated',contract:'future'},
   {step:1,outcome:'mass',mass_kg:.008}]}],1,0);
  assert.equal(r.unknown,true);assert.equal(r.mass,.008);
+});
+
+test('actual decision keeps absent fixture force unknown despite a deposit support force',()=>{
+ const record=JSON.parse(readFileSync(new URL('../reports/native-room-model-episodes-001/agent-world-0-epoch-0.json',import.meta.url),'utf8'));
+ const observation=record.decisions[2].observation,original=JSON.stringify(observation),facts=decisionPublicEvidence(observation);
+ assert.equal(facts.balance.mass_kg,.0032257994259047825);assert.equal(facts.balance.source_index,4);assert.equal(facts.balance.step,25352);
+ assert.equal(facts.fixture.force_N,null);assert.equal(facts.fixture.source_index,null);
+ assert.equal(facts.sample.station,'measurement');assert.equal(facts.freshness.mass_current,true);assert.equal(facts.freshness.assay_current,false);
+ assert.equal(JSON.stringify(observation),original);assert.equal('scientifically_valid' in facts,false);
+});
+
+test('actual support comparison is retained separately from asynchronously sampled mass and force',()=>{
+ const record=JSON.parse(readFileSync(new URL('../reports/native-room-model-episodes-001/agent-world-3-epoch-0.json',import.meta.url),'utf8'));
+ const facts=decisionPublicEvidence(record.decisions[11].observation);
+ assert.equal(facts.world,3);assert.equal(facts.epoch,0);assert.equal(facts.balance.step,27360);assert.equal(facts.fixture.step,27632);
+ assert.equal(facts.fixture.force_N,.05402505770325661);
+ assert.equal(facts.fixture.comparison.external_vertical_load_N,.054023627191782);
+ assert.equal(facts.fixture.comparison.fraction_of_observed_vertical_load_outside_balance,.6309683704819661);
+ assert.notEqual(facts.fixture.force_N,facts.fixture.comparison.external_vertical_load_N);
+});
+
+test('a current flag cannot create a mass reading or a missing support sensor',()=>{
+ const facts=decisionPublicEvidence({id:0,revision:1,observations:[{type:'instrument_state',mass_current:true,assay_current:false}]});
+ assert.equal(facts.balance.mass_kg,null);assert.equal(facts.fixture.force_N,null);assert.equal(facts.freshness.mass_current,true);
 });

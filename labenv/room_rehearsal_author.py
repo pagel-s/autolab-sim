@@ -15,6 +15,7 @@ from .room_agent import command_menu,room_task
 from .room_scientific import compile_room_plan
 from .room_decision_workspace import PRESENTATIONS,author_messages
 from .room_draft_contract import inspect_draft
+from .room_draft_revision import EDIT_TOOLS,append_draft,edit_draft,rehearsal_receipt
 
 MAX_COMMANDS=20
 MAX_DECISIONS=32
@@ -24,22 +25,24 @@ def planning_task(network,*,presentation='structured-json-1'):
     task=room_task(network)
     task['scope']='Author one shared procedure for independent furnished laboratories. Authorship does not execute commands. Reference odometry/IK handles physical motion; the constitutive material is synthetic.'
     task['uncertainty']='True masses, support configurations and evaluator scores are hidden. One optional physical rehearsal uses independent development cases. Final evaluation uses separate frozen cases. Only requested public rehearsal records reach revision; no scientific repair or replacement policy is supplied.'
-    if presentation=='evidence-ledger-3':task['balance_port']=network['transfer']['destination']
+    if presentation in ('evidence-ledger-3','evidence-ledger-4'):task['balance_port']=network['transfer']['destination']
     return task
 
 
 def authoring_menu(task,revision,world_count=0,*,presentation='structured-json-1'):
     rows=[dict(tool='append_command',command=c) for c in command_menu(task,0,0)]
     rows += [dict(tool='inspect_rehearsal_world',world=i) for i in range(world_count)]
-    if presentation=='evidence-ledger-3':rows.append(dict(tool='inspect_draft'))
+    if presentation in ('evidence-ledger-3','evidence-ledger-4'):rows.append(dict(tool='inspect_draft'))
+    if presentation=='evidence-ledger-4':rows.extend(dict(tool=tool) for tool in EDIT_TOOLS)
     offset=revision%len(rows)
     return rows[offset:]+rows[:offset]
 
 
-def messages_for_authoring(task,commands,history,menu,*,previous=None,world_count=0,view=None,presentation='structured-json-1',draft_view=None):
+def messages_for_authoring(task,commands,history,menu,*,previous=None,world_count=0,view=None,presentation='structured-json-1',draft_view=None,last_edit=None,inspection_receipts=None):
     if presentation not in PRESENTATIONS:raise ValueError('Unknown public presentation')
-    if presentation in ('evidence-ledger-2','evidence-ledger-3'):
-        return author_messages(task,commands,history,menu,previous=previous,world_count=world_count,view=view,max_commands=MAX_COMMANDS,max_decisions=MAX_DECISIONS,draft_view=draft_view)
+    if presentation in ('evidence-ledger-2','evidence-ledger-3','evidence-ledger-4'):
+        return author_messages(task,commands,history,menu,previous=previous,world_count=world_count,view=view,max_commands=MAX_COMMANDS,max_decisions=MAX_DECISIONS,draft_view=draft_view,
+            editing=presentation=='evidence-ledger-4',last_edit=last_edit,inspection_receipts=inspection_receipts)
     packet=dict(task=deepcopy(task),authored_commands=deepcopy(commands),
         previous_public_decisions=deepcopy(history[-4:]),previous_plan=deepcopy(previous),
         planning_only='These are proposed commands, not observations of execution. Selecting accept_result appends that command and finishes authorship; it does not execute or validate the plan.',
@@ -94,7 +97,7 @@ class RoomProcedureAuthor:
         self.model=model;self.output=Path(output);self.task=deepcopy(task);self.previous=deepcopy(previous);self.rehearsal=deepcopy(rehearsal);self.presentation=presentation
         self.report=dict(status='authoring',interface='room-procedure-tools-1',task=deepcopy(task),previous_plan=deepcopy(previous),decisions=[])
         if presentation!='structured-json-1':self.report['presentation']=presentation
-        self.commands=[];self.history=[];self.view=None;self.draft_view=None
+        self.commands=[];self.history=[];self.view=None;self.draft_view=None;self.last_edit=None;self.inspection_receipts=[]
 
     def save(self):
         temp=self.output.with_suffix('.tmp');temp.write_text(json.dumps(self.report,indent=2)+'\n');temp.replace(self.output)
@@ -104,20 +107,29 @@ class RoomProcedureAuthor:
         try:
             for revision in range(MAX_DECISIONS):
                 menu=authoring_menu(self.task,revision,count,presentation=self.presentation)
-                messages=messages_for_authoring(self.task,self.commands,self.history,menu,previous=self.previous,world_count=count,view=self.view,presentation=self.presentation,draft_view=self.draft_view)
+                messages=messages_for_authoring(self.task,self.commands,self.history,menu,previous=self.previous,world_count=count,view=self.view,presentation=self.presentation,draft_view=self.draft_view,
+                    last_edit=self.last_edit,inspection_receipts=self.inspection_receipts)
                 row=dict(messages=messages,choices=menu);self.report['decisions'].append(row);self.save()
                 try:selection=choose(self.model,messages,menu,row,on_update=self.save)
                 finally:self.save()
                 self.history.append(dict(selected=selection,explanation=row['explanation']))
                 if selection['tool']=='inspect_rehearsal_world':
-                    self.view=deepcopy(self.rehearsal['worlds'][selection['world']]);continue
+                    self.view=deepcopy(self.rehearsal['worlds'][selection['world']])
+                    if self.presentation=='evidence-ledger-4':
+                        receipt=rehearsal_receipt(self.view,self.inspection_receipts);self.inspection_receipts.append(receipt);row['rehearsal_inspection_receipt']=deepcopy(receipt);self.save()
+                    continue
                 if selection['tool']=='inspect_draft':
                     self.draft_view=inspect_draft(self.task,self.commands);row['draft_inspection']=deepcopy(self.draft_view);self.save();continue
-                self.commands.append(selection['command'])
+                if self.presentation=='evidence-ledger-4' and selection['tool']in EDIT_TOOLS:
+                    self.commands,self.last_edit=edit_draft(self.commands,selection['tool']);row['draft_edit']=deepcopy(self.last_edit);self.report['draft_commands']=deepcopy(self.commands);self.save();continue
+                if self.presentation=='evidence-ledger-4':
+                    self.commands,result=append_draft(self.commands,selection['command'],MAX_COMMANDS);row['draft_append_result']=result;self.report['draft_commands']=deepcopy(self.commands);self.save()
+                    if result['status']=='refused':continue
+                else:self.commands.append(selection['command'])
                 if selection['command']['action']=='accept_result':
                     plan=dict(schema_version='native-scientific-plan-1',commands=deepcopy(self.commands));compile_room_plan(plan)
                     self.report.update(status='authored',plan=plan);self.save();return plan
-                if len(self.commands)>=MAX_COMMANDS:raise ValueError('Model exhausted procedure budget without terminal acceptance; no command inserted')
+                if len(self.commands)>=MAX_COMMANDS and self.presentation!='evidence-ledger-4':raise ValueError('Model exhausted procedure budget without terminal acceptance; no command inserted')
             raise ValueError('Model exhausted authorship decisions; no plan or action inserted')
         except BaseException as exc:self.report.update(status='failed',error=repr(exc));self.save();raise
 
