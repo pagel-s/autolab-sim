@@ -22,6 +22,11 @@ qualified spatial replay and the integrated qualification attempt. A room job's
 not a precomputed decorative animation. Room completion and scientific validity
 remain separate from process-batch completion.
 
+New development: [porous BCC/Schwarz-P specimens](docs/architected-materials.md)
+with actual tetrahedral geometry, geometry-derived physical mass/inertia and a
+49-check numerical sensitivity qualification. Fresh furnished-room execution is
+in progress; it is not yet a passed complete architecture workflow.
+
 ## Hackathon demo and evaluation
 
 New development and qualification:

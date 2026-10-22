@@ -37,3 +37,12 @@ def true_mass(physical,world):
     if data is None:return .008
     validate_specimens(data,physical['num_envs'])
     return data['specimens'][world]['mass_kg']
+
+
+def verify_dynamics_readback(masses,inertias,expected_masses,expected_inertias):
+    """Reject uninitialized, stale or incorrect SDK properties before motion."""
+    if len(masses)!=len(expected_masses) or len(inertias)!=len(expected_inertias):raise RuntimeError('SDK specimen property count mismatch')
+    for actual,target,actual_i,target_i in zip(masses,expected_masses,inertias,expected_inertias):
+        if not math.isfinite(actual) or not math.isclose(actual,target,rel_tol=1e-5,abs_tol=1e-9):raise RuntimeError('SDK specimen mass readback disagrees with provisioning')
+        if len(actual_i)!=9 or len(target_i)!=9 or any(not math.isfinite(a) or not math.isclose(a,b,rel_tol=1e-5,abs_tol=1e-12) for a,b in zip(actual_i,target_i)):
+            raise RuntimeError('SDK specimen inertia readback disagrees with provisioning')

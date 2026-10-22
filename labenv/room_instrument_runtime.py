@@ -60,6 +60,9 @@ class RoomSpatialInstrument:
         import math
         cfg=self.config;station=next(s for s in self.network['stations'] if s['id']==cfg['station'])
         if not command.get('spatial_compression'):return 'refused','provider_command_not_supported'
+        if self.network.get('spatial_architectures')is not None and command['strain']>.1:
+            self.event(i,outcome='spatial_request_refused',attempt_id=command.get('attempt_id'),reason='architected_strain_limit',maximum_supported_strain=.1)
+            return 'refused','architected_strain_limit_0_10'
         if 'spatial_cycle' not in state:
             error=math.dist(sample_position.tolist(),station['sample_position_m']);finger=float(self.torch.linalg.vector_norm(contacts[:2]));pad=float(self.torch.linalg.vector_norm(contacts[5]))
             robot_clear=float(hand_position[0])<station['sample_position_m'][0]-.2
@@ -68,9 +71,15 @@ class RoomSpatialInstrument:
                 return 'refused','compression_port_loading_and_robot_clearance_required'
             scale=self.sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/PickSample').GetAttribute('xformOp:scale').Get()
             mass=float(self.sample.root_view.get_masses().numpy().reshape(len(self.origins))[i])
-            parameters=validate_job(dict(specimen_id=f'world-{i}-epoch-{epoch}-specimen',dimensions_m=[float(v) for v in scale],mass_kg=mass,max_strain=command['strain'],**cfg['material']))
+            identity=self.report.get('specimens',{}).get('specimens',[{} for _ in range(len(self.origins))])[i].get('id',f'world-{i}-epoch-{epoch}-specimen')
+            parameters=dict(specimen_id=identity,dimensions_m=[float(v) for v in scale],mass_kg=mass,max_strain=command['strain'],**cfg['material'])
+            if self.network.get('spatial_architectures')is not None:
+                row=self.network['spatial_architectures'][i];parameters.pop('cells')
+                parameters.update(geometry=row['geometry'],solid_density_kg_m3=row['solid_density_kg_m3'])
+            parameters=validate_job(parameters)
             self.event(i,outcome='spatial_loading_observation',attempt_id=command.get('attempt_id'),station=cfg['station'],sample_position_m=sample_position.tolist(),position_error_m=error,
                 finger_contact_N=finger,pad_contact_N=pad,robot_clear=robot_clear,body_mass_kg=mass,dimensions_m=parameters['dimensions_m'])
+            state['assay']=None
             state['spatial_cycle']=dict(phase='close_guard',parameters=parameters,captured=[])
         c=state['spatial_cycle'];phase=c['phase']
         if phase=='close_guard':
@@ -97,7 +106,11 @@ class RoomSpatialInstrument:
             if result is not None:
                 path=Path(result['trace_artifact']);raw=path.read_bytes()
                 if hashlib.sha256(raw).hexdigest()!=result['trace_sha256']:raise RuntimeError('Spatial result trace mismatch before native application')
-                trace=json.loads(raw);c.update(phase='process',result=result,trace=trace,process_start=self.report['steps']+8)
+                trace=json.loads(raw)
+                hold=[f for f in trace['frames'] if .85<=f['time_s']<=1.05]
+                balance=max((abs(f['upper_reaction_N'][2]+f['lower_reaction_N'][2])/max(abs(f['upper_reaction_N'][2]),1e-12) for f in hold),default=float('inf'))
+                quality=bool(result['within_declared_domain'] and balance<=.05)
+                c.update(phase='process',result=result,trace=trace,process_start=self.report['steps']+8,quality_passed=quality,maximum_force_imbalance_fraction=balance)
                 from pxr import UsdShade
                 mesh=self.UsdGeom.Mesh.Define(self.sim.stage,f'/World/envs/env_{i}/Cell/SpatialSpecimen')
                 mesh.CreateFaceVertexCountsAttr([3]*len(trace['surface_triangles']));mesh.CreateFaceVertexIndicesAttr([int(v) for face in trace['surface_triangles'] for v in face])
@@ -129,11 +142,15 @@ class RoomSpatialInstrument:
         elif phase=='verify_open':
             actual=float(self.guard.data.root_pose_w.torch[i,2]-self.origins[i,2])
             if abs(actual-self.guard_config['open_z_m'])>.001:raise RuntimeError('Compression guard did not physically reopen')
-            state['assay']=c['result'];self.event(i,outcome='compression_guard_opened',guard_z_m=actual)
+            self.event(i,outcome='compression_guard_opened',guard_z_m=actual)
+            if not c['quality_passed']:
+                self.event(i,outcome='spatial_result_refused',job_id=c['job_id'],reason='numerical_quality',maximum_force_imbalance_fraction=c['maximum_force_imbalance_fraction'],trace_sha256=c['result']['trace_sha256'])
+                del state['spatial_cycle'];return 'refused','spatial_process_quality_checks_failed'
+            state['assay']=c['result']
             self.event(i,outcome='assay',job_id=c['job_id'],result=c['result'])
             del state['spatial_cycle'];return 'completed',None
         return 'pending',None
 
     def solve(self,parameters,batch_index):
         from .spatial_process import solve_jobs
-        return solve_jobs(parameters,self.output/'spatial-batches'/f'batch-{batch_index:03d}')
+        return solve_jobs(parameters,self.output/'spatial-batches'/f'batch-{batch_index:03d}',substeps=16 if any('geometry'in row for row in parameters) else 8)

@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "scope": "Qualify explicit porous geometry, mass, GPU deformation and independent energy.\n\nSynthetic BCC and Schwarz-P specimens, capped and voxel-resolved. Literature\ninspiration is not empirical calibration or reproduction. No crush, plasticity,\nfracture, self-contact or full-room execution claim follows from this fixture.\n",
+  "checks": [
+    {
+      "name": "exact_independent_newton_gpu_worlds",
+      "passed": true
+    },
+    {
+      "name": "sources_unchanged_during_gpu_execution",
+      "passed": true
+    },
+    {
+      "name": "bcc_trace_identity_and_bytes",
+      "passed": true
+    },
+    {
+      "name": "bcc_porous_connected_manifold_actual_mesh",
+      "passed": true
+    },
+    {
+      "name": "bcc_mass_is_geometry_volume_times_density",
+      "passed": true
+    },
+    {
+      "name": "bcc_independently_recomputed_spatial_energy",
+      "passed": true
+    },
+    {
+      "name": "bcc_upper_lower_contact_equilibrium",
+      "passed": true
+    },
+    {
+      "name": "bcc_positive_volume_and_bounded_work",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "qualify_architected_process.py": "d6206341b0b7dc454b0d8531c96335a15959d9cd8954f228a55d6d8f30ebeb5a",
+    "architected_geometry.py": "ddd2e85c2cc75d6670b0ab7eb8a4ced85ccc01a21ccf884d6ca8e5e31396ee99",
+    "spatial_process.py": "7ceba9e675b089fc8f5a4163429ea3506292d7c3c8e2d2d19d51ea8950b32109",
+    "spatial_process_kernels.py": "792aecd14412e53f666890fb3509b6af26c7798ccc8d37a29fee6ff75d2824a8",
+    "spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332"
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1385992,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "jobs": [
+    {
+      "specimen_id": "bcc",
+      "dimensions_m": [
+        0.035,
+        0.03,
+        0.04
+      ],
+      "mass_kg": 0.00875,
+      "young_pa": 50000.0,
+      "poisson": 0.3,
+      "max_strain": 0.08,
+      "geometry": {
+        "type": "bcc",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "relative_radius": 0.16
+      },
+      "solid_density_kg_m3": 500.0
+    }
+  ],
+  "backend_settings": {
+    "substeps": 16,
+    "contact_penalty": null
+  },
+  "results": [
+    {
+      "provider": "newton_spatial_neo_hookean_v1",
+      "specimen_id": "bcc",
+      "elastic_strain_energy_J": 0.0007795394457651022,
+      "hold_reaction_N": 0.4659044785158975,
+      "external_platen_work_J": 0.0007816137513145804,
+      "min_volume_ratio": 0.841499242136093,
+      "within_declared_domain": true,
+      "dimensions_m": [
+        0.035,
+        0.03,
+        0.04
+      ],
+      "max_strain": 0.08,
+      "trace_artifact": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/architected-spatial-process-014/batch/job-0/spatial-trace.json",
+      "trace_sha256": "2fee243b64eeb0847dd5e79119d3dedf9702b1f4453103068d2eda8231b2c2b6",
+      "device": "cuda:0",
+      "particle_count": 10179,
+      "tetrahedron_count": 34560,
+      "validity": "Synthetic 3D elastic material/contact process; distinct rigid handling proxy. Self-contact disabled. No calibrated real material, fracture or plasticity.",
+      "geometry": {
+        "type": "bcc",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "relative_radius": 0.16
+      },
+      "mesh_sha256": "08f03d2e7a8815ba36fe2729f1dfbedc111519335d3950eb1dac0d26f7e00df8",
+      "rest_volume_m3": 1.7500000000000002e-05
+    }
+  ]
+}

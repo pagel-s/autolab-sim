@@ -130,23 +130,40 @@ def run(args, report):
     for prim in sim.stage.Traverse():
         if prim.HasAPI(UsdPhysics.RigidBodyAPI):
             PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.)
+    from labenv.native_specimens import cuboid_inertia,DIMENSIONS_M,true_mass,verify_dynamics_readback
+    variable_specimens=getattr(args,'specimens_data',None)
+    architecture_data=None
+    if spatial_profile and network.get('spatial_architectures')is not None:
+        from labenv.room_architectures import prepare,attach_handling_meshes
+        if variable_specimens is not None:raise ValueError('Architecture provisioning and external mass-only specimens are distinct profiles')
+        scale=sim.stage.GetPrimAtPath('/World/envs/env_0/Cell/PickSample').GetAttribute('xformOp:scale').Get()
+        architecture_data=prepare(network,n,[float(v) for v in scale]);variable_specimens=architecture_data['specimens']
+        report['specimens']=variable_specimens
+        (args.output/'specimens.json').write_text(json.dumps(variable_specimens,indent=2)+'\n')
+        attach_handling_meshes(sim,architecture_data['meshes'],args.output,report)
+    # Author visual children before PhysX initializes rigid-body tensor views.
     sim.reset()
     robot, sample, support = scene['robot'], scene['sample'], scene['support']
     sensor = scene['sample_contacts']
     device, dt = sim.device, sim.get_physics_dt()
-    from labenv.native_specimens import cuboid_inertia,DIMENSIONS_M,true_mass
-    variable_specimens=getattr(args,'specimens_data',None)
     loaded_contact_floor=.005 if variable_specimens is not None else .04
     if variable_specimens is not None:
         for i in range(n):
             scale=sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/PickSample').GetAttribute('xformOp:scale').Get()
             if scale is None or any(abs(float(a)-b)>1e-8 for a,b in zip(scale,DIMENSIONS_M)):raise RuntimeError('Specimen inertia requires the declared native cuboid geometry')
-        sample.set_masses_index(masses=torch.tensor([[row['mass_kg']] for row in variable_specimens['specimens']],dtype=torch.float32,device=device))
-        sample.set_inertias_index(inertias=torch.tensor([[cuboid_inertia(row['mass_kg'])] for row in variable_specimens['specimens']],dtype=torch.float32,device=device))
+        inertias=architecture_data['inertias'] if architecture_data is not None else [cuboid_inertia(row['mass_kg']) for row in variable_specimens['specimens']]
+        # Keep inputs alive and complete Torch writes before the Warp/PhysX
+        # setter kernels consume them on their own stream.
+        specimen_mass_input=torch.tensor([[row['mass_kg']] for row in variable_specimens['specimens']],dtype=torch.float32,device=device)
+        specimen_inertia_input=torch.tensor([[inertia] for inertia in inertias],dtype=torch.float32,device=device)
+        torch.cuda.synchronize(device)
+        sample.set_masses_index(masses=specimen_mass_input)
+        sample.set_inertias_index(inertias=specimen_inertia_input)
         report['specimen_dynamics']=dict(body_mass_kg=sample.root_view.get_masses().numpy().reshape(n).tolist(),
             body_inertia_kg_m2=sample.root_view.get_inertias().numpy().reshape(n,9).tolist(),dimensions_m=list(DIMENSIONS_M),
             sdk_backend=type(sample).__module__,readback='Actual PhysX root_view get_masses/get_inertias after setter calls',
-            scope='Uniform rigid cuboid proxy with mass matched to its declared specimen; not printed topology or deformation.')
+            scope=('Rigid envelope collider with mass and inertia from explicit porous tetrahedral volume; separate deformable process.' if architecture_data is not None else 'Uniform rigid cuboid proxy with mass matched to its declared specimen; not printed topology or deformation.'))
+        verify_dynamics_readback(report['specimen_dynamics']['body_mass_kg'],report['specimen_dynamics']['body_inertia_kg_m2'],[row['mass_kg'] for row in variable_specimens['specimens']],inertias)
         report['minimum_loaded_contact_N']=loaded_contact_floor
     origins = scene.env_origins.torch if hasattr(scene.env_origins, 'torch') else scene.env_origins
     arm_ids, _ = robot.find_joints('panda_joint[1-7]')
@@ -422,6 +439,7 @@ def run(args, report):
         report['worlds'][i]['epoch']=epoch
         event(i,outcome='episode_started',epoch=epoch,command_budget=args.command_budget)
         if variable_specimens is not None:
+            verify_dynamics_readback(sample.root_view.get_masses().numpy().reshape(n).tolist(),sample.root_view.get_inertias().numpy().reshape(n,9).tolist(),[row['mass_kg'] for row in variable_specimens['specimens']],inertias)
             event(i,outcome='specimen_dynamics_observation',specimen_id=variable_specimens['specimens'][i]['id'],
                 mass_kg=float(sample.root_view.get_masses().numpy().reshape(n)[i]),
                 inertia_kg_m2=sample.root_view.get_inertias().numpy().reshape(n,9)[i].tolist())

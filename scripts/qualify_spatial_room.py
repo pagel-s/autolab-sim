@@ -18,9 +18,9 @@ from labenv.room_spatial_audit import write_audit
 from labenv.gpu_lease import watch_owning_parent
 
 
-def choose(public):
+def choose(public,strain=.25,station='compression',probe_limits=False):
     commands=public['commands'];observations=public['observations']
-    if not commands:return dict(action='spatial_compression',strain=.25)
+    if not commands:return dict(action='spatial_compression',strain=strain)
     if not any(c['action']=='weigh' for c in commands):return dict(action='weigh')
     state=next(o for o in reversed(observations) if o['type']=='instrument_state')
     if not state['support_revision']:
@@ -29,18 +29,21 @@ def choose(public):
     if not any(o['type']=='external_support_sensor' and o.get('revision')==state['support_revision'] for o in observations):return dict(action='inspect_support')
     if state['assay_current']:return dict(action='accept_result')
     location=next(o for o in reversed(observations) if o['type']=='sample_location')
-    return dict(action='spatial_compression',strain=.25) if location['station']=='compression' else dict(action='move_sample',destination='compression')
+    if probe_limits and location['station']==station and not any(c['action']=='spatial_compression' and c['strain']>.1 for c in commands):return dict(action='spatial_compression',strain=.3)
+    return dict(action='spatial_compression',strain=strain) if location['station']==station else dict(action='move_sample',destination=station)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--room',type=Path,default=ROOT/'reports/native-spatial-room-template-002');p.add_argument('--num-worlds',type=int,default=1)
-    p.add_argument('--stage',choices=('balance','workflow'),default='workflow');a=p.parse_args()
+    p.add_argument('--stage',choices=('balance','workflow'),default='workflow');p.add_argument('--strain',type=float,default=.25);p.add_argument('--probe-limits',action='store_true');a=p.parse_args()
+    network=json.loads((a.room/'station-network.json').read_text());station=network['spatial_instrument']['station']
+    if a.probe_limits and not network.get('spatial_architectures'):p.error('Limit probe requires an architected specimen profile')
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     def interrupted(*_):raise KeyboardInterrupt('Owned spatial room experiment interrupted')
     signal.signal(signal.SIGINT,interrupted);signal.signal(signal.SIGTERM,interrupted);watch_owning_parent()
     source=Path(__file__).read_bytes();(out/Path(__file__).name).write_bytes(source)
-    report=dict(status='starting',controller='reference_public_room_devices',profile='spatial_room',stage=a.stage,num_worlds=a.num_worlds,
+    report=dict(status='starting',controller='reference_public_room_devices',profile='spatial_room',stage=a.stage,num_worlds=a.num_worlds,strain=a.strain,probe_limits=a.probe_limits,
         scope=__doc__,source_sha256={Path(__file__).name:hashlib.sha256(source).hexdigest()})
     def save():
         tmp=out/'qualification.tmp';tmp.write_text(json.dumps(report,indent=2)+'\n');tmp.replace(out/'qualification.json')
@@ -49,7 +52,7 @@ def main():
     def policy(i):
         client=session.client(i,timeout=1800.);public,_=client.reset()
         while True:
-            public,reward,terminated,truncated,info=client.step(choose(public))
+            public,reward,terminated,truncated,info=client.step(choose(public,a.strain,station,a.probe_limits))
             if terminated or truncated:return dict(world=i,evaluation=info['terminal_evaluation'])
     try:
         save();session.start();report['status']='running';save()

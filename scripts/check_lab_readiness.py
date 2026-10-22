@@ -130,8 +130,8 @@ def spatial_compression_bound(d):
  return bool(d.get('source_sha256'))
 artifact('spatial_3d_tetrahedral_compression','reports/spatial-compression-qualification-002/qualification.json',spatial_compression_bound,
          'Actual Newton GPU 3D free-node deformation/contact and per-substep work, four fresh mesh/time/modulus cases, energy/stress and equilibrium checks. Synthetic elastic solid only; not experimental calibration, fracture or a room-integrated instrument.')
-def spatial_room_bound(d):
- folder=ROOT/'reports'/a.spatial_room_run
+def spatial_room_bound(d,name=None):
+ folder=ROOT/'reports'/(name or a.spatial_room_run)
  if d.get('status')!='passed' or d.get('requested_stage')!='workflow' or not d.get('checks') or not all(c.get('passed') is True for c in d['checks']):return False
  physical=json.loads((folder/'session/physical/qualification.json').read_text())
  root=json.loads((folder/'qualification.json').read_text())
@@ -139,16 +139,40 @@ def spatial_room_bound(d):
  if physical.get('num_envs',0)<2 or d.get('scientific_valid_episodes')!=physical['num_envs'] or physical.get('room',{}).get('physical_route')!=['preparation','measurement','compression','archive']:return False
  inputs=d.get('input_sha256',{})
  if not inputs or not all((folder/name).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items()):return False
+ network=json.loads((folder/'session/physical/station-network.json').read_text())
+ architected=bool(network.get('spatial_architectures'))
  auditors={'room_spatial_audit.py','spatial_fem.py','room_scientific.py'}
+ if architected:auditors.add('architected_geometry.py')
  if set(d.get('audit_sources_sha256',{}))!=auditors:return False
  for name,sha in d['audit_sources_sha256'].items():
   if hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'spatial-room-auditor'/name).read_bytes()).hexdigest()!=sha:return False
- for name in ('native_lab_runner.py','native_session_control.py','room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py'):
+ current=['native_lab_runner.py','native_session_control.py','room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py','native_specimens.py']
+ if architected:current+=['architected_geometry.py','room_architectures.py']
+ for name in current:
   sha=physical.get('source_sha256',{}).get(name)
   if not sha or hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'session/physical'/name).read_bytes()).hexdigest()!=sha:return False
  return all({c['frame'] for c in episode.get('spatial_camera_records',[])}=={0,21,27,32,48,60} for episode in physical.get('completed_episodes',[]))
 artifact('furnished_room_spatial_instrument_integration','reports/'+a.spatial_room_run+'/spatial-room-audit.json',spatial_room_bound,
  'Complete two-world preparation-to-balance-to-guarded-compression-to-archive route with actual custody, load and guard checks, online GPU 3D deformation, native solver-state-bound instrument views and independently scored science. Separate rigid handling and deformable process; synthetic elastic material. Failed fixture and running attempts do not close this gate.')
+def architected_matrix_bound(d):
+ folder=ROOT/'reports/architected-spatial-qualification-001'
+ if d.get('status')!='passed' or len(d.get('checks',[]))!=49 or not all(c.get('passed')is True for c in d['checks']):return False
+ sha=d.get('audit_source_sha256')
+ if not sha or hashlib.sha256((ROOT/'scripts/audit_architected_sensitivity.py').read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'audit_architected_sensitivity.py').read_bytes()).hexdigest()!=sha:return False
+ if not d.get('input_sha256'):return False
+ for name,sha in d['input_sha256'].items():
+  path=(ROOT/name).resolve()
+  if not path.is_relative_to(ROOT) or hashlib.sha256(path.read_bytes()).hexdigest()!=sha:return False
+  if path.name=='qualification.json':
+   q=json.loads(path.read_text())
+   for source,expected in q['source_sha256'].items():
+    actual=ROOT/('scripts' if source=='qualify_architected_process.py' else 'labenv')/source
+    if hashlib.sha256(actual.read_bytes()).hexdigest()!=expected or hashlib.sha256((path.parent/source).read_bytes()).hexdigest()!=expected:return False
+ return True
+artifact('architected_spatial_numerical_matrix','reports/architected-spatial-qualification-001/qualification.json',architected_matrix_bound,
+ 'Actual capped porous BCC/Schwarz-P tetrahedral GPU jobs: SI geometry, mass, independent energy/force checks, timestep/contact sensitivity and separate single-world reference. Fixed voxel geometries only; no continuum convergence, empirical calibration, crush, self-contact or fracture claim.')
+artifact('architected_complete_furnished_rooms','reports/native-room-spatial-architected-002/spatial-room-audit.json',lambda d:spatial_room_bound(d,'native-room-spatial-architected-002'),
+ 'Fresh complete furnished-room execution of two distinct geometry-derived mass/inertia specimens, handled as rigid envelopes, followed by online spatial deformation and scientific scoring. Failed startup or in-progress motion cannot close this gate.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

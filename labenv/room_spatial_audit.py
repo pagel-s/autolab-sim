@@ -36,21 +36,41 @@ def audit_run(folder):
         finished=[e for e in events if e.get('outcome')=='operation_finished']
         check(prefix+'all_attempts_have_exact_outcomes',requests==commands and len(finished)==len(commands) and [e['attempt_id'] for e in finished]==[f'world-{i}-epoch-{episode["epoch"]}-command-{k+1}' for k in range(len(commands))])
         check(prefix+'wrong_port_process_refused',any(e.get('outcome')=='spatial_loading_refused' for e in events) and any(e.get('status')=='refused' and e.get('reason')=='compression_port_loading_and_robot_clearance_required' for e in finished))
+        if root.get('probe_limits'):
+            check(prefix+'unsupported_strain_refused_without_aborting_sibling',any(e.get('outcome')=='spatial_request_refused' and e.get('maximum_supported_strain')==.1 for e in events)
+                and any(e.get('status')=='refused' and e.get('reason')=='architected_strain_limit_0_10' for e in finished))
         deposits=[e for e in events if e.get('outcome')=='verified_deposit'];grasps=[e for e in events if e.get('outcome')=='bilateral_grasp'];lifts=[e for e in events if e.get('outcome')=='lift_verified']
         expected=3 if physical['requested_stage']=='workflow' else 1
-        expected_stations={'measurement','compression','archive'} if expected==3 else {'compression'}
+        compression=cfg['station'];measurement=network['transfer']['destination'];archive=cfg['archive_station']
+        expected_stations={measurement,compression,archive} if expected==3 else {compression}
         check(prefix+'actual_custody_to_every_workstation',len(grasps)==expected and len(lifts)==expected and {e['station'] for e in deposits}==expected_stations and all(min(e['finger_forces_N'])>.01 for e in grasps) and all(e['measured_lift_m']>.07 for e in lifts) and all(e['error_m']<=.01 and e['support_force_N']>.005 for e in deposits))
         submitted=[e for e in events if e.get('outcome')=='assay_submitted'];assays=[e for e in events if e.get('outcome')=='assay'];loads=[e for e in events if e.get('outcome')=='spatial_loading_observation']
         check(prefix+'single_loaded_spatial_job',len(submitted)==len(assays)==len(loads)==1)
         if len(submitted)!=1 or len(assays)!=1 or len(loads)!=1:continue
         job=submitted[0];result=assays[0]['result'];load=loads[0];parameters=job['parameters']
-        check(prefix+'geometry_mass_identity_match_loaded_proxy',parameters['specimen_id']==result['specimen_id'] and parameters['dimensions_m']==load['dimensions_m']==result['dimensions_m'] and parameters['mass_kg']==load['body_mass_kg'] and abs(load['body_mass_kg']-.008)<1e-6 and load['station']=='compression' and load['robot_clear'] is True and load['finger_contact_N']<=.001 and load['pad_contact_N']>.005 and load['position_error_m']<=.01)
-        first_deposit=next(e for e in deposits if e['station']=='compression')
+        target_mass=physical.get('specimens',{}).get('specimens',[dict(mass_kg=.008) for _ in range(physical['num_envs'])])[i]['mass_kg']
+        architecture=None
+        if network.get('spatial_architectures')is not None:
+            from .architected_geometry import build_mesh
+            row=network['spatial_architectures'][i];architecture=build_mesh(load['dimensions_m'],row['geometry'])
+            target_mass=architecture['volume_m3']*row['solid_density_kg_m3']
+            handling=read(base/f'architecture-world-{i}.json')
+            desired_inertia=np.asarray(architecture['inertia_per_kg_m2']).reshape(9)*target_mass
+            check(prefix+'architected_mass_inertia_and_identity',parameters['specimen_id']==row['id'] and parameters['geometry']==row['geometry'] and parameters['solid_density_kg_m3']==row['solid_density_kg_m3']
+                and math.isclose(physical['specimens']['specimens'][i]['mass_kg'],target_mass,rel_tol=1e-6)
+                and np.allclose(physical['specimen_dynamics']['body_inertia_kg_m2'][i],desired_inertia,rtol=1e-5,atol=1e-12)
+                and handling['mesh_sha256']==architecture['mesh_sha256']==result['mesh_sha256'])
+        check(prefix+'geometry_mass_identity_match_loaded_proxy',parameters['specimen_id']==result['specimen_id'] and parameters['dimensions_m']==load['dimensions_m']==result['dimensions_m'] and parameters['mass_kg']==load['body_mass_kg'] and math.isclose(load['body_mass_kg'],target_mass,rel_tol=1e-5) and load['station']==compression and load['robot_clear'] is True and load['finger_contact_N']<=.001 and load['pad_contact_N']>.005 and load['position_error_m']<=.01)
+        first_deposit=next(e for e in deposits if e['station']==compression)
         closed=next(e for e in events if e.get('outcome')=='compression_guard_closed');opened=next(e for e in events if e.get('outcome')=='compression_guard_opened')
         check(prefix+'physical_guard_cycle_before_publishing_assay',first_deposit['step']<=load['step']<closed['step']<job['step']<opened['step']<=assays[0]['step'] and abs(closed['guard_z_m']-network['compression_guard']['closed_z_m'])<.001 and abs(opened['guard_z_m']-network['compression_guard']['open_z_m'])<.001)
         artifact=Path(result['trace_artifact']);check(prefix+'trace_stays_within_owned_run',artifact.resolve().is_relative_to(base.resolve()))
         data=read(artifact);check(prefix+'online_solver_trace_bound',inputs[str(artifact.relative_to(folder))]==result['trace_sha256'])
+        if architecture is not None:
+            check(prefix+'actual_solver_uses_declared_porous_tetrahedra',np.allclose(data['rest_positions_m'],np.asarray(architecture['vertices_m'])+[0,0,.0003],atol=1e-7)
+                and np.array_equal(data['tetrahedra'],architecture['tetrahedra']) and data['architecture']['mesh_sha256']==architecture['mesh_sha256'])
         hold=[f for f in data['frames'] if .85<=f['time_s']<=1.05]
+        check(prefix+'every_hold_snapshot_force_equilibrium',all(abs(f['upper_reaction_N'][2]+f['lower_reaction_N'][2])/max(abs(f['upper_reaction_N'][2]),1e-12)<=.05 for f in hold))
         energies=[elastic_evidence(data['rest_positions_m'],f['positions_m'],data['tetrahedra'],parameters['young_pa'],parameters['poisson'])['energy_J'] for f in hold]
         energy=float(np.mean(energies))
         check(prefix+'independent_3d_energy_and_domain',math.isclose(result['elastic_strain_energy_J'],energy,rel_tol=1e-6) and all(f['min_volume_ratio']>.1 for f in data['frames']) and .8<result['external_platen_work_J']/energy<1.2 and result['within_declared_domain'] is True)
@@ -60,7 +80,7 @@ def audit_run(folder):
         for capture in captures:
             raw=read(base/capture['state_path']);image=base/capture['path'];inputs[str(image.relative_to(folder))]=hashlib.sha256(image.read_bytes()).hexdigest()
             image_bound=image_bound and inputs[str(image.relative_to(folder))]==capture['image_sha256'] and inputs[str((base/capture['state_path']).relative_to(folder))]==capture['state_sha256']
-            f=data['frames'][capture['frame']];port=stations['compression']['sample_position_m'];wanted=np.asarray(f['positions_m'])+[port[0],port[1],cfg['lower_surface_z_m']]
+            f=data['frames'][capture['frame']];port=stations[compression]['sample_position_m'];wanted=np.asarray(f['positions_m'])+[port[0],port[1],cfg['lower_surface_z_m']]
             mapped=mapped and raw.get('mesh_visibility')=='inherited' and raw.get('proxy_visibility')=='invisible' and np.allclose(raw['mesh_points_m'],wanted,atol=1e-6) and abs(raw['crosshead_pose_m'][2]-(cfg['lower_surface_z_m']+f['upper_platen_center_m'][2]-cfg['upper_offset_z_m']))<.001
         check(prefix+'captured_images_and_raw_mesh_states_bound',image_bound)
         check(prefix+'solver_nodes_and_platen_actually_applied_in_room',mapped and bool(captures))
@@ -75,7 +95,7 @@ def audit_run(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();report=audit_run(folder)
-    files=[Path(__file__),Path(__file__).with_name('spatial_fem.py'),Path(__file__).with_name('room_scientific.py')]
+    files=[Path(__file__),Path(__file__).with_name('spatial_fem.py'),Path(__file__).with_name('room_scientific.py'),Path(__file__).with_name('architected_geometry.py')]
     destination=folder/'spatial-room-auditor';destination.mkdir(exist_ok=True)
     for p in files:(destination/p.name).write_bytes(p.read_bytes())
     report['audit_sources_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}

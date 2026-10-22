@@ -41,6 +41,10 @@ Reproduce the software checks with a fresh report directory:
 This runs CPU/software and local HTTP lifecycle tests; physical qualification is
 a separate requirement.
 
+For the new distinct porous specimen profiles, use the [architected-material
+runbook](architected-materials.md). Numerical qualification and full-room
+qualification are separate; the first physical attempt is preserved as failed.
+
 ## Highest-impact native demonstration
 
 The [native scientific rehearsal guide](native-scientific-rehearsal.md) describes

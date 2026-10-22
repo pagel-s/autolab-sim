@@ -16,9 +16,11 @@ nativeSpatialLink.className='spatial-evidence-link';nativeFocusLabel.after(nativ
 const nativeStretchLinks=nativeText('div','','stretch-evidence-links');
 nativeStretchLinks.append(nativeText('span','Environment & physics evidence','label'));
 for(const [label,path] of [
- ['Furnished rooms · completed workflow','/?view=nativeLabs&native=reports%2Fnative-room-development-004%2Fsession%2Fphysical'],
+ ['Full rooms + 3D compression · completed run','/?view=nativeLabs&native=reports%2Fnative-room-spatial-workflow-001%2Fsession%2Fphysical'],
  ['Spatial solid · orbit numerical replay','/spatial.html?run=spatial-compression-qualification-002%2Fmesh-refined'],
- ['Rooms + compression · qualification attempt','/?view=nativeLabs&native=reports%2Fnative-room-spatial-workflow-001%2Fsession%2Fphysical']
+ ['BCC lattice · qualified numerical replay','/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-0'],
+ ['Schwarz-P · qualified numerical replay','/spatial.html?run=architected-spatial-process-011%2Fbatch%2Fjob-1'],
+ ['Architected rooms · inspect qualification','/?view=nativeLabs&native=reports%2Fnative-room-spatial-architected-002%2Fsession%2Fphysical']
 ]){const link=nativeText('a',label);link.href=path;nativeStretchLinks.append(link);}
 $('nativeSelect').before(nativeStretchLinks);
 const nativePlanningDetails=document.createElement('details'),nativePlanningRationale=nativeText('p','','caption'),nativePlanningLink=nativeText('a','Original model reply, input and costs');

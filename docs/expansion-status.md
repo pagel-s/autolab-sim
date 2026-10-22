@@ -20,13 +20,13 @@ This is a substantial integration milestone, not completion of every stretch goa
 |---|---|---|
 | Furnished room-scale laboratories | Two 12 × 10 m rooms completed preparation → balance → guarded compression → archive concurrently: **two valid conclusions, 37 independent integration checks, 106,272 shared physics steps**, zero monitored robot/workstation-contact peaks. Eight workstations present; four functional ports connected. Earlier 10 × 7 m route separately passed 45 checks | More connected devices and physically qualified room variants; arbitrary layouts are not automatically supported |
 | Detailed functional instruments | Native balance, robot handoffs, movable guard/crosshead, loading refusals and spatial compression process work with simplified USD geometry | Detailed instrument geometry and richer device behavior together in the executed scene; the browser gallery is not the native laboratory |
-| Visible 3D material physics | Actual GPU tetrahedral deformation/contact runs from verified room loading; solved nodes/platen motion appear in the native instrument, with six state-bound images per world and an orbitable exact-trace replay. Separate four-case numerical suite passed 23 checks; native provider passed 19 | Architected specimens, material/case diversity and experimental grounding. Fracture, plasticity and fluidics remain unimplemented; handling and deformation remain separate representations |
+| Visible 3D material physics | Actual GPU tetrahedral deformation/contact runs from verified room loading; solved nodes/platen motion appear in the native instrument, with six state-bound images per world and an orbitable exact-trace replay. Separate four-case numerical suite passed 23 checks; native provider passed 19 | BCC/Schwarz-P architected meshes now passed 49 numerical checks; their full-room integration remains under qualification. More material/case diversity and experimental grounding; fracture, plasticity and fluidics remain unimplemented; handling and deformation remain separate representations |
 | GPU-parallel full facilities | The two furnished four-port rooms completed in one native scene with independent public reference controllers and a two-world Newton process batch. Eight simpler complete cells and Arena fixtures remain separately qualified | Scale and qualify complete room variants; mobile Arena manager/runner integration, independent model actors and controlled throughput measurements |
 | Integrated scientific control room | Room overview, native instrument close-ups, exact job orbit view, physical/scientific event timeline, outcomes and evidence links work | One coherent demonstration joining useful agent-selected diagnosis/rehearsal, physical science and independently controlled room variations |
 
 The [full spatial-room audit](../reports/native-room-spatial-workflow-001/spatial-room-audit.json)
 is the integration authority: **37/37 passed**, with current source/input binding
-also accepted by the readiness report. Both owned processes exited cleanly. The
+accepted by the readiness report for its executed source version. Current-source gates require renewed qualification after the architecture changes below. Both owned processes exited cleanly. The
 first fixture's camera-capture failure remains preserved and independently failed;
 its completed numerical job was never promoted to a passed room experiment.
 
@@ -43,6 +43,18 @@ and physics goals. The next work must extend this connected full-room foundation
 qualified variations, richer functional instruments and architected/source-grounded
 materials, followed by useful model diagnosis/rehearsal in those rooms. Additional
 small-cell tests must not displace that work. All ten hackathon goals remain active.
+
+## Architected-material development — current qualification
+
+The [architected-material guide](architected-materials.md) records the new porous
+BCC/Schwarz-P implementation, published examples, geometry-derived mass/inertia,
+retained failures and execution commands. Its numerical timestep/contact/reference
+matrix passed **49 checks**; native initialization/readback repair passed **386
+software tests** (renewed in [qualification 051](../reports/native-labs-software-051/qualification.json), including the observer changes). The first room attempt failed with invalid SDK property
+readbacks and failed grasp. Attempt 002 is running with correct measured
+properties and actual grasp/transport. Full room/instrument/science qualification
+for these new specimens is **pending**, not inherited from the prior uniform
+coupon run. Current-source readiness gates are intentionally version-sensitive.
 
 ## Goal
 

@@ -73,6 +73,9 @@ def validate_room_network(config):
     if not isinstance(guard,dict) or set(guard)!={'prim','open_z_m','closed_z_m'} or guard['prim']not in network['contact_partners']:raise ValueError('Monitored compression guard configuration required')
     if any(type(guard[k])not in(int,float) or not math.isfinite(guard[k]) for k in ('open_z_m','closed_z_m')) or guard['open_z_m']-guard['closed_z_m']<.75:raise ValueError('Guard must physically clear the loading opening')
     if any(profile[k]not in network['contact_partners'] for k in ('pad_prim','crosshead_prim')):raise ValueError('Spatial pad/crosshead collision monitoring required')
+    if network.get('spatial_architectures')is not None:
+        from .room_architectures import validate_architectures
+        validate_architectures(network['spatial_architectures'])
     return network
 
 
