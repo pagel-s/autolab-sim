@@ -1,0 +1,671 @@
+{
+  "status": "executed",
+  "controller": "reference",
+  "profile": "placement",
+  "stage": "balance",
+  "num_worlds": 4,
+  "episodes_per_world": 1,
+  "command_budget": 6,
+  "interface": "gym",
+  "source_sha256": {
+    "qualify_native_placement.py": "1b6beed3cb1e541289e1b27dd51e26ed66fc9706e97920724266c7c6ac909344",
+    "native_placement.py": "3b8c25e67f332c2480bc5311fc29eacb030464aacea3ab25c9b6b8a3398f5efd",
+    "native_gym.py": "0872287f83d571456c4a0e8c8bc51317d6cde38a0a9db37c2356b0283b26c40a"
+  },
+  "scope": "Qualify actual regrasp/recentering against a physically misplaced control.\n\nFour engineering cases pair clear/overhanging placement with explicit supplied\nprocedures. The direct overhang case may refuse/truncate; other worlds continue.\nThis validates environment/robot capabilities, not model reasoning or visual use.\n",
+  "supplied_procedures": [
+    [
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -30.0
+      },
+      {
+        "action": "accept_result"
+      }
+    ],
+    [
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -30.0
+      },
+      {
+        "action": "accept_result"
+      }
+    ],
+    [
+      {
+        "action": "recenter_on_balance"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -30.0
+      },
+      {
+        "action": "accept_result"
+      }
+    ],
+    [
+      {
+        "action": "recenter_on_balance"
+      },
+      {
+        "action": "withdraw_support"
+      },
+      {
+        "action": "weigh"
+      },
+      {
+        "action": "elastic_test",
+        "force_N": -30.0
+      },
+      {
+        "action": "accept_result"
+      }
+    ]
+  ],
+  "controllers": [
+    {
+      "world": 0,
+      "terminal_evaluation": {
+        "world": 0,
+        "epoch": 0,
+        "terminated": true,
+        "truncated": false,
+        "operational_success": true,
+        "scientifically_valid": true,
+        "reward": 1.0,
+        "termination_reason": null,
+        "status": "science_completed"
+      },
+      "gym_action_schema": "native-science-actions-2-regrasp",
+      "gym_actions": [
+        2,
+        0,
+        3,
+        8
+      ],
+      "gym_encoded_observations": [
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            0,
+            6,
+            0
+          ],
+          "last_result": 0
+        },
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            1,
+            5,
+            1
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.008000000435358968,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            1,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.008000000435358968,
+            0.0,
+            8.571428571428571e-06
+          ],
+          "observed": [
+            1,
+            0,
+            1
+          ],
+          "domain": 2,
+          "progress": [
+            0,
+            3,
+            3,
+            1
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.008000000435358968,
+            0.0,
+            8.571428571428571e-06
+          ],
+          "observed": [
+            1,
+            0,
+            1
+          ],
+          "domain": 2,
+          "progress": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "last_result": 1
+        }
+      ],
+      "gym_observation_spaces_checked": true
+    },
+    {
+      "world": 1,
+      "terminal_evaluation": {
+        "world": 1,
+        "epoch": 0,
+        "terminated": false,
+        "truncated": true,
+        "operational_success": false,
+        "scientifically_valid": null,
+        "reward": 0.0,
+        "termination_reason": "command_budget",
+        "status": "budget_exhausted"
+      },
+      "gym_action_schema": "native-science-actions-2-regrasp",
+      "gym_actions": [
+        2,
+        0,
+        3,
+        8,
+        8,
+        8
+      ],
+      "gym_encoded_observations": [
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            0,
+            6,
+            0
+          ],
+          "last_result": 0
+        },
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            1,
+            5,
+            1
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.0025091586983248446,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            1,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.0025091586983248446,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            1,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            3,
+            3,
+            1
+          ],
+          "last_result": 2
+        },
+        {
+          "measurements": [
+            0.0025091586983248446,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            1,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "last_result": 2
+        },
+        {
+          "measurements": [
+            0.0025091586983248446,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            1,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            5,
+            1,
+            1
+          ],
+          "last_result": 2
+        },
+        {
+          "measurements": [
+            0.0025091586983248446,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            1,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            6,
+            0,
+            1
+          ],
+          "last_result": 2
+        }
+      ],
+      "gym_observation_spaces_checked": true
+    },
+    {
+      "world": 2,
+      "terminal_evaluation": {
+        "world": 2,
+        "epoch": 0,
+        "terminated": true,
+        "truncated": false,
+        "operational_success": true,
+        "scientifically_valid": true,
+        "reward": 1.0,
+        "termination_reason": null,
+        "status": "science_completed"
+      },
+      "gym_action_schema": "native-science-actions-2-regrasp",
+      "gym_actions": [
+        9,
+        2,
+        0,
+        3,
+        8
+      ],
+      "gym_encoded_observations": [
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            0,
+            6,
+            0
+          ],
+          "last_result": 0
+        },
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            1,
+            5,
+            1
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            2,
+            4,
+            2
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.008000000485991523,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            1,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            3,
+            3,
+            2
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.008000000485991523,
+            0.0,
+            8.571428571428571e-06
+          ],
+          "observed": [
+            1,
+            0,
+            1
+          ],
+          "domain": 2,
+          "progress": [
+            0,
+            4,
+            2,
+            2
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.008000000485991523,
+            0.0,
+            8.571428571428571e-06
+          ],
+          "observed": [
+            1,
+            0,
+            1
+          ],
+          "domain": 2,
+          "progress": [
+            0,
+            5,
+            1,
+            2
+          ],
+          "last_result": 1
+        }
+      ],
+      "gym_observation_spaces_checked": true
+    },
+    {
+      "world": 3,
+      "terminal_evaluation": {
+        "world": 3,
+        "epoch": 0,
+        "terminated": true,
+        "truncated": false,
+        "operational_success": true,
+        "scientifically_valid": true,
+        "reward": 1.0,
+        "termination_reason": null,
+        "status": "science_completed"
+      },
+      "gym_action_schema": "native-science-actions-2-regrasp",
+      "gym_actions": [
+        9,
+        2,
+        0,
+        3,
+        8
+      ],
+      "gym_encoded_observations": [
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            0,
+            6,
+            0
+          ],
+          "last_result": 0
+        },
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            1,
+            5,
+            1
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            0,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            2,
+            4,
+            2
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.0080000002834613,
+            0.0,
+            0.0
+          ],
+          "observed": [
+            1,
+            0,
+            0
+          ],
+          "domain": 0,
+          "progress": [
+            0,
+            3,
+            3,
+            2
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.0080000002834613,
+            0.0,
+            8.571428571428571e-06
+          ],
+          "observed": [
+            1,
+            0,
+            1
+          ],
+          "domain": 2,
+          "progress": [
+            0,
+            4,
+            2,
+            2
+          ],
+          "last_result": 1
+        },
+        {
+          "measurements": [
+            0.0080000002834613,
+            0.0,
+            8.571428571428571e-06
+          ],
+          "observed": [
+            1,
+            0,
+            1
+          ],
+          "domain": 2,
+          "progress": [
+            0,
+            5,
+            1,
+            2
+          ],
+          "last_result": 1
+        }
+      ],
+      "gym_observation_spaces_checked": true
+    }
+  ],
+  "shutdown": {
+    "pid": 1083103,
+    "stopped": true,
+    "returncode": 0
+  }
+}

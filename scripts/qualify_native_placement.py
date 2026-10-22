@@ -24,13 +24,15 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--stage',choices=('balance','workflow'),default='balance')
     parser.add_argument('--no-cameras',action='store_true')
+    parser.add_argument('--interface',choices=('native','gym'),default='native')
     args=parser.parse_args();output=args.output.resolve();output.mkdir(parents=True,exist_ok=False)
     cases=ROOT/'configs/native-placement-development-cases.json'
     validate_placement_cases(json.loads(cases.read_text()),4)
     sources=[Path(__file__),ROOT/'labenv/native_placement.py']
+    if args.interface=='gym':sources.append(ROOT/'labenv/native_gym.py')
     for source in sources:(output/source.name).write_bytes(source.read_bytes())
     report=dict(status='starting',controller='reference',profile='placement',stage=args.stage,
-        num_worlds=4,episodes_per_world=1,command_budget=6,
+        num_worlds=4,episodes_per_world=1,command_budget=6,interface=args.interface,
         source_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},scope=__doc__)
     direct=[dict(action='withdraw_support'),dict(action='weigh'),dict(action='elastic_test',force_N=-30.),dict(action='accept_result')]
     recovery=[dict(action='recenter_on_balance'),*direct]
@@ -43,13 +45,28 @@ def main():
     session=NativeLabSession(output/'session',num_worlds=4,command_budget=6,stage=args.stage,
         cameras=not args.no_cameras,diagnostic_views=not args.no_cameras,port=0,placement_cases=cases)
     def policy(world):
-        client=session.client(world);public,_=client.reset();index=0
-        while True:
-            # Repeating acceptance after a refused supplied protocol is an
-            # explicit bad reference policy, not an automatic science repair.
-            command=procedures[world][min(index,len(procedures[world])-1)];index+=1
-            public,reward,terminated,truncated,info=client.step(command)
-            if terminated or truncated:return dict(world=world,terminal_evaluation=info['terminal_evaluation'])
+        client=session.client(world);env=None;actions=[];observations=[]
+        if args.interface=='gym':
+            from labenv.native_gym import NativeScientificEnv
+            env=NativeScientificEnv(client,recovery=True)
+        try:
+            initial,_=(env.reset() if env else client.reset());index=0
+            def encoded(obs):return {key:value.tolist() if hasattr(value,'tolist') else value for key,value in obs.items()}
+            if env:observations.append(encoded(initial))
+            while True:
+                # Repeating acceptance after a refused supplied protocol is an
+                # explicit bad reference policy, not an automatic science repair.
+                command=procedures[world][min(index,len(procedures[world])-1)];index+=1
+                if env:
+                    action=env.actions.index(command);actions.append(action)
+                    public,reward,terminated,truncated,info=env.step(action)
+                    observations.append(encoded(public))
+                else:public,reward,terminated,truncated,info=client.step(command)
+                if terminated or truncated:
+                    return dict(world=world,terminal_evaluation=info['terminal_evaluation'],
+                        **(dict(gym_action_schema=env.action_schema,gym_actions=actions,gym_encoded_observations=observations,gym_observation_spaces_checked=True) if env else {}))
+        finally:
+            if env:env.close()
     try:
         save();session.start();report['status']='running';save()
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -66,6 +83,10 @@ def main():
     if not audit['execution_integrity_passed']:raise RuntimeError('Native placement evidence failed integrity checks')
     if audit['scientific_valid_episodes']!=3 or audit['scientific_unscored_episodes']!=1:
         raise RuntimeError('Expected direct overhang refusal and three valid recovered/clear outcomes')
+    if args.interface=='gym':
+        from labenv.native_placement_gym_audit import write_audit as write_gym_audit
+        gym_audit=write_gym_audit(output)
+        if not gym_audit['execution_integrity_passed']:raise RuntimeError('Actual Gym action/observation bridge failed audit')
 
 
 if __name__=='__main__':main()

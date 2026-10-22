@@ -168,6 +168,12 @@ contain measured values, presence/freshness flags, numerical-domain status,
 epoch/budget/revision and last device outcome. The full public envelope is also
 in `info`; terminal evaluation appears only when the episode ends.
 
+For the expanded loading-recovery capability, construct
+`NativeScientificEnv(client, recovery=True)`: action 9 requests an actual
+contact-checked regrasp/reseat. IDs 0–8 and the default nine-action space remain
+compatible. See [physical recovery and its Gym qualifier](native-placement-recovery.md#gym-action-interface).
+This action does not withdraw support or acquire a measurement automatically.
+
 One owning session holds the GPU process/lease. Independent environments may run
 in different CPU controller threads. Closing one environment leaves others alive.
 Observation timeouts never restart workers. Final-file fallback requires a

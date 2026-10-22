@@ -1,6 +1,6 @@
 # Frontend demo guide — Rehearse before you experiment
 
-Updated: 21 October 2026. This is a design and implementation guide, not a claim
+Updated: 22 October 2026. This is a design and implementation guide, not a claim
 that every screen or control described below already exists. The current project
 status and evidence are in [the overall tracker](expansion-status.md).
 
@@ -92,6 +92,16 @@ Every plotted point, milestone and alert should support **Inspect evidence**:
 run/world ID, action or observation ID, physics step/time, provider or sensor,
 threshold/configuration version and source artifact. A graphic without supporting
 evidence should be omitted or clearly marked as a schematic/proposed feature.
+
+The native wall now implements a bounded **Scientific evidence timeline** per
+world: actual support-force observations, regrasp/withdrawal invalidations, mass
+acquisitions, assay provider/elastic energy and command outcomes in recorded step
+order, linking the original event artifact. Regrasp invalidates the displayed
+current mass as well as backend measurements. The contact tile uses the recorded
+monitor threshold and states body/workstation coverage and omitted hazards.
+This is an event ledger, not the proposed predicate-weighted progress curve or
+a claim of complete safety monitoring. Closed mobile evidence and browser QA are
+in `reports/native-placement-observer-review-001`.
 
 ## Current foundation and integration boundaries
 

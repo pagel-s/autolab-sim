@@ -1,0 +1,81 @@
+{
+  "status": "executed",
+  "controller": "native_placement_visual",
+  "profile": "visual-placement",
+  "stage": "workflow",
+  "num_worlds": 2,
+  "episodes_per_world": 1,
+  "command_budget": 12,
+  "local_models_only": true,
+  "model": "nvidia/Cosmos3-Edge",
+  "model_revision": "344d602b128d1bbdacb43b08d0a3626f46343e29",
+  "source_sha256": {
+    "run_native_placement_visual.py": "b487ea33a0aba5aed4a957c3369d257be7ada057cb5a27404847c880d7e6ab42",
+    "native_placement_agent.py": "f71162fbbc4fc6a963586e7c6ed603506de816cd17b45cbbbe4b73f0b9b69f02",
+    "native_agent.py": "270fbbfb53bfc3ff01de5efa1ba1ae5621ee2d08585f5c642d9532340df7b06a",
+    "native_visual_agent.py": "5112c9ee187ee5f99fac45339ae5ed890b3028a52d257f90df7fc0ce115d073e",
+    "remote_model.py": "80741ffcc622337d7f035bd1c00b68be29acd5d5127bdefd5519a1427d74a5e7",
+    "model_choice.py": "e8da73c2d97d4b6cf3b451daaeb482edc4a8f89d86bcf4b09319dec61044ed74",
+    "owned_native_vision.py": "27164aa98d4f0ae66e9e2ca8fe8d9aeaedb2350d84b3cedb201264ffe270a0b0",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "cosmos_prompt.py": "820f8b6fd3a25941325546bcf3f442cefd9e1f57c841d87c4db9237fc789f876"
+  },
+  "scope": "Pinned local Cosmos controls actual native loading/regrasp/science episodes.\n\nInitial placement evidence comes from the actual cameras; exact positions and\nhandoff events are omitted uniformly from model inputs. Every selected command\nis executed unchanged. No recovery policy, retry or external endpoint is used.\n",
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1001066,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "required_physical_gate": {
+    "path": "reports/native-placement-mobile-002",
+    "audit_sha256": "857dcc28bf244319f96d5cab6175017a989bd18185f2403d87b8a6635e81c174"
+  },
+  "pre_model_gpu_memory": {
+    "total_mib": 16376,
+    "used_mib": 5279,
+    "free_mib": 10659
+  },
+  "owned_model_pid": 1035966,
+  "controllers": [
+    {
+      "world": 0,
+      "terminal_evaluation": {
+        "world": 0,
+        "epoch": 0,
+        "terminated": false,
+        "truncated": true,
+        "operational_success": false,
+        "scientifically_valid": null,
+        "reward": 0.0,
+        "termination_reason": "command_budget",
+        "status": "budget_exhausted"
+      }
+    },
+    {
+      "world": 1,
+      "terminal_evaluation": {
+        "world": 1,
+        "epoch": 0,
+        "terminated": false,
+        "truncated": true,
+        "operational_success": false,
+        "scientifically_valid": null,
+        "reward": 0.0,
+        "termination_reason": "command_budget",
+        "status": "budget_exhausted"
+      }
+    }
+  ],
+  "owned_model_shutdown": {
+    "pid": 1035966,
+    "stopped": true,
+    "returncode": 0
+  },
+  "shutdown": {
+    "pid": 1035633,
+    "stopped": true,
+    "returncode": 0
+  }
+}

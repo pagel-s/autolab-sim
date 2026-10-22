@@ -1,5 +1,11 @@
 # Balance-support Arena integration — current qualification
 
+The separate native scientific Gym bridge now has an opt-in tenth action for
+physical regrasp, preserving the nine legacy action IDs/default space. See
+[its qualification and limits](../../docs/native-placement-recovery.md#gym-action-interface).
+The existing upstream policy fixture remains on the legacy space; expanded Gym
+support does not establish complete mobile Arena manager/stock-runner integration.
+
 Pinned upstream: `dc775643623c501a755fa372613051a06733ee0b`.
 The native `uv` route runs in `vendor/IsaacLab-Arena/.venv`, isolated from the
 robot-cell runtime. The upstream 20-step zero-action smoke exited 0; it completed

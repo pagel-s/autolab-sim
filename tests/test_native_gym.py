@@ -22,6 +22,20 @@ class FakeClient:
 
 
 class GymContract(unittest.TestCase):
+    def test_expanded_regrasp_is_opt_in_and_preserves_legacy_ids(self):
+        client=FakeClient();expanded=NativeScientificEnv(client,recovery=True)
+        self.assertEqual(expanded.action_space.n,10)
+        self.assertEqual(expanded.action_schema,'native-science-actions-2-regrasp')
+        for action in range(9):
+            self.assertEqual(command_for_action(action,recovery=True),command_for_action(action))
+        expanded.reset();expanded.step(9)
+        self.assertEqual(client.commands,[dict(action='recenter_on_balance')])
+        legacy=NativeScientificEnv(FakeClient())
+        self.assertEqual(legacy.action_space.n,9)
+        with self.assertRaises(ValueError):legacy.step(9)
+        self.assertEqual(command_for_action(9,recovery=True),dict(action='recenter_on_balance'))
+        with self.assertRaises(ValueError):NativeScientificEnv(FakeClient(),recovery=1)
+
     def test_stationary_actions_include_unsafe_science_and_premature_acceptance(self):
         self.assertEqual(command_for_action(8),dict(action='accept_result'))
         self.assertEqual(command_for_action(7),dict(action='elastic_test',force_N=-50000.))

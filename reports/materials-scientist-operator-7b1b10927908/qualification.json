@@ -1,0 +1,98 @@
+{
+  "status": "failed",
+  "scope": "Own one cached 4B scientist and physical finite-library campaign.\n\nThe model selects experiments; bounded reference skills handle and analyze them.\nThis compound job intentionally shares one inherited GPU lease. No hosted\nprovider, retries, video, fabrication or discovery claim is implicit.\n",
+  "model": "qwen3-4b-instruct-nf4",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "coordinator_pid": 1057262,
+  "source_sha256": {
+    "run_materials_scientist.py": "a94fad6d975d3c86bfb5407c8739c5763c43af601e564976140df198e06d5225",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "run_native_controlled.py": "6513666b38307eafab333be76c00f0310536eec2f8dab848a6d452646295dc54"
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 1057262,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "model_command": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.venv-cosmos3/bin/python",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_local_quantized_agent.py",
+    "--model-path",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/models/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+    "--model-id",
+    "qwen3-4b-instruct-nf4",
+    "--revision",
+    "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "--port",
+    "8791",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/materials-scientist-operator-7b1b10927908/model"
+  ],
+  "owned_model_pid": 1082523,
+  "model_health": {
+    "status": "ready",
+    "model": "qwen3-4b-instruct-nf4",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/models/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantization": "bitsandbytes NF4 double quantization, BF16 compute",
+    "thinking": false,
+    "thought_token_cap": null,
+    "max_output_tokens": 1024,
+    "source_sha256": "59ce4d2ada40a024e3854e62500546fa111b494a2caa5e5b837c780ad52eb4ef",
+    "calls": 0,
+    "gpu_lease_source_sha256": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "gpu_lease": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+      "holder_pid": 1082523,
+      "descriptor": 5,
+      "inherited": true,
+      "release": "Close descriptor; inherited children retain protection until exit"
+    },
+    "reasoning_helper_sha256": "1e535d80b932e935e3524bdf6990e1272671fea0cfc112f1cc03e7bbc56c6712",
+    "python": "3.13.15",
+    "torch": "2.10.0+cu130",
+    "transformers": "5.21.0.dev0",
+    "bitsandbytes": "0.50.2",
+    "gpu": "NVIDIA GeForce RTX 4080",
+    "allocated_bytes": 2678488064,
+    "model_footprint_bytes": 2594962944
+  },
+  "campaign_command": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_adaptive_materials.py",
+    "--physics",
+    "--acquisition",
+    "model",
+    "--model-endpoint",
+    "http://127.0.0.1:8791/v1",
+    "--model",
+    "qwen3-4b-instruct-nf4",
+    "--model-revision",
+    "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "--split",
+    "validation",
+    "--seed",
+    "403",
+    "--budget",
+    "6",
+    "--candidate-count",
+    "12",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/materials-scientist-operator-7b1b10927908/campaign"
+  ],
+  "owned_worker_pid": 1082565,
+  "error": "KeyboardInterrupt('Owned materials scientist interrupted')",
+  "worker_shutdown": {
+    "pid": 1082565,
+    "stopped": true,
+    "returncode": 0
+  },
+  "model_shutdown": {
+    "pid": 1082523,
+    "stopped": true,
+    "returncode": 0
+  }
+}

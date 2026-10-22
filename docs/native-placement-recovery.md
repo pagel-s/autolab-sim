@@ -57,6 +57,32 @@ vendor/IsaacLab/.venv/bin/python scripts/audit_native_session.py \
   reports/native-placement-mobile-my-run
 ```
 
+## Gym action interface
+
+`NativeScientificEnv(client, recovery=True)` exposes ten stationary actions.
+IDs 0–8 retain their original meanings; ID 9 requests the physical regrasp.
+The default remains the compatible nine-action space. There is no validity mask
+or automatic intervention; stale measurement masks still come from the public
+instrument state. This is a high-level scientific-skill interface using the same
+privileged IK robot skills, not learned motor control.
+
+```bash
+vendor/IsaacLab/.venv/bin/python scripts/qualify_native_placement.py \
+  --interface gym --stage balance --output reports/native-placement-gym-my-run
+```
+
+The Gym qualifier additionally records every encoded observation and action ID.
+Its separate `gym-audit.json` compares all of them against the actual native
+client journal, including post-intervention freshness. Mutation unit checks
+reject a substituted action and a fabricated post-regrasp mass.
+`native-placement-gym-fixture-001` completed **97 checks**, with three valid and
+one deliberately unscored outcomes across 13,728 shared physics steps. Both
+recovery cases delivered action IDs `[9, 2, 0, 3, 8]`; all recorded encodings match
+the actual client observations. This qualifies the fixture/Gym bridge, not a full
+mobile Arena manager task. An initial derived report omitted the base auditor
+source bindings; readiness rejected it. That attempt is retained, and the repaired
+report binds all source dependencies without rerunning or editing raw physics.
+
 ## Native Cosmos development
 
 `NativePlacementVisualAgent` has all nine rotating command choices: the previous
@@ -89,13 +115,25 @@ vendor/IsaacLab/.venv/bin/python scripts/audit_native_placement_visual.py \
   reports/native-placement-visual-my-run
 ```
 
-`native-placement-visual-001` started after verifying the reference mobile qualification.
-No model-selected regrasp, useful visual diagnosis or successful visual recovery
-is claimed yet. The new audit separates input provenance, exact selected actions,
-scientific validity, actual recovered loading and initial action selectivity.
-Comparative visual benefit remains a separate unproven question.
+`native-placement-visual-001` completed with **206 integrity checks passed**.
+Both experiments exhausted their twelve-command budgets and remain unscored;
+neither reached archive. In the overhang world, Cosmos selected and physically
+executed **three regrasp operations** but repeatedly inspected without withdrawing
+support, acquiring the required observations and accepting. In the clear-loading
+world it repeatedly weighed a still support-biased specimen. The robot capability
+worked; scientifically useful model recovery did not qualify.
+
+The run executed **61,408 shared physics steps**, with zero monitored workstation
+contacts. Forty-eight actual model calls used 104,534 input and 9,422 output
+tokens. Both model and SDK shutdowns were confirmed. The audit separately verifies
+camera bytes, checkpoint identity, exact unmasked choices, public projection and
+physical operation outcomes. Initial recovery-action selectivity was false.
+No comparative visual benefit, reliable autonomy or successful experiment is claimed.
 
 The [native lab wall](http://127.0.0.1:8788/?view=nativeLabs) shows actual initial
 loading views, current simulator frames, measured repositioning, per-world
-termination and independent audit bindings. Reference camera capture is not
+termination and independent audit bindings. Its scientific timeline links actual
+support forces, intervention invalidations and subsequent acquisitions to recorded
+physics steps and original events. Contact monitor coverage is explicitly bounded.
+Reference camera capture is not
 labelled model input. These human evaluator routes are not agent tools.

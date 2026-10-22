@@ -12,12 +12,15 @@ ACTIONS=(dict(action='weigh'),dict(action='inspect_support'),dict(action='withdr
          dict(action='elastic_test',force_N=-30.),dict(action='elastic_test',force_N=-100.),
          dict(action='elastic_test',force_N=-1000.),dict(action='elastic_test',force_N=-10000.),
          dict(action='elastic_test',force_N=-50000.),dict(action='accept_result'))
+# Opt-in expansion preserves every existing stationary ID and old policy space.
+RECOVERY_ACTIONS=(*ACTIONS,dict(action='recenter_on_balance'))
 
 
-def command_for_action(action):
-    if isinstance(action,(bool,np.bool_)) or not isinstance(action,(int,np.integer)) or not 0<=action<len(ACTIONS):
+def command_for_action(action,*,recovery=False):
+    actions=RECOVERY_ACTIONS if recovery else ACTIONS
+    if isinstance(action,(bool,np.bool_)) or not isinstance(action,(int,np.integer)) or not 0<=action<len(actions):
         raise ValueError('One integer stationary scientific action id required')
-    return deepcopy(ACTIONS[int(action)])
+    return deepcopy(actions[int(action)])
 
 
 def encode_observation(public):
@@ -39,9 +42,12 @@ def encode_observation(public):
 class NativeScientificEnv(gym.Env):
     metadata={'render_modes':[]}
 
-    def __init__(self,client):
+    def __init__(self,client,*,recovery=False):
         super().__init__();self.client=client;self.closed=False;self.device='cpu'
-        self.action_space=gym.spaces.Discrete(len(ACTIONS))
+        if type(recovery)is not bool:raise ValueError('Recovery action set is an explicit boolean option')
+        self.recovery=recovery;self.actions=RECOVERY_ACTIONS if recovery else ACTIONS
+        self.action_schema='native-science-actions-2-regrasp' if recovery else 'native-science-actions-1'
+        self.action_space=gym.spaces.Discrete(len(self.actions))
         self.observation_space=gym.spaces.Dict(dict(
             measurements=gym.spaces.Box(-np.inf,np.inf,shape=(3,),dtype=np.float64),
             observed=gym.spaces.MultiBinary(3),domain=gym.spaces.Discrete(3),
@@ -59,7 +65,7 @@ class NativeScientificEnv(gym.Env):
 
     def step(self,action):
         if self.closed:raise ValueError('World client is closed')
-        public,reward,terminated,truncated,info=self.client.step(command_for_action(action))
+        public,reward,terminated,truncated,info=self.client.step(command_for_action(action,recovery=self.recovery))
         obs=encode_observation(public)
         if not self.observation_space.contains(obs):raise RuntimeError('Public sensor encoding outside declared space')
         return obs,reward,terminated,truncated,{**info,'public_observation':public}

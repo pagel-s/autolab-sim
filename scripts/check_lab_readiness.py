@@ -137,9 +137,32 @@ for name,stage in [('native-placement-fixture-001','balance'),('native-placement
           lambda d,name=name,stage=stage:native_session_bound(d,name) and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1
               and json.loads((ROOT/'reports'/name/'session/physical/qualification.json').read_text()).get('requested_stage')==stage,
           'Actual offset loading and agent-requestable IK regrasp with physical finger contact, lift and deposit checks; clear/recovered cases valid and unrecovered overhang unscored. '+stage+' qualification; supplied reference procedures, not model vision success.')
+def placement_gym_bound(d):
+ name='native-placement-gym-fixture-001';folder=ROOT/'reports'/name
+ sources=d.get('bridge_audit_sources_sha256',{})
+ return (native_session_bound(d,name) and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1
+         and set(sources)=={'native_placement_gym_audit.py','native_gym.py'}
+         and all(hashlib.sha256((ROOT/'labenv'/name).read_bytes()).hexdigest()==sha
+             and hashlib.sha256((folder/'gym-auditor'/name).read_bytes()).hexdigest()==sha for name,sha in sources.items())
+         and json.loads((folder/'qualification.json').read_text()).get('interface')=='gym')
+artifact('native_physical_regrasp_gym_bridge','reports/native-placement-gym-fixture-001/gym-audit.json',placement_gym_bound,
+         'Ten-action opt-in scientific Gym bridge, legacy IDs preserved: every encoded observation and requested action compared against actual native client journals. Three valid/one deliberate unscored fixture outcome, not a learned policy or full mobile Arena manager qualification.')
 artifact('native_live_camera_input_provenance','reports/native-live-visual-fixtures-003/control-audit.json',lambda d:bound_audit(d,ROOT/'reports/native-live-visual-fixtures-003','control-auditor',control_sources,statuses=('passed','invalid_science'))
          and d.get('controller')=='cosmos' and d.get('operation_integrity_passed') is True,
          'Actual native checkpoint, per-world image revisions/physics steps, PNG bytes and returned actions match the owned model service. This gate does not claim useful visual recovery or scientific success.')
+placement_visual_folder=ROOT/'reports/native-placement-visual-001'
+placement_visual_sources={name:ROOT/'labenv'/name for name in ('native_placement_model_audit.py','native_session_audit.py','native_control_audit.py','native_numeric_audit.py',
+    'native_experiment_audit.py','native_scientific_plan.py','native_specimens.py','native_recorded_audit.py','native_placement.py','native_placement_audit.py',
+    'native_agent.py','native_visual_agent.py','native_placement_agent.py','model_choice.py')}
+placement_visual_sources['recorded_materials.py']=ROOT/'scripts/recorded_materials.py'
+def placement_visual_bound(d):
+ return (bound_audit(d,placement_visual_folder,'visual-auditor',placement_visual_sources,statuses=('passed','invalid_science','qualified_with_truncations'))
+         and d.get('execution_integrity_passed') is True and d.get('controller')=='native_placement_visual' and d.get('full_mobile_stage') is True)
+artifact('native_visual_regrasp_execution_provenance','reports/native-placement-visual-001/visual-audit.json',placement_visual_bound,
+         'Actual cached Cosmos, native own-world camera bytes, uniform public observation projection and exact unmasked selected commands. Integrity is distinct from task completion and visual benefit.')
+artifact('native_visual_useful_physical_recovery','reports/native-placement-visual-001/visual-audit.json',
+         lambda d:placement_visual_bound(d) and d.get('useful_recovery_executed') is True,
+         'At least one deliberately misplaced mobile specimen must be actually regrasped by model choice, freshly measured and validly archived. Bounded development-case recovery, not a causal visual-benefit comparison or reliable success on both worlds.')
 for device in ('cpu','gpu'):
  artifact('nonlinear_numerical_'+device,'reports/hyperelastic-'+device+'-001/qualification.json',lambda d:d['status']=='passed' and len(d.get('checks',[]))==43 and all(c['passed'] for c in d['checks']),'Reduced uniaxial neo-Hookean constitutive solve: independent roots, work integral, force/volume balance and domain tests; not 3D deformable contact or empirical validation')
 def nonlinear_coupling(d):
@@ -167,7 +190,7 @@ def materials_operator(d):
          and bool(d.get('input_sha256')) and all((ROOT/name).resolve().is_relative_to(ROOT)
              and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items())
          and all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d.get('browser_review_sources_sha256',{}).items()))
-artifact('materials_browser_operator','reports/materials-operator-001/qualification.json',materials_operator,
+artifact('materials_browser_operator','reports/materials-operator-002/qualification.json',materials_operator,
          'Actual browser launch, observer restart, owned active stop and model/physics cleanup; completed campaign re-audited through the supervisor. The deliberately stopped job is interrupted evidence, not another completed scientific campaign.')
 def native_scientific_campaign(d):
  if d.get('status')!='completed':return False
