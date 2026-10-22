@@ -7,6 +7,7 @@ The authored specimen mass is 8 g; this is not empirical model validation.
 import math
 from .native_numeric_audit import result_matches
 from .native_scientific_plan import compile_plan
+from .native_support_audit import invalidates_measurements,audit_support
 
 
 def audit(report):
@@ -28,6 +29,7 @@ def audit(report):
         try:compile_plan(dict(schema_version='native-scientific-plan-1',commands=plan));syntax=True
         except (ValueError,TypeError):syntax=False
         i=w['id'];events=w.get('events',[])
+        check(f'world_{i}_support_actuator_physical_effect_contract',audit_support(events)['passed'])
         check(f'world_{i}_plan_syntax_and_budget',syntax)
         executed=[e['command']['requested_action'] for e in events if e.get('command',{}).get('requested_action')]
         check(f'world_{i}_exact_requested_plan',executed==plan)
@@ -46,7 +48,7 @@ def audit(report):
         lineage=False;valid=False if accepted else None
         if masses and assays and len(accepted)==1:
             mass=masses[-1];assay=assays[-1];accept=accepted[0]
-            withdrawals=[e['step'] for e in events if e.get('action')=='withdraw']
+            withdrawals=[e['step'] for e in events if invalidates_measurements(events,e)]
             weighing_requests=[e['step'] for e in events if e.get('action')=='weigh']
             lineage=(bool(weighing_requests) and max(weighing_requests)<mass['step']<accept['step']
                      and assay['step']<accept['step'] and mass['revision']==len(withdrawals))

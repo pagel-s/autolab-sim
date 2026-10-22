@@ -105,6 +105,7 @@ sources['native_session_control.py']=(ROOT/'labenv/native_session_control.py').r
 for name,path in [('native_specimens.py',ROOT/'labenv/native_specimens.py'),('native_recorded_process.py',ROOT/'labenv/native_recorded_process.py'),('recorded_materials.py',ROOT/'scripts/recorded_materials.py')]:sources[name]=path.read_bytes()
 sources['native_placement.py']=(ROOT/'labenv/native_placement.py').read_bytes()
 sources['native_dynamics.py']=(ROOT/'labenv/native_dynamics.py').read_bytes()
+for name in ('native_support.py','native_support_audit.py'):sources[name]=(ROOT/'labenv'/name).read_bytes()
 if args.process_provider=='spatial':
     for name in ('room_scientific.py','room_instrument_runtime.py','spatial_process.py','spatial_process_kernels.py','spatial_fem.py','architected_geometry.py','room_architectures.py','native_instrument_detail.py','room_worlds.py'):
         sources[name]=(ROOT/'labenv'/name).read_bytes()

@@ -2,6 +2,32 @@
 
 Updated 22 October 2026. Native sensor initialization is qualified. Complete recovery is **not qualified**. Attempt `reports/native-room-spatial-range-002` detected the cart and physically detoured, then aborted both episodes before reaching the balance.
 
+## Current version-4 development
+
+Attempt 006 ended after 94,032 shared steps. Both worlds completed range-selected
+detours, fresh weighing and reverse departures. World 1 then refused compression
+docking after its two correction passes: the final lateral error was about 1.758 mm,
+above the unchanged 1.5 mm limit. World 0 reached the compression loading target,
+but failed its 180 mm arm-retraction target by 57 mm before deposit verification
+or an assay. Its actual specimen centre was close to the pad target; that alone
+does not establish loaded/released custody. The worker exited with code 1 and the
+coordinator also stopped. The original incomplete episode is not given a fabricated
+scientific score. `reports/native-range-failure-review-002` binds the failure review.
+
+Version 4 replaces correction quarter-turns with a small-angle, 25 mm forward and
+return manoeuvre. Every live position still requires a clear rotation disk. The
+50 mm anchor region, two-correction budget, 1.5 mm lateral and 0.006 rad settled
+heading limits are retained. Odometry/kinematic-slip tests passed; this is not a
+native physical pass. Template 006 configures a 140 mm placement retraction,
+reusing the loading-approach offset that actually succeeded. Instrument/sample
+geometry, the cart, corrected dock and collision guard remain unchanged.
+
+Scene 009 is queued behind the numerical and support-actuator qualifications.
+Source changes reopen current-source physical gates. The new progress records
+also capture actual root/link/sample poses through manipulation; connection of
+that telemetry to the room browser remains open. Software qualification 078
+passed 455 tests. No version-4 complete workflow has run yet.
+
 ## Current version-3 qualification
 
 Full attempt 005 completed the sensor-selected detour, observed-turn compensation,
@@ -27,9 +53,9 @@ qualification, not a pass for the original port configuration.
 
 Scene 008 passed **23 native initialization checks**, including the complete
 known-collider height map and its exclusion of the cart. Software qualifications
-073/074 passed 437 tests. Full attempt `native-room-spatial-range-006` is now running
-against that source-frozen configuration. Complete recovery, compression and valid
-archive outcomes remain unqualified until its independent workflow assessment.
+073/074 passed 437 tests. Full attempt `native-room-spatial-range-006` subsequently
+failed as recorded above. Complete recovery, compression and valid archive outcomes
+remain unqualified for the range-driven configuration.
 
 ## Measured-footprint approach development
 

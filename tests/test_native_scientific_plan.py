@@ -4,6 +4,22 @@ from labenv.native_scientific_plan import compile_plan,public_rehearsal_evidence
 
 
 class NativePlanTests(unittest.TestCase):
+    def test_observed_no_effect_preserves_freshness_without_repairing_a_biased_mass(self):
+        events=[dict(outcome='support_actuator_calibrated',contract='native-support-absolute-1',step=0),
+                dict(action='withdraw',step=1),dict(outcome='support_withdrawal_started',step=1,revision=1),
+                dict(outcome='support_withdrawal_completed',step=721,revision=1),
+                dict(action='weigh',step=722),dict(outcome='mass',step=800,revision=1,mass_kg=.003),
+                dict(action='assay',step=801),dict(outcome='assay',step=900,job_id='test',result=dict(elastic_strain_energy_J=.1,within_declared_domain=True)),
+                dict(action='withdraw',step=901),dict(outcome='support_withdrawal_no_effect',step=901,revision=1)]
+        report=dict(control_protocol_version=2,worlds=[dict(id=0,events=events)])
+        public=public_rehearsal_evidence(report)['worlds'][0]['observations']
+        self.assertEqual(public[-1]['support_revision'],1)
+        self.assertTrue(public[-1]['mass_current']);self.assertTrue(public[-1]['assay_current'])
+        self.assertEqual(next(r['mass_kg'] for r in public if r['type']=='balance'),.003)
+        events.extend([dict(action='withdraw',step=902),dict(outcome='support_withdrawal_started',step=902,revision=2)])
+        state=public_rehearsal_evidence(report)['worlds'][0]['observations'][-1]
+        self.assertFalse(state['mass_current']);self.assertFalse(state['assay_current']);self.assertEqual(state['support_revision'],2)
+
     def test_load_diagnostic_uses_measured_quantities_without_true_mass(self):
         r=support_load_comparison(.003,.04905)
         self.assertAlmostEqual(r['fraction_of_observed_vertical_load_outside_balance'],.625)

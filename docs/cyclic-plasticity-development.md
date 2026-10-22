@@ -44,18 +44,41 @@ state. SDK render-frame clamping is not used as a scientific measurement.
 | `mpm-cyclic-probe-002` | B2/P1d with zero background drag failed on nonfinite state | No result accepted |
 | `mpm-cyclic-probe-003` | Same high-order setup reproduced nonfinite state at step 1 | Actual invalid arrays are retained in `failed-state.npz` with a hash and field counts. This does not establish a general solver defect |
 | `mpm-cyclic-probe-004` | Interrupted while still waiting for the GPU, before any simulation | Owner identity and absence of a GPU context were checked before cancellation to repair platen measurement. No physical result |
-| `mpm-cyclic-probe-005` | Queued behind the complete room workflow, with actual platen readback and the solver's default background regularization | Waiting for the GPU is not physical execution or a validated result |
+| `mpm-cyclic-probe-005` | Executed 960 steps with actual platen readback and default background regularization; elastic/plastic residual strains were −0.00318 / 0.10272 | Promising bounded recovery/contrast, not numerical qualification or empirical validation |
 
 The fifth probe retains specimen parameters, timestep, rejection criteria and
 unclamped measurement handling. Its numerical background regularization is
-recorded explicitly. Whether that change resolves the failure is unproven.
+recorded explicitly. This configuration executed without nonfinite states; that
+does not prove a general cause or resolution of the earlier solver failure.
+
+## Numerical matrix evidence
+
+`mpm-cyclic-matrix-001` completed three numerical worlds in each of baseline,
+half-timestep and refined-particle cases. All actual pose, contact, finite-array,
+source/material identity and recorded-summary checks passed. Six sensitivity
+checks failed: elastic residual height changed with timestep/resolution, and both
+materials' loading work changed too much. The independent assessment at
+`reports/mpm-independent-audit-002` agreed: **190/196 checks passed**, numerical
+qualification refused. The runner's own matrix passed 56/62 checks. Neither count
+establishes a qualified material provider.
+
+The initial matrix's elastic loading work was approximately 0.01196 J at baseline,
+0.02952 J at half timestep and 0.00767 J after particle refinement. These disagree
+substantially, so the apparent elastic/plastic contrast cannot yet be used for
+laboratory scientific decisions.
+
+`mpm-cyclic-matrix-002` attempted tighter convergence with CR, but the SDK refused
+that solver when contacts were active. The original rejection and sources remain
+retained; no numerical result was accepted. Matrix 003 now uses supported
+`gs-batched` contact solving with 1,000 maximum iterations and 1e-7 tolerance.
+Its numerical acceptance limits are unchanged. It is running, not qualified.
 
 ## Qualification before integration
 
 The runner's `matrix` stage has predeclared elastic recovery, plastic-vs-elastic
 residual contrast, duplicate-world response, mass/world identity, contact,
-penetration and timestep/particle-resolution sensitivity checks. These have not
-passed. A probe always remains `numerically_qualified: false` even if it executes.
+penetration and timestep/particle-resolution sensitivity checks. The complete set
+has not passed. A probe always remains `numerically_qualified: false` even if it executes.
 The separate `scripts/audit_mpm_compression.py` now independently recomputes work,
 residual height and sensitivity from complete raw frame sequences. It verifies
 snapshot parcel extents, actual platen poses, finite constitutive arrays, material

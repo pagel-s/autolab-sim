@@ -93,7 +93,7 @@ def solve(jobs,output,*,dt=1/240):
             array=np.empty(model.particle_count,dtype=np.float32)
             for value,(lo,hi) in zip(values,particle_ranges):array[lo:hi]=value
             getattr(model.mpm,field).assign(array)
-        cfg=SolverImplicitMPM.Config(voxel_size=2*min(j['particle_pitch_m'] for j in jobs),grid_type='fixed',grid_padding=3,separate_worlds=True,max_iterations=250,tolerance=1e-5,air_drag=1.,warmstart_mode='particles',velocity_basis='B2',strain_basis='P1d')
+        cfg=SolverImplicitMPM.Config(voxel_size=2*min(j['particle_pitch_m'] for j in jobs),grid_type='fixed',grid_padding=3,separate_worlds=True,max_iterations=1000,tolerance=1e-7,solver='gs-batched',air_drag=1.,warmstart_mode='particles',velocity_basis='B2',strain_basis='P1d')
         solver=SolverImplicitMPM(model,config=cfg,enable_timers=False)
         state=model.state();other=model.state()
         material_frames=wp.full(model.particle_count,wp.mat33(1.,0.,0.,0.,1.,0.,0.,0.,1.),dtype=wp.mat33,device='cuda:0');other_frames=wp.empty_like(material_frames)
@@ -105,7 +105,7 @@ def solve(jobs,output,*,dt=1/240):
         report.update(status='running',solver='Newton SolverImplicitMPM',world_count=model.world_count,particle_count=model.particle_count,
                       particle_ranges=particle_ranges,upper_body_ids=upper_ids,lower_body_ids=lower_ids,
                       model_particle_world=model.particle_world.numpy().tolist(),model_body_world=model.body_world.numpy().tolist(),
-                      config=dict(voxel_size_m=cfg.voxel_size,separate_worlds=cfg.separate_worlds,grid_type=cfg.grid_type,grid_padding=cfg.grid_padding,max_iterations=cfg.max_iterations,tolerance=cfg.tolerance,gravity_m_s2=[0.,0.,-9.81],velocity_basis=cfg.velocity_basis,strain_basis=cfg.strain_basis,air_drag=cfg.air_drag,warmstart_mode=cfg.warmstart_mode),
+                      config=dict(voxel_size_m=cfg.voxel_size,separate_worlds=cfg.separate_worlds,grid_type=cfg.grid_type,grid_padding=cfg.grid_padding,max_iterations=cfg.max_iterations,tolerance=cfg.tolerance,solver=cfg.solver,gravity_m_s2=[0.,0.,-9.81],velocity_basis=cfg.velocity_basis,strain_basis=cfg.strain_basis,air_drag=cfg.air_drag,warmstart_mode=cfg.warmstart_mode),
                       source_documentation='https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverImplicitMPM.html',
                       particle_mass_kg=model.particle_mass.numpy().tolist(),particle_radius_m=model.particle_radius.numpy().tolist(),
                       actual_material_readbacks={name:getattr(model.mpm,name).numpy().tolist() for name in ('young_modulus','poisson_ratio','yield_stress','yield_pressure','tensile_yield_ratio','friction','damping')},

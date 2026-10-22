@@ -6,6 +6,7 @@ No prescribed diagnostic recipe or evaluator state is supplied to a planner.
 """
 import math
 from copy import deepcopy
+from .native_support_audit import invalidates_measurements
 
 
 def validate_physical_cases(data,count):
@@ -62,8 +63,8 @@ def public_rehearsal_evidence(report):
     for world in report.get('worlds',[]):
         observations=[];last_mass=None;assay_current=False;support_revision=0
         for e in world.get('events',[]):
-            if e.get('action')=='withdraw':last_mass=None
-            if session and e.get('action')=='withdraw':assay_current=False;support_revision+=1
+            if invalidates_measurements(world.get('events',[]),e):last_mass=None
+            if session and invalidates_measurements(world.get('events',[]),e):assay_current=False;support_revision+=1
             if session and e.get('outcome')=='loading_recovery_started':
                 last_mass=None;assay_current=False;support_revision+=1
             if session and e.get('action')=='weigh':last_mass=None
@@ -93,6 +94,8 @@ def public_rehearsal_evidence(report):
                         scope='Constitutive numerical model only. This flag does not assess balance loading, external support or scientific measurement validity.')))
             elif e.get('outcome')=='measurement_quality_failed':
                 observations.append(dict(type='measurement_refused',quality=deepcopy(e['quality'])))
+            elif e.get('outcome') in ('support_withdrawal_completed','support_withdrawal_no_effect'):
+                observations.append(dict(type='support_actuator',state='parked',step=e['step'],revision=e['revision'],effect='unchanged' if e['outcome']=='support_withdrawal_no_effect' else 'withdrawn'))
             elif session and e.get('outcome')=='episode_started':
                 observations.append(dict(type='episode',epoch=e['epoch'],command_budget=e['command_budget']))
             elif session and e.get('outcome')=='operation_finished':

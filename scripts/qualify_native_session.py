@@ -39,7 +39,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--stage',choices=('balance','workflow'),default='balance')
-    parser.add_argument('--profile',choices=('reference','refusal','provider-refusal','budget','reset'),default='reset')
+    parser.add_argument('--profile',choices=('reference','refusal','provider-refusal','budget','reset','support-endpoint'),default='reset')
     parser.add_argument('--num-worlds',type=int,default=2)
     parser.add_argument('--command-budget',type=int,default=12)
     parser.add_argument('--port',type=int,default=0)
@@ -49,7 +49,7 @@ def main():
     args=parser.parse_args()
     if args.profile=='provider-refusal' and args.process_provider!='hyperelastic':parser.error('Provider-refusal qualification requires the bounded hyperelastic provider')
     output=args.output.resolve();output.mkdir(parents=True,exist_ok=False)
-    epochs=2 if args.profile=='reset' else 1
+    epochs=2 if args.profile in ('reset','support-endpoint') else 1
     source=Path(__file__).read_bytes();(output/'qualify_native_session.py').write_bytes(source)
     report=dict(status='starting',profile=args.profile,stage=args.stage,num_worlds=args.num_worlds,
         episodes_per_world=epochs,controller='public_sensor_reference',interface=args.interface,process_provider=args.process_provider,
@@ -88,7 +88,13 @@ def main():
                 attempt=len(obs['commands'])
                 deliberately_bad=world==0 and epoch==0 and args.profile in ('budget','reset')
                 forced_refusal=world==0 and args.profile=='refusal' and attempt==0
-                if deliberately_bad or forced_refusal:command=dict(action='accept_result')
+                if args.profile=='support-endpoint':
+                    sequence=([dict(action='weigh'),dict(action='withdraw_support'),dict(action='weigh'),
+                        dict(action='elastic_test',force_N=-30.),dict(action='withdraw_support'),dict(action='inspect_support'),dict(action='accept_result')]
+                        if world%2==0 else [dict(action='withdraw_support'),dict(action='withdraw_support'),dict(action='accept_result'),
+                            dict(action='weigh'),dict(action='elastic_test',force_N=-30.),dict(action='accept_result')])
+                    command=sequence[attempt]
+                elif deliberately_bad or forced_refusal:command=dict(action='accept_result')
                 elif world==0 and args.profile=='provider-refusal' and attempt==0:command=dict(action='elastic_test',force_N=-50000.)
                 elif arena_policy:command=ACTIONS[int(arena_policy.get_action(env,encoded).item())]
                 else:command=reference_command(obs)

@@ -298,6 +298,9 @@ class NativeLabSession:
                 except subprocess.TimeoutExpired:os.killpg(self.process.pid,signal.SIGKILL);self.process.wait(timeout=5)
                 if self.report['status'] not in ('failed','completed'):self.report['status']='stopped'
             self.report['shutdown']=dict(pid=self.process.pid,stopped=self.process.poll() is not None,returncode=self.process.returncode)
+            self.report['returncode']=self.process.returncode
+            if self.report['status'] in ('running','starting','waiting_for_gpu_lease'):
+                self.report.update(status='failed',error=self.report.get('error') or 'Worker exited before confirmed session completion')
         if self.log is not None:self.log.close();self.log=None
         if self.output.is_dir():self._save()
         self.lease.close()

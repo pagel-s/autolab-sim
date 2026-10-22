@@ -14,9 +14,9 @@ from .room_layout import expanded,segment_hits
 
 
 def validate_config(config):
-    if not isinstance(config,dict) or set(config)!={'schema_version','nominal_map','sensor','planner'} or config['schema_version']not in ('native-range-navigation-1','native-range-navigation-2','native-range-navigation-3'):raise ValueError('Explicit range-navigation contract required')
+    if not isinstance(config,dict) or set(config)!={'schema_version','nominal_map','sensor','planner'} or config['schema_version']not in ('native-range-navigation-1','native-range-navigation-2','native-range-navigation-3','native-range-navigation-4'):raise ValueError('Explicit range-navigation contract required')
     m=config['nominal_map'];s=config['sensor'];p=config['planner']
-    fields={'bounds_xy_m','rectangles_xy_m'}|({'colliders_xyz_m'} if config['schema_version']=='native-range-navigation-3' else set())
+    fields={'bounds_xy_m','rectangles_xy_m'}|({'colliders_xyz_m'} if config['schema_version'] in ('native-range-navigation-3','native-range-navigation-4') else set())
     if set(m)!=fields or len(m['bounds_xy_m'])!=4 or not isinstance(m['rectangles_xy_m'],list):raise ValueError('Explicit nominal map required')
     if 'colliders_xyz_m'in m:
         if not isinstance(m['colliders_xyz_m'],list) or not m['colliders_xyz_m']:raise ValueError('Frozen known collider heights required')
@@ -45,7 +45,7 @@ class OnlineMap:
         b=footprint['bounds_xy_m'];r=footprint['rotation_radius_m']
         if len(b)!=4 or any(not math.isfinite(v) for v in [*b,r]) or b[0]>=b[2] or b[1]>=b[3] or not 0<r<1.5:raise ValueError('Bounded measured robot collision envelope required')
         self.footprint=yaw_envelope(b,self.cfg['planner']['aligned_yaw_rad']);self.radius=max(self.radius,r)
-        if self.cfg['schema_version']=='native-range-navigation-3':
+        if self.cfg['schema_version'] in ('native-range-navigation-3','native-range-navigation-4'):
             pieces=footprint.get('colliders_local_bounds_xyz_m')
             if not isinstance(pieces,list) or not pieces:raise ValueError('Measured own-collider height layers required')
             self.layers=[]
@@ -239,6 +239,45 @@ class StationAlignment:
         raise ValueError('Unknown station alignment phase')
 
 
+class SmallAngleStationAlignment(StationAlignment):
+    """Bounded forward/return manoeuvre instead of repeated quarter-turns.
+
+    Every position still requires a rotation-clear disk from the caller. The
+    original 50 mm region, 1.5 mm lateral tolerance, two-correction budget and
+    final heading/settling checks are retained. This uses own odometry only.
+    """
+    def __init__(self,base,goal_y):
+        super().__init__(base,goal_y);self.phase='small_align';self.cycle_x=None;self.angle=None
+
+    def step(self,x,y,yaw):
+        if math.dist([x,y],self.start)>.05:raise ValueError('Station alignment left its bounded anchor region')
+        if self.phase=='small_align':
+            if abs(self.cross_goal_y-y)<.0005:
+                self.phase='face_forward';self.before_turn_y=y;return 0.,0.,False
+            if self.cycle_x is None:
+                self.cycle_x=x;self.angle=max(-.35,min(.35,math.atan2(self.cross_goal_y-y,.025)))
+            angular,error=self.turn(self.angle-yaw)
+            if abs(error)<.004:self.phase='small_translate'
+            return 0.,angular,False
+        if self.phase=='small_translate':
+            dx=self.cycle_x+.025-x
+            if dx<.0005:self.phase='face_forward';self.before_turn_y=y;return 0.,0.,False
+            angular,error=self.turn(self.angle-yaw)
+            return (min(.02,max(.001,1.5*dx)) if abs(error)<.02 else 0.),angular,False
+        if self.phase=='face_forward':
+            angular,error=self.turn(-yaw)
+            if abs(error)<.004:self.phase='small_return'
+            return 0.,angular,False
+        if self.phase=='small_return':
+            dx=(self.cycle_x if self.cycle_x is not None else self.start[0])-x
+            angular,error=self.turn(-yaw)
+            if abs(dx)<.0005:self.phase='settle';self.settled=0;return 0.,0.,False
+            return (math.copysign(min(.02,max(.001,1.5*abs(dx))),dx) if abs(error)<.02 else 0.),angular,False
+        result=super().step(x,y,yaw)
+        if self.phase=='cross_align':self.phase='small_align';self.cycle_x=self.angle=None
+        return result
+
+
 class OnlineTransit:
     def __init__(self,config,sensor,event):
         self.cfg=validate_config(config);self.sensor=sensor;self.map=OnlineMap(config);self.event=event;self.last_scan=-10**9;self.last_scan_id=None;self.replans=0
@@ -297,7 +336,8 @@ class OnlineTransit:
         state['online_path_index']=index;target=path[index]
         if state.get('online_aligned') and index==len(path)-1:
             if state['online_mode']=='transit':
-                state['online_mode']='align_at_anchor';state['online_alignment']=StationAlignment(base,goal[1])
+                alignment=SmallAngleStationAlignment if self.cfg['schema_version']=='native-range-navigation-4' else StationAlignment
+                state['online_mode']='align_at_anchor';state['online_alignment']=alignment(base,goal[1])
                 self.event(outcome='range_alignment_started',scan_id=self.last_scan_id,base_m=list(base),goal_y_m=goal[1])
             if state['online_mode']=='align_at_anchor':
                 if not self.map.clear(base,base):raise ValueError('Observed station alignment disk became occupied')

@@ -375,10 +375,10 @@ def run(args, report):
         return [command('tcp', transport=True), command('feet', value=0.)] + [
             command('navigate', goal=g, reverse=k==0, dock=k==len(route['waypoints_m'])-1,
                     carrying=True) for k, g in enumerate(route['waypoints_m'])] + [command('feet', value=-.03)]
-    def place(station,loading_offset=None):
+    def place(station,loading_offset=None,retract_offset=.18):
         options={} if loading_offset is None else dict(placement_offset_x_m=loading_offset)
         return [command('tcp', station=station, z=.14,**options), command('tcp', station=station, z=.021,**options),
-                command('fingers', value=.04), command('tcp', station=station, z=.18,**options),
+                command('fingers', value=.04), command('tcp', station=station, z=retract_offset,**options),
                 command('deposit', station=station,**({} if loading_offset is None else dict(perturbed_loading=True)))]
     def episode_queue(i,settling_ticks=0):
         if world_contexts:
@@ -412,13 +412,18 @@ def run(args, report):
     def save_progress(boundary=None):
         current_hand=robot.data.body_pose_w.torch[:,hand_id]
         current_tcp=current_hand[:,:3]+quat_apply(current_hand[:,3:],offset)-origins
+        def measured_articulation(i):
+            root=robot.data.root_pose_w.torch[i].clone();root[:3]-=origins[i]
+            bodies=robot.data.body_pose_w.torch[i].clone();bodies[:,:3]-=origins[i]
+            specimen=sample.data.root_pose_w.torch[i].clone();specimen[:3]-=origins[i]
+            return dict(root_pose_m_xyzw=root.tolist(),body_poses_m_xyzw=bodies.tolist(),sample_pose_m_xyzw=specimen.tolist())
         progress=dict(steps=report['steps'],worlds=[dict(id=i,
             command=queues[i][min(s['index'],len(queues[i])-1)],age=s['age'],
             base_m=(robot.data.root_pose_w.torch[i,:3]-origins[i]).tolist(),
             sample_m=(sample.data.root_pose_w.torch[i,:3]-origins[i]).tolist(),tcp_m=current_tcp[i].tolist(),
             wheel_speeds_rad_s=robot.data.joint_vel.torch[i,wheel_ids].tolist(),
             wheel_targets_rad_s=velocity[i,wheel_ids].tolist(),feet_m=robot.data.joint_pos.torch[i,foot_ids].tolist(),
-            done=s['done'],**(dict(epoch=report['worlds'][i].get('epoch'),
+            articulation=measured_articulation(i),done=s['done'],**(dict(epoch=report['worlds'][i].get('epoch'),
                 episode_status=report['worlds'][i].get('status'),
                 operations_completed=report['worlds'][i].get('operations_completed',False)) if session_control else {})) for i,s in enumerate(states)])
         if boundary is not None:progress['boundary']=boundary
@@ -518,6 +523,7 @@ def run(args, report):
     def begin_episode(i,epoch):
         report['worlds'][i]['epoch']=epoch
         event(i,outcome='episode_started',epoch=epoch,command_budget=args.command_budget)
+        event(i,outcome='support_actuator_calibrated',contract='native-support-absolute-1',episode_initial_pose_m_xyzw=support_episode_initial_pose[i].tolist())
         if variable_specimens is not None:
             verify_dynamics_readback(sample.root_view.get_masses().numpy().reshape(n).tolist(),sample.root_view.get_inertias().numpy().reshape(n,9).tolist(),[row['mass_kg'] for row in variable_specimens['specimens']],inertias)
             event(i,outcome='specimen_dynamics_observation',specimen_id=variable_specimens['specimens'][i]['id'],
@@ -599,6 +605,8 @@ def run(args, report):
 
     if session_control:
         for i in range(n):begin_episode(i,0)
+    else:
+        for i in range(n):event(i,outcome='support_actuator_calibrated',contract='native-support-absolute-1',episode_initial_pose_m_xyzw=support_episode_initial_pose[i].tolist())
     while report['steps'] < args.max_steps:
         if session_control:
             if args.cancelled.is_set():raise KeyboardInterrupt('Native session interrupted')
@@ -673,9 +681,12 @@ def run(args, report):
                     # reading must not silently leave an older value current.
                     s['mass'] = None
                 if kind == 'withdraw':
-                    s['support_start'] = support.data.root_pose_w.torch[i].clone()
-                    s['mass'] = s['assay'] = None
-                    s['support_revision'] += 1
+                    from labenv.native_support import plan_withdrawal
+                    s['support_plan']=plan_withdrawal(support_episode_initial_pose[i].tolist(),support.data.root_pose_w.torch[i].tolist())
+                    if s['support_plan']['invalidates_measurements']:
+                        s['mass'] = s['assay'] = None
+                        s['support_revision'] += 1
+                    event(i,outcome='support_withdrawal_started' if s['support_plan']['invalidates_measurements'] else 'support_withdrawal_no_effect',revision=s['support_revision'],**s['support_plan'])
                 if kind == 'assay':
                     # Each requested assay owns a new job, including repeats.
                     s.pop('assay_job_id',None)
@@ -707,7 +718,8 @@ def run(args, report):
                     if kind=='archive_from_loaded':raise RuntimeError('No qualified archive route from current custody')
                     event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='qualified_loaded_route_required')
                     s.update(index=s['index']+1,initialized=False,age=0);continue
-                operations=[] if route is None else pickup(s['loaded_station'])+transfer(route)+place(destination)+[command('tcp',transport=True)]
+                retract=local_stations[destination].get('placement_retract_offset_m',.18)
+                operations=[] if route is None else pickup(s['loaded_station'])+transfer(route)+place(destination,retract_offset=retract)+[command('tcp',transport=True)]
                 marker=command('move_complete',destination=destination,**(dict(attempt_id=q['attempt_id']) if 'attempt_id' in q else {}))
                 queues[i][s['index']:s['index']+1]=operations+[marker]
                 s.update(initialized=False,age=0);continue
@@ -863,10 +875,17 @@ def run(args, report):
                       **(dict(revision=s['support_revision']) if session_control else {}))
                 finished=True
             elif kind == 'withdraw':
-                pose=s['support_start'].clone()
-                pose[2]-=.03*min(1.,age/240)
-                support.write_root_pose_to_sim_index(root_pose=pose.unsqueeze(0),env_ids=[i])
-                finished=age>=720
+                from labenv.native_support import withdrawal_pose,parked
+                if s['support_plan']['status']=='no_effect':
+                    s['operation_no_effect']=True;finished=True
+                else:
+                    pose=torch.tensor(withdrawal_pose(s['support_plan'],age),device=device)
+                    support.write_root_pose_to_sim_index(root_pose=pose.unsqueeze(0),env_ids=[i])
+                    finished=age>=720
+                    if finished:
+                        observed=support.data.root_pose_w.torch[i].tolist()
+                        if not parked(s['support_plan'],observed):raise RuntimeError('Support actuator did not reach its calibrated park endpoint')
+                        event(i,outcome='support_withdrawal_completed',revision=s['support_revision'],observed_pose_m_xyzw=observed,external_support_force_N=float(torch.linalg.vector_norm(contact[i,4])))
             elif kind=='recenter':
                 from labenv.native_placement import recenter_steps
                 x,y,z,w=root_pose[i,3:].tolist()
@@ -975,8 +994,9 @@ def run(args, report):
                 if session_control and 'attempt_id' in q:
                     refused=kind=='weigh' and s['mass'] is None
                     event(i,outcome='operation_finished',attempt_id=q['attempt_id'],
-                        status='measurement_refused' if refused else 'completed',
-                        **(dict(reason='acquisition_quality') if refused else {}))
+                        status='measurement_refused' if refused else 'no_effect' if s.get('operation_no_effect') else 'completed',
+                        **(dict(reason='acquisition_quality') if refused else dict(reason='support_already_parked') if s.get('operation_no_effect') else {}))
+                s.pop('operation_no_effect',None)
                 s.update(index=s['index']+1, initialized=False, age=0)
                 if s['index']==len(queues[i]):
                     if session_control:

@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from labenv.range_navigation import OnlineMap,NativeRangeSensor,OnlineTransit,StationAlignment
+from labenv.range_navigation import OnlineMap,NativeRangeSensor,OnlineTransit,StationAlignment,SmallAngleStationAlignment
 from labenv.room_layout import segment_hits
 
 
@@ -111,6 +111,23 @@ class RangeNavigationTests(unittest.TestCase):
         self.assertTrue(planner.blocked(start,goal));route=planner.plan(start,goal)
         self.assertGreater(len(route),2);self.assertEqual(route[0],start);self.assertEqual(route[-1],goal)
         self.assertTrue(all(not segment_hits(a,b,r) for a,b in zip(route,route[1:]) for r in planner.blockers()))
+
+    def test_small_angle_alignment_handles_turn_drift_without_relaxing_bounds(self):
+        # Differential-drive kinematics with unmodelled lateral rotation slip;
+        # this is a controller check, not native physical qualification.
+        for initial_y,initial_yaw,slip in [(4.3988,1.56,.0045),(2.69248,-1.2,.003),(4.40176,0.,.006)]:
+            x=3.377;y=initial_y;yaw=initial_yaw;goal_y=4.4 if initial_y>4 else 2.7
+            align=SmallAngleStationAlignment([x,y],goal_y);dt=8/240;done=False
+            for _ in range(20000):
+                v,angular,done=align.step(x,y,yaw)
+                if done:break
+                x+=v*math.cos(yaw)*dt+.001*abs(angular)*dt
+                y+=v*math.sin(yaw)*dt-slip*abs(angular)*dt
+                yaw+=angular*dt
+                self.assertLessEqual(math.dist([x,y],align.start),.05)
+            self.assertTrue(done)
+            self.assertLess(abs(y-goal_y),.0015);self.assertLess(abs(yaw),.006)
+            self.assertLessEqual(align.corrections,2)
 
     def test_nominal_returns_do_not_invent_new_unknown_obstacles(self):
         planner=OnlineMap(config());self.assertEqual(planner.update([[4.,2.3,.38],[3.8,.3,.38]]),0);self.assertEqual(len(planner.cells),0)

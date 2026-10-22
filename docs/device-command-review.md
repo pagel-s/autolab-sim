@@ -1,10 +1,12 @@
-# Next device-interface correctness pass
+# Absolute support endpoint — implemented, physical qualification pending
 
-This is a concrete open engineering item, identified from the current source;
-it has **not** been implemented or physically qualified. Keep the sources of
-active physical runs frozen before making this change.
+The new `native-support-absolute-1` contract is implemented in the native runner,
+public observations, Gym encoding and independent episode/room audits. It has
+**not yet been physically qualified**. The two-world/two-epoch Gym profile at
+`reports/native-support-endpoint-001` is queued behind the material matrix.
+Keep all active and queued sources frozen until their owners exit.
 
-`native_lab_runner.py` currently implements `withdraw_support` by subtracting
+The previous `native_lab_runner.py` implemented `withdraw_support` by subtracting
 30 mm from the support's position at the start of **each command**. Repetition
 therefore moves it farther down, advances the dependency revision and invalidates
 fresh measurements again. The public command has no distance parameter and is
@@ -12,8 +14,14 @@ described as withdrawing the support, making a bounded absolute device endpoint
 the more realistic interface to investigate. The earlier full-room model failure
 involving repeated withdrawal retains its original semantics and score.
 
-The next implementation should establish an absolute, world-local parked endpoint
-from the episode's actual initial support pose. It must then qualify:
+The implementation establishes an absolute parked endpoint 30 mm below the
+episode's initial support pose. Actual motion invalidates mass/assay freshness;
+an observed already-parked support returns `no_effect` without moving or changing
+revision. Public state and evaluators use versioned physical-effect events;
+legacy journals keep their original action-count semantics. Gym result code 4
+exposes no-effect separately while retaining earlier result/action codes.
+
+The physical qualification must establish:
 
 1. First withdrawal physically moves the support, changes the relevant dependency
    revision and requires a fresh measurement. Actual actuator pose/contact

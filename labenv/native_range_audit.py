@@ -54,7 +54,7 @@ def assess(folder,scene_only=False):
         check('scene_owned_shutdown',root['status']=='executed' and root.get('shutdown',{}).get('stopped')is True and root['shutdown'].get('returncode')==0 and q['status']=='scene_passed' and q['workflow_qualified']is False)
     oriented=cfg['schema_version']!='native-range-navigation-1'
     models={};clearance=[]
-    if cfg['schema_version']=='native-range-navigation-3':
+    if cfg['schema_version'] in ('native-range-navigation-3','native-range-navigation-4'):
         from pxr import UsdPhysics
         known=[]
         for name in [*(f'Bench{k}' for k in range(8)),'RoomShell']:
@@ -164,7 +164,7 @@ def assess(folder,scene_only=False):
 
 def write_audit(folder,scene_only=False):
     folder=Path(folder).resolve();result=assess(folder,scene_only);root=Path(__file__).resolve().parents[1];dest=folder/('range-scene-auditor' if scene_only else 'room-plan-auditor');dest.mkdir(exist_ok=True)
-    names=['native_range_audit.py','native_footprint.py','range_navigation.py','room_layout.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_control_audit.py','spatial_fem.py','architected_geometry.py']
+    names=['native_range_audit.py','native_footprint.py','range_navigation.py','room_layout.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py']
     sources=[*(root/'labenv'/name for name in names),root/'scripts/build_room_variant.py']
     for source in sources:(dest/source.name).write_bytes(source.read_bytes())
     result['audit_sources_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}

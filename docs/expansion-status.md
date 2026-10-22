@@ -24,32 +24,43 @@ view. Historical qualifications retain their executed source versions; recent
 controller changes require fresh current-source physical qualification. All ten
 workstreams and their stretch goals remain active.
 
-**Current room execution:** attempt 005 completed both sensor-selected detours,
-sub-millimetre alignment, balance deposits and diagnostic fresh reweighing, then
-aborted on departure after 53,024 steps. Both outcomes remain unscored; the original
-65-check workflow audit failed. Version 3 now adds reverse departure before turning
-and frozen, individually height-aware known bench geometry. The cart remains
-unchanged. The compression dock moves 20 mm backward to preserve the 40 mm guard
-which its former definition could not certify. Scene 008 passed 23 native checks;
-full attempt `native-room-spatial-range-006` is running on those frozen sources.
-This new configuration still needs complete physical/scientific qualification.
+**Current room development:** attempt 006 executed both sensor-selected detours,
+balance deposits, diagnostic fresh weighing and reverse departures. It failed after
+94,032 shared steps: world 1 exhausted its unchanged 1.5 mm/two-correction alignment
+limits; world 0 reached the compression loading pose but failed the higher arm
+retraction target by 57 mm. No complete experiment or compression assay is qualified.
+Both owned workers exited; the raw failure and separate
+`reports/native-range-failure-review-002` are retained. Earlier attempt 005's
+departure failure and failed 65-check audit remain unchanged.
 
-**New scientific-physics development:** a separate contact-driven MPM compression /
-unloading prototype ran two numerical worlds, but its elastic control did not
-recover appropriately. Higher-order attempts failed on nonfinite states, with the
-actual failed arrays retained. It is **not numerically qualified or integrated into
-the laboratory**. A regularized probe is queued behind the full-room run. See
-[cyclic plasticity development](cyclic-plasticity-development.md); numerical
-controls, sensitivity checks and native coupling remain open.
+Version 4 uses small-angle forward/return alignment instead of repeated quarter
+turns, keeping the same anchor, correction, clearance and final-error limits.
+Template 006 retains the cart and corrected dock, and explicitly configures a
+140 mm retraction, reusing its reached loading-approach clearance. New actual link
+pose telemetry covers progress samples through manipulation as well as navigation;
+the browser export has not yet been connected to that new channel. Scene 009 is
+queued for fresh native qualification. Complete workflow qualification remains open.
+
+**New scientific-physics development:** regularized MPM probe 005 completed actual
+contact loading/unloading: elastic residual height strain −0.00318, plastic 0.10272.
+The subsequent three-world/timestep/resolution matrix failed six sensitivity
+checks; its independent assessment passed 190/196 checks and rejected qualification.
+A CR attempt was refused by the SDK because that solver does not support contact.
+The supported contact solver is now running a fresh matrix with tighter convergence.
+This process is **not numerically qualified or integrated into the laboratory**.
+See [cyclic plasticity development](cyclic-plasticity-development.md). Earlier poor
+elastic controls and nonfinite arrays remain retained.
 
 **Independent numerical assessment:** the new MPM auditor recomputes measured
 work, residual height and sensitivity without importing production scoring.
 The first retained probe was rejected; no plasticity qualification is claimed.
-Software qualification 075 passed **443 tests** on unchanged sources, and the
+Software qualification 078 passed **455 tests** on unchanged sources, and the
 pinned undefined-name check passed. The [device-command review](device-command-review.md)
-records the next physical interface correction: an absolute support-withdrawal
-endpoint and explicit no-effect handling for repetition. This remains unimplemented;
-active native sources stay frozen until their owning processes exit.
+records the implemented absolute support endpoint, explicit no-effect response,
+effect-based freshness and independent audit. Its two-world/two-epoch physical
+Gym qualification is queued; no runtime pass is claimed. Already-exited failed
+workers can no longer leave a session marked running; the observed regression has
+a targeted test. All active/queued native and MPM sources stay frozen.
 
 **Observer infrastructure:** metadata-invalidated digest reuse reduced measured
 warm catalogue refresh from about 1.14 s to 0.38 s without changing static audit
@@ -67,7 +78,7 @@ turn displacement motivated bounded own-observation feedback, not cart relocatio
 or reduced clearance. The revision passed 428 software tests and scene 007's fresh
 22 native initialization checks. Full attempt `native-room-spatial-range-005`
 subsequently stopped on departure after fresh reweighing, as recorded above.
-Full recovery remains open; attempt 006 is the current physical run. See the
+Full recovery remains open; attempt 006's later failure is recorded above. See the
 [range-development guide](native-range-navigation.md).
 
 **New visible environment capability:** [articulated robot replay in the furnished

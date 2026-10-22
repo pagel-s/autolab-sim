@@ -17,6 +17,7 @@ from .native_specimens import true_mass,cuboid_inertia,validate_specimens,DIMENS
 from .native_recorded_audit import record_matches
 from .native_placement import validate_placement_cases
 from .native_placement_audit import audit_placement
+from .native_support_audit import invalidates_measurements,audit_support
 
 
 def audit_episode(physical,episode,trace,physical_folder=None):
@@ -24,6 +25,7 @@ def audit_episode(physical,episode,trace,physical_folder=None):
     def check(name,value):checks.append(dict(name=name,passed=bool(value)))
     i=episode['id'];epoch=episode['epoch'];prefix=f'world_{i}_epoch_{epoch}_'
     events=episode.get('events',[]);plan=episode.get('requested_commands',[])
+    check(prefix+'support_actuator_physical_effect_contract',audit_support(events)['passed'])
     actions=[r for r in trace.get('events',[]) if r.get('kind')=='action' and r.get('epoch')==epoch]
     gates=[k for k,e in enumerate(events) if e.get('action')=='await_scientific_action']
     operations=[e for e in events if e.get('command',{}).get('requested_action')]
@@ -59,7 +61,7 @@ def audit_episode(physical,episode,trace,physical_folder=None):
     check(prefix+'public_only_exact_contexts_and_delivery',public)
     mass=None;assay=None;revision=0;accepted=None;numeric=True;lineage=True;refusals=True;jobs=[];requested_force=None;loading=None;loaded=True
     for e in events:
-        if e.get('action')=='withdraw':revision+=1;mass=assay=None
+        if invalidates_measurements(events,e):revision+=1;mass=assay=None
         elif e.get('outcome')=='loading_recovery_started':
             revision+=1;mass=assay=None;lineage=lineage and e.get('revision')==revision
         elif e.get('action')=='weigh':mass=None
@@ -157,6 +159,12 @@ def audit_run(folder):
     if root.get('profile') in ('budget','reset'):check('deliberately_bad_policy_remains_unscored',next((r for r in results if r['world']==0 and r['epoch']==0),{}).get('scientifically_valid') is None)
     if root.get('profile')=='refusal':check('early_accept_really_refused',any(e.get('outcome')=='operation_finished' and e.get('status')=='refused' for w in episodes for e in w['events']))
     if root.get('profile')=='provider-refusal':check('out_of_range_load_really_refused_without_aborting_siblings',any(e.get('outcome')=='operation_finished' and e.get('reason')=='force_outside_provider_range' for w in episodes for e in w['events']) and counts['scientific_valid_episodes']==n*cap)
+    if root.get('profile')=='support-endpoint':
+        check('absolute_endpoint_and_no_effect_in_every_reset_episode',cap==2 and counts['scientific_valid_episodes']==n*cap and all(
+            sum(e.get('outcome')=='support_withdrawal_started' for e in w['events'])==1 and
+            sum(e.get('outcome')=='support_withdrawal_no_effect' for e in w['events'])==1 and
+            any(e.get('outcome')=='operation_finished' and e.get('status')=='no_effect' and e.get('reason')=='support_already_parked' for e in w['events']) for w in episodes))
+        check('no_effect_never_fabricates_missing_measurements',all(any(e.get('outcome')=='operation_finished' and e.get('status')=='refused' and e.get('reason')=='current_mass_and_assay_required' for e in w['events']) for w in episodes if w['id']%2))
     if root.get('interface')=='arena-policy':
         expected_sources={'native_scientific_policy.py','upstream_policy_base.py','native_gym.py'}
         check('arena_policy_and_gym_sources_frozen',expected_sources<=set(root.get('source_sha256',{})))
@@ -252,7 +260,7 @@ def audit_run(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_run(folder);root=Path(__file__).resolve().parents[1]
-    sources=[Path(__file__),*(root/'labenv'/name for name in ('native_numeric_audit.py','native_scientific_plan.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py','native_placement.py','native_placement_audit.py')),root/'scripts/recorded_materials.py']
+    sources=[Path(__file__),*(root/'labenv'/name for name in ('native_numeric_audit.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','native_experiment_audit.py','native_agent.py','model_choice.py','native_specimens.py','native_recorded_audit.py','native_placement.py','native_placement_audit.py')),root/'scripts/recorded_materials.py']
     directory=folder/'session-auditor';directory.mkdir(exist_ok=True)
     for source in sources:
         file=directory/source.name;file.write_bytes(source.read_bytes())

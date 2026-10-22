@@ -14,6 +14,7 @@ import numpy as np
 from .architected_geometry import build_mesh
 from .native_control_audit import contains_private_fields,source_snapshots_intact
 from .room_scientific import compile_room_plan,public_room_evidence,validate_room_network
+from .native_support_audit import invalidates_measurements,audit_support
 from .spatial_fem import elastic_evidence
 
 
@@ -140,9 +141,10 @@ def audit_episode(physical,episode,trace,network,base,read,bind,*,cameras_requir
         numeric=audit_job(physical,episode,job,assay,network,base,read,bind,lambda name,value:check(f'job-{k}-{name}',value),cameras_required=cameras_required) and numeric
     # Freshness is invalidated by an intervention or a new acquisition/assay,
     # while ordinary custody-preserving specimen transport retains prior readings.
+    check('support_actuator_physical_effect_contract',audit_support(events)['passed'])
     mass=None;assay=None;revision=0;accepted=None;lineage=True
     for e in events:
-        if e.get('action')=='withdraw' or e.get('outcome')=='loading_recovery_started':revision+=1;mass=assay=None
+        if invalidates_measurements(events,e) or e.get('outcome')=='loading_recovery_started':revision+=1;mass=assay=None
         elif e.get('action')=='weigh':mass=None
         elif e.get('action')=='assay':assay=None
         elif e.get('outcome')=='mass':mass=e;lineage=lineage and e['revision']==revision
@@ -228,7 +230,7 @@ def audit_run(folder):
 
 def write_audit(folder):
     folder=Path(folder).resolve();result=audit_run(folder);destination=folder/'room-plan-auditor';destination.mkdir(exist_ok=True)
-    sources=[Path(__file__),*(Path(__file__).with_name(name) for name in ('room_scientific.py','native_scientific_plan.py','native_control_audit.py','spatial_fem.py','architected_geometry.py'))]
+    sources=[Path(__file__),*(Path(__file__).with_name(name) for name in ('room_scientific.py','native_scientific_plan.py','native_support_audit.py','native_control_audit.py','spatial_fem.py','architected_geometry.py'))]
     if json.loads((folder/'session/physical/qualification.json').read_text()).get('world_bundle'):
         sources.extend([Path(__file__).with_name('room_worlds.py'),Path(__file__).resolve().parents[1]/'scripts/audit_room_world_scene.py'])
     for path in sources:(destination/path.name).write_bytes(path.read_bytes())

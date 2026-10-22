@@ -22,6 +22,13 @@ class FakeClient:
 
 
 class GymContract(unittest.TestCase):
+    def test_no_effect_has_a_distinct_public_result_without_masking_measurements(self):
+        public=observation();public['observations'].append(dict(type='command_result',status='no_effect',reason='support_already_parked'))
+        encoded=encode_observation(public)
+        self.assertEqual(encoded['last_result'],4)
+        self.assertEqual(encoded['measurements'][0],.003)
+        self.assertTrue(NativeScientificEnv(FakeClient()).observation_space.contains(encoded))
+
     def test_expanded_regrasp_is_opt_in_and_preserves_legacy_ids(self):
         client=FakeClient();expanded=NativeScientificEnv(client,recovery=True)
         self.assertEqual(expanded.action_space.n,10)

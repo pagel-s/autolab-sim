@@ -5,10 +5,20 @@ import tempfile
 from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
-from labenv.native_session_client import NativeSessionClient,NativeWorkerError
+from labenv.native_session_client import NativeSessionClient,NativeWorkerError,NativeLabSession
 
 
 class SessionClientTests(TestCase):
+    def test_already_failed_worker_cannot_leave_session_marked_running(self):
+        with tempfile.TemporaryDirectory() as folder:
+            session=NativeLabSession(folder,num_worlds=2,stage='balance',port=0)
+            session.report['status']='running'
+            session.process=SimpleNamespace(poll=lambda:1,returncode=1,pid=12345)
+            with patch('os.killpg',side_effect=AssertionError('Exited process must not be signalled')):session.close()
+            report=json.loads((Path(folder)/'session.json').read_text())
+            self.assertEqual(report['status'],'failed');self.assertEqual(report['returncode'],1)
+            self.assertTrue(report['shutdown']['stopped'])
+
     def test_confirmed_worker_exit_uses_own_files_before_a_rebound_endpoint(self):
         with tempfile.TemporaryDirectory() as folder:
             base=Path(folder);obs=dict(id=0,revision=3,status='science_completed',observations=[],commands=[])

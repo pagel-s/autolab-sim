@@ -32,7 +32,7 @@ def encode_observation(public):
     measurements=[balances[-1]['mass_kg'] if present[0] else 0.,sensors[-1]['force_N'] if present[1] else 0.,assays[-1]['energy_J'] if present[2] else 0.]
     domain=assays[-1]['numerical_model_domain']['within_declared_domain'] if present[2] else None
     outcomes=[o for o in rows if o['type']=='command_result']
-    last={'completed':1,'refused':2,'measurement_refused':3}.get(outcomes[-1]['status'],0) if outcomes else 0
+    last={'completed':1,'refused':2,'measurement_refused':3,'no_effect':4}.get(outcomes[-1]['status'],0) if outcomes else 0
     used=len(public['commands']);budget=episode['command_budget']
     return dict(measurements=np.asarray(measurements,dtype=np.float64),observed=np.asarray(present,dtype=np.int8),
         domain=0 if domain is None else 2 if domain else 1,
@@ -52,7 +52,7 @@ class NativeScientificEnv(gym.Env):
             measurements=gym.spaces.Box(-np.inf,np.inf,shape=(3,),dtype=np.float64),
             observed=gym.spaces.MultiBinary(3),domain=gym.spaces.Discrete(3),
             progress=gym.spaces.Box(0,np.iinfo(np.int32).max,shape=(4,),dtype=np.int32),
-            last_result=gym.spaces.Discrete(4)))
+            last_result=gym.spaces.Discrete(5)))
 
     def reset(self,*,seed=None,options=None):
         if self.closed:raise ValueError('World client is closed')

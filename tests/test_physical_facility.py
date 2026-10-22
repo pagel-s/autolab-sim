@@ -4,6 +4,14 @@ from pathlib import Path
 from labenv.physical_facility import validate_station_network
 
 class StationNetworkTests(unittest.TestCase):
+    def test_configured_placement_retraction_requires_bounded_finite_clearance(self):
+        config=json.loads((Path(__file__).resolve().parents[1]/'configs/facilities/materials.physical-network.json').read_text())
+        config['stations'][0]['placement_retract_offset_m']=.14
+        self.assertEqual(validate_station_network(config)['stations'][0]['placement_retract_offset_m'],.14)
+        for value in (float('nan'),True,.09,.3):
+            config['stations'][0]['placement_retract_offset_m']=value
+            with self.assertRaisesRegex(ValueError,'retraction'):validate_station_network(config)
+
     def setUp(self):
         self.c=json.loads((Path(__file__).resolve().parents[1]/'configs/facilities/materials.physical-network.json').read_text())
     def test_distinct_stations_preserve_configuration(self):

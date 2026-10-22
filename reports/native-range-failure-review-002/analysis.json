@@ -1,0 +1,121 @@
+{
+  "status": "development_failure_review",
+  "workflow_qualified": false,
+  "physics_steps": 94032,
+  "worker_error": "RuntimeError('World 0 TCP tracking failed: 0.05702067166566849')",
+  "monitored_workstation_contact_peaks_N": [
+    0.0,
+    0.0
+  ],
+  "worlds": [
+    {
+      "world": 0,
+      "mass_readings": [
+        {
+          "step": 52496,
+          "label": "initial",
+          "mass_kg": 0.00322560909812725,
+          "revision": 0
+        },
+        {
+          "step": 53640,
+          "label": "fresh",
+          "mass_kg": 0.008749962106190123,
+          "revision": 1
+        }
+      ],
+      "reverse_departures": 2,
+      "last_events": [
+        {
+          "step": 89936,
+          "action": "fingers",
+          "command": {
+            "kind": "fingers",
+            "value": 0.04
+          }
+        },
+        {
+          "step": 90184,
+          "action": "tcp",
+          "command": {
+            "kind": "tcp",
+            "station": "compression",
+            "z": 0.18
+          }
+        },
+        {
+          "step": 94032,
+          "outcome": "tcp_failed",
+          "error_m": 0.05702067166566849,
+          "tcp_world_m": [
+            11.447150230407715,
+            4.343232154846191,
+            1.0236200094223022
+          ],
+          "target_world_m": [
+            11.452499389648438,
+            4.400000095367432,
+            1.0239999294281006
+          ]
+        }
+      ],
+      "last_recorded_sample_to_pad_target_m": 9.00148325147525e-05,
+      "deposit_verification_completed": false,
+      "interpretation": "Specimen centre matched the loading target, but arm retraction failed before deposit verification or an instrument assay. No scientific completion."
+    },
+    {
+      "world": 1,
+      "mass_readings": [
+        {
+          "step": 52576,
+          "label": "initial",
+          "mass_kg": 0.0030494804487437403,
+          "revision": 0
+        },
+        {
+          "step": 53720,
+          "label": "fresh",
+          "mass_kg": 0.008263902430464693,
+          "revision": 1
+        }
+      ],
+      "reverse_departures": 2,
+      "last_events": [
+        {
+          "step": 90616,
+          "outcome": "range_alignment_phase",
+          "phase": "settle",
+          "corrections": 2,
+          "base_m": [
+            3.367466926574707,
+            4.401758193969727
+          ],
+          "yaw_rad": 0.0039638044942256045,
+          "observed_turn_drift_y_m": -0.007026195526123047,
+          "lateral_target_y_m": 4.407026195526123
+        },
+        {
+          "step": 91096,
+          "outcome": "range_navigation_stopped",
+          "reason": "Station alignment exhausted correction budget"
+        },
+        {
+          "step": 91104,
+          "outcome": "episode_aborted",
+          "reason": "navigation_path_unavailable"
+        }
+      ],
+      "interpretation": "Navigation refused after two correction passes; final lateral error about 1.758 mm exceeded the unchanged 1.5 mm criterion."
+    }
+  ],
+  "scope": "Review of actual failed execution; no reconstructed terminal scientific score or rescoring of original artifacts.",
+  "input_sha256": {
+    "reports/native-room-spatial-range-006/qualification.json": "2abfa880a094b70f00ec92db15b94a02d04cd7a0a593bd1a8610eb6c2fba7f09",
+    "reports/native-room-spatial-range-006/session/session.json": "5f8efa49e4835cea520d9a9e809051187f81aeb31fbe1da1064d2dfe75a1306f",
+    "reports/native-room-spatial-range-006/session/physical/qualification.json": "e017c3c5f8ae5d5cd5aabb423b0d7f3096ae52b22a1136c0e99035302618d701",
+    "reports/native-room-spatial-range-006/session/physical/progress.json": "7d0786d9b8940f39546c9b4b1eabd94cf89886ee3e2fb8f4af89e9a5a77aa1fe",
+    "reports/native-room-spatial-range-006/session/physical/station-network.json": "482feb014bbe629d359a163d60ee1030b66ade15be08e3c3bccf62fb2abf9239",
+    "reports/native-room-spatial-range-006/session/physical/native_lab_runner.py": "d6406a9865379c59e03fe88639b414c7a80f647725782db3403d6b170d1dc976",
+    "reports/native-room-spatial-range-006/session/physical/range_navigation.py": "c14f301820130d743030e3257a339dda30a6d456c74e03304dee47a40578abfd"
+  }
+}
