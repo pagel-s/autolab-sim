@@ -10,6 +10,32 @@ additional agent comparisons are secondary except where needed for validation.
 The built-in goal tracker now carries this broader hackathon objective as well;
 it no longer targets the standalone instrument library.
 
+## Large stretch capabilities — explicit reality check
+
+The current native lab wall shows simplified three-station physics cells. It is
+not the fully furnished room-scale laboratory envisaged for the hackathon demo.
+Passing integration gates must not be presented as completion of these stretches.
+
+| Stretch capability | Actual current state | Missing integration |
+|---|---|---|
+| Furnished room-scale laboratories | Materials/biology 10 × 7 m USD room designs and renders exist, with workflow contracts | Real mobile execution, reachable instrument loading, contacts and scientific scoring in those furnished rooms |
+| Detailed functional instruments | Simplified USD device assets and a separate browser instrument gallery exist | Detailed geometry, physical interfaces and device behavior combined in the executed native scene |
+| Visible 3D material physics | Rigid-body contact handling and reduced axial/neo-Hookean numerical instrument providers work | A spatially deforming 3D specimen, instrument contact/loading, numerical validation and appropriate experimental grounding; fracture/fluidics remain unimplemented |
+| GPU-parallel full facilities | Eight simplified complete mobile cells have executed | Furnished full-room worlds with independently controlled instruments, meaningful process physics and qualified configurations |
+| Integrated scientific control room | Several evidence/replay/operator views work | One coherent live full-lab demonstration connecting agent decisions, physical processes, scientific consequences and parallel variations |
+
+The [existing larger-room designs](modular-facility.md) explicitly record their
+render-only physical qualification. The nonlinear provider is a reduced
+constitutive solve, not a completed 3D deformation stretch. These are substantial
+remaining engineering tasks, not hidden features available through another tab.
+
+On 22 October the user explicitly redirected development toward these visible
+large-scale physics/environment goals. The next integrated development target is
+a furnished materials room with physically executed instrument handoffs and a
+spatial 3D deformation instrument, followed by independent parallel
+room variants. Further small-cell/navigation qualification must not displace this
+target. Scientific autonomy/rehearsal and every other goal remain in scope.
+
 ## Goal
 
 Build an extensible simulation platform for autonomous biology and materials
