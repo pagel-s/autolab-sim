@@ -242,6 +242,20 @@ def room_observer_bound(d):
  return all((folder/name).resolve().is_relative_to(folder) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in exported['files_sha256'].items()) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in exported['input_sha256'].items())
 artifact('interactive_native_room_observer','reports/native-room-observer-check-006/qualification.json',room_observer_bound,
  'Orbitable frozen native room, exact recorded base/TCP/sample centres, original events and six native applied mesh/crosshead states per job, checked against original evidence. Recorded observer only; no live physics, reconstructed articulation or new workflow-success claim.')
+range_sources={name:ROOT/'labenv'/name for name in ('native_range_audit.py','range_navigation.py','room_layout.py','room_plan_audit.py','room_scientific.py','native_scientific_plan.py','native_control_audit.py','spatial_fem.py','architected_geometry.py')}
+range_sources['build_room_variant.py']=ROOT/'scripts/build_room_variant.py'
+def native_range_bound(d,name,scene_only):
+ folder=ROOT/'reports'/name
+ if not bound_audit(d,folder,'range-scene-auditor' if scene_only else 'room-plan-auditor',range_sources) or d.get('scene_only')is not scene_only:return False
+ q=json.loads((folder/'session/physical/qualification.json').read_text())
+ for source,sha in q.get('source_sha256',{}).items():
+  path=ROOT/('scripts' if source in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/source
+  if hashlib.sha256(path.read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'session/physical'/source).read_bytes()).hexdigest()!=sha:return False
+ return bool(q.get('range_sensor_sdk',{}).get('scene_query_support')) and (scene_only or d.get('online_range_workflow_qualified')is True)
+artifact('native_horizontal_range_sensor','reports/native-range-room-scene-003/range-scene-audit.json',lambda d:native_range_bound(d,'native-range-room-scene-003',True),
+ 'Actual native PhysX ray returns in two furnished labs, analytic unknown-cart intersection checks, own-body filtering, strict model-property readbacks and journal-bound observer scans. Ideal single-plane ranging/exact odometry; no online execution or moving-object perception claim.')
+artifact('native_online_unknown_obstacle_recovery','reports/native-room-spatial-range-002/room-plan-audit.json',lambda d:native_range_bound(d,'native-room-spatial-range-002',False),
+ 'Two complete native room workflows with an unmapped physical cart, sensor-selected occupancy, online replanning, actual sampled clearance/contact custody and valid compression/archive science. Planned routes alone cannot close this gate.')
 artifact('native_per_world_episode_fixture','reports/native-session-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual native two-world/two-epoch balance fixture: device refusal, one deliberate budget truncation, independent terminal rewards, real per-world reset while a sibling is active. Reference policies; not a full mobile or learned-control claim.')

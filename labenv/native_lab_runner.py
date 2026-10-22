@@ -89,7 +89,8 @@ def run(args, report):
                 '{ENV_REGEX_NS}/Cell/TransferPad1',
                 '{ENV_REGEX_NS}/Cell/DiagnosticSupport'])
 
-    sim_cfg = sim_utils.SimulationCfg(dt=1/240, device='cuda:0')
+    range_enabled=any(value.get('online_navigation') for value in networks)
+    sim_cfg = sim_utils.SimulationCfg(dt=1/240, device='cuda:0',enable_scene_query_support=range_enabled)
     sim = sim_utils.SimulationContext(sim_cfg)
     scene_cfg = NativeLabScene(num_envs=n, env_spacing=network.get('environment_spacing_m',8.), replicate_physics=True)
     if world_bundle:
@@ -162,13 +163,8 @@ def run(args, report):
             scale=sim.stage.GetPrimAtPath(f'/World/envs/env_{i}/Cell/PickSample').GetAttribute('xformOp:scale').Get()
             if scale is None or any(abs(float(a)-b)>1e-8 for a,b in zip(scale,DIMENSIONS_M)):raise RuntimeError('Specimen inertia requires the declared native cuboid geometry')
         inertias=architecture_data['inertias'] if architecture_data is not None else [cuboid_inertia(row['mass_kg']) for row in variable_specimens['specimens']]
-        # Keep inputs alive and complete Torch writes before the Warp/PhysX
-        # setter kernels consume them on their own stream.
-        specimen_mass_input=torch.tensor([[row['mass_kg']] for row in variable_specimens['specimens']],dtype=torch.float32,device=device)
-        specimen_inertia_input=torch.tensor([[inertia] for inertia in inertias],dtype=torch.float32,device=device)
-        torch.cuda.synchronize(device)
-        sample.set_masses_index(masses=specimen_mass_input)
-        sample.set_inertias_index(inertias=specimen_inertia_input)
+        from labenv.native_dynamics import provision
+        report['specimen_property_provisioning']=provision(sample,[row['mass_kg'] for row in variable_specimens['specimens']],inertias,device,args.output)
         report['specimen_dynamics']=dict(body_mass_kg=sample.root_view.get_masses().numpy().reshape(n).tolist(),
             body_inertia_kg_m2=sample.root_view.get_inertias().numpy().reshape(n,9).tolist(),dimensions_m=list(DIMENSIONS_M),
             sdk_backend=type(sample).__module__,readback='Actual PhysX root_view get_masses/get_inertias after setter calls',
@@ -291,6 +287,19 @@ def run(args, report):
     report['peak_workstation_contact_N'] = peak_obstacle.cpu().tolist()
     report['initial_sample_positions_m'] = (sample.data.root_pose_w.torch[:, :3]-origins).cpu().tolist()
     report['contact_matrix_shape'] = list(sensor.data.normal_force_matrix_w.torch.shape)
+    range_sensors={}
+    if range_enabled:
+        from labenv.range_navigation import NativeRangeSensor
+        from pathlib import Path
+        import omni.physx.bindings._physx as physx_bindings
+        api=Path(physx_bindings.__file__).parent/'_physx.pyi';raw=api.read_bytes();(args.output/'range-scene-query-api.pyi').write_bytes(raw)
+        report['range_sensor_sdk']=dict(interface='omni.physx.PhysXSceneQuery.raycast_all',source_path=str(api),source_sha256=hashlib.sha256(raw).hexdigest(),scene_query_support=sim_cfg.enable_scene_query_support)
+        report['initial_range_scans']=[]
+        for i,value in enumerate(networks):
+            if not value.get('online_navigation'):continue
+            range_sensors[i]=NativeRangeSensor(value['online_navigation'],origins[i].tolist(),i,args.output)
+            scan=range_sensors[i].scan((robot.data.root_pose_w.torch[i,:3]-origins[i]).tolist(),report['steps'])
+            report['initial_range_scans'].append(dict(world=i,scan_id=scan['scan_id'],hit_count=sum(ray['hit']is not None for ray in scan['rays'])))
     save_live()
     if args.stage == 'scene':
         if robot.num_instances != n or sample.num_instances != n or support.num_instances != n:
@@ -410,6 +419,11 @@ def run(args, report):
     def event(i, **data):
         report['worlds'][i]['events'].append(dict(step=report['steps'], **data))
         print('NATIVE', i, data, flush=True)
+    range_navigators={}
+    if range_sensors:
+        from labenv.range_navigation import OnlineTransit
+        for i,sensor_value in range_sensors.items():
+            range_navigators[i]=OnlineTransit(networks[i]['online_navigation'],sensor_value,lambda i=i,**data:event(i,**data))
 
     spatial_runtime=None
     if spatial_profile:
@@ -660,6 +674,8 @@ def run(args, report):
                 if kind=='navigate' and q.get('dock'):
                     from labenv.native_navigation import NativeDockController
                     s['dock_controller']=NativeDockController(q['goal'],staging_clearance_m=local_network.get('dock_staging_clearance_m',.15))
+                if kind=='navigate':
+                    s.pop('online_path',None);s.pop('online_path_index',None)
                 if kind=='await_scientific_action':
                     available=bridge.ready(i,report['worlds'][i]['events'],diagnostic_views(i))
                     if session_control and not available:
@@ -707,7 +723,14 @@ def run(args, report):
             elif kind == 'navigate':
                 x,y,z,w = root_pose[i,3:].tolist()
                 yaw = math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
-                dx,dy = q['goal'][0]-float(local_base[i,0]), q['goal'][1]-float(local_base[i,1])
+                goal=q['goal'];hold=False
+                if i in range_navigators and not q.get('dock') and not q.get('reverse'):
+                    try:goal,hold=range_navigators[i].target(s,local_base[i,:2].tolist(),q['goal'],report['steps'])
+                    except ValueError as exc:
+                        velocity[i,wheel_ids]=0.;event(i,outcome='range_navigation_stopped',reason=str(exc))
+                        if not session_control:raise
+                        finish_episode(i,status='aborted',reason='navigation_path_unavailable');continue
+                dx,dy = goal[0]-float(local_base[i,0]), goal[1]-float(local_base[i,1])
                 dist = math.hypot(dx,dy)
                 angle = math.atan2(dy,dx)-yaw
                 error = math.atan2(math.sin(angle),math.cos(angle))
@@ -731,6 +754,7 @@ def run(args, report):
                     if controller.phase!=prior_phase:
                         event(i,outcome='dock_phase',phase=controller.phase,corrections=controller.corrections,
                               base_position_m=local_base[i].tolist(),yaw_rad=yaw)
+                if hold:v=angular=0.;finished=False
                 velocity[i,wheel_ids] = torch.tensor([(v-angular*.375)/wheel_radius,(v+angular*.375)/wheel_radius],device=device)
                 if finished:
                     velocity[i,wheel_ids] = 0.
@@ -738,7 +762,7 @@ def run(args, report):
                 if q.get('carrying'):
                     if bool((torch.linalg.vector_norm(contact[i,:2],dim=-1)<.005).any()) or float(sample_pos[i,2])<.35:
                         raise RuntimeError(f'World {i} lost physical grasp during transit')
-                if age > (24000 if dock else 12000):
+                if age > (36000 if i in range_navigators else 24000 if dock else 12000):
                     raise RuntimeError(f'World {i} navigation timeout: {dist}, yaw {yaw}')
             elif kind == 'tcp':
                 t=min(1.,age/1440); t=t*t*(3-2*t)

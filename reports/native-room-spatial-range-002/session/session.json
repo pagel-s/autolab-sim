@@ -1,0 +1,65 @@
+{
+  "status": "running",
+  "protocol_version": 2,
+  "num_worlds": 2,
+  "episodes_per_world": 1,
+  "command_budget": 12,
+  "process_provider": "spatial",
+  "source_sha256": {
+    "native_session_client.py": "40dfa436a44c1545275f8648df86282b8ae953f0c4cf99738418f74168aeaf32",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a"
+  },
+  "session_id": "0c551e90897f4b2fa1ba794b106da923",
+  "coordinator_pid": 2079241,
+  "scene_input_sha256": {
+    "frozen-template.usdc": "1ac21b14a91b89e98152ede9e5a75faf1f456dd616c9895b3e47a9e7223e0684",
+    "frozen-station-network.json": "761fc16f98aa94a138e558c663018984d0727f41704ddd8bee944807559ec3b8"
+  },
+  "command": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_native_labs.py",
+    "--num-envs",
+    "2",
+    "--stage",
+    "workflow",
+    "--start-docked",
+    "--control-port",
+    "42901",
+    "--control-protocol",
+    "2",
+    "--command-budget",
+    "12",
+    "--episodes-per-world",
+    "1",
+    "--control-session-id",
+    "0c551e90897f4b2fa1ba794b106da923",
+    "--process-provider",
+    "spatial",
+    "--max-steps",
+    "180000",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-spatial-range-002/session/physical",
+    "--cameras",
+    "--template",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-spatial-range-002/session/frozen-template.usdc",
+    "--network",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-room-spatial-range-002/session/frozen-station-network.json"
+  ],
+  "owned_pid": 2079276,
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 2079241,
+    "descriptor": 3,
+    "inherited": false,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "health": {
+    "status": "ready",
+    "worlds": 2,
+    "scope": "Independent native laboratory episodes, public refusals and terminal rewards.\n\nReset requests are legal only at episode boundaries. The simulator alone applies\nthem to physics. Observations keep the five-field public envelope; terminal\nevaluation is a separate post-episode interface, never a sensor observation.\n",
+    "protocol_version": 2,
+    "max_commands": 12,
+    "max_episodes": 1,
+    "session_id": "0c551e90897f4b2fa1ba794b106da923"
+  }
+}

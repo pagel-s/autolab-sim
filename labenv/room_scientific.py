@@ -40,6 +40,8 @@ def public_room_evidence(report):
         for event in source.get('events',[]):
             if event.get('outcome')=='bilateral_grasp':location=None;custody='robot'
             if event.get('outcome')=='verified_deposit':location=event['station'];custody='instrument'
+            if event.get('outcome')=='range_replanned':
+                target['observations'].append(dict(type='navigation_recovery',step=event['step'],sensor='native_horizontal_range',scan_id=event['scan_id'],observed_occupied_cells=len(event['occupied_cells']),planned_waypoints_m=event['waypoints_m'],basis='Nominal map and measured range endpoints; reference wheel controller'))
         target['observations'].append(dict(type='sample_location',station=location,custody=custody,basis='Released grasp/deposit observations; not hidden simulator pose'))
     return projected
 
@@ -80,6 +82,9 @@ def validate_room_network(config):
         detail=network['instrument_detail']
         if detail!=dict(schema_version='native-instrument-detail-1',monitor='compression_frame',live_readout=True) or type(detail.get('live_readout'))is not bool:
             raise ValueError('Explicit supported native instrument readout contract required')
+    if network.get('online_navigation')is not None:
+        from .range_navigation import validate_config
+        validate_config(network['online_navigation'])
     return network
 
 

@@ -28,3 +28,20 @@ class SessionClientTests(TestCase):
         with tempfile.TemporaryDirectory() as folder:
             client=NativeSessionClient('http://127.0.0.1:1',0,process=SimpleNamespace(poll=lambda:1),physical_output=folder)
             with self.assertRaises(NativeWorkerError):client.observe()
+
+    def test_actual_navigation_abort_before_first_action_returns_without_reset_or_network(self):
+        root=Path(__file__).resolve().parents[1];base=root/'reports/native-room-spatial-range-002/session/physical'
+        client=NativeSessionClient('http://127.0.0.1:1',0,process=SimpleNamespace(poll=lambda:0),physical_output=base,episode_limit=1)
+        with patch.object(client,'_fetch',side_effect=AssertionError('Exited worker must not be restarted or queried')):
+            obs,info=client.reset()
+        self.assertEqual(obs['status'],'aborted');self.assertEqual(obs['commands'],[])
+        self.assertEqual(info['terminal_evaluation']['termination_reason'],'navigation_path_unavailable')
+        self.assertEqual(info['terminal_evaluation']['reward'],0.);self.assertIsNone(info['terminal_evaluation']['scientifically_valid'])
+        self.assertEqual(client.trace[-1]['status'],'terminal_before_action')
+        with self.assertRaises(ValueError):client.step(dict(action='weigh'))
+        with self.assertRaises(ValueError):client.reset()
+
+    def test_terminal_episode_does_not_wait_for_an_impossible_boundary(self):
+        client=NativeSessionClient('http://127.0.0.1:1',0)
+        with patch.object(client,'observe',return_value=dict(status='aborted')):
+            with self.assertRaisesRegex(NativeWorkerError,'Episode ended'):client._wait(lambda obs:False)

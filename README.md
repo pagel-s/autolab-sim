@@ -1,5 +1,7 @@
 # Autonomous lab benchmark — materials and biology
 
+Current physical development: [native range-based online recovery](docs/native-range-navigation.md). Actual PhysX sensor/initialization checks passed. Two robots detected an unmapped cart and physically detoured, then stopped when their conservative planner could not certify the station approach. Both outcomes are unscored; full recovery remains unqualified. Previous four-room execution and observer results below retain their recorded source versions.
+
 **New interactive environment view:** [orbit the actual native room](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003), follow recorded base/tool/sample positions, then select **Inside material** to inspect native applied lattice/crosshead snapshots at the instrument. See the [observer guide](docs/native-room-observer.md). This is frozen USD and recorded evidence; live physics and articulated robot motion are not reconstructed.
 
 Current environment development: **four furnished native GPU rooms with two physical layouts and both porous specimen types** completed four valid archived experiments and passed 269 full-workflow checks over 96,000 shared physics steps. [Open the four-room view](http://127.0.0.1:8788/?view=nativeLabs&native=reports%2Fnative-room-spatial-heterogeneous-001%2Fsession%2Fphysical) and read the [heterogeneous-lab guide](docs/heterogeneous-native-labs.md). These are reference controllers, with zero monitored robot/workstation contact and clean owned-worker shutdown. Software qualification 062 passed 410 tests.

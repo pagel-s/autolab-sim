@@ -1,5 +1,7 @@
 # Experiment runbook
 
+For the new unmapped-obstacle profile, follow the [native range-navigation guide](native-range-navigation.md). Sensor qualification and actual complete recovery are separate gates. Attempt `native-room-spatial-range-002` ended with two unscored navigation stops; its coordinator interruption and attempt 001's initialization failure are preserved. Complete recovery remains open.
+
 For an orbitable native environment, open the [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003). Its [guide](native-room-observer.md) covers geometry export, recorded positions and instrument-state verification. It observes completed evidence; it does not launch live physics.
 
 Updated 22 October 2026. Run commands from the repository root. This machine has

@@ -202,6 +202,7 @@ def native_lab_catalog(root=ROOT):
             except (OSError,ValueError,TypeError):pass
         worlds=data.get('worlds',[])
         for world in worlds:
+            if data.get('range_sensor_sdk'):world['range_scan']=read(f'range-scan-world-{world.get("id")}.json')
             if data.get('world_networks') and type(world.get('id'))is int and 0<=world['id']<len(data['world_networks']):world['room_layout_id']=data['world_networks'][world['id']]['id']
             world['agent']=native_agent_summary(owner,world.get('id'),root,epoch=world.get('epoch') if session_run else None)
             if session_run:

@@ -92,6 +92,7 @@ class NativeSessionClient:
             try:
                 obs=self.observe()
                 if predicate(obs):return obs
+                if obs['status'] in TERMINAL:raise NativeWorkerError('Episode ended before the requested observation boundary')
             except OSError:
                 if self.process is not None and self.process.poll() is not None:
                     raise NativeWorkerError('Worker exited while awaiting a public boundary')
@@ -111,15 +112,21 @@ class NativeSessionClient:
         row=dict(kind='reset',before=deepcopy(current),status='requesting')
         self.trace.append(row);self._save()
         try:
-            if current['status'] in TERMINAL:
+            if current['status'] in TERMINAL and self.epoch is not None:
                 row['response']=self._fetch('/reset',dict(world=self.world,revision=current['revision']))
                 minimum=current['revision']
             elif self.epoch is not None:
                 raise ValueError('Cannot reset an active episode')
             else:minimum=-1
-            obs=self._wait(lambda o:o['status']=='awaiting_action' and o['revision']>minimum)
+            obs=self._wait(lambda o:(o['status']=='awaiting_action' or o['status'] in TERMINAL) and o['revision']>minimum)
             if obs['commands']:raise ValueError('Cannot attach reset to an already controlled episode')
             self.epoch=self.episode(obs);self.observation=obs
+            if obs['status'] in TERMINAL:
+                result=self._evaluation(self.epoch)
+                if result['world']!=self.world or result['epoch']!=self.epoch:raise NativeWorkerError('Cross-episode initial terminal result')
+                if self.process is None or self.process.poll()is None:self._fetch('/ack',dict(world=self.world,revision=obs['revision']))
+                row.update(status='terminal_before_action',observation=deepcopy(obs),terminal_evaluation=deepcopy(result));self._save()
+                return deepcopy(obs),dict(epoch=self.epoch,terminal_evaluation=deepcopy(result))
             row.update(status='ready',observation=deepcopy(obs));self._save()
             return deepcopy(obs),dict(epoch=self.epoch)
         except BaseException as exc:

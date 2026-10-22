@@ -42,6 +42,8 @@ function nativeCard(id){
  const metrics=nativeText('div','','stats'),values=[];
  for(const label of ['Mass','Science','Workstation contact']){const m=nativeText('div',label,'stat'),v=nativeText('b','Not assessed');m.append(v);metrics.append(m);values.push(v);}
  const lineage=nativeText('p','','caption'),acquisition=nativeText('p','','caption'),consequence=nativeText('p','','caption'),loading=nativeText('p','','caption'),contactCoverage=nativeText('p','','caption'),agent=nativeText('p','','caption'),milestones=nativeText('div','','milestones'),chips=[];
+ const rangeDetails=document.createElement('details'),rangeCanvas=document.createElement('canvas'),rangeCaption=nativeText('p','','caption');rangeDetails.hidden=true;rangeDetails.open=true;rangeCanvas.width=420;rangeCanvas.height=300;rangeCanvas.style.width='100%';rangeCanvas.style.height='auto';rangeCanvas.setAttribute('aria-label','Actual native horizontal range returns, world '+id);
+ rangeDetails.append(nativeText('summary','Native range sensing and route recovery'),rangeCanvas,rangeCaption);
  const initialViews=document.createElement('details'),initialGrid=nativeText('div','','camera-inputs');initialViews.hidden=true;
  initialViews.append(nativeText('summary','Initial native loading views'),nativeText('p','Recorded instrument views. Their existence does not mean a model used them.','caption'),initialGrid);
  const visual=document.createElement('details'),visualGrid=nativeText('div','','camera-inputs');visual.append(nativeText('summary','Recorded agent camera inputs'),visualGrid);visual.hidden=true;
@@ -55,8 +57,20 @@ function nativeCard(id){
  const details=document.createElement('details'),trace=nativeText('pre','');details.append(nativeText('summary','Command, trajectory and measurement evidence'),trace);
  const ledger=document.createElement('details'),ledgerRows=nativeText('ol','','evidence-ledger');
  ledger.append(nativeText('summary','Scientific evidence timeline'),nativeText('p','Recorded device events in execution order. A fresh reading can still be scientifically biased; final validity is assessed separately.','caption'),ledgerRows);
- card.append(nativeText('div','WORLD '+id,'label'),phase,layout,cameraLabel,img,caption,processOrbit,metrics,contactCoverage,lineage,acquisition,consequence,loading,initialViews,agent,decisions,visual,milestones,spatialViews,ledger,episodes,details);
- $('nativeWorlds').append(card);return {element:card,phase,layout,img,caption,cameraLabel,cameraChoice,processOrbit,values,lineage,acquisition,consequence,loading,contactCoverage,initialViews,initialGrid,agent,visual,visualGrid,spatialViews,spatialGrid,chips,trace,episodes,decisions,decisionRows,decisionTitle,ledger,ledgerRows};
+ card.append(nativeText('div','WORLD '+id,'label'),phase,layout,cameraLabel,img,caption,processOrbit,metrics,contactCoverage,lineage,acquisition,consequence,loading,rangeDetails,initialViews,agent,decisions,visual,milestones,spatialViews,ledger,episodes,details);
+ $('nativeWorlds').append(card);return {element:card,phase,layout,img,caption,cameraLabel,cameraChoice,processOrbit,values,lineage,acquisition,consequence,loading,contactCoverage,rangeDetails,rangeCanvas,rangeCaption,initialViews,initialGrid,agent,visual,visualGrid,spatialViews,spatialGrid,chips,trace,episodes,decisions,decisionRows,decisionTitle,ledger,ledgerRows};
+}
+function drawNativeRange(card,scan,events){
+ card.rangeDetails.hidden=!scan;if(!scan)return;const ctx=card.rangeCanvas.getContext('2d'),cx=210,cy=150,scale=40;
+ ctx.fillStyle='#172d35';ctx.fillRect(0,0,420,300);ctx.strokeStyle='#44636a';ctx.lineWidth=1;
+ for(const radius of [1,2,3]){ctx.beginPath();ctx.arc(cx,cy,radius*scale,0,Math.PI*2);ctx.stroke();}
+ ctx.setLineDash([4,4]);ctx.strokeStyle='#6caeff';ctx.beginPath();ctx.arc(cx,cy,.55*scale,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+ const xy=p=>[cx+(p[0]-scan.origin_m[0])*scale,cy-(p[1]-scan.origin_m[1])*scale];ctx.fillStyle='#f4bc79';
+ for(const ray of scan.rays||[]){if(!ray.hit||!ray.hit.point_m?.every(Number.isFinite))continue;const p=xy(ray.hit.point_m);ctx.beginPath();ctx.arc(...p,2,0,Math.PI*2);ctx.fill();}
+ const replans=events.filter(e=>e.outcome==='range_replanned'),latest=replans.at(-1);
+ if(latest){ctx.strokeStyle='#8de1c1';ctx.lineWidth=2;ctx.beginPath();latest.waypoints_m.forEach((p,i)=>{const q=xy(p);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.stroke();}
+ ctx.fillStyle='#6caeff';ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d4e5e0';ctx.font='12px system-ui';ctx.fillText('3 m range · orange: actual returns',12,19);ctx.fillText('Green: last planned route · blue: base/disk proxy',12,286);
+ card.rangeCaption.textContent='Recorded PhysX range scan '+scan.scan_id+' · physics step '+scan.step+' · '+replans.length+' online route revision(s). Ideal horizontal plane at 0.38 m, exact odometry; no camera perception or moving-object tracking. A planned route is not proof it was executed.';
 }
 async function pollNativeLabs(){
  if(document.getElementById('nativeLabs').classList.contains('hidden')||nativeBusy)return;
@@ -219,7 +233,8 @@ async function pollNativeLabs(){
     const chip=card.chips[chipIndex++];chip.textContent=(done?'✓ ':run.finalized?'— ':'○ ')+label+(!done&&run.finalized?' (not performed)':'');chip.className='milestone'+(done?' done':'');
    }
    card.chips.forEach((chip,i)=>chip.hidden=i>=milestones.length);
-   const ledgerEvents=events.filter(e=>['mass','assay','support_observation','measurement_quality_failed','loading_recovery_started','loading_recovery_completed','assay_loading_refused','spatial_loading_refused','spatial_loading_observation','compression_guard_closed','assay_submitted','spatial_process_started','spatial_mesh_applied','compression_guard_opened'].includes(e.outcome)||['weigh','withdraw','accept','inspect'].includes(e.action)||e.outcome==='operation_finished');
+   drawNativeRange(card,world.range_scan,events);
+   const ledgerEvents=events.filter(e=>['mass','assay','support_observation','measurement_quality_failed','loading_recovery_started','loading_recovery_completed','assay_loading_refused','spatial_loading_refused','spatial_loading_observation','compression_guard_closed','assay_submitted','spatial_process_started','spatial_mesh_applied','compression_guard_opened','range_occupancy_updated','range_replanned','range_navigation_stopped'].includes(e.outcome)||['weigh','withdraw','accept','inspect'].includes(e.action)||e.outcome==='operation_finished');
    const ledgerSignature=JSON.stringify(ledgerEvents);card.ledger.hidden=!ledgerEvents.length;
    if(card.ledgerRows.dataset.signature!==ledgerSignature){card.ledgerRows.dataset.signature=ledgerSignature;card.ledgerRows.replaceChildren();
     for(const event of ledgerEvents){
