@@ -1,6 +1,6 @@
 # Autonomous lab benchmark — materials and biology
 
-**New live full-room inspector:** [inspect the actual running laboratory](http://127.0.0.1:8788/room.html?bundle=native-room-live-004).
+**New live full-room inspector:** [inspect the actual running laboratory](http://127.0.0.1:8788/room.html?bundle=native-room-live-005).
 Select a world, orbit the furnished room, focus its actual articulated robot, or
 pause/resume inspection. Native command/mass events, pose age, OS-verified ownership
 and a separately timestamped actual camera are exposed. Its point-in-time
@@ -8,7 +8,12 @@ correspondence assessment passed 55 checks. This is reference-controlled executi
 the current complete workflow remains unqualified. See the
 [live inspection guide](docs/live-native-room.md).
 
-Current physical development: [native range-based online recovery](docs/native-range-navigation.md). Attempts 006/007 remain retained failures. Scene 012 passed 23 native initialization checks, and complete attempt 008 is executing on frozen sources with bounded small-angle alignment and configured 140 mm pickup/retraction clearances. Both robots have completed measurement-station alignment below 0.13 mm lateral error; the complete workflow remains unqualified. The cart and 40 mm guard remain unchanged. Previous four-room execution retains its recorded source version.
+New [independent furnished-room episodes](docs/independent-room-episodes.md) connect
+four heterogeneous rooms to separate command budgets, physical resets and an
+epoch-aware independent audit. The first two-epoch qualification is queued;
+seven valid workflows plus one unscored control are targets, not observed results.
+
+Current physical development: [native range-based online recovery](docs/native-range-navigation.md). Attempt 008 executed diagnostic reweighings and two guarded compression jobs, then was explicitly stopped after 113,037 steps when archive transport exposed an unreachable forward-only waypoint. Its separate partial-job review passed 48 checks; no archived experiment is claimed. The repaired path-admission check passed actual-scan replay; fresh scene 013 passed 23 native checks. Complete attempt 009 is executing with the same template, cart and 40 mm guard. Previous four-room execution retains its recorded source version.
 
 New [cyclic plasticity development](docs/cyclic-plasticity-development.md) is a separate experimental MPM contact process. A regularized probe recovered its elastic control and retained plastic deformation, but both subsequent numerical matrices failed sensitivity checks. The tighter supported-contact matrix's independent assessment passed 191/196 checks and rejected qualification. Numerical qualification and native-device integration remain open.
 

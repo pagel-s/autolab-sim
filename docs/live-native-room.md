@@ -1,7 +1,7 @@
 # Live native laboratory inspection
 
-The [live full-room inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-004)
-is connected to `native-room-spatial-range-008`. It shows the selected furnished
+The [live full-room inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-005)
+is connected to `native-room-spatial-range-009`. It shows the selected furnished
 12 × 10 m laboratory, actual last recorded robot-link/sample poses, the native
 command, measured-mass lineage and a separate actual Isaac camera image.
 
@@ -62,7 +62,7 @@ vendor/IsaacLab/.venv/bin/python scripts/qualify_live_room.py \
   --bundle YOUR-LIVE-BUNDLE --output reports/YOUR-LIVE-CHECK
 ```
 
-`reports/native-room-live-check-003` passed **55 checks** at its observation time:
+`reports/native-room-live-check-004` passed **55 checks** at its observation time:
 frozen geometry/source bytes, native USD correspondence, own-world pose/command
 records, independently verified owner identities and PNG transport. It does not
 qualify experiment success or promise the worker remains live afterward.

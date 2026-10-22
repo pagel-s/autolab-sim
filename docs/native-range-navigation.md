@@ -1,6 +1,6 @@
 # Native range sensing and online transit recovery
 
-Updated 22 October 2026. Native sensor initialization is qualified. Complete recovery is **not qualified**. Scene 012 passed 23 native checks; complete attempt 008 is executing. Earlier unsuccessful attempts remain retained and unscored.
+Updated 22 October 2026. Native sensor initialization is qualified. Complete recovery is **not qualified**. Scene 013 passed 23 native checks; complete attempt 009 is executing. Earlier unsuccessful attempts remain retained and unscored.
 
 ## Current version-4 development
 
@@ -26,15 +26,29 @@ Attempt 007 stopped after 45,696 shared steps: very small turn commands did not
 complete its second alignment manoeuvre. A bounded 0.06 rad/s minimum angular
 command now addresses the observed low-speed stall while preserving the 4 mrad
 phase threshold and existing final limits. Scene 012 passed 23 native checks.
-Attempt 008 has physically completed both measurement-station alignments below
-0.13 mm lateral error; full recovery, compression and archive remain pending.
-No failed attempt has been rescored.
+Attempt 008 physically completed both measurement-station alignments below
+0.13 mm lateral error, diagnostic reweighings and both guarded GPU compression
+jobs. Archive transport then exposed a different defect: a backward/lateral
+waypoint was admitted to the forward-only aligned skill. Both robots could not
+advance in that mode. Development explicitly stopped the owned run after 113,037
+shared steps, before timeout; no terminal scientific success is fabricated.
+The preserved run and `native-range-failure-review-003` bind that diagnosis and
+48 independent checks on the two actual process jobs. Full recovery/archive
+remain unqualified.
+
+The shortcut now requires actual forward +X reachability under the existing
+heading/lateral tolerances. Clearance of a fixed-heading swept footprint alone
+does not establish differential-drive reachability. The actual retained scan and
+waypoint now produce a rotation-clear approach anchor in the regression test.
+Scene 013 passed 23 native checks on the repaired sources; full attempt 009 is
+running. The template, cart and 40 mm guard are unchanged. No failed attempt has
+been rescored.
 
 Source changes reopen current-source physical gates. Native progress now records
 actual root/link/sample poses through manipulation. The [live room inspector](live-native-room.md)
 displays those poses, own-world commands and separately timestamped native camera
 evidence; its point-in-time correspondence assessment passed 55 checks. Software
-qualification 083 passed 465 tests on unchanged sources. Inspection and software
+qualification 087 passed 477 tests on unchanged sources. Inspection and software
 checks do not establish complete native workflow success.
 
 ## Current version-3 qualification

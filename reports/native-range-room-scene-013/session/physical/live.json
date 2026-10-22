@@ -1,0 +1,482 @@
+{
+  "status": "running",
+  "scope": "Qualify complete mobile laboratories in one native GPU simulation process.\n\nUses exact odometry and differential IK reference skills. A scene-only smoke\ncheck is explicitly separate from complete physical workflow qualification.\nRun with the pinned Isaac Lab-Arena Python, under reports/.lab-gpu-owner.lock.\n",
+  "num_envs": 2,
+  "process_provider": "spatial",
+  "requested_stage": "scene",
+  "start_docked": true,
+  "template_sha256": "ea05fe63420f38d313ca7baa1cced3795cedb25c1c7a3ca4daffd191df1c2e67",
+  "backend_config": {
+    "schema_version": "native-mobile-backend-1",
+    "wheel_radius_m": 0.102,
+    "caster_radius_m": 0.04,
+    "nominal_wheel_center_height_m": 0.1,
+    "balance_pan_width_m": 0.07,
+    "balance_pan_center_offset_x_m": -0.025,
+    "external_support_offset_x_m": 0.04,
+    "external_support_height_offset_m": 0.0002,
+    "specimen_sleep_threshold": 0.0,
+    "scope": "Engineering geometry for native GPU qualification, not measured hardware dimensions",
+    "rationale": "The original rigid caster/wheel coplanarity unloaded both driven wheels in native GPU contact. A 2 mm wheel contact clearance puts load on the driven axle while retaining caster pitch support. The pan supports the specimen center of mass with 10 mm margin; the external support touches its outer strip, 0.2 mm above the pan. This allows real load sharing and stable support after withdrawal. No forces or chassis poses are injected to propel the robot, and specimen poses are not injected during handling/recovery."
+  },
+  "source_sha256": {
+    "qualify_native_labs.py": "9a4f65bd029165031699aa879a2ab9fb70d59dbff218bece2cc142814c57a96e",
+    "native_lab_runner.py": "6cf52769658b66cc8b64ca0590e1e0f6601af3cc384e69a31c8142b494ab4397",
+    "native_jobs.py": "3e27b6ef542bf0fec6698e772313b2f1b9919f23fbb032969dff747080786eef",
+    "elastic_process.py": "82ff631537fc83477f89d2fd73247a1c921615355828662f4f9b36e1706e8b22",
+    "mobile_science.py": "9d05da3a4d742847e762f834cdbf7f3298fbd8a8f8003cd2d0dbcb994ba66b08",
+    "native_scientific_plan.py": "d36b00e51ef9014985b5c9b8447cbf10c26fbe65e2a28c147a134ef60d08cb52",
+    "balance_acquisition.py": "72126764ab25964a4f8e9c011d2052732255810b2916eba9ef8cc79ce0a639af",
+    "native_process.py": "ed24c61b7e3f37c3c22bf71366a908abe8a5ff13d23f870da3d7749adccf6bbc",
+    "hyperelastic_process.py": "78cb95babf3565bf8527b7ccda2d7fa4a57ef40ddca712046998aa3771adda01",
+    "native_navigation.py": "68af2b1e3a85902d494b6e9f5356e62b59261f486159dfa01ed080de17fcc7df",
+    "gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "native_control.py": "90e6cfb010584ed4d6791a8a96c6ba89280657093b8ecfe811d695b63824de0d",
+    "native_session_control.py": "f72fa8116bc013aa4f4d3d45484c372c961445020e6e6999be95ba12733f7024",
+    "native_specimens.py": "72e3f333939cb4ab39e57208e30f5cba49d85f68804e266645ba5b1838ec156f",
+    "native_recorded_process.py": "7b31c6f71a65f47fcc197e4dd7f2bb9669e7b4dd17afdd1485e2862c1758dfef",
+    "recorded_materials.py": "b7f274b5903ccf459a9fb6768aaa679f82662994cc70972278a8b33d4b064136",
+    "native_placement.py": "3b8c25e67f332c2480bc5311fc29eacb030464aacea3ab25c9b6b8a3398f5efd",
+    "native_dynamics.py": "c0cb872c31ec11e484215fc8cccbf01e8177f3aff531728c8fe752edb6ad0195",
+    "native_support.py": "aa0c0fbc0a8499c1cbeb508c6a6a40a32022a9e9bcd330f22d1973564581c6f2",
+    "native_support_audit.py": "83ddb407fd653aa326cf75de56f6122cc31ddd4e1f8191f22d2f557179d94092",
+    "room_scientific.py": "cb0bdcbcd1006ac658397525aba29a78d6a2f5324e50a5d9224f8be7abb1e865",
+    "room_instrument_runtime.py": "959b1235c14ff5b126c284921f74d971b96388bcdf6e53b7926f80307a30ea06",
+    "spatial_process.py": "7ceba9e675b089fc8f5a4163429ea3506292d7c3c8e2d2d19d51ea8950b32109",
+    "spatial_process_kernels.py": "792aecd14412e53f666890fb3509b6af26c7798ccc8d37a29fee6ff75d2824a8",
+    "spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "architected_geometry.py": "ddd2e85c2cc75d6670b0ab7eb8a4ced85ccc01a21ccf884d6ca8e5e31396ee99",
+    "room_architectures.py": "09020b8c54b584666bf51a1455f5c1f1a1cc393720332412afb35a01f463bb92",
+    "native_instrument_detail.py": "d601e303ac2920d2d1805338e4a1b7cbfd89ab48996c9db0dc7ed6082663c507",
+    "room_worlds.py": "e475ba662defe38731b028c56f33a4d39d67d886e093554f2a32ee8a42aa0bb0",
+    "range_navigation.py": "f81cf4d7282315cf9c76232869c53ec7480aae0a3506ba27b855f0a7fe06e6d5",
+    "native_footprint.py": "c7e41cf5a306fadbc7c527cf5f60490ceafa889532ec38d98bc6253beb8f1286",
+    "room_layout.py": "10827e86c747bcc82f49ae16d72d27344a849075d5401da01774ed072661ee9d"
+  },
+  "gpu_lease": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/.lab-gpu-owner.lock",
+    "holder_pid": 2551242,
+    "descriptor": 5,
+    "inherited": true,
+    "release": "Close descriptor; inherited children retain protection until exit"
+  },
+  "specimens": {
+    "schema_version": "native-specimens-1",
+    "specimens": [
+      {
+        "id": "bcc-porous-001",
+        "mass_kg": 0.008749999646097418
+      },
+      {
+        "id": "schwarz_p-porous-001",
+        "mass_kg": 0.008263888554647563
+      }
+    ]
+  },
+  "architected_specimens": [
+    {
+      "world": 0,
+      "geometry": {
+        "type": "bcc",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "relative_radius": 0.16
+      },
+      "mesh_sha256": "ff73a4485f90694f5c333db1accd3f660aff19febd389ea53c8409d376cb5c4a",
+      "volume_m3": 1.7499999292194836e-05,
+      "inertia_per_kg_m2": [
+        [
+          0.00024143710340442142,
+          -1.5232679307088765e-21,
+          -2.200799041642097e-19
+        ],
+        [
+          -1.5232679307088765e-21,
+          0.00026792485830518176,
+          -4.422970007868716e-20
+        ],
+        [
+          -2.200799041642097e-19,
+          -4.422970007868716e-20,
+          0.00017318913723156815
+        ]
+      ],
+      "artifact": "architecture-world-0.json",
+      "handling_collider": "rigid cuboid envelope",
+      "physical_material_binding_unchanged": true
+    },
+    {
+      "world": 1,
+      "geometry": {
+        "type": "schwarz_p",
+        "unit_cells": 2,
+        "resolution": 24,
+        "cap_layers": 1,
+        "level_band": 0.65
+      },
+      "mesh_sha256": "1f410333c1d729383ae606813c0e4e9dafb38d86d343d9f4d10870a8b0eab464",
+      "volume_m3": 1.6527777109295126e-05,
+      "inertia_per_kg_m2": [
+        [
+          0.00024336259805327227,
+          1.1375634573448906e-20,
+          -4.420246575625861e-19
+        ],
+        [
+          1.1375634573448906e-20,
+          0.00027048797673716004,
+          -5.656292880598113e-21
+        ],
+        [
+          -4.420246575625861e-19,
+          -5.656292880598113e-21,
+          0.00017735821510519924
+        ]
+      ],
+      "artifact": "architecture-world-1.json",
+      "handling_collider": "rigid cuboid envelope",
+      "physical_material_binding_unchanged": true
+    }
+  ],
+  "architected_handling_scope": "Opt-in porous specimen provisioning and visual geometry for furnished rooms.\n\nThe physical handling collider remains the explicitly declared rigid envelope.\nMass and inertia follow actual tetrahedral material volume. The mesh below is\nattached to that rigid body for handling; the separate spatial process deforms it\nonly after qualified instrument loading. This is not soft-body manipulation.\n",
+  "specimen_property_provisioning": {
+    "method": "Retained device cache updates, Warp synchronization, explicit retained CPU model-property arrays, native PhysX setters; no readback substitution",
+    "sdk_sources": {
+      "rigid_object.py": {
+        "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/submodules/IsaacLab/source/isaaclab_physx/isaaclab_physx/assets/rigid_object/rigid_object.py",
+        "sha256": "0fd17152d133805412776d8cc90eebe85159a383a2e052dafc2eafdd14e54390"
+      },
+      "tensor_api.py": {
+        "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/isaacsim/extscache/omni.physics.tensors-110.3.2+110.3.0.lx64.r.cp312.u7f4/omni/physics/tensors/api.py",
+        "sha256": "1ba654210857a63b98236512e5f225723c3eb1dee64e867eaa4fade0578ccb7b"
+      }
+    }
+  },
+  "specimen_dynamics": {
+    "body_mass_kg": [
+      0.008750000037252903,
+      0.008263888768851757
+    ],
+    "body_inertia_kg_m2": [
+      [
+        2.112574520651833e-06,
+        0.0,
+        0.0,
+        0.0,
+        2.344342419746681e-06,
+        0.0,
+        0.0,
+        0.0,
+        1.5154048469412373e-06
+      ],
+      [
+        2.0111212961637648e-06,
+        0.0,
+        0.0,
+        0.0,
+        2.2352824089466594e-06,
+        0.0,
+        0.0,
+        0.0,
+        1.4656685607405961e-06
+      ]
+    ],
+    "dimensions_m": [
+      0.035,
+      0.03,
+      0.04
+    ],
+    "sdk_backend": "isaaclab_physx.assets.rigid_object.rigid_object",
+    "readback": "Actual PhysX root_view get_masses/get_inertias after setter calls",
+    "scope": "Rigid envelope collider with mass and inertia from explicit porous tetrahedral volume; separate deformable process."
+  },
+  "minimum_loaded_contact_N": 0.005,
+  "backend": "native Isaac Lab GPU PhysX",
+  "gpu_dynamics_enabled": true,
+  "specimen_sleep_threshold": 0.0,
+  "physics_dt": 0.004166666666666667,
+  "robot_joints": [
+    "leftJoint",
+    "rightJoint",
+    "stabilizerJoint0",
+    "stabilizerJoint1",
+    "stabilizerJoint2",
+    "stabilizerJoint3",
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "robot_bodies": [
+    "chassis",
+    "left",
+    "right",
+    "caster0",
+    "caster1",
+    "stabilizer0",
+    "stabilizer1",
+    "stabilizer2",
+    "stabilizer3",
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger"
+  ],
+  "is_fixed_base": false,
+  "environment_origins_m": [
+    [
+      7.0,
+      0.0,
+      0.0
+    ],
+    [
+      -7.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "control": "Privileged odometry, differential IK with arm-only gravity compensation; reference scientific sequence; no learned robot policy",
+  "steps": 240,
+  "worlds": [
+    {
+      "id": 0,
+      "events": [],
+      "status": "running"
+    },
+    {
+      "id": 1,
+      "events": [],
+      "status": "running"
+    }
+  ],
+  "contact_monitoring": {
+    "bodies": [
+      "Mobile/chassis",
+      "Mobile/left",
+      "Mobile/right",
+      "Mobile/caster0",
+      "Mobile/caster1",
+      "Arm/panda_link1",
+      "Arm/panda_link2",
+      "Arm/panda_link3",
+      "Arm/panda_link4",
+      "Arm/panda_link5",
+      "Arm/panda_link6",
+      "Arm/panda_link7",
+      "Arm/panda_hand",
+      "Arm/panda_leftfinger",
+      "Arm/panda_rightfinger",
+      "Mobile/stabilizer0",
+      "Mobile/stabilizer1",
+      "Mobile/stabilizer2",
+      "Mobile/stabilizer3"
+    ],
+    "partners": [
+      "Bench0",
+      "Bench1",
+      "Bench2",
+      "Bench3",
+      "Bench4",
+      "Bench5",
+      "Bench6",
+      "Bench7",
+      "RoomShell",
+      "CompressionPad",
+      "CompressionCrosshead",
+      "CompressionGuard",
+      "TargetTray",
+      "DiagnosticSupport",
+      "TransferPad1",
+      "RoomShell/UnmappedServiceCart"
+    ],
+    "threshold_N": 1.0,
+    "scope": "Robot to workstation contacts; sample contacts assessed separately. Self-collisions, inter-world collision filtering and other hazards need separate evidence."
+  },
+  "room": {
+    "size_m": [
+      12.0,
+      10.0
+    ],
+    "physical_route": [
+      "preparation",
+      "measurement",
+      "compression",
+      "archive"
+    ],
+    "workstations": [
+      {
+        "id": "preparation",
+        "process_connected": true
+      },
+      {
+        "id": "measurement",
+        "process_connected": true
+      },
+      {
+        "id": "compression",
+        "process_connected": true
+      },
+      {
+        "id": "archive",
+        "process_connected": true
+      },
+      {
+        "id": "printer_a",
+        "process_connected": false
+      },
+      {
+        "id": "printer_b",
+        "process_connected": false
+      },
+      {
+        "id": "supplies",
+        "process_connected": false
+      },
+      {
+        "id": "quarantine",
+        "process_connected": false
+      }
+    ],
+    "geometry_status": "Original unbranded detailed compression frame, two added monitored housing colliders; dynamic qualification required",
+    "process_limits": "Capped voxel-resolved synthetic elastic architectures, <=10% strain; rigid envelope handling collider, separate spatial process; no self-contact/fracture/plasticity calibration",
+    "render_adaptation": "Lower-opacity, smoother preview-surface guard for mechanism visibility; physical collision/material bindings unchanged; native camera review required",
+    "layout_configuration": {
+      "schema_version": "native-room-layout-1",
+      "id": "materials-compact-room-v1",
+      "offsets_xy_m": {
+        "preparation": [
+          0.0,
+          0.0
+        ],
+        "measurement": [
+          0.2,
+          -0.3
+        ],
+        "compression": [
+          0.4,
+          -0.6
+        ],
+        "archive": [
+          -0.1,
+          -0.9
+        ]
+      },
+      "obstacles": []
+    },
+    "layout_qualification": "Built configuration; native physics qualification required",
+    "route_compilation": {
+      "provider": "declared_geometry_visibility_graph_v1",
+      "transit_radius_m": 0.55,
+      "corner_buffer_m": 0.02,
+      "straight_docking_half_extent_m": [
+        0.4,
+        0.36
+      ],
+      "scope": "Configuration geometry only; no online sensing, learned control or manipulation qualification",
+      "routes": [
+        {
+          "source": "preparation",
+          "destination": "measurement",
+          "path_length_m": 2.311724276862369,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "measurement",
+          "destination": "compression",
+          "path_length_m": 2.3095028517086478,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "compression",
+          "destination": "archive",
+          "path_length_m": 2.3717699916729313,
+          "transit_waypoints": 3,
+          "straight_transit_blocked": true
+        },
+        {
+          "source": "compression",
+          "destination": "measurement",
+          "path_length_m": 2.3095028517086478,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        },
+        {
+          "source": "measurement",
+          "destination": "archive",
+          "path_length_m": 4.013209633175201,
+          "transit_waypoints": 2,
+          "straight_transit_blocked": false
+        }
+      ]
+    }
+  },
+  "peak_workstation_contact_N": [
+    0.0,
+    0.0
+  ],
+  "initial_sample_positions_m": [
+    [
+      3.8500003814697266,
+      0.8999999761581421,
+      0.8560000061988831
+    ],
+    [
+      3.8499999046325684,
+      0.8999999761581421,
+      0.8560000061988831
+    ]
+  ],
+  "contact_matrix_shape": [
+    2,
+    1,
+    6,
+    3
+  ],
+  "range_sensor_sdk": {
+    "interface": "omni.physx.PhysXSceneQuery.raycast_all",
+    "source_path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/isaacsim/extscache/omni.physx-110.3.2+110.3.0.lx64.r.cp312.u7f4/omni/physx/bindings/_physx.pyi",
+    "source_sha256": "23ea6ea0070a56fccee5d90843186e2b1a430f5112800a9549b8becdb88480b4",
+    "scene_query_support": true
+  },
+  "initial_range_scans": [
+    {
+      "world": 0,
+      "scan_id": 1,
+      "hit_count": 54
+    },
+    {
+      "world": 1,
+      "scan_id": 1,
+      "hit_count": 54
+    }
+  ],
+  "range_robot_collision_models": [
+    {
+      "world": 0,
+      "path": "range-robot-collision-model-world-0.json",
+      "sha256": "16117b526e444441a98a780524d2a12f6368836fd7d558acbfd22802c1552e97",
+      "collider_count": 22
+    },
+    {
+      "world": 1,
+      "path": "range-robot-collision-model-world-1.json",
+      "sha256": "7a164873f7fb90be27b628ff7fb5ff7dfcf71bc2ddd9d89a8880b496eda4e6c7",
+      "collider_count": 22
+    }
+  ]
+}

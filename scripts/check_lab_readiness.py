@@ -13,6 +13,7 @@ p.add_argument('--native-materials-campaign',default='native-materials-campaign-
 p.add_argument('--native-room-run',default='native-room-development-004',help='Explicit furnished-room physical qualification; failed earlier attempts stay preserved')
 p.add_argument('--spatial-room-run',default='native-room-spatial-detailed-001',help='Explicit complete furnished-room spatial instrument qualification; fixtures cannot close this gate')
 p.add_argument('--room-plan-campaign',default='native-room-plan-campaign-001',help='Explicit local-model furnished-room campaign; execution integrity and useful rehearsal are separate gates')
+p.add_argument('--room-episode-run',default='native-room-episodes-001',help='Explicit multi-epoch heterogeneous furnished-room qualification')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -254,19 +255,41 @@ def native_range_bound(d,name,scene_only):
   path=ROOT/('scripts' if source in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/source
   if hashlib.sha256(path.read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'session/physical'/source).read_bytes()).hexdigest()!=sha:return False
  return bool(q.get('range_sensor_sdk',{}).get('scene_query_support')) and (scene_only or d.get('online_range_workflow_qualified')is True)
-artifact('native_horizontal_range_sensor','reports/native-range-room-scene-012/range-scene-audit.json',lambda d:native_range_bound(d,'native-range-room-scene-012',True),
+artifact('native_horizontal_range_sensor','reports/native-range-room-scene-013/range-scene-audit.json',lambda d:native_range_bound(d,'native-range-room-scene-013',True),
  'Actual native PhysX returns in two furnished labs, analytic unknown-cart intersections, geometry-bound actual link collision envelopes, supported explicit cart-contact filtering, strict model-property readbacks and journal-bound scans. Ideal single-plane ranging/exact odometry; no online completion or moving-object perception claim.')
-artifact('native_online_unknown_obstacle_recovery','reports/native-room-spatial-range-008/room-plan-audit.json',lambda d:native_range_bound(d,'native-room-spatial-range-008',False),
+artifact('native_online_unknown_obstacle_recovery','reports/native-room-spatial-range-009/room-plan-audit.json',lambda d:native_range_bound(d,'native-room-spatial-range-009',False),
  'Two complete native room workflows with an unmapped physical cart, sensor-selected occupancy, online replanning, actual sampled clearance/contact custody and valid compression/archive science. Planned routes alone cannot close this gate.')
 def live_room_observer_bound(d):
  if d.get('status')!='passed' or d.get('workflow_qualification_inferred')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
  if not d.get('source_sha256') or not all((ROOT/name).resolve().is_relative_to(ROOT) and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['source_sha256'].items()):return False
  return bool(d.get('input_sha256')) and all((ROOT/name).resolve().is_relative_to(ROOT/'reports') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha for name,sha in d['input_sha256'].items())
-artifact('native_live_room_inspection','reports/native-room-live-check-003/qualification.json',live_room_observer_bound,
+artifact('native_live_room_inspection','reports/native-room-live-check-004/qualification.json',live_room_observer_bound,
  'Point-in-time read-only live room correspondence: frozen USD, own native link/sample/command records, independently verified coordinator/SDK identities, and native PNG transport. Pose/event/camera clocks are separate. A passed observer check does not qualify the workflow or promise a still-running worker.')
 artifact('native_absolute_support_endpoint','reports/native-support-endpoint-003/session-audit.json',
  lambda d:native_session_bound(d,'native-support-endpoint-003') and d.get('scientific_valid_episodes')==4 and d.get('scientific_unscored_episodes')==0,
  'Two native Gym laboratories, two epochs each: actual 30 mm absolute withdrawal, repeated observed no-effect, unchanged fresh mass/assay, refused acceptance when measurements are missing and per-world resets. Reference fixture qualification; not model improvement or furnished-room success.')
+def room_episodes_bound(d):
+ folder=ROOT/'reports'/a.room_episode_run
+ if d.get('execution_integrity_passed')is not True or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False
+ inputs=d.get('input_sha256',{})
+ if not inputs or not all((folder/name).resolve().is_relative_to(folder.resolve()) and hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha for name,sha in inputs.items()):return False
+ root=json.loads((folder/'qualification.json').read_text());physical=json.loads((folder/'session/physical/qualification.json').read_text())
+ if root.get('profile')!='room_episodes' or root.get('episode_profile')!='reset' or physical.get('num_envs')!=4 or physical.get('episodes_per_world')!=2:return False
+ if d.get('scientific_valid_episodes')!=7 or d.get('scientific_invalid_episodes')!=0 or d.get('scientific_unscored_episodes')!=1:return False
+ if not physical.get('world_bundle') or len({n['id'] for n in physical.get('world_networks',[])})<2:return False
+ for name,sha in d.get('audit_sources_sha256',{}).items():
+  current=ROOT/('scripts' if name=='audit_room_world_scene.py' else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha or hashlib.sha256((folder/'room-episode-auditor'/name).read_bytes()).hexdigest()!=sha:return False
+ if not d.get('audit_sources_sha256',{}).get('room_episode_audit.py'):return False
+ for name,sha in physical.get('source_sha256',{}).items():
+  current=ROOT/('scripts' if name in ('qualify_native_labs.py','recorded_materials.py') else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ for name,sha in root.get('source_sha256',{}).items():
+  current=ROOT/('scripts' if name=='qualify_room_episodes.py' else 'labenv')/name
+  if hashlib.sha256(current.read_bytes()).hexdigest()!=sha:return False
+ return bool(physical.get('source_sha256')) and bool(root.get('source_sha256'))
+artifact('heterogeneous_furnished_room_episode_resets','reports/'+a.room_episode_run+'/room-episode-audit.json',room_episodes_bound,
+ 'Four furnished GPU rooms, two layouts/architectures and two independent epochs each: one deliberate unscored refusal-budget control, seven valid complete workflows, actual own-room reset poses and concurrent sibling preservation. Reference scientific/robot controllers; no autonomous model success inferred.')
 def mpm_numerical_bound(d):
  folder=ROOT/'reports/mpm-cyclic-matrix-003';audit_folder=ROOT/'reports/mpm-independent-audit-003'
  return (d.get('status')=='passed' and d.get('numerically_qualified')is True and bool(d.get('checks')) and all(c.get('passed')is True for c in d['checks'])

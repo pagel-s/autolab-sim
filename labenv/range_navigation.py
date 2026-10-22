@@ -288,6 +288,15 @@ class SmallAngleStationAlignment(StationAlignment):
         return result
 
 
+def aligned_forward_reachable(base,goal,yaw):
+    """The +X wheel skill cannot execute a backwards or lateral corridor.
+
+    Clearance of a swept fixed-orientation footprint does not establish
+    differential-drive reachability. Keep the existing heading/lateral limits.
+    """
+    return abs(yaw)<.008 and (math.dist(base,goal)<.005 or goal[0]>base[0] and abs(goal[1]-base[1])<.0015)
+
+
 class OnlineTransit:
     def __init__(self,config,sensor,event):
         self.cfg=validate_config(config);self.sensor=sensor;self.map=OnlineMap(config);self.event=event;self.last_scan=-10**9;self.last_scan_id=None;self.replans=0
@@ -364,7 +373,7 @@ class OnlineTransit:
             self.replans+=1
             if self.replans>self.cfg['planner']['max_replans']:raise ValueError('Online replan budget exhausted')
             aligned=not self.map.clear(goal,goal)
-            already_aligned=aligned and abs(yaw)<.008 and self.map.clear(base,goal,aligned=True)
+            already_aligned=aligned and aligned_forward_reachable(base,goal,yaw) and self.map.clear(base,goal,aligned=True)
             if already_aligned:path=[list(base),list(goal)]
             else:path=self.map.plan_aligned(base,goal) if aligned else self.map.plan(base,goal)
             state.update(online_path=path[1:],online_path_index=0,online_aligned=aligned,online_mode='aligned' if already_aligned else 'transit')

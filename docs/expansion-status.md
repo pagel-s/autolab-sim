@@ -37,10 +37,17 @@ Version 4 uses small-angle forward/return alignment instead of repeated quarter
 turns, keeping the same anchor, correction, clearance and final-error limits.
 Attempt 007 then stopped after 45,696 steps: tiny commanded wheel turns did not
 complete the correction. The new bounded minimum turn keeps the same 4 mrad phase
-threshold. Scene 012 passed 23 native checks; complete attempt 008 is running on
-those frozen sources. Both robots have now completed measurement-station alignment
-at approximately 0.12/0.07 mm lateral error. That is an intermediate operation;
-complete recovery, compression and archive qualification remain open.
+threshold. Attempt 008 completed both diagnostic reweighings, both compression
+loading/interlock/assay jobs and compression-station pickup. Development stopped
+it after 113,037 steps because a backward/lateral archive waypoint had incorrectly
+entered a forward-only control mode. This was an explicit developer interruption
+before timeout, not an observed timeout or a valid archived experiment. Both owned
+workers exited. The separate `native-range-failure-review-003` passed 48 checks
+on the two actual process jobs, without qualifying the full workflow. A replay
+test of the actual scan/waypoint now verifies rotation-clear replanning instead of
+the unreachable shortcut. Cart, guard and existing heading/lateral limits remain
+unchanged. Fresh scene 013 passed 23 checks; complete attempt 009 is running on
+those frozen sources. Complete recovery and archive qualification remain open.
 
 Template 008 retains the cart, 40 mm guard and corrected dock, with explicit
 140 mm placement-retraction and pickup-approach clearances. It does not relocate
@@ -60,6 +67,12 @@ This process is **not numerically qualified or integrated into the laboratory**.
 See [cyclic plasticity development](cyclic-plasticity-development.md). Earlier poor
 elastic controls and nonfinite arrays remain retained.
 
+`reports/mpm-failure-diagnosis-001` now binds a read-only review of actual particle,
+parcel, platen, force and kinetic-energy records. Small final kinetic energies and
+small final elastic height drift make longer settling alone a weak next hypothesis;
+this is an inference. Contact/grid discretization and parcel-extent measurement
+need diagnosis before another matrix. No height definition or limit was changed.
+
 **Independent numerical assessment:** the new MPM auditor recomputes measured
 work, residual height and sensitivity without importing production scoring.
 The first retained probe was rejected; no plasticity qualification is claimed.
@@ -74,7 +87,15 @@ owned launches now preserve explicit terminal/ownership evidence. Motion timeout
 closure per episode is implemented; broader physical fault qualification remains
 open. Active native sources stay frozen until their owners exit.
 
-**New live environment capability:** [inspect both full furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-004).
+**New independent-room development:** the multi-episode furnished-room launcher,
+auditor, operator audit discovery and current-source readiness gate are implemented.
+Four heterogeneous rooms/two epochs are queued at `native-room-episodes-001`
+behind the active range workflow. Seven valid workflows and one deliberately
+unscored refusal-budget control are acceptance targets, not results. Actual own-room
+reset positions, sibling preservation, exact epoch/journal/job identity and science
+are checked independently. See [the episode runbook](independent-room-episodes.md).
+
+**New live environment capability:** [inspect both full furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-live-005).
 Actual native root/link/sample poses, commands, mass lineage, OS-verified ownership
 and separately timestamped native camera images are visible. Pause/resume, world
 switching and robot focus were reviewed in the browser. A point-in-time live
@@ -84,8 +105,9 @@ invented motion or inferred experiment success. Static room/instrument geometry
 and native camera evidence are labelled separately. See the
 [live inspection guide](live-native-room.md).
 
-The current software regression passed **465 tests** on unchanged sources
-(`reports/native-labs-software-083`). Current recorded-viewer correspondence
+Software qualification 087 passed **477 tests** on unchanged sources, including
+the actual unreachable-waypoint replay, reset mutations and rejection of the
+successful single-epoch room run as multi-epoch evidence. Current recorded-viewer correspondence
 checks passed 132/44 checks for the successful four-room and unsuccessful
 articulated bundles respectively. These are separate software/inspection scopes.
 

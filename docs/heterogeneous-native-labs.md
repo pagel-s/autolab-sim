@@ -2,6 +2,11 @@
 
 Updated 22 October 2026. Four native world assignments passed 29 initialization checks, then completed four valid archived experiments with 269 full-workflow checks over 96,000 shared physics steps.
 
+The [independent room-episode qualifier](independent-room-episodes.md) now connects
+these furnished assignments to two epochs per world and an explicit unscored
+budget-control episode. Its first physical run is queued; heterogeneous resets
+remain unqualified until that run and its independent audit complete.
+
 ## Implemented environment
 
 The bundle contains four furnished 12 × 10 m rooms: compact/BCC, distributed/Schwarz-P, compact/Schwarz-P and distributed/BCC. Each has its own robot articulation, collision geometry, balance support, guarded compression instrument, sample identity, camera and scientific command channel. Four ports are connected per room: preparation → weighing → compression → archive. Other present workstation processes remain unconnected.

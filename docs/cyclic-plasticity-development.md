@@ -5,6 +5,14 @@ It is not a calibrated material model or a connected native laboratory device.
 No plasticity, energy-absorption advantage or successful numerical qualification
 is claimed from the current probes.
 
+The read-only diagnosis at `reports/mpm-failure-diagnosis-001` now binds actual
+particle/parcel, platen, force and kinetic-energy records from matrix 003. Final
+elastic height drift and kinetic energy are small relative to the remaining
+height error, so longer settling alone is a weak next hypothesis. Actual material
+points/parcels also extend above the prescribed platen at peak loading. These are
+diagnostic observations; contact/grid convergence and the extent measurement
+require investigation before a new matrix. No acceptance definition was replaced.
+
 The purpose is to extend the existing synthetic elastic compression instrument
 toward contact-driven loading/unloading, permanent deformation and meaningful
 separation of energy supplied and energy returned. This matters for the materials

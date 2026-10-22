@@ -193,12 +193,12 @@ def native_lab_catalog(root=ROOT):
             try:
                 try:owner_report=json.loads((owner/'qualification.json').read_text());owner_kind=owner_report.get('controller');owner_profile=owner_report.get('profile')
                 except (OSError,ValueError):owner_kind=owner_profile=None
-                session_audit_name='room-plan-audit.json' if owner_profile in ('room_plan','room_worlds') else 'spatial-room-audit.json' if owner_profile=='spatial_room' else 'visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
+                session_audit_name='room-episode-audit.json' if owner_profile=='room_episodes' else 'room-plan-audit.json' if owner_profile in ('room_plan','room_worlds') else 'spatial-room-audit.json' if owner_profile=='spatial_room' else 'visual-audit.json' if owner_kind=='native_placement_visual' else 'session-audit.json'
                 assessed=json.loads((owner/session_audit_name).read_text());inputs=assessed.get('input_sha256',{})
                 bound=bool(inputs) and all((owner/name).resolve().is_relative_to(owner.resolve()) and sha256_file(owner/name)==sha for name,sha in inputs.items())
-                if owner_profile in ('spatial_room','room_plan','room_worlds'):
+                if owner_profile in ('spatial_room','room_plan','room_worlds','room_episodes'):
                     audit_sources=assessed.get('audit_sources_sha256',{})
-                    audit_dir='room-plan-auditor' if owner_profile in ('room_plan','room_worlds') else 'spatial-room-auditor'
+                    audit_dir='room-episode-auditor' if owner_profile=='room_episodes' else 'room-plan-auditor' if owner_profile in ('room_plan','room_worlds') else 'spatial-room-auditor'
                     bound=bound and bool(audit_sources) and all((owner/audit_dir/name).resolve().is_relative_to(owner.resolve()) and sha256_file(owner/audit_dir/name)==sha for name,sha in audit_sources.items())
                 campaign_audit=dict(status=assessed.get('status'),bound_to_inputs=bound,checks=len(assessed.get('checks',[])),artifact=str((owner/session_audit_name).relative_to(root)))
             except (OSError,ValueError,TypeError):pass

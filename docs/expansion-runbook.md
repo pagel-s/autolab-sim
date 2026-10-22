@@ -1,10 +1,15 @@
 # Experiment runbook
 
-For actual ongoing furnished-room execution, open the [live native inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-004).
+For actual ongoing furnished-room execution, open the [live native inspector](http://127.0.0.1:8788/room.html?bundle=native-room-live-005).
 Its [guide](live-native-room.md) covers world selection, orbit/focus, pause/resume,
 pose age, observed commands/mass lineage and independently timestamped native
-camera images. It inspects reference-controlled attempt 008; a live pose is not
+camera images. It inspects reference-controlled attempt 009; a live pose is not
 a qualified complete experiment. Camera inspection does not control the robot.
+
+For independent epochs/resets in the heterogeneous furnished rooms, use the
+[new room-episode qualifier](independent-room-episodes.md). The implementation,
+auditor and operator discovery are ready; the first physical run is queued and
+does not yet close the reset gate. It retains deliberate unscored episodes.
 
 For the new unmapped-obstacle profile, follow the [native range-navigation guide](native-range-navigation.md). Sensor qualification and actual complete recovery are separate gates. Attempt `native-room-spatial-range-002` ended with two unscored navigation stops; its coordinator interruption and attempt 001's initialization failure are preserved. Complete recovery remains open.
 

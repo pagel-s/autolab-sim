@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from labenv.range_navigation import OnlineMap,NativeRangeSensor,OnlineTransit,StationAlignment,SmallAngleStationAlignment
+from labenv.range_navigation import OnlineMap,NativeRangeSensor,OnlineTransit,StationAlignment,SmallAngleStationAlignment,aligned_forward_reachable
 from labenv.room_layout import segment_hits
 
 
@@ -14,6 +14,30 @@ def config():
 
 
 class RangeNavigationTests(unittest.TestCase):
+    def test_aligned_skill_admission_matches_forward_differential_drive_motion(self):
+        self.assertTrue(aligned_forward_reachable([3.,4.4],[3.3,4.4001],.003))
+        self.assertFalse(aligned_forward_reachable([3.,4.4],[3.3,4.8],.003))
+        self.assertFalse(aligned_forward_reachable([3.,4.4],[2.7,4.4],.003))
+        self.assertFalse(aligned_forward_reachable([3.,4.4],[3.3,4.4],.02))
+
+    def test_recorded_archive_waypoint_cannot_enter_forward_only_mode(self):
+        root=Path(__file__).resolve().parents[1];base=root/'reports/native-room-spatial-range-008/session/physical'
+        data=json.loads((base/'live.json').read_text());event=next(e for e in data['worlds'][0]['events']
+            if e.get('outcome')=='range_replanned' and e.get('goal_m')==[3.1725000001490113,4.902500000149012])
+        with (base/'range-scans-world-0.jsonl').open() as stream:
+            scan=next(s for s in (json.loads(line) for line in stream) if s['scan_id']==event['scan_id'])
+        network=json.loads((base/'station-network.json').read_text())
+        class Sensor:
+            def scan(self,*args):return scan
+        nav=OnlineTransit(network['online_navigation'],Sensor(),lambda **event:None)
+        nav.map.cells={tuple(c) for c in event['occupied_cells']};state={}
+        envelope=scan['robot_collision_envelope']
+        target,_=nav.target(state,event['start_m'],event['goal_m'],event['step'],yaw=.0003,footprint=lambda:envelope)
+        self.assertNotEqual(state['online_mode'],'aligned');self.assertNotEqual(target,event['goal_m'])
+        path=state['online_path'];self.assertEqual(path[-1],event['goal_m'])
+        self.assertLess(path[-2][0],path[-1][0]);self.assertEqual(path[-2][1],path[-1][1])
+        self.assertTrue(nav.map.clear(path[-2],path[-2]));self.assertTrue(nav.map.clear(path[-2],path[-1],aligned=True))
+
     def test_cart_corridor_departure_reverses_before_any_rotation(self):
         c=config();c['schema_version']='native-range-navigation-2';c['planner'].update(endpoint_grid_m=.01,aligned_yaw_rad=.02)
         points=[[2.85+k*.01,y,.38] for k in range(51) for y in (1.775,2.225)]

@@ -3,7 +3,7 @@
 The [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003) is a freely orbitable browser view exported from the frozen USD of the completed heterogeneous laboratories. It joins the room, recorded handling positions, compression frame, actual applied lattice snapshots and scientific evidence. It does not start a new simulation.
 
 For ongoing execution, use the separate [live native inspector](live-native-room.md)
-and [open its current furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-004).
+and [open its current furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-005).
 It displays actual sampled articulation poses through manipulation, commands,
 epoch, observed mass lineage, owner identity and an independently timestamped
 native camera. Its 55-check snapshot assessment does not qualify the workflow.

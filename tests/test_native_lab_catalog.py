@@ -8,6 +8,23 @@ from labenv.research_catalog import native_lab_catalog, facility_catalog
 
 
 class NativeCatalogTests(unittest.TestCase):
+    def test_furnished_room_episode_audit_and_epochs_retain_separate_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);owner=root/'reports/native-room-episodes-test';base=owner/'session/physical';base.mkdir(parents=True)
+            (owner/'qualification.json').write_text(json.dumps(dict(profile='room_episodes',episode_profile='reset')))
+            terminal=dict(status='budget_exhausted',scientifically_valid=None,operational_success=False,reward=0.)
+            raw=json.dumps(dict(status='evaluated',requested_stage='workflow',worlds=[dict(id=0,epoch=1)],
+                completed_episodes=[dict(id=0,epoch=0,requested_commands=[],terminal_evaluation=terminal)])).encode()
+            (base/'qualification.json').write_bytes(raw)
+            auditor=owner/'room-episode-auditor';auditor.mkdir();source=auditor/'audit.py';source.write_bytes(b'original auditor')
+            (owner/'room-episode-audit.json').write_text(json.dumps(dict(status='qualified_with_truncations',checks=[dict(passed=True)],
+                input_sha256={'session/physical/qualification.json':hashlib.sha256(raw).hexdigest()},
+                audit_sources_sha256={'audit.py':hashlib.sha256(source.read_bytes()).hexdigest()})))
+            row=native_lab_catalog(root)['runs'][0]
+            self.assertTrue(row['campaign_audit']['bound_to_inputs']);self.assertIsNone(row['worlds'][0]['episode_history'][0]['scientifically_valid'])
+            source.write_bytes(b'replacement auditor')
+            self.assertFalse(native_lab_catalog(root)['runs'][0]['campaign_audit']['bound_to_inputs'])
+
     def test_furnished_room_campaign_discovery_and_separate_auditor_binding(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);campaign=root/'reports/native-room-plan-campaign-test';owner=campaign/'development-rehearsal';base=owner/'session/physical';base.mkdir(parents=True)
