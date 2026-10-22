@@ -46,9 +46,40 @@ The coordinator finished physics before its new audit module was available.
 That postprocessing error is retained. Standalone auditing subsequently checked
 the completed raw evidence without rerunning physics.
 
-Complete mobile/Gym qualification is running in `reports/native-session-mobile-001`.
-Local-only actual-model validation is queued in `reports/native-session-local-agents-001`.
-Neither is a passing result yet.
+The complete mobile/Gym run `reports/native-session-mobile-001` has finished:
+**three valid archive completions and one deliberate budget truncation**, with a
+passed **74-check audit**. Both physical resets occurred while the other lab was
+active and preserved its immediate state. Both monitored workstation-contact
+peaks were zero. It executed 112,064 physics steps in 2,053.2 seconds after startup
+and settling, including camera/IO overhead. This is not a speed comparison.
+
+`reports/native-session-local-agents-002` finished both full mobile workflows with
+the actual cached Qwen3-14B NF4 checkpoint. One conclusion was valid; the other
+accepted a biased **2.948 g** reading for an authored **8 g** specimen without
+inspecting support. Its **53 execution/provenance checks pass**, with status
+`invalid_science`. All nine selected commands were delivered exactly; there was
+no scripted repair. Nine model calls used 11,168 input and 4,680 output tokens.
+Contexts were independent; inference through the shared checkpoint was serialized.
+This headless run has recorded SDK poses and decisions, not camera frames.
+Attempt 001 was interrupted while waiting for the GPU lease; no experiment or
+model inference ran. Its record is preserved. Attempt 002 has a detached owner.
+
+`reports/native-session-arena-fixture-001` passed **77 checks**, exercising the
+actual upstream `PolicyBase` through typed Gym observations/actions in native
+physics. Three episodes were valid and one deliberately exhausted its budget.
+`reports/native-session-provider-refusal-001` passed **42 checks**: a −50,000 N
+request exceeded the nonlinear solver's bracket, was refused publicly, and both
+worlds subsequently completed valid nonlinear jobs. Their actual loaded/released
+contact observations are independently checked. This is a reduced constitutive
+instrument, not a deformable-contact or fracture simulation.
+
+`reports/native-session-boundary-trace-002` passed **80 checks** for the current
+version-4 journal. Terminal results close after the final integration/contact
+check. Terminal/reset poses have dedicated snapshots with updated kinematics;
+fast failures are not lost between periodic samples, and equal-step boundary
+records remain distinct. The first boundary-recording prototype is retained at
+`native-session-boundary-trace-001`. Both are balance fixtures, not additional
+complete mobile executions.
 
 ## Run and inspect
 
@@ -110,13 +141,18 @@ Mid-episode reset is refused: finish or explicitly abort at a released boundary
 first. Provision enough episodes up front. This bounded interface is not an
 unrestricted drop-in for trainers that reset arbitrarily.
 
-Complete mobile qualification, successful local agents, Arena integration,
+Reliable scientific diagnosis by local agents, full Arena manager/runner integration,
 broader recovery, native adaptive campaigns, useful Cosmos diagnosis and calibrated
 biology/materials providers remain in the overall tracker. No comparative
 rehearsal improvement is inferred from interface qualification.
 
 The optional `--interface arena-policy` qualification uses the actual upstream
 `PolicyBase` with the typed Gym observations and stationary actions. It freezes
-the imported upstream base and our public-sensor policy. Its CPU contract test
-passes; physical qualification remains pending. This is separate from the stock
+the imported upstream base and our public-sensor policy. Both its CPU contract and
+native fixture qualification pass. This is separate from the stock
 Arena manager/runner integration, which remains open for complete mobile labs.
+
+Use `--process-provider hyperelastic --profile provider-refusal` for the nonlinear
+range-refusal check. Python owners select `process_provider="hyperelastic"`.
+Every syntactically valid command remains selectable; an unsupported numerical load is device
+feedback, not an automatic diagnostic or a silent adjustment of the requested load.

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .native_control_audit import contains_private_fields, source_snapshots_intact
 from .native_numeric_audit import result_matches
-from .native_scientific_plan import compile_plan, public_rehearsal_evidence
+from .native_scientific_plan import compile_plan, public_rehearsal_evidence,validate_physical_cases
 
 
 def audit_episode(physical,episode,trace):
@@ -76,6 +76,8 @@ def audit_episode(physical,episode,trace):
             numeric=numeric and e.get('job_id') in jobs and result_matches(physical.get('process_provider','linear'),requested_force,e.get('result',{}),require_valid_domain=False)
         elif e.get('outcome')=='operation_finished' and e.get('reason')=='current_mass_and_assay_required':
             refusals=refusals and e.get('status')=='refused' and (mass is None or assay is None)
+        elif e.get('outcome')=='operation_finished' and e.get('reason')=='force_outside_provider_range':
+            refusals=refusals and e.get('status')=='refused' and physical.get('process_provider')=='hyperelastic' and requested_force is not None and requested_force < -3.5*(4e5*(.035*.03))
         elif e.get('outcome')=='result_accepted':
             lineage=lineage and mass is not None and assay is not None and accepted is None
             if mass is not None and assay is not None:
@@ -133,6 +135,7 @@ def audit_run(folder):
     check('reported_episode_counts',all(physical.get(k)==v for k,v in counts.items()))
     if root.get('profile') in ('budget','reset'):check('deliberately_bad_policy_remains_unscored',next((r for r in results if r['world']==0 and r['epoch']==0),{}).get('scientifically_valid') is None)
     if root.get('profile')=='refusal':check('early_accept_really_refused',any(e.get('outcome')=='operation_finished' and e.get('status')=='refused' for w in episodes for e in w['events']))
+    if root.get('profile')=='provider-refusal':check('out_of_range_load_really_refused_without_aborting_siblings',any(e.get('outcome')=='operation_finished' and e.get('reason')=='force_outside_provider_range' for w in episodes for e in w['events']) and counts['scientific_valid_episodes']==n*cap)
     if root.get('interface')=='arena-policy':
         expected_sources={'native_scientific_policy.py','upstream_policy_base.py','native_gym.py'}
         check('arena_policy_and_gym_sources_frozen',expected_sources<=set(root.get('source_sha256',{})))
@@ -144,10 +147,32 @@ def audit_run(folder):
                 if row.get('kind')!='action':continue
                 if i==0 and row.get('epoch')==0 and root.get('profile') in ('budget','reset'):continue
                 if i==0 and root.get('profile')=='refusal' and not actions and row['command']==dict(action='accept_result'):continue
+                if i==0 and root.get('profile')=='provider-refusal' and not actions and row['command']==dict(action='elastic_test',force_N=-50000.):continue
                 actions.append(row.get('command'))
             recorded=controller.get('arena_policy_actions')
             check(f'world_{i}_upstream_policy_actions_really_delivered',controller.get('gym_observation_spaces_checked') is True and isinstance(recorded,list) and all(type(code)is int and 0<=code<len(codes) for code in recorded) and [codes[code] for code in recorded]==actions and len(controller.get('arena_policy_resets',[]))==cap)
     files=[folder/'qualification.json',session/'session.json',physical_folder/'qualification.json',physical_folder/'terminal-evaluations.json',*session.glob('client-world-*.json'),*physical_folder.glob('episodes/*.json')]
+    for name in ('station-network.json','backend-config.json','trajectory.jsonl','progress.json','public-control-final.json','public-observations.json'):
+        if (physical_folder/name).is_file():files.append(physical_folder/name)
+    files.extend(physical_folder.glob('world-*/*.png'))
+    if physical.get('session_evidence_version',1)>=3:
+        samples=[json.loads(line) for line in (physical_folder/'trajectory.jsonl').read_text().splitlines() if line.strip()]
+        for episode in episodes:
+            i=episode['id'];epoch=episode['epoch'];end=max(e['step'] for e in episode['events'])
+            matching=[row for row in samples if row.get('boundary')==dict(kind='episode_end',world=i,epoch=epoch) and row.get('steps')==end]
+            check(f'world_{i}_epoch_{epoch}_terminal_pose_recorded',len(matching)==1 and any(w.get('id')==i and w.get('epoch')==epoch and w.get('done') is True and w.get('operations_completed') is episode['operations_completed'] for w in matching[0]['worlds']))
+        for reset in resets:
+            i=reset['world'];epoch=reset['epoch']
+            matching=[row for row in samples if row.get('boundary')==dict(kind='episode_reset',world=i,epoch=epoch) and reset['step']<row.get('steps',-1)<=reset['step']+8]
+            check(f'world_{i}_epoch_{epoch}_reset_pose_recorded_after_physics',len(matching)==1 and any(w.get('id')==i and w.get('epoch')==epoch and w.get('done') is False for w in matching[0]['worlds']))
+    if physical.get('physical_cases') is not None:
+        case_files=[session/'frozen-physical-cases.json',physical_folder/'physical-cases.json'];valid_cases=True
+        try:
+            validate_physical_cases(physical['physical_cases'],n)
+            valid_cases=all(json.loads(file.read_text())==physical['physical_cases'] for file in case_files)
+        except (OSError,ValueError,KeyError):valid_cases=False
+        check('frozen_physical_cases_are_the_actual_executed_inputs',valid_cases)
+        files.extend(file for file in case_files if file.is_file())
     if root.get('controller')=='local_model':
         from .native_agent import command_menu,public_messages
         from .model_choice import parse_model_choice,selected_command

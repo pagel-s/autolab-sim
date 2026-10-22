@@ -39,18 +39,20 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--stage',choices=('balance','workflow'),default='balance')
-    parser.add_argument('--profile',choices=('reference','refusal','budget','reset'),default='reset')
+    parser.add_argument('--profile',choices=('reference','refusal','provider-refusal','budget','reset'),default='reset')
     parser.add_argument('--num-worlds',type=int,default=2)
     parser.add_argument('--command-budget',type=int,default=12)
     parser.add_argument('--port',type=int,default=0)
     parser.add_argument('--cameras',action='store_true')
     parser.add_argument('--interface',choices=('native','gym','arena-policy'),default='gym')
+    parser.add_argument('--process-provider',choices=('linear','hyperelastic'),default='linear')
     args=parser.parse_args()
+    if args.profile=='provider-refusal' and args.process_provider!='hyperelastic':parser.error('Provider-refusal qualification requires the bounded hyperelastic provider')
     output=args.output.resolve();output.mkdir(parents=True,exist_ok=False)
     epochs=2 if args.profile=='reset' else 1
     source=Path(__file__).read_bytes();(output/'qualify_native_session.py').write_bytes(source)
     report=dict(status='starting',profile=args.profile,stage=args.stage,num_worlds=args.num_worlds,
-        episodes_per_world=epochs,controller='public_sensor_reference',interface=args.interface,
+        episodes_per_world=epochs,controller='public_sensor_reference',interface=args.interface,process_provider=args.process_provider,
         source_sha256={'qualify_native_session.py':hashlib.sha256(source).hexdigest()},
         scope=__doc__)
     if args.interface in ('gym','arena-policy'):
@@ -68,7 +70,7 @@ def main():
         temp=output/'qualification.tmp';temp.write_text(json.dumps(report,indent=2)+'\n');temp.replace(output/'qualification.json')
     save();session=NativeLabSession(output/'session',num_worlds=args.num_worlds,
         episodes_per_world=epochs,command_budget=args.command_budget,stage=args.stage,
-        port=args.port,cameras=args.cameras)
+        port=args.port,cameras=args.cameras,process_provider=args.process_provider)
     def policy(world):
         client=session.client(world);terminals=[]
         env=None;arena_policy=None
@@ -87,6 +89,7 @@ def main():
                 deliberately_bad=world==0 and epoch==0 and args.profile in ('budget','reset')
                 forced_refusal=world==0 and args.profile=='refusal' and attempt==0
                 if deliberately_bad or forced_refusal:command=dict(action='accept_result')
+                elif world==0 and args.profile=='provider-refusal' and attempt==0:command=dict(action='elastic_test',force_N=-50000.)
                 elif arena_policy:command=ACTIONS[int(arena_policy.get_action(env,encoded).item())]
                 else:command=reference_command(obs)
                 if env:

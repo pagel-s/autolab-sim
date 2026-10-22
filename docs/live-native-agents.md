@@ -3,10 +3,18 @@
 The public loop exposes only a world's released sensor events and accepted
 command history. One action can be outstanding at a time; observation revisions
 reject stale or duplicate delivery. Transport uses the qualified odometry/IK
-skills. A device precondition failure can still stop the shared qualification;
-arbitrary fault isolation and asynchronous repeated episodes remain open.
+skills. The commands below use the legacy protocol-1 launcher. For per-world
+refusal, truncation, repeated physical resets and terminal rewards, use the newer
+[protocol-2 session guide](native-scientific-sessions.md). Fatal physical faults
+can still stop a shared worker; general fault isolation remains open.
 
 ## Accepted evidence
+
+- [Actual local 14B native sessions](../reports/native-session-local-agents-002/session-audit.json):
+  both full mobile workflows completed; one conclusion was valid, the other
+  accepted 2.948 g for the authored 8 g specimen. All 53 execution/provenance
+  checks passed. Nine real local calls; separate contexts, serialized inference,
+  reference robot motion, and no substituted scientific recovery.
 
 - [Four complete public-feedback labs](../reports/native-live-control-workflow-001/control-audit.json):
   53 checks passed. The clear case skipped withdrawal; three support cases
@@ -62,6 +70,9 @@ cannot be requested after a new action. The independent auditor checks PNG bytes
 against both the native renderer record and actual model-service input hashes.
 
 ## Use an explicitly configured external text model
+
+This is an optional interface retained for reuse. Current hackathon validation
+uses local cached models only; external access is not a dependency.
 
 An OpenAI-compatible text endpoint can replace the local model without changing
 the physical workflow or observation interface. Configure its key in

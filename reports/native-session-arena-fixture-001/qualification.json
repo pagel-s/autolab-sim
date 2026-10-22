@@ -1,0 +1,116 @@
+{
+  "status": "executed",
+  "profile": "reset",
+  "stage": "balance",
+  "num_worlds": 2,
+  "episodes_per_world": 2,
+  "controller": "public_sensor_reference",
+  "interface": "arena-policy",
+  "process_provider": "linear",
+  "source_sha256": {
+    "qualify_native_session.py": "bd53c5353ca6d84a78be20a1135b13b44ab1142fe373ef8cb1460f21d902c389",
+    "native_gym.py": "dbcd75ee53976549cb868cc338a20ef9cacefdc25b1201229d9a876b5483b5eb",
+    "native_scientific_policy.py": "8896c239ba27c6ad01e037284533875aba46b525fc270d96ae8dc813ce2d7b44",
+    "upstream_policy_base.py": "d522a6e5f6d3622f91449f3797609548b2ecd38dade8a7ab0e885a409ea5011f"
+  },
+  "scope": "Exercise independent native episodes with explicit, fallible reference policies.\n\nOne owning native GPU process, separate public clients and per-world resets.\nThe reset profile deliberately truncates world 0's first episode. Qualification\nof execution integrity must not be presented as success of that bad policy.\n",
+  "arena_scope": "Actual upstream PolicyBase interface with a high-level Gym client. Not Arena manager registration or the upstream rollout_policy runner.",
+  "endpoint": "http://127.0.0.1:35329",
+  "controllers": [
+    {
+      "world": 0,
+      "episodes": [
+        {
+          "world": 0,
+          "epoch": 0,
+          "terminated": false,
+          "truncated": true,
+          "operational_success": false,
+          "scientifically_valid": null,
+          "reward": 0.0,
+          "termination_reason": "command_budget",
+          "status": "budget_exhausted"
+        },
+        {
+          "world": 0,
+          "epoch": 1,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "science_completed"
+        }
+      ],
+      "gym_observation_spaces_checked": true,
+      "arena_policy_actions": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        3,
+        8
+      ],
+      "arena_policy_resets": [
+        null,
+        null
+      ]
+    },
+    {
+      "world": 1,
+      "episodes": [
+        {
+          "world": 1,
+          "epoch": 0,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "science_completed"
+        },
+        {
+          "world": 1,
+          "epoch": 1,
+          "terminated": true,
+          "truncated": false,
+          "operational_success": true,
+          "scientifically_valid": true,
+          "reward": 1.0,
+          "termination_reason": null,
+          "status": "science_completed"
+        }
+      ],
+      "gym_observation_spaces_checked": true,
+      "arena_policy_actions": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        3,
+        8,
+        0,
+        1,
+        2,
+        0,
+        1,
+        3,
+        8
+      ],
+      "arena_policy_resets": [
+        null,
+        null
+      ]
+    }
+  ],
+  "seconds": 1026.6178880980005,
+  "shutdown": {
+    "pid": 363452,
+    "stopped": true,
+    "returncode": 0
+  }
+}

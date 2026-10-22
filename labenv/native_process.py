@@ -3,6 +3,21 @@
 These are explicitly authored constitutive parameters, not fitted material data.
 Both providers are event-level numerical instruments, not deformable contacts.
 """
+import math
+
+
+def request_supported(provider,force_N):
+    """Declared instrument range, separate from scientific domain validity.
+
+Linear jobs can return a computed out-of-domain result. The reduced nonlinear
+solver has a bounded root bracket and refuses loads outside it.
+"""
+    if type(force_N)not in(int,float) or not math.isfinite(force_N) or not -100000<=force_N<0:return False
+    if provider=='linear':return True
+    if provider=='hyperelastic':
+        p=parameters(provider,force_N);scale=p['shear_Pa']*p['area_m2']
+        return -3.5*scale<=force_N<0
+    raise ValueError('Unknown process provider')
 
 
 def parameters(provider,force_N):

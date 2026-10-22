@@ -5,6 +5,13 @@ multiple three-station mobile labs in **one GPU PhysX scene and one process**.
 It is distinct from the previously qualified pair of process-isolated labs and
 from the existing Arena balance fixture. It is not yet a full Arena task adapter.
 
+For the newer independently resettable scientific episodes, use the
+[protocol 2 guide](native-scientific-sessions.md). Two complete mobile/Gym labs
+passed 74 checks over four episodes, including both resets while a sibling was
+active. The actual upstream Arena PolicyBase interface passed a separate native
+fixture. Two local 14B contexts completed their mobile workflows with one valid
+and one invalid conclusion; reliable scientific diagnosis remains open.
+
 ## Physical execution and current qualification
 
 Each world has a floating differential-drive platform, mounted Franka, physical
@@ -108,8 +115,9 @@ This harness starts four separate public-only reference controllers. Their
 decisions depend on their own measured external support and distinct assay loads;
 requests/responses and exact command histories are retained. A fatal physical or
 command-precondition failure can still stop the shared qualification; arbitrary
-fault isolation and repeated asynchronous episode resets remain open. This is not an LLM
-result, learned manipulation or a complete Gym/Arena environment. Runtime status
+fault isolation remains open. Repeated asynchronous resets are qualified through
+protocol 2, rather than this legacy protocol-1 launcher. This reference result
+does not establish learned manipulation or a complete Arena manager task. Runtime status
 and accepted artifacts are maintained in the overall tracker.
 
 `--start-docked` omits initial travel to preparation. Physical navigation between
@@ -155,9 +163,10 @@ The independent instrument queue supports bounded asynchronous GPU microbatches,
 per-world job ownership and reset epochs. A slow lab need not block another lab's
 instrument. Physical loading remains a caller-side prerequisite. Numerical
 results use replaceable linear or reduced nonlinear axial providers, not fracture
-or empirical validation. Successful independent model controllers, a reusable native
-Gym/Arena task interface, broader layouts and scale/throughput qualification remain
-additional development gates.
+or empirical validation. Typed Gym clients, independent resets and an upstream
+Arena policy interface now have the separate qualifications linked above. Reliable
+model science, full mobile Arena manager/runner integration, broader layouts and
+controlled scale/throughput qualification remain additional development gates.
 
 ## Eight complete live-controlled laboratories
 

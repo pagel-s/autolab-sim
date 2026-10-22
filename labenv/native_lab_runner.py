@@ -242,7 +242,7 @@ def run(args, report):
         if session_control:
             from labenv.native_session_control import NativeSessionControl
             args.control_bridge=bridge=NativeSessionControl(n,args.command_budget,args.episodes_per_world,args.control_session_id)
-            report.update(completed_episodes=[],episode_resets=[],session_evidence_version=2)
+            report.update(completed_episodes=[],episode_resets=[],session_evidence_version=4)
         else:args.control_bridge=bridge=NativeScientificControl(n)
         port=bridge.serve(args.control_port)
         report['public_control']=dict(endpoint=f'http://127.0.0.1:{port}',worlds=n,
@@ -250,7 +250,7 @@ def run(args, report):
         (args.output/'control-service.json').write_text(json.dumps(report['public_control'],indent=2)+'\n')
         science_commands=[dict(kind='await_scientific_action')]
     from labenv.native_jobs import NativeInstrumentJobs
-    from labenv.native_process import parameters as process_parameters, solve as solve_process, within_domain
+    from labenv.native_process import parameters as process_parameters, solve as solve_process, within_domain,request_supported
     instrument_jobs=NativeInstrumentJobs(n,max_delay_steps=64)
     report['instrument_batches']=instrument_jobs.batches
     def command(kind, **kw):
@@ -290,7 +290,7 @@ def run(args, report):
     started = time.perf_counter()
     last_heartbeat = started
 
-    def save_progress():
+    def save_progress(boundary=None):
         current_hand=robot.data.body_pose_w.torch[:,hand_id]
         current_tcp=current_hand[:,:3]+quat_apply(current_hand[:,3:],offset)-origins
         progress=dict(steps=report['steps'],worlds=[dict(id=i,
@@ -302,6 +302,7 @@ def run(args, report):
             done=s['done'],**(dict(epoch=report['worlds'][i].get('epoch'),
                 episode_status=report['worlds'][i].get('status'),
                 operations_completed=report['worlds'][i].get('operations_completed',False)) if session_control else {})) for i,s in enumerate(states)])
+        if boundary is not None:progress['boundary']=boundary
         temp=args.output/'progress.tmp';temp.write_text(json.dumps(progress,indent=2)+'\n');temp.replace(args.output/'progress.json')
         with (args.output/'trajectory.jsonl').open('a') as stream:stream.write(json.dumps(progress)+'\n')
 
@@ -336,11 +337,19 @@ def run(args, report):
         report['worlds'][i].setdefault('diagnostic_camera_records',[]).extend(records)
         return views
 
+    reset_snapshots=[];pending_finishes=[]
     def begin_episode(i,epoch):
         report['worlds'][i]['epoch']=epoch
         event(i,outcome='episode_started',epoch=epoch,command_budget=args.command_budget)
 
     def finish_episode(i,*,status=None,reason=None):
+        if states[i]['done']:raise RuntimeError('Episode already closing')
+        states[i]['done']=True
+        pending_finishes.append((i,status,reason))
+
+    def finalize_episode(i,status,reason):
+        # Close only after the final integration step and contact check. This
+        # also keeps FK/root snapshots on the same updated physics timestamp.
         state=states[i];world=report['worlds'][i]
         completed=status is None
         state['done']=True
@@ -357,6 +366,7 @@ def run(args, report):
         report['completed_episodes'].append(closed)
         folder=args.output/'episodes';folder.mkdir(exist_ok=True)
         (folder/f'world-{i}-epoch-{world["epoch"]}.json').write_text(json.dumps(closed,indent=2)+'\n')
+        save_progress(dict(kind='episode_end',world=i,epoch=world['epoch']))
 
     def reset_episode(i,epoch):
         # These writes occur only after a trusted terminal boundary. Other labs
@@ -399,6 +409,7 @@ def run(args, report):
         report['worlds'][i]=dict(id=i,events=[],status='running',
             assay_force_N=(-400.*(i+1)/n if args.process_provider=='hyperelastic' else -10.*(i+1)))
         begin_episode(i,epoch)
+        reset_snapshots.append(dict(kind='episode_reset',world=i,epoch=epoch))
 
     if session_control:
         for i in range(n):begin_episode(i,0)
@@ -620,6 +631,10 @@ def run(args, report):
                     continue
                 if 'assay_job_id' not in s:
                     force=q.get('force_N',report['worlds'][i]['assay_force_N'])
+                    if session_control and not request_supported(args.process_provider,force):
+                        event(i,outcome='operation_finished',attempt_id=q['attempt_id'],status='refused',reason='force_outside_provider_range')
+                        s.update(index=s['index']+1,initialized=False,age=0)
+                        continue
                     if session_control:
                         event(i,outcome='assay_loading_observation',sample_position_m=sample_pos[i].tolist(),
                             position_error_m=float(torch.linalg.vector_norm(sample_pos[i]-target)),
@@ -702,6 +717,17 @@ def run(args, report):
                 joint_pos[i,arm_ids]=targets[i]
         for _ in range(8):
             tick()
+        if pending_finishes:
+            if args.cancelled.is_set():raise KeyboardInterrupt('Native episode closure interrupted')
+            report['peak_workstation_contact_N']=peak_obstacle.cpu().tolist()
+            if not bool(torch.isfinite(peak_obstacle).all()) or bool((peak_obstacle>1.).any()):
+                raise RuntimeError('Final episode integration failed workstation contact monitoring')
+            for i,status,reason in pending_finishes:finalize_episode(i,status,reason)
+            pending_finishes.clear()
+        # FK/contact views must advance after indexed reset writes before a
+        # pose snapshot is recorded. Active siblings keep stepping normally.
+        for boundary in reset_snapshots:save_progress(boundary)
+        reset_snapshots.clear()
         if time.perf_counter()-last_heartbeat>5:
             save_progress()
             save_live()

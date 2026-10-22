@@ -8,6 +8,7 @@ p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json')
 p.add_argument('--stretch-audit',default='reports/stretch-closure-006/qualification.json',help='Explicit bounded stretch audit artifact, relative to repository root')
 p.add_argument('--native-run',default='reports/native-labs-operator-377890044d0f',help='Explicit native complete-lab run, relative to repository root')
 p.add_argument('--native-campaign',default='reports/native-rehearsal-005',help='Explicit native model-revision campaign, relative to repository root')
+p.add_argument('--native-agent-session',default='native-session-local-agents-002',help='Explicit local-model episode session directory name under reports')
 p.add_argument('--strict',action='store_true')
 p.add_argument('--local',action='store_true',help='Exclude explicitly deferred second-machine reproduction from the exit-status gate')
 a=p.parse_args()
@@ -104,14 +105,25 @@ artifact('native_mobile_independent_episode_resets','reports/native-session-mobi
          lambda d:native_session_bound(d,'native-session-mobile-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1
              and json.loads((ROOT/'reports/native-session-mobile-001/session/physical/qualification.json').read_text()).get('requested_stage')=='workflow',
          'Two complete native mobile labs with separate Gym clients and two epochs each, including one deliberately truncated experiment, active-sibling reset and three valid archive completions. Not four successful agent episodes.')
+artifact('native_episode_boundary_pose_journal','reports/native-session-boundary-trace-002/session-audit.json',
+         lambda d:native_session_bound(d,'native-session-boundary-trace-002') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1
+             and json.loads((ROOT/'reports/native-session-boundary-trace-002/session/physical/qualification.json').read_text()).get('session_evidence_version')==4,
+         'Explicit terminal/reset pose snapshots after integration, final-step contact checks before reward closure, and replay preservation of same-step boundaries. Two-world native balance fixture, not a new complete mobile run.')
 artifact('native_arena_policy_session','reports/native-session-arena-fixture-001/session-audit.json',
          lambda d:native_session_bound(d,'native-session-arena-fixture-001') and d.get('scientific_valid_episodes')==3 and d.get('scientific_unscored_episodes')==1,
          'Actual upstream PolicyBase drives typed Gym scientific observations/actions in shared native physics with asynchronous resets. This is a high-level policy interface, not the full Arena manager/stock-runner mobile task.')
-artifact('native_local_model_episode_control','reports/native-session-local-agents-001/session-audit.json',
-         lambda d:native_session_bound(d,'native-session-local-agents-001'),
+artifact('native_nonlinear_command_refusal','reports/native-session-provider-refusal-001/session-audit.json',
+         lambda d:native_session_bound(d,'native-session-provider-refusal-001') and d.get('scientific_valid_episodes')==2
+             and json.loads((ROOT/'reports/native-session-provider-refusal-001/session/physical/qualification.json').read_text()).get('process_provider')=='hyperelastic',
+         'Two contact-loaded native nonlinear jobs completed after one deliberately unsupported load was publicly refused. The sibling laboratory continued; numerical-domain and independent mass-validity scoring remain separate. Reduced constitutive provider, not 3D deformation/fracture.')
+def native_model_session(d):
+ return (native_session_bound(d,a.native_agent_session) and any(c.get('name')=='pinned_local_model_owned_and_stopped' and c.get('passed') is True for c in d.get('checks',[]))
+         and json.loads((ROOT/'reports'/a.native_agent_session/'session/physical/qualification.json').read_text()).get('requested_stage')=='workflow')
+artifact('native_local_model_episode_control','reports/'+a.native_agent_session+'/session-audit.json',
+         native_model_session,
          'Actual cached local checkpoint selects every native instrument action through its own public world context. Provenance/delivery gate, separate from scientific success; no fallback or scripted repair.')
-artifact('native_local_model_scientific_completion','reports/native-session-local-agents-001/session-audit.json',
-         lambda d:native_session_bound(d,'native-session-local-agents-001') and d.get('scientific_valid_episodes')==2 and d.get('scientific_invalid_episodes')==0 and d.get('scientific_unscored_episodes')==0,
+artifact('native_local_model_scientific_completion','reports/'+a.native_agent_session+'/session-audit.json',
+         lambda d:native_model_session(d) and d.get('scientific_valid_episodes')==2 and d.get('scientific_invalid_episodes')==0 and d.get('scientific_unscored_episodes')==0,
          'Both local-model-controlled full mobile episodes must complete with scientifically valid measurements on the two declared development fixtures. No held-out or comparative benefit claim.')
 artifact('native_live_camera_input_provenance','reports/native-live-visual-fixtures-003/control-audit.json',lambda d:bound_audit(d,ROOT/'reports/native-live-visual-fixtures-003','control-auditor',control_sources,statuses=('passed','invalid_science'))
          and d.get('controller')=='cosmos' and d.get('operation_integrity_passed') is True,

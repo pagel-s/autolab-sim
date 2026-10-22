@@ -7,8 +7,12 @@ New development and qualification:
 - [Independent native scientific episodes](docs/native-scientific-sessions.md):
   per-world command refusal, budget truncation, terminal reward and physical
   resets while other worlds continue. The balance fixture passed 70 audit checks
-  with three valid episodes and one deliberate unscored failure. Full mobile/Gym
-  and local-only 14B-agent validation are in progress; passing results are pending.
+  with three valid episodes and one deliberate unscored failure. Two complete
+  mobile/Gym labs then passed 74 audit checks across four episodes, including
+  both resets while a sibling lab was active. Actual 14B agents completed both
+  physical workflows, with one valid and one invalid conclusion; 53 provenance
+  checks passed. Upstream Arena policy and nonlinear-refusal fixtures passed
+  77 and 42 checks. Full Arena manager/runner integration remains open.
 
 - [Native parallel mobile labs](docs/native-parallel-labs.md): **eight complete mobile laboratories passed in one GPU scene**, including
   preparation → measurement → archive, refused acquisition and physical support
@@ -59,7 +63,7 @@ remain unsuccessful recovery evidence; better illumination and valid response
 formatting did not establish useful diagnosis. The [current five-gate stretch
 audit](reports/stretch-closure-006/qualification.json) remains 4 passed / 1 not passed.
 
-Software regression: [318 tests passed](reports/native-labs-software-018/qualification.json).
+Software regression: [320 tests passed](reports/native-labs-software-020/qualification.json).
 A real GPU parent-death test passed all five lifecycle checks. Browser launch,
 stop and observer restart have runtime evidence. Eight independent reference controllers passed complete native mobile workflows
 and a 97-check transcript/physics audit. Live model/camera channels and external

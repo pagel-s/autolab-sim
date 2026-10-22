@@ -175,18 +175,20 @@ class NativeSessionClient:
 
 class NativeLabSession:
     def __init__(self,output,*,num_worlds=2,episodes_per_world=1,command_budget=20,
-                 stage='workflow',port=8794,cameras=False,physical_cases=None,root=ROOT):
+                 stage='workflow',port=8794,cameras=False,physical_cases=None,process_provider='linear',root=ROOT):
         if type(num_worlds) is not int or not 1<=num_worlds<=16:raise ValueError('World count must be 1..16')
         if type(episodes_per_world) is not int or not 1<=episodes_per_world<=64:raise ValueError('Episode cap must be 1..64')
         if type(command_budget) is not int or not 1<=command_budget<=20:raise ValueError('Command budget must be 1..20')
         if stage not in ('balance','workflow'):raise ValueError('Scientific fixture or complete workflow stage required')
+        if process_provider not in ('linear','hyperelastic'):raise ValueError('Declared native numerical provider required')
         self.root=Path(root).resolve();self.output=Path(output).resolve();self.count=num_worlds
         self.episodes=episodes_per_world;self.budget=command_budget;self.stage=stage;self.port=port
         self.cameras=cameras;self.cases=Path(physical_cases).resolve() if physical_cases else None
+        self.provider=process_provider
         if type(port) is not int or not 0<=port<=65535:raise ValueError('Valid local port required')
         self.process=None;self.log=None;self.clients={};self.lease=GpuLease.from_environment(self.root/'reports/.lab-gpu-owner.lock',legacy_flock=True)
         self.report=dict(status='not_started',protocol_version=2,num_worlds=num_worlds,
-            episodes_per_world=episodes_per_world,command_budget=command_budget,source_sha256={},session_id=uuid.uuid4().hex)
+            episodes_per_world=episodes_per_world,command_budget=command_budget,process_provider=process_provider,source_sha256={},session_id=uuid.uuid4().hex)
 
     def _save(self):
         temp=self.output/'session.tmp';temp.write_text(json.dumps(self.report,indent=2)+'\n');temp.replace(self.output/'session.json')
@@ -207,6 +209,7 @@ class NativeLabSession:
                 '--num-envs',str(self.count),'--stage',self.stage,'--start-docked','--control-port',str(self.port),
                 '--control-protocol','2','--command-budget',str(self.budget),'--episodes-per-world',str(self.episodes),
                 '--control-session-id',self.report['session_id'],
+                '--process-provider',self.provider,
                 '--max-steps',str(180000*self.episodes),'--output',str(self.output/'physical')]
             if self.cameras:command+=['--cameras']
             if self.cases:

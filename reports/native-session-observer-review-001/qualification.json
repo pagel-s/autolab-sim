@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-10-22T01:01:49.624288+00:00",
+  "method": "Manual inspection through Codex in-app browser; not automated UI test coverage.",
+  "checks": [
+    {
+      "name": "actual_local_model_two_worlds",
+      "passed": true,
+      "observation": "Viewer shows two completed workflows, one valid and one invalid; no camera claimed for headless model run."
+    },
+    {
+      "name": "actual_model_decision_trail",
+      "passed": true,
+      "observation": "World 1 opens three recorded choices: weigh, elastic_test(-1000 N), accept_result; original response/public-input link is available."
+    },
+    {
+      "name": "independent_science_label",
+      "passed": true,
+      "observation": "Human-only evaluator shows 63.1% mass error and explicitly states it was not device feedback."
+    },
+    {
+      "name": "reference_mobile_camera_history",
+      "passed": true,
+      "observation": "Separate mobile reference session displays two actual camera images, three valid episodes, one unscored truncation, and two resets."
+    },
+    {
+      "name": "terminal_budget_boundary",
+      "passed": true,
+      "observation": "Prior browser inspection: snapshot 0, physics step 544, epoch 0 done with budget_exhausted and operations_completed false."
+    },
+    {
+      "name": "reset_boundary",
+      "passed": true,
+      "observation": "Prior browser inspection: next snapshot 1, physics step 560, epoch 1 active with reset_before_sample true; no reset interpolation."
+    },
+    {
+      "name": "reference_cards_without_agent",
+      "passed": true,
+      "observation": "Both reference-world cards render after null-agent fix; hidden camera placeholders do not render as broken empty images."
+    }
+  ],
+  "source_sha256": {
+    "viewer/native-labs.js": "1a0ae7f9d4c666dda44ae8fb220265b0d7b46c160e6b82ccff05b377d8c50696",
+    "viewer/native-labs.css": "e4052321c14fd9bc4ba023120162d4d6caca57c0cd113fb1f831e89be8d648ae",
+    "viewer/native-trajectory.js": "274fe24a090a214998d0f3fdaa422d9852c2de357211bf39b716b4b712892ffe",
+    "labenv/research_catalog.py": "e53f0c6bbd587b19d8288bd546ea795606b66367b74069ece5b8ff51c2ccfc61",
+    "labenv/research_viewer.py": "decb01dd35891520ded632a6dcf4fee9fe9a69db6bc361e789ecec2c71773d8d"
+  },
+  "screenshots": {
+    "budget-terminal-replay.png": "2bb309de46f77ddad18c570bab3c4c5ca87938250eed0275cdee579343f3500e",
+    "real-model-outcomes.png": "3820e1f521028bb5e3656c429a98fb984a8aee408fc24115d2c01d00f70722eb",
+    "reset-replay.png": "c4aa954f453b67854ed57319f6126a4e50fa2a87ce5d59bd7b39c367cb6e184d",
+    "mobile-camera-outcomes.png": "e4a54f2fe1b97e381fa15b4a4ce7d4fc3cf7021f09e1c0c27b2b818852d47b94",
+    "episode-outcomes-fixed.png": "0c69149148ac8deb2778a4ec3b7b0ad7160ab56a261bf2ff5cf35cd5869cc780",
+    "real-model-decisions.png": "b3c02bf4f9178104362561fadb0f818eb09159b05db8dfaebf6370c04444d2d3",
+    "fixture-summary.png": "657ff3346c9f822a2308fa112b11323ecf106338eb164db2d5500fd42fd04135",
+    "episode-outcomes.png": "a26a6b80d335edf7e400c94dc340089f43c269354d0885fc6db0915081484052"
+  },
+  "final_screenshots": [
+    "real-model-outcomes.png",
+    "mobile-camera-outcomes.png",
+    "budget-terminal-replay.png",
+    "reset-replay.png"
+  ],
+  "initial_review_screenshots": [
+    "episode-outcomes.png",
+    "fixture-summary.png"
+  ],
+  "scope": "Recorded evidence inspection. Model decisions are real local inference; mobile camera run uses reference scientific control. No live model-run camera, general scientific recovery, or live experimental result inferred from screenshots."
+}

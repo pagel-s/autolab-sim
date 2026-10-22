@@ -232,25 +232,34 @@ def native_trajectory(root,run):
             for world in row['worlds']:
                 if type(world['id'])is not int:raise ValueError('Invalid world')
                 clean={k:world[k] for k in ('id','base_m','sample_m','tcp_m','command','done')}
+                if 'epoch' in world:
+                    if type(world['epoch'])is not int or world['epoch']<0:raise ValueError('Invalid recorded epoch')
+                    for key in ('epoch','episode_status','operations_completed'):
+                        if key in world:clean[key]=world[key]
                 for key in ('base_m','sample_m','tcp_m'):
                     if len(clean[key])!=3 or any(type(v)not in(int,float) or not math.isfinite(v) for v in clean[key]):raise ValueError('Invalid pose')
                 worlds.append(clean)
             if frames and step<frames[-1]['steps']:raise ValueError('Unordered trajectory')
-            if frames and step==frames[-1]['steps']:frames.pop()
-            frames.append(dict(steps=step,worlds=worlds))
+            boundary=row.get('boundary')
+            if boundary is not None and (not isinstance(boundary,dict) or boundary.get('kind') not in ('episode_end','episode_reset') or type(boundary.get('world'))is not int or type(boundary.get('epoch'))is not int):raise ValueError('Invalid episode boundary')
+            if frames and step==frames[-1]['steps'] and boundary is None and 'boundary' not in frames[-1]:frames.pop()
+            frame=dict(steps=step,worlds=worlds)
+            if boundary is not None:frame['boundary']=boundary
+            frames.append(frame)
         except (ValueError,KeyError,TypeError):dropped+=1
     metadata={}
     for name in ('qualification.json','live.json'):
         try:metadata=json.loads((base/name).read_text());break
         except (OSError,ValueError):pass
     if metadata.get('control_protocol_version')==2:
-        previous_step=-1
+        previous_step=-1;previous_epochs={}
         for frame in frames:
             for world in frame['worlds']:
                 resets=[r for r in metadata.get('episode_resets',[]) if r.get('world')==world['id']]
-                epoch=max([0]+[r['epoch'] for r in resets if r['step']<frame['steps']])
+                epoch=world.get('epoch',max([0]+[r['epoch'] for r in resets if r['step']<frame['steps']]))
                 world['epoch']=epoch
-                world['reset_before_sample']=any(previous_step<=r['step']<frame['steps'] for r in resets)
+                world['reset_before_sample']=(world['id'] in previous_epochs and previous_epochs[world['id']]!=epoch) or any(previous_step<=r['step']<frame['steps'] for r in resets)
+                previous_epochs[world['id']]=epoch
                 closed=next((e for e in metadata.get('completed_episodes',[]) if e.get('id')==world['id'] and e.get('epoch')==epoch),None)
                 if world['done'] and closed:
                     world['operations_completed']=closed.get('operations_completed',False)
@@ -278,9 +287,11 @@ def native_agent_summary(parent,world,root=ROOT,epoch=None):
                 if file.is_relative_to(root.resolve()/'reports') and file.suffix=='.png':
                     images.append({**image,'path':str(file.relative_to(root.resolve()))})
             decisions.append(dict(revision=row.get('observation',{}).get('revision'),status=row.get('status'),command=row.get('command'),
+                command_number=len(row.get('observation',{}).get('commands',[]))+1,
                 explanation=row.get('explanation'),error=row.get('error'),images=images,
                 calls=[dict(status=c.get('status'),seconds=c.get('wall_seconds'),usage=c.get('inference',{}).get('provider_usage')) for c in row.get('calls',[])]))
-        result=dict(controller=raw.get('controller'),model_revision=raw.get('model_revision'),cost=raw.get('cost'),decisions=decisions)
+        result=dict(controller=raw.get('controller'),model_revision=raw.get('model_revision'),cost=raw.get('cost'),decisions=decisions,
+            artifact=str(path.relative_to(root)))
         # Keep one sanitized state per file, never the raw prompts/image data.
         for old in [k for k in _agent_summary_cache if k[0]==str(path)]:del _agent_summary_cache[old]
         _agent_summary_cache[key]=result

@@ -57,12 +57,34 @@ Current development: [independent scientific sessions](native-scientific-session
 implement per-world device refusals, budget truncation, terminal reward, journals
 and physical reset. Two worlds/two epochs produced **three valid episodes and one
 deliberate unscored budget failure** in the balance fixture, with a passed 70-check
-audit and a reset while the other lab was active. Full mobile/Gym validation is
-running at `reports/native-session-mobile-001`; actual local 14B agents in two
-complete mobile labs are queued at `reports/native-session-local-agents-001`.
-Their terminal results remain pending. The user has confirmed **local models
-only**; external provider access is not a dependency. The conclusion-protection,
+audit and a reset while the other lab was active. Full mobile/Gym validation
+at `reports/native-session-mobile-001` has now completed: **three valid archive
+completions, one deliberate unscored truncation, 74 passed audit checks**. Both
+resets preserved the other lab while it was active; workstation-contact peaks
+were zero. Actual local 14B agents finished two complete mobile workflows at
+`reports/native-session-local-agents-002`: **two operational completions, one valid
+and one invalid scientific result**, with all **53 execution/provenance checks
+passed**. The shared-support agent accepted 2.948 g for the authored 8 g specimen
+without inspecting or withdrawing support. No repair was substituted. The other
+agent withdrew support, reweighed, inspected and acquired an assay before accepting.
+Nine local calls used 11,168 input and 4,680 output tokens. The checkpoint was shared;
+each context was separate, and inference was serialized.
+The user has confirmed **local models only**; external provider access is not a dependency. The conclusion-protection,
 adaptive experimentation and visual-recovery priorities below remain in force.
+The first queued coordinator (`native-session-local-agents-001`) received an
+interrupt while waiting for the GPU lease and executed no physical/model work.
+Its failure record is retained; the second run has a detached owning coordinator.
+
+The actual upstream Arena `PolicyBase` also drove typed Gym observations/actions
+in a native fixture: **77 checks passed**, with three valid episodes and one
+deliberate budget truncation. This is not a complete mobile Arena manager/stock-runner
+task. A second fixture passed **42 checks**, including a refused −50,000 N nonlinear
+request, two valid contact-loaded nonlinear jobs and continued sibling execution.
+Fresh assay submissions record actual loading/release observations for auditing.
+The latest episode journal also passed **80 native checks**: explicit end/reset
+pose snapshots, updated kinematics and final integration/contact checks before
+terminal reward. Replay retains equal-step boundaries and separates truncation
+from completed operations. This last check used the balance fixture.
 
 These ten workstreams are the hackathon scope, including the ambitious extensions.
 They are not a separate post-hackathon project. Open items remain open until their
@@ -75,8 +97,8 @@ bounded case has runtime evidence, not arbitrary-layout or workflow generalizati
 | **Mobile laboratory execution** | Preparation → measurement → archive works with actual grasping, secured transport, docking, handoffs and contact checks | Broader room layouts, perception-based docking and more general manipulation; current control uses exact state and IK |
 | **Physical recovery** | Failed-dock correction, declared-obstacle detour and mobile support withdrawal qualified. An actual unstable acquisition now returns public refusal, followed by physical inspection/withdrawal and a fresh valid mass | Unexpected-obstacle detection and online replanning; broader custody-preserving recovery and per-world isolation of other command failures |
 | **“Rehearse before you experiment”** | A real-model revised procedure from public rehearsal observations passed four separate frozen full mobile cases; independent transfer audit passed 52 checks | Agent-authored initial proposal/rehearsal choice, broader uncertainty and explanation/action consistency; no comparative rehearsal advantage established |
-| **Parallel laboratories** | Eight complete native labs passed with separate public feedback controllers and a 97-check audit. New per-world episode/refusal/reward/reset interfaces passed a two-world balance fixture; complete mobile/Gym requalification is running. Four nonlinear reference labs passed separately | Scale beyond eight; successful independent model orchestration, full-mobile multi-episode qualification, complete Arena task integration and controlled throughput comparisons |
-| **GPU scientific simulation** | Warp axial elasticity connected to physically loaded jobs. Nonlinear neo-Hookean provider passed 43 CPU and 43 GPU numerical checks, then four contact-loaded native fixtures and a complete four-world robot-delivered workflow with independent audits | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the new provider is a reduced homogeneous constitutive solve |
+| **Parallel laboratories** | Eight complete native labs passed with public reference controllers. Two mobile/Gym labs ran two episodes each with 74 checks and active-sibling resets. Actual 14B agents separately completed both physical workflows, with one valid and one invalid conclusion and a passed 53-check provenance audit. Upstream Arena PolicyBase fixture passed 77 checks | Scale beyond eight; reliable scientific decisions across actors, complete mobile Arena manager/runner integration and controlled throughput comparisons |
+| **GPU scientific simulation** | Linear/nonlinear Warp providers connect to physically loaded jobs. Nonlinear provider passed 43 CPU/43 GPU checks and four complete robot-delivered workflows. New per-world range refusal and raw loading observations passed 42 native fixture checks | Adaptive nonlinear campaigns, 3D deformation/contact, fracture/fluidics and empirical validation; the nonlinear provider is a reduced homogeneous constitutive solve |
 | **Cosmos** | Native per-world three-camera inputs and live Cosmos commands now verified against actual model-service hashes. Paired native instrument cases completed, but only one of two conclusions was valid | Useful visual diagnosis and full-workflow recovery remain unqualified; authentic camera input and operational completion did not ensure scientific validity |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations now executed with distinct simulated endpoint observations | Validate the unvalidated stochastic endpoint surrogate; general agent-selected independent-repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six physical trials completed; independent physical/model audits passed 42/54 checks. Public-only GP-UCB reference campaigns also passed | Native mobile adaptive campaigns, model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation; current handling/analysis/submission use reference skills |
@@ -312,6 +334,15 @@ These are requirements to implement and qualify, not claims of benchmark parity.
 The user has confirmed **highest impact first, all ten workstreams and stretch
 goals in scope**. Environment plumbing and graphics serve scientific capabilities;
 their completion must not displace the most consequential demonstrations.
+
+The new local native run makes the next scientific integration concrete: one
+agent completed all motion/instrument operations while accepting a biased mass.
+Prioritize **agent-initiated physical validity probes/rehearsals and revised-plan
+transfer**, then **native mobile adaptive campaigns over published candidates**.
+The latter must couple actual specimen mass/inertia and source-linked instrument
+results, not rescale a constant proxy reading. These remain open development
+targets; the new session interface does not itself close them. Useful Cosmos
+diagnosis, broader embodied recovery and the other stretch work below remain in scope.
 
 1. **Protect the conclusion:** actual model-authored diagnosis/revision from
    physical rehearsal observations, followed by separate complete mobile-lab
