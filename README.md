@@ -21,6 +21,11 @@ accepted or rejected conclusion, so that distinction can be examined and scored.
   program, actual robot poses and recorded native deformation snapshots.
   It is read-only; missing or unfinished evidence is shown as pending.
 
+- **[Native manager laboratory](http://127.0.0.1:8803/):** full-room robot poses,
+  diagnostic mass history and actual material mesh/actuator readbacks from native
+  Arena execution. The selected workflow failed its numerical gate; missing
+  cameras and unqualified outcomes remain explicit.
+
 Local links require their owned services to be running. The replay viewer needs
 only Python stdlib; exporting its geometry uses the installed CPU/USD environment. See the
 [runbook](docs/expansion-runbook.md) and [portable replay guide](docs/portable-replay.md).
@@ -51,12 +56,13 @@ reference skills, privileged odometry and IK; this is not learned general contro
 | Conditional engineering-reference program 002 | Four valid archives in four fresh rooms | A bounded physically executed scientific recovery path works |
 | Unchanged local-model program 001 | Two valid/two invalid conclusions, all four archived | Operational completion alone does not protect scientific validity |
 | Actual local 4B rehearsal campaign001 | Two fresh four-room rehearsals; decision budget exhausted | No revised/finalized program or final evaluation; no benefit claim |
-| Actual native 30B campaign001 | Two fresh physical rehearsals completed; evidence inspection ongoing | Request/inference is real; scientific result is pending |
+| Actual native 30B campaign001 | Two fresh physical rehearsals; twelve-choice budget exhausted | No revised/finalized program or final evaluation; independent terminal review did not qualify the campaign |
 | Native grounded Arena controls/isolation003 |13+30checks passed;8control episodes | Fullnative scientific workflow and explicit-action qualification remain pending |
 | Biology optical 002 | Ten physical device-job checks passed,39 wells / 78 technical reads | Finite reader jobs; not78 new independent preparations |
+| Paired Cosmos/scientific actor001 | Both archived; zero scientifically valid conclusions |226 execution checks and124 token checks pass; no useful visual recovery or benefit |
 | MPM GS refinement001 | Failed original duplicate/work-sensitivity gates | Advanced plasticity remains numerically unqualified |
 | Portable replay assessment003 |299 independent checks passed across eight worlds | Byte/scene/trajectory/material/outcome correspondence; not new execution |
-| Software qualification152 |878tests passed, unchanged source membership and bytes | Zero failures/errors/skips.151 remains a preserved source-stability failure |
+| Software qualification153 |907 tests passed, unchanged source membership and bytes | Zero failures/errors/skips. Later new reward/profile/policy modules require their own qualification |
 
 **Open central result:** a real agent must use fresh rehearsal evidence to make a
 useful revision and then protect its conclusion in a separate physical evaluation.
@@ -64,11 +70,17 @@ We have not demonstrated rehearsal benefit, general perception-based manipulatio
 useful Cosmos recovery, empirical predictive fidelity or arbitrary lab layouts.
 
 A separate native30B biology agent has also selected and physically completed a
-new independent plate preparation (12device checks passed). Its scientific
-decision/repeat campaign remains open. Portable replay now explains the actual
+new independent plate preparation (12device checks passed). That campaign exhausted its decision budget through repeated analysis of the
+same preparation, without an independent repeat or final conclusion. Portable replay now explains the actual
 measurement consequence with every case visible: accepted versus independently
 recorded body mass, and resulting elastic energy per mass. This is evaluator-only
 post-hoc evidence, never an agent observation or a benefit estimate.
+
+The newest native manager full-workflow attempt failed its 8% solid assay's
+work/elastic-energy quality gate after successful mobile handling and diagnostic
+reweighing. A fresh numerical refinement is testing the original limits. The
+native explicit-action and direct-model extensions are not physically qualified
+yet. The completed four-room reference/model records above remain unchanged.
 
 ## Start here
 
@@ -81,6 +93,9 @@ post-hoc evidence, never an agent observation or a benefit estimate.
 - [Native furnished Arena managers](docs/native-furnished-managers.md)
 - [Native full workflow](docs/native-furnished-workflow.md)
 - [Explicit per-world scientific skills](docs/native-interactive-skills.md)
+- [Native local-model policy and decision-clock contract](docs/native-scientist-policy.md)
+- [Training utility and separate science/custody metrics](docs/native-training-rewards.md)
+- [Native full-room operator view](docs/native-manager-viewer.md)
 - [Budgeted adaptive scientific campaign](docs/adaptive-scientific-campaign.md)
 - [Biology agent-selected independent repeats](docs/biology-agent-repeat-campaign.md)
 - [Numerical materials diagnostics](docs/mpm-rheology-isolation.md)

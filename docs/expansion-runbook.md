@@ -10,6 +10,7 @@ results, start with [the overall tracker](expansion-status.md).
 | `http://127.0.0.1:8802/` | Completed reference/model recorded laboratories | Python stdlib only; no GPU/models/Isaac |
 | `http://127.0.0.1:8801/?run=native-quantized-program-campaign-001&phase=rehearsal-000&world=0` | Current native 30B campaign/public records/material snapshots | Read-only observer002; physics actor is a separate owned job |
 | `http://127.0.0.1:8800/health` | Native local 30B backend health | Owned CPU quantized service002 |
+| `http://127.0.0.1:8803/` | Full native manager laboratory, diagnostic mass and actual mesh/actuator records | Read-only owned observer091; no model or physics launch |
 
 **Portable delivery:** `outputs/portable-replay-004` includes both completed
 programs, eight own-world views, original trajectory bytes and camera metadata.
@@ -25,24 +26,33 @@ If8802 is already occupied, inspect its exact owned identity instead of starting
 duplicate. A fresh port may be supplied on another computer. See
 [portable replay](portable-replay.md) for export/validation and archive details.
 
-**Current owned development:**044native30B has completed two actual selected
-physical rehearsals and is inspecting their evidence;049and070audit its terminal
-campaign.053biology has one fresh independent preparation completed with12device
-checks and ongoing actual-model decisions;057pairedvisual/scientific inference
-waits053.087native full-workflow004 physically executes two furnished worlds;
-090independently reviews its actual raw traces after exit;086explicit scientific
-skills002waits for004to pass. Adaptive088/089 and numerical078/079 are the next
-versioned chain: inspect actual launch records before assuming admission.
-Owner records: `reports/development-owned-qualification-NNN/launch.json`.
-The native model is `reports/local-cpu-quant-agent-002`; preserve its exact serving
-generation until all strict token audits finish. Observer002is
-`reports/native-program-observer-owned-002`; portable004service owner is072.
-Grounded native080/081passed13control and30isolation checks. Full native route
-and explicit policy interface remain pending their separate physical receipts.
-See[native workflow](native-furnished-workflow.md),
-[explicit scientific skills](native-interactive-skills.md),
-[token integrity](native-token-integrity.md) and
-[adaptive campaign](adaptive-scientific-campaign.md).
+**Owned development checkpoint:** native30B campaign044 completed two fresh
+physical rehearsals but exhausted its twelve-choice budget without finalization;
+049/070 did not qualify a transfer. Biology053 completed one fresh preparation
+with12 device checks, then exhausted its budget on repeated unchanged analysis.
+Native004/owner087 failed the fresh8% solid assay's energy gate;090/086 correctly
+refused.098 tests the original inputs/gates at predeclared numerical refinements.
+057 paired Cosmos/scientific models and088/089 adaptive campaign/review retain
+actual physical execution and independent audits.078/079 retain their resource
+barriers. Biology094 has a new actual preparation request;099 independently
+reviews its terminal result.100 audits all actual057 token calls after exit.
+
+Future095 full workflow →096 explicit interface →093 real local native policy
+must pass in order. Their new reward/profile/policy implementation is not physical
+qualification. The model receives public evidence only; the native policy holds
+physics at decision boundaries while waiting for inference. Sparse training
+utility and independent science/custody checks remain distinct.
+See[the native policy contract](native-scientist-policy.md) and
+[reward units and actual SDK audit](native-training-rewards.md).
+
+Owner records are `reports/development-owned-qualification-NNN/launch.json`.
+Read actual launch/terminal receipts before claiming liveness. Preserve the exact
+serving generation at `reports/local-cpu-quant-agent-002` until all token audits
+finish.8801 is its read-only campaign observer; portable004 service owner is072;
+native full-room8803 service owner is091. Grounded native080/081 passed13 control
+and30 isolation checks. Native8803 assessment092 passed44 checks; browser review
+verified own-world pose/material switching. Its current numerical-failed example
+is evidence of actual execution, not a completed qualified workflow or camera.
 
 **Completed:**037 reference conditional002: 4 valid;038 unchanged model
 conditional001: 2 valid/2 invalid;039 actual4B selected two physical rehearsals but
@@ -53,11 +63,17 @@ choice with a clean layout, not a migrated request.045 assessor001 was retired
 before044 exit and replaced with stricter049. Historical attempts are preserved.
 
 **Current qualification discipline:**151 ran802 tests without test failures but
-failed source stability because agents were still developing files. Preserve it;
-152 is the new stable qualification:878tests, zero failures/errors/skips,
-unchanged source membership and bytes throughout.150 is the earlier766-test pass. Freeze sources before admissions, preserve
-failures and partial receipts, and use exact PID/start-tick/argv identities before
-stopping only the job you own. No restart is justified by a read timeout.
+failed source stability during development.153 subsequently passed907 tests,
+zero failures/errors/skips and unchanged source membership/bytes;152 passed878.
+Later new modules require a new stable qualification. Freeze source before
+admission, retain failures/partial receipts, and use exact PID/start-tick/argv
+identities before stopping only owned jobs. A read timeout is not a restart reason.
+
+**Runtime separation:** native Arena uses its own Isaac Lab submodule with
+Newton1.5.2/Warp1.16, while the CPU/USD runtime uses Newton1.6.1/Warp1.17. They are
+not interchangeable solver qualifications. The exact observed runtime matrix is
+`reports/runtime-matrix-20261023-001/observation.json`; actual native imports are
+bound separately in each fresh execution.
 
 ## Historical operation snapshots
 

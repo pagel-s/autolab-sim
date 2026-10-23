@@ -10,9 +10,28 @@ additional agent comparisons are secondary except where needed for validation.
 The built-in goal tracker now carries this broader hackathon objective as well;
 it no longer targets the standalone instrument library.
 
+## Latest development checkpoint — 23 October
+
+- **Pushed checkpoint:** `f544788` on `feat/three-benchmark-campaigns`. Subsequent software qualification153 passed **907 tests**, zero failures/errors/skips, with unchanged source membership and bytes. Later new reward/profile/policy modules need a new stable qualification.
+- **Native mobile scientific recovery executed:** the shared-support world measured **2.948 g**, observed **0.04958 N** of external support, physically withdrew it and reweighed **8.000 g**. The control stayed at8 g. This was an engineering reference, not an LLM recovery result.
+- **Native full workflow004 failed at fresh solid compression.** Work/elastic-energy ratios **1.47 and1.69** violated the unchanged **0.8–1.2** limit. Force balance passed. No archive/full-workflow qualification; dependent interactive002 and reviewer refused. Earlier different profiles do not qualify this8% solid.
+- **Numerical refinement098 crashed:** the first three profiles reproduced the failed energy gate, then the native SDK segfaulted while constructing the next VBD graph. Partial results and fatal worker evidence are retained. New103 isolates each unchanged refinement case in a separate worker; no profile is qualified before the complete probe passes.
+- **Actual30B rehearsal campaign044 is terminal:** twelve choices and two fresh four-room rehearsals, but no revised/finalized program or final evaluation. Independent049/strict070 did not qualify it. No useful transfer or benefit is claimed.
+- **Biology053 finished without a conclusion:** eight decisions/sixteen calls; one physically completed independent preparation with12 passing device checks, then seven analyses of unchanged evidence. New contract094 exposes cached analysis, independent units and non-estimable between-preparation variance. The actual model selected a new preparation; fresh execution/review099 remain pending.
+- **Paired Cosmos/scientific actor057 is terminal:** both worlds archived, **0/2 scientifically valid**. It selected recentering but no support inspection/withdrawal.226 checks passed execution integrity; independent100 passed124 checks across all26 actual science calls. Useful visual recovery/benefit remains false. Adaptive088 selected a physical candidate trial; its result/strict089 remain pending. Numerical078/079 retain independent resource barriers.
+- **Native model policy v2 is implemented and under review:** public evidence only, exact request/epoch binding, decision-boundary clock holds, explicit unresolved abstention, no inserted repair/final action. Five driver tests pass. A real native model episode still requires the passing solver/full-workflow/interface chain.
+- **Training infrastructure is implemented:** sparse result utility, fresh-assay/time costs, independent science/custody metrics, reset protection and all-step actual SDK reward auditing. Six pure tests pass. Native RewardManager integration and trained-policy performance are not qualified yet.
+- **Native operator view is running on8803:** full-room records, failures,229 recorded poses per world and actual mesh/actuator snapshots. Its assessment passed44 HTTP checks; browser QA verified world/material switching. Missing cameras remain explicitly absent.
+- **Application relevance is a selection gate:** prioritize published, consequential materials/biology workflows over instrument count. Machines/scenarios may change. A primary-source review is selecting a frontier application with explicit objective, budget, false-win mechanism, diagnostic intervention and held-out conclusion metric.
+
+This checkpoint supersedes historical queue states below. All ten goals and
+stretch goals remain open wherever acceptance evidence is missing. Changing
+equipment/scenarios is in scope; weakening acceptance criteria or presenting
+operational completion as scientific success is not.
+
 ## Current ten-workstream overview
 
-Updated23October after native grounded controls, a genuinely new biology
+Updated 23 October after native grounded controls, a genuinely new biology
 preparation and the299-check portable evidence delivery. No overall completion
 percentage is assigned: execution, scientific validity, numerical qualification
 and empirical fidelity are separate. Instruments, scenarios and layouts may
@@ -22,45 +41,46 @@ inspectable evidence, rather than a fixed instrument collection.
 
 | Goal | Verified capability | Remaining work |
 |---|---|---|
-| **Configurable biology/materials labs** | Four furnished12×10m rooms; compact/distributed layouts, typed device/workflow dependencies and sample lineage. Conditional reference002 produced four valid archives. Clean biology repeat layout physically executed | Further qualified configurations/providers; arbitrary layouts remain unsupported |
-| **Mobile laboratory execution** | Preparation → balance → guarded3D compression → archive physically works in the existing four-room runner. Native Arena full-workflow004 has performed genuine bilateral grasp/lift, navigation and balance deposit-stage motion | Complete the native full route, fresh assays, archive and repeated episodes. Broader instruments/layouts and perception-based manipulation; current motion uses privileged odometry/IK |
+| **Configurable biology/materials labs** | Four furnished12 × 10 m rooms; compact/distributed layouts, typed device/workflow dependencies and sample lineage. Conditional reference002 produced four valid archives. Clean biology repeat layout physically executed | Further qualified configurations/providers; arbitrary layouts remain unsupported |
+| **Mobile laboratory execution** | Preparation → balance → guarded3D compression → archive works in the existing four-room runner. Native004 executed grasp/lift, navigation, balance diagnosis/reweigh, compression loading and fresh solver jobs | Repair numerical qualification; complete native archive/repeated episodes and explicit model control. Broader layouts and perception-based manipulation; current motion uses privileged odometry/IK |
 | **Physical recovery** | Sensor-selected detours, guarded approaches, diagnostic reweighing and engineering-reference recovery pass bounded checks. Actual model-selected regrasp executed | Useful autonomous diagnosis/recovery; unexpected moving obstacles and broader custody repair. Cosmos has not produced a valid archive |
-| **Rehearse before you experiment** | Actual4B and native30B actors each selected two fresh four-world physical rehearsals. Full physical/scoring records retained. Native30B token prefix decoded against the actual pinned service |4B exhausted its budget without finalization;30B is inspecting evidence without a demonstrated revision/final transfer. Useful revision and valid independent transfer remain the highest-impact result; no comparative benefit established |
-| **Parallel laboratories / Arena** | Existing stock-runner bridge:8 episodes/412checks. Genuine grounded native managers:8episodes/13checks; independent selected-world isolation:30checks, including actual acceptance clearing and neighboring scientific/physical state preservation | Native full-workflow004 is physically executing. Explicit per-world scientific-skill extension002 waits for it to pass. Larger batches, independent actors and throughput qualification remain open |
-| **GPU scientific simulation** | Native online3D Neo-Hookean mesh/contact compression, BCC/Schwarz-P geometry, force/energy/cameras. MPM solver/isolation and CPU/GPU operator diagnostics pass bounded structural checks | Original GS refinement failed duplicate/work-sensitivity limits. Native capacity review210checks found no omitted contact candidates in8 sampled states despite interior-node omissions; this rules out that sampled failure mechanism, not a numerical fix. GS5000/convergence and topology cycles remain pending. Fracture/fluidics, soft-body handling and empirical validation remain open |
-| **Cosmos** | Actual camera-conditioned inference/provenance and executed regrasp. New fixed oblique/side evidence contract separates visual spatial evidence from the scientific decision actor | Paired actual inference057 waits for biology053. Useful visual diagnosis/recovery and successful scientific completion remain unproven; old occluded overhead camera failure remains retained |
-| **Biology** | Optical002:10physical job checks,39wells/78technicalreads. Native30B freshly selected and completed one new independent physical plate preparation;12device checks passed | Agent has repeatedly requested analysis without another preparation or final conclusion yet. Independent-repeat policy/result and empirical predictive fidelity remain open |
-| **Autonomous experimentation** | Implemented budgeted adaptive campaign with8 published specimen candidates, physical-trial credits, explicit uncertainties, source-domain refusals and complete attempted-trial accounting | Fresh actual-model campaign is being admitted under whole-application source snapshots. Published BEAR compression replay is explicitly distinct from native elastic prediction. No adaptive held-out benefit or materials discovery established |
-| **Operator infrastructure / demo** | Owned launch/stop/GPU serialization, live/replay control room, native30B CPU service. Portable004:299independent checks across8worlds, stdlib-only shareable archive, actual scientific-consequence panel and cross-world/asynchronous selector tests | Fresh browser render remains blocked by the browser client; HTTP/actualJS checks pass. Terminal whole-campaign/token audits, stable new software qualification and full native operator integration remain pending. Second-machine reproduction deferred |
+| **Rehearse before you experiment** | Actual4B and native30B actors each selected two fresh four-room physical rehearsals; physical/scoring records retained | Both exhausted their budgets without finalization. Useful revision and valid independent transfer remain the highest-impact result; no comparative benefit established |
+| **Parallel laboratories / Arena** | Stock-runner bridge:8episodes/412checks. Grounded native managers:8episodes/13checks; selected-world isolation:30checks, including actual acceptance clearing and neighboring physical/scientific state preservation | Native004 failed numerical assay; interactive002 refused its prerequisite. Refined full/interface/model chain and actual SDK rewards await qualification. Larger batches, independent actors and throughput remain open |
+| **GPU scientific simulation** | Native online3D Neo-Hookean mesh/contact compression, BCC/Schwarz-P geometry, force/energy/cameras. MPM solver/isolation and CPU/GPU operator diagnostics pass bounded structural checks | Original GS refinement failed duplicate/work-sensitivity limits. Native capacity review210 checks found no omitted contact candidates in8 sampled states despite interior-node omissions; this rules out that sampled failure mechanism, not a numerical fix. GS5000/convergence and topology cycles remain pending. Fracture/fluidics, soft-body handling and empirical validation remain open |
+| **Cosmos** | Actual camera-conditioned inference/provenance and executed regrasp.057:226 execution checks and124 all-call token checks passed; both worlds archived,0/2 scientifically valid | Useful visual recovery/benefit remains false. Improve image-grounded diagnosis and consequential scientific decisions; occluded overhead failure retained |
+| **Biology** | Optical002:10physical checks,39wells/78technical reads. Native30B selected/completed one independent preparation with12device checks | Original actor exhausted budget analyzing unchanged evidence. Clearer contract094 has an actual preparation request; independent repeats/conclusion and empirical predictive fidelity remain open |
+| **Autonomous experimentation** | Budgeted adaptive campaign with8published candidates, physical-trial credits, uncertainties, source-domain refusals and attempted-trial accounting. Actual actor088 selected a physical candidate trial | Complete/assess the trial and model-authored conclusion. Published BEAR replay is distinct from native elastic prediction. No adaptive held-out benefit or discovery established |
+| **Operator infrastructure / demo** | Owned launch/stop/GPU serialization, live/replay control room, native30B CPU service. Portable004:299checks across8worlds. Native8803:44HTTP checks plus browser QA. Software153:907tests passed | Portable004 browser render remains unqualified; HTTP/actualJS pass. New native full/model/reward integration, application-centered walkthrough and terminal audits remain open. Second-machine reproduction deferred |
 
 **Scientific consequence made visible:** portable004 shows every case and its
 accepted mass versus actual recorded native body mass. One model specimen has
-0.2408J/kg under its accepted mass and0.0891J/kg under the independently recorded
+0.2408 J/kg under its accepted mass and0.0891 J/kg under the independently recorded
 body mass. All pairwise comparisons remain visible. This is an evaluator-only,
 post-hoc explanation, not an agent discovery or a preregistered rehearsal benefit.
 See[the panel contract](scientific-consequences-panel.md).
 
-**Current owned chain:**044native30B campaign;049then070independent/strict
-assessors after its actual exit;053biology fresh preparation/decisions;
-057pairedCosmos/30B after053;087native full-workflow004;090independent raw-frame
-review after087;086explicit scientific-skill qualification002 after087passes.
-Adaptive088/089 and numerical078/079 are next versioned admissions; inspect their
-exact launch records for current admission state. Dependencies serialize owned
-resources and never imply scientific success. Service8800 is the pinned native
-CPU30B model and must stay alive through token audits;8801is its read-only
-campaign observer;8802is portable004recorded replay. New developments must not
-edit source/input bytes captured by any live or queued owner.
+**Owned chain checkpoint:**044/049/070 and053 are terminal without a qualifying
+scientific conclusion.087 failed its assay;090/086 refused.057 paired models,
+088/089 adaptive campaign/review,078/079 advanced numerics,098 native solid
+refinement and094/099 biology contract/review retain their own dependencies and
+resource barriers.100 audits the complete057 token set after exact exit.
+Future095 full workflow,096 explicit interface and093 real-model native policy
+must pass their prerequisite chain. Implementation is not admission or
+qualification. Service8800 is the pinned native CPU30B backend; preserve its
+serving generation through strict token audits.8801 observes its campaign,
+8802 is portable004 replay and8803 is the native manager viewer. Never edit
+source/input bytes captured by live or queued owners.
 
 **Preserved failures:** native046no ground;050reset/API;064/065stale selected
 acceptance;082missing declared actuators/sensors;084runtime macro comparison;
 075interactive prerequisite refusal beforephysics. The corrected native080/081
-bounded control/isolation runs passed13and30checks. Adaptive060/076 and their
+bounded control/isolation runs passed13 and 30 checks. Adaptive060/076 and their
 assessors were deliberately retired before any model call or physical trial to
 repair source-admission coverage; no choice or experiment was migrated.
 
-**Software:**151ran802tests without test failures but failed source stability
-because development continued. It is not a passing qualification.**152 passed878tests with zero failures, errors or skips**, and unchanged
-source membership/bytes throughout.150 passed the earlier766-test suite.
+**Software:**151ran802 tests without test failures but failed source stability
+because development continued. It is not a passing qualification.**153 passed 907 tests with zero failures, errors or skips**, and unchanged
+source membership/bytes throughout.150 passed the earlier 766-test suite.
 The qualifier now binds membership as well as bytes, so new/deleted source files
 also invalidate a run. All existing owned application Python bytes are captured
 before new adaptive/native interactive admissions; installed SDK/model artifacts

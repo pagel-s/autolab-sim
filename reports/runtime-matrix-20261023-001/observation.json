@@ -1,0 +1,57 @@
+{
+  "status": "observed",
+  "observed_utc": "2026-10-23T20:44:52.552403+00:00",
+  "scope": "Read-only installed package metadata; no GPU context, physics, model call or runtime qualification. Numerical evidence must stay bound to the executing runtime.",
+  "runtimes": [
+    {
+      "role": "external_room_physics",
+      "interpreter": "vendor/IsaacLab/.venv/bin/python",
+      "python": "3.12.14",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "newton": "1.6.1",
+        "warp-lang": "1.17.0",
+        "isaaclab": "28.0.0",
+        "isaaclab_arena": null,
+        "transformers": "5.10.4"
+      }
+    },
+    {
+      "role": "native_arena_and_refinement",
+      "interpreter": "vendor/IsaacLab-Arena/.venv/bin/python",
+      "python": "3.12.14",
+      "packages": {
+        "torch": "2.11.0+cu128",
+        "newton": "1.5.2",
+        "warp-lang": "1.16.0",
+        "isaaclab": "17.0.2",
+        "isaaclab_arena": "0.3.0",
+        "transformers": "5.10.4"
+      }
+    },
+    {
+      "role": "local_vision",
+      "interpreter": ".venv-cosmos3/bin/python",
+      "python": "3.13.15",
+      "packages": {
+        "torch": "2.10.0+cu130",
+        "newton": null,
+        "warp-lang": null,
+        "isaaclab": null,
+        "isaaclab_arena": null,
+        "transformers": "5.21.0.dev0"
+      }
+    }
+  ],
+  "checks": {
+    "external_and_native_numeric_runtimes_differ": true,
+    "no_gpu_or_model_imports": true
+  },
+  "input_sha256": {
+    "native_arena_and_refinement.json": "6ef548a205156c3adaef790eafcb227142234b5ae84dec2c78e438471ea9bfad",
+    "local_vision.json": "5a92264bbd7d85dbf5de1edb0319a2f66d94e2fcb7d6581d116d48f7bf53d030",
+    "external_room_physics.json": "a0d79d13e55f70559f8907c4c162c654f74853f719673d29b90f4a4aef978598"
+  },
+  "physics_qualified": false,
+  "environment_reproduction_qualified": false
+}

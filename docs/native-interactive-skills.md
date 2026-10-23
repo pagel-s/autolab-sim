@@ -7,7 +7,9 @@ the episode unresolved. Idle leaves the physics integrating; it adds no hidden
 scientific plan or recovery.
 
 **Status:** CPU protocol, observation-leakage, ordering and reset-auditor tests
-pass. Fresh physical qualification002 is admitted behind full-workflow004. Neither
+pass. Fresh physical qualification 002 refused before physics because full-workflow 004
+failed its solid-assay numerical quality gate. A new profile/full-workflow
+qualification is required before a fresh interface attempt. Neither
 implementation nor queue admission establishes successful physical execution.
 The qualifying actor is a declared engineering reference, not an LLM or learned
 policy. Real model validation is a separate next stage after this boundary passes.

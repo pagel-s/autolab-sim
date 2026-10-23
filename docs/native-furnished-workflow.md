@@ -59,12 +59,42 @@ kinematic rigid bodies. The adjustment is saved and independently checked.
 | `native-furnished-workflow-001` / 066 | Correctly refused to start after the prerequisite control qualification failed. |
 | `native-furnished-workflow-002` / 082 | Failed construction: dynamically added actuator and monitor fields were dropped during scene composition. No workflow completed. |
 | `native-furnished-workflow-003` / 084 | Declared actuator/monitor fields were present; validation failed because it compared expanded runtime paths to an unexpanded namespace macro. No workflow completed. |
-| `native-furnished-workflow-004` / 087 | Fresh corrected scene is physically stepping. **Full qualification is pending** until contact, transport, assay, archive and repeat/reset evidence passes. |
+| `native-furnished-workflow-004` / 087 | Actual pickup, mobile transport, docking, released weighing, support diagnosis/reweigh and compression loading ran. The numerical assay was correctly refused; archive and repeated episodes did not complete. Full qualification failed. |
 
 Original sources, worker errors and parent refusals remain preserved. A zero
 worker exit after SDK shutdown is insufficient: the parent explicitly checks
 the saved execution status and reports its actual error before attempting an
 evidence audit.
+
+## Consequential mobile weighing and refused numerical process
+
+In the actual fourth attempt, world 0's stable balance reading was **2.9483 g**
+under **0.04958 N** external support. The reference requested a physical support
+withdrawal, verified its endpoint, invalidated the earlier revision and obtained
+a fresh **8.0000 g** balance reading. World 1's support was already parked: it
+read approximately 8 g, measured zero external support, correctly treated the
+withdrawal as having no effect and retained revision zero. Both specimens then
+physically reached and loaded the compression station. These are engineering
+reference results, not evidence of LLM diagnosis or rehearsal benefit.
+
+The fresh 8% solid Newton jobs then failed the unchanged numerical energy gate:
+external work / stored elastic energy was **1.68682** and **1.46564**, outside
+0.8–1.2. Minimum deformation determinant was about 0.964 and hold force imbalance
+about 0.00383, so the rejection concerns the work/energy domain. Earlier solid
+qualification used 25% strain; the established 8% architected jobs use a different
+numerical profile. Neither is evidence that this solid 8% profile is qualified.
+
+`reports/native-furnished-solid-refinement-001` (owner 098) declares a separate
+fixed-physics temporal/iteration refinement probe. It preserves the actual
+loaded inputs, 1e6 N/m contact stiffness, material, damping and scientific gates;
+only timestep/substeps and solver iteration resolution change. The probe uses
+the exact failed native runtime (Newton 1.5.2 / Warp 1.16.0), rather than the
+different installed CPU environment. A refined full workflow will be admitted
+only after an actual numerical qualification. **No successful full native
+workflow or converged refined profile is currently claimed.**
+
+Actual failed-run robot poses, events and six native mesh/actuator snapshots per
+world are inspectable in the separate [native-manager viewer](native-manager-viewer.md).
 
 The workflow uses the same validated scientific-plan grammar and real device-job
 interfaces as the broader laboratory. The native scene/task and reference skill
