@@ -15,6 +15,7 @@ from labenv.room_rehearsal_tool_audit import assess_author
 from labenv.room_scientific import public_room_evidence
 from labenv.room_worlds import load_bundle
 from labenv.native_scientific_plan import validate_physical_cases
+from labenv.room_revision_split import validate_origin,validate_transfer
 
 
 def audit_run(folder):
@@ -48,6 +49,11 @@ def audit_run(folder):
             context=probe['revision_context'];phase=(ROOT/context['source_phase']).resolve()
             if not phase.is_relative_to(ROOT/'reports'):raise ValueError('Revision phase escaped reports')
             physical=read(phase/'session/physical/qualification.json');owner=read(phase/'session/session.json');audit=read(phase/'room-plan-audit.json');execution=read(phase/'qualification.json')
+            if context.get('evidence_role')=='revealed_evaluation':
+                check('revealed_evaluation_requires_preinference_reservation',bool(probe.get('reserved_evaluation')))
+            if 'evidence_role'in context or 'room_revision_split.py'in probe['source_sha256']:
+                validate_origin(physical['physical_cases'],context.get('evidence_role'))
+                check('revealed_revision_origin_split_preserved',context['preserved_source_split']==physical['physical_cases']['split'])
             check('revision_uses_audited_terminal_physics_not_live_or_unscoped_records',audit['execution_integrity_passed']is True and audit['checks'] and all(c['passed']for c in audit['checks']) and audit['status']in('passed','qualified_with_truncations','invalid_science')
                 and physical['status']=='evaluated' and physical['all_episodes_terminal']is True and physical.get('error')is None and owner['status']=='completed' and owner['returncode']==0 and owner['shutdown']['stopped']is True and execution['status']=='executed')
             for name,sha in audit['input_sha256'].items():
@@ -64,6 +70,8 @@ def audit_run(folder):
                 and reserve['source']in probe['input_sha256']and reserve['snapshot']in probe['frozen_probe_inputs_sha256'])
             if rehearsal:
                 check('reserved_case_identities_disjoint_from_development',not({c['id']for c in reserved['cases']}&{c['id']for c in physical['physical_cases']['cases']}))
+                if 'evidence_role'in context or 'room_revision_split.py'in probe['source_sha256']:
+                    check('explicit_revealed_evaluation_lineage_and_fresh_parameter_cases',probe.get('case_lineage')==validate_transfer(physical['physical_cases'],reserved,context['evidence_role']))
         rows,calls=assess_author(author,planning_task(network,presentation=presentation),probe['model'],previous=previous,rehearsal=rehearsal);checks.extend(rows);expected.extend(calls)
         check('reported_authorship_and_rehearsal_choice_are_actual',probe.get('authorship_status')=='authored' and probe.get('plan')==author['plan'] and
             (probe.get('rehearsal_requested')is author['rehearsal_requested']if previous is None else probe.get('rehearsal_requested')is False and 'rehearsal_requested'not in author))
@@ -97,7 +105,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--probe',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);source=Path(__file__).read_bytes();(out/Path(__file__).name).write_bytes(source)
     result=audit_run(a.probe);result['audit_source_sha256']=hashlib.sha256(source).hexdigest()
-    helpers=('room_decision_workspace.py','room_draft_contract.py','room_draft_revision.py','room_revision_context.py','room_device_contracts.py','room_worlds.py','room_architectures.py','architected_geometry.py','room_agent.py','room_agent_audit.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','room_scientific.py','model_choice.py','room_planning.py','native_control_audit.py','native_scientific_plan.py')
+    helpers=('room_decision_workspace.py','room_draft_contract.py','room_draft_revision.py','room_revision_context.py','room_revision_split.py','room_device_contracts.py','room_worlds.py','room_architectures.py','architected_geometry.py','room_agent.py','room_agent_audit.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','room_scientific.py','model_choice.py','room_planning.py','native_control_audit.py','native_scientific_plan.py')
     result['audit_sources_sha256']={}
     for name in helpers:
         raw=(ROOT/'labenv'/name).read_bytes();(out/name).write_bytes(raw);result['audit_sources_sha256'][name]=hashlib.sha256(raw).hexdigest()

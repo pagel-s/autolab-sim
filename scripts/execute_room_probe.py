@@ -23,6 +23,7 @@ from labenv.room_probe_transfer import load_probed_plan,assert_bound_inputs
 from labenv.room_rehearsal_session import execute
 from labenv.room_worlds import freeze_bundle,load_bundle
 from scripts.run_room_session_agents import qualified_bundle
+from labenv.room_revision_split import validate_transfer
 
 
 def main():
@@ -42,11 +43,13 @@ def main():
     if cases['split']!='evaluation':raise ValueError('Separate frozen evaluation cases required')
     if context['reserved_evaluation']is not None and cases!=context['reserved_evaluation']:
         raise ValueError('Execution cases differ from the cases reserved before model inference')
+    lineage=None
     if context['revision_from']:
+        if context['revision_from'].get('evidence_role')=='revealed_evaluation'and context['reserved_evaluation']is None:
+            raise ValueError('Revealed evaluation requires cases reserved before model inference')
         phase=ROOT/context['revision_from']['source_phase']
         development=json.loads((phase/'session/physical/qualification.json').read_text())['physical_cases']
-        if development['split']!='development' or {c['id']for c in cases['cases']}&{c['id']for c in development['cases']}:
-            raise ValueError('Development rehearsal and evaluation identities must be disjoint')
+        lineage=validate_transfer(development,cases,context['revision_from'].get('evidence_role','development'))
     output=args.output.resolve();output.mkdir(parents=True,exist_ok=False)
     freeze_bundle(args.bundle,output/'frozen-worlds')
     (output/'plan.json').write_text(json.dumps(context['plan'],indent=2)+'\n')
@@ -55,7 +58,7 @@ def main():
     (output/'frozen-qualification-gate.json').write_bytes((args.require_episode_qualification/'room-episode-audit.json').read_bytes())
     names=('room_probe_transfer.py','room_rehearsal_session.py','room_plan_session.py','room_plan_audit.py',
            'room_scientific.py','room_worlds.py','room_agent_audit.py','native_session_client.py',
-           'native_scientific_plan.py','gpu_lease.py','owned_job_dependency.py','owned_command.py')
+           'native_scientific_plan.py','room_revision_split.py','gpu_lease.py','owned_job_dependency.py','owned_command.py')
     sources=[Path(__file__),*(ROOT/'labenv'/name for name in names),
              ROOT/'scripts/audit_room_decision_workspace.py',ROOT/'scripts/run_room_session_agents.py']
     for source in sources:(output/source.name).write_bytes(source.read_bytes())
@@ -66,6 +69,7 @@ def main():
         scope=__doc__,coordinator_pid=os.getpid(),started_utc=datetime.now(timezone.utc).isoformat(),
         model=context['model'],model_revision=context['model_revision'],source_probe=context['probe'],
         source_revision_context=context['revision_from'],new_inference_calls=0,
+        case_lineage=lineage,
         reference_motion=True,rehearsal_benefit_established=False,
         original_inputs_sha256=context['input_sha256'],qualification_gate_sha256=gate_digest,
         bundle_sha256=bundle['sha256'],source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest()for s in sources},

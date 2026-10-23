@@ -12,6 +12,27 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Next scientific-protection validation frozen:**
+[explicit revealed-evaluation lineage](revealed-evaluation-revision.md) now allows
+the completed mixed-outcome run's exact released sensor record to seed a new
+developmental revision, without rewriting its original evaluation split. New
+physical configurations and identities are reserved before inference; renamed
+copies are rejected. Each architecture/layout occurs in each support condition.
+The independent authoring audit and physical launcher both enforce the lineage.
+Six new tests and a missing-reservation mutation check passed; **612-test software
+qualification 128 passed**, unchanged sources. Qualification 127's 611-test pass
+is preserved.
+
+Local 14B reasoning probe **008** is frozen under exact owned supervisor **031**,
+verified waiting for Arena supervisor **030**, whose native child was at **55,728
+shared steps** during host observation. No inference or benefit is inferred from
+waiting. `development-queue-20261023-001/observation.json` retains actual process
+identities and the reservation. Material-inspection increment **8c07bd5** is pushed.
+The older current-source workspace gate needs fresh inference qualification for
+this new source version; historical model results remain intact. Maintained
+readiness therefore records **53 passed, 37 not passed and two pending out of
+92**. The earlier 54-pass checkpoint below belongs to the preceding source version.
+
 **Recorded material inspection completed, 23 October:** the
 [new in-room instrument mode](recorded-native-material-inspection.md) shows six
 actual native mesh/actuator readbacks, matching original PNGs and force/height/
@@ -799,7 +820,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow, sourced measurements, controls and repeat-decision scoring work. Source plate plus two fresh physical preparations executed with distinct simulated endpoint observations. A 4096-preparation study verified conditional sampling with 15 checks and six auditor checks; empirical comparison had only one compatible recipe and missing controls | Empirical validity of the endpoint surrogate remains open; obtain compatible independent data/controls. General agent-selected repeat campaigns, preparation/liquid handling and kinetics |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 605 tests | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 612 tests | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

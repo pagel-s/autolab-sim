@@ -27,20 +27,28 @@ from scripts.run_native_session_agents import CHECKPOINTS
 from labenv.room_decision_workspace import PRESENTATIONS
 from labenv.room_revision_context import load_revision_context
 from labenv.native_scientific_plan import validate_physical_cases
+from labenv.room_revision_split import ROLES,validate_origin,validate_transfer
+from labenv.owned_command import watch_parent
+from labenv.owned_job_dependency import wait_for_owner
 
 
 def main():
+    watch_parent()
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--checkpoint',choices=CHECKPOINTS,default='14b');p.add_argument('--model-port',type=int,default=8790)
     p.add_argument('--public-presentation',choices=PRESENTATIONS[1:],default='evidence-ledger-2')
     p.add_argument('--revision-from',type=Path,help='Completed audited physical phase supplying its original plan and fixed public records; no new physical execution')
     p.add_argument('--reserve-evaluation-cases',type=Path,help='Freeze separate cases before inference for subsequent unchanged-plan transfer; never supplied to the model')
+    p.add_argument('--revision-evidence-role',choices=ROLES,default='development',help='Explicitly disclose reuse of a revealed earlier evaluation as developmental evidence; its original split is preserved')
+    p.add_argument('--after-owner-record',type=Path,help='Wait for this exact prior process generation before taking the GPU lease')
     p.add_argument('--thinking',action='store_true',help='Explicit local reasoning mode and larger declared authoring token budgets; costs remain recorded')
     a=p.parse_args()
     if not 1<=a.model_port<=65535:p.error('Valid localhost port required')
+    if a.revision_evidence_role!='development'and not a.revision_from:p.error('Revealed evaluation role needs an explicit stopped revision phase')
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     names=('room_decision_workspace.py','room_rehearsal_author.py','room_rehearsal_tool_audit.py','room_agent.py','room_agent_audit.py','native_agent.py','room_planning.py','room_scientific.py','native_control_audit.py','model_choice.py','remote_model.py','owned_local_model.py','choice_reasoning.py','gpu_lease.py')
     names=(*names,'room_draft_contract.py','room_draft_revision.py','room_revision_context.py','room_device_contracts.py','native_scientific_plan.py','room_worlds.py','room_architectures.py','architected_geometry.py')
+    names=(*names,'room_revision_split.py','owned_command.py','owned_job_dependency.py')
     sources=[Path(__file__),*(ROOT/'labenv'/n for n in names),ROOT/'scripts/serve_local_quantized_agent.py',ROOT/'scripts/run_native_session_agents.py']
     for source in sources:(out/source.name).write_bytes(source.read_bytes())
     model,_,revision=CHECKPOINTS[a.checkpoint]
@@ -67,14 +75,16 @@ def main():
         report['replay_cases'].append(case)
         for f in (source,network):report['input_sha256'][str(f.relative_to(ROOT))]=hashlib.sha256(f.read_bytes()).hexdigest()
     network=json.loads((network_base/'world-0/station-network.json').read_text())
-    context=None
+    context=None;source_cases=None
     if a.revision_from:
         try:
             context=load_revision_context(a.revision_from,ROOT);network=context['network'];report['input_sha256'].update(context['input_sha256'])
+            source_cases=json.loads((ROOT/context['source_phase']/'session/physical/qualification.json').read_text())['physical_cases']
+            validate_origin(source_cases,a.revision_evidence_role)
             names=dict(previous_plan='frozen-revision-plan.json',public_rehearsal='frozen-revision-public.json',network='frozen-author-network.json')
             for key,value in (('previous_plan',context['previous']),('public_rehearsal',context['rehearsal']),('network',network)):
                 target=out/names[key];target.write_text(json.dumps(value,indent=2)+'\n');report['frozen_probe_inputs_sha256'][names[key]]=hashlib.sha256(target.read_bytes()).hexdigest()
-            report['revision_context']=dict(source_phase=context['source_phase'],**names)
+            report['revision_context']=dict(source_phase=context['source_phase'],evidence_role=a.revision_evidence_role,preserved_source_split=source_cases['split'],**names)
         except BaseException as exc:report.update(status='failed',error=repr(exc));save();raise
     if a.reserve_evaluation_cases:
         try:
@@ -85,9 +95,7 @@ def main():
             validate_physical_cases(reserved,count)
             if reserved['split']!='evaluation':raise ValueError('Reserved cases must use the evaluation split')
             if context:
-                physical=json.loads((ROOT/context['source_phase']/'session/physical/qualification.json').read_text())
-                if {c['id']for c in reserved['cases']}&{c['id']for c in physical['physical_cases']['cases']}:
-                    raise ValueError('Reserved evaluation and development identities must be disjoint')
+                report['case_lineage']=validate_transfer(source_cases,reserved,a.revision_evidence_role)
             name='frozen-reserved-evaluation-cases.json';(out/name).write_bytes(raw)
             report['input_sha256'][str(source.relative_to(ROOT))]=hashlib.sha256(raw).hexdigest()
             report['frozen_probe_inputs_sha256'][name]=hashlib.sha256(raw).hexdigest()
@@ -96,6 +104,10 @@ def main():
     save();expected=[];checks=[]
     lease=GpuLease(ROOT/'reports/.lab-gpu-owner.lock')
     try:
+        if a.after_owner_record:
+            report['status']='waiting_for_dependency';save()
+            def observed(value):report['dependency']=value;save()
+            wait_for_owner(a.after_owner_record,on_observation=observed)
         report['status']='waiting_for_gpu';save();lease.acquire();guard();report.update(status='running',gpu_lease=lease.metadata());save()
         with OwnedLocalModel(out/'model',lease,checkpoint=a.checkpoint,port=a.model_port,thinking=a.thinking) as owned:
             report['owned_model_pid']=owned.process.pid;save()

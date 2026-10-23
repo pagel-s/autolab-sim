@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from labenv.room_probe_transfer import assert_bound_inputs,load_probed_plan
+from scripts.audit_room_decision_workspace import audit_run
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -63,6 +64,18 @@ class RoomProbeTransferTests(unittest.TestCase):
             self.assertFalse(output.exists())
             (folder/snapshot).write_text(raw.decode().replace('0.000075','0.00009'))
             with self.assertRaisesRegex(ValueError,'Independent actual-wire'):load_probed_plan(folder,ROOT)
+
+    def test_revealed_evaluation_metadata_without_preinference_reservation_is_not_qualified(self):
+        # A metadata mutation of retained actual inference exercises the audit
+        # boundary only. It is not a new or authentic model revision.
+        with tempfile.TemporaryDirectory(dir=ROOT/'reports',prefix='.unreserved-revision-')as tmp:
+            folder=Path(tmp)/'probe';shutil.copytree(ROOT/'reports/room-decision-workspace-007',folder)
+            path=folder/'probe.json';probe=json.loads(path.read_text())
+            probe['revision_context']['evidence_role']='revealed_evaluation';probe.pop('reserved_evaluation',None)
+            path.write_text(json.dumps(probe));result=audit_run(folder)
+            self.assertEqual(result['status'],'failed')
+            check=next(c for c in result['checks']if c['name']=='revealed_evaluation_requires_preinference_reservation')
+            self.assertFalse(check['passed'])
 
 
 if __name__=='__main__':unittest.main()

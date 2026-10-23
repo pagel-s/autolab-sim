@@ -1,5 +1,12 @@
 # Autonomous lab benchmark — materials and biology
 
+The [next diagnostic-revision validation](docs/revealed-evaluation-revision.md)
+uses explicit lineage when a revealed evaluation becomes developmental evidence.
+It reserves new physical configurations before inference and rejects renamed
+copies. Local-only 14B probe 008 is frozen and verified waiting after the running
+Arena job. Software qualification 128 passed **612 tests**; new inference and
+scientific recovery are pending.
+
 The [new live procedure view](http://127.0.0.1:8788/room.html?bundle=native-room-live-010)
 shows the exact recorded model-authored procedure beside own-world requested,
 completed and refused device operations, actual robot poses and native cameras.

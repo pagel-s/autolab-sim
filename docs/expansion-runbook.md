@@ -1,5 +1,14 @@
 # Experiment runbook
 
+For the next diagnostic revision, see
+[revealed evaluation as developmental evidence](revealed-evaluation-revision.md).
+Probe 008 is frozen/verified waiting behind Arena 003; its source split stays
+unchanged and four new cases are reserved before inference. Audit actual completed
+authorship before launching unchanged physical transfer. Software qualification
+128 passed 612 tests; current-version real-model qualification is pending. The
+maintained report is 53 passed / 37 not passed / two pending; the older workspace
+probe is version-bound and is not counted as a current-source pass.
+
 For the completed shared model-authored procedure, use the
 [material inspection guide](recorded-native-material-inspection.md) and
 [open its furnished rooms](http://127.0.0.1:8788/room.html?bundle=native-room-live-010).
