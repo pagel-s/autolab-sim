@@ -15,6 +15,12 @@ results, start with [the overall tracker](expansion-status.md).
 
 **Application-first walkthrough:** start at8804 and choose materials or biology. Inspect the actual selected action alongside the released explanation, then the tool response and source receipt. The native room embed is explicitly a separate engineering-reference run. Historical endpoint acquisitions are never presented as new empirical experiments.110 passed58 read-only HTTP/source/actual-choice checks; browser QA passed7 checks with one minor accessible-name follow-up. [Guide and fresh owned launch command](scientific-applications-console-v1.md).
 
+**Interact with a scientific task without a GPU:** the[CFPS Gymnasium example](cfps-gym-v1.md)
+provides actual`reset`/`step` calls, context/budget configuration and all337 choices.
+Owned qualification111 passed17 actual checker/source/reward/isolation checks.
+The six targeted tests exercise all337 actions. This is a source-data decision
+environment; it does not start the physical lab, a biological reaction or an LLM.
+
 **Portable delivery:** `outputs/portable-replay-004` includes both completed
 programs, eight own-world views, original trajectory bytes and camera metadata.
 `reports/portable-replay-assessment-003/qualification.json` passed 299 independent

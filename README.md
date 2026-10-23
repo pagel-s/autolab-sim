@@ -63,6 +63,7 @@ reference skills, privileged odometry and IK; this is not learned general contro
 | Paired Cosmos/scientific actor001 | Both archived; zero scientifically valid conclusions |226 execution checks and124 token checks pass; no useful visual recovery or benefit |
 | MPM GS refinement001 | Failed original duplicate/work-sensitivity gates | Advanced plasticity remains numerically unqualified |
 | Portable replay assessment003 |299 independent checks passed across eight worlds | Byte/scene/trajectory/material/outcome correspondence; not new execution |
+| CFPS Gymnasium interface001 |17 checks passed on actual pinned data; all337 actions covered by six targeted tests | Configurable historical source-acquisition task, three context fixtures and sequential CPU vector isolation; no trained policy or new biology |
 | Software qualification157 |1014 tests passed, unchanged source membership and bytes | Zero failures/errors/skips; native physical and actual-model outcomes remain separate gates |
 
 **Open central result:** a real agent must use fresh rehearsal evidence to make a
@@ -91,6 +92,7 @@ yet. The completed four-room reference/model records above remain unchanged.
 - [Frontier scientific applications and implementation order](docs/frontier-workflow-selection-2026-10-23.md)
 - [Blinded cell-free recipe transfer contract](docs/cfps-hero-workflow-contract-v1.md)
 - [Actual local-model CFPS transfer validation](docs/cfps-transfer-local-validation-v1.md)
+- [Run the configurable CFPS Gymnasium environment](docs/cfps-gym-v1.md)
 - [Scientific applications console and exact receipts](docs/scientific-applications-console-v1.md)
 - [Conditional scientific programs](docs/conditional-scientific-programs.md)
 - [Fresh physical rehearsal](docs/fresh-program-rehearsal.md)
