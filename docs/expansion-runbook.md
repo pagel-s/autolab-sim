@@ -573,3 +573,14 @@ The current owned run is `native-room-spatial-detailed-001`; inspect its launch 
 ## Configured room variants
 
 See [room configuration](room-configuration.md). Compile/check a declared layout with `scripts/build_room_variant.py` and `scripts/check_room_variant.py`, then run the same full spatial workflow. After its core audit passes, run `scripts/audit_room_variant.py` to bind the physical trajectory and delivered waypoints to the compiled configuration. The distributed run `native-room-spatial-variant-distributed-001` has completed with 51 core and 23 layout checks; preserve its raw evidence and use fresh directories for new runs. A poll timeout is never evidence that a running worker has stopped.
+
+## Conditional program execution — 23 October 2026
+
+The [conditional-program guide](conditional-scientific-programs.md) records the
+actual local CPU model, three authoring outcomes, immutable request reviews,
+bounded branching/stop semantics and full-room physical qualification commands.
+Author 005 passed 44 authorship checks; its engineering reference and unchanged
+model execution are queued under owners 037 and 038. Full software qualification
+142 passed 720 tests with unchanged sources. These are not new physical
+results. Do not restart waiting jobs or modify their captured sources/inputs.
+The intentionally retired pre-start reference 001/036 remains preserved.

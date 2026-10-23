@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/author_scientific_program.py", line 76, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/author_scientific_program.py", line 70, in main
+    program=author.run();(out/'program.json').write_text(json.dumps(program,indent=2,allow_nan=False)+'\n');guard()
+            ^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/scientific_program_author.py", line 95, in run
+    program=json.loads(proposal['text']);validate_program(program)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/scientific_program.py", line 49, in validate_program
+    or not isinstance(program['entry'],str)or program['entry']not in program['nodes']):raise ValueError('Explicit bounded scientific-program-1 required')
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Explicit bounded scientific-program-1 required

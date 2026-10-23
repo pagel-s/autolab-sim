@@ -7,6 +7,7 @@ sys.path.insert(0,str(ROOT))
 from labenv.room_procedure_evidence import observer_assessment_bound
 from labenv.room_instrument_assessment import assessment_bound as instrument_assessment_bound
 from labenv.biology_matched_assessment import assessment_bound as biology_matched_bound
+from labenv.scientific_program_assessment import author_bound as program_author_bound,transfer_bound as program_transfer_bound,scientifically_valid_transfer
 p=argparse.ArgumentParser()
 p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json')
 p.add_argument('--stretch-audit',default='reports/stretch-closure-006/qualification.json',help='Explicit bounded stretch audit artifact, relative to repository root')
@@ -40,6 +41,15 @@ def artifact(name,path,predicate,scope):
   checks.append(dict(name=name,status='passed' if passed else 'running' if data.get('status') in ('running','waiting','loading') else 'not_passed',artifact=path,artifact_status=data.get('status'),scope=scope))
  except Exception as exc:checks.append(dict(name=name,status='invalid_artifact',artifact=path,error=repr(exc),scope=scope))
 artifact('full_cell_engineering_recovery','reports/runs/reference-cell-support-002/results.json',lambda d:d['status']=='completed' and d['episodes'][0]['score']['scientifically_valid'],'Scripted full physical workflow, contact diagnosis, intervention, fresh mass and source ranking')
+artifact('conditional_scientific_program_authorship','reports/scientific-program-author-review-005/audit.json',
+ lambda d:program_author_bound(ROOT,ROOT/'reports/scientific-program-author-review-005',d),
+ 'Actual offline CPU FP32 model authored a bounded public-observation graph. Exact prompts/replies, reserved cases and unchanged program are reconstructed; compilation is not physical or scientific success.')
+artifact('native_conditional_program_execution','reports/native-room-model-program-001/execution/program-audit.json',
+ lambda d:program_transfer_bound(ROOT,ROOT/'reports/native-room-model-program-001',d),
+ 'Unchanged actual-model graph in four furnished native laboratories, own-world sensor branches, actual contact custody, loaded 3D instrument jobs, explicit aborts and independent scoring. Scientific success is separate.')
+artifact('native_conditional_program_scientific_validity','reports/native-room-model-program-001/execution/program-audit.json',
+ lambda d:scientifically_valid_transfer(ROOT,ROOT/'reports/native-room-model-program-001',d),
+ 'All four frozen cases must complete with independently valid conclusions. Even a pass would not establish comparative rehearsal benefit, robust autonomy or empirical material fidelity.')
 def biology_sampling_bound(d):
  folder=ROOT/'reports/biology-repeat-validation-001'
  if d.get('status')!='sampling_verified_empirically_unqualified' or d.get('numerical_verification_passed')is not True or d.get('empirical_validation_passed')is not False:return False

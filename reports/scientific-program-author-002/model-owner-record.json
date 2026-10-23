@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-10-23T03:52:22.975218+00:00",
+  "scope": "Independent cached BF16 CPU model on cores 0-15, CUDA hidden and offline. No GPU lease or hosted inference. Exact owning supervisor; service sources frozen while alive.",
+  "jobs": [
+    {
+      "name": "owned_cpu_model_supervisor",
+      "pid": 487339,
+      "start_ticks": 12668825,
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+        "-X",
+        "faulthandler",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_owned_command.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-cpu-model-001/command",
+        "--",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.venv-cosmos3/bin/python",
+        "-X",
+        "faulthandler",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_local_cpu_agent.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/local-cpu-agent-001",
+        "--port",
+        "8796",
+        "--threads",
+        "8"
+      ]
+    }
+  ],
+  "requested_command": [
+    "taskset",
+    "-c",
+    "0-15",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+    "-X",
+    "faulthandler",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_owned_command.py",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-cpu-model-001/command",
+    "--",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.venv-cosmos3/bin/python",
+    "-X",
+    "faulthandler",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_local_cpu_agent.py",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/local-cpu-agent-001",
+    "--port",
+    "8796",
+    "--threads",
+    "8"
+  ],
+  "owned_exit_record": "reports/development-owned-cpu-model-001/command/owner.json",
+  "model_output": "reports/local-cpu-agent-001",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

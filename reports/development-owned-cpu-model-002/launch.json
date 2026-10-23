@@ -1,0 +1,68 @@
+{
+  "recorded_utc": "2026-10-23T04:12:12.023607+00:00",
+  "scope": "Explicit offline FP32 CPU deployment after retained intentional BF16 intervention. Same cached checkpoint; CPU cores 0-15, CUDA hidden, no GPU lease or hosted inference. Performance must be measured.",
+  "jobs": [
+    {
+      "name": "owned_cpu_model_supervisor",
+      "pid": 488570,
+      "start_ticks": 12787730,
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+        "-X",
+        "faulthandler",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_owned_command.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-cpu-model-002/command",
+        "--",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.venv-cosmos3/bin/python",
+        "-X",
+        "faulthandler",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_local_cpu_agent.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/local-cpu-agent-002",
+        "--port",
+        "8796",
+        "--threads",
+        "8",
+        "--dtype",
+        "float32"
+      ]
+    }
+  ],
+  "requested_command": [
+    "taskset",
+    "-c",
+    "0-15",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+    "-X",
+    "faulthandler",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_owned_command.py",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-cpu-model-002/command",
+    "--",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.venv-cosmos3/bin/python",
+    "-X",
+    "faulthandler",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_local_cpu_agent.py",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/local-cpu-agent-002",
+    "--port",
+    "8796",
+    "--threads",
+    "8",
+    "--dtype",
+    "float32"
+  ],
+  "owned_exit_record": "reports/development-owned-cpu-model-002/command/owner.json",
+  "model_output": "reports/local-cpu-agent-002",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

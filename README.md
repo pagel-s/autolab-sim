@@ -1,5 +1,17 @@
 # Autonomous lab benchmark — materials and biology
 
+**Observation-dependent experimental programs:** the local offline CPU model now
+authored a bounded graph with two public-observation branches, verified against
+three actual requests/replies by **44 independent checks**. An actual native-API
+abort adapter and full physical/causal assessment preserve stopped, invalid and
+successful episodes separately. Four-room engineering-reference and unchanged
+model-program executions are frozen/queued, **not physically qualified yet**.
+The model still omits support withdrawal; no scientific protection or rehearsal
+benefit is claimed. Earlier model failures remain preserved. See the
+[conditional-program guide](docs/conditional-scientific-programs.md). Final source qualification **142 passed 720 tests**, with no
+failures/errors/skips and unchanged sources. Readiness separates **57 passed, 39
+not passed and four pending gates**; these counts are not overall completion.
+
 **Reserved source-prior fit completed:** its independent 19-check reconstruction
 passed, while both the learned prior and constant baseline failed the predeclared
 coverage/width screen. The new [assessed-prior tool](docs/materials-source-prior.md)
