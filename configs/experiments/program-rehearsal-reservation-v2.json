@@ -1,0 +1,141 @@
+{
+  "schema_version": "program-rehearsal-reservation-1",
+  "world_count": 4,
+  "profiles": [
+    {
+      "public": {
+        "id": "broad_alignment",
+        "description": "Declared broad mounting-height variation; engineering assumption, not a measured frequency.",
+        "uncertainty": "fixture_mount_height",
+        "sampler": "stratified_uniform",
+        "unit": "m",
+        "strata": [
+          {
+            "lower": -0.0019,
+            "upper": -0.0009,
+            "count": 2
+          },
+          {
+            "lower": -4e-05,
+            "upper": 0.00012,
+            "count": 2
+          }
+        ]
+      },
+      "seed": 2026102301,
+      "prefix": "program-r2-broad",
+      "cases": {
+        "schema_version": "native-physical-cases-1",
+        "split": "development",
+        "cases": [
+          {
+            "id": "program-r2-broad-00",
+            "support_height_delta_m": -0.0017443987378010083
+          },
+          {
+            "id": "program-r2-broad-01",
+            "support_height_delta_m": -7.848661065572329e-07
+          },
+          {
+            "id": "program-r2-broad-02",
+            "support_height_delta_m": -0.0012540900767560427
+          },
+          {
+            "id": "program-r2-broad-03",
+            "support_height_delta_m": 8.876879788307469e-05
+          }
+        ]
+      }
+    },
+    {
+      "public": {
+        "id": "near_pan_alignment",
+        "description": "Declared near-pan mounting-height variation; engineering assumption, not a measured frequency.",
+        "uncertainty": "fixture_mount_height",
+        "sampler": "stratified_uniform",
+        "unit": "m",
+        "strata": [
+          {
+            "lower": -0.0003,
+            "upper": -8e-05,
+            "count": 2
+          },
+          {
+            "lower": 2e-05,
+            "upper": 0.00011,
+            "count": 2
+          }
+        ]
+      },
+      "seed": 2026102302,
+      "prefix": "program-r2-near",
+      "cases": {
+        "schema_version": "native-physical-cases-1",
+        "split": "development",
+        "cases": [
+          {
+            "id": "program-r2-near-00",
+            "support_height_delta_m": -0.0002495680138011334
+          },
+          {
+            "id": "program-r2-near-01",
+            "support_height_delta_m": 6.567115799483372e-05
+          },
+          {
+            "id": "program-r2-near-02",
+            "support_height_delta_m": 4.904075949124555e-05
+          },
+          {
+            "id": "program-r2-near-03",
+            "support_height_delta_m": -0.000292819548814943
+          }
+        ]
+      }
+    }
+  ],
+  "evaluation": {
+    "public": {
+      "id": "reserved_final",
+      "description": "Private assessment sampler declaration.",
+      "uncertainty": "fixture_mount_height",
+      "sampler": "stratified_uniform",
+      "unit": "m",
+      "strata": [
+        {
+          "lower": -0.00185,
+          "upper": -0.00085,
+          "count": 2
+        },
+        {
+          "lower": 3e-05,
+          "upper": 9.5e-05,
+          "count": 2
+        }
+      ]
+    },
+    "seed": 2026102399,
+    "prefix": "program-r2-final",
+    "cases": {
+      "schema_version": "native-physical-cases-1",
+      "split": "evaluation",
+      "cases": [
+        {
+          "id": "program-r2-final-00",
+          "support_height_delta_m": -0.0009364223790800048
+        },
+        {
+          "id": "program-r2-final-01",
+          "support_height_delta_m": 7.6205643999954e-05
+        },
+        {
+          "id": "program-r2-final-02",
+          "support_height_delta_m": -0.0008820610768943471
+        },
+        {
+          "id": "program-r2-final-03",
+          "support_height_delta_m": 9.371259756526493e-05
+        }
+      ]
+    }
+  }
+}

@@ -584,3 +584,10 @@ model execution are queued under owners 037 and 038. Full software qualification
 142 passed 720 tests with unchanged sources. These are not new physical
 results. Do not restart waiting jobs or modify their captured sources/inputs.
 The intentionally retired pre-start reference 001/036 remains preserved.
+
+The [fresh conditional-program rehearsal guide](fresh-program-rehearsal.md)
+documents owner 039 and its actual local-model request for a new four-room
+rehearsal. Request-prefix review 002 passed 142 checks; software qualification 143
+passed 739 tests. The physical phase is still waiting after owner 038. Its request
+must not be shown as completed physics or a scientific recovery. The new guide
+includes exact journal paths and read-only prefix-assessment commands.

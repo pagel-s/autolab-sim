@@ -1,5 +1,15 @@
 # Autonomous lab benchmark — materials and biology
 
+**Actual model-selected fresh rehearsal:** the local model now requested a new
+four-room conditional-program rehearsal under a declared uncertainty profile.
+Independent review passed **142 request/source/split checks** across two actual
+CPU inference calls. This is a verified request, **not a completed physical
+rehearsal**; owner 039 is waiting after the existing physical qualifications.
+The new tools support graph revision, fresh execution, exact record inspection,
+reopening earlier rehearsals and separate final evaluation. Full source
+qualification **143 passed 739 tests**. See the
+[fresh-rehearsal guide](docs/fresh-program-rehearsal.md).
+
 **Observation-dependent experimental programs:** the local offline CPU model now
 authored a bounded graph with two public-observation branches, verified against
 three actual requests/replies by **44 independent checks**. An actual native-API
