@@ -1,7 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {massLineageAt,decisionPublicEvidence} from '../viewer/room-evidence.js';
+import {massLineageAt,decisionPublicEvidence,outcomeText} from '../viewer/room-evidence.js';
+
+test('selected valid room is not called incomplete because a sibling is unscored',()=>{
+ const room={episodes:2,operational_success:2,scientific_valid:2,scientific_invalid:0,scientific_unscored:0};
+ const all={episodes:8,operational_success:7,scientific_valid:7,scientific_invalid:0,scientific_unscored:1};
+ assert.equal(outcomeText(room),'2 episodes · 2 operations completed · 2 scientifically valid · 0 invalid · 0 unscored');
+ assert.equal(outcomeText(all),'8 episodes · 7 operations completed · 7 scientifically valid · 0 invalid · 1 unscored');
+ assert.equal(outcomeText(room).includes('INCOMPLETE'),false);
+});
+
+test('completed invalid conclusions remain distinct from unscored episodes',()=>{
+ const text=outcomeText({episodes:4,operational_success:4,scientific_valid:2,scientific_invalid:2,scientific_unscored:0});
+ assert.match(text,/4 operations completed/);assert.match(text,/2 invalid/);assert.match(text,/0 unscored/);
+ assert.equal(text.includes('4 scientifically valid'),false);
+});
+
+test('inconsistent unknown or boolean outcome counts cannot become displayed success',()=>{
+ const base={episodes:2,operational_success:2,scientific_valid:2,scientific_invalid:0,scientific_unscored:0};
+ for(const change of [{episodes:1},{scientific_invalid:1},{operational_success:3},{scientific_valid:true},{scientific_unscored:null}])assert.throws(()=>outcomeText({...base,...change}),/Consistent recorded outcome/);
+ assert.throws(()=>outcomeText(null),/Consistent recorded outcome/);
+});
 
 test('observed no-effect keeps fresh measured mass without correcting its value',()=>{
  const events=[{step:0,outcome:'support_actuator_calibrated',contract:'native-support-absolute-1'},

@@ -1,5 +1,22 @@
 # Inspect the actual native laboratory in 3D
 
+The newest completed [Arena replay](http://127.0.0.1:8788/room.html?bundle=native-room-arena-observer-001)
+contains four furnished rooms, eight episodes, 1013 actual pose records per room
+and seven completed compression jobs. The actual stock runner/native audit passed
+412 checks: seven valid archives and one deliberate unscored control. Its current
+recorded-view correspondence passed 229 checks. Select **Robot & recovery** for
+full recorded handling, **Inside material** for original applied deformation and
+native images, or switch rooms/layouts. Counts belong to the selected room and
+separately state operational completion, valid/invalid science and unscored episodes.
+
+The [last completed shared model-procedure replay](http://127.0.0.1:8788/room.html?bundle=native-room-procedure-replay-001)
+preserves its two valid and two invalid conclusions. It shows the actual physical
+trajectory and material states from procedure 003, using reference motion. The
+separate [procedure/observation view](http://127.0.0.1:8788/room.html?bundle=native-room-live-010)
+shows its recorded model choices and own-world requests/results; inference and
+pose clocks are not invented or synchronized. Neither view is new physical
+execution or a claim that rehearsal improved the conclusion.
+
 The [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003) is a freely orbitable browser view exported from the frozen USD of the completed heterogeneous laboratories. It joins the room, recorded handling positions, compression frame, actual applied lattice snapshots and scientific evidence. It does not start a new simulation.
 
 For ongoing execution, use the separate [live native inspector](live-native-room.md)

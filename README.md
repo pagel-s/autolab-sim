@@ -1,5 +1,19 @@
 # Autonomous lab benchmark — materials and biology
 
+**The complete upstream Arena room run has finished:** four furnished native
+laboratories, two epochs each, **412 independent checks**, seven valid archives
+and one deliberate unscored control. The actual stock runner entered and returned;
+all owned/native workers exited cleanly. This qualifies the external reference-policy
+bridge; native Arena manager registration and useful autonomous scientific control
+remain open. [Replay the completed rooms and material deformation](http://127.0.0.1:8788/room.html?bundle=native-room-arena-observer-001)
+or read the [Arena guide](docs/furnished-room-gym-arena.md).
+
+The next actual local 14B revision passed **454 authorship/wire checks** and produced
+a five-command plan. It still omits support withdrawal; its exact unchanged transfer
+to the four cases reserved before inference is frozen/queued, with no scientific
+outcome inferred. Latest software qualification 134 passed **636 tests**; nine
+JavaScript tests protect separate operational/valid/invalid/unscored displays.
+
 Finite biological optical scans now work through device jobs and the public API:
 shared reader state across steps, cached completed results, stable opaque reaction
 identities and pageable observation groups. Sample provider overrides control the

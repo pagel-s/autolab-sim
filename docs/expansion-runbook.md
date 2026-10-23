@@ -1,5 +1,21 @@
 # Experiment runbook
 
+**Completed Arena room replay:** open
+[the four furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-arena-observer-001).
+The actual stock runner completed eight episodes with seven valid archives and
+one deliberate unscored control; 412 independent checks passed. Select **Robot &
+recovery**, scrub or play the 1013 recorded poses per room, switch layouts, or
+choose **Inside material** for the six original applied deformation states and
+matching native camera. This is recorded reference-policy execution. Native Arena
+manager registration and useful LLM scientific recovery remain open. Reproduction
+and evidence scope are in the [Arena guide](furnished-room-gym-arena.md).
+
+Local 14B revision 008 finished with 454 authorship/wire checks. Its unchanged
+five-command plan is queued for the four cases reserved before inference under
+owner 034, after optical owner 033; no scientific result is implied. The actual
+MPM diagnostic owner 032 now runs before both. Keep all captured source/input
+bytes unchanged while these owners are queued or executing.
+
 The [MPM solver-controlled diagnosis](mpm-rheology-isolation.md) is frozen under
 owner 032 after exact model-probe owner 031. Nine complete cycles compare three
 SDK solvers against single/duplicate/neighbor controls, with unchanged numerical

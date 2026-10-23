@@ -1,6 +1,6 @@
 # Furnished laboratory Gym and Arena interface
 
-Updated 22 October 2026. The user explicitly approved NVIDIA's Omniverse EULA
+Updated 23 October 2026. The user explicitly approved NVIDIA's Omniverse EULA
 for this installed runtime. `reports/arena-runtime-import-002/approval.json`
 records that reply; its import-only probe successfully imported the actual
 upstream runner and bridge with CUDA hidden and no simulation app requested.
@@ -18,6 +18,27 @@ owned cleanup confirmed in `arena-interruption-review-002`. Three valid archives
 and one intentional unscored control from the first epoch remain partial evidence;
 the full eight-episode runner is unqualified. Its original owner 016 is retained.
 
+**Completed qualification:** attempt `native-room-arena-runner-003` finished
+**273,864 shared physics steps** across four furnished rooms and two epochs each.
+The actual upstream runner entered and returned. Its independent native/delivery
+audit passed **412 checks**: **seven valid archives, zero invalid conclusions and
+one deliberate budget-exhausted, unscored control**. All eight episodes are terminal;
+the four own-world resets and original policy/native-command correspondence are
+preserved. This is a public-sensor reference policy, not an LLM or learned policy.
+
+Read-only reassessment `arena-runner-review-003` passed eleven additional checks:
+current sources match, the original evidence is unchanged, owned/native exits are
+zero, and the old supervisor, coordinator and worker were absent at host inspection.
+The retained interrupted attempts above remain unsuccessful.
+
+[Open the completed room/material replay](http://127.0.0.1:8788/room.html?bundle=native-room-arena-observer-001).
+Its current-viewer correspondence assessment passed **229 checks**. Select
+**Robot & recovery** for 1013 actual pose samples per room, or **Inside material**
+for the original six applied mesh/actuator states per job and matching native
+images. Header and selected-room counts distinguish completed operations, invalid
+science and unscored episodes. A sibling's unscored control no longer labels a
+fully valid selected room as incomplete. This is recorded evidence, not live control.
+
 The current integration is an external process bridge for upstream
 `rollout_policy`, `PolicyBase` and metric schemas. It does not register the mobile
 scene inside `IsaacLabArenaManagerBasedRLEnv` or its action manager, train motor
@@ -25,11 +46,9 @@ control, establish throughput, or demonstrate an LLM policy.
 
 ## Durable policy selections
 
-Fresh physical attempt `native-room-arena-runner-003` is queued under supervised
-owner 030 after exact MPM diagnostic owner 029. The dependency owner and its
-post-exec command/start identity were checked against the OS. It has not yet
-executed physical episodes or qualified the full runner. Its ordinary GPU lease,
-source guards and native parent-death cleanup remain in force.
+Physical attempt 003 ran under supervised owner 030 after exact MPM diagnostic
+owner 029. Its recorded dependency identity, ordinary GPU lease and frozen sources
+were enforced. It has now completed and stopped cleanly, as recorded above.
 
 
 The policy now atomically checkpoints `policy.json` after construction, every
@@ -46,8 +65,9 @@ probe with two software clients and two epochs passed ten correspondence checks
 at `reports/arena-policy-trace-001`. CUDA was hidden and no simulation app was
 requested. Its four software episodes are not physical room qualification.
 Full source-bound software qualification 120 passed 582 tests, zero failures,
-errors or skips, launched with declared CPU affinity 16–31. The complete native
-furnished-room runner remains open after the retained interrupted attempts.
+errors or skips, launched with declared CPU affinity 16–31. The subsequent complete
+furnished-room bridge qualification is the 412-check physical result above; the
+earlier software probe remains separate.
 
 ## Public environment contract
 
@@ -96,24 +116,24 @@ Premature acceptance and unsupported scientific requests are valid syntax and
 reach the native device unchanged. Closing adapters does not stop the shared
 simulator; the owning session manages GPU lifetime and early-stop cleanup.
 
-## Prepared Arena qualification
+## Reproduce the Arena qualification
 
 `integrations/arena/furnished_room.py` connects the public batch to the upstream
 policy/metric interfaces. `scripts/qualify_room_arena_runner.py` is prepared to
 run four furnished rooms and two epochs through the actual upstream runner, with
 seven valid archives and one deliberately unscored refusal control as acceptance
-targets. Those targets are not results.
+targets. Attempt 003 met those targets; a new run must independently qualify them.
 
-The command used on this explicitly approved host was:
+After the current GPU queue has cleared, reproduce with a fresh output on this
+explicitly approved host:
 
 ```bash
 env OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y \
   vendor/IsaacLab-Arena/.venv/bin/python scripts/qualify_room_arena_runner.py \
   --bundle reports/native-room-spatial-heterogeneous-001/session/frozen-worlds/worlds.json \
   --require-episode-qualification reports/native-room-episodes-001 \
-  --after-owner-record reports/development-owned-qualification-015/launch.json \
   --profile reset --episodes-per-world 2 --command-budget 12 \
-  --output reports/native-room-arena-runner-002
+  --output reports/native-room-arena-runner-004
 ```
 
 The launcher does not set license-acceptance variables. It checks exact dependency
@@ -125,6 +145,8 @@ freshness, own-layout resets and scientific scoring. A separate delivery audit
 checks commands, public observations, policy notifications and terminal metrics.
 
 The resolved approval/import record is
-`reports/arena-runtime-import-002/qualification.json`. Readiness keeps complete
-furnished-room runner qualification pending until its physical audit passes. Full native Arena manager/action-manager
-registration remains a separate open extension in the overall tracker.
+`reports/arena-runtime-import-002/qualification.json`. Readiness now selects
+completed attempt 003 and passes the bounded external furnished-room runner gate.
+Full native Arena manager/action-manager registration remains a separate open
+extension in the overall tracker. No throughput advantage, general robot policy
+or empirical material fidelity follows from this reference-policy result.

@@ -12,6 +12,40 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Upstream Arena full-room qualification completed, 23 October:** actual stock
+`rollout_policy` entered and returned over four native furnished rooms/two epochs,
+finishing **273,864 shared physics steps**. The independent native/reset/delivery
+audit passed **412 checks**: seven valid archives, zero invalid conclusions and one
+deliberate budget-exhausted unscored control. Separate read-only review passed
+eleven lifecycle/source checks, confirmed zero exits and absent old OS processes,
+and preserved all original evidence. This closes the bounded external Arena bridge
+gate. Native manager/action-manager registration, learned control and useful
+independent scientific actors remain open.
+
+The [complete Arena replay](http://127.0.0.1:8788/room.html?bundle=native-room-arena-observer-001)
+passed **229 correspondence checks**, with 1013 actual robot-pose records per room,
+original episode/reset boundaries and six native material states per job. Browser
+review verified the two layouts, corrected selected-room counts and loaded
+Schwarz-P force/height/energy. A sibling's unscored control no longer labels a valid
+selected room as incomplete; invalid conclusions also remain explicit. Nine actual
+host-runtime JavaScript cases passed. Historical room/articulation/model-decision
+and recorded-material renewals passed **132/86/205/117 checks**. Current viewer
+source is renewed for recorded inspection; a fresh live-worker observation is
+still required during the next furnished-room execution. Earlier live passes
+retain their original source/time scope.
+
+**Local-model revision 008 completed:** actual 14B authoring/inference passed
+**454 independent checks**, with thirteen authoring decisions and a five-command
+procedure. The model inspected released records but still omitted support
+withdrawal. No scientific protection or rehearsal benefit is inferred. Unchanged
+transfer **004** is frozen under exact supervisor **034**, after optical-job owner
+**033**, on the four parameter cases reserved before inference. The original
+revealed evaluation remains explicitly developmental evidence. MPM solver controls
+**032** are now running on the GPU; optical jobs 033 remain queued. Latest full
+software qualification **134 passed 636 tests**, unchanged sources and no failures,
+errors or skips. Current readiness records **55 passed, 38 not passed and two pending
+gates out of 95**. These counts are bounded gates, not overall project completion.
+
 **Biology device-job integration, 23 October:** finite source optical scans now
 run through the configurable per-sample provider and public job API. Steps for
 the same panel share scan state; completed-result rereads are cached. Public
@@ -874,12 +908,12 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Mobile laboratory execution** | Furnished rooms complete preparation → balance → guarded spatial compression → archive with actual custody, detailed native displays/cameras and separate outcomes. The latest two-room run additionally completed sensor-driven detours and diagnostic fresh weighing | Additional functional instruments and qualified variations; perception-based docking and general manipulation. Current control uses privileged state/IK |
 | **Physical recovery** | Full-room sensor-selected cart detour, guarded approaches/departures, diagnostic reweighing, compression and archive now passed 118 checks with two valid conclusions and zero monitored workstation-contact peaks. Regrasp/reseat retains separate 88/92-check evidence | Moving-obstacle sensing, broader custody-preserving recovery and scientifically successful model use of recovery. Cosmos-selected regrasp has not yet produced valid completion |
 | **“Rehearse before you experiment”** | Earlier model-plan transfers completed mobile cases. Latest unchanged 14B revised procedure completed four furnished rooms over 144,984 steps: two valid and two invalid conclusions, with 369 authorship, 261 physical and 13 cross-stage checks passed | Useful agent-selected rehearsal and evidence-driven revision protecting conclusions. The latest shared plan omitted support withdrawal; no comparative rehearsal advantage established |
-| **Parallel laboratories** | Four complete furnished rooms/two epochs passed 395 checks: seven valid archives, one deliberate unscored control and four independent resets. Actual 4B actors completed eight contexts with 649 integrity checks, but all eight tasks exhausted budget unscored. Two external Arena attempts were interrupted; attempt 003 is now physically running with verified process identities | Useful independent scientific decisions, complete upstream runner qualification, larger batches, native Arena manager/action-manager registration and throughput measurements |
-| **GPU scientific simulation** | Online Newton 3D Neo-Hookean elastic deformation/contact jobs run in furnished rooms, including BCC/Schwarz-P architectures, matched mass/inertia, loading, actuation, readouts and native cameras. MPM coordinate controls failed 11/70; divergence is localized in retained traces and nine solver-controlled full cycles are now frozen/queued | Actual solver-control outcomes, MPM numerical recovery/contrast/convergence and native coupling remain unqualified. Architecture-directed adaptive campaigns, empirical grounding, fracture/fluidics and shared deformable manipulation remain open |
+| **Parallel laboratories** | Four complete furnished rooms/two epochs passed 395 checks. The actual upstream Arena runner now completed the same bounded profile with 412 checks, seven valid archives, one deliberate unscored control and own-world resets. Separate 4B actors completed eight contexts with 649 integrity checks but zero task completions | Useful independent scientific decisions, larger batches, native Arena manager/action-manager registration and controlled throughput measurements |
+| **GPU scientific simulation** | Online Newton 3D Neo-Hookean elastic deformation/contact jobs run in furnished rooms, including BCC/Schwarz-P architectures, matched mass/inertia, loading, actuation, readouts and native cameras. MPM coordinate controls failed 11/70; divergence is localized in retained traces and the nine-case solver/isolation diagnostic is now running | Actual solver-control outcomes, MPM numerical recovery/contrast/convergence and native coupling remain unqualified. Architecture-directed adaptive campaigns, empirical grounding, fracture/fluidics and shared deformable manipulation remain open |
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow plus two fresh physical preparations retain their earlier qualification. Sixteen-field recipe/control matching and finite optical reads now connect to device jobs, stable public reaction identities and paging. A 12,288-preparation CPU study passed 125 integrity checks and twelve mutation checks, but covered only 7/52 raw and 10/44 normalized matched source means. The new physical two-read job test is frozen/queued | Empirical predictive fidelity remains open. The four comparison views share two acquisition records; further compatible independent data and preparation/batch uncertainty are needed. Complete the new physical qualification. Agent-selected repeat campaigns, liquid handling and kinetics remain open |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 618 tests | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 636 tests; the completed Arena replay passed 229 checks and preserves all eight episode outcomes | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

@@ -11,7 +11,7 @@ SOURCES=(
     'labenv/room_instrument_observer.py','labenv/room_instrument_assessment.py',
     'labenv/room_live_observer.py','labenv/room_pose_records.py',
     'labenv/room_procedure_evidence.py','labenv/research_catalog.py',
-    'viewer/room.js','viewer/room.html','viewer/room.css',
+    'viewer/room.js','viewer/room-evidence.js','viewer/room.html','viewer/room.css',
 )
 
 

@@ -1,4 +1,10 @@
 // Public recorded-event interpretation only. This does not score an experiment.
+export function outcomeText(summary){
+ const fields=['episodes','operational_success','scientific_valid','scientific_invalid','scientific_unscored'];
+ if(!summary||fields.some(k=>!Number.isInteger(summary[k])||summary[k]<0)||summary.operational_success>summary.episodes||summary.scientific_valid+summary.scientific_invalid+summary.scientific_unscored!==summary.episodes)throw Error('Consistent recorded outcome counts required');
+ return summary.episodes+' episodes · '+summary.operational_success+' operations completed · '+summary.scientific_valid+' scientifically valid · '+summary.scientific_invalid+' invalid · '+summary.scientific_unscored+' unscored';
+}
+
 export function massLineageAt(episodes,step,epoch){
  const episodeEvents=episodes.filter(e=>e.epoch===epoch).flatMap(e=>e.events);
  const calibration=episodeEvents.find(e=>e.outcome==='support_actuator_calibrated');
