@@ -1,5 +1,28 @@
 # Autonomous lab benchmark — materials and biology
 
+**Current development, 23 October:** the latest unchanged 14B procedure has now
+completed four fresh furnished rooms over **95,064 shared physics steps**:
+two valid and two invalid conclusions. The conditional reference program is
+running next. The GPU operator mirror passed **20 structural checks**; its result
+does not qualify full-cycle MPM. Agent-selected rehearsal, corrected biology and
+GS refinement remain queued. All ten workstreams are retained in the
+[overall tracker](docs/expansion-status.md).
+
+A separately verified [local CPU 14B Q4_K_M backend](docs/local-cpu-quantized-model.md)
+now leaves the physics GPU available. Two real archived-context calls selected
+`inspect_support`; no recovery was executed and the existing 4B campaign was
+not changed. The larger model is an infrastructure option, not established
+scientific improvement.
+
+**Whole-campaign evidence and numerical refinement:** a read-only watcher now
+captures actual fresh-rehearsal decisions and will independently assess the
+separate final transfer. GS refinement is frozen behind the existing scientific
+and biology queue, using unchanged numerical limits. Both final qualifications
+are pending. Final software qualification **150 passed 766 tests** with unchanged
+sources and no failures/errors/skips. See
+[campaign assessment](docs/program-campaign-assessment.md) and
+[MPM refinement](docs/mpm-rheology-isolation.md).
+
 **Interactive scientific control room:** open the
 [current model request](http://127.0.0.1:8797/) or
 [completed four-room replay](http://127.0.0.1:8797/?run=native-room-probe-transfer-003).

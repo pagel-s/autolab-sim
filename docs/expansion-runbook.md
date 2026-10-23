@@ -1,5 +1,27 @@
 # Experiment runbook
 
+**Current queue, 23 October:** model transfer 004 / owner 034 finished with all
+four workflows terminal, two valid and two invalid conclusions over 95,064
+shared steps. Operator GPU 035 then passed its 20 structural checks. Conditional
+reference 037 is now executing; unchanged model program 038 → actual agent-selected
+rehearsal campaign 039 → repaired biology 040 → GS refinement 042 follow. Evidence
+watcher 041 runs independently on CPU. Queue admission is not qualification and
+does not imply a prerequisite scientific pass. Verify live owner generations
+before acting; preserve captured inputs and sources throughout the queue.
+
+The separate [CPU quantized 14B service](local-cpu-quantized-model.md) runs on 8799
+without taking the physics GPU. Its source conversion, serving and two real
+diagnostic calls are verified. It has not replaced the original 4B campaign or
+qualified a scientific recovery. The guide includes reproduction and ownership.
+
+**Current next qualifications:** the read-only evidence watcher 041 captures
+actual campaign 039 prefixes and will assess the terminal rehearsal/revision/final
+transfer chain. See [campaign assessment](program-campaign-assessment.md).
+GS numerical refinement 042 is frozen behind biology 040, with baseline, half-dt
+and refined-particle cases and unchanged numerical limits. These are pending
+qualifications, not new successful experiments. Preserve the currently captured
+source and input bytes; read existing owner records before launching anything.
+
 **Scientific control room:** open
 [the actual model request](http://127.0.0.1:8797/) or
 [completed four-room evidence](http://127.0.0.1:8797/?run=native-room-probe-transfer-003).

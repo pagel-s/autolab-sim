@@ -9,6 +9,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from labenv.room_plan_audit import audit_run,audit_episode
+from labenv.native_support_audit import absolute_contract
 
 
 def qualify(run,output):
@@ -31,7 +32,12 @@ def qualify(run,output):
     def energy(e,t):next(row for row in e['events'] if row.get('outcome')=='assay')['result']['elastic_strain_energy_J']*=1.2
     probe('fabricated_solver_energy_rejected',energy,'independent_3d_energy_and_accepted_numerical_domain')
     def stale(e,t):
-        k=next(k for k,row in enumerate(e['events']) if row.get('outcome')=='result_accepted');e['events'].insert(k,dict(action='withdraw',step=e['events'][k]['step']))
+        k=next(k for k,row in enumerate(e['events']) if row.get('outcome')=='result_accepted')
+        # An absolute actuator request can have no physical effect. Insert its
+        # actual invalidating transition, not just the legacy request marker.
+        event=(dict(outcome='support_withdrawal_started',invalidates_measurements=True)
+               if absolute_contract(e['events']) else dict(action='withdraw'))
+        e['events'].insert(k,dict(**event,step=e['events'][k]['step']))
     probe('stale_acceptance_after_intervention_rejected',stale,'fresh_observation_and_acceptance_lineage')
     def grasp(e,t):next(row for row in e['events'] if row.get('outcome')=='bilateral_grasp')['finger_forces_N']=[0.,0.]
     probe('unsupported_grasp_custody_rejected',grasp,'actual_grasp_lift_release_custody')

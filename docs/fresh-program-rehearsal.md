@@ -116,9 +116,12 @@ The host must expose the actual process table. An advancing snapshot can require
 a new read-only capture; it does not justify restarting the actor or simulator.
 Do not edit source/input bytes captured by owner 039 or its upstream jobs.
 
-The new campaign is currently inspectable through its evidence files. Unified
-program-graph/live-room presentation and end-to-end operator qualification remain
-open; older room replays must not be presented as this pending execution.
+The new campaign is inspectable in the [scientific control room](scientific-control-room.md)
+with its graph, actual public request and independently reviewed evidence. The
+separate earlier completed room replay remains explicitly recorded. The
+[campaign evidence watcher](program-campaign-assessment.md) now captures changing
+actual prefixes and will independently assess the final transfer after exit.
+It does not convert the current pending request into completed physics.
 
 ## Validation and remaining work
 

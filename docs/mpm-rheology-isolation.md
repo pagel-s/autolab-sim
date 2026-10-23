@@ -23,6 +23,16 @@ coupling. The producer and auditor both retain `numerically_qualified: false`.
 The next numerical work should predeclare refinement controls for `gs`, preserve
 the failing alternatives and keep the bounded native elastic instrument separate.
 
+That next matrix is now frozen in `reports/mpm-gs-refinement-001`, owned supervisor
+042, after exact biology owner 040. `scripts/run_mpm_gs_refinement.py` captures the
+sole-passing-solver evidence, application and SDK bytes, material assumptions and
+original matrix limits before waiting. Its three three-world cases use baseline
+2.5 mm packing at 1/240 s, the same packing at 1/480 s, and 1.667 mm packing at
+1/240 s. All use GS/PIC/pic8 and 1,000 iterations. The independent raw-state
+matrix auditor decides acceptance; a producer pass or zero exit alone cannot.
+The worker watches its owning parent before entering the legacy numerical CLI.
+**This new matrix is queued, not numerically qualified or integrated in a room.**
+
 Updated 23 October 2026. MPM remains **numerically unqualified**, empirically
 unvalidated and separate from the integrated furnished-room instrument. The room
 instrument uses the bounded 3D Neo-Hookean elastic/contact provider.
