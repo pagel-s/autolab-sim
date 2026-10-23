@@ -1,0 +1,142 @@
+{
+  "status": "diagnostic_executed_unqualified",
+  "scope": "Compare predeclared SDK rheology modes under the failed MPM isolation controls.\n\nFresh owned workers execute complete loading/unloading/settling cycles. The sole\nsolver intervention is gs-batched/gs/jacobi, with fixed 1000 iterations, 1e-7\ntolerance and the original 2% isolation checks. This is a diagnostic, never full\nnumerical, empirical or native-instrument qualification.\n",
+  "started_utc": "2026-10-23T00:15:58.159303+00:00",
+  "coordinator_pid": 235366,
+  "numerically_qualified": false,
+  "integrated_native_instrument": false,
+  "empirically_validated": false,
+  "cases": [
+    {
+      "name": "gs-batched-single",
+      "artifact": "gs-batched-single/process.json",
+      "sha256": "9df40d5c744789cab855a38141bd47231c661ac3259885e4518b1e99ab11e8a9",
+      "worker_owner": "workers/gs-batched-single/owner.json"
+    },
+    {
+      "name": "gs-batched-duplicate",
+      "artifact": "gs-batched-duplicate/process.json",
+      "sha256": "4be945c91164c2cc7489a1c1cfff9565d295a70e87876bead7f39e433cfb6e1e",
+      "worker_owner": "workers/gs-batched-duplicate/owner.json"
+    },
+    {
+      "name": "gs-batched-neighbor",
+      "artifact": "gs-batched-neighbor/process.json",
+      "sha256": "9526891f30292aa42f94eb8c777492585e297bc992d3a3f3e91af040f2c8e793",
+      "worker_owner": "workers/gs-batched-neighbor/owner.json"
+    },
+    {
+      "name": "gs-single",
+      "artifact": "gs-single/process.json",
+      "sha256": "d80ed46e2ae6d777e884aee1fd2560b0edae47f0e2bda9ec645e1fcd0860b665",
+      "worker_owner": "workers/gs-single/owner.json"
+    },
+    {
+      "name": "gs-duplicate",
+      "artifact": "gs-duplicate/process.json",
+      "sha256": "720fb588d0c3206aae48f0b427921eadcdeb3fe2943410454ea05127c5346e3c",
+      "worker_owner": "workers/gs-duplicate/owner.json"
+    },
+    {
+      "name": "gs-neighbor",
+      "artifact": "gs-neighbor/process.json",
+      "sha256": "b0fece1fe73f1a42ec1a74a5bfeed33c792230aacb33af587a79e8321445134c",
+      "worker_owner": "workers/gs-neighbor/owner.json"
+    },
+    {
+      "name": "jacobi-single",
+      "artifact": "jacobi-single/process.json",
+      "sha256": "9703b104bd840ce323f999cb0f4450d2f451850f818cba096127afaf176874bb",
+      "worker_owner": "workers/jacobi-single/owner.json"
+    },
+    {
+      "name": "jacobi-duplicate",
+      "artifact": "jacobi-duplicate/process.json",
+      "sha256": "80b85d066993fd16a09d737a12c6549b12064425f5936bf717fd83105006b654",
+      "worker_owner": "workers/jacobi-duplicate/owner.json"
+    },
+    {
+      "name": "jacobi-neighbor",
+      "artifact": "jacobi-neighbor/process.json",
+      "sha256": "2c77a7f0bd43c775bd8d7734ebbea5f5431ffca2870fe487ab6b4f0c78342f85",
+      "worker_owner": "workers/jacobi-neighbor/owner.json"
+    }
+  ],
+  "original_source": "reports/mpm-coordinate-isolation-001/coincident-worlds/process.json",
+  "original_source_sha256": "501fc3043781fa8a7756252a97705156fadac4eecd21956c447cdb588618c6e1",
+  "sdk_expected": {
+    "solver_implicit_mpm.py": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py",
+      "sha256": "215aac53fb8427ed56ee7d15492ecbee78cfb2f8c298a84b41f395199ca952aa"
+    },
+    "implicit_mpm_model.py": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/implicit_mpm/implicit_mpm_model.py",
+      "sha256": "7dc1eacf89707b3eee7961c560026b91be1c38cc2c69e9abfa119cc6d6676465"
+    },
+    "implicit_mpm_solver_kernels.py": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/implicit_mpm/implicit_mpm_solver_kernels.py",
+      "sha256": "f2fab9e1a3cf27bdf68adc71c32a101d10cdc43e1433ceda0aeb19161c72a150"
+    },
+    "rheology_solver_kernels.py": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/implicit_mpm/rheology_solver_kernels.py",
+      "sha256": "66baec554b7b4a849323cbe4d8c0b860546ddbf2e2b394b4d659a409c13bae69"
+    },
+    "solve_rheology.py": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/implicit_mpm/solve_rheology.py",
+      "sha256": "78e3e9f1d31314e2f735142a52141e76a8697a1b242cbfe078ab864ccfcbb330"
+    }
+  },
+  "source_sha256": {
+    "scripts/probe_mpm_rheology_isolation.py": "4bf36326bcccf24178f110ad05db6076f9fddec9637f26047b322e10656ae093",
+    "labenv/mpm_compression.py": "46fe85f99a80c8ff077b963b8631bc8feb46b20459e817800b62cf30a8ea0f57",
+    "labenv/mpm_compression_kernels.py": "9faf506a2b6e855b8913dc82cee4d75ac90c7ab853e949c34521b78e1e2b4e85",
+    "labenv/mpm_solver_cases.py": "85a7ff311f1ae205ea79362b96401e3ac1243a7b776367eb92937aa80dd41a96",
+    "labenv/mpm_solver_audit.py": "4b5bdbf6faccd7a3a968107fe20bcea2b03e074866042e953268169bf2921a91",
+    "labenv/mpm_coordinate_cases.py": "83b96eab86e84be2e16fa096c1deabe715d74e8ee2db28b448e3ba81cccbebaa",
+    "labenv/mpm_compression_audit.py": "5ea39b623f04f8de0c711140a38b00cf33ffd46ecc0511acc6fa297a9025bcd6",
+    "labenv/gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "labenv/owned_job_dependency.py": "6e6484bbdab86bc6d292db7adaf5bfaf9db2f2599a27db45a672d46a150c8f2a"
+  },
+  "frozen_input_sha256": {
+    "original-baseline.json": "501fc3043781fa8a7756252a97705156fadac4eecd21956c447cdb588618c6e1",
+    "base-inputs.json": "0db2893d2dcf91ce58ddac1043291a7897fa89ee6a4031e109d412984bc81227",
+    "case-definitions.json": "544b04ee77c02a6b79c16cdbf5ced9015ae9078017c09adce6e35b5d6f909d12",
+    "baseline-sdk-sources/solver_implicit_mpm.py": "215aac53fb8427ed56ee7d15492ecbee78cfb2f8c298a84b41f395199ca952aa",
+    "baseline-sdk-sources/implicit_mpm_model.py": "7dc1eacf89707b3eee7961c560026b91be1c38cc2c69e9abfa119cc6d6676465",
+    "baseline-sdk-sources/implicit_mpm_solver_kernels.py": "f2fab9e1a3cf27bdf68adc71c32a101d10cdc43e1433ceda0aeb19161c72a150",
+    "baseline-sdk-sources/rheology_solver_kernels.py": "66baec554b7b4a849323cbe4d8c0b860546ddbf2e2b394b4d659a409c13bae69",
+    "baseline-sdk-sources/solve_rheology.py": "78e3e9f1d31314e2f735142a52141e76a8697a1b242cbfe078ab864ccfcbb330"
+  },
+  "dependency": {
+    "status": "owner_exited",
+    "pid": 131138,
+    "start_ticks": 11243545,
+    "record": "reports/development-owned-qualification-031/launch.json",
+    "record_sha256": "f2a4248df3158b5705e2ed50f19ece10496ac3cbb39c8949c1b1de4c0e0c844b",
+    "scientific_success_inferred": false
+  },
+  "active_case": "jacobi-neighbor",
+  "last_worker": {
+    "status": "exited",
+    "coordinator_pid": 235366,
+    "command": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+      "-X",
+      "faulthandler",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/probe_mpm_rheology_isolation.py",
+      "--worker-case",
+      "jacobi-neighbor",
+      "--output",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/mpm-rheology-isolation-001"
+    ],
+    "started_utc": "2026-10-23T06:11:05.607554+00:00",
+    "owned_pid": 571981,
+    "owned_start_ticks": 13501090,
+    "returncode": 0,
+    "termination_signal": null,
+    "stopped": true,
+    "finished_utc": "2026-10-23T06:13:14.490198+00:00"
+  },
+  "finished_utc": "2026-10-23T06:13:14.499335+00:00"
+}

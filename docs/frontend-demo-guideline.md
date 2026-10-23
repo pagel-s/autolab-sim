@@ -1,8 +1,19 @@
 # Frontend demo guide — Rehearse before you experiment
 
-Updated: 22 October 2026. This is a design and implementation guide, not a claim
+Updated: 23 October 2026. This is a design and implementation guide, not a claim
 that every screen or control described below already exists. The current project
 status and evidence are in [the overall tracker](expansion-status.md).
+
+The [scientific control room](scientific-control-room.md) now implements the main
+read-only operator screen on port 8797: full furnished room, exact native robot
+replay, model request, inspectable program graph, journal boundaries, separate
+scientific/operational outcomes and material readbacks with matching cameras.
+Independent correspondence reviews passed 105 checks each; software qualification
+146 passed 755 tests. Desktop and phone inspection passed the documented manual
+checks. The current requested fresh rehearsal remains queued, and the historical
+completed example is explicitly labelled a fixed procedure. Configuring or
+launching new experiments through this UI, independent scientific agents per
+world and useful autonomous diagnostic recovery remain development targets.
 
 ## Full laboratory and physics must be visible
 
@@ -19,10 +30,11 @@ the solved specimen and actuators; a separate orbit view loads that same job's
 hash-checked 3D nodes. Label the rigid handling/deformable process bridge, authored
 material assumptions, pending qualification and failed attempts clearly.
 
-The remaining visual/integration target is one coherent control room joining
-room execution, instrument physics, model-selected diagnostics, scientific
-consequences and independently controlled parallel variations. Furniture count,
-process completion and software test count cannot substitute for that target.
+The remaining integration target is a useful model-selected diagnostic and
+revision in the larger room, plus independently controlled parallel variations.
+The coherent observer is implemented; it must continue to expose actual outcomes
+as those capabilities progress. Furniture count, process completion and software
+test count cannot substitute for scientific capability.
 
 ## Product promise
 

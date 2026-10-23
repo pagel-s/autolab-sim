@@ -1,5 +1,28 @@
 # Controlled rheology-solver diagnosis for MPM
 
+## Completed nine-case diagnostic, 23 October
+
+All nine complete loading/unloading/settling workers in
+`reports/mpm-rheology-isolation-001` finished under the captured sources and
+unchanged SDK. The independent assessment passed **320 execution/evidence
+checks**. Only **`gs` passed all five predeclared isolation comparisons**, including
+the original load-present checks and unchanged 2% limits.
+
+| Solver | Duplicate-world peak-force difference | Changed-neighbour peak-force difference in unchanged world 2 | Complete isolation controls |
+| --- | ---: | ---: | --- |
+| `gs-batched` | 27.814% | 7.981% | Failed |
+| `gs` | 1.619% | 0.205% | Passed |
+| `jacobi` | 0.0056% | 16.793% | Failed |
+
+The work and residual-height comparisons remain separate in
+`independent-assessment.json`; favourable peak-force numbers alone do not define
+the pass. This result identifies a useful solver intervention for further
+qualification. It does **not** establish a root cause, timestep/particle
+convergence, calibrated plasticity, energy-dissipation accuracy or native-room
+coupling. The producer and auditor both retain `numerically_qualified: false`.
+The next numerical work should predeclare refinement controls for `gs`, preserve
+the failing alternatives and keep the bounded native elastic instrument separate.
+
 Updated 23 October 2026. MPM remains **numerically unqualified**, empirically
 unvalidated and separate from the integrated furnished-room instrument. The room
 instrument uses the bounded 3D Neo-Hookean elastic/contact provider.
@@ -81,13 +104,13 @@ Use fresh output directories. `--after-owner-record` can serialize against an
 exact process generation. Source, SDK and input digests are rechecked before and
 after each fresh worker. Interrupts and fatal exits retain owned evidence.
 
-Current output is `reports/mpm-rheology-isolation-001`, under supervisor **032**.
-Arena supervisor **030** and local-model supervisor **031** completed and exited;
-the full-cycle diagnostic is now actually running. Four of nine cases have
-completed and `gs-duplicate` is active. This partial result does not qualify any
-solver mode. This host exposes one RTX 4080; the queue preserves exclusive GPU
-ownership. The subsequent biology optical jobs **033**, unchanged model-plan
-transfer **034** and new operator-only GPU snapshot **035** wait in order.
+Output `reports/mpm-rheology-isolation-001`, under supervisor **032**, is now
+complete. Its nine workers exited normally. This host exposes one RTX 4080;
+subsequent qualifications retain exclusive GPU ownership. Biology optical run
+**033** then produced an episode but missed its post-close audit because of SDK
+fast shutdown; that original attempt remains unqualified. Unchanged model-plan
+transfer **034** has started. Operator-only GPU snapshot **035**, reference/model
+programs **037/038** and actual fresh-rehearsal campaign **039** remain in order.
 
 The separate [operator ownership diagnostic](mpm-operator-isolation.md) passed
 20 initial CPU assembly checks and retained its first failed annotation attempt.

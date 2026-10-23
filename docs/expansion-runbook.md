@@ -1,5 +1,19 @@
 # Experiment runbook
 
+**Scientific control room:** open
+[the actual model request](http://127.0.0.1:8797/) or
+[completed four-room evidence](http://127.0.0.1:8797/?run=native-room-probe-transfer-003).
+Select a room, inspect program nodes/refusals, scrub released observation
+boundaries, play exact articulated poses, or choose **Inside material** for six
+actual mesh/actuator states and their matching native images. Operational
+completion, monitored contact and scientific validity are displayed separately.
+The current fresh-rehearsal request is queued; it has no invented execution.
+The older completed 14B example has four archives, two valid and two invalid
+conclusions. Observer 002 on 8797 is a read-only companion to observer 016 on
+8788; neither service should be restarted merely after an observation timeout.
+Launch, evidence review and scope are in the
+[control-room guide](scientific-control-room.md).
+
 **Completed Arena room replay:** open
 [the four furnished laboratories](http://127.0.0.1:8788/room.html?bundle=native-room-arena-observer-001).
 The actual stock runner completed eight episodes with seven valid archives and

@@ -1,5 +1,34 @@
 # Endpoint repeat-model verification and source compatibility
 
+## Physical optical attempt and shutdown repair, 23 October
+
+Attempt `biology-optical-jobs-001` executed its reference physical plate workflow,
+two finite source scans and archive, then its native process exited zero. SDK
+fast shutdown inside `SimulationApp.close()` bypassed the caller's remaining
+Python statements. The original `run.json` therefore still says
+`running_physical`, and no successful qualification is inferred from that field
+or exit code. Its episode, seven native images and original sources are preserved.
+
+A post-exit independent review passed nine evidence checks and failed the required
+terminal-receipt check. It reconstructed **39 distinct reaction wells and 78
+technical observations across two reader jobs**, with zero new preparations.
+It did not upgrade the attempt to a qualified run or empirically valid biology.
+
+The qualifier now separates an owned native worker from the assessment parent.
+The worker persists a completed or failed physical receipt before calling SDK
+close. The parent requires that exact worker's completed owned exit, unchanged
+sources and completed receipt before running the independent scientific/device
+audit. A zero exit after a failed receipt is rejected. Three regression tests
+exercise the actual early-exit boundary, failure preservation and owner matching.
+Full software qualification 146 passed **755 tests**, with unchanged sources and
+no failures, errors or skips.
+
+Fresh attempt `biology-optical-jobs-002`, owner **040**, is frozen behind the
+existing exact campaign **039**. Its physical rerun and qualification are pending.
+The original failed attempt is not rewritten, and existing room/model jobs are
+not interrupted. This repair does not create independent biological preparations,
+reaction kinetics or an autonomous repeat decision.
+
 Updated 23 October 2026. The existing endpoint model remains **empirically
 unvalidated**. Exact-recipe, control-bearing comparisons now provide substantially
 more compatible evidence, and the existing conditional intervals cover too few

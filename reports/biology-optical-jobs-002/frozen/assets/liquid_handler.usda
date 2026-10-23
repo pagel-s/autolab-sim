@@ -1,0 +1,1695 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    customData = {
+        string asset_id = "liquid_handler"
+        string dimension_status = "reference-inspired; see docs/references.md"
+        string front = "-Y"
+        string scope = "Dispensing contract proxy; no liquid dynamics or calibrated gantry"
+    }
+)
+{
+    def "Looks"
+    {
+        def Material "shell" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            token outputs:surface.connect = </Asset/Looks/shell/Shader.outputs:surface>
+            float physics:dynamicFriction = 0.45
+            float physics:restitution = 0.02
+            float physics:staticFriction = 0.6
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.76, 0.79, 0.8)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "dark"
+        {
+            token outputs:surface.connect = </Asset/Looks/dark/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.055, 0.07, 0.085)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "metal"
+        {
+            token outputs:surface.connect = </Asset/Looks/metal/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.48, 0.53, 0.58)
+                float inputs:metallic = 0.8
+                float inputs:roughness = 0.27
+                token outputs:surface
+            }
+        }
+
+        def Material "blue"
+        {
+            token outputs:surface.connect = </Asset/Looks/blue/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.035, 0.27, 0.42)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "screen"
+        {
+            token outputs:surface.connect = </Asset/Looks/screen/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.015, 0.09, 0.12)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "green"
+        {
+            token outputs:surface.connect = </Asset/Looks/green/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1, 0.8, 0.46)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "red"
+        {
+            token outputs:surface.connect = </Asset/Looks/red/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.75, 0.04, 0.025)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "polymer"
+        {
+            token outputs:surface.connect = </Asset/Looks/polymer/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8, 0.33, 0.08)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "black"
+        {
+            token outputs:surface.connect = </Asset/Looks/black/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.025, 0.028, 0.034)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "Base" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        bool physics:kinematicEnabled = 1
+        float physics:mass = 45
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "deck" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.92, 0.72, 0.08)
+            double3 xformOp:translate = (0, 0, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "post0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/dark>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.045, 0.045, 0.76)
+            double3 xformOp:translate = (-0.44, 0.32, 0.42)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "frontPost0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/dark>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.035, 0.035, 0.76)
+            double3 xformOp:translate = (-0.44, -0.33, 0.42)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "post1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/dark>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.045, 0.045, 0.76)
+            double3 xformOp:translate = (0.44, 0.32, 0.42)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "frontPost1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/dark>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.035, 0.035, 0.76)
+            double3 xformOp:translate = (0.44, -0.33, 0.42)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "top" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/shell>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.94, 0.74, 0.04)
+            double3 xformOp:translate = (0, 0, 0.82)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "rail" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.82, 0.035, 0.035)
+            double3 xformOp:translate = (0, 0.08, 0.67)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "carriage" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/dark>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.11, 0.1, 0.09)
+            double3 xformOp:translate = (0.15, 0.055, 0.64)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "pipette" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/shell>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.09, 0.09, 0.25)
+            double3 xformOp:translate = (0.15, 0.03, 0.5)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "tip0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.003
+            double3 xformOp:translate = (0.115, 0.03, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "tip1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.003
+            double3 xformOp:translate = (0.125, 0.03, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "tip2" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.003
+            double3 xformOp:translate = (0.135, 0.03, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "tip3" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.003
+            double3 xformOp:translate = (0.14500000000000002, 0.03, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "tip4" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.003
+            double3 xformOp:translate = (0.155, 0.03, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "tip5" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.003
+            double3 xformOp:translate = (0.165, 0.03, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "tip6" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.003
+            double3 xformOp:translate = (0.175, 0.03, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "tip7" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Asset/Looks/metal>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.003
+            double3 xformOp:translate = (0.185, 0.03, 0.34)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "plateNest0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/blue>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.16, 0.12, 0.02)
+            double3 xformOp:translate = (-0.15, -0.18, 0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "plateNest1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/blue>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.16, 0.12, 0.02)
+            double3 xformOp:translate = (0.15, -0.18, 0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "tipRack" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/blue>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.15, 0.11, 0.06)
+            double3 xformOp:translate = (-0.27, 0.14, 0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "rackTip0_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.32, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.311, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.302, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.29300000000000004, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.28400000000000003, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.275, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.266, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.257, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.248, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23900000000000002, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip0_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.22100000000000003, 0.11, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.32, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.311, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.302, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.29300000000000004, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.28400000000000003, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.275, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.266, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.257, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.248, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23900000000000002, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip1_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.22100000000000003, 0.119, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.32, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.311, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.302, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.29300000000000004, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.28400000000000003, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.275, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.266, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.257, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.248, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23900000000000002, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip2_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.22100000000000003, 0.128, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.32, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.311, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.302, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.29300000000000004, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.28400000000000003, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.275, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.266, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.257, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.248, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23900000000000002, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip3_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.22100000000000003, 0.137, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.32, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.311, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.302, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.29300000000000004, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.28400000000000003, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.275, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.266, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.257, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.248, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23900000000000002, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip4_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.22100000000000003, 0.146, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.32, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.311, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.302, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.29300000000000004, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.28400000000000003, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.275, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.266, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.257, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.248, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23900000000000002, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip5_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.22100000000000003, 0.155, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.32, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.311, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.302, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.29300000000000004, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.28400000000000003, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.275, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.266, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.257, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.248, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23900000000000002, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip6_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.22100000000000003, 0.16399999999999998, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.32, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.311, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.302, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.29300000000000004, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.28400000000000003, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_5" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.275, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_6" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.266, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_7" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.257, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_8" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.248, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_9" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23900000000000002, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.23, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "rackTip7_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.025
+            rel material:binding = </Asset/Looks/metal>
+            double radius = 0.0025
+            double3 xformOp:translate = (-0.22100000000000003, 0.173, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "reagentRack" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/shell>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.16, 0.1, 0.06)
+            double3 xformOp:translate = (0, 0.2, 0.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "reagent0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.08
+            rel material:binding = </Asset/Looks/blue>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.012
+            double3 xformOp:translate = (-0.054, 0.2, 0.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "reagent1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.08
+            rel material:binding = </Asset/Looks/blue>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.012
+            double3 xformOp:translate = (-0.018000000000000002, 0.2, 0.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "reagent2" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.08
+            rel material:binding = </Asset/Looks/blue>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.012
+            double3 xformOp:translate = (0.017999999999999995, 0.2, 0.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "reagent3" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.08
+            rel material:binding = </Asset/Looks/blue>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.012
+            double3 xformOp:translate = (0.053999999999999986, 0.2, 0.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "waste" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/dark>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double size = 1
+            float3 xformOp:scale = (0.15, 0.18, 0.2)
+            double3 xformOp:translate = (0.32, 0.14, 0.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "display" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/screen>
+            double size = 1
+            float3 xformOp:scale = (0.2, 0.008, 0.055)
+            double3 xformOp:translate = (0, -0.366, 0.045)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "displayLine0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/green>
+            double size = 1
+            float3 xformOp:scale = (0.13, 0.001, 0.003)
+            double3 xformOp:translate = (-0.020000000000000004, -0.371, 0.06)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "displayLine1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/green>
+            double size = 1
+            float3 xformOp:scale = (0.13, 0.001, 0.003)
+            double3 xformOp:translate = (-0.020000000000000004, -0.371, 0.045)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "displayLine2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </Asset/Looks/green>
+            double size = 1
+            float3 xformOp:scale = (0.13, 0.001, 0.003)
+            double3 xformOp:translate = (-0.020000000000000004, -0.371, 0.03)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "Frames"
+        {
+            def Xform "load" (
+                customData = {
+                    string frame_role = "load"
+                }
+            )
+            {
+                double3 xformOp:translate = (-0.15, -0.18, 0.1)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}
+

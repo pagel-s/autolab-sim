@@ -12,6 +12,49 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Unified human control room, 23 October:** the new
+[interactive operator view](scientific-control-room.md) is running on
+[8797](http://127.0.0.1:8797/), alongside the existing 8788 observer. It joins the
+frozen furnished room, actual articulated robot samples, authored/recorded
+program graph, public observations, independent scientific assessment and native
+deformation/actuator/camera snapshots. Missing physics remains explicitly absent.
+The current actual-model rehearsal request is displayed separately from the
+completed earlier 14B fixed sequence; no inference or benefit is invented.
+The completed example retains four archives, two valid and two invalid results.
+
+Independent observer reviews **001/002 passed 105 checks each**, reconstructing
+USD transforms, all four own-world pose trajectories, actual client observations,
+assessment bindings and each material snapshot/trace/PNG. Review 002 also
+captures mutable input bytes for future replay of its point-in-time assessment.
+Browser inspection covered desktop/phone layout, world switching, node/refusal
+inspection, journal scrubbing, pinned pose replay and material/camera refresh.
+Software qualification **146 passed 755 tests**, unchanged captured sources and
+no failures/errors/skips. The observer is read-only and starts no native physics
+or inference; it does not qualify MPM, Cosmos, empirical fidelity or scientific
+rehearsal improvement. Service 001 was deliberately retired before QA fixes,
+with its unchanged-source shutdown preserved; service 002 is current.
+
+The [MPM rheology diagnostic](mpm-rheology-isolation.md) has now completed all nine
+workers and passed **320 independent integrity checks**. Only `gs` passed all
+predeclared isolation controls; `gs-batched` and `jacobi` retained consequential
+failures. This identifies a further qualification candidate, not numerically or
+empirically qualified plasticity. The original 2% limits were unchanged.
+
+Biology optical attempt 001 then executed its plate workflow and scans, but SDK
+fast shutdown bypassed final receipt saving/audit. Its post-exit review retained
+the failed terminal-receipt check alongside nine passed evidence checks. The
+qualifier now uses an owned native worker and separate assessment parent, with
+three shutdown/failure-boundary tests. Fresh attempt 002 / owner 040 is frozen
+after campaign 039, preserving the original attempt. Unchanged model transfer
+034 has started; operator GPU, reference/model program and fresh-rehearsal jobs
+remain in order. See the [biology guide](biology-repeat-model-validation.md).
+Host observation `development-queue-20261023-010` verified six remaining exact
+supervisor/child generations, 81 unchanged application sources and 185 frozen
+inputs. Native model transfer 004 had reached step 17,984; the native session
+lacks a saved original worker start tick, so its current command match is
+explicitly narrower than the pinned supervisor/child identities. All ten broader
+workstreams and stretch goals remain open where indicated below.
+
 **Actual agent-selected fresh conditional-program rehearsal, 23 October:** the
 new [campaign tool layer](fresh-program-rehearsal.md) lets the model choose graph
 revision, fresh physical rehearsal, exact observation reads, reopening older
@@ -31,8 +74,9 @@ observations to that planner. No scripted repair, forced rehearsal, fallback
 program or benefit claim is added. Full software qualification **143 passed 739
 tests**, unchanged sources and no failures/errors/skips. Nineteen targeted cases
 cover tools, split/privacy/budget boundaries and mutations of the actual request.
-Fresh physics, useful revision/protection, final campaign assessment and unified
-program visualization remain open; all ten workstreams and stretch goals persist.
+Fresh physics, useful revision/protection and final campaign assessment remain
+open. The unified program/room observer is now implemented and reviewed above;
+all ten workstreams and stretch goals persist.
 Host observation `development-queue-20261023-009` verified seven exact supervisor
 and child generations, the active MPM worker, 89 unchanged application sources,
 five SDK sources and 151 frozen files. The active worker accumulated CPU time

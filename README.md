@@ -1,5 +1,16 @@
 # Autonomous lab benchmark — materials and biology
 
+**Interactive scientific control room:** open the
+[current model request](http://127.0.0.1:8797/) or
+[completed four-room replay](http://127.0.0.1:8797/?run=native-room-probe-transfer-003).
+The new read-only view joins full-room geometry, actual robot poses, program
+nodes/refusals, released observations, separate operational/scientific outcomes
+and six native material/camera states per job. Two independent correspondence
+reviews passed **105 checks each**. Software qualification **146 passed 755
+tests**. The current model-requested rehearsal remains queued; the completed
+example is an explicitly recorded earlier fixed procedure with two valid and
+two invalid conclusions. See the [control-room guide](docs/scientific-control-room.md).
+
 **Actual model-selected fresh rehearsal:** the local model now requested a new
 four-room conditional-program rehearsal under a declared uncertainty profile.
 Independent review passed **142 request/source/split checks** across two actual
