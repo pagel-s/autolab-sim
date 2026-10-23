@@ -260,9 +260,85 @@ quadrature, contact restrictions and collider rasterization. Its **210 checks
 passed**. `pic8` omissions are real, but **zero omitted particles were native
 contact candidates at any sampled state**. The direct contact-loss explanation
 is therefore not supported by those observations. Preserve that negative result.
-The separately frozen owner 051 tests complete duplicate elastic cycles with
-`pic8` versus uncapped `pic` after owner 047; no force loss or fix is inferred.
+Owners 047 and 051 were subsequently deliberately retired while queued, without
+GPU workers, to prioritize scientific decisions and the full native room port.
+Their interruption evidence is preserved in `reports/queue-priority-science-001`.
+Fresh owner 068 retains the identical GS matrix and fresh owner 069 retains the
+identical complete duplicate-elastic `pic8`/uncapped-`pic` comparison. Explicit
+resource barriers wait for exact higher-priority owners, freeze original design
+and source/SDK hashes, and do not infer scientific success from process exit.
+At their admission no numerical child had started; no force loss or fix is inferred.
 See [the capacity diagnostic and reproduction guide](mpm-contact-capacity.md).
+
+## Adaptive scientific selection follow-up
+
+The new [budgeted scientific campaign](adaptive-scientific-campaign.md) is a useful
+next extension: a local model controls prior review, experiments, observation
+inspection, stopping and its own bounded conclusion. It preserves a failed
+predictor rather than replacing it with an oracle or claiming calibrated
+uncertainty. It reuses physically executed selected-specimen handling and
+published-source measurements. The source-replay and native-elastic domains
+remain explicitly separate.
+
+Owner 060 reserves eight candidate identities and three physical experiment
+credits before inference. At admission it had no actual model calls or physical
+trials. Nine targeted tests and seven actual CPU interface checks do not establish
+adaptive performance. A scientifically useful terminal result must bind actual
+model choices to selected identities, complete physical custody/measurement
+evidence, the exact public observations returned, and a model-authored conclusion
+that survives independent assessment. Wrong recommendations, abstention and
+unresolved planning must remain visible. Any claim of acquisition advantage still
+requires a separately reserved baseline comparison.
+
+Read-only review identified a remaining provenance improvement in the frozen
+adaptive assessor: its terminal-owner checks are weaker than the repaired native
+program assessor's complete argv/generation relationships. A separate genuine
+live supervisor/coordinator PID/start-tick/argv/cwd observation was therefore
+captured in `reports/adaptive-scientific-owner-observation-001` without modifying
+the campaign. A new strict sidecar assessor is now admitted as owner074, waiting
+for exact actor060 exit. It retains that observation, binds exact terminal
+generations and argv, and independently detokenizes the full actual call set
+using the live pinned native tokenizer. Five mutation tests pass; the actual
+review remains pending at admission. This observation alone establishes live
+ownership, not scientific validity or token consistency. Consult
+`reports/adaptive-scientific-review-002/qualification.json` after termination;
+no comparative benefit or discovery is established by the sidecar.
+
+Further source-admission review found a concrete missing closure edge: the first
+adaptive collector traversed its initial imports and only then appended child
+filenames from an older native manifest. Current native support/dynamics helpers
+were frozen by physical trials when admitted, but were not all bound in the
+actor's original pre-inference manifest. Rather than upgrade that provenance
+claim, exact queued reviewer074, numerical barriers069/068 and actor060 were
+intentionally retired after verifying **no actual model wire, agent journal or
+physical output**. Their interruptions remain preserved.
+
+Versioned actor076 now seeds all 33 current native child-registry sources before
+recursive import/filename traversal, freezing 64 application sources and 21
+inputs. It keeps byte-identical unexecuted candidate and budget reservations,
+without migrating any choices or results. Three new closure tests and five
+actual source-admission checks pass. Strict reviewer077 waits for076, using a
+fresh genuine live owner observation002 and independently reconstructing the
+complete closure and retirement lineage in addition to full-call detokenization.
+The current actor and strict-review paths are
+`reports/adaptive-scientific-campaign-002` and
+`reports/adaptive-scientific-review-003`. Actual scientific performance remains
+pending at admission.
+
+Final source-boundary update: the selective v2 collector still omitted implicit
+package initialization. Exact queued077/076 were therefore retired, again with
+no model wire, agent journal or physical output, as preserved in
+`reports/adaptive-package-admission-retirement-001`. The final v3 collector uses
+the simpler conservative boundary: every owned Python source under `labenv/`,
+`scripts/`, `integrations/` and the project root, including package initializers.
+Actor088 freezes **482 application sources and22 inputs** at
+`reports/adaptive-scientific-campaign-003`; strict reviewer089 freezes484 sources
+and waits its exact exit at `reports/adaptive-scientific-review-004`. Source
+inventory membership is fixed before inference; every captured byte remains
+bound. Later unrelated version files are not scientific inputs to this actor.
+Installed SDK/model runtime and actual per-child native evidence remain separate
+boundaries. Three whole-application snapshot tests pass. These provenance repairs
+establish no scientific benefit and migrate no choices or results.
 
 ## What a collaborator should be able to answer immediately
 

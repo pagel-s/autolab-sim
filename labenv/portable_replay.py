@@ -84,7 +84,42 @@ def evidence_names(value):
     return names
 
 
-def export_bundle(root, destination, *, cases=DEFAULT_CASES):
+def scientific_payloads(root, report, cases):
+    """Bind a human-only arithmetic projection to its receipts and exact inputs."""
+    root = Path(root).resolve()
+    report = Path(report).resolve()
+    relative = str(report.relative_to(root))
+    safe_path(root, relative)
+    raw = report.read_bytes()
+    value = json.loads(raw)
+    qualification_path = report.with_name('qualification.json')
+    qualification = json.loads(qualification_path.read_text())
+    if (qualification.get('status') != 'passed' or qualification.get('projection_integrity_passed') is not True
+            or qualification.get('projection_sha256') != digest(raw)):
+        raise ValueError('Scientific explanation needs its bound successful projection receipt')
+    if value.get('schema_version') != 'scientific-consequences-1' or value.get('evaluator_only') is not True or value.get('never_agent_input') is not True:
+        raise ValueError('Only an explicitly evaluator-only scientific explanation is admitted')
+    if set(value.get('runs', {})) != set(cases):
+        raise ValueError('Scientific explanation cases differ from the replay')
+    guards = {}
+    for name, sha in qualification['source_sha256'].items():
+        path = safe_path(root, name)
+        if digest(path.read_bytes()) != sha:
+            raise ValueError('Scientific explanation source changed: ' + name)
+        guards[name] = sha
+    for run, payload in value['runs'].items():
+        if (payload.get('run') != run or payload.get('evaluator_only') is not True
+                or payload.get('never_agent_input') is not True
+                or [w['world'] for w in payload.get('worlds', [])] != list(range(4))):
+            raise ValueError('Scientific explanation run or world boundary is invalid')
+        for name, sha in payload['input_sha256'].items():
+            if digest(safe_path(root, name).read_bytes()) != sha:
+                raise ValueError('Scientific explanation input changed: ' + name)
+            guards[name] = sha
+    return value, qualification, guards
+
+
+def export_bundle(root, destination, *, cases=DEFAULT_CASES, scientific_report=None):
     from . import program_observer as observer
     root, destination = Path(root).resolve(), Path(destination).resolve()
     if not cases or len(set(cases)) != len(cases) or any(not observer.RUN.fullmatch(case) for case in cases):
@@ -109,6 +144,19 @@ def export_bundle(root, destination, *, cases=DEFAULT_CASES):
     def endpoint(path, value, query=None):
         manifest['routes'][route_key(path, query)] = add(encoded(value), 'application/json', '.json')
     aliases = set()
+    scientific_guards = {}
+    if scientific_report is not None:
+        scientific_report = Path(scientific_report).resolve()
+        scientific, qualification, scientific_guards = scientific_payloads(root, scientific_report, cases)
+        aliases.update((str(scientific_report.relative_to(root)), str(scientific_report.with_name('qualification.json').relative_to(root))))
+        for run, payload in scientific['runs'].items():
+            endpoint('/api/scientific-consequence', payload, dict(run=run))
+            aliases.update(evidence_names(payload))
+        manifest['scientific_consequence'] = dict(
+            evaluator_only=True, never_agent_input=True, recorded_final_outcomes=True,
+            scope=scientific['scope'], projection_source=str(scientific_report.relative_to(root)),
+            qualification_source=str(scientific_report.with_name('qualification.json').relative_to(root)),
+            projection_sha256=qualification['projection_sha256'], source_sha256=qualification['source_sha256'])
     for case in cases:
         summary = None
         for world in range(4):
@@ -185,6 +233,14 @@ def export_bundle(root, destination, *, cases=DEFAULT_CASES):
         if old not in js:
             raise ValueError('Portable frontend adaptation no longer matches its source: ' + old)
         js = js.replace(old, new)
+    if scientific_report is not None:
+        marker = 'function share(){historyReplace();}'
+        if marker not in js or '<main>' not in html or '</head>' not in html:
+            raise ValueError('Scientific explanation integration no longer matches its source')
+        js = js.replace(marker, "function share(){historyReplace();globalThis.dispatchEvent(new CustomEvent('autolab-replay-selection',{detail:{run,world,phase}}));}")
+        html = html.replace('</head>', '<link rel="stylesheet" href="/scientific-consequences.css"></head>')
+        html = html.replace('<main>', '<section id="scientificConsequences" class="science-consequence" aria-live="polite"><p>Loading recorded final scientific consequences…</p></section><main>')
+        html = html.replace('<script type="module" src="/programs.js"></script>', '<script type="module" src="/portable-scientific-consequences.js"></script><script type="module" src="/programs.js"></script>')
     static = {
         '/': (html.encode(), 'text/html; charset=utf-8', '.html'),
         '/programs.html': (html.encode(), 'text/html; charset=utf-8', '.html'),
@@ -198,6 +254,11 @@ def export_bundle(root, destination, *, cases=DEFAULT_CASES):
         ('/three.LICENSE', 'vendor/three.LICENSE', 'text/plain; charset=utf-8', '.txt'),
     ):
         static[route] = ((root / 'viewer' / file).read_bytes(), mime, suffix)
+    if scientific_report is not None:
+        for name, mime, suffix in (('scientific-consequences.js', 'text/javascript; charset=utf-8', '.js'),
+                                   ('scientific-consequences.css', 'text/css; charset=utf-8', '.css'),
+                                   ('portable-scientific-consequences.js', 'text/javascript; charset=utf-8', '.js')):
+            static['/' + name] = ((root / 'viewer' / name).read_bytes(), mime, suffix)
     for route, (raw, mime, suffix) in static.items():
         manifest['routes'][route] = add(raw, mime, suffix)
     runtime = Path(__file__).read_bytes()
@@ -213,9 +274,12 @@ def export_bundle(root, destination, *, cases=DEFAULT_CASES):
         (destination / name).write_bytes(raw)
         manifest['files'][name] = dict(sha256=digest(raw), bytes=len(raw), mime=mime)
     manifest['original_evidence_sha256'] = source_hashes
-    manifest['export_source_sha256'] = {name: digest((root / name).read_bytes()) for name in (
+    export_sources = [
         'labenv/portable_replay.py', 'labenv/program_observer.py', 'labenv/room_observer.py',
-        'viewer/programs.html', 'viewer/programs.js', 'viewer/program-evidence.js', 'viewer/program-scene.js', 'viewer/programs.css')}
+        'viewer/programs.html', 'viewer/programs.js', 'viewer/program-evidence.js', 'viewer/program-scene.js', 'viewer/programs.css']
+    if scientific_report is not None:
+        export_sources += ['viewer/scientific-consequences.js', 'viewer/scientific-consequences.css', 'viewer/portable-scientific-consequences.js']
+    manifest['export_source_sha256'] = {name: digest((root / name).read_bytes()) for name in export_sources}
     raw_manifest = encoded(manifest)
     (destination / 'manifest.json').write_bytes(raw_manifest)
     (destination / 'MANIFEST.sha256').write_text(digest(raw_manifest) + '\n')
@@ -223,6 +287,8 @@ def export_bundle(root, destination, *, cases=DEFAULT_CASES):
     # Ensure export did not modify or race its original evidence.
     if any(digest((root / name).read_bytes()) != sha for name, sha in source_hashes.items()):
         raise ValueError('Original evidence changed during export')
+    if any(digest(safe_path(root, name).read_bytes()) != sha for name, sha in scientific_guards.items()):
+        raise ValueError('Scientific explanation evidence or source changed during export')
     return dict(status='exported_and_verified', manifest_sha256=digest(raw_manifest), cases=manifest['cases'],
                 unique_files=len(manifest['files']), evidence_aliases=len(manifest['aliases']), routes=len(manifest['routes']),
                 bytes=sum(meta['bytes'] for meta in manifest['files'].values()), recorded_only=True,

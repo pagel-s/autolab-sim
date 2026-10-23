@@ -21,11 +21,19 @@ RECEIPTS = (
     ('unchanged_model_program', 'native-room-model-program-001/execution/program-audit.json'),
     ('native_model_campaign', 'native-quantized-program-campaign-001/campaign.json'),
     ('native_campaign_assessment', 'native-quantized-program-review-002/qualification.json'),
-    ('native_arena_managers', 'native-furnished-manager-001/qualification.json'),
-    ('native_arena_isolation', 'native-furnished-manager-isolation-001/qualification.json'),
+    ('native_arena_managers', 'native-furnished-manager-003/qualification.json'),
+    ('native_arena_isolation', 'native-furnished-manager-isolation-003/qualification.json'),
+    ('native_furnished_workflow', 'native-furnished-workflow-004/qualification.json'),
+    ('native_interactive_skills', 'native-furnished-interactive-002/qualification.json'),
+    ('native_token_integrity', 'native-token-integrity-001/qualification.json'),
+    ('strict_native_campaign', 'native-quantized-program-review-003/qualification.json'),
+    ('adaptive_campaign', 'adaptive-scientific-campaign-003/run.json'),
+    ('adaptive_strict_assessment', 'adaptive-scientific-review-004/qualification.json'),
+    ('paired_visual_science', 'structured-visual-science-001/run.json'),
+    ('scientific_consequence_explainer', 'scientific-consequence-003/qualification.json'),
     ('mpm_convergence', 'mpm-gs-convergence-001/run.json'),
     ('biology_repeat', 'biology-agent-repeat-002/run.json'),
-    ('portable_correspondence', 'portable-replay-assessment-001/qualification.json'),
+    ('portable_correspondence', 'portable-replay-assessment-003/qualification.json'),
 )
 
 

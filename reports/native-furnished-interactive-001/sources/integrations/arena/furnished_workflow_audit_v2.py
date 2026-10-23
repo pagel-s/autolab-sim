@@ -1,0 +1,102 @@
+"""Stricter independent receipt/measurement lineage for the frozen native v1 run.
+
+This assessor does not change execution evidence or upgrade its missing reset
+measurement-lineage snapshots. Actual physics qualification requires actual run
+records and the original independently recomputed numerical/contact checks.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from .furnished_workflow_audit_v1 import audit as original_audit
+
+
+def positive(value):
+    return type(value) in (int, float) and math.isfinite(value) and value > 0
+
+
+def episode_lineage_checks(episode, network):
+    """Recompute lineage and chronology; never trust a producer's valid flag."""
+    checks = {}
+    try:
+        world, epoch, events = episode['id'], episode['epoch'], episode['events']
+        checks['event_world_and_epoch_are_exact'] = bool(events) and all(
+            e.get('world') == world and e.get('epoch') == epoch for e in events)
+        checks['event_steps_are_finite_and_monotonic'] = all(
+            type(e.get('step')) is int and e['step'] >= 0 for e in events) and all(
+            b['step'] >= a['step'] for a, b in zip(events, events[1:]))
+        indices = lambda outcome: [i for i, e in enumerate(events) if e.get('outcome') == outcome]
+        masses, accepts, assays, submits = map(indices, ('mass', 'result_accepted', 'assay', 'assay_submitted'))
+        grasps, lifts, deposits, completes = map(indices, ('bilateral_grasp', 'lift_verified', 'verified_deposit', 'workflow_complete'))
+        checks['exact_terminal_and_device_event_counts'] = len(accepts) == len(assays) == len(submits) == len(completes) == 1 and len(masses) >= 2
+        checks['custody_events_are_three_ordered_transfers'] = len(grasps) == len(lifts) == len(deposits) == 3 and all(
+            grasps[k] < lifts[k] < deposits[k] and (k == 0 or deposits[k - 1] < grasps[k]) for k in range(3))
+        if not checks['exact_terminal_and_device_event_counts'] or not checks['custody_events_are_three_ordered_transfers']:
+            return checks
+        ai, si, ji = accepts[0], assays[0], submits[0]
+        before = [i for i in masses if i < ai]
+        checks['acceptance_follows_latest_actual_balance_and_completed_assay'] = bool(before) and ji < si < ai and max(masses) < ai
+        if not before:
+            return checks
+        mi = before[-1]
+        mass, accept, assay, submitted = (events[i] for i in (mi, ai, si, ji))
+        result, parameters = assay['result'], submitted['parameters']
+        evaluation = episode['terminal_evaluation']
+        checks['accepted_mass_is_exact_latest_measurement'] = positive(mass['mass_kg']) and accept['mass_kg'] == mass['mass_kg'] == evaluation['measured_mass_kg']
+        revision, lineage = 0, True
+        for event in events[:ai + 1]:
+            kind = event.get('outcome')
+            if kind == 'support_withdrawal_started':
+                revision += 1
+            if kind in ('mass', 'support_observation', 'support_withdrawal_started', 'support_withdrawal_completed', 'support_withdrawal_no_effect', 'result_accepted'):
+                lineage = lineage and event.get('revision') == revision
+        checks['support_revisions_follow_actual_interventions'] = lineage and mass['revision'] == accept['revision'] == evaluation['revision'] == revision
+        checks['no_consequential_intervention_after_accepted_reading'] = not any(
+            e.get('outcome') == 'support_withdrawal_started' for e in events[mi + 1:ai + 1])
+        checks['job_specimen_and_epoch_match_exactly'] = (
+            submitted['job_id'] == assay['job_id'] == evaluation['job_id']
+            and submitted['job_id'].startswith(f'world-{world}-epoch-{epoch}-job-')
+            and parameters['specimen_id'] == result['specimen_id'] == f'world-{world}-epoch-{epoch}-specimen')
+        checks['accepted_energy_is_exact_actual_assay'] = positive(result['elastic_strain_energy_J']) and accept['energy_J'] == result['elastic_strain_energy_J'] == evaluation['elastic_energy_J']
+        truth = evaluation['true_body_mass_kg']
+        checks['scientific_mass_error_is_recomputed'] = positive(truth) and math.isclose(
+            evaluation['relative_mass_error'], abs(mass['mass_kg'] / truth - 1), rel_tol=1e-12, abs_tol=1e-15)
+        checks['fresh_job_uses_actual_loaded_mass_and_dimensions'] = parameters['mass_kg'] == truth and result['dimensions_m'] == parameters['dimensions_m'] and result['max_strain'] == parameters['max_strain']
+        checks['physically_released_custody_precedes_each_device'] = deposits[0] < mi < grasps[1] < deposits[1] < ji < si < ai < grasps[2] < deposits[2] < completes[0]
+        archive = network['spatial_instrument']['archive_station']
+        target = next(s['sample_position_m'] for s in network['stations'] if s['id'] == archive)
+        checks['archive_is_bound_to_final_measured_position_and_step'] = (
+            events[completes[0]]['archive_station'] == events[deposits[-1]]['station'] == archive
+            and episode['completed_step'] == events[completes[0]]['step']
+            and math.dist(episode['final_sample_position_m'], target) <= .01
+            and math.dist(events[deposits[-1]]['sample_position_m'], target) <= .01)
+    except (KeyError, IndexError, TypeError, ValueError, OverflowError):
+        checks['complete_well_formed_lineage_record'] = False
+    return checks
+
+
+def audit(folder, root):
+    folder, root = Path(folder).resolve(), Path(root).resolve()
+    result = original_audit(folder, root)
+    record = json.loads((folder / 'execution.json').read_text())
+    network = json.loads((folder / 'network.json').read_text())
+    for episode in record['completed_episodes']:
+        prefix = f"world-{episode['id']}-epoch-{episode['epoch']}:strict:"
+        for name, passed in episode_lineage_checks(episode, network).items():
+            result['checks'].append(dict(name=prefix + name, passed=bool(passed)))
+        submitted = [e for e in episode['events'] if e.get('outcome') == 'assay_submitted']
+        assays = [e for e in episode['events'] if e.get('outcome') == 'assay']
+        if len(submitted) != 1 or len(assays) != 1:
+            continue
+        trace = json.loads(Path(assays[0]['result']['trace_artifact']).read_text())
+        result['checks'].append(dict(name=prefix + 'trace_specimen_matches_actual_submission',
+            passed=trace.get('specimen_id') == submitted[0]['parameters']['specimen_id']))
+    passed = all(c['passed'] for c in result['checks'])
+    result.update(status='passed' if passed else 'failed_checks', native_complete_bounded_workflow_qualified=passed,
+                  neighbor_measurement_lineage_qualified=False,
+                  missing_evidence=['v1 reset records have no explicit neighboring mass/assay before/after snapshots'],
+                  assessor_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), scope=__doc__)
+    return result

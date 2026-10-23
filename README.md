@@ -17,7 +17,7 @@ accepted or rejected conclusion, so that distinction can be examined and scored.
   two valid and two invalid conclusions. This view runs without Isaac, a GPU or a
   model server. It is explicitly replay.
 - **[Native-model control room](http://127.0.0.1:8801/?run=native-quantized-program-campaign-001&phase=rehearsal-000&world=0):**
-  current actual local 30B-selected rehearsal, public observations, authored
+  actual local30B-selected rehearsals, public observations, authored
   program, actual robot poses and recorded native deformation snapshots.
   It is read-only; missing or unfinished evidence is shown as pending.
 
@@ -51,16 +51,24 @@ reference skills, privileged odometry and IK; this is not learned general contro
 | Conditional engineering-reference program 002 | Four valid archives in four fresh rooms | A bounded physically executed scientific recovery path works |
 | Unchanged local-model program 001 | Two valid/two invalid conclusions, all four archived | Operational completion alone does not protect scientific validity |
 | Actual local 4B rehearsal campaign001 | Two fresh four-room rehearsals; decision budget exhausted | No revised/finalized program or final evaluation; no benefit claim |
-| Actual native 30B campaign001 | Fresh rehearsal selected and physically executing | Request/inference is real; scientific result is pending |
+| Actual native 30B campaign001 | Two fresh physical rehearsals completed; evidence inspection ongoing | Request/inference is real; scientific result is pending |
+| Native grounded Arena controls/isolation003 |13+30checks passed;8control episodes | Fullnative scientific workflow and explicit-action qualification remain pending |
 | Biology optical 002 | Ten physical device-job checks passed,39 wells / 78 technical reads | Finite reader jobs; not78 new independent preparations |
 | MPM GS refinement001 | Failed original duplicate/work-sensitivity gates | Advanced plasticity remains numerically unqualified |
-| Portable replay assessment001 |284 independent checks passed across eight worlds | Byte/scene/trajectory/material/outcome correspondence; not new execution |
-| Software qualification 150 |766 tests passed, unchanged sources | Latest stable full-suite qualification.151 ran802 tests without test failures but failed source stability during development |
+| Portable replay assessment003 |299 independent checks passed across eight worlds | Byte/scene/trajectory/material/outcome correspondence; not new execution |
+| Software qualification152 |878tests passed, unchanged source membership and bytes | Zero failures/errors/skips.151 remains a preserved source-stability failure |
 
 **Open central result:** a real agent must use fresh rehearsal evidence to make a
 useful revision and then protect its conclusion in a separate physical evaluation.
 We have not demonstrated rehearsal benefit, general perception-based manipulation,
 useful Cosmos recovery, empirical predictive fidelity or arbitrary lab layouts.
+
+A separate native30B biology agent has also selected and physically completed a
+new independent plate preparation (12device checks passed). Its scientific
+decision/repeat campaign remains open. Portable replay now explains the actual
+measurement consequence with every case visible: accepted versus independently
+recorded body mass, and resulting elastic energy per mass. This is evaluator-only
+post-hoc evidence, never an agent observation or a benefit estimate.
 
 ## Start here
 
@@ -71,6 +79,9 @@ useful Cosmos recovery, empirical predictive fidelity or arbitrary lab layouts.
 - [Fresh physical rehearsal](docs/fresh-program-rehearsal.md)
 - [Actual native local-model campaign](docs/native-model-rehearsal.md)
 - [Native furnished Arena managers](docs/native-furnished-managers.md)
+- [Native full workflow](docs/native-furnished-workflow.md)
+- [Explicit per-world scientific skills](docs/native-interactive-skills.md)
+- [Budgeted adaptive scientific campaign](docs/adaptive-scientific-campaign.md)
 - [Biology agent-selected independent repeats](docs/biology-agent-repeat-campaign.md)
 - [Numerical materials diagnostics](docs/mpm-rheology-isolation.md)
 - [Historical development snapshots](README-development-history.md)

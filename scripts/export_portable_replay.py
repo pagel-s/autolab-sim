@@ -17,11 +17,12 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--report', required=True, type=Path)
     parser.add_argument('--case', action='append')
+    parser.add_argument('--scientific-report', type=Path, help='Bound evaluator-only scientific-consequences projection')
     args = parser.parse_args()
     args.report.mkdir(parents=True, exist_ok=False)
     result = dict(status='failed', recorded_only=True, gpu_physics_started=False)
     try:
-        result.update(export_bundle(ROOT, args.output, cases=tuple(args.case or DEFAULT_CASES)))
+        result.update(export_bundle(ROOT, args.output, cases=tuple(args.case or DEFAULT_CASES), scientific_report=args.scientific_report))
         shutil.copyfile(args.output / 'manifest.json', args.report / 'manifest.json')
         shutil.copyfile(args.output / 'MANIFEST.sha256', args.report / 'MANIFEST.sha256')
         for name in ('labenv/portable_replay.py', 'scripts/export_portable_replay.py', 'scripts/serve_portable_replay.py'):

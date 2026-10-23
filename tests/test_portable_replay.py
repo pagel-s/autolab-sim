@@ -9,7 +9,7 @@ import unittest
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from labenv.portable_replay import SCHEMA, digest, encoded, handler_for, recorded_state, safe_path, verify_bundle
+from labenv.portable_replay import SCHEMA, digest, encoded, handler_for, recorded_state, safe_path, scientific_payloads, verify_bundle
 
 
 def tiny_bundle(root):
@@ -29,6 +29,39 @@ def tiny_bundle(root):
 
 
 class PortableReplayTests(unittest.TestCase):
+    def test_scientific_projection_refuses_changed_inputs_or_agent_visible_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            report = root / 'reports/science/projection.json'
+            report.parent.mkdir(parents=True)
+            source = root / 'source.py'
+            source.write_text('source')
+            original = root / 'reports/science/original.json'
+            original.write_bytes(encoded(dict(mass=0.008)))
+            payload = dict(run='case', evaluator_only=True, never_agent_input=True,
+                           worlds=[dict(world=i) for i in range(4)],
+                           input_sha256={'reports/science/original.json': digest(original.read_bytes())})
+            projection = dict(schema_version='scientific-consequences-1', evaluator_only=True,
+                              never_agent_input=True, runs={'case': payload})
+            def save():
+                report.write_bytes(encoded(projection))
+                report.with_name('qualification.json').write_bytes(encoded(dict(status='passed', projection_integrity_passed=True,
+                    projection_sha256=digest(report.read_bytes()), source_sha256={'source.py': digest(source.read_bytes())})))
+            save()
+            self.assertEqual(scientific_payloads(root, report, ['case'])[0], projection)
+            original.write_bytes(encoded(dict(mass=0.009)))
+            with self.assertRaisesRegex(ValueError, 'input changed'):
+                scientific_payloads(root, report, ['case'])
+            original.write_bytes(encoded(dict(mass=0.008)))
+            projection['runs']['case']['never_agent_input'] = False
+            save()
+            with self.assertRaisesRegex(ValueError, 'boundary is invalid'):
+                scientific_payloads(root, report, ['case'])
+            projection['runs']['case']['never_agent_input'] = True
+            save()
+            with self.assertRaisesRegex(ValueError, 'cases differ'):
+                scientific_payloads(root, report, ['another'])
+
     def test_recording_projection_clears_liveness_without_mutating_science(self):
         original = dict(owner_verified=True, native_runtime=dict(verified=True, worker=dict(pid=123)),
                         native_wire=dict(current_service_identity_verified=True),

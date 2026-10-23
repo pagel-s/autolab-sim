@@ -99,6 +99,19 @@ def main():
                     check(f'exact_native_material_snapshots:{run}:{world}:{job["id"]}', actual == encoded(expected), frames=len(expected['frames']))
         check('separate_reference_valid4_and_model_valid2_invalid2_preserved',
               [(case['valid'], case['invalid'], case['unscored']) for case in manifest['cases']] == [(4, 0, 0), (2, 2, 0)])
+        if supplement := manifest.get('scientific_consequence'):
+            from labenv.scientific_consequences import project_run
+            projection = json.loads((ROOT / supplement['projection_source']).read_text())
+            check('scientific_explanation_is_evaluator_only', supplement['evaluator_only'] is True and supplement['never_agent_input'] is True)
+            for case in manifest['cases']:
+                run = case['id']
+                raw = request('/api/scientific-consequence?' + urlencode(dict(run=run)))[1]
+                check('exact_projection:' + run, raw == encoded(projection['runs'][run]))
+                check('independently_reconstructed_scientific_arithmetic:' + run, raw == encoded(project_run(ROOT, run)))
+            html = request('/')[1].decode()
+            js = request('/programs.js')[1].decode()
+            check('portable_scientific_panel_is_connected', 'id="scientificConsequences"' in html
+                  and '/portable-scientific-consequences.js' in html and "new CustomEvent('autolab-replay-selection'" in js)
         check('final_manifest_and_all_files_unchanged', verify_bundle(args.bundle) == manifest)
         result.update(status='passed', manifest_sha256=pin, checked_routes=len(manifest['routes']),
                       checked_source_aliases=len(manifest['aliases']), cases=manifest['cases'],

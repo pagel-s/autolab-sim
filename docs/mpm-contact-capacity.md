@@ -48,9 +48,49 @@ are reproducible intermediates, not experimental evidence to publish.
 
 ## Reserved full-cycle comparison
 
-Owner **051**, `reports/development-owned-qualification-051/launch.json`, is
-verified waiting after owner 047's original GS convergence matrix. Its source
-and design are frozen at `reports/mpm-contact-capacity-cycles-001`.
+Owners **047** and **051** were deliberately stopped while still queued to
+prioritize actual scientific decisions and the full native room port. Exact
+supervisor/child generations, absence of GPU workers, and interrupted terminal
+receipts are preserved in `reports/queue-priority-science-001`. Their frozen
+sources and designs remain at `reports/mpm-gs-convergence-001` and
+`reports/mpm-contact-capacity-cycles-001`; neither is a completed numerical run.
+
+Fresh owner **068** runs the identical GS convergence matrix after exact owners
+053, 057, 060 and 066 have exited. Fresh owner **069** runs the identical
+contact-capacity cycle comparison after those owners and 068. At admission both
+were verified waiting after 053, with **no numerical child started**. Consult
+their barrier `runtime.json` for current execution state. The fresh output paths
+are `reports/mpm-gs-convergence-002` and
+`reports/mpm-contact-capacity-cycles-002`.
+
+The new `mpm_priority_barrier` wrapper freezes original application/SDK byte
+hashes, original designs, predecessor evidence and each exact dependency launch
+record before waiting. It supervises the unchanged runner as a separately owned
+child and checks that the generated numerical design remains byte-identical.
+Three boundary tests cover all-owner ordering, source/dependency substitution
+refusal, and numerical-limit substitution refusal. Owner exit establishes
+resource ordering only; each numerical assessor still decides its own result.
+
+Subsequent scheduling update: owners 068 and 069 were also deliberately retired
+while waiting, before any numerical child started, so they could not advance on
+the intentional retirement of the original zero-work adaptive actor060. That
+source-admission repair and exact owner interruptions are preserved in
+`reports/adaptive-source-admission-retirement-001`. Fresh numerical admissions
+078/079 are held until the new native full-port and interactive admissions exist,
+so their explicit resource dependencies can include those higher-value runs.
+Their numerical sources, SDK, inputs and response limits remain unchanged; this
+is resource ordering rather than a changed material hypothesis or a completed
+numerical result.
+
+Fresh owners **078/079** are now admitted after the final higher-value source
+admissions. Owner078 (`reports/development-owned-qualification-078/launch.json`)
+waits exact owners044, 053, 057, 087, 086 and 088 before the unchanged matrix;
+owner079 waits those owners and078 before the unchanged capacity cycles.
+At admission both were verified waiting044 with **no numerical child started**.
+Their future output paths are `reports/mpm-gs-convergence-003` and
+`reports/mpm-contact-capacity-cycles-003`. Their frozen barrier admissions retain
+the original047/051 source/design/SDK hashes and both rounds of intentional
+queued-retirement lineage. Exit still establishes resource ordering only.
 
 The new process module is a versioned derivative. It differs from
 `mpm_compression.py` only in its description and accepted capacity selectors;

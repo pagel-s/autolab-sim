@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "command": [
+        "/home/sebastian/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/portable_replay_world_selection.mjs",
+        "outputs/portable-replay-004"
+      ],
+      "returncode": 0,
+      "output": "check-0.log"
+    },
+    {
+      "command": [
+        "/home/sebastian/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/portable_replay_scientific_selection.mjs",
+        "outputs/portable-replay-004"
+      ],
+      "returncode": 0,
+      "output": "check-1.log"
+    },
+    {
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+        "-m",
+        "unittest",
+        "tests.test_portable_replay"
+      ],
+      "returncode": 0,
+      "output": "check-2.log"
+    }
+  ],
+  "earlier_sandbox_socket_attempt": {
+    "status": "blocked_by_filesystem_sandbox",
+    "error": "PermissionError: [Errno 1] Operation not permitted",
+    "full_host_suite_rerun": true
+  },
+  "source_sha256": {
+    "tests/test_portable_replay.py": "e7dc4621908d977d2dfe53c5ee83a6042a8eff419ca1ff2bb1c7193866745214",
+    "tests/portable_replay_world_selection.mjs": "e6da1ecd91d2f5363f95ab01852148bec7a22e667143fd4b3b8134238ee2890f",
+    "tests/portable_replay_scientific_selection.mjs": "80a7df8921ed285f46018ff940db4e2bb19e773c0c770dc7be06e1b766bca29e",
+    "viewer/portable-scientific-consequences.js": "d71e79162d899544249cad9d623e67b45a877a3aa1f0b654cbddc3bc50870e79"
+  }
+}
