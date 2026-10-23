@@ -47,25 +47,7 @@ class IsaacBackend:
         self.injected = False
         self.physics_steps = 0
         self.measurements = []
-        self.sources = {}
-        self.sample_sources = {}
-        for sample_config in config['samples']:
-            bound = {}
-            for step, provider in {**config['providers'], **sample_config.get('providers', {})}.items():
-                if provider['kind']=='bear_record':
-                    bound[step] = RecordedCompression(**{k:v for k,v in provider.items() if k!='kind'})
-                elif provider['kind']=='cell_free_record': bound[step] = RecordedPlate()
-                elif provider['kind']=='cell_free_controls': bound[step] = ControlledPlate(provider['lysate'])
-            self.sample_sources[sample_config['id']] = bound
-        for step, provider in config['providers'].items():
-            if provider['kind'] == 'bear_record':
-                self.sources[step] = RecordedCompression(**{k:v for k,v in provider.items() if k!='kind'})
-            elif provider['kind'] == 'cell_free_record':
-                self.sources[step] = RecordedPlate()
-            elif provider['kind'] == 'cell_free_controls':
-                self.sources[step] = ControlledPlate(provider['lysate'])
-            elif provider['kind'] not in ('support_force', 'programmed_exposure'):
-                raise ValueError('unsupported outcome provider')
+        self.configure_sources(config)
         if self.world is not None:
             self.world.stop()
             self.world.clear()
@@ -171,6 +153,25 @@ class IsaacBackend:
         self.sample = self.sample_prims[sid]
         self.contacts = self.sample_contacts[sid]
         self.sources = self.sample_sources[sid]
+        self.active_providers = self.sample_providers[sid]
+
+    def configure_sources(self, config):
+        """Bind per-sample outcomes before physics; reader steps share scan state."""
+        from .biology_optical import optical_sources
+        self.sample_sources = {};self.sample_providers = {}
+        for sample in config['samples']:
+            providers = {**config['providers'], **sample.get('providers', {})}
+            bound = optical_sources(providers)
+            for step, provider in providers.items():
+                kind = provider['kind']
+                if kind == 'bear_record':bound[step] = RecordedCompression(**{k:v for k,v in provider.items() if k!='kind'})
+                elif kind == 'cell_free_record':bound[step] = RecordedPlate()
+                elif kind == 'cell_free_controls':bound[step] = ControlledPlate(provider['lysate'])
+                elif kind not in ('cell_free_optical','support_force','programmed_exposure'):
+                    raise ValueError('unsupported outcome provider')
+            self.sample_sources[sample['id']] = bound;self.sample_providers[sample['id']] = providers
+        first = config['samples'][0]['id']
+        self.sources = self.sample_sources[first];self.active_providers = self.sample_providers[first]
 
     def check_contacts(self):
         forces = np.linalg.norm(self.robot_contacts.get_contact_force_matrix(dt=1/240),axis=-1)
@@ -353,7 +354,7 @@ class IsaacBackend:
 
     def duration(self, step):
         source = self.sources.get(step)
-        return source.curve[-1][0] if isinstance(source, RecordedCompression) else self.config['providers'][step].get('duration_s', 0.)
+        return source.curve[-1][0] if isinstance(source, RecordedCompression) else self.active_providers[step].get('duration_s', 0.)
 
     def await_job(self, seconds):
         self.record('instrument_wait',duration_s=seconds,clock_mode='discrete_event_replay')
@@ -361,10 +362,10 @@ class IsaacBackend:
 
     def result(self, sid, step, jid, device):
         self.select_sample(sid)
-        kind = self.config['providers'][step]['kind']
-        if kind in ('bear_record','cell_free_record','cell_free_controls'): return self.sources[step].result(sid,jid)
+        kind = self.active_providers[step]['kind']
+        if kind in ('bear_record','cell_free_record','cell_free_controls','cell_free_optical'): return self.sources[step].result(sid,jid)
         if kind == 'programmed_exposure':
-            p = self.config['providers'][step]
+            p = self.active_providers[step]
             return dict(sample_id=sid, job_id=jid, provenance='simulated_sensor',
                         programmed_temperature_C=p['temperature_C'], programmed_duration_s=p['duration_s'],
                         limitation='Programmed discrete-event exposure; no thermal or reaction dynamics.')

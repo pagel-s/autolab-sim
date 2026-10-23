@@ -165,6 +165,11 @@ retaining reaction and technical-read ancestry. Its 125 integrity checks and
 twelve independent mutation checks passed; low cross-panel predictive coverage
 keeps empirical fidelity open. These are CPU source/provider checks, not a fresh
 physical biology workflow. The guide includes commands using fresh directories.
+The new optical device-job preset is `configs/biology.optical.environment.json`:
+two original technical scans of one continuously loaded plate, with stable public
+reaction identities and pageable groups. Its physical qualifier uses the fixed-arm
+scene and shared GPU lease. Keep source characterization, physical job execution
+and biological predictive fidelity as separate gates; none implies the others.
 
 For an orbitable native environment, open the [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003). Its [guide](native-room-observer.md) covers geometry export, recorded positions and instrument-state verification. It observes completed evidence; it does not launch live physics.
 

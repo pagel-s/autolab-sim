@@ -1,5 +1,13 @@
 # Autonomous lab benchmark — materials and biology
 
+Finite biological optical scans now work through device jobs and the public API:
+shared reader state across steps, cached completed results, stable opaque reaction
+identities and pageable observation groups. Sample provider overrides control the
+actual source and duration. **Software qualification 131 passed 636 tests**.
+The new fixed-arm two-scan physical qualification is frozen/queued behind the
+existing GPU jobs under owner 033; no new physical outcome is inferred. See the
+[biology source and job guide](docs/biology-repeat-model-validation.md).
+
 The [biology source/acquisition extension](docs/biology-repeat-model-validation.md)
 now matches controls by all sixteen recipe fields and exposes finite original
 optical rereads with reaction/scan ancestry. A completed 12,288-preparation CPU

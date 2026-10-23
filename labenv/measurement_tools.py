@@ -9,7 +9,7 @@ import json
 import hashlib
 
 class PublicMeasurementStore:
-    FIELDS = frozenset(('curve', 'wells', 'formulations'))
+    FIELDS = frozenset(('curve', 'wells', 'formulations', 'groups'))
 
     def __init__(self, *, max_results=128, max_bytes=64*1024*1024):
         if any(type(v) is not int or v <= 0 for v in (max_results, max_bytes)):

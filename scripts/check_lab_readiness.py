@@ -62,6 +62,26 @@ artifact('biology_matched_source_and_optical_ancestry','reports/biology-matched-
 artifact('biology_endpoint_empirical_prediction','reports/biology-matched-auditor-mutations-002/baseline-audit.json',
  lambda d:d.get('empirical_generalization_qualified')is True,
  'The nominal 95% conditional intervals covered 7/52 raw matched recipe groups and 10/44 control-normalized candidates. These correlated source panels do not establish empirical generalization; the existing surrogate remains unvalidated.')
+def biology_optical_jobs_bound(d):
+ folder=ROOT/'reports/biology-optical-jobs-001'
+ if (d.get('status')!='passed'or d.get('physical_device_jobs_qualified')is not True
+     or d.get('empirical_biology_qualified')is not False or d.get('autonomous_decisions_qualified')is not False
+     or d.get('error')is not None or len(d.get('checks',[]))!=10 or not all(c.get('passed')is True for c in d['checks'])
+     or d.get('audit_source_sha256')!=hashlib.sha256((ROOT/'labenv/biology_optical_audit.py').read_bytes()).hexdigest()
+     or not d.get('input_sha256')):return False
+ for name,sha in d['input_sha256'].items():
+  path=(folder/name).resolve()
+  if not path.is_relative_to(folder)or hashlib.sha256(path.read_bytes()).hexdigest()!=sha:return False
+ run=json.loads((folder/'run.json').read_text())
+ for name,sha in {**run['source_sha256'],**run['input_sha256']}.items():
+  path=(ROOT/name).resolve()
+  if not path.is_relative_to(ROOT)or hashlib.sha256(path.read_bytes()).hexdigest()!=sha:return False
+ owner=json.loads((ROOT/'reports/development-owned-qualification-033/command/owner.json').read_text())
+ return (owner.get('status')=='exited'and owner.get('returncode')==0 and owner.get('stopped')is True
+         and owner.get('owned_pid')==run['coordinator_pid']and str(folder)in owner['command']
+         and str(ROOT/'scripts/qualify_biology_optical_jobs.py')in owner['command'])
+artifact('biology_physical_optical_device_jobs','reports/biology-optical-jobs-001/qualification.json',biology_optical_jobs_bound,
+ 'One physically transported prepared plate, driven incubation/reader drawers, two reader jobs while continuously loaded, cached completed-result reads and exact original technical-scan ancestry. Reference controller; no new reactions, kinetics, empirical predictive qualification or autonomous repeat choice.')
 def workspace_probe_bound(d):
  folder=ROOT/'reports'/a.workspace_audit
  if d.get('status')!='passed' or d.get('physical_recovery_qualified')is not False or d.get('scientific_success_qualified')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False

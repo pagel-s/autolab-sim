@@ -12,6 +12,26 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Biology device-job integration, 23 October:** finite source optical scans now
+run through the configurable per-sample provider and public job API. Steps for
+the same panel share scan state; completed-result rereads are cached. Public
+opaque plate/reaction identities survive job changes and overlapping panel views,
+with pageable raw groups. Sample overrides now determine both actual provider
+kind and duration. Seven targeted tests passed, including independent source-CSV
+reconstruction; **full software qualification 131 passed 636 tests**, unchanged
+sources, no failures/errors/skips.
+
+The actual fixed-arm optical qualification is frozen under exact owned supervisor
+**033**, waiting after MPM supervisor **032**. It will transport one plate through
+incubator, two reader jobs while continuously loaded, and archive, with contact,
+drawer, raw-source and public-ancestry checks. **No fresh physical result is claimed.**
+Host observation `development-queue-20261023-003` verified all four OS supervisor
+generations and the unchanged eighteen captured sources/twenty-nine inputs;
+Arena had reached **259,336 shared steps**. Completed biology source increment
+**005a0bc** is pushed. Current readiness records **54 passed, 38 not passed and
+three pending gates out of 95**; a new physical optical-job gate is separate from
+the negative empirical prediction result and from the older biological episodes.
+
 **Biology source and acquisition development, 23 October:** the
 [matched-control extension](biology-repeat-model-validation.md) binds all sixteen
 recipe fields, actual endpoint wells and the five original ordered optical reads.
@@ -857,7 +877,7 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **Parallel laboratories** | Four complete furnished rooms/two epochs passed 395 checks: seven valid archives, one deliberate unscored control and four independent resets. Actual 4B actors completed eight contexts with 649 integrity checks, but all eight tasks exhausted budget unscored. Two external Arena attempts were interrupted; attempt 003 is now physically running with verified process identities | Useful independent scientific decisions, complete upstream runner qualification, larger batches, native Arena manager/action-manager registration and throughput measurements |
 | **GPU scientific simulation** | Online Newton 3D Neo-Hookean elastic deformation/contact jobs run in furnished rooms, including BCC/Schwarz-P architectures, matched mass/inertia, loading, actuation, readouts and native cameras. MPM coordinate controls failed 11/70; divergence is localized in retained traces and nine solver-controlled full cycles are now frozen/queued | Actual solver-control outcomes, MPM numerical recovery/contrast/convergence and native coupling remain unqualified. Architecture-directed adaptive campaigns, empirical grounding, fracture/fluidics and shared deformable manipulation remain open |
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
-| **Biology** | Physical plate workflow plus two fresh physical preparations retain their earlier qualification. New sixteen-field recipe/control matching and finite original optical-read interfaces distinguish wells, scans and preparations. A 12,288-preparation CPU study passed 125 integrity checks and twelve mutation checks, but covered only 7/52 raw and 10/44 normalized matched source means | Empirical predictive fidelity remains open. The four comparison views share two acquisition records; further compatible independent data and preparation/batch uncertainty are needed. New source interfaces need physical qualification. Agent-selected repeat campaigns, liquid handling and kinetics remain open |
+| **Biology** | Physical plate workflow plus two fresh physical preparations retain their earlier qualification. Sixteen-field recipe/control matching and finite optical reads now connect to device jobs, stable public reaction identities and paging. A 12,288-preparation CPU study passed 125 integrity checks and twelve mutation checks, but covered only 7/52 raw and 10/44 normalized matched source means. The new physical two-read job test is frozen/queued | Empirical predictive fidelity remains open. The four comparison views share two acquisition records; further compatible independent data and preparation/batch uncertainty are needed. Complete the new physical qualification. Agent-selected repeat campaigns, liquid handling and kinetics remain open |
 | **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
 | **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 618 tests | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 

@@ -51,6 +51,36 @@ name. The separate stochastic provider retains `simulated_repeat` provenance.
 These new interfaces and this CPU study have not been qualified in a fresh
 physical lab episode; the earlier physical repeats retain their original scope.
 
+The new `cell_free_optical` provider is now connected to per-sample device jobs.
+`configs/biology.optical.environment.json` defines incubation, two reader jobs
+while continuously loaded, and archive. Steps selecting the same panel share
+one finite scanner. A sample's provider overrides determine its actual source
+and job duration; they are not silently replaced by the global provider kind.
+Completed `read_result` calls do not reacquire a scan.
+
+The public response exposes `plate_record_id`, `readout_id`, `scan_index` and
+`groups` with stable reaction identities. The measurement pager supports these
+groups. Opaque plate/well identities remain stable across jobs and overlapping
+panel views; raw source paths, source checksums and source text remain private.
+Values retain `raw_reported` or `instrument_unusable` quality and are not silently
+promoted into processed accepted endpoints. Seven targeted contract tests passed,
+including an independent reconstruction directly from the original CSV bytes.
+
+`scripts/qualify_biology_optical_jobs.py` will exercise these semantics with the
+actual fixed-arm plate scene, driven drawers and contact monitoring. Its separate
+auditor checks three contact transfers, bilateral grasps, supported placements,
+continuous reader loading, the two original scans and cached responses. Sources
+and inputs freeze before its optional exact-owner dependency wait; the GPU lease
+is acquired before starting Isaac. A queued run is not physical qualification.
+It does not test general liquid handling, mobile biology execution, a learned
+controller or scientifically useful agent-selected repeat decisions.
+The declared managed attempt is `reports/biology-optical-jobs-001`, frozen under
+owned supervisor 033 after exact MPM owner 032. Its immutable design captures
+eighteen source files and twenty-nine inputs; live `run.json` and owned exit/log
+remain separate. Host observation verified the actual waiting process generation.
+No physical result is claimed while queued. Full CPU software qualification 131
+passed 636 tests with unchanged sources and no failures, errors or skips.
+
 `reports/biology-matched-auditor-mutations-002` passed twelve checks, including
 nine retained mutations: changed optical values, invented preparations, renamed
 source plates, changed revisions, scans counted as reactions, duplicate preparation
@@ -124,6 +154,21 @@ failures. Source revision `52816965250802a9243183ee391da7c09f08f069` belongs to 
 [author repository](https://github.com/brsynth/active_learning_cell_free/tree/52816965250802a9243183ee391da7c09f08f069)
 for the [published cell-free workflow](https://www.nature.com/articles/s41467-020-15798-5).
 No source is downloaded or substituted automatically.
+
+To qualify the new optical job integration, after the existing GPU queue is clear:
+
+```bash
+taskset -c 16-31 vendor/IsaacLab/.venv/bin/python -X faulthandler \
+  scripts/run_owned_command.py --output reports/biology-optical-owner-local-001 -- \
+  vendor/IsaacLab/.venv/bin/python -X faulthandler \
+  scripts/qualify_biology_optical_jobs.py --output reports/biology-optical-jobs-local-001
+```
+
+This command requires the approved Isaac runtime and the shared GPU lease. It
+freezes configuration, source tables, adapter code and local scene assets before
+starting physics; failures retain an owned exit/log and partial episode when
+available. A fresh output is mandatory. The maintained readiness gate separately
+requires the declared managed run's completed owned exit and independent audit.
 
 To reproduce the earlier ORI-only study:
 

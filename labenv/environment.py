@@ -103,6 +103,9 @@ class LabEnvironment:
         if not j or j['state'] != 'completed':
             raise Rejected('result is not available')
         raw = next(r for r in w.samples[j['sample']].results if r['job_id']==jid)
+        if raw.get('schema_version')=='recorded-plate-acquisition-1':
+            from .biology_optical import public_optical_result
+            return public_optical_result(raw)
         # Only completed measurements are released. Reference parameters, source
         # row, hashes, true state, backend paths and fault labels stay evaluator-only.
         result = {k: deepcopy(raw[k]) for k in ('job_id', 'provenance', 'preparation_id', 'mass_kg', 'curve_columns', 'curve', 'author_reported_toughness_J', 'wells', 'formulations', 'lysate', 'units', 'programmed_temperature_C', 'programmed_duration_s', 'limitation', 'displacement_m', 'elastic_strain_energy_J', 'max_axial_strain', 'within_declared_small_strain_domain') if k in raw}
