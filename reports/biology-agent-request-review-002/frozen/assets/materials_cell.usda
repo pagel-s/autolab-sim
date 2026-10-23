@@ -1,0 +1,157 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "Physics"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Cube "Bench" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.2, 0.24, 0.28)]
+        double size = 1
+        float3 xformOp:scale = (1.8, 1.6, 0.07)
+        double3 xformOp:translate = (0, 0, 0.715)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.2, 0.24, 0.28)]
+        double size = 1
+        float3 xformOp:scale = (5, 5, 0.1)
+        double3 xformOp:translate = (0, 0, -0.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Leg0" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.2, 0.24, 0.28)]
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.06, 0.68)
+        double3 xformOp:translate = (-0.8, -0.7, 0.34)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Leg1" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.2, 0.24, 0.28)]
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.06, 0.68)
+        double3 xformOp:translate = (-0.8, 0.7, 0.34)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Leg2" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.2, 0.24, 0.28)]
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.06, 0.68)
+        double3 xformOp:translate = (0.8, -0.7, 0.34)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Leg3" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.2, 0.24, 0.28)]
+        double size = 1
+        float3 xformOp:scale = (0.06, 0.06, 0.68)
+        double3 xformOp:translate = (0.8, 0.7, 0.34)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "compression" (
+        prepend references = @./compression.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 0.43, 0.75)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "balance" (
+        prepend references = @./balance.usda@
+    )
+    {
+        double3 xformOp:translate = (-0.53, 0.04, 0.75)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "input" (
+        prepend references = @./specimen_rack.usda@
+    )
+    {
+        double3 xformOp:translate = (0.43, -0.1, 0.75)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "output" (
+        prepend references = @./specimen_rack.usda@
+    )
+    {
+        double3 xformOp:translate = (-0.43, -0.38, 0.75)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cube "RobotMountPlate" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.2, 0.24, 0.28)]
+        double size = 1
+        float3 xformOp:scale = (0.16, 0.16, 0.02)
+        double3 xformOp:translate = (0, -0.38, 0.76)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "RobotMount" (
+        customData = {
+            string status = "mount frame only; load supported Franka through Isaac adapter"
+        }
+    )
+    {
+        double3 xformOp:translate = (0, -0.38, 0.77)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "Sample" (
+        prepend references = @./specimen.usda@
+    )
+    {
+        double3 xformOp:translate = (0.43, -0.1, 0.766)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def DomeLight "Light"
+    {
+        float inputs:intensity = 800
+    }
+
+    def Camera "Camera"
+    {
+        float2 clippingRange = (0.01, 100)
+        float focalLength = 24
+        matrix4d xformOp:transform = ( (0.7854916722275356, 0.6188722266035129, 0, 0), (-0.23213984752850358, 0.29463903724771606, 0.9269837802891603, -0), (0.5736845161328943, -0.728138039707135, 0.37510141439458466, 0), (2.6000000000000005, -3.3000000000000003, 2.8000000000000003, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

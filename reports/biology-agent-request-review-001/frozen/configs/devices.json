@@ -1,0 +1,80 @@
+{
+  "balance": {
+    "asset": "balance.usda",
+    "capabilities": [
+      "weigh"
+    ],
+    "accepts": [
+      "specimen"
+    ],
+    "capacity": 1,
+    "load_frame": "Base/Frames/load",
+    "gates": [
+      "sample_stable",
+      "robot_clear",
+      "tare_valid"
+    ],
+    "result": "mass_kg"
+  },
+  "compression": {
+    "asset": "compression.usda",
+    "capabilities": [
+      "compress"
+    ],
+    "accepts": [
+      "specimen"
+    ],
+    "capacity": 1,
+    "load_frame": "Base/Frames/load",
+    "joint": "Joints/crosshead",
+    "gates": [
+      "sample_centered",
+      "robot_clear",
+      "guard_clear",
+      "weighed"
+    ],
+    "result": "force_displacement",
+    "max_force_N": 5000
+  },
+  "incubator": {
+    "asset": "incubator.usda",
+    "capabilities": [
+      "incubate"
+    ],
+    "accepts": [
+      "plate384_carrier"
+    ],
+    "capacity": 1,
+    "load_frame": "Shuttle/Frames/load",
+    "joint": "Joints/shuttle",
+    "gates": [
+      "shuttle_closed",
+      "identity_verified"
+    ],
+    "result": "programmed_exposure",
+    "temperature_C": 30
+  },
+  "reader": {
+    "asset": "reader.usda",
+    "capabilities": [
+      "fluorescence"
+    ],
+    "accepts": [
+      "plate384_carrier"
+    ],
+    "capacity": 1,
+    "load_frame": "Drawer/Frames/load",
+    "joint": "Joints/drawer",
+    "gates": [
+      "drawer_closed",
+      "lid_absent",
+      "incubated",
+      "identity_verified"
+    ],
+    "result": "well_fluorescence",
+    "excitation_nm": 425,
+    "emission_nm": 510,
+    "gain": 50,
+    "reads_per_well": 5
+  }
+}

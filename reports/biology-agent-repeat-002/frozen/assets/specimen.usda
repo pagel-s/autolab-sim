@@ -1,0 +1,322 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    customData = {
+        string asset_id = "specimen"
+        string dimension_status = "reference-inspired; see docs/references.md"
+        string front = "-Y"
+    }
+)
+{
+    def "Looks"
+    {
+        def Material "shell" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            token outputs:surface.connect = </Asset/Looks/shell/Shader.outputs:surface>
+            float physics:dynamicFriction = 0.45
+            float physics:restitution = 0.02
+            float physics:staticFriction = 0.6
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.76, 0.79, 0.8)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "dark"
+        {
+            token outputs:surface.connect = </Asset/Looks/dark/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.055, 0.07, 0.085)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "metal"
+        {
+            token outputs:surface.connect = </Asset/Looks/metal/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.48, 0.53, 0.58)
+                float inputs:metallic = 0.8
+                float inputs:roughness = 0.27
+                token outputs:surface
+            }
+        }
+
+        def Material "blue"
+        {
+            token outputs:surface.connect = </Asset/Looks/blue/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.035, 0.27, 0.42)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "screen"
+        {
+            token outputs:surface.connect = </Asset/Looks/screen/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.015, 0.09, 0.12)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "green"
+        {
+            token outputs:surface.connect = </Asset/Looks/green/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1, 0.8, 0.46)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "red"
+        {
+            token outputs:surface.connect = </Asset/Looks/red/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.75, 0.04, 0.025)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "polymer"
+        {
+            token outputs:surface.connect = </Asset/Looks/polymer/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8, 0.33, 0.08)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "black"
+        {
+            token outputs:surface.connect = </Asset/Looks/black/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.025, 0.028, 0.034)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "Sample" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        bool physics:kinematicEnabled = 0
+        float physics:mass = 0.008
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "platform0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.004
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.018
+            double3 xformOp:translate = (0, 0, 0.002)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "platform1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.004
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.018
+            double3 xformOp:translate = (0, 0, 0.038)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "column0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.03483530104250869
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.002
+            quatf xformOp:orient = (0.97944075, -0.16524918, -0.11570872, 0)
+            double3 xformOp:translate = (0.008052120859954014, 0.00563815572471545, 0.019999999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "column1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.0348353010425087
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.002
+            quatf xformOp:orient = (0.97944075, -0.035030395, -0.19866724, 0)
+            double3 xformOp:translate = (0.0017069311166750898, 0.009680487409339186, 0.019999999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "column2" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.03483530104250869
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.002
+            quatf xformOp:orient = (0.97944075, 0.11570872, -0.16524918, 0)
+            double3 xformOp:translate = (-0.00563815572471545, 0.008052120859954014, 0.019999999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "column3" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.0348353010425087
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.002
+            quatf xformOp:orient = (0.97944075, 0.19866724, -0.035030395, 0)
+            double3 xformOp:translate = (-0.009680487409339186, 0.0017069311166750902, 0.019999999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "column4" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.0348353010425087
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.002
+            quatf xformOp:orient = (0.97944075, 0.16524918, 0.11570872, -0)
+            double3 xformOp:translate = (-0.008052120859954012, -0.00563815572471545, 0.019999999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "column5" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.03483530104250869
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.002
+            quatf xformOp:orient = (0.97944075, 0.035030395, 0.19866724, -0)
+            double3 xformOp:translate = (-0.0017069311166750937, -0.009680487409339186, 0.019999999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "column6" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.0348353010425087
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.002
+            quatf xformOp:orient = (0.97944075, -0.11570872, 0.16524918, 0)
+            double3 xformOp:translate = (0.00563815572471545, -0.008052120859954012, 0.019999999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "column7" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.03483530104250869
+            rel material:binding = </Asset/Looks/polymer>
+            rel material:binding:physics = </Asset/Looks/shell>
+            double radius = 0.002
+            quatf xformOp:orient = (0.97944075, -0.19866724, 0.035030395, 0)
+            double3 xformOp:translate = (0.009680487409339186, -0.0017069311166750937, 0.019999999999999997)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def "Frames"
+        {
+            def Xform "grasp" (
+                customData = {
+                    string frame_role = "grasp"
+                }
+            )
+            {
+                double3 xformOp:translate = (0, 0, 0.02)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "base" (
+                customData = {
+                    string frame_role = "base"
+                }
+            )
+            {
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}
+

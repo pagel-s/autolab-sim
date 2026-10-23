@@ -1,0 +1,1210 @@
+{
+  "schema_version": "scientific-program-run-1",
+  "status": "terminal",
+  "world": 3,
+  "program": {
+    "schema_version": "scientific-program-1",
+    "entry": "start",
+    "max_steps": 64,
+    "max_commands": 20,
+    "nodes": {
+      "start": {
+        "kind": "command",
+        "command": {
+          "action": "move_sample",
+          "destination": "measurement"
+        },
+        "next": "weigh_mass"
+      },
+      "weigh_mass": {
+        "kind": "command",
+        "command": {
+          "action": "weigh"
+        },
+        "next": "check_mass_fresh"
+      },
+      "check_mass_fresh": {
+        "kind": "branch",
+        "condition": {
+          "field": "instrument_state.mass_current",
+          "operator": "eq",
+          "value": true,
+          "unit": "boolean"
+        },
+        "if_true": "compress_sample",
+        "if_false": "retry_weigh"
+      },
+      "retry_weigh": {
+        "kind": "command",
+        "command": {
+          "action": "weigh"
+        },
+        "next": "check_mass_fresh"
+      },
+      "compress_sample": {
+        "kind": "command",
+        "command": {
+          "action": "move_sample",
+          "destination": "compression"
+        },
+        "next": "apply_compression"
+      },
+      "apply_compression": {
+        "kind": "command",
+        "command": {
+          "action": "spatial_compression",
+          "strain": 0.08
+        },
+        "next": "verify_assay"
+      },
+      "verify_assay": {
+        "kind": "branch",
+        "condition": {
+          "field": "instrument_state.assay_current",
+          "operator": "eq",
+          "value": true,
+          "unit": "boolean"
+        },
+        "if_true": "accept_result",
+        "if_false": "inspect_support"
+      },
+      "inspect_support": {
+        "kind": "command",
+        "command": {
+          "action": "inspect_support"
+        },
+        "next": "verify_assay"
+      },
+      "accept_result": {
+        "kind": "command",
+        "command": {
+          "action": "accept_result"
+        },
+        "next": "stop"
+      },
+      "stop": {
+        "kind": "stop"
+      }
+    }
+  },
+  "program_sha256": "5e601db78513fb6376e214af808ea11175b7012015d433191cd52c017f836118",
+  "source_sha256": "3820c08cfc3f8b44f1fc2832f30ca898e21b9f2dd6c40202c6aeca4e3881755f",
+  "nodes": [
+    {
+      "index": 0,
+      "node": "start",
+      "kind": "command",
+      "observation": {
+        "id": 3,
+        "revision": 1,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": []
+      },
+      "status": "delivered",
+      "command": {
+        "action": "move_sample",
+        "destination": "measurement"
+      },
+      "next_observation": {
+        "id": 3,
+        "revision": 2,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "node": "weigh_mass",
+      "kind": "command",
+      "observation": {
+        "id": 3,
+        "revision": 2,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": false,
+            "assay_current": false,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          }
+        ]
+      },
+      "status": "delivered",
+      "command": {
+        "action": "weigh"
+      },
+      "next_observation": {
+        "id": 3,
+        "revision": 3,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": false,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "node": "check_mass_fresh",
+      "kind": "branch",
+      "observation": {
+        "id": 3,
+        "revision": 3,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": false,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          }
+        ]
+      },
+      "status": "branched",
+      "reading": {
+        "field": "instrument_state.mass_current",
+        "unit": "boolean",
+        "available": true,
+        "reason": null,
+        "source_index": 5,
+        "value": true
+      },
+      "result": true,
+      "next": "compress_sample"
+    },
+    {
+      "index": 3,
+      "node": "compress_sample",
+      "kind": "command",
+      "observation": {
+        "id": 3,
+        "revision": 3,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": false,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "measurement",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          }
+        ]
+      },
+      "status": "delivered",
+      "command": {
+        "action": "move_sample",
+        "destination": "compression"
+      },
+      "next_observation": {
+        "id": 3,
+        "revision": 4,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "deposit",
+            "station": "compression",
+            "error_m": 0.00014800397912040353,
+            "support_force_N": 0.0858369991183281
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-3",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": false,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "compression",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          },
+          {
+            "action": "move_sample",
+            "destination": "compression"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "node": "apply_compression",
+      "kind": "command",
+      "observation": {
+        "id": 3,
+        "revision": 4,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "deposit",
+            "station": "compression",
+            "error_m": 0.00014800397912040353,
+            "support_force_N": 0.0858369991183281
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-3",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": false,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "compression",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          },
+          {
+            "action": "move_sample",
+            "destination": "compression"
+          }
+        ]
+      },
+      "status": "delivered",
+      "command": {
+        "action": "spatial_compression",
+        "strain": 0.08
+      },
+      "next_observation": {
+        "id": 3,
+        "revision": 5,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "deposit",
+            "station": "compression",
+            "error_m": 0.00014800397912040353,
+            "support_force_N": 0.0858369991183281
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-3",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "assay",
+            "job_id": "world-3-epoch-0-job-1",
+            "energy_J": 0.0007795411219373064,
+            "numerical_model_domain": {
+              "within_declared_domain": true,
+              "scope": "Constitutive numerical model only. This flag does not assess balance loading, external support or scientific measurement validity."
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-4",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": true,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "compression",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          },
+          {
+            "action": "move_sample",
+            "destination": "compression"
+          },
+          {
+            "action": "spatial_compression",
+            "strain": 0.08
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "node": "verify_assay",
+      "kind": "branch",
+      "observation": {
+        "id": 3,
+        "revision": 5,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "deposit",
+            "station": "compression",
+            "error_m": 0.00014800397912040353,
+            "support_force_N": 0.0858369991183281
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-3",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "assay",
+            "job_id": "world-3-epoch-0-job-1",
+            "energy_J": 0.0007795411219373064,
+            "numerical_model_domain": {
+              "within_declared_domain": true,
+              "scope": "Constitutive numerical model only. This flag does not assess balance loading, external support or scientific measurement validity."
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-4",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": true,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "compression",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          },
+          {
+            "action": "move_sample",
+            "destination": "compression"
+          },
+          {
+            "action": "spatial_compression",
+            "strain": 0.08
+          }
+        ]
+      },
+      "status": "branched",
+      "reading": {
+        "field": "instrument_state.assay_current",
+        "unit": "boolean",
+        "available": true,
+        "reason": null,
+        "source_index": 9,
+        "value": true
+      },
+      "result": true,
+      "next": "accept_result"
+    },
+    {
+      "index": 6,
+      "node": "accept_result",
+      "kind": "command",
+      "observation": {
+        "id": 3,
+        "revision": 5,
+        "status": "awaiting_action",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "deposit",
+            "station": "compression",
+            "error_m": 0.00014800397912040353,
+            "support_force_N": 0.0858369991183281
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-3",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "assay",
+            "job_id": "world-3-epoch-0-job-1",
+            "energy_J": 0.0007795411219373064,
+            "numerical_model_domain": {
+              "within_declared_domain": true,
+              "scope": "Constitutive numerical model only. This flag does not assess balance loading, external support or scientific measurement validity."
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-4",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": true,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "compression",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          },
+          {
+            "action": "move_sample",
+            "destination": "compression"
+          },
+          {
+            "action": "spatial_compression",
+            "strain": 0.08
+          }
+        ]
+      },
+      "status": "delivered",
+      "command": {
+        "action": "accept_result"
+      },
+      "next_observation": {
+        "id": 3,
+        "revision": 6,
+        "status": "archived",
+        "observations": [
+          {
+            "type": "episode",
+            "epoch": 0,
+            "command_budget": 20
+          },
+          {
+            "type": "deposit",
+            "station": "measurement",
+            "error_m": 0.0002661084581632167,
+            "support_force_N": 0.08566103875637054
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-1",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "balance",
+            "step": 26584,
+            "mass_kg": 0.003237637849110063,
+            "revision": 0,
+            "quality": {
+              "robot_clear": true,
+              "finger_force_N": 0.0,
+              "sample_position_m": [
+                4.19980001449585,
+                3.5000667572021484,
+                0.9361625909805298
+              ],
+              "observed_linear_speed_m_s": 0.0,
+              "solver_linear_speed_m_s": 0.00038474402390420437,
+              "sampling_hz": 30,
+              "required_stable_samples": 15,
+              "stable_samples": 15,
+              "force_span_fraction": 3.518715064095389e-07,
+              "max_force_span_fraction": 0.02,
+              "motion_speed_limit_m_s": 0.001,
+              "criterion": "Released custody, observed position motion and contiguous force-window stability; raw solver velocity retained"
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-2",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "deposit",
+            "station": "compression",
+            "error_m": 0.00014800397912040353,
+            "support_force_N": 0.0858369991183281
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-3",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "assay",
+            "job_id": "world-3-epoch-0-job-1",
+            "energy_J": 0.0007795411219373064,
+            "numerical_model_domain": {
+              "within_declared_domain": true,
+              "scope": "Constitutive numerical model only. This flag does not assess balance loading, external support or scientific measurement validity."
+            }
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-4",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "command_result",
+            "attempt_id": "world-3-epoch-0-command-5",
+            "status": "completed",
+            "reason": null
+          },
+          {
+            "type": "deposit",
+            "station": "archive",
+            "error_m": 0.0001014901718008332,
+            "support_force_N": 0.08583768457174301
+          },
+          {
+            "type": "instrument_state",
+            "mass_current": true,
+            "assay_current": true,
+            "support_revision": 0,
+            "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+          },
+          {
+            "type": "sample_location",
+            "station": "archive",
+            "custody": "instrument",
+            "basis": "Released grasp/deposit observations; not hidden simulator pose"
+          }
+        ],
+        "commands": [
+          {
+            "action": "move_sample",
+            "destination": "measurement"
+          },
+          {
+            "action": "weigh"
+          },
+          {
+            "action": "move_sample",
+            "destination": "compression"
+          },
+          {
+            "action": "spatial_compression",
+            "strain": 0.08
+          },
+          {
+            "action": "accept_result"
+          }
+        ]
+      }
+    }
+  ],
+  "commands_attempted": 5,
+  "physical_qualification": false,
+  "scientific_validity_claimed": false,
+  "epoch": 0,
+  "initial_observation": {
+    "id": 3,
+    "revision": 1,
+    "status": "awaiting_action",
+    "observations": [
+      {
+        "type": "episode",
+        "epoch": 0,
+        "command_budget": 20
+      },
+      {
+        "type": "deposit",
+        "station": "measurement",
+        "error_m": 0.0002661084581632167,
+        "support_force_N": 0.08566103875637054
+      },
+      {
+        "type": "instrument_state",
+        "mass_current": false,
+        "assay_current": false,
+        "support_revision": 0,
+        "scope": "Operational freshness only; a current reading can still be biased or scientifically invalid."
+      },
+      {
+        "type": "sample_location",
+        "station": "measurement",
+        "custody": "instrument",
+        "basis": "Released grasp/deposit observations; not hidden simulator pose"
+      }
+    ],
+    "commands": []
+  },
+  "terminal_evaluation": {
+    "world": 3,
+    "epoch": 0,
+    "terminated": true,
+    "truncated": false,
+    "operational_success": true,
+    "scientifically_valid": false,
+    "reward": 0.0,
+    "termination_reason": null,
+    "status": "archived"
+  }
+}

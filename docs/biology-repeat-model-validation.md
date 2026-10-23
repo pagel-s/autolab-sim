@@ -23,11 +23,33 @@ exercise the actual early-exit boundary, failure preservation and owner matching
 Full software qualification 146 passed **755 tests**, with unchanged sources and
 no failures, errors or skips.
 
-Fresh attempt `biology-optical-jobs-002`, owner **040**, is frozen behind the
-existing exact campaign **039**. Its physical rerun and qualification are pending.
-The original failed attempt is not rewritten, and existing room/model jobs are
-not interrupted. This repair does not create independent biological preparations,
-reaction kinetics or an autonomous repeat decision.
+Fresh attempt `biology-optical-jobs-002`, owner **040**, completed after exact
+campaign **039**. Its owned worker exited normally after leaving the pre-shutdown
+receipt, and the separate independent assessment passed **10 / 10 checks**.
+It qualified three actual contact transfers, device loading and two finite source
+scans: **39 reaction wells and 78 technical observations**, with **zero new
+preparations**. The root `run.json` label remains
+`physical_completed_unassessed` because the parent writes the separate terminal
+`qualification.json`; that label alone neither proves nor disproves qualification.
+The original failed attempt is not rewritten. This repair does not create
+independent biological preparations, reaction kinetics or an autonomous decision.
+
+The new [agent-selected repeat campaign](biology-agent-repeat-campaign.md) connects
+actual local-model experimental decisions to fresh physical
+prepared-plate episodes, a finite preparation budget, matched controls and an
+independent cross-stage audit. It was frozen and launched on 23 October; its
+first decision is made on CPU before requested physical work waits for exact
+owner **047**. The actual local 30B model requested an independent prepared plate
+in two completed inference calls; its retained request review passed **54
+checks**. Physical review then found overlapping unused racks in the inherited
+multi-plate scene. Exact owner **048** was deliberately retired before physics,
+with cleanup checked and its request preserved. Fresh owner **053**, output
+`biology-agent-repeat-002`, uses the clean four-station scene and a new actual
+model request. It predeclares mass-scaled support, complete station/finger load
+channels and release evidence. The fresh actual model also requested a plate;
+its separate retained request review passed **57 checks**. Pending requests are not completed physical
+repeats. The endpoint model's failed empirical screen and all biological
+limitations remain explicit.
 
 Updated 23 October 2026. The existing endpoint model remains **empirically
 unvalidated**. Exact-recipe, control-bearing comparisons now provide substantially

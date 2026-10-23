@@ -22,6 +22,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--stage',choices=('probe','matrix'),default='probe')
     p.add_argument('--solver-iterations',type=int,choices=(1000,5000,10000),default=1000)
     p.add_argument('--rheology-solver',choices=('gs-batched','gs','jacobi'),default='gs-batched',help='Explicit SDK solver selection; all original numerical acceptance limits remain unchanged')
+    p.add_argument('--diagnostics',action='store_true',help='Retain actual per-step native iteration/residual reports; does not change numerical acceptance limits')
     p.add_argument('--integration-scheme',choices=('pic','gimp'),default='pic');p.add_argument('--collider-basis',choices=('S2','pic8'),default='S2');a=p.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);source=Path(__file__).read_bytes();(out/Path(__file__).name).write_bytes(source)
     sources=[Path(__file__),ROOT/'labenv/mpm_compression.py',ROOT/'labenv/mpm_compression_kernels.py']
@@ -49,7 +50,7 @@ def main():
             cases+=[('half-timestep',jobs,1/480),('refined-particles',fine,1/240)]
         results={}
         for name,inputs,dt in cases:
-            guard();report['active_case']=name;save();result=solve(inputs,out/name,dt=dt,**report['solver_options']);guard();results[name]=result
+            guard();report['active_case']=name;save();result=solve(inputs,out/name,dt=dt,diagnostics=a.diagnostics,**report['solver_options']);guard();results[name]=result
             report['cases'].append(dict(name=name,status=result['status'],artifact=name+'/process.json',sha256=hashlib.sha256((out/name/'process.json').read_bytes()).hexdigest()));save()
         if a.stage=='probe':report.update(status='probe_executed_unqualified',numerically_qualified=False)
         else:

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "controller": "privileged_ik_skill",
+  "validated_layout": "biology.layout.json",
+  "grasp_offset": [
+    0,
+    -0.07,
+    0.025
+  ],
+  "release_height_m": 0.002,
+  "stations": {
+    "input": {
+      "pick_approach": [
+        0,
+        -0.07,
+        0.23
+      ],
+      "pick_lift": [
+        0,
+        -0.07,
+        0.2
+      ],
+      "retreat": [
+        [
+          0,
+          -0.07,
+          0.23
+        ]
+      ],
+      "support": "Base",
+      "load_frame": "Base/Frames/load"
+    },
+    "incubator": {
+      "pick_approach": [
+        0,
+        -0.07,
+        0.23
+      ],
+      "pick_lift": [
+        0,
+        -0.07,
+        0.2
+      ],
+      "retreat": [
+        [
+          0,
+          -0.07,
+          0.23
+        ]
+      ],
+      "support": "Shuttle",
+      "load_frame": "Shuttle/Frames/load"
+    },
+    "reader": {
+      "pick_approach": [
+        0,
+        -0.07,
+        0.23
+      ],
+      "pick_lift": [
+        0,
+        -0.07,
+        0.2
+      ],
+      "retreat": [
+        [
+          0,
+          -0.07,
+          0.23
+        ]
+      ],
+      "support": "Drawer",
+      "load_frame": "Drawer/Frames/load"
+    },
+    "output": {
+      "pick_approach": [
+        0,
+        -0.07,
+        0.23
+      ],
+      "pick_lift": [
+        0,
+        -0.07,
+        0.2
+      ],
+      "retreat": [
+        [
+          0,
+          -0.07,
+          0.23
+        ]
+      ],
+      "support": "Base",
+      "load_frame": "Base/Frames/load"
+    }
+  },
+  "routes": {
+    "input->incubator": [
+      {
+        "frame": "incubator",
+        "offset": [
+          0,
+          -0.07,
+          0.2
+        ]
+      }
+    ],
+    "incubator->reader": [
+      {
+        "frame": "robot_base",
+        "offset": [
+          0.3,
+          0.16,
+          0.36
+        ]
+      },
+      {
+        "frame": "robot_base",
+        "offset": [
+          0,
+          0.26,
+          0.36
+        ]
+      },
+      {
+        "frame": "robot_base",
+        "offset": [
+          -0.3,
+          0.16,
+          0.36
+        ]
+      },
+      {
+        "frame": "reader",
+        "offset": [
+          0,
+          -0.07,
+          0.2
+        ]
+      }
+    ],
+    "reader->output": [
+      {
+        "frame": "output",
+        "offset": [
+          0,
+          -0.07,
+          0.2
+        ]
+      }
+    ],
+    "input->input": [],
+    "incubator->incubator": [],
+    "reader->reader": [],
+    "output->output": []
+  },
+  "robot": {
+    "orientation_wxyz": [
+      0.70710678,
+      0,
+      0,
+      0.70710678
+    ],
+    "default_joints": [
+      0,
+      -0.569,
+      0,
+      -2.81,
+      0,
+      3.037,
+      0.741,
+      0.04,
+      0.04
+    ],
+    "tcp_orientation_wxyz": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  "joint_initial_positions": {
+    "incubator/Joints/shuttle": -0.26,
+    "reader/Joints/drawer": -0.26
+  }
+}

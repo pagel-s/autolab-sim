@@ -1,0 +1,85 @@
+{
+  "schema_version": "scientific-program-1",
+  "entry": "start",
+  "max_steps": 64,
+  "max_commands": 20,
+  "nodes": {
+    "start": {
+      "kind": "command",
+      "command": {
+        "action": "move_sample",
+        "destination": "measurement"
+      },
+      "next": "weigh_mass"
+    },
+    "weigh_mass": {
+      "kind": "command",
+      "command": {
+        "action": "weigh"
+      },
+      "next": "check_mass_fresh"
+    },
+    "check_mass_fresh": {
+      "kind": "branch",
+      "condition": {
+        "field": "instrument_state.mass_current",
+        "operator": "eq",
+        "value": true,
+        "unit": "boolean"
+      },
+      "if_true": "compress_sample",
+      "if_false": "retry_weigh"
+    },
+    "retry_weigh": {
+      "kind": "command",
+      "command": {
+        "action": "weigh"
+      },
+      "next": "check_mass_fresh"
+    },
+    "compress_sample": {
+      "kind": "command",
+      "command": {
+        "action": "move_sample",
+        "destination": "compression"
+      },
+      "next": "apply_compression"
+    },
+    "apply_compression": {
+      "kind": "command",
+      "command": {
+        "action": "spatial_compression",
+        "strain": 0.08
+      },
+      "next": "verify_assay"
+    },
+    "verify_assay": {
+      "kind": "branch",
+      "condition": {
+        "field": "instrument_state.assay_current",
+        "operator": "eq",
+        "value": true,
+        "unit": "boolean"
+      },
+      "if_true": "accept_result",
+      "if_false": "inspect_support"
+    },
+    "inspect_support": {
+      "kind": "command",
+      "command": {
+        "action": "inspect_support"
+      },
+      "next": "verify_assay"
+    },
+    "accept_result": {
+      "kind": "command",
+      "command": {
+        "action": "accept_result"
+      },
+      "next": "stop"
+    },
+    "stop": {
+      "kind": "stop"
+    }
+  }
+}

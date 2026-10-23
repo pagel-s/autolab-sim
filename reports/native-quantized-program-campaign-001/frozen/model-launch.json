@@ -1,0 +1,33 @@
+{
+  "scope": "Owned native CPU-only official 30B-A3B service; existing deployments unchanged.",
+  "jobs": [
+    {
+      "name": "official_cpu_30b",
+      "pid": 2019824,
+      "start_ticks": 18023390,
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+        "-X",
+        "faulthandler",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_owned_command.py",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-cpu-quant-002/command",
+        "--",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+        "-X",
+        "faulthandler",
+        "-u",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/serve_quantized_cpu_agent.py",
+        "--prepared",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cpu-official-gguf-preparation-001",
+        "--output",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/local-cpu-quant-agent-002",
+        "--port",
+        "8800"
+      ]
+    }
+  ],
+  "owned_exit_record": "reports/development-owned-cpu-quant-002/command/owner.json",
+  "output": "reports/local-cpu-quant-agent-002"
+}

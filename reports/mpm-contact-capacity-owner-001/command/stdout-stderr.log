@@ -1,0 +1,54 @@
+Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)
+Warp 1.16.0 initialized:
+   CUDA Toolkit 12.9, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/mpm-contact-capacity-001/kernel-cache/1.16.0
+Module validate_and_correct_inertia_kernel_5e18b3cd 2f0edb1 load on device 'cpu' took 2951.24 ms  (compiled)
+Module newton._src.geometry.bvh 38d4777 load on device 'cpu' took 473.16 ms  (compiled)
+Module newton._src.solvers.implicit_mpm.implicit_mpm_model 6214bef load on device 'cpu' took 207.75 ms  (compiled)
+Module newton._src.solvers.implicit_mpm.implicit_mpm_solver_kernels.mark_active_cells_by_environment_d0991da0 31405d9 load on device 'cpu' took 182.83 ms  (compiled)
+Module warp.fem.utils e883143 load on device 'cpu' took 188.82 ms  (compiled)
+Module warp._src.fem.quadrature.pic_quadrature.dyn.bin_particles_cfec66a0 47e1e54 load on device 'cpu' took 598.36 ms  (compiled)
+Module warp._src.fem.quadrature.pic_quadrature.dyn.finalize_cell_particle_data_6af46dcb 52e8c8c load on device 'cpu' took 253.01 ms  (compiled)
+Module warp._src.fem.space.partition.dyn.node_environment_from_cells_kernel_8c061899 4fe0541 load on device 'cpu' took 151.22 ms  (compiled)
+Module warp.fem.space.partition 4b16101 load on device 'cpu' took 137.57 ms  (compiled)
+Module warp._src.fem.space.restriction.dyn.fill_element_node_indices_fc81c1f2 ef81861 load on device 'cpu' took 160.69 ms  (compiled)
+Module warp.fem.space.restriction 1dff58d load on device 'cpu' took 94.24 ms  (compiled)
+Module warp._src.fem.space.partition.dyn.node_environment_from_cells_kernel_077fa058 30fe071 load on device 'cpu' took 149.69 ms  (compiled)
+Module warp._src.fem.space.restriction.dyn.fill_element_node_indices_97078b5c 7934768 load on device 'cpu' took 154.16 ms  (compiled)
+Module warp._src.fem.space.partition.dyn.node_environment_from_cells_kernel_47253a8f 74977e4 load on device 'cpu' took 127.34 ms  (compiled)
+Module warp._src.fem.space.restriction.dyn.fill_element_node_indices_16fe11b5 0f232b7 load on device 'cpu' took 126.51 ms  (compiled)
+Module newton._src.solvers.implicit_mpm.implicit_mpm_solver_kernels.dyn.cell_color_0163d1a1 c946e63 load on device 'cpu' took 118.16 ms  (compiled)
+Module newton._src.solvers.implicit_mpm.implicit_mpm_solver_kernels 4157086 load on device 'cpu' took 589.28 ms  (compiled)
+Module newton._src.solvers.implicit_mpm.implicit_mpm_solver_kernels.integrate_fraction_b7aeedb9 8265982 load on device 'cpu' took 272.22 ms  (compiled)
+Module newton._src.solvers.implicit_mpm.rasterized_collisions.world_position_f7f3c0ff 0814244 load on device 'cpu' took 472.83 ms  (compiled)
+Module newton._src.solvers.implicit_mpm.rasterized_collisions 9cfa966 load on device 'cpu' took 1768.99 ms  (compiled)
+Module newton._src.solvers.implicit_mpm.implicit_mpm_solver_kernels.collision_weight_field_3be0a911 8dd39d7 load on device 'cpu' took 373.50 ms  (compiled)
+Module _bsr_accumulate_triplet_values_af769a3c 62c7cb9 load on device 'cpu' took 164.83 ms  (compiled)
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/probe_mpm_contact_capacity.py", line 64, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/probe_mpm_contact_capacity.py", line 52, in main
+    result=reconstruct(process,process_path.parent,out/name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/mpm_contact_capacity.py", line 100, in reconstruct
+    result=native_sample(solver,state,points,poses);path=output/f'{basis}-step-{step}.json';path.write_text(json.dumps(result,separators=(',',':'),allow_nan=False)+'\n')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/mpm_contact_capacity.py", line 44, in native_sample
+    solver._rasterize_colliders(state,1/240,solver._last_step_data,scratch,solver._mpm_model.voxel_size**-3)
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py", line 2709, in _rasterize_colliders
+    fem.interpolate(
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/warp/_src/fem/integrate.py", line 3334, in interpolate
+    return _launch_interpolate_kernel(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/warp/_src/fem/integrate.py", line 2968, in _launch_interpolate_kernel
+    triplet_rows, triplet_cols, triplet_values = _allocate_interpolate_jacobian_triplets(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/warp/_src/fem/integrate.py", line 2812, in _allocate_interpolate_jacobian_triplets
+    _validate_interpolate_jacobian_dest(
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/warp/_src/fem/integrate.py", line 2839, in _validate_interpolate_jacobian_dest
+    raise RuntimeError(
+RuntimeError: 'dest' matrix must have 8064 rows and 3267 columns of blocks

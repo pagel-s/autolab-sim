@@ -1,5 +1,61 @@
 # Experiment runbook
 
+## Current entry points — 23 October 2026
+
+This block supersedes older queue/service snapshots below. For scope and measured
+results, start with [the overall tracker](expansion-status.md).
+
+| Entry point | Purpose | Dependencies |
+|---|---|---|
+| `http://127.0.0.1:8802/` | Completed reference/model recorded laboratories | Python stdlib only; no GPU/models/Isaac |
+| `http://127.0.0.1:8801/?run=native-quantized-program-campaign-001&phase=rehearsal-000&world=0` | Current native 30B campaign/public records/material snapshots | Read-only observer002; physics actor is a separate owned job |
+| `http://127.0.0.1:8800/health` | Native local 30B backend health | Owned CPU quantized service002 |
+
+**Portable delivery:** `outputs/portable-replay-003` includes both completed
+programs, eight own-world views, original trajectory bytes and camera metadata.
+`reports/portable-replay-assessment-002/qualification.json` passed 284 independent
+checks. Copy the whole bundle, keep its manifest, and run its included standalone
+server with Python `-S`. It executes no device/model/physics operations.
+
+```bash
+python -S outputs/portable-replay-003/serve.py --port 8802
+```
+
+If8802 is already occupied, inspect its exact owned identity instead of starting a
+duplicate. A fresh port may be supplied on another computer. See
+[portable replay](portable-replay.md) for export/validation and archive details.
+
+**Current owned development:**044 native 30B actual selected physical rehearsal;
+049 independent assessor after044 exit;046 native furnished managers;047 GS5000
+convergence after044;050 world-isolated manager/reset check after046;051 MPM
+basis-capacity cycle diagnostic after047;053 fresh native 30B biology independent
+preparation after047. Admission and waiting are not scientific qualification.
+Launch records are `reports/development-owned-qualification-NNN/launch.json`.
+The native model is `reports/local-cpu-quant-agent-002`; native observer002 is
+`reports/native-program-observer-owned-002`; replay service owner062 is
+`reports/development-owned-qualification-062`.
+
+**Completed:**037 reference conditional002: 4 valid;038 unchanged model
+conditional001: 2 valid/2 invalid;039 actual4B selected two physical rehearsals but
+never finalized;040 optical 002 passed physical job assessment;042 GS refinement
+failed its original numerical response gates.048 biology001 was deliberately
+retired before physical execution after geometry review;053 is a fresh model
+choice with a clean layout, not a migrated request.045 assessor001 was retired
+before044 exit and replaced with stricter049. Historical attempts are preserved.
+
+**Current qualification discipline:**151 ran802 tests without test failures but
+failed source stability because agents were still developing files. Preserve it;
+run a new fresh suite after executable sources stabilize.150 remains the latest
+stable full-suite qualification (766). Freeze sources before admissions, preserve
+failures and partial receipts, and use exact PID/start-tick/argv identities before
+stopping only the job you own. No restart is justified by a read timeout.
+
+## Historical operation snapshots
+
+Older `running`/`queued` statements below describe their recording time. They are
+not current liveness evidence.
+
+
 **Current queue, 23 October:** model transfer 004 / owner 034 finished with all
 four workflows terminal, two valid and two invalid conclusions over 95,064
 shared steps. Operator GPU 035 then passed its 20 structural checks. Conditional

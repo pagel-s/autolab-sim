@@ -1,0 +1,44 @@
+{
+  "schema_version": "gs-refinement-reservation-1",
+  "solver": "gs",
+  "iterations": 5000,
+  "integration_scheme": "pic",
+  "collider_basis": "pic8",
+  "cases": [
+    {
+      "name": "baseline",
+      "dt_s": 0.004166666666666667,
+      "particle_pitch_m": 0.0025
+    },
+    {
+      "name": "half-timestep",
+      "dt_s": 0.0020833333333333333,
+      "particle_pitch_m": 0.0025
+    },
+    {
+      "name": "refined-particles",
+      "dt_s": 0.004166666666666667,
+      "particle_pitch_m": 0.0016666666666666668
+    }
+  ],
+  "specimen_dimensions_m": [
+    0.035,
+    0.03,
+    0.04
+  ],
+  "mass_kg": 0.008,
+  "young_Pa": 50000.0,
+  "poisson": 0.3,
+  "elastic_yield_Pa": 1000000.0,
+  "plastic_yield_Pa": 1200.0,
+  "worlds": 3,
+  "cycle_duration_s": 4.0,
+  "numerical_limits": {
+    "elastic_residual_abs_lt": 0.03,
+    "plastic_minus_elastic_residual_gt": 0.05,
+    "duplicate_peak_force_relative_lt": 0.02,
+    "refinement_residual_abs_lt": 0.02,
+    "refinement_loading_work_relative_lt": 0.15
+  },
+  "scope": "Existing numerical acceptance matrix, frozen before this new run. Synthetic assumptions; no empirical or native-room qualification."
+}
