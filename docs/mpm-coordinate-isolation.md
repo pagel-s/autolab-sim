@@ -45,9 +45,15 @@ host, not a portable hardware prescription or an established crash repair.
 Use fresh output directories. `--after-owner-record` optionally waits for an
 exact PID/start/command generation; a saved running marker is insufficient.
 
-Current launch: `reports/mpm-coordinate-isolation-001`, supervised owner 029,
-queued after the exact furnished-room procedure owner 028. At launch it had
-executed no new solver cases. Follow-up Arena owner 030 waits for owner 029;
-dependency exit does not imply scientific success. Software qualification 121
-passed 585 tests with unchanged source bytes. These are software/queue facts,
-not GPU control results.
+Completed output: `reports/mpm-coordinate-isolation-001`, supervised owner 029,
+executed all four cases and exited. Independent assessment passed **59/70
+controls**, rejecting duplicate peak responses (approximately 28–34% differences)
+and the third world's response to a neighbor-material intervention. The original
+2% limit remains unchanged. Arena owner 030 subsequently began physical execution;
+dependency exit did not imply MPM scientific success.
+
+The [next solver-controlled diagnosis](mpm-rheology-isolation.md) is frozen under
+owner 032, after local-model owner 031. It compares SDK-supported numerical
+algorithms without changing the material, contact, discretization or acceptance
+limits. Software qualification 129 passed 618 tests; its nine fresh GPU cases
+remain waiting and do not yet supply numerical qualification.

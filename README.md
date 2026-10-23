@@ -1,5 +1,12 @@
 # Autonomous lab benchmark — materials and biology
 
+The [nonlinear MPM diagnosis](docs/mpm-rheology-isolation.md) now has nine frozen
+full-cycle solver/isolation controls, queued under verified ownership after the
+local-model probe. Retained traces localize duplicate divergence under load;
+no root cause or numerical fix is claimed. Solver selection and independent
+assessment preserve the original numerical limits. Software qualification 129
+passed **618 tests**; the fresh GPU controls remain pending.
+
 The [next diagnostic-revision validation](docs/revealed-evaluation-revision.md)
 uses explicit lineage when a revealed evaluation becomes developmental evidence.
 It reserves new physical configurations before inference and rejects renamed

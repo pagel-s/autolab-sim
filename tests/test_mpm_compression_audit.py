@@ -84,5 +84,16 @@ class MpmAuditTests(unittest.TestCase):
         incomplete=deepcopy(observed);del incomplete['integration_scheme']
         self.assertFalse(solver_configuration_matches(incomplete,options,.0025))
 
+    def test_alternative_solver_needs_explicit_metadata_without_changing_other_limits(self):
+        root=Path(__file__).resolve().parents[1]
+        observed=json.loads((root/'reports/mpm-solver-diagnostics-001/process/process.json').read_text())['config']
+        options=dict(solver_iterations=1000,integration_scheme='pic',collider_basis='S2')
+        for mode in ('gs','jacobi'):
+            changed=deepcopy(observed);changed['solver']=mode
+            self.assertFalse(solver_configuration_matches(changed,options,.0025))
+            self.assertTrue(solver_configuration_matches(changed,{**options,'rheology_solver':mode},.0025))
+            changed['tolerance']=1e-3
+            self.assertFalse(solver_configuration_matches(changed,{**options,'rheology_solver':mode},.0025))
+
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,120 @@
+{
+  "status": "localized_from_recorded_trace",
+  "recorded_utc": "2026-10-23T00:13:36.248026+00:00",
+  "scope": "Localize the retained MPM mismatch; no new solve or material qualification.",
+  "new_solver_execution": false,
+  "numerically_qualified": false,
+  "integrated_native_instrument": false,
+  "empirically_validated": false,
+  "diagnostic_absolute_difference_threshold": 1e-06,
+  "threshold_scope": "For locating onset in each recorded quantity only; this is not a changed scientific/numerical acceptance limit.",
+  "initial_state_comparisons": [
+    {
+      "step": 0,
+      "time_s": 0.0,
+      "exactly_equal": {
+        "positions_m": true,
+        "cauchy_stress_Pa": true,
+        "elastic_strain": true,
+        "deformation_gradient": true
+      }
+    },
+    {
+      "step": 120,
+      "time_s": 0.5,
+      "exactly_equal": {
+        "positions_m": true,
+        "cauchy_stress_Pa": true,
+        "elastic_strain": true,
+        "deformation_gradient": true
+      }
+    },
+    {
+      "step": 240,
+      "time_s": 1.0,
+      "exactly_equal": {
+        "positions_m": true,
+        "cauchy_stress_Pa": true,
+        "elastic_strain": true,
+        "deformation_gradient": true
+      }
+    }
+  ],
+  "actual_material_values_identical": {
+    "young_modulus": true,
+    "poisson_ratio": true,
+    "yield_stress": true,
+    "yield_pressure": true,
+    "tensile_yield_ratio": true,
+    "friction": true,
+    "damping": true
+  },
+  "first_divergence": {
+    "upper_reaction_N": {
+      "step": 277,
+      "time_s": 1.1541666666666666,
+      "world_0": 1.3165902574546635,
+      "world_2": 1.3161506480537355,
+      "absolute_difference": 0.0004396094009280205
+    },
+    "lower_reaction_N": {
+      "step": 277,
+      "time_s": 1.1541666666666666,
+      "world_0": -1.3965975125320256,
+      "world_2": -1.3961404762230814,
+      "absolute_difference": 0.0004570363089442253
+    },
+    "material_height_m": {
+      "step": 277,
+      "time_s": 1.1541666666666666,
+      "world_0": 0.037933045241516083,
+      "world_2": 0.037931412865873426,
+      "absolute_difference": 1.63237564265728e-06
+    },
+    "kinetic_energy_J": null,
+    "maximum_speed_m_s": {
+      "step": 277,
+      "time_s": 1.1541666666666666,
+      "world_0": 0.01871107518672943,
+      "world_2": 0.01846296526491642,
+      "absolute_difference": 0.00024810992181301117
+    },
+    "minimum_particle_surface_z_m": {
+      "step": 282,
+      "time_s": 1.175,
+      "world_0": -0.0017438142094761133,
+      "world_2": -0.0017402346129529178,
+      "absolute_difference": 3.579596523195505e-06
+    }
+  },
+  "original_failed_comparisons": {
+    "coincident-worlds-duplicate": {
+      "maximum_compressive_reaction_N": 0.2781449647360653,
+      "loading_work_J": 0.09239463819571757,
+      "residual_height_difference": 0.06839057089501309
+    },
+    "neighbor-perturbation-world-0": {
+      "maximum_compressive_reaction_N": 1.430931382773083e-07,
+      "loading_work_J": 4.994053874607376e-08,
+      "residual_height_difference": 5.793281971944002e-05
+    },
+    "neighbor-perturbation-world-2": {
+      "maximum_compressive_reaction_N": 0.07981163605859137,
+      "loading_work_J": 0.10566335449842362,
+      "residual_height_difference": 0.005078108465920203
+    }
+  },
+  "input_sha256": {
+    "reports/mpm-coordinate-isolation-001/coincident-worlds/process.json": "501fc3043781fa8a7756252a97705156fadac4eecd21956c447cdb588618c6e1",
+    "reports/mpm-coordinate-isolation-001/coincident-neighbor-perturbed/process.json": "06a3f59f2e129cd71e8cee6d65ce794b6154afff8c46226ee18e45c2e56a9a01",
+    "reports/mpm-coordinate-isolation-001/independent-assessment.json": "d535964c4eaa8b5affec2394c23d375a4261b0b50e25ff98846efb574d0a5b7d",
+    "reports/mpm-coordinate-isolation-001/coincident-worlds/world-0-step-0.json": "8f3922953eff4b311096ab1d571e8e981699c8fe12fa36ed6647f3c70d2a974f",
+    "reports/mpm-coordinate-isolation-001/coincident-worlds/world-2-step-0.json": "9d0e5549adc6613414cd6adc7c0f9067a81d092f12fed2dfebdaf97074361ede",
+    "reports/mpm-coordinate-isolation-001/coincident-worlds/world-0-step-120.json": "196d2df22b2601263ced896d563eba61b4ca08fc6affe1f3016b6e588df84021",
+    "reports/mpm-coordinate-isolation-001/coincident-worlds/world-2-step-120.json": "90689ff90e9dcdd4f484dff2c80aa5905c5313f75475c68921c7fb7036840ba5",
+    "reports/mpm-coordinate-isolation-001/coincident-worlds/world-0-step-240.json": "1bd2916f6a1d822f6ddadd6b9dfa0c1a8f85656d926d187687c2e43b470732f8",
+    "reports/mpm-coordinate-isolation-001/coincident-worlds/world-2-step-240.json": "c9de7329e0fc74dd0c56433f7c63966ddce851d8a57af3af5279978922b8a8af"
+  },
+  "analysis_sha256": "3d5c52bb219779763304097fcc97d972b64a67efa619e33320762461155cc9eb",
+  "interpretation": "Duplicate states match during settling and early loading, then diverge under increasing load despite identical recorded material values. Solver modes are the next predeclared intervention; no root cause is established."
+}

@@ -21,13 +21,14 @@ from labenv.mpm_compression import solve
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--stage',choices=('probe','matrix'),default='probe')
     p.add_argument('--solver-iterations',type=int,choices=(1000,5000,10000),default=1000)
+    p.add_argument('--rheology-solver',choices=('gs-batched','gs','jacobi'),default='gs-batched',help='Explicit SDK solver selection; all original numerical acceptance limits remain unchanged')
     p.add_argument('--integration-scheme',choices=('pic','gimp'),default='pic');p.add_argument('--collider-basis',choices=('S2','pic8'),default='S2');a=p.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);source=Path(__file__).read_bytes();(out/Path(__file__).name).write_bytes(source)
     sources=[Path(__file__),ROOT/'labenv/mpm_compression.py',ROOT/'labenv/mpm_compression_kernels.py']
     for s in sources:(out/s.name).write_bytes(s.read_bytes())
     report=dict(status='waiting_for_gpu_lease',stage=a.stage,scope=__doc__,coordinator_pid=os.getpid(),numerically_qualified=False,integrated_native_instrument=False,empirically_validated=False,
                 source_sha256={s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sources},cases=[],checks=[],
-                solver_options=dict(solver_iterations=a.solver_iterations,integration_scheme=a.integration_scheme,collider_basis=a.collider_basis))
+                solver_options=dict(solver_iterations=a.solver_iterations,integration_scheme=a.integration_scheme,collider_basis=a.collider_basis,rheology_solver=a.rheology_solver))
     def save():
         temp=out/'qualification.tmp';temp.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');temp.replace(out/'qualification.json')
     def guard():

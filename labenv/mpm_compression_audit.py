@@ -21,8 +21,10 @@ def _close(a, b, tolerance=1e-9):
 
 
 def solver_configuration_matches(config,options,particle_pitch):
+    mode=options.get('rheology_solver','gs-batched')
+    if type(mode)is not str or mode not in ('gs-batched','gs','jacobi'):return False
     expected=dict(voxel_size_m=2*particle_pitch,separate_worlds=True,grid_type='fixed',grid_padding=3,max_iterations=options['solver_iterations'],tolerance=1e-7,
-        solver='gs-batched',gravity_m_s2=[0.,0.,-9.81],velocity_basis='B2',strain_basis='P1d',air_drag=1.,warmstart_mode='particles',
+        solver=mode,gravity_m_s2=[0.,0.,-9.81],velocity_basis='B2',strain_basis='P1d',air_drag=1.,warmstart_mode='particles',
         integration_scheme=options['integration_scheme'],collider_basis=options['collider_basis'])
     return config==expected
 
@@ -87,8 +89,8 @@ def audit(folder):
         for source,digest in q['source_sha256'].items():read(source,digest)
         reference_sources=None;reference_sdk=None
         options=q.get('solver_options',dict(solver_iterations=1000,integration_scheme='pic',collider_basis='S2'))
-        check('explicit_supported_solver_options',set(options)=={'solver_iterations','integration_scheme','collider_basis'} and type(options['solver_iterations'])is int and options['solver_iterations']in(1000,5000,10000)
-              and options['integration_scheme']in('pic','gimp') and options['collider_basis']in('S2','pic8'))
+        check('explicit_supported_solver_options',set(options)in({'solver_iterations','integration_scheme','collider_basis'},{'solver_iterations','integration_scheme','collider_basis','rheology_solver'}) and type(options['solver_iterations'])is int and options['solver_iterations']in(1000,5000,10000)
+              and options['integration_scheme']in('pic','gimp') and options['collider_basis']in('S2','pic8') and options.get('rheology_solver','gs-batched')in('gs-batched','gs','jacobi'))
         for case in q.get('cases', []):
             name=case['name']; r=data(case['artifact'], case['sha256']); prefix=str(Path(case['artifact']).parent)
             for source, digest in r['source_sha256'].items(): read(prefix+'/'+source, digest)
@@ -103,6 +105,8 @@ def audit(folder):
             expected_dt=1/480 if name=='half-timestep' else 1/240
             expected_pitch=.005/3 if name=='refined-particles' else .0025
             check(name+'-exact_declared_solver_without_changed_acceptance_limits',solver_configuration_matches(r.get('config'),options,expected_pitch))
+            if 'rheology_solver'in options:
+                check(name+'-resolved_sdk_solver_matches_explicit_selection',r.get('resolved_rheology_solvers')==[options['rheology_solver']])
             check(name+'-executed_complete_separate_worlds', r.get('status')=='executed_unqualified' and r.get('world_count')==3 and
                   len(r.get('worlds', []))==3 and r.get('steps')==round(4/expected_dt) and r.get('dt_s')==expected_dt and
                   r['config'].get('separate_worlds') is True and r['config'].get('gravity_m_s2')==[0.,0.,-9.81])

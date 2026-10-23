@@ -1,5 +1,11 @@
 # Experiment runbook
 
+The [MPM solver-controlled diagnosis](mpm-rheology-isolation.md) is frozen under
+owner 032 after exact model-probe owner 031. Nine complete cycles compare three
+SDK solvers against single/duplicate/neighbor controls, with unchanged numerical
+limits. Current software qualification 129 passed 618 tests. The MPM provider is
+still unqualified; waiting and solver exit 0 do not close its numerical gate.
+
 For the next diagnostic revision, see
 [revealed evaluation as developmental evidence](revealed-evaluation-revision.md).
 Probe 008 is frozen/verified waiting behind Arena 003; its source split stays
