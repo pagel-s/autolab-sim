@@ -12,17 +12,18 @@ it no longer targets the standalone instrument library.
 
 ## Latest development checkpoint — 23 October
 
-- **Pushed checkpoint:** `f544788` on `feat/three-benchmark-campaigns`. Subsequent software qualification153 passed **907 tests**, zero failures/errors/skips, with unchanged source membership and bytes. Later new reward/profile/policy modules need a new stable qualification.
+- **Pushed checkpoint:** `61235de` on `feat/three-benchmark-campaigns`. Software157 subsequently passed **1014 tests**, zero failures/errors/skips, with unchanged source membership and bytes. Software155 retained seven audit-version errors before their repair. That stable qualification includes the new application/contact/boundary modules; physical outcomes remain separate gates.
 - **Native mobile scientific recovery executed:** the shared-support world measured **2.948 g**, observed **0.04958 N** of external support, physically withdrew it and reweighed **8.000 g**. The control stayed at8 g. This was an engineering reference, not an LLM recovery result.
 - **Native full workflow004 failed at fresh solid compression.** Work/elastic-energy ratios **1.47 and1.69** violated the unchanged **0.8–1.2** limit. Force balance passed. No archive/full-workflow qualification; dependent interactive002 and reviewer refused. Earlier different profiles do not qualify this8% solid.
-- **Numerical refinement098 crashed:** the first three profiles reproduced the failed energy gate, then the native SDK segfaulted while constructing the next VBD graph. Partial results and fatal worker evidence are retained. New103 isolates each unchanged refinement case in a separate worker; no profile is qualified before the complete probe passes.
+- **Numerical refinement remains rejected:**098 crashed during graph construction;103 isolated profiles but its largest graph still failed.106 captured two substeps and replayed them: all seven workers exited cleanly and baseline equivalence passed. This repaired the runtime failure, not numerical validity. Finest work/energy ratios remained **1.397 and1.403** and work refinement changed **12.86%/11.88%**, outside the unchanged limits. New107 is a separately declared contact/preload protocol diagnostic; all approach/contact work must remain accounted for.
 - **Actual30B rehearsal campaign044 is terminal:** twelve choices and two fresh four-room rehearsals, but no revised/finalized program or final evaluation. Independent049/strict070 did not qualify it. No useful transfer or benefit is claimed.
 - **Biology053 finished without a conclusion:** eight decisions/sixteen calls; one physically completed independent preparation with12 passing device checks, then seven analyses of unchanged evidence. New contract094 exposes cached analysis, independent units and non-estimable between-preparation variance. The actual model selected a new preparation; fresh execution/review099 remain pending.
 - **Paired Cosmos/scientific actor057 is terminal:** both worlds archived, **0/2 scientifically valid**. It selected recentering but no support inspection/withdrawal.226 checks passed execution integrity; independent100 passed124 checks across all26 actual science calls. Useful visual recovery/benefit remains false. Adaptive088 selected a physical candidate trial; its result/strict089 remain pending. Numerical078/079 retain independent resource barriers.
 - **Native model policy v2 is implemented and under review:** public evidence only, exact request/epoch binding, decision-boundary clock holds, explicit unresolved abstention, no inserted repair/final action. Five driver tests pass. A real native model episode still requires the passing solver/full-workflow/interface chain.
-- **Training infrastructure is implemented:** sparse result utility, fresh-assay/time costs, independent science/custody metrics, reset protection and all-step actual SDK reward auditing. Six pure tests pass. Native RewardManager integration and trained-policy performance are not qualified yet.
+- **Training infrastructure is implemented:** sparse result utility, fresh-assay/time costs, independent science/custody metrics, reset protection and all-step actual SDK reward auditing. The first native boundary-only fixture102 failed before environment construction because its unused plan did not satisfy the inherited grammar. Failure/exit evidence is preserved; fresh versioned repair108 is in preparation. No native RewardManager integration or trained-policy result is claimed.
 - **Native operator view is running on8803:** full-room records, failures,229 recorded poses per world and actual mesh/actuator snapshots. Its assessment passed44 HTTP checks; browser QA verified world/material switching. Missing cameras remain explicitly absent.
-- **Application relevance is a selection gate:** prioritize published, consequential materials/biology workflows over instrument count. Machines/scenarios may change. A primary-source review is selecting a frontier application with explicit objective, budget, false-win mechanism, diagnostic intervention and held-out conclusion metric.
+- **Application entry screen is running on8804:** materials trials and biology acquisitions, exact released explanations/actions/responses, SHA-bound receipts and a separate full-room native reference.110 passed58 HTTP/process/source/attribution checks; browser QA passed7 checks with a minor phone accessible-name follow-up. It launches no lab jobs and makes no liveness/general-safety inference. See[the console guide](scientific-applications-console-v1.md).
+- **Frontier application scope is concrete:** protective-structure selection is the materials hero; unfamiliar-lysate CFPS transfer supplies a distinct biology decision. Actual local30B CFPS104 and independent reviewer105 are admitted, with all111 recipes/337 actions retained. Its first actual choice acquired one DH5 recipe group, despite the preceding explanation proposing PS controls; the two outputs remain separate. Later requests/outcomes remain live records. These are historical source acquisitions, not new reactions. XRD phase-hypothesis discrimination is researched but unimplemented. See[the application review](frontier-workflow-selection-2026-10-23.md).
 
 This checkpoint supersedes historical queue states below. All ten goals and
 stretch goals remain open wherever acceptance evidence is missing. Changing
@@ -42,8 +43,9 @@ The application selection is now written in
 2. **Biology transfer:** adapt cell-free expression recipes to unfamiliar lysates.
    A new implemented contract reserves111 shared recipes, hides target outcomes
    until acquisition, requires matched controls and counts finite credits.
-   Actual pinned-source fixture002 passed23 checks and8 fault tests pass within
-   software154. This is recorded-data evaluation, not new biological replication.
+   Actual pinned-source fixture002 passed23 checks. Local-model runner104 and
+   independent reviewer105 are now admitted; no final recommendation is qualified.
+   This is recorded-data evaluation, not new biological replication.
    See[the CFPS application](cfps-hero-workflow-contract-v1.md).
 3. **Next distinct materials application:** resolve an ambiguous XRD phase
    assignment before commissioning another synthesis. Published A-Lab work is the
@@ -53,8 +55,9 @@ The application selection is now written in
 These are scientific-use cases, not fixed lists of machines. Equipment, layout,
 workflow and provider choices may change where needed. The acceptance target is
 an independently supported scientific decision with actual execution evidence.
-Full software154 passed **973 tests**, unchanged source membership/bytes and zero
+Full software157 passed **1014 tests**, unchanged source membership/bytes and zero
 failures/errors/skips; this does not close the remaining physical/scientific gates.
+The new application/contact/boundary versions are covered; future changes need a fresh stable run.
 
 ## Current ten-workstream overview
 
@@ -77,7 +80,7 @@ inspectable evidence, rather than a fixed instrument collection.
 | **Cosmos** | Actual camera-conditioned inference/provenance and executed regrasp.057:226 execution checks and124 all-call token checks passed; both worlds archived,0/2 scientifically valid | Useful visual recovery/benefit remains false. Improve image-grounded diagnosis and consequential scientific decisions; occluded overhead failure retained |
 | **Biology** | Optical002:10physical checks,39wells/78technical reads. Native30B selected/completed one independent preparation with12device checks | Original actor exhausted budget analyzing unchanged evidence. Clearer contract094 has an actual preparation request; independent repeats/conclusion and empirical predictive fidelity remain open |
 | **Autonomous experimentation** | Budgeted adaptive campaign with8published candidates, physical-trial credits, uncertainties, source-domain refusals and attempted-trial accounting. Actual actor088 selected a physical candidate trial | Complete/assess the trial and model-authored conclusion. Published BEAR replay is distinct from native elastic prediction. No adaptive held-out benefit or discovery established |
-| **Operator infrastructure / demo** | Owned launch/stop/GPU serialization, live/replay control room, native30B CPU service. Portable004:299checks across8worlds. Native8803:44HTTP checks plus browser QA. Software153:907tests passed | Portable004 browser render remains unqualified; HTTP/actualJS pass. New native full/model/reward integration, application-centered walkthrough and terminal audits remain open. Second-machine reproduction deferred |
+| **Operator infrastructure / demo** | Owned launch/stop/GPU serialization, live/replay control room, native30B CPU service. Portable004:299checks across8worlds. Native8803:44HTTP checks plus browser QA. Software157:1014tests passed | Portable004 browser render remains unqualified; HTTP/actualJS pass. New native full/model/reward integration, application-centered walkthrough and terminal audits remain open. Second-machine reproduction deferred |
 
 **Scientific consequence made visible:** portable004 shows every case and its
 accepted mass versus actual recorded native body mass. One model specimen has

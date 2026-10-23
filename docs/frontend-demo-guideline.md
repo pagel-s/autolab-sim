@@ -15,6 +15,8 @@ completed example is explicitly labelled a fixed procedure. Configuring or
 launching new experiments through this UI, independent scientific agents per
 world and useful autonomous diagnostic recovery remain development targets.
 
+The new[application console](scientific-applications-console-v1.md) on8804 now puts the scientific objective, failure mechanism, actual selected tools and acquired evidence before the detailed room view. It keeps source-backed adaptive experiments and native engineering-reference physics visibly separate.110 passed58 HTTP/provenance/attribution checks; browser QA covered desktop and phone layouts. No configure/launch control, general safety qualification or successful autonomous recovery is inferred.
+
 ## Full laboratory and physics must be visible
 
 The user explicitly rejected a demonstration dominated by a tiny robot in a

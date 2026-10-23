@@ -14,7 +14,7 @@ CONTROL_SOURCES = (
     'integrations/arena/native_reward_terms_v1.py',
     'labenv/native_reward_contract_v1.py',
     'labenv/native_spatial_profile_v1.py',
-    'labenv/spatial_process_refined_v1.py',
+    'labenv/spatial_process_refined_v2.py',
 )
 SDK_MODULES = (
     'isaaclab_arena.environments.isaaclab_arena_manager_based_env',

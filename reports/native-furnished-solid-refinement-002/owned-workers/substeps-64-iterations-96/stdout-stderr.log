@@ -1,0 +1,59 @@
+Warp 1.16.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.2
+   Devices:
+     "cpu"      : "CPU"
+     "cuda:0"   : "NVIDIA GeForce RTX 4080" (16 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /home/sebastian/.cache/warp/1.16.0
+Module warp._src.coloring 0a2f0aa load on device 'cpu' took 0.71 ms  (cached)
+Module newton._src.utils.mesh 3a50b9a load on device 'cpu' took 0.15 ms  (cached)
+Module validate_and_correct_inertia_kernel_5e18b3cd 5e18b3c load on device 'cuda:0' took 0.45 ms  (cached)
+Module newton._src.geometry.bvh cca3a6c load on device 'cuda:0' took 0.52 ms  (cached)
+Module newton._src.solvers.vbd.rigid_vbd_kernels 630080b load on device 'cpu' took 0.17 ms  (cached)
+Module newton._src.solvers.solver db37500 load on device 'cuda:0' took 0.57 ms  (cached)
+Module labenv.spatial_process_kernels bab8cf9 load on device 'cuda:0' took 0.37 ms  (cached)
+Module newton._src.sim.collide 4eabab9 load on device 'cuda:0' took 0.45 ms  (cached)
+Module newton._src.geometry.broad_phase_nxn 68fddfc load on device 'cuda:0' took 0.29 ms  (cached)
+Module narrow_phase_primitive_write_contact dd23331 load on device 'cuda:0' took 0.52 ms  (cached)
+Module narrow_phase_gjk_mpr_True_write_contact_support_map_lean_post_process_minkowski_only 55f071e load on device 'cuda:0' took 1.19 ms  (cached)
+Module newton._src.geometry.narrow_phase b54d6b8 load on device 'cuda:0' took 4.09 ms  (cached)
+Module newton._src.geometry.kernels 4af6fcd load on device 'cuda:0' took 2.29 ms  (cached)
+Module newton._src.solvers.vbd.rigid_vbd_kernels eff954d load on device 'cuda:0' took 3.26 ms  (cached)
+Module newton._src.solvers.xpbd.kernels 23d48b8 load on device 'cuda:0' took 5.32 ms  (cached)
+Module newton._src.solvers.vbd.particle_vbd_kernels 2a8a721 load on device 'cuda:0' took 1.26 ms  (cached)
+Module newton._src.solvers.vbd.vbd_coupling_kernels 8d8cbf3 load on device 'cuda:0' took 0.62 ms  (cached)
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/probe_native_solid_numerics_v2.py", line 156, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/probe_native_solid_numerics_v2.py", line 68, in main
+    solve_jobs(jobs, target, substeps=args.substeps, solver_iterations=args.iterations, contact_penalty=1e6)
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/spatial_process_refined_v1.py", line 127, in solve_jobs
+    for _ in range(substeps):step()
+                             ^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/spatial_process_refined_v1.py", line 119, in step
+    state.clear_forces();pipeline.collide(state,contacts);solver.step(state,other,control,contacts,dt);state,other=other,state
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/solver_vbd.py", line 1824, in step
+    self._solve_rigid_body_iteration(state_in, state_out, control, contacts, dt)
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/solver_vbd.py", line 2907, in _solve_rigid_body_iteration
+    wp.launch(
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/warp/_src/context.py", line 10639, in launch
+    pack_args(fwd_args, params, adjoint=False)
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/warp/_src/context.py", line 10634, in pack_args
+    params.append(pack_arg(kernel, arg_type, arg_name, a, device, adjoint))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/warp/_src/context.py", line 9721, in pack_arg
+    if warp.config.launch_array_access_mode != warp.config.LaunchArrayAccessMode.RELAXED:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/warp/config.py", line 71, in __getattribute__
+    return super().__getattribute__(name)
+           ^^^^^
+TypeError: 'bool' object is not subscriptable
+Fatal Python error: Segmentation fault
+
+Current thread 0x000072bed8235780 (most recent call first):
+  Garbage-collecting
+  <no Python frame>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, _cbor2, pyarrow.lib, PIL._imaging (total: 5)

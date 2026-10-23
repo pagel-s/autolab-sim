@@ -17,9 +17,9 @@ PROFILES = ((8, 12), (16, 12), (16, 48), (16, 96), (32, 48), (32, 96), (64, 96))
 PARAMETERS = ('dimensions_m', 'mass_kg', 'young_pa', 'poisson', 'max_strain', 'cells')
 EXPECTED_RUNTIME = {'newton': '1.5.2', 'warp-lang': '1.16.0'}
 REQUIRED_SOURCES = {
-    'scripts/probe_native_solid_numerics_v2.py', 'labenv/owned_lease_command_v1.py', 'labenv/spatial_process_refined_v1.py',
+    'scripts/probe_native_solid_numerics_v3.py', 'labenv/owned_lease_command_v1.py', 'labenv/spatial_process_refined_v2.py',
     'labenv/spatial_process_kernels.py', 'labenv/spatial_fem.py', 'labenv/gpu_lease.py',
-    'labenv/owned_command.py', 'labenv/owned_job_dependency.py'}
+    'labenv/owned_command.py', 'labenv/owned_job_dependency.py', 'labenv/graph_replay_equivalence_v1.py'}
 
 
 def _finite(value):
@@ -50,6 +50,11 @@ def validate_probe_summary(admission, qualification, jobs):
         raise ValueError('Native solid refinement did not pass')
     if admission.get('execution_mode') != 'isolated_owned_worker_per_profile' or qualification.get('execution_mode') != admission['execution_mode']:
         raise ValueError('Only the actual complete isolated-worker numerical probe is eligible')
+    from .graph_replay_equivalence_v1 import TOLERANCES
+    if admission.get('graph_capture_substeps')!=2 or admission.get('baseline_replay_tolerances')!=TOLERANCES:
+        raise ValueError('Actual bounded graph capture and predeclared baseline tolerances are required')
+    if len(qualification.get('baseline_replay',[]))!=2 or any(row.get('status')!='passed'for row in qualification['baseline_replay']):
+        raise ValueError('Both actual baseline replay comparisons must pass')
     if qualification.get('sources_unchanged') is not True or qualification.get('original_inputs_unchanged') is not True:
         raise ValueError('Numerical probe source/input closure is absent')
     if qualification.get('physical_model_changed') is not False:
@@ -65,7 +70,7 @@ def validate_probe_summary(admission, qualification, jobs):
         raise ValueError('Both actual failed native loaded inputs are required')
     if any(set(job) != {'specimen_id', *PARAMETERS} for job in jobs):
         raise ValueError('Only the declared solid input schema is qualified')
-    from .spatial_process_refined_v1 import validate_job
+    from .spatial_process_refined_v2 import validate_job
     for job in jobs:
         validate_job(job)
     if len({job['specimen_id'] for job in jobs}) != 2:
@@ -154,7 +159,7 @@ def load_qualified_profile(root, probe, *, expected_qualification_sha256=None, r
             raise ValueError('An isolated numerical worker receipt changed or was misbound')
         owner = json.loads(owner_path.read_bytes())
         expected_command = [str(root / 'vendor/IsaacLab-Arena/.venv/bin/python'), '-X', 'faulthandler', '-u',
-            str(root / 'scripts/probe_native_solid_numerics_v2.py'), '--worker', '--output', str(probe),
+            str(root / 'scripts/probe_native_solid_numerics_v3.py'), '--worker', '--output', str(probe),
             '--substeps', str(substeps), '--iterations', str(iterations)]
         if (owner.get('status') != 'exited' or owner.get('returncode') != 0 or owner.get('stopped') is not True
                 or owner.get('termination_signal') or owner.get('interruption_signal') or owner.get('command') != expected_command
@@ -167,11 +172,11 @@ def load_qualified_profile(root, probe, *, expected_qualification_sha256=None, r
         batch = json.loads(batch_raw)
         if batch.get('inputs') != jobs or batch.get('runtime') != actual_runtime:
             raise ValueError('Raw numerical batch lost actual input/runtime identity')
-        expected = dict(substeps_per_frame=substeps, solver_iterations=iterations, contact_penalty=1e6, physical_model_unchanged=True)
+        expected = dict(substeps_per_frame=substeps, solver_iterations=iterations, contact_penalty=1e6, physical_model_unchanged=True,graph_capture_substeps=2)
         if batch.get('numerical_profile') != expected:
             raise ValueError('Raw numerical batch changed the declared physical profile')
         expected_sources = {Path(name).name: sources[name] for name in (
-            'labenv/spatial_process_refined_v1.py', 'labenv/spatial_process_kernels.py', 'labenv/spatial_fem.py')}
+            'labenv/spatial_process_refined_v2.py', 'labenv/spatial_process_kernels.py', 'labenv/spatial_fem.py')}
         if batch.get('source_sha256') != expected_sources:
             raise ValueError('The raw numerical batch used different production/kernel/FEM sources')
         for name, sha in expected_sources.items():
@@ -203,7 +208,7 @@ def load_qualified_profile(root, probe, *, expected_qualification_sha256=None, r
                 raise ValueError('Raw numerical world lost its actual particle/tetrahedron range')
             validate_solid_discretization(trace, jobs[world])
             expected_numerics = dict(dt_s=1 / (60 * substeps), iterations=iterations,
-                substeps_per_frame=substeps, self_contact=False, per_vertex_contact_stiffness_N_per_m=1e6)
+                substeps_per_frame=substeps, self_contact=False, per_vertex_contact_stiffness_N_per_m=1e6,graph_capture_substeps=2)
             if trace.get('numerics') != expected_numerics:
                 raise ValueError('Actual nodal trace changed its timestep/iterations/contact model')
             from .spatial_fem import elastic_evidence
@@ -246,6 +251,17 @@ def load_qualified_profile(root, probe, *, expected_qualification_sha256=None, r
         expected_status = 'passed' if all(row['within_declared_domain'] for row in batch['results']) else 'invalid_numerical_domain'
         if batch.get('status') != expected_status:
             raise ValueError('Raw batch status masks a failed numerical result')
+    from .graph_replay_equivalence_v1 import compare_trace_replay
+    baseline=admission.get('baseline_traces',[])
+    if len(baseline)!=2:raise ValueError('Both frozen actual103 baseline traces are required')
+    for world,item in enumerate(baseline):
+        original=(root/item['original_path']).resolve();original.relative_to(root)
+        copied=(probe/item['copied_path']).resolve();copied.relative_to(probe/'baseline-traces')
+        if hashlib.sha256(original.read_bytes()).hexdigest()!=item['sha256'] or hashlib.sha256(copied.read_bytes()).hexdigest()!=item['sha256']:
+            raise ValueError('Original or copied graph baseline changed')
+        actual=compare_trace_replay(json.loads(copied.read_bytes()),json.loads((probe/'substeps-08-iterations-12'/f'job-{world}'/'spatial-trace.json').read_bytes()))
+        if actual!=qualification['baseline_replay'][world]or actual['status']!='passed':raise ValueError('Actual graph baseline equivalence does not match its receipt')
+        aliases[str(original.relative_to(root))]=item['sha256'];aliases[str(copied.relative_to(root))]=item['sha256']
     profile.update(probe=str(probe.relative_to(root)), qualification_sha256=digest,
         admission_sha256=hashlib.sha256((probe / 'admission.json').read_bytes()).hexdigest(),
         input_batch_sha256=admission['input_batch_sha256'], raw_artifact_sha256=aliases)
@@ -284,7 +300,7 @@ class RefinedRoomSpatialInstrument(RoomSpatialInstrument):
         self.report['qualified_numerical_profile'] = deepcopy(profile)
 
     def solve(self, parameters, batch_index):
-        from .spatial_process_refined_v1 import solve_jobs
+        from .spatial_process_refined_v2 import solve_jobs
         require_qualified_jobs(parameters, self.qualified_profile)
         return solve_jobs(parameters, self.output / 'spatial-batches' / f'batch-{batch_index:03d}',
             substeps=self.qualified_profile['substeps'], solver_iterations=self.qualified_profile['solver_iterations'],

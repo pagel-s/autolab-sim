@@ -7,14 +7,15 @@ import tempfile
 import unittest
 
 from labenv.native_spatial_profile_v1 import PROFILES, REQUIRED_SOURCES, load_qualified_profile, require_qualified_jobs, validate_probe_summary, validate_solid_discretization
-from labenv.spatial_fem import elastic_evidence
+from labenv.spatial_fem import elastic_evidence,boundary_triangles
+from labenv.graph_replay_equivalence_v1 import TOLERANCES,compare_trace_replay
 
 
 def fixtures():
     jobs = [dict(specimen_id=f'world-{i}-epoch-1-specimen', dimensions_m=[.035, .03, .04],
         mass_kg=.008, young_pa=50000., poisson=.3, max_strain=.08, cells=5) for i in range(2)]
     admission = dict(profiles=[dict(substeps=s, iterations=i) for s, i in PROFILES],
-        execution_mode='isolated_owned_worker_per_profile',
+        execution_mode='isolated_owned_worker_per_profile',graph_capture_substeps=2,baseline_replay_tolerances=dict(TOLERANCES),
         fixed_contact_stiffness_N_per_m=1e6, runtime={'newton': '1.5.2', 'warp-lang': '1.16.0'},
         acceptance=dict(provider_work_energy_ratio=[.8, 1.2], max_hold_force_imbalance=.05,
         min_deformation_determinant=.1, finest_two_energy_relative_change_lt=.02,
@@ -27,7 +28,7 @@ def fixtures():
             minimum_J=.96, force_imbalance=.003, accepted=index != 0) for job in jobs]
         profiles.append(dict(substeps=substeps, iterations=iterations, worlds=worlds, worker_clean_exit=True))
     qualification = dict(status='passed', sources_unchanged=True, original_inputs_unchanged=True,
-        physical_model_changed=False, profiles=profiles, execution_mode='isolated_owned_worker_per_profile')
+        physical_model_changed=False, profiles=profiles, execution_mode='isolated_owned_worker_per_profile',baseline_replay=[dict(status='passed'),dict(status='passed')])
     return admission, qualification, jobs
 
 
@@ -59,13 +60,13 @@ def raw_fixture(root):
         owner = dict(status='exited', returncode=0, stopped=True, termination_signal=None,
             owned_pid=1000 + index, owned_start_ticks=2000 + index, coordinator_pid=101, gpu_lease=lease,
             command=[str(root / 'vendor/IsaacLab-Arena/.venv/bin/python'), '-X', 'faulthandler', '-u',
-                str(root / 'scripts/probe_native_solid_numerics_v2.py'), '--worker', '--output', str(probe),
+                str(root / 'scripts/probe_native_solid_numerics_v3.py'), '--worker', '--output', str(probe),
                 '--substeps', str(substeps), '--iterations', str(iterations)])
         owner_path.write_text(json.dumps(owner))
         qualification['profiles'][index].update(worker_receipt=str(owner_path.relative_to(probe)),
             worker_sha256=hashlib.sha256(owner_path.read_bytes()).hexdigest())
         raw_sources = {Path(name).name: sources[name] for name in (
-            'labenv/spatial_process_refined_v1.py', 'labenv/spatial_process_kernels.py', 'labenv/spatial_fem.py')}
+            'labenv/spatial_process_refined_v2.py', 'labenv/spatial_process_kernels.py', 'labenv/spatial_fem.py')}
         for name in raw_sources:
             (directory / name).write_bytes((root / 'labenv' / name).read_bytes())
         results = []
@@ -85,14 +86,15 @@ def raw_fixture(root):
             evidence = elastic_evidence(rest, positions, tets, 50000., .3)
             row.update(energy_J=evidence['energy_J'], work_J=evidence['energy_J'] * row['work_energy_ratio'],
                 minimum_J=evidence['min_volume_ratio'])
-            trace = dict(specimen_id=jobs[world]['specimen_id'], rest_positions_m=rest, tetrahedra=tets,
+            trace = dict(specimen_id=jobs[world]['specimen_id'], rest_positions_m=rest, tetrahedra=tets,surface_triangles=boundary_triangles(tets).tolist(),
                 numerics=dict(dt_s=1 / (60 * substeps), iterations=iterations, substeps_per_frame=substeps,
-                    self_contact=False, per_vertex_contact_stiffness_N_per_m=1e6),
+                    self_contact=False, per_vertex_contact_stiffness_N_per_m=1e6,graph_capture_substeps=2),
                 material=dict(young_pa=50000., poisson=.3, density_kg_m3=.008 / (.035 * .03 * .04)),
                 frames=[dict(time_s=.9, positions_m=positions, **evidence,
                 upper_reaction_N=[0., 0., row['reaction_N']],
                 lower_reaction_N=[0., 0., -row['reaction_N'] * (1 - row['force_imbalance'])],
                 external_platen_work_J=row['work_J'])])
+            frame=trace['frames'][0];trace['frames']=[dict(deepcopy(frame),frame=i,time_s=(i+1)/60,upper_platen_center_m=[0.,0.,.04])for i in list(range(0,120,2))+[119]]
             trace_raw = json.dumps(trace).encode()
             row['trace_sha256'] = hashlib.sha256(trace_raw).hexdigest()
             trace_path = directory / f'job-{world}' / 'spatial-trace.json'
@@ -107,8 +109,16 @@ def raw_fixture(root):
             inputs=jobs, runtime=admission['runtime'], results=results,
             source_sha256=raw_sources, world_count=2, newton_world_count=2, world_ids=[0] * 216 + [1] * 216,
             numerical_profile=dict(substeps_per_frame=substeps, solver_iterations=iterations,
-                contact_penalty=1e6, physical_model_unchanged=True))
+                contact_penalty=1e6, physical_model_unchanged=True,graph_capture_substeps=2))
         (directory / 'batch.json').write_text(json.dumps(batch))
+    admission['baseline_traces']=[];qualification['baseline_replay']=[]
+    for world in range(2):
+        current=json.loads((probe/'substeps-08-iterations-12'/f'job-{world}'/'spatial-trace.json').read_bytes())
+        original=deepcopy(current);original['numerics'].pop('graph_capture_substeps')
+        original_path=root/'reports/source-baseline'/f'job-{world}.json';original_path.parent.mkdir(parents=True,exist_ok=True);original_path.write_text(json.dumps(original))
+        copied=probe/'baseline-traces'/f'job-{world}.json';copied.parent.mkdir(exist_ok=True);copied.write_bytes(original_path.read_bytes())
+        admission['baseline_traces'].append(dict(original_path=str(original_path.relative_to(root)),copied_path=str(copied.relative_to(probe)),sha256=hashlib.sha256(copied.read_bytes()).hexdigest()))
+        qualification['baseline_replay'].append(compare_trace_replay(original,current))
     (probe / 'admission.json').write_text(json.dumps(admission))
     (probe / 'qualification.json').write_text(json.dumps(qualification))
     return probe, admission['runtime']
@@ -163,7 +173,7 @@ class NumericalProfileContractTests(unittest.TestCase):
             root = Path(name)
             probe, runtime = raw_fixture(root)
             profile = load_qualified_profile(root, probe, runtime=runtime)
-            self.assertEqual(len(profile['raw_artifact_sha256']), 50)
+            self.assertEqual(len(profile['raw_artifact_sha256']), 54)
             trace = probe / 'substeps-08-iterations-12' / 'job-1' / 'spatial-trace.json'
             trace.write_bytes(trace.read_bytes() + b' ')
             with self.assertRaises(ValueError):
@@ -174,7 +184,7 @@ class NumericalProfileContractTests(unittest.TestCase):
             with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as name:
                 root = Path(name)
                 probe, runtime = raw_fixture(root)
-                if mutation == 'source': (root / 'labenv' / 'spatial_process_refined_v1.py').write_text('source = 2\n')
+                if mutation == 'source': (root / 'labenv' / 'spatial_process_refined_v2.py').write_text('source = 2\n')
                 if mutation == 'runtime': runtime = {'newton': '1.6.1', 'warp-lang': '1.17.0'}
                 pin = '0' * 64 if mutation == 'pin' else None
                 with self.assertRaises(ValueError):

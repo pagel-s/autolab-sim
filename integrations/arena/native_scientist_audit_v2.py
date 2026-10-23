@@ -459,12 +459,45 @@ PROFILE_SEQUENCE = ((8,12),(16,12),(16,48),(16,96),(32,48),(32,96),(64,96))
 PHYSICAL_PARAMETERS = ('dimensions_m','mass_kg','young_pa','poisson','max_strain','cells')
 RUNTIME = {'newton':'1.5.2','warp-lang':'1.16.0'}
 REWARD_WEIGHTS = dict(valid=1.,invalid=-1.,unresolved=0.,assay_attempt_cost=.01,physical_second_cost=.0001)
+GRAPH_REPLAY_TOLERANCES=dict(node_abs_m=2e-7,energy_rtol=1e-4,energy_atol_J=1e-9,
+    work_rtol=.005,work_atol_J=1e-7,force_rtol=.005,force_atol_N=.02)
+
+
+def graph_replay_evidence(original,current):
+    """Independent raw trajectory comparison; never infers material validity."""
+    checks={}
+    try:
+        checks['exact_specimen_material_rest_topology']=all(original[k]==current[k]for k in(
+            'specimen_id','material','rest_positions_m','tetrahedra','surface_triangles'))
+        first,second=original['frames'],current['frames']
+        checks['all_sixty_one_frame_identities_and_times']=len(first)==len(second)==61 and all(
+            a['frame']==b['frame']and a['time_s']==b['time_s']for a,b in zip(first,second))
+        checks['exact_actual_kinematic_platen_trajectory']=all(a['upper_platen_center_m']==b['upper_platen_center_m']for a,b in zip(first,second))
+        checks['actual_nodes_within_predeclared_tolerance']=bool(np.allclose(
+            [f['positions_m']for f in first],[f['positions_m']for f in second],rtol=0,atol=2e-7))
+        energy=[]
+        for index,trace in enumerate((original,current)):
+            values=[elastic_evidence(trace['rest_positions_m'],f['positions_m'],trace['tetrahedra'],
+                trace['material']['young_pa'],trace['material']['poisson'])['energy_J']for f in trace['frames']]
+            checks['independently_recomputed_energy:'+str(index)]=bool(np.allclose(values,[f['energy_J']for f in trace['frames']],rtol=1e-6,atol=1e-12))
+            energy.append(values)
+        checks['independent_elastic_energies_equivalent']=bool(np.allclose(energy[0],energy[1],rtol=1e-4,atol=1e-9))
+        checks['all_cumulative_work_including_first_contact_equivalent']=bool(np.allclose(
+            [f['external_platen_work_J']for f in first],[f['external_platen_work_J']for f in second],rtol=.005,atol=1e-7))
+        checks['both_actual_platen_force_histories_equivalent']=all(np.allclose(
+            [f[key]for f in first],[f[key]for f in second],rtol=.005,atol=.02)for key in('upper_reaction_N','lower_reaction_N'))
+        checks['unchanged_numerical_physics_except_graph_grouping']=all(original['numerics'][k]==current['numerics'][k]for k in(
+            'dt_s','iterations','substeps_per_frame','self_contact','per_vertex_contact_stiffness_N_per_m'))
+        checks['bounded_graph_capture_declared']=current['numerics'].get('graph_capture_substeps')==2
+    except (KeyError,TypeError,ValueError,IndexError):checks['well_formed_actual_replay_evidence']=False
+    return dict(status='passed'if checks and all(checks.values())else'failed_checks',checks=checks,
+        tolerances=dict(GRAPH_REPLAY_TOLERANCES),scientific_validity_inferred=False)
 
 
 def trace_evidence(trace, parameters, substeps, iterations):
     """Independent nodal evidence and exact numerical/material configuration."""
     numerics = dict(dt_s=1/(60*substeps),iterations=iterations,substeps_per_frame=substeps,
-                    self_contact=False,per_vertex_contact_stiffness_N_per_m=1e6)
+                    self_contact=False,per_vertex_contact_stiffness_N_per_m=1e6,graph_capture_substeps=2)
     volume = math.prod(parameters['dimensions_m'])
     material = dict(young_pa=parameters['young_pa'],poisson=parameters['poisson'],density_kg_m3=parameters['mass_kg']/volume)
     if trace.get('numerics') != numerics or trace.get('material') != material or trace.get('specimen_id') != parameters['specimen_id']:
@@ -540,8 +573,8 @@ def profile_checks(profile, admission, record, network, events, root, folder, re
           and len({j['specimen_id']for j in jobs})==2
           and all(set(j)=={'specimen_id',*PHYSICAL_PARAMETERS}and{k:j[k]for k in PHYSICAL_PARAMETERS}==parameters for j in jobs))
     sources = numerical['source_sha256']
-    expected_sources={'scripts/probe_native_solid_numerics_v2.py','labenv/owned_lease_command_v1.py',
-        'labenv/spatial_process_refined_v1.py','labenv/spatial_process_kernels.py','labenv/spatial_fem.py',
+    expected_sources={'scripts/probe_native_solid_numerics_v3.py','labenv/owned_lease_command_v1.py',
+        'labenv/spatial_process_refined_v2.py','labenv/spatial_process_kernels.py','labenv/spatial_fem.py','labenv/graph_replay_equivalence_v1.py',
         'labenv/gpu_lease.py','labenv/owned_command.py','labenv/owned_job_dependency.py'}
     check('probe_execution_sources_were_also_admitted_for_actual_model_run', set(sources)==expected_sources
           and qualification['source_sha256']==sources and all(admission['source_sha256'].get(k)==v for k,v in sources.items()))
@@ -551,6 +584,8 @@ def profile_checks(profile, admission, record, network, events, root, folder, re
         external_read(copied,raw=True)
         check('independent_probe_source:'+name, hashlib.sha256(current.read_bytes()).hexdigest()==hashlib.sha256(copied.read_bytes()).hexdigest()==sha)
     check('numerical_profiles_use_predeclared_isolated_owned_workers',numerical.get('execution_mode')==qualification.get('execution_mode')=='isolated_owned_worker_per_profile')
+    check('bounded_graph_grouping_and_original_replay_tolerances_are_predeclared',numerical.get('graph_capture_substeps')==2
+        and numerical.get('baseline_replay_tolerances')==GRAPH_REPLAY_TOLERANCES)
     lease_path=probe/'gpu-lease.json';lease=external_read(lease_path)
     expected_raw={str(lease_path.relative_to(root)):hashlib.sha256(lease_path.read_bytes()).hexdigest()}
     check('numerical_coordinator_lease_uses_actual_lab_gpu_lock',lease.get('path')==str(root/'reports/.lab-gpu-owner.lock')
@@ -561,7 +596,7 @@ def profile_checks(profile, admission, record, network, events, root, folder, re
         row=qualification['profiles'][index];owner_path=probe/'owned-workers'/directory.name/'owner.json';owner=external_read(owner_path)
         owner_sha=hashlib.sha256(owner_path.read_bytes()).hexdigest();expected_raw[str(owner_path.relative_to(root))]=owner_sha
         command=[str(root/'vendor/IsaacLab-Arena/.venv/bin/python'),'-X','faulthandler','-u',
-            str(root/'scripts/probe_native_solid_numerics_v2.py'),'--worker','--output',str(probe),
+            str(root/'scripts/probe_native_solid_numerics_v3.py'),'--worker','--output',str(probe),
             '--substeps',str(substeps),'--iterations',str(iterations)]
         check(f'profile-{index}:actual_clean_owned_worker_and_inherited_coordinator_lease',
             row.get('worker_clean_exit')is True and row.get('worker_receipt')==str(owner_path.relative_to(probe))
@@ -574,8 +609,8 @@ def profile_checks(profile, admission, record, network, events, root, folder, re
         expected_raw[str(batch_path.relative_to(root))]=hashlib.sha256(batch_path.read_bytes()).hexdigest()
         check(f'profile-{index}:actual_two_world_batch_inputs_runtime_numerics', batch.get('inputs')==jobs and batch.get('runtime')==RUNTIME
               and batch.get('world_count')==batch.get('newton_world_count')==2 and set(batch.get('world_ids',[]))=={0,1}
-              and len(batch.get('results',[]))==2 and batch.get('numerical_profile')==dict(substeps_per_frame=substeps,solver_iterations=iterations,contact_penalty=1e6,physical_model_unchanged=True))
-        batch_sources={Path(n).name:sources[n]for n in ('labenv/spatial_process_refined_v1.py','labenv/spatial_process_kernels.py','labenv/spatial_fem.py')}
+              and len(batch.get('results',[]))==2 and batch.get('numerical_profile')==dict(substeps_per_frame=substeps,solver_iterations=iterations,contact_penalty=1e6,physical_model_unchanged=True,graph_capture_substeps=2))
+        batch_sources={Path(n).name:sources[n]for n in ('labenv/spatial_process_refined_v2.py','labenv/spatial_process_kernels.py','labenv/spatial_fem.py')}
         check(f'profile-{index}:actual_solver_kernel_FEM_source_inventory',batch.get('source_sha256')==batch_sources)
         for name,sha in batch_sources.items():
             path=directory/name;external_read(path,raw=True);expected_raw[str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
@@ -597,7 +632,23 @@ def profile_checks(profile, admission, record, network, events, root, folder, re
                   and result['dimensions_m']==jobs[world]['dimensions_m']and result['max_strain']==jobs[world]['max_strain']
                   and result['particle_count']==len(trace['rest_positions_m'])and result['tetrahedron_count']==len(trace['tetrahedra']))
         if index>=5:fine.append(actual_worlds)
-    check('all_raw_probe_artifacts_are_exactly_frozen_in_profile',profile['raw_artifact_sha256']==expected_raw)
+    baselines=numerical.get('baseline_traces',[]);replays=[]
+    check('both_original_actual103_baseline_specimens_are_required',len(baselines)==2)
+    for world,item in enumerate(baselines):
+        expected_original=f'reports/native-furnished-solid-refinement-002/substeps-08-iterations-12/job-{world}/spatial-trace.json'
+        expected_copy=f'baseline-traces/job-{world}.json'
+        check(f'graph-baseline-{world}:original103_and_owned_copy_identity',item['original_path']==expected_original and item['copied_path']==expected_copy)
+        original=(root/item['original_path']).resolve();copied=(probe/item['copied_path']).resolve()
+        if not original.is_relative_to(root/'reports')or not copied.is_relative_to(probe/'baseline-traces'):raise ValueError('Baseline trace escaped its boundary')
+        for path in(original,copied):
+            raw=external_read(path,raw=True);sha=hashlib.sha256(raw).hexdigest();expected_raw[str(path.relative_to(root))]=sha
+            check(f'graph-baseline-{world}:sha-'+str(path.relative_to(root)),sha==item['sha256'])
+        check(f'graph-baseline-{world}:exact_original_and_owned_bytes',original.read_bytes()==copied.read_bytes())
+        replay=graph_replay_evidence(json.loads(copied.read_bytes()),external_read(probe/'substeps-08-iterations-12'/f'job-{world}/spatial-trace.json'))
+        replays.append(replay)
+        check(f'graph-baseline-{world}:all_actual_trajectories_equivalent',replay['status']=='passed')
+    check('complete_original_graph_replay_receipts_independently_recomputed',qualification.get('baseline_replay')==replays and len(replays)==2)
+    check('all_raw_probe_artifacts_are_exactly_frozen_in_profile',profile['raw_artifact_sha256']==expected_raw and len(expected_raw)==54)
     check('both_finest_worlds_pass_and_all_three_observables_converge_within_two_percent', len(fine)==2 and all(
         fine[0][w]['accepted']and fine[1][w]['accepted']and all(abs(fine[0][w][k]/fine[1][w][k]-1)<.02 for k in ('energy_J','reaction_N','work_J'))for w in range(2)))
     submits=[e for e in events if e.get('outcome')=='assay_submitted']
@@ -608,9 +659,9 @@ def profile_checks(profile, admission, record, network, events, root, folder, re
     for path in sorted((folder/'spatial-batches').glob('batch-*/batch.json')):
         batch=read(path);batches.append(batch)
         check('fresh_batch_runtime_and_selected_finest_numerics:'+str(path.relative_to(folder)),batch.get('runtime')==RUNTIME and batch.get('status')=='passed'
-              and batch.get('numerical_profile')==dict(substeps_per_frame=64,solver_iterations=96,contact_penalty=1e6,physical_model_unchanged=True)
+              and batch.get('numerical_profile')==dict(substeps_per_frame=64,solver_iterations=96,contact_penalty=1e6,physical_model_unchanged=True,graph_capture_substeps=2)
               and batch.get('world_count')==batch.get('newton_world_count')==1 and set(batch.get('world_ids',[]))=={0}
-              and batch.get('source_sha256')=={Path(n).name:sources[n]for n in ('labenv/spatial_process_refined_v1.py','labenv/spatial_process_kernels.py','labenv/spatial_fem.py')})
+              and batch.get('source_sha256')=={Path(n).name:sources[n]for n in ('labenv/spatial_process_refined_v2.py','labenv/spatial_process_kernels.py','labenv/spatial_fem.py')})
         for name,sha in batch['source_sha256'].items():
             raw=read(path.parent/name,raw=True);check('fresh_batch_source:'+str(path.parent.name+'/'+name),hashlib.sha256(raw).hexdigest()==sha)
         for actual,result in zip(batch['inputs'],batch.get('results',[])):
@@ -728,7 +779,7 @@ def prerequisite_checks(admission, profile, root, folder, read, external_read):
     merged={}
     controls=('integrations/arena/furnished_workflow_core_v2.py','integrations/arena/furnished_workflow_scene_v4.py',
         'integrations/arena/native_reward_terms_v1.py','labenv/native_reward_contract_v1.py',
-        'labenv/native_spatial_profile_v1.py','labenv/spatial_process_refined_v1.py',
+        'labenv/native_spatial_profile_v1.py','labenv/spatial_process_refined_v2.py',
         'labenv/native_stop_contract_v1.py','integrations/arena/furnished_interactive_workflow_v3.py')
     for i,item in enumerate(records):
         path=(root/item['qualification']).resolve()

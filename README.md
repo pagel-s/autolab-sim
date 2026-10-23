@@ -11,6 +11,7 @@ accepted or rejected conclusion, so that distinction can be examined and scored.
 
 ## Try the evidence
 
+- **[Scientific missions](http://127.0.0.1:8804/):** start with the published materials or biology question, inspect actual model choices and acquired evidence, then open the separate native room/process. Historical source observations, synthetic physics and missing qualifications remain explicit. [Console guide](docs/scientific-applications-console-v1.md).
 - **[Portable recorded lab](http://127.0.0.1:8802/):** two completed programs,
   eight furnished worlds, recorded robot trajectories and native material cameras.
   The reference has four valid archives; the unchanged local-model program has
@@ -62,7 +63,7 @@ reference skills, privileged odometry and IK; this is not learned general contro
 | Paired Cosmos/scientific actor001 | Both archived; zero scientifically valid conclusions |226 execution checks and124 token checks pass; no useful visual recovery or benefit |
 | MPM GS refinement001 | Failed original duplicate/work-sensitivity gates | Advanced plasticity remains numerically unqualified |
 | Portable replay assessment003 |299 independent checks passed across eight worlds | Byte/scene/trajectory/material/outcome correspondence; not new execution |
-| Software qualification154 |973 tests passed, unchanged source membership and bytes | Zero failures/errors/skips; native physical and actual-model outcomes remain separate gates |
+| Software qualification157 |1014 tests passed, unchanged source membership and bytes | Zero failures/errors/skips; native physical and actual-model outcomes remain separate gates |
 
 **Open central result:** a real agent must use fresh rehearsal evidence to make a
 useful revision and then protect its conclusion in a separate physical evaluation.
@@ -78,7 +79,7 @@ post-hoc evidence, never an agent observation or a benefit estimate.
 
 The newest native manager full-workflow attempt failed its 8% solid assay's
 work/elastic-energy quality gate after successful mobile handling and diagnostic
-reweighing. A fresh numerical refinement is testing the original limits. The
+reweighing. The graph-replay repair completed all seven refinement profiles, but the original energy/work-convergence limits still failed. A separately declared contact/preload diagnostic is next. The
 native explicit-action and direct-model extensions are not physically qualified
 yet. The completed four-room reference/model records above remain unchanged.
 
@@ -89,6 +90,8 @@ yet. The completed four-room reference/model records above remain unchanged.
 - [Independent research/package review](docs/independent-package-review-2026-10-23.md)
 - [Frontier scientific applications and implementation order](docs/frontier-workflow-selection-2026-10-23.md)
 - [Blinded cell-free recipe transfer contract](docs/cfps-hero-workflow-contract-v1.md)
+- [Actual local-model CFPS transfer validation](docs/cfps-transfer-local-validation-v1.md)
+- [Scientific applications console and exact receipts](docs/scientific-applications-console-v1.md)
 - [Conditional scientific programs](docs/conditional-scientific-programs.md)
 - [Fresh physical rehearsal](docs/fresh-program-rehearsal.md)
 - [Actual native local-model campaign](docs/native-model-rehearsal.md)

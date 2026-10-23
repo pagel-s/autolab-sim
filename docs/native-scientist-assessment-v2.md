@@ -23,8 +23,16 @@ and copied source bytes, actual four SDK import paths, raw input artifacts and
 transitive prerequisite evidence. The numerical probe must retain all seven
 declared profiles and both worlds. Each isolated profile's clean worker receipt,
 exact command and inherited coordinator lease is independently checked. The
-authoritative numerical manifest has50 raw artifacts: seven batches,21 solver
-source copies,14 nodal traces, seven worker receipts and one coordinator lease.
+authoritative numerical manifest has54 raw artifacts: seven batches,21 solver
+source copies,14 nodal traces, seven worker receipts, one coordinator lease and
+both original and copied baseline traces for two specimens.
+
+The graph capture groups exactly two unchanged solver substeps. Independent
+comparison reopens all61 original owner103 baseline frames and the new eight-
+substep replay, checks exact material/rest topology and platen trajectory, and
+recomputes node, elastic-energy, cumulative-work and platen-force agreement at
+the tolerances fixed before the new run. Graph grouping is a runtime execution
+change, not a relaxation of the physical acceptance gates or a new material model.
 
 Each nodal frame is independently re-evaluated for elastic energy, deformation
 determinants and rest volume. The actual Newton1.5.2 five-tetrahedron parity grid,
@@ -49,7 +57,7 @@ source provenance and scientific validity are separate checks. Neither an
 integrity pass nor a clean worker exit establishes rehearsal benefit, autonomous
 discovery, useful visual diagnosis, real-time autonomy or real-laboratory transfer.
 
-Fourteen targeted tests exercise genuine unresolved stopping, raw numerical
+Sixteen targeted tests exercise genuine unresolved stopping, raw numerical
 reconstruction and source/process substitutions, exact qualified-job binding,
 missing or altered SDK rewards, measurement/custody separation, and typed
 transitive prerequisite evidence. These are software checks, not a completed

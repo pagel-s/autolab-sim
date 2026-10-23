@@ -1,0 +1,196 @@
+{
+  "schema_version": "native-contact-probe-1",
+  "scope": "Predeclared loading-control diagnostic with unchanged material and quality gates.\n\nFour machine protocols, each at 32/96 and 64/96, run in separate owned native\nworkers. Every failure remains in the final assessment. The original-motion\nworkers must reproduce the actual graph2 numerical probe. No selected protocol\nqualifies the mobile workflow without a fresh full native execution and review.\n",
+  "execution_mode": "isolated_owned_worker_per_protocol_and_profile",
+  "graph_capture_substeps": 2,
+  "protocols": [
+    {
+      "schema_version": "native-contact-protocol-1",
+      "protocol_id": "original-linear",
+      "warmup_s": 0.2,
+      "approach_s": 0.0,
+      "dwell_s": 0.0,
+      "load_s": 0.5,
+      "hold_s": 0.4,
+      "return_s": 0.5,
+      "settle_s": 0.4,
+      "smooth": false,
+      "total_s": 2.0,
+      "hold_start_s": 0.7,
+      "hold_end_s": 1.1,
+      "hold_sample_window_s": [
+        0.85,
+        1.05
+      ],
+      "work_reference": "initial state; all approach, seating and contact work retained",
+      "control_mode": "position trajectory; no force-controlled preload",
+      "material_or_acceptance_changed": false
+    },
+    {
+      "schema_version": "native-contact-protocol-1",
+      "protocol_id": "slower-linear",
+      "warmup_s": 0.2,
+      "approach_s": 0.0,
+      "dwell_s": 0.0,
+      "load_s": 1.0,
+      "hold_s": 0.4,
+      "return_s": 1.0,
+      "settle_s": 0.4,
+      "smooth": false,
+      "total_s": 3.0,
+      "hold_start_s": 1.2,
+      "hold_end_s": 1.6,
+      "hold_sample_window_s": [
+        1.35,
+        1.55
+      ],
+      "work_reference": "initial state; all approach, seating and contact work retained",
+      "control_mode": "position trajectory; no force-controlled preload",
+      "material_or_acceptance_changed": false
+    },
+    {
+      "schema_version": "native-contact-protocol-1",
+      "protocol_id": "slowest-linear",
+      "warmup_s": 0.2,
+      "approach_s": 0.0,
+      "dwell_s": 0.0,
+      "load_s": 2.0,
+      "hold_s": 0.4,
+      "return_s": 2.0,
+      "settle_s": 0.4,
+      "smooth": false,
+      "total_s": 5.0,
+      "hold_start_s": 2.2,
+      "hold_end_s": 2.6,
+      "hold_sample_window_s": [
+        2.35,
+        2.55
+      ],
+      "work_reference": "initial state; all approach, seating and contact work retained",
+      "control_mode": "position trajectory; no force-controlled preload",
+      "material_or_acceptance_changed": false
+    },
+    {
+      "schema_version": "native-contact-protocol-1",
+      "protocol_id": "seated-smooth",
+      "warmup_s": 0.2,
+      "approach_s": 0.2,
+      "dwell_s": 0.1,
+      "load_s": 0.5,
+      "hold_s": 0.4,
+      "return_s": 0.4,
+      "settle_s": 0.2,
+      "smooth": true,
+      "total_s": 2.0,
+      "hold_start_s": 1.0,
+      "hold_end_s": 1.4,
+      "hold_sample_window_s": [
+        1.15,
+        1.35
+      ],
+      "work_reference": "initial state; all approach, seating and contact work retained",
+      "control_mode": "position trajectory; no force-controlled preload",
+      "material_or_acceptance_changed": false
+    }
+  ],
+  "profiles": [
+    {
+      "substeps": 32,
+      "iterations": 96
+    },
+    {
+      "substeps": 64,
+      "iterations": 96
+    }
+  ],
+  "input_batch_sha256": "b486038e347b4723b0721e177446206d3b7cd3834b1737c0ae750d79a6d8e41c",
+  "source_sha256": {
+    "scripts/probe_native_contact_protocols_v1.py": "3a3045a855c810c4adb45014950fb7e1024121c7432b4e53a095788d37b7bcfc",
+    "labenv/spatial_process_protocol_v1.py": "46f4554e8c038d3f1c6cacdceb763fe95dcc330251be5aa8aea230bcf6ed86f2",
+    "labenv/spatial_protocol_kernels_v1.py": "f2236fb17436ec506d712be04ccb2c6867eb9fe74f4b029022009bbb31c9d146",
+    "labenv/contact_protocol_v1.py": "4d0b37be2b95d1ea8654f80b6feadfec3466d582b23005864ce53f22adb0aea9",
+    "labenv/contact_microstate_evidence_v1.py": "ad2b2d5a5f404d8ca04fa8156686cb60b931b3923e95132605cd97d43273cd75",
+    "labenv/spatial_process_kernels.py": "792aecd14412e53f666890fb3509b6af26c7798ccc8d37a29fee6ff75d2824a8",
+    "labenv/spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "labenv/owned_lease_command_v1.py": "40947d981979b39a95e9d82eb934965dea85f9ba818103ba56399c84b64dbfca",
+    "labenv/graph_replay_equivalence_v1.py": "11e014cdf8a0d4c43f392fdc9b2c19ed4f7cfbcc0e737e046c07bdff9783546d",
+    "labenv/gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "labenv/owned_job_dependency.py": "6e6484bbdab86bc6d292db7adaf5bfaf9db2f2599a27db45a672d46a150c8f2a",
+    "labenv/contact_baseline_closure_v1.py": "afa5cab4714973d718f075ac73d7d4174ebcfb7b0904d056042c49a966732fe5",
+    "labenv/native_spatial_profile_v1.py": "543744f1117ce7de1b31c67d4326befa28da419ff980bf85783eea5a40877f02",
+    "labenv/spatial_process_refined_v2.py": "77a3b18ddfd68a4b1dd9141bf08915abf46108d6a24a6612b6fc94bce3953406"
+  },
+  "runtime": {
+    "newton": "1.5.2",
+    "warp-lang": "1.16.0"
+  },
+  "runtime_source_sha256": {
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/solver_vbd.py": "ebfff7b37a260e7068586a57c20404ba08d7269905de48af9a51f9a0d4d23d87",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/rigid_vbd_kernels.py": "0a34069f3f6bc6e7b0063117371fc70f9808751b93053dfd7b3e6d401634cf3f",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/vbd_coupling_kernels.py": "e87823fecc2adfd301b0b30d57fa1356e6112f0d3079d36e6cfa3262928a616f",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/particle_vbd_kernels.py": "095faac8c2d76ba14e02e534910206e98f7b97404c159256e69b91413eef8bcf",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/sim/builder.py": "a4d537a16f6c887a6806cf89c8d1dc6331a6e0cf810d1f97e6e75d3ecf758352"
+  },
+  "baseline_prerequisite_sha256": "0470cbc005295efa2177209836fb83e1001b0ad4fb9dad83d4566a544ab1b185",
+  "baseline_probe": "reports/native-furnished-solid-refinement-003",
+  "baseline_traces": [
+    {
+      "substeps": 32,
+      "iterations": 96,
+      "world": 0,
+      "original_path": "reports/native-furnished-solid-refinement-003/substeps-32-iterations-96/job-0/spatial-trace.json",
+      "copied_path": "baseline-traces/substeps-32-iterations-96-job-0.json",
+      "sha256": "da8086f66316c799bd67d0ce21a0ebf6379d2a4fc5bd05d7df5dba54bfcb9c1a"
+    },
+    {
+      "substeps": 32,
+      "iterations": 96,
+      "world": 1,
+      "original_path": "reports/native-furnished-solid-refinement-003/substeps-32-iterations-96/job-1/spatial-trace.json",
+      "copied_path": "baseline-traces/substeps-32-iterations-96-job-1.json",
+      "sha256": "732a718c11d5b55bfe8537104e8936ed13dda833aa6109a3af3ae24046b0cb9e"
+    },
+    {
+      "substeps": 64,
+      "iterations": 96,
+      "world": 0,
+      "original_path": "reports/native-furnished-solid-refinement-003/substeps-64-iterations-96/job-0/spatial-trace.json",
+      "copied_path": "baseline-traces/substeps-64-iterations-96-job-0.json",
+      "sha256": "54006c7f166816bb5b9a60aa5111fdb195e93e7aa2801f36e60cb6549178a2e6"
+    },
+    {
+      "substeps": 64,
+      "iterations": 96,
+      "world": 1,
+      "original_path": "reports/native-furnished-solid-refinement-003/substeps-64-iterations-96/job-1/spatial-trace.json",
+      "copied_path": "baseline-traces/substeps-64-iterations-96-job-1.json",
+      "sha256": "da3b78ae2f1a468747d37991448428680d109917d374b6eee92eb92994a270d7"
+    }
+  ],
+  "baseline_replay_tolerances": {
+    "node_abs_m": 2e-07,
+    "energy_rtol": 0.0001,
+    "energy_atol_J": 1e-09,
+    "work_rtol": 0.005,
+    "work_atol_J": 1e-07,
+    "force_rtol": 0.005,
+    "force_atol_N": 0.02
+  },
+  "fixed_contact_stiffness_N_per_m": 1000000.0,
+  "acceptance": {
+    "provider_work_energy_ratio": [
+      0.8,
+      1.2
+    ],
+    "max_hold_force_imbalance": 0.05,
+    "min_deformation_determinant": 0.1,
+    "finest_two_energy_relative_change_lt": 0.02,
+    "finest_two_reaction_relative_change_lt": 0.02,
+    "finest_two_work_relative_change_lt": 0.02
+  },
+  "created_utc": "2026-10-23T22:08:10.626556+00:00",
+  "physical_motion_changed_explicitly": true,
+  "material_contact_unchanged": true,
+  "all_initial_contact_work_retained": true
+}

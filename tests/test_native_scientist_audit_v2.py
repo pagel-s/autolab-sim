@@ -35,38 +35,14 @@ class NativeScientistV2InterfaceTests(unittest.TestCase):
 
 
 class NativeScientistV2NumericalTests(unittest.TestCase):
-    def grid(self,dims,cells):
-        points=[[x*dims[0]/cells,y*dims[1]/cells,z*dims[2]/cells]for z in range(cells+1)for y in range(cells+1)for x in range(cells+1)]
-        index=lambda x,y,z:(cells+1)**2*z+(cells+1)*y+x
-        tets=[]
-        for z in range(cells):
-            for y in range(cells):
-                for x in range(cells):
-                    v=[index(x,y,z),index(x+1,y,z),index(x+1,y,z+1),index(x,y,z+1),
-                       index(x,y+1,z),index(x+1,y+1,z),index(x+1,y+1,z+1),index(x,y+1,z+1)]
-                    pattern=((0,1,4,3),(2,3,6,1),(5,4,1,6),(7,6,3,4),(4,1,6,3))if(x^y^z)&1 else((1,2,5,0),(3,0,7,2),(4,7,0,5),(6,5,2,7),(5,2,7,0))
-                    tets.extend([[v[i]for i in tet]for tet in pattern])
-        return points,tets
     def fixture(self,root):
         probe,runtime=raw_fixture(root)
-        qualification=json.loads((probe/'qualification.json').read_text())
-        for directory in sorted(probe.glob('substeps-*')):
-            batch=json.loads((directory/'batch.json').read_text())
-            for i,result in enumerate(batch['results']):
-                path=directory/f'job-{i}/spatial-trace.json';trace=json.loads(path.read_text());f=trace['frames'][0]
-                job=batch['inputs'][i];points,tets=self.grid(job['dimensions_m'],job['cells']);positions=[[x,y,z*.96]for x,y,z in points]
-                trace.update(rest_positions_m=points,tetrahedra=tets);f.update(positions_m=positions,**elastic_evidence(points,positions,tets,job['young_pa'],job['poisson']))
-                path.write_text(json.dumps(trace));sha=hashlib.sha256(path.read_bytes()).hexdigest();result['trace_sha256']=sha
-                qrow=next(p for p in qualification['profiles']if p['substeps']==batch['numerical_profile']['substeps_per_frame']and p['iterations']==batch['numerical_profile']['solver_iterations'])['worlds'][i]
-                f['external_platen_work_J']=f['energy_J']*qrow['work_energy_ratio'];path.write_text(json.dumps(trace));sha=hashlib.sha256(path.read_bytes()).hexdigest();result['trace_sha256']=sha
-                qrow.update(energy_J=f['energy_J'],work_J=f['external_platen_work_J'],minimum_J=f['min_volume_ratio'],trace_sha256=sha)
-                result.update(specimen_id=batch['inputs'][i]['specimen_id'],elastic_strain_energy_J=f['energy_J'],
-                    hold_reaction_N=f['upper_reaction_N'][2],external_platen_work_J=f['external_platen_work_J'],
-                    provider='newton_spatial_neo_hookean_v1',device='cuda:0',dimensions_m=job['dimensions_m'],max_strain=job['max_strain'],
-                    particle_count=len(points),tetrahedron_count=len(tets))
-            batch['world_ids']=[0]*216+[1]*216
-            (directory/'batch.json').write_text(json.dumps(batch))
-        (probe/'qualification.json').write_text(json.dumps(qualification))
+        numerical=json.loads((probe/'admission.json').read_text())
+        for world,item in enumerate(numerical['baseline_traces']):
+            path=root/'reports/native-furnished-solid-refinement-002/substeps-08-iterations-12'/f'job-{world}/spatial-trace.json'
+            path.parent.mkdir(parents=True);path.write_bytes((root/item['original_path']).read_bytes())
+            item['original_path']=str(path.relative_to(root))
+        (probe/'admission.json').write_text(json.dumps(numerical))
         profile=load_qualified_profile(root,probe,runtime=runtime)
         folder=root/'reports/actual';folder.mkdir()
         (folder/'numerical-profile.json').write_text(json.dumps(profile))
@@ -84,6 +60,35 @@ class NativeScientistV2NumericalTests(unittest.TestCase):
             self.assertTrue(checks_pass(rows),[x for x in rows if not x['passed']])
             p['raw_artifact_sha256'].pop(next(iter(p['raw_artifact_sha256'])))
             self.assertFalse(checks_pass(profile_checks(p,a,r,n,[],root,f,read,read)))
+
+    def test_rehashed_original_and_copied_baseline_cannot_hide_force_disagreement(self):
+        with tempfile.TemporaryDirectory()as name:
+            root=Path(name);p,a,r,n,probe,f,read=self.fixture(root)
+            admission_path=probe/'admission.json';numerical=read(admission_path);item=numerical['baseline_traces'][0]
+            original=root/item['original_path'];copied=probe/item['copied_path'];trace=read(copied)
+            trace['frames'][0]['upper_reaction_N'][2]+=.5
+            raw=json.dumps(trace).encode();original.write_bytes(raw);copied.write_bytes(raw);sha=hashlib.sha256(raw).hexdigest();item['sha256']=sha
+            admission_path.write_text(json.dumps(numerical));p['admission_sha256']=hashlib.sha256(admission_path.read_bytes()).hexdigest()
+            for path in(original,copied):p['raw_artifact_sha256'][str(path.relative_to(root))]=sha
+            r['qualified_numerical_profile']=deepcopy(p);(f/'numerical-profile.json').write_text(json.dumps(p));a['frozen_input_sha256']['numerical-profile.json']=hashlib.sha256((f/'numerical-profile.json').read_bytes()).hexdigest()
+            rows=profile_checks(p,a,r,n,[],root,f,read,read)
+            self.assertFalse(checks_pass(rows))
+            self.assertTrue(any('all_actual_trajectories_equivalent'in c['name']and not c['passed']for c in rows))
+
+    def test_graph_grouping_cannot_change_under_the_same_physics_profile(self):
+        with tempfile.TemporaryDirectory()as name:
+            root=Path(name);p,a,r,n,probe,f,read=self.fixture(root)
+            job=read(probe/'loaded-inputs.json')['inputs'][0]
+            trace=read(probe/'substeps-64-iterations-96/job-0/spatial-trace.json')
+            trace['numerics']['graph_capture_substeps']=64
+            with self.assertRaises(ValueError):trace_evidence(trace,job,64,96)
+            numerical=read(probe/'admission.json');numerical['baseline_replay_tolerances']['force_atol_N']=20.
+            (probe/'admission.json').write_text(json.dumps(numerical))
+            p['admission_sha256']=hashlib.sha256((probe/'admission.json').read_bytes()).hexdigest();r['qualified_numerical_profile']=deepcopy(p)
+            (f/'numerical-profile.json').write_text(json.dumps(p));a['frozen_input_sha256']['numerical-profile.json']=hashlib.sha256((f/'numerical-profile.json').read_bytes()).hexdigest()
+            rows=profile_checks(p,a,r,n,[],root,f,read,read)
+            self.assertFalse(checks_pass(rows))
+            self.assertTrue(any('bounded_graph_grouping_and_original_replay_tolerances'in c['name']and not c['passed']for c in rows))
 
     def test_rehashed_worker_command_or_coordinator_lease_substitution_is_rejected(self):
         for mutation in ('command','coordinator','terminal'):
@@ -127,7 +132,7 @@ class NativeScientistV2NumericalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory()as name:
             root=Path(name);p,a,r,n,probe,f,read=self.fixture(root)
             source=probe/'substeps-64-iterations-96';target=f/'spatial-batches/batch-000';target.mkdir(parents=True)
-            for name in ('spatial_process_refined_v1.py','spatial_process_kernels.py','spatial_fem.py'):shutil.copy2(source/name,target/name)
+            for name in ('spatial_process_refined_v2.py','spatial_process_kernels.py','spatial_fem.py'):shutil.copy2(source/name,target/name)
             job=dict(specimen_id='world-0-epoch-2-specimen',**deepcopy(p['physical_parameters']))
             trace=read(source/'job-0/spatial-trace.json');trace['specimen_id']=job['specimen_id']
             path=target/'job-0/spatial-trace.json';path.parent.mkdir();path.write_text(json.dumps(trace))

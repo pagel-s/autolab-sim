@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "label": "initial",
+      "public_observation_sha256": "46657d68eb9ba2c486437f6ec9f4c48b02d993ece010c14e5e44102dce991ebc",
+      "prompt_tokens": 11517,
+      "capacity": 16384,
+      "conservative_choice_appendix_and_output_reserve": 512,
+      "within_capacity": true
+    },
+    {
+      "label": "full-budget-fixture",
+      "public_observation_sha256": "d4a2752930c71812f9e80844d4d873e0819fc4cc3050fd5ac239f2e982de891d",
+      "prompt_tokens": 14101,
+      "capacity": 16384,
+      "conservative_choice_appendix_and_output_reserve": 512,
+      "within_capacity": true
+    }
+  ],
+  "model_identity": {
+    "pid": 2019833,
+    "start_ticks": 18024190,
+    "command": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/llama.cpp-cpu/build-cpu/bin/llama-server",
+      "-m",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/gguf-models/Qwen3-30B-A3B/Qwen3-30B-A3B-Q4_K_M.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8800",
+      "--alias",
+      "qwen3-30b-a3b-cpu-q4km-native",
+      "--n-gpu-layers",
+      "0",
+      "--threads",
+      "8",
+      "--threads-batch",
+      "8",
+      "--ctx-size",
+      "16384",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--no-webui",
+      "--metrics"
+    ],
+    "model_mapped": true,
+    "cpu_only": true,
+    "owns_loopback": true
+  },
+  "source_sha256": {
+    "labenv/cfps_transfer_agent_v1.py": "d25f03e3eb89845ecba35a4b71564459ed83a9d6dc624682382138ef68191a9a",
+    "labenv/cfps_lysate_transfer_v1.py": "dba38c90ce1327e94f34d6bb80732e2de2da26390405a04bd9bc95a4d8c8bf48",
+    "labenv/quantized_cpu_inference.py": "8442dc36d0f65f3592e276f2a1d3e3a141d4e63cd819699666117b4c416b4c86"
+  },
+  "input_sha256": {
+    "full-budget-fixture.json": "198e06c18e17b3684a21e715209faf911c4ef758536ca6c0bd7cf6a7b94dfbc6",
+    "initial.json": "7775146b702f3ec51d0d0b9bb5d44e403c70a68f7906b0ab530c826f481e0c1b",
+    "tokenizer-requests.json": "c501f848cacbffcae4aaa982a5108f1ebf432969383b26ed01a9e8bec7592704",
+    "service-proof/preparation.json": "ac4948e5e93fba0b987ed8c88e88e5ffb32a9300a4a20becbf1b04fe2aa6fa55",
+    "service-proof/runtime.json": "55a7266f0bc762e80359ff65bb0b2a4a563d19c61a71cf33b0956f6655e8ee3a",
+    "service-proof/ready-proof.json": "29e9d58dd29817ff9099404752d686394700b4993f3c21817662882fbe283c8e"
+  },
+  "actual_model_completions": 0,
+  "actual_agent_run": false,
+  "physical_execution": false,
+  "new_empirical_experiments": 0,
+  "scope": "Native tokenizer/template-only capacity characterization on a labeled source-acquisition fixture. No agent decision, policy success, scientific result or empirical calibration.",
+  "recorded_utc": "2026-10-23T21:41:12.623648+00:00"
+}
