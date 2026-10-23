@@ -1,5 +1,17 @@
 # Autonomous lab benchmark — materials and biology
 
+The [biology source/acquisition extension](docs/biology-repeat-model-validation.md)
+now matches controls by all sixteen recipe fields and exposes finite original
+optical rereads with reaction/scan ancestry. A completed 12,288-preparation CPU
+study passed 125 integrity checks, but nominal 95% intervals covered only **7/52
+raw recipe-group means and 10/44 normalized candidates** across correlated source
+panels. The existing endpoint surrogate remains empirically unvalidated. Nine
+retained evidence mutations were rejected; fresh physical integration of these
+source interfaces remains open.
+Full software qualification 130 passed **629 tests**, with unchanged sources and
+no failures, errors or skips. Readiness now separates source/sampling verification
+from the still-open empirical biology gate.
+
 The [nonlinear MPM diagnosis](docs/mpm-rheology-isolation.md) now has nine frozen
 full-cycle solver/isolation controls, queued under verified ownership after the
 local-model probe. Retained traces localize duplicate divergence under load;

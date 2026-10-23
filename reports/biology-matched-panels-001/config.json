@@ -1,0 +1,47 @@
+{
+  "schema_version": "biology-matched-panels-1",
+  "source_revision": "52816965250802a9243183ee391da7c09f08f069",
+  "scope": "Developmental exact-recipe cross-panel characterization of the existing conditional endpoint sampler. Source plates are not asserted to be independent lysate batches. No blinded/general biological validation or parameter fitting on comparison panels.",
+  "simulated_preparations": 4096,
+  "seed": 10073,
+  "batch_cv": 0.08,
+  "noise_floor_cv": 0.02,
+  "nominal_predictive_coverage": 0.95,
+  "acquisitions": {
+    "full-AB": {"member": "controls_analysis_plates/data_AB/raw_data/tecan_results.csv", "sha256": "c7bbb21634727b039ff5fbc9b1a9e2f3a7b51d97ed93fb4ef37c384b77e7dff3"},
+    "full-PS": {"member": "controls_analysis_plates/data_PS/raw_data/tecan_results.csv", "sha256": "5363c0b9df45f77494fe9be80f461d3ad0bf6dbdaf9c45366f1fb8b9a4dc50a4"},
+    "full-DH5": {"member": "controls_analysis_plates/data_DH5_alpha/raw_data/tecan_results.csv", "sha256": "50b1bd4cb71f4855bd96c4dc763e417fde9cce3ce58395b0538a263ca4984ec4"},
+    "control-plate-ORI": {"member": "controls_analysis_plates/data_plate_ORI/raw_data/tecan_results.csv", "sha256": "f3f34281e7eceb3b557e2fd6e40622690409f3eb4eaf8583e8dac28d79307ad2"},
+    "control-plate-PS": {"member": "controls_analysis_plates/data_plate_PS/raw_data/tecan_results.csv", "sha256": "2f60c1db6b16a6a4add6f915c1dd556f2fa3bb25b50f284e0d409b7f5bdbe8cd"}
+  },
+  "role_source": {
+    "member": "controls_analysis_plates/data_plate_ORI/raw_data/ORI_everything.csv",
+    "sha256": "14101be9c399c01bdc6f8f8698ace2cd72cf7750a3ccfe1d7064e220e37d8216",
+    "background_wells": ["A6", "A12", "A18"],
+    "reference_wells": ["P3", "P10", "P17"]
+  },
+  "cohorts": [
+    {
+      "lysate": "AB",
+      "conditioning": {"panel": "AB-full-controls", "source_plate": "full-AB", "member": "controls_analysis_plates/data_AB/raw_data/AB_everything.csv", "sha256": "9f3044d7dd49f1be9d8e7e261dbe2b8a411c79fbcbc69ecd5af9684df1ddfa8f", "well_rows": "AP", "expected_groups": 13},
+      "comparisons": [
+        {"panel": "AB-ORI-controls", "source_plate": "control-plate-ORI", "member": "controls_analysis_plates/data_plate_ORI/raw_data/AB_everything.csv", "sha256": "46f8d889842a5fa1ca0c59908b91f46f338ce34358021adc0b3674a4d3d7295d", "well_rows": "CN", "expected_groups": 13}
+      ]
+    },
+    {
+      "lysate": "PS",
+      "conditioning": {"panel": "PS-full-controls", "source_plate": "full-PS", "member": "controls_analysis_plates/data_PS/raw_data/PS_everything.csv", "sha256": "b9dc38dc37f042bdb94349b2a5e45dbf65610e1b72e5c0423b57dca1539d8218", "well_rows": "AP", "expected_groups": 13},
+      "comparisons": [
+        {"panel": "PS-ORI-controls", "source_plate": "control-plate-ORI", "member": "controls_analysis_plates/data_plate_ORI/raw_data/PS_everything.csv", "sha256": "92a18ce82f43ec57deb644d04bfcd080f1b5b74ed350d1b746849af49c6bf48b", "well_rows": "BO", "expected_groups": 13},
+        {"panel": "PS-PS-controls", "source_plate": "control-plate-PS", "member": "controls_analysis_plates/data_plate_PS/raw_data/PS_everything.csv", "sha256": "84375e104374076bcb87f8d16366677c190b30be5e29b446c91bb5f8117c66d2", "well_rows": "AP", "expected_groups": 13}
+      ]
+    },
+    {
+      "lysate": "DH5",
+      "conditioning": {"panel": "DH5-full-controls", "source_plate": "full-DH5", "member": "controls_analysis_plates/data_DH5_alpha/raw_data/DH5_everything.csv", "sha256": "d5674fbe1fa70f70383a7ef164f5a7d72668d427a411676b3d682f56812b760e", "well_rows": "AP", "expected_groups": 13},
+      "comparisons": [
+        {"panel": "DH5-ORI-controls", "source_plate": "control-plate-ORI", "member": "controls_analysis_plates/data_plate_ORI/raw_data/DH5_everything.csv", "sha256": "85926cab3976052a7741582c103574bea3e9ce64d674352e4ce63769229071ad", "well_rows": "DM", "expected_groups": 13}
+      ]
+    }
+  ]
+}

@@ -1,9 +1,71 @@
 # Endpoint repeat-model verification and source compatibility
 
-Updated 22 October 2026. The existing endpoint model remains **empirically
-unvalidated**. This study verifies conditional sampling, not biological accuracy,
-independent lysate variability, kinetics, fluidics, temperature effects or the AB
-domain used in earlier physical repeats.
+Updated 23 October 2026. The existing endpoint model remains **empirically
+unvalidated**. Exact-recipe, control-bearing comparisons now provide substantially
+more compatible evidence, and the existing conditional intervals cover too few
+of those source observations. Sampling integrity does not establish biological
+accuracy, independent lysate variability, kinetics, fluidics or temperature effects.
+
+## Matched controls and finite optical acquisitions
+
+`configs/biology.matched-panels.json` predeclares three conditioning cohorts
+(AB, PS and DH5), four comparison-panel views and their original source bytes.
+Controls follow all **16 numeric recipe fields**, rather than transferring well
+letters from one plate to another. Each selected panel contains thirteen groups,
+including its matched background and reference. The other 102 rows of each full
+conditioning table stay excluded by the declared well selection. Source-rejected
+readings and uncertain well assignments stay explicit.
+
+`reports/biology-matched-panels-001` generated **4096 simulated preparations per
+lysate, 12,288 total**, using the unchanged endpoint sampler, batch CV 0.08 and
+noise floor 0.02. Predictions were frozen before scoring each cohort's comparisons.
+This is a developmental source comparison, not blinded validation or a fitted
+replacement model. The independent assessment verified 125 source, lineage and
+sampling checks. The result is negative for the present predictive assumptions:
+
+| Comparison | Inside nominal 95% conditional interval |
+| --- | --- |
+| Raw matched recipe-group means, including controls | **7 / 52 (13.5%)** |
+| Control-normalized candidate means | **10 / 44 (22.7%)** |
+
+These are descriptive coverage counts. The four panel views come from **two raw
+acquisition records**; three views share the ORI control plate. They cannot be
+treated as four independent experiments or 52 independent batches. Independent
+lysate-batch identities are not established. The report includes each cohort and
+raw-acquisition cluster separately. No uncertainty parameter was widened after
+seeing the errors, and these data cannot subsequently become an untouched test set.
+
+`SourcePanel` implements the selected source-provider interface. `RawAcquisition`
+binds each processed endpoint to the original **fifth** optical readout.
+`RecordedReaderSequence.result(sample_id, job_id)` returns one of the five
+original ordered source scans: the same job is cached, another job advances one
+scan, and a sixth acquisition is refused. A new job does not create a preparation.
+The original column names `Time_1`–`Time_5` do not establish elapsed times or a
+kinetic response. Raw observations are separate from processed accepted endpoints.
+
+Across the four views, the retained twenty reader-job handles represent ten
+distinct source scans, **156 distinct reaction wells and 780 technical
+observations**, with **zero newly generated preparations**. Aliases and overlapping
+views are deduplicated by original raw-acquisition hash, scan and well, not by job
+name. The separate stochastic provider retains `simulated_repeat` provenance.
+These new interfaces and this CPU study have not been qualified in a fresh
+physical lab episode; the earlier physical repeats retain their original scope.
+
+`reports/biology-matched-auditor-mutations-002` passed twelve checks, including
+nine retained mutations: changed optical values, invented preparations, renamed
+source plates, changed revisions, scans counted as reactions, duplicate preparation
+identities, altered sampled means, recipe substitution and promoted coverage.
+The baseline assessment and original evidence are byte-bound to current auditor
+sources. The original study and the first mutation assessment remain unchanged.
+Readiness separates this characterization pass from the still-open empirical
+prediction gate.
+
+The next biological-model work needs explicit preparation/batch effects and
+source-moment uncertainty, with further compatible independent data reserved
+before fitting. Its value must be assessed in scientifically consequential
+repeat/control decisions. Replaying more scans does not supply that evidence.
+
+## Earlier ORI sampling study
 
 `configs/biology.repeat.validation.json` pins the study. The production sampler
 generated **4096 distinct preparation identities** across 13 ORI conditions, with
@@ -44,7 +106,26 @@ attempt 001 remains separate.
 
 ## Reproduce
 
-CPU-only, using the existing pinned source checkout:
+CPU-only, using the existing pinned source checkout. The current three-lysate
+study and its independent mutation controls:
+
+```bash
+taskset -c 16-31 vendor/IsaacLab/.venv/bin/python -X faulthandler \
+  scripts/characterize_biology_matched_panels.py \
+  --output reports/biology-matched-panels-002
+taskset -c 16-31 vendor/IsaacLab/.venv/bin/python -X faulthandler \
+  scripts/qualify_biology_matched_audit.py \
+  --study reports/biology-matched-panels-002 \
+  --output reports/biology-matched-auditor-mutations-003
+```
+
+These commands do not acquire the GPU. Use new output directories and retain
+failures. Source revision `52816965250802a9243183ee391da7c09f08f069` belongs to the
+[author repository](https://github.com/brsynth/active_learning_cell_free/tree/52816965250802a9243183ee391da7c09f08f069)
+for the [published cell-free workflow](https://www.nature.com/articles/s41467-020-15798-5).
+No source is downloaded or substituted automatically.
+
+To reproduce the earlier ORI-only study:
 
 ```bash
 vendor/IsaacLab/.venv/bin/python scripts/characterize_biology_repeats.py \

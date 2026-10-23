@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from labenv.room_procedure_evidence import observer_assessment_bound
 from labenv.room_instrument_assessment import assessment_bound as instrument_assessment_bound
+from labenv.biology_matched_assessment import assessment_bound as biology_matched_bound
 p=argparse.ArgumentParser()
 p.add_argument('--output',type=Path,default=ROOT/'reports/lab-readiness.json')
 p.add_argument('--stretch-audit',default='reports/stretch-closure-006/qualification.json',help='Explicit bounded stretch audit artifact, relative to repository root')
@@ -55,6 +56,12 @@ def biology_sampling_bound(d):
  return set(d.get('audit_sources_sha256',{}))=={'biology_repeat_audit.py','biology_repeat_validation.py'}
 artifact('biology_endpoint_sampling_verification','reports/biology-repeat-validation-001/qualification.json',biology_sampling_bound,
  '4096 actual source-conditioned simulated preparations; analytic mean/variance/shared-batch covariance, raw-reading identity and stable rereads. Conditional numerical verification only. One matched comparison recipe and missing controls do not validate biological fidelity or the earlier AB-domain provider.')
+artifact('biology_matched_source_and_optical_ancestry','reports/biology-matched-auditor-mutations-002/qualification.json',
+ lambda d:biology_matched_bound(ROOT,ROOT/'reports/biology-matched-auditor-mutations-002',d),
+ '12288 conditional simulated preparations across three lysates, exact 16-field recipe/control matching, original five optical readouts, shared-acquisition clusters and independent mutation rejection. Source/sampling characterization only; no new physical workflow or empirical predictive qualification.')
+artifact('biology_endpoint_empirical_prediction','reports/biology-matched-auditor-mutations-002/baseline-audit.json',
+ lambda d:d.get('empirical_generalization_qualified')is True,
+ 'The nominal 95% conditional intervals covered 7/52 raw matched recipe groups and 10/44 control-normalized candidates. These correlated source panels do not establish empirical generalization; the existing surrogate remains unvalidated.')
 def workspace_probe_bound(d):
  folder=ROOT/'reports'/a.workspace_audit
  if d.get('status')!='passed' or d.get('physical_recovery_qualified')is not False or d.get('scientific_success_qualified')is not False or not d.get('checks') or not all(c.get('passed')is True for c in d['checks']):return False

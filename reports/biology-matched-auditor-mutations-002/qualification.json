@@ -1,0 +1,148 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "original_source_acquisition_and_sampling_verified",
+      "passed": true
+    },
+    {
+      "name": "altered_optical_value",
+      "passed": true,
+      "expected_rejected_check": "recorded_optical_reads_exact_original_bytes_and_shared_reactions",
+      "modified_file": "recorded-reader-acquisitions.json",
+      "modified_sha256": "03f27de7737ea47cffcc0d5fff34d1aec11c43746ffc2cc51ff35d363597b363"
+    },
+    {
+      "name": "invented_preparation",
+      "passed": true,
+      "expected_rejected_check": "recorded_optical_reads_exact_original_bytes_and_shared_reactions",
+      "modified_file": "recorded-reader-acquisitions.json",
+      "modified_sha256": "073f7671930b565e323d8cb14c2352b19af2e1d3c66c9f51c62750cbbdf0ff21"
+    },
+    {
+      "name": "renamed_source_plate",
+      "passed": true,
+      "expected_rejected_check": "recorded_optical_reads_exact_original_bytes_and_shared_reactions",
+      "modified_file": "recorded-reader-acquisitions.json",
+      "modified_sha256": "fd21f79c7aae694a161d86c7a8e05d8d85ac63d80494a51975032fcd1cdaff5f"
+    },
+    {
+      "name": "changed_acquisition_revision",
+      "passed": true,
+      "expected_rejected_check": "recorded_optical_reads_exact_original_bytes_and_shared_reactions",
+      "modified_file": "recorded-reader-acquisitions.json",
+      "modified_sha256": "d5d048c0c5688c2f8afd71c2e2aac340a8b07e8ed99ebb87667edf9fbd06009f"
+    },
+    {
+      "name": "technical_scans_counted_as_reactions",
+      "passed": true,
+      "expected_rejected_check": "technical_rereads_and_panel_views_not_new_preparations",
+      "modified_file": "recorded-reader-units.json",
+      "modified_sha256": "40c0caf56faba18201f9f44b8ef5ed2f95acb1ec6aba48176d29f25ff68dd9ad"
+    },
+    {
+      "name": "duplicate_preparation_identity",
+      "passed": true,
+      "expected_rejected_check": "AB-unique_declared_simulated_preparations",
+      "modified_file": "AB/matrix.json",
+      "modified_sha256": "e3fd534a44083747535c072bab8013201d4c66293a2f7826062f83cb69379aa5"
+    },
+    {
+      "name": "altered_sampled_matrix",
+      "passed": true,
+      "expected_rejected_check": "AB-raw_generated_triplicates_bind_every_matrix_entry",
+      "modified_file": "AB/matrix.json",
+      "modified_sha256": "ee5583972be17e907bddb165d92214e28c25e6e15d0a6f1be977f199795799ba"
+    },
+    {
+      "name": "altered_recipe_field",
+      "passed": true,
+      "expected_rejected_check": "AB-exact_original_conditioning_and_recipe_controls",
+      "modified_file": "AB/conditioning.json",
+      "modified_sha256": "c0bbbbfc06bbca990940bb263eda463df1a014c8e7933c95ab94ae7c04f7d974"
+    },
+    {
+      "name": "promoted_predictive_coverage",
+      "passed": true,
+      "expected_rejected_check": "AB-exact_comparison_predictions_and_exclusions",
+      "modified_file": "AB/predictive-panel.json",
+      "modified_sha256": "d41e3cd18cb20de8a2ec45e02203bb6fcfb85812ed3a9e00507b6ad21d693424"
+    },
+    {
+      "name": "original_evidence_unchanged",
+      "passed": true
+    },
+    {
+      "name": "assessment_sources_unchanged",
+      "passed": true
+    }
+  ],
+  "scope": "Retain independent mutations of matched biology sources and acquisition units.\n\nThis qualifies rejection of altered evidence, not predictive biological fidelity.\nThe original study is immutable; every modified JSON and assessment is retained.\n",
+  "original_study": "reports/biology-matched-panels-001",
+  "original_input_sha256": {
+    "recorded-reader-acquisitions.json": "91475d5bd073ca80fbe435875e1750cd2b62baa71dc84291fd14acdedd1a6057",
+    "biology_acquisition.py": "0bcdd88412e1970f8df702e94547d08bf12f2000baf9212a1b4572a9e9d52fda",
+    "characterize_biology_matched_panels.py": "080fe0c1d648281bc1b55fc124156c2eaf9d580258a698dee27200a86aa5a175",
+    "recorded_biology.py": "3da5e389ec7ee3032cb8face23d5773b0205074e299dee63e4dd20ef14928552",
+    "biology_matched_audit.py": "3220f47408e6ce8ba639f6667be1d4fabfe55395f5b7ea77a3def899dd64d4ec",
+    "config.json": "5b4f8b878203374656d7bf0d1b82bb14b961a2f5c21bc918eaf71aa2ac512b89",
+    "qualification.json": "32f671f83d0731ba0a7888a8867fb4e9cc68cabe2c55b6cd30ae3bd135051e54",
+    "recorded-reader-units.json": "e93e0ba3c097d209283b829657732e991c98358ea257dac5cd8e7de5f107ede3",
+    "recorded_biology_controls.py": "5fd6de0e69677335a46b9acdb10c67d0d16f43293caa364dd989d205667938f9",
+    "biology_repeats.py": "c8ebd2db641a5cb6e1f08390d41c7623d4766dadc88eabeac688b20fbad373e3",
+    "study.json": "f34f112d2dae54f0077178a96baeeb34b4daa48a94f8523b1243a1b514e0628d",
+    "biology_repeat_validation.py": "9ea8e70c73c067eac0076345592aae14f30b15cb82da887b9522cead4177dbd6",
+    "biology_source_panel.py": "6d84ea8ce00805ba4aa66cce98d654644ea5c7638566ad1f022014e2f4db2ee4",
+    "owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "PS/sampling-assessment.json": "5c527a4994f768c7ebf28a983fa404b79644a8c875bc75689d770f9eb66a0bec",
+    "PS/simulated-readouts.jsonl.gz": "fca3811ff08c281c6d8e81c40b19d1bed3b0e8cddee12fb25be106c4e96d7625",
+    "PS/parameters.json": "53e8f568731dc3096acd23a2497a62fb0f7c67f71fa2758a59bda004e48daa71",
+    "PS/rereads.json": "d51fa8706ee11e0e2773627626990f30fc8a2195e4a92d155009811274f7e4c1",
+    "PS/predictive-panel.json": "4dd9b1e2c91e69270faef905e554c987321e88b1684a62a3970f831ef0048011",
+    "PS/comparison-lineage.json": "1b8e13b8a25c577097c4b94da942bd3a4e1b2cb0c96d33756e93e8c158a173c6",
+    "PS/endpoint-lineage.json": "072e79e52b19ff0cbf37f300eaec35de2e9942baaccf1635de9ac1ca1d15ae38",
+    "PS/conditioning.json": "46b2effc3a1edd973837b21799c1ac4128df02f69e3ee6eed73923982f758f36",
+    "PS/matrix.json": "d0a61f42e074c306a01b4e4c1ca69422e2f6c21dfceacf86d5b2a46e30ef5a4a",
+    "sources/AB-ORI-controls.csv": "46f8d889842a5fa1ca0c59908b91f46f338ce34358021adc0b3674a4d3d7295d",
+    "sources/roles.csv": "14101be9c399c01bdc6f8f8698ace2cd72cf7750a3ccfe1d7064e220e37d8216",
+    "sources/DH5-ORI-controls.csv": "85926cab3976052a7741582c103574bea3e9ce64d674352e4ce63769229071ad",
+    "sources/acquisition-control-plate-PS.csv": "2f60c1db6b16a6a4add6f915c1dd556f2fa3bb25b50f284e0d409b7f5bdbe8cd",
+    "sources/PS-conditioning.csv": "b9dc38dc37f042bdb94349b2a5e45dbf65610e1b72e5c0423b57dca1539d8218",
+    "sources/acquisition-control-plate-ORI.csv": "f3f34281e7eceb3b557e2fd6e40622690409f3eb4eaf8583e8dac28d79307ad2",
+    "sources/acquisition-full-AB.csv": "c7bbb21634727b039ff5fbc9b1a9e2f3a7b51d97ed93fb4ef37c384b77e7dff3",
+    "sources/DH5-conditioning.csv": "d5674fbe1fa70f70383a7ef164f5a7d72668d427a411676b3d682f56812b760e",
+    "sources/PS-PS-controls.csv": "84375e104374076bcb87f8d16366677c190b30be5e29b446c91bb5f8117c66d2",
+    "sources/acquisition-full-PS.csv": "5363c0b9df45f77494fe9be80f461d3ad0bf6dbdaf9c45366f1fb8b9a4dc50a4",
+    "sources/PS-ORI-controls.csv": "92a18ce82f43ec57deb644d04bfcd080f1b5b74ed350d1b746849af49c6bf48b",
+    "sources/acquisition-full-DH5.csv": "50b1bd4cb71f4855bd96c4dc763e417fde9cce3ce58395b0538a263ca4984ec4",
+    "sources/AB-conditioning.csv": "9f3044d7dd49f1be9d8e7e261dbe2b8a411c79fbcbc69ecd5af9684df1ddfa8f",
+    "AB/sampling-assessment.json": "4eb78f6c44635ae7a4d56341ded0ae57e115eff76ccd35f67b1808b408e2026e",
+    "AB/simulated-readouts.jsonl.gz": "d449ea17036e2cb90012e78640d9a6742300bd40e147e898efdb62ffb674350a",
+    "AB/parameters.json": "ba6ba12030b9762a972434b41ea37e239657cc2d4b9d788c258082bcaa0e6d3d",
+    "AB/rereads.json": "f441e0738757d0724821ee1789039e925f7ae826fe452d2b6049cf03dde31e85",
+    "AB/predictive-panel.json": "56ea1ee2a479f42117209e6df619c59077144578f0553da5e1b48d6a8a36e204",
+    "AB/comparison-lineage.json": "001897f0036eb851efa68a07de7cc926f4679da8cc0a79a69d95911af6493089",
+    "AB/endpoint-lineage.json": "ad597337c9470d44dc45c605ad3fe16078796a917e88a30e69c407419974f668",
+    "AB/conditioning.json": "9ec2f9d9f34d1315809fd2f1c4cf6678bb0648bf6cb3e48e371527d12aa10181",
+    "AB/matrix.json": "7eb0138f9aeda3010021ab9e07a031f3f6c438075e0b215635cf4ab2f2a294a6",
+    "DH5/sampling-assessment.json": "31b85c8b76c482cb01c5fb2fccd0cf828a6cb562a8141bf3550942026209d58d",
+    "DH5/simulated-readouts.jsonl.gz": "e35754d517f5a5bdfc69e6482414a57a4780fce62bdd93edfdf12d4f1a1d08d0",
+    "DH5/parameters.json": "6600672dcd216d13145e6b9f952cabe4a4b89c5b6c5ed698e97bbc0f804ec75e",
+    "DH5/rereads.json": "cbe74b24e272655c11d413c5a88dbca6301b4a8d4d2197088f0c516b60f9056d",
+    "DH5/predictive-panel.json": "68888e686b74af0f7337bdaa67fd663936d2d8ca9688a93f6642efb68e791ac3",
+    "DH5/comparison-lineage.json": "fb975f90276bcb207b0d9a01c201117493c8f717c604f0da9b86c8bc8d3eb40a",
+    "DH5/endpoint-lineage.json": "50754c4dd5c57fe2b4213cec57d40ce2bec7f9efabbff5796003e49e48d5309a",
+    "DH5/conditioning.json": "d38219affda41e1cbd31c0dbd414690782e2e34d19d063e4db4758a6d33704c3",
+    "DH5/matrix.json": "a6442ee91483d30fb2399b29283905f950e961fd29953d9c74f9bf1c2bff2faf"
+  },
+  "baseline_audit_sha256": "0f68c9b01e035550d4d45e305cde22ccfa3c14679042902e9864c541e3f2436a",
+  "empirical_generalization_qualified": false,
+  "physical_execution_qualified": false,
+  "source_sha256": {
+    "scripts/qualify_biology_matched_audit.py": "1f336ccac4111bc7d449ab5744ebfe05ccd29272748c59f9891084526e75dc2a",
+    "labenv/biology_matched_audit.py": "e75b755a81d68b2ae30bbd5150e77aba1c7e2973c483b75556fb420e97d4a555",
+    "labenv/biology_repeat_validation.py": "9ea8e70c73c067eac0076345592aae14f30b15cb82da887b9522cead4177dbd6",
+    "labenv/biology_matched_assessment.py": "dc49269029f61101f65436028fe3596254a1739c1a73500ba6ef3b209802c260"
+  },
+  "reconstruction": "Copy the unchanged original study, then replace modified_file with the retained JSON bytes before reassessment."
+}

@@ -160,6 +160,11 @@ For full-progress robot replay, open [the completed recovery workflow](http://12
 For CPU-only endpoint-sampling verification and its explicitly insufficient
 empirical comparison, use the [biology repeat-model guide](biology-repeat-model-validation.md).
 Do not upgrade its provenance to a validated biological provider.
+The newer three-lysate study also exposes the original five optical readouts,
+retaining reaction and technical-read ancestry. Its 125 integrity checks and
+twelve independent mutation checks passed; low cross-panel predictive coverage
+keeps empirical fidelity open. These are CPU source/provider checks, not a fresh
+physical biology workflow. The guide includes commands using fresh directories.
 
 For an orbitable native environment, open the [room observer](http://127.0.0.1:8788/room.html?bundle=native-room-observer-003). Its [guide](native-room-observer.md) covers geometry export, recorded positions and instrument-state verification. It observes completed evidence; it does not launch live physics.
 

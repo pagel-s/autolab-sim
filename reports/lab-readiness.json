@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-23T00:20:22.652575+00:00",
+  "checked_at_utc": "2026-10-23T01:00:47.739741+00:00",
   "status": "open_gates",
   "checks": [
     {
@@ -15,6 +15,20 @@
       "artifact": "reports/biology-repeat-validation-001/qualification.json",
       "artifact_status": "sampling_verified_empirically_unqualified",
       "scope": "4096 actual source-conditioned simulated preparations; analytic mean/variance/shared-batch covariance, raw-reading identity and stable rereads. Conditional numerical verification only. One matched comparison recipe and missing controls do not validate biological fidelity or the earlier AB-domain provider."
+    },
+    {
+      "name": "biology_matched_source_and_optical_ancestry",
+      "status": "passed",
+      "artifact": "reports/biology-matched-auditor-mutations-002/qualification.json",
+      "artifact_status": "passed",
+      "scope": "12288 conditional simulated preparations across three lysates, exact 16-field recipe/control matching, original five optical readouts, shared-acquisition clusters and independent mutation rejection. Source/sampling characterization only; no new physical workflow or empirical predictive qualification."
+    },
+    {
+      "name": "biology_endpoint_empirical_prediction",
+      "status": "not_passed",
+      "artifact": "reports/biology-matched-auditor-mutations-002/baseline-audit.json",
+      "artifact_status": "characterization_verified_empirically_unqualified",
+      "scope": "The nominal 95% conditional intervals covered 7/52 raw matched recipe groups and 10/44 control-normalized candidates. These correlated source panels do not establish empirical generalization; the existing surrogate remains unvalidated."
     },
     {
       "name": "public_workspace_real_model_inference",
@@ -647,5 +661,5 @@
   "definition": "Named bounded integration gates, not completion of all ten project workstreams or an assertion every agent succeeds. Broader requirements remain in docs/expansion-status.md. No presentation media are generated.",
   "core_reference_and_nominal_agent_passed": true,
   "all_local_integration_gates_passed": false,
-  "acceptance_scope": "local"
+  "acceptance_scope": "including_external_reproduction"
 }
