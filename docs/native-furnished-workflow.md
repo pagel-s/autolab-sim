@@ -84,14 +84,31 @@ about 0.00383, so the rejection concerns the work/energy domain. Earlier solid
 qualification used 25% strain; the established 8% architected jobs use a different
 numerical profile. Neither is evidence that this solid 8% profile is qualified.
 
-`reports/native-furnished-solid-refinement-001` (owner 098) declares a separate
-fixed-physics temporal/iteration refinement probe. It preserves the actual
-loaded inputs, 1e6 N/m contact stiffness, material, damping and scientific gates;
-only timestep/substeps and solver iteration resolution change. The probe uses
-the exact failed native runtime (Newton 1.5.2 / Warp 1.16.0), rather than the
-different installed CPU environment. A refined full workflow will be admitted
-only after an actual numerical qualification. **No successful full native
-workflow or converged refined profile is currently claimed.**
+`reports/native-furnished-solid-refinement-001` (owner 098) attempted a separate
+fixed-physics temporal/iteration refinement probe. Its first three profiles all
+failed the work/energy gate; the process fatally segfaulted on the fourth profile in Warp
+argument packing during CUDA graph capture. The partial traces, fatal log and
+SIGSEGV receipt remain preserved. The separate
+`native-furnished-solid-refinement-closure-001` records that no finest-pair
+qualification exists; it does not invent a final result for the crashed worker.
+
+`reports/native-furnished-solid-refinement-002` (owner 103) is a fresh admitted
+attempt with one separately owned native process per numerical profile. It uses
+the same provider, seven profiles, actual loaded inputs, 1e6 N/m contact
+stiffness, material, damping, actuator motion and scientific gates. The
+coordinator passes its verified ordinary lease to each child; every signal,
+nonzero exit and raw numerical result is retained. Both attempts use the exact
+failed native runtime (Newton 1.5.2 / Warp 1.16.0), rather than the different
+installed CPU environment.
+
+Read-only analysis in `native-solid-contact-transient-001` finds that more than
+99% of the final excess work in the 16/48 profile is already present around first
+contact. The existing traces do not contain within-step kinetic/contact data, so
+they do not establish the cause. The original scientific limits remain unchanged.
+A refined full workflow will be admitted only after actual numerical
+qualification. **No successful full native workflow or converged refined profile
+is currently claimed.** The [explicit profile/factory contract](native-refined-profile-contract.md)
+describes its source, input, independent nodal and training-return gates.
 
 Actual failed-run robot poses, events and six native mesh/actuator snapshots per
 world are inspectable in the separate [native-manager viewer](native-manager-viewer.md).

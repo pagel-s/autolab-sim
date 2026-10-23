@@ -29,6 +29,33 @@ stretch goals remain open wherever acceptance evidence is missing. Changing
 equipment/scenarios is in scope; weakening acceptance criteria or presenting
 operational completion as scientific success is not.
 
+## Scientific applications driving development
+
+The application selection is now written in
+[frontier workflow selection](frontier-workflow-selection-2026-10-23.md).
+
+1. **Materials hero:** a budgeted design–manufacture–characterize campaign for
+   protective structures. The agent must distinguish a promising design from a
+   misleading mass-normalized score, request its own diagnostic, and support a
+   recommendation or abstention. BEAR/ExMech motivate the real workflow; published
+   crush-energy replay and native small-strain elasticity stay separate providers.
+2. **Biology transfer:** adapt cell-free expression recipes to unfamiliar lysates.
+   A new implemented contract reserves111 shared recipes, hides target outcomes
+   until acquisition, requires matched controls and counts finite credits.
+   Actual pinned-source fixture002 passed23 checks and8 fault tests pass within
+   software154. This is recorded-data evaluation, not new biological replication.
+   See[the CFPS application](cfps-hero-workflow-contract-v1.md).
+3. **Next distinct materials application:** resolve an ambiguous XRD phase
+   assignment before commissioning another synthesis. Published A-Lab work is the
+   grounding; diffraction data/import, diagnostics and an expert-reviewable
+   provider are still missing. No XRD capability is claimed.
+
+These are scientific-use cases, not fixed lists of machines. Equipment, layout,
+workflow and provider choices may change where needed. The acceptance target is
+an independently supported scientific decision with actual execution evidence.
+Full software154 passed **973 tests**, unchanged source membership/bytes and zero
+failures/errors/skips; this does not close the remaining physical/scientific gates.
+
 ## Current ten-workstream overview
 
 Updated 23 October after native grounded controls, a genuinely new biology

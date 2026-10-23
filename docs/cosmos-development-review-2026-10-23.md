@@ -101,3 +101,35 @@ checkpoint and shared GPU lease. Use fresh output directories. Inspect
 `model/service/calls.jsonl`, native `session/physical` episodes, owned shutdown
 records and terminal `paired-audit.json`. No terminal paired assessment means
 the complete paired path is not yet qualified.
+
+## Preserved terminal result of the paired run
+
+Owner 057 completed cleanly on 23 October 2026. The independent paired assessment
+at `reports/structured-visual-science-001/paired-audit.json` passed all 226
+execution-integrity checks, but **zero of two episodes were scientifically
+valid**. Both specimens reached archive. World 0 chose weighing, an elastic
+assay and acceptance. World 1 recentered twice, acquired an assay, repeatedly
+weighed and then accepted. Neither world selected support inspection or external
+support withdrawal. The useful model-selected recovery and causal visual-benefit
+flags remain false. Clearer views and a structured visual actor therefore did
+not establish useful scientific recovery in this bounded development run.
+
+The observed placement contrast must not be described as contact-free versus
+biased: both declared cases used the separate support's +0.0002 m height. The
+cases differed in placement offset. Visual overlap categories are not force
+measurements, and recentering does not lower that support.
+
+The separate whole-run native-token assessment at
+`reports/structured-visual-native-tokens-001/qualification.json` passed 124 checks
+for all 26 actual scientific-model calls: six in world 0 and twenty in world 1.
+It retained every completed call, independently redecoded the token/text
+evidence, bound exact runtime/service identity and genuine preterminal process
+observations, and excluded no incomplete call. It started no inference or
+physics. Token integrity does not upgrade the failed scientific result or
+authenticate model-generation semantics.
+
+Exact supervisors, coordinator, native physics and Cosmos process generations
+were absent after their clean owned exits; the GPU lease was released. The
+actual CPU 30B service remained alive for other already-admitted assessments.
+Original requests, images, choices, refusals, repeated actions and invalid
+accepted results are preserved.

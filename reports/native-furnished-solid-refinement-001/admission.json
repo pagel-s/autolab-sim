@@ -1,0 +1,60 @@
+{
+  "scope": "Predeclared temporal/iteration refinement for the refused 8% solid assay.\n\nThe actual native loaded inputs, contact stiffness, material, geometry, strain,\ndamping and validity gates stay fixed. No lab replay or scientific-agent run is\nperformed. A passing numerical probe alone does not qualify a full laboratory.\n",
+  "profiles": [
+    {
+      "substeps": 8,
+      "iterations": 12
+    },
+    {
+      "substeps": 16,
+      "iterations": 12
+    },
+    {
+      "substeps": 16,
+      "iterations": 48
+    },
+    {
+      "substeps": 16,
+      "iterations": 96
+    },
+    {
+      "substeps": 32,
+      "iterations": 48
+    },
+    {
+      "substeps": 32,
+      "iterations": 96
+    },
+    {
+      "substeps": 64,
+      "iterations": 96
+    }
+  ],
+  "input_batch_sha256": "b486038e347b4723b0721e177446206d3b7cd3834b1737c0ae750d79a6d8e41c",
+  "source_sha256": {
+    "scripts/probe_native_solid_numerics.py": "e53bcd2fc787044501bf01a28fced9e87ccc052af5e88956ce7081993d0b04bc",
+    "labenv/spatial_process_refined_v1.py": "ee2c1faefe2968ffd584e343c342ac2af0b932a64271b71fdea7c14b26fda07f",
+    "labenv/spatial_process_kernels.py": "792aecd14412e53f666890fb3509b6af26c7798ccc8d37a29fee6ff75d2824a8",
+    "labenv/spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "labenv/gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "labenv/owned_job_dependency.py": "6e6484bbdab86bc6d292db7adaf5bfaf9db2f2599a27db45a672d46a150c8f2a"
+  },
+  "runtime": {
+    "newton": "1.5.2",
+    "warp-lang": "1.16.0"
+  },
+  "fixed_contact_stiffness_N_per_m": 1000000.0,
+  "acceptance": {
+    "provider_work_energy_ratio": [
+      0.8,
+      1.2
+    ],
+    "max_hold_force_imbalance": 0.05,
+    "min_deformation_determinant": 0.1,
+    "finest_two_energy_relative_change_lt": 0.02,
+    "finest_two_reaction_relative_change_lt": 0.02,
+    "finest_two_work_relative_change_lt": 0.02
+  },
+  "created_utc": "2026-10-23T20:31:09.196756+00:00"
+}

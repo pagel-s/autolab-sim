@@ -62,7 +62,7 @@ reference skills, privileged odometry and IK; this is not learned general contro
 | Paired Cosmos/scientific actor001 | Both archived; zero scientifically valid conclusions |226 execution checks and124 token checks pass; no useful visual recovery or benefit |
 | MPM GS refinement001 | Failed original duplicate/work-sensitivity gates | Advanced plasticity remains numerically unqualified |
 | Portable replay assessment003 |299 independent checks passed across eight worlds | Byte/scene/trajectory/material/outcome correspondence; not new execution |
-| Software qualification153 |907 tests passed, unchanged source membership and bytes | Zero failures/errors/skips. Later new reward/profile/policy modules require their own qualification |
+| Software qualification154 |973 tests passed, unchanged source membership and bytes | Zero failures/errors/skips; native physical and actual-model outcomes remain separate gates |
 
 **Open central result:** a real agent must use fresh rehearsal evidence to make a
 useful revision and then protect its conclusion in a separate physical evaluation.
@@ -87,6 +87,8 @@ yet. The completed four-room reference/model records above remain unchanged.
 - [Overall goals, current progress and all stretch goals](docs/expansion-status.md)
 - [Launch, inspect, replay and qualify](docs/expansion-runbook.md)
 - [Independent research/package review](docs/independent-package-review-2026-10-23.md)
+- [Frontier scientific applications and implementation order](docs/frontier-workflow-selection-2026-10-23.md)
+- [Blinded cell-free recipe transfer contract](docs/cfps-hero-workflow-contract-v1.md)
 - [Conditional scientific programs](docs/conditional-scientific-programs.md)
 - [Fresh physical rehearsal](docs/fresh-program-rehearsal.md)
 - [Actual native local-model campaign](docs/native-model-rehearsal.md)
