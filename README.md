@@ -1,5 +1,18 @@
 # Autonomous lab benchmark — materials and biology
 
+**Latest physics development, 23 October:** the new
+[MPM operator diagnostic](docs/mpm-operator-isolation.md) passed **20 actual CPU
+assembly checks**, including independent world labels, contact identities and
+zero nonzero off-world matrix blocks. Sixteen adversarial tests cover its
+boundaries. Its GPU mirror is frozen/queued; initial CPU isolation does not
+establish full-cycle correctness or a root cause. The unchanged nine-case GPU
+solver diagnostic has completed four cases and is running its fifth. MPM
+plasticity remains unqualified; the furnished rooms already use the separate
+bounded 3D nonlinear elastic/contact instrument.
+Full software qualification **136 passed 652 tests** with unchanged sources and
+no failures, errors or skips. Sandbox attempt 135 retains its 51 local-socket
+permission errors; the unchanged host suite passed.
+
 **The complete upstream Arena room run has finished:** four furnished native
 laboratories, two epochs each, **412 independent checks**, seven valid archives
 and one deliberate unscored control. The actual stock runner entered and returned;

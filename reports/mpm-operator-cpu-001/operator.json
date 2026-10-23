@@ -1,0 +1,57 @@
+{
+  "status": "assembled_operator_snapshot",
+  "scope": "Inspect MPM geometry/partition/collider and matrix ownership before solving.\n\nManufactured contact lookups use overlapping kinematic platens and per-world\nfriction markers. No particles are advanced and no cyclic response is qualified.\nCPU default hides CUDA before importing the runtime; GPU mode takes the ordinary\nlease and can wait for an exact owned predecessor. Existing GPU jobs are unchanged.\n",
+  "started_utc": "2026-10-23T02:26:24.117109+00:00",
+  "source_sha256": {
+    "scripts/probe_mpm_operator_isolation.py": "78c76e4931b35df09aea9bea612743e61a21c1e25d5da1ec007c1b00dd05ae1c",
+    "labenv/mpm_operator_kernels.py": "0706ed7230b7fdb94fdcc578355db782eb4372103289db52b846fe2e51e023a6",
+    "labenv/mpm_operator_audit.py": "0e9ee822279d3436d7696b1e9e3e19606ee4cc6c1ed2c000471cf1d52696cc56",
+    "labenv/mpm_compression.py": "46fe85f99a80c8ff077b963b8631bc8feb46b20459e817800b62cf30a8ea0f57",
+    "labenv/gpu_lease.py": "6d291730d911171ff3f0293326b835803de3518ac714ce88b0d7d56bee2fb13a",
+    "labenv/owned_job_dependency.py": "6e6484bbdab86bc6d292db7adaf5bfaf9db2f2599a27db45a672d46a150c8f2a",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee"
+  },
+  "input_sha256": "0db2893d2dcf91ce58ddac1043291a7897fa89ee6a4031e109d412984bc81227",
+  "requested_device": "cpu",
+  "solver_iterations_executed": 0,
+  "particle_advection_executed": false,
+  "numerically_qualified": false,
+  "integrated_native_instrument": false,
+  "empirically_validated": false,
+  "root_cause_established": false,
+  "manufactured_setup": "Original particle packing, coincident worlds, 1.5 mm platen overlap and per-world friction markers. Snapshot stops after operator assembly; it is not a physical cycle.",
+  "device": "cpu",
+  "world_count": 3,
+  "particle_count": 8064,
+  "spaces": {
+    "velocity": {
+      "node_count": 3267
+    },
+    "strain": {
+      "node_count": 4608
+    },
+    "collider": {
+      "node_count": 8064
+    }
+  },
+  "friction_markers": [
+    0.11,
+    0.22,
+    0.33
+  ],
+  "dt_s": 0.004166666666666667,
+  "voxel_size_m": 0.005,
+  "velocity_basis": "B2",
+  "strain_basis": "P1d",
+  "collider_basis": "pic8",
+  "runtime_source_sha256": {
+    "warp/_src/fem/integrate.py": "ad68d2c98e3c1e31a2b326f1e611a0bebffa424594dcd65a3ae8a75752da13e5",
+    "warp/_src/fem/space/partition.py": "4b17cedd3c3e89f57a7767cd20375b3f989c80b7c576f77e0ca16f824c79b12a",
+    "warp/_src/codegen.py": "33e17ff9aa0b6ae8764dba199dc6a5af661b6a0a960f8dcd168cef82f3f44e86",
+    "newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py": "215aac53fb8427ed56ee7d15492ecbee78cfb2f8c298a84b41f395199ca952aa",
+    "newton/_src/solvers/implicit_mpm/implicit_mpm_model.py": "7dc1eacf89707b3eee7961c560026b91be1c38cc2c69e9abfa119cc6d6676465",
+    "warp/_src/fem/geometry/nanogrid.py": "ccc707d8a193220f8dee0f75d0764b3e35e90dae52edc228888b01cb0a1563a8"
+  },
+  "arrays_sha256": "d96c93c1e8fb309ffe93ba4c3a7c5dde72e516a2c8246f58d343db174ce0b524",
+  "finished_utc": "2026-10-23T02:26:44.793315+00:00"
+}

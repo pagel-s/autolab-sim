@@ -81,14 +81,18 @@ Use fresh output directories. `--after-owner-record` can serialize against an
 exact process generation. Source, SDK and input digests are rechecked before and
 after each fresh worker. Interrupts and fatal exits retain owned evidence.
 
-Current output is `reports/mpm-rheology-isolation-001`, under supervisor **032**,
-verified waiting for local-model probe supervisor **031**, which waits for Arena
-supervisor **030**. This host exposes one RTX 4080; the queue preserves exclusive
-GPU ownership. `development-queue-20261023-002` records the three actual OS
-generations, frozen nine-case inputs and the Arena process at 109,416 steps.
-No new solver result is claimed while waiting. A later raw read showed three
-first-epoch valid archives and resets in those worlds; the complete eight-episode
-Arena assessment is still pending.
+Current output is `reports/mpm-rheology-isolation-001`, under supervisor **032**.
+Arena supervisor **030** and local-model supervisor **031** completed and exited;
+the full-cycle diagnostic is now actually running. Four of nine cases have
+completed and `gs-duplicate` is active. This partial result does not qualify any
+solver mode. This host exposes one RTX 4080; the queue preserves exclusive GPU
+ownership. The subsequent biology optical jobs **033**, unchanged model-plan
+transfer **034** and new operator-only GPU snapshot **035** wait in order.
+
+The separate [operator ownership diagnostic](mpm-operator-isolation.md) passed
+20 initial CPU assembly checks and retained its first failed annotation attempt.
+It executes no iterative solve or particle advection and cannot close these
+full-cycle criteria or establish GPU isolation. Its GPU mirror remains queued.
 
 Software qualification **129 passed 618 tests**, with no failures/errors/skips
 and unchanged sources. Nineteen targeted checks include actual retained duplicate
