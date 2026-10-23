@@ -80,16 +80,18 @@ fixed three **geometry-disjoint** roles:
   geometry in the preceding forty assessment panels, including unqueried members.
 
 The reservation contains identities and geometry only, plus fixed kernel,
-normalization and calibration settings. **No replacement model or calibration
-has been fitted, and the new assessment has not run.** The public dataset and
+normalization and calibration settings. Its flags retain the state at reservation
+time. The [subsequent source-prior fit](materials-source-prior.md) has now executed
+and failed both predeclared source prediction screens. The public dataset and
 prior project results are not claimed globally unseen. The separation is an
 explicit computational fitting/evaluation contract, not a claim about language
 model pretraining or a new materials discovery.
 
-Next development is to fit that source-trained prior, calibrate without touching
-the reserved assessment, then evaluate coverage and sharpness. Only after useful
-source results should we test the updated public tool in actual model-directed
-adaptive mobile campaigns. Useful adaptive uncertainty, independently chosen
+The new fit and calibration were frozen before assessment. Its explicit tool
+boundary now refuses trusted selection and allows separately labeled diagnostic
+queries. The assessed outcomes are revealed developmental evidence. Only after
+useful separate source results should we test an updated tool in actual
+model-directed adaptive mobile campaigns. Useful adaptive uncertainty, independently chosen
 controls/repeats and scientific conclusion protection remain open goals.
 
 ## Reproduce

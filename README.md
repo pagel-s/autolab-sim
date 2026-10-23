@@ -1,5 +1,14 @@
 # Autonomous lab benchmark — materials and biology
 
+**Reserved source-prior fit completed:** its independent 19-check reconstruction
+passed, while both the learned prior and constant baseline failed the predeclared
+coverage/width screen. The new [assessed-prior tool](docs/materials-source-prior.md)
+refuses trusted selection, exposes explicit diagnostic queries and refuses
+application to the native elastic assay. No agent improvement or physical
+qualification is inferred; the original failed-source evidence stays available.
+Full software qualification **140 passed 677 tests** with unchanged sources and
+no failures, errors or skips.
+
 **Latest scientific development:** the new
 [materials uncertainty assessment](docs/materials-predictive-uncertainty.md)
 independently reconstructs published-source predictions and exposes a failed

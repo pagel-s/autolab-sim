@@ -12,6 +12,25 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Reserved source prior executed, 23 October:** the geometry-disjoint 360/120/120
+fit, calibration and assessment now completed with frozen parameters and separate
+source/array captures. Nineteen independent checks reconstructed its linear
+system, source lineage, predictions, residual calibration and engineering screens.
+The GP covered **105/120 outcomes (87.5%)**, with median interval width **21.44
+times** the observed score; the constant baseline also covered 105/120, with
+width 2.37 times. Both failed the predeclared screen; no trusted predictor or
+adaptive benefit is claimed. The [source-prior guide](materials-source-prior.md)
+describes the reusable inference tool, explicit selection refusal, diagnostic-only
+queries and rejection of BEAR absorption predictions for the native 8% elastic
+assay. The original reservation is immutable; its old flags describe reservation
+time. These assessment outcomes are now revealed developmental evidence.
+The corrected domain-refusal CLI distinguishes requested diagnostic mode from
+actual inference; its original annotation error is retained. Fourteen targeted
+tests cover the prior and tool, including an actual subprocess regression.
+Full software qualification **140 passed 677 tests**, with unchanged sources and
+no failures/errors/skips. Qualifications 138/139 retain their earlier 675/676
+passes. These software results do not close predictive or physical gates.
+
 **Scientific uncertainty development, 23 October:** a new frozen, source-separated
 materials assessment executed 120 calibration and 120 assessment predictions on
 published data. Thirteen independent checks reconstruct source ancestry, public
@@ -955,8 +974,8 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **GPU scientific simulation** | Online Newton 3D Neo-Hookean elastic deformation/contact jobs run in furnished rooms, including BCC/Schwarz-P architectures, matched mass/inertia, loading, actuation, readouts and native cameras. MPM coordinate controls failed 11/70; divergence is localized in retained traces and the nine-case solver/isolation diagnostic is running. A separate initial CPU assembly passed 20 structural ownership checks; its GPU mirror is queued | Actual solver-control outcomes, MPM numerical recovery/contrast/convergence and native coupling remain unqualified. Architecture-directed adaptive campaigns, empirical grounding, fracture/fluidics and shared deformable manipulation remain open |
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow plus two fresh physical preparations retain their earlier qualification. Sixteen-field recipe/control matching and finite optical reads now connect to device jobs, stable public reaction identities and paging. A 12,288-preparation CPU study passed 125 integrity checks and twelve mutation checks, but covered only 7/52 raw and 10/44 normalized matched source means. The new physical two-read job test is frozen/queued | Empirical predictive fidelity remains open. The four comparison views share two acquisition records; further compatible independent data and preparation/batch uncertainty are needed. Complete the new physical qualification. Agent-selected repeat campaigns, liquid handling and kinetics remain open |
-| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, useful uncertainty, controls, rehearsal-conditioned selection and broader evaluation. A source-separated uncertainty study failed its full coverage target; a geometry-disjoint replacement-fit reservation is frozen. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 663 tests; the completed Arena replay passed 229 checks and preserves all eight episode outcomes | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, useful uncertainty, controls, rehearsal-conditioned selection and broader evaluation. A source-separated uncertainty study failed its full coverage target; the reserved replacement fit also failed. Its diagnostic tool refuses trusted selection and the wrong measurement domain. Handling/analysis/submission remain reference skills |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 677 tests; the completed Arena replay passed 229 checks and preserves all eight episode outcomes | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets
