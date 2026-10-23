@@ -1,5 +1,12 @@
 # Budgeted adaptive materials experiments
 
+The new [source uncertainty assessment](materials-predictive-uncertainty.md)
+provides exact calibration/assessment separation and independent numerical
+reconstruction. Its first residual profile failed the full nominal-coverage
+target and produced very broad intervals; it is **not enabled** in this selector.
+A geometry-disjoint replacement-model reservation is frozen before fitting.
+Actual adaptive uncertainty and useful model-directed analysis remain open.
+
 The finite-library campaign now exposes a reusable acquisition tool that chooses
 the next specimen using public geometry and retrieved measurements. It fits a
 fixed RBF Gaussian process to standardized `log1p(J/kg)` and selects posterior

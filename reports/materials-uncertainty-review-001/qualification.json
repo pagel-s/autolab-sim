@@ -1,0 +1,119 @@
+{
+  "status": "source_assessment_verified",
+  "execution_integrity_passed": true,
+  "random_panel_nominal_coverage_met": false,
+  "adaptive_coverage_qualified": false,
+  "physical_validation": false,
+  "empirical_new_material_validation": false,
+  "source_campaigns_are_independent_batches": false,
+  "checks": [
+    {
+      "name": "complete_study_without_scope_upgrade",
+      "passed": true
+    },
+    {
+      "name": "exact_frozen_design_and_source",
+      "passed": true
+    },
+    {
+      "name": "source_specimens_disjoint_between_fit_and_assessment",
+      "passed": true
+    },
+    {
+      "name": "calibration_complete_row_order_and_source_ancestry",
+      "passed": true
+    },
+    {
+      "name": "calibration_independent_gp_and_source_score_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "evaluation_complete_row_order_and_source_ancestry",
+      "passed": true
+    },
+    {
+      "name": "evaluation_independent_gp_and_source_score_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "profile_fitted_only_to_calibration_source",
+      "passed": true
+    },
+    {
+      "name": "profile_domain_and_nonqualification_preserved",
+      "passed": true
+    },
+    {
+      "name": "calibration_frozen_before_evaluation_finished",
+      "passed": true
+    },
+    {
+      "name": "all_assessment_intervals_and_coverage_recomputed",
+      "passed": true
+    },
+    {
+      "name": "all_coverage_and_width_summaries_recomputed",
+      "passed": true
+    },
+    {
+      "name": "reported_coverage_success_not_substituted_for_integrity",
+      "passed": true
+    }
+  ],
+  "error": null,
+  "coverage": {
+    "2": {
+      "n": 40,
+      "residual_covered": 38,
+      "normal_covered": 18,
+      "residual_coverage": 0.95,
+      "normal_coverage": 0.45,
+      "residual_multiplier": 8.941819586835072,
+      "finite_interval_count": 40,
+      "median_width_over_observed_score": 232.89329234528105,
+      "observed_coverage_meets_nominal": true
+    },
+    "4": {
+      "n": 40,
+      "residual_covered": 39,
+      "normal_covered": 26,
+      "residual_coverage": 0.975,
+      "normal_coverage": 0.65,
+      "residual_multiplier": 6.273296403647406,
+      "finite_interval_count": 40,
+      "median_width_over_observed_score": 94.99990398526703,
+      "observed_coverage_meets_nominal": true
+    },
+    "6": {
+      "n": 40,
+      "residual_covered": 35,
+      "normal_covered": 30,
+      "residual_coverage": 0.875,
+      "normal_coverage": 0.75,
+      "residual_multiplier": 2.6619734682193177,
+      "finite_interval_count": 40,
+      "median_width_over_observed_score": 8.36178084724062,
+      "observed_coverage_meets_nominal": false
+    }
+  },
+  "input_sha256": {
+    "study.json": "8077d51ac1e2105611ccd47558af774f93a4175629e30b7dd53605d7a99709c2",
+    "design.json": "4b0485e7b5b324e3520df8191dbbe91118e2352c6f662908d513c7a953a3977d",
+    "parameterspace.csv": "d122dac85ae5b84d25bc3830931530a2759b3c1b4f32c101a25397ff0ddc7f2e",
+    "sources/scripts/characterize_materials_uncertainty.py": "aa6d0bb3f2a710d0009b78fef89cd6485650b6027833565defd14178906b3bd8",
+    "sources/labenv/materials_acquisition.py": "96ada74fcd71d88f37266a08a381fa135f8a0cec90a1f04e6594b2091e829833",
+    "sources/labenv/materials_uncertainty.py": "da3e974f31cccf9d29472b661ca4db7e082f43e0b28ff8edef83e306faf66aef",
+    "sources/labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "calibration-records.json": "f39b4906e144ea2a04d390e70a77b18365f4abc25be2f1dd6fddb7608680b7fc",
+    "profile.json": "0efb116b0c7a9ad177c5b8d6e051ed8fb9a9d2ae420e5359308d6da72a33b176",
+    "evaluation-records.json": "1529a82081fb789542747743cccd4d39e6e7f9b2ee2c652db5414c46e0591f23",
+    "evaluation-summary.json": "c922590b222174e3583196d096961cb6fee0e11a058c7937a35abc9987795563"
+  },
+  "audit_source_sha256": "259c6c8fec30e15fffc8ed4810324c8c9ae5fb986149112da6e7c8e798d4e658",
+  "scope": "Reconstruct residual calibration and assessment from exact published rows.\n\nThe auditor uses its own GP linear solve, source selection, quantile and interval\narithmetic. Coverage is descriptive for the frozen random-panel design; this does\nnot award adaptive, physical, independent-batch or new-material qualification.\n",
+  "study": "reports/materials-uncertainty-001",
+  "review_source_sha256": {
+    "scripts/audit_materials_uncertainty.py": "9cdffc8a20ebabe837fbd5fcb24a25796a3a06c64d34258a2ea9ef5eecef8384",
+    "labenv/materials_uncertainty_audit.py": "259c6c8fec30e15fffc8ed4810324c8c9ae5fb986149112da6e7c8e798d4e658"
+  }
+}

@@ -12,6 +12,27 @@ it no longer targets the standalone instrument library.
 
 ## Large stretch capabilities — current execution evidence
 
+**Scientific uncertainty development, 23 October:** a new frozen, source-separated
+materials assessment executed 120 calibration and 120 assessment predictions on
+published data. Thirteen independent checks reconstruct source ancestry, public
+histories, GP means/variances, residual quantiles, intervals and summaries.
+The nominal 90% heuristic intervals covered **18/40, 26/40 and 30/40** queries
+after 2/4/6 observations. Residual scaling covered **38/40, 39/40 and 35/40**, but
+median widths were approximately **233, 95 and 8.36 times** the observed score.
+The profile failed the full coverage target and is not enabled for agent decisions.
+This is an actual negative source-model result, not physical or model-inference
+qualification. The [uncertainty guide](materials-predictive-uncertainty.md) gives
+the exact design and limitations. A geometry-disjoint **360/120/120 source-prior,
+calibration and assessment reservation** is now frozen before the replacement fit;
+all geometries in the earlier assessment panels are excluded from its evaluation.
+No replacement fit, new assessment or adaptive-uncertainty success is claimed.
+Full software qualification **137 passed 663 tests**, with unchanged sources and
+no failures/errors/skips. Eleven targeted tests include rehashed evidence
+mutations, finite-sample boundaries and geometry-role separation.
+Readiness now separates source reconstruction from useful predictive uncertainty:
+**56 passed, 39 not passed and two pending gates out of 97**. These are bounded
+acceptance gates, not a percentage completion of the overall goal.
+
 **MPM operator diagnosis, 23 October:** a fresh actual CPU assembly passed
 **20 structural checks** across three native worlds: correct independent geometry
 labels/partitions, native particle/body/collider identities, distinct contact
@@ -934,8 +955,8 @@ interrupted job is preserved, and the older version-bound 001 report is retained
 | **GPU scientific simulation** | Online Newton 3D Neo-Hookean elastic deformation/contact jobs run in furnished rooms, including BCC/Schwarz-P architectures, matched mass/inertia, loading, actuation, readouts and native cameras. MPM coordinate controls failed 11/70; divergence is localized in retained traces and the nine-case solver/isolation diagnostic is running. A separate initial CPU assembly passed 20 structural ownership checks; its GPU mirror is queued | Actual solver-control outcomes, MPM numerical recovery/contrast/convergence and native coupling remain unqualified. Architecture-directed adaptive campaigns, empirical grounding, fracture/fluidics and shared deformable manipulation remain open |
 | **Cosmos** | Native per-world cameras/commands verified against actual model-service hashes. New mobile cases passed 206 integrity checks and executed three model-chosen regrasp operations, but both exhausted budget unscored; earlier paired instrument cases produced one valid/one invalid conclusion | Scientifically useful visual diagnosis, fresh observations and valid archive completion; causal visual benefit and reliable autonomy remain unproven |
 | **Biology** | Physical plate workflow plus two fresh physical preparations retain their earlier qualification. Sixteen-field recipe/control matching and finite optical reads now connect to device jobs, stable public reaction identities and paging. A 12,288-preparation CPU study passed 125 integrity checks and twelve mutation checks, but covered only 7/52 raw and 10/44 normalized matched source means. The new physical two-read job test is frozen/queued | Empirical predictive fidelity remains open. The four comparison views share two acquisition records; further compatible independent data and preparation/batch uncertainty are needed. Complete the new physical qualification. Agent-selected repeat campaigns, liquid handling and kinetics remain open |
-| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, calibrated uncertainty, controls, rehearsal-conditioned selection and broader evaluation. Handling/analysis/submission remain reference skills |
-| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 652 tests; the completed Arena replay passed 229 checks and preserves all eight episode outcomes | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
+| **Autonomous experimentation** | A real 4B model selected six of twelve published specimens and all six fixed-cell trials completed, with 42/54 audit checks. Native source-matched mass/inertia, full mobile handling and six model-selected trials now passed 221 campaign checks and seven auditor probes | Model-directed scientific analysis, useful uncertainty, controls, rehearsal-conditioned selection and broader evaluation. A source-separated uncertainty study failed its full coverage target; a geometry-disjoint replacement-fit reservation is frozen. Handling/analysis/submission remain reference skills |
+| **Operator infrastructure** | Owned launch/stop, PID identity, GPU leases and parent-death cleanup work. Room/articulation/model-decision observers passed 132/86/205 checks; fresh Arena live observation passed 77. Recorded material inspection passed 117 checks across four rooms, with actual mesh/actuator/camera and force/height/energy. Latest software qualification passed 663 tests; the completed Arena replay passed 229 checks and preserves all eight episode outcomes | Unified device control, broader reliability qualification and independent operator reproduction. Second-machine reproduction remains deferred |
 
 Only hackathon work in `autolab-sim` is active scope. Standalone instrument-library
 work, gallery publication and unrelated model-building are excluded. Existing assets

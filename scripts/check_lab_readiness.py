@@ -62,6 +62,28 @@ artifact('biology_matched_source_and_optical_ancestry','reports/biology-matched-
 artifact('biology_endpoint_empirical_prediction','reports/biology-matched-auditor-mutations-002/baseline-audit.json',
  lambda d:d.get('empirical_generalization_qualified')is True,
  'The nominal 95% conditional intervals covered 7/52 raw matched recipe groups and 10/44 control-normalized candidates. These correlated source panels do not establish empirical generalization; the existing surrogate remains unvalidated.')
+def materials_uncertainty_bound(d):
+ folder=ROOT/'reports/materials-uncertainty-001';review=ROOT/'reports/materials-uncertainty-review-001'
+ if (d.get('status')!='source_assessment_verified' or d.get('execution_integrity_passed')is not True
+     or d.get('study')!='reports/materials-uncertainty-001' or d.get('error')is not None
+     or len(d.get('checks',[]))!=13 or not all(c.get('passed')is True for c in d['checks'])
+     or d.get('adaptive_coverage_qualified')is not False or d.get('physical_validation')is not False
+     or d.get('empirical_new_material_validation')is not False or not d.get('input_sha256')):return False
+ if d.get('audit_source_sha256')!=hashlib.sha256((ROOT/'labenv/materials_uncertainty_audit.py').read_bytes()).hexdigest():return False
+ for name,sha in d['input_sha256'].items():
+  path=(folder/name).resolve()
+  if not path.is_relative_to(folder)or hashlib.sha256(path.read_bytes()).hexdigest()!=sha:return False
+ for name,sha in d.get('review_source_sha256',{}).items():
+  if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=sha or hashlib.sha256((review/Path(name).name).read_bytes()).hexdigest()!=sha:return False
+ study=json.loads((folder/'study.json').read_text())
+ for name,sha in study['source_sha256'].items():
+  if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=sha:return False
+ return set(d.get('review_source_sha256',{}))=={'scripts/audit_materials_uncertainty.py','labenv/materials_uncertainty_audit.py'}
+artifact('materials_uncertainty_source_assessment','reports/materials-uncertainty-review-001/qualification.json',materials_uncertainty_bound,
+ 'Frozen campaign-2 residual scaling and campaign-3 assessment, forty disjoint twelve-candidate panels per source, 2/4/6 observed scores. Exact table ancestry, independent GP/quantile/interval reconstruction and separate coverage outcomes; no adaptive or physical qualification.')
+artifact('materials_predictive_uncertainty','reports/materials-uncertainty-review-001/qualification.json',
+ lambda d:materials_uncertainty_bound(d)and d.get('random_panel_nominal_coverage_met')is True and d.get('adaptive_coverage_qualified')is True,
+ 'The nominal 90% residual intervals covered 38/40, 39/40 and 35/40 held-out-for-fit queries; median interval widths were approximately 233, 95 and 8.36 times observed scores. Random-panel coverage and useful adaptive uncertainty remain unqualified; the profile is not enabled for agent decisions.')
 def biology_optical_jobs_bound(d):
  folder=ROOT/'reports/biology-optical-jobs-001'
  if (d.get('status')!='passed'or d.get('physical_device_jobs_qualified')is not True

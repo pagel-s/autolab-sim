@@ -1,5 +1,15 @@
 # Autonomous lab benchmark — materials and biology
 
+**Latest scientific development:** the new
+[materials uncertainty assessment](docs/materials-predictive-uncertainty.md)
+independently reconstructs published-source predictions and exposes a failed
+confidence model. Residual scaling widened intervals substantially but still
+missed nominal coverage after six observations; it is not enabled for agent
+decisions. A geometry-disjoint replacement-fit/calibration/assessment reservation
+is frozen. No new model fit, physical experiment or discovery is inferred.
+Full software qualification **137 passed 663 tests** with unchanged sources and
+no failures, errors or skips.
+
 **Latest physics development, 23 October:** the new
 [MPM operator diagnostic](docs/mpm-operator-isolation.md) passed **20 actual CPU
 assembly checks**, including independent world labels, contact identities and
