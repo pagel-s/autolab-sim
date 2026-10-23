@@ -1,0 +1,48 @@
+{
+  "status": "diagnostic_evidence_only",
+  "created_utc": "2026-10-23T20:43:17.285127+00:00",
+  "new_physics_run": false,
+  "numerically_qualified": false,
+  "relaxed_quality_gates": false,
+  "gate": {
+    "external_work_over_elastic_energy": [
+      0.8,
+      1.2
+    ],
+    "hold_force_imbalance_max": 0.05,
+    "minimum_J_gt": 0.1
+  },
+  "jobs": [
+    {
+      "job": "job-0",
+      "specimen_id": "world-1-epoch-1-specimen",
+      "native_substep_work_J": 0.012137867510318756,
+      "independent_saved_frame_trapezoidal_work_J": 0.020292698479977944,
+      "elastic_energy_J": 0.0071957117469442205,
+      "work_energy_ratio": 1.6868195860504425,
+      "peak_saved_loading_force_N": 31.439285278320312,
+      "mean_hold_force_N": 4.534444536481585,
+      "minimum_determinant": 0.9640981963164988,
+      "maximum_hold_force_imbalance": 0.003835808642937938
+    },
+    {
+      "job": "job-1",
+      "specimen_id": "world-0-epoch-1-specimen",
+      "native_substep_work_J": 0.010546307079494,
+      "independent_saved_frame_trapezoidal_work_J": 0.01609079107949063,
+      "elastic_energy_J": 0.007195713987068837,
+      "work_energy_ratio": 1.4656373361206956,
+      "peak_saved_loading_force_N": 21.35149574279785,
+      "mean_hold_force_N": 4.535508360181536,
+      "minimum_determinant": 0.9641000904467721,
+      "maximum_hold_force_imbalance": 0.0038291886972782485
+    }
+  ],
+  "input_sha256": {
+    "reports/native-furnished-workflow-004/spatial-batches/batch-000/job-0/spatial-trace.json": "4b4d44652f94808a1a5a1f21395c5281bebcce93fa2e58eea71a2ce864904ce4",
+    "reports/native-furnished-workflow-004/spatial-batches/batch-000/job-1/spatial-trace.json": "4b2a2ad0369837fd46b5b0922bc19f0b559fb548c2144ea4b08328f7edd17fbd"
+  },
+  "inference": "Large loading-force transients and saved-frame/substep integral disagreement motivate a fixed-physics temporal/iteration refinement. Damping or other transient effects may also matter; cause not yet established.",
+  "planned_refinement": "reports/native-furnished-solid-refinement-001; predeclared profiles and gates in admission.json",
+  "scope": "Read-only arithmetic from the actual refused native jobs. Not new measurements, a converged solver result, empirical fidelity or agent improvement."
+}

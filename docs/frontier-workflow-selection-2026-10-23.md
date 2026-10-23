@@ -10,6 +10,46 @@ spends its remaining budget on a defensible conclusion**. Pair it with a cell-fr
 biology transfer task using the same experiment/evidence/budget interfaces. Keep
 phase identification as the next genuinely different materials application.
 
+## Application priorities and current evidence
+
+The scientific application is the unit of design. A larger room or another
+instrument is justified when it enables a consequential experiment, diagnostic
+or resource conflict. These three applications exercise different scientific
+judgments through reusable sample, device, budget and evidence interfaces.
+
+| Application | The decision a working autonomous lab needs | Why simulation is useful | Concrete present boundary |
+|---|---|---|---|
+| **Protective structures** | Which tested geometry has the best supported energy-per-mass performance, and is its measurement valid? | Handling, custody and balance support can corrupt the denominator; a physical diagnostic can change the conclusion | Actual local-model campaign088 completed three trials and selected the best measured tested candidate. Independent089 passed1303 checks. Published crush endpoints and fresh synthetic elasticity remain distinct |
+| **Cell-free protein production** | Does a formulation transfer across lysates, and which controls or observations justify spending the next credit? | Plate identity, matched controls, constrained resources and new-versus-cached acquisitions matter to interpretation | Historical transfer contract and configurable Gym task are runnable. Actual model104 remains separately assessed; new reactions, dispensing and independent preparations are not implied |
+| **Crystalline-material characterization** | Does diffraction support the claimed phases well enough to commission another synthesis? | Sample custody, loading, calibration and diagnostic allocation can be coupled to competing scientific interpretations | Two exact-identity public specimen bundles passed49 ingestion checks. Atomic candidate structures, independent phase assessment and an executable diagnostic benchmark remain missing |
+
+For **Periodic-like materials analysis**, the third task is the most direct
+application fit. For the **coupling of robotics, GPU simulation and scientific
+consequence**, the first is the strongest current demonstration. For a
+**reusable cross-domain scientific decision interface**, the second supplies a
+genuinely different objective and evidence model. This ranking is our inference,
+not an endorsement or a statement about either company's internal requirements.
+
+The materials result is deliberately bounded: candidate07 was best among the
+three acquired candidates, not best in the hidden eight-candidate catalog.
+Evaluation-only relative catalog regret was0.85827. No acquisition advantage,
+discovery, model-selected physical recovery or rehearsal benefit follows from
+that result. See[the strict assessment](../reports/adaptive-scientific-review-004/qualification.json).
+
+### Capability-driven laboratory configurations
+
+| Configuration | Required capability chain | Instrument/layout changes that earn their place | Scientific output |
+|---|---|---|---|
+| **Mechanical discovery cell** | Candidate identity → handling → release/support verification → balance → guarded compression → archive | Mobile arm connects separated workstations; fabrication/cooling stations only count as executed when a real provider models their jobs | Best-tested recommendation, constraint decision or abstention, with validity and trial costs |
+| **Protein-production cell** | Recipe/control selection → identified preparation → incubation/mixing → optical readout → analysis | Liquid handler, plate transport, incubation and reader are meaningful capabilities; their visible geometry alone does not establish execution | Target-context normalized expression and supported transfer decision; distinct preparation units |
+| **Materials characterization cell** | Prepared specimen identity → mounting/loading → enclosed diffraction acquisition → competing analysis → diagnostic allocation | Enclosed XRD and holder handoffs precede furnace/powder automation; add composition/calibration tools only with real providers | Supported alternatives or unresolved phase assignment, linked to the next experimental decision |
+
+Do not advertise a synthesis-to-discovery loop until synthesis and interpretation
+both have admissible providers. Starting with prepared specimens is a useful
+characterization application in its own right. A recorded-source acquisition,
+a fresh numerical experiment and a future physical experiment must retain their
+different costs, identities and claims throughout every workflow.
+
 ## What would matter to a frontier laboratory
 
 LILA describes an integrated reasoning-model, scientific-tool, automation and
@@ -123,8 +163,9 @@ refinement is a pending prerequisite, not an already qualified design engine.
 
 The most useful new engine integration is therefore **a provider-bound adaptive
 materials task with observation-dependent validity and explicit constraints**.
-First complete the already admitted actual source-backed selection campaign.
-Then connect a separately qualified native elastic candidate provider. Reuse the
+The actual source-backed selection campaign and its independent assessment are
+now complete within the bounded best-tested claim above. Next connect a
+separately qualified native elastic candidate provider. Reuse the
 scientific journal, budgets and policy interface; do not merge incompatible
 response labels to make a larger-looking benchmark.
 
@@ -185,9 +226,10 @@ declare any source/pretraining exposure limitation. Score supported conclusions,
 source-catalog regret within that lysate, control-invalid results accepted,
 number of distinct preparations, actual new source observations and resource
 cost. Replays and an unvalidated endpoint sampler must not earn independent
-biological-replication credit. The new source-backed lysate-transfer contract is
-the next implementation; the earlier fixed AB95/114 task remains a distinct
-developmental assay.
+biological-replication credit. The source-backed lysate-transfer contract and
+[configurable Gymnasium interface](cfps-gym-v1.md) are implemented; actual model
+completion and independent assessment remain separate from interface checks.
+The earlier fixed AB95/114 task remains a distinct developmental assay.
 
 SAMPLE is the appropriate later expansion to protein sequence/function: it
 connects gene assembly, PCR verification, cell-free expression, functional
@@ -213,6 +255,16 @@ structure data provide a more credible starting point than fabricated phase
 labels. Use the current article and its corrections when importing records;
 this recommendation does not repeat its original headline success figures.
 [A-Lab, Nature 2023](https://www.nature.com/articles/s41586-023-06734-w)
+
+The actual importer now uses later public Precursor Genome/AIF releases with
+two exact specimen UUID joins. It passed49 checks, retaining all8301 counts per
+scan, both reported fit families and separate ledger assessments. The 2023
+archive itself has structures/fit images but no numerical raw scans; it is not
+silently substituted for these later records. Source-fit observed vectors are
+raw+1, and the transformation cause is unestablished. Reported alternatives and
+source manual acceptance remain evidence, not independently verified phase truth.
+See[the primary-source review](xrd-phase-evidence-source-review-2026-10-23.md) and
+[ingestion contract](diffraction-evidence-ingestion-v1.md).
 
 **Objective:** determine whether a target crystalline phase is actually supported
 before spending a second synthesis budget. **Design space:** a finite set of

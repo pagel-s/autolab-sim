@@ -12,6 +12,7 @@ accepted or rejected conclusion, so that distinction can be examined and scored.
 ## Try the evidence
 
 - **[Scientific missions](http://127.0.0.1:8804/):** start with the published materials or biology question, inspect actual model choices and acquired evidence, then open the separate native room/process. Historical source observations, synthetic physics and missing qualifications remain explicit. [Console guide](docs/scientific-applications-console-v1.md).
+- **[Diffraction disagreement explorer](http://127.0.0.1:8805/):** two public specimen records, full-resolution raw/source-fit curves, conflicting interpretations and synthesis histories. This is human evidence review, not a phase classifier, fresh measurement or executable phase benchmark. [View and offline export](docs/diffraction-review-view-v1.md).
 - **[Portable recorded lab](http://127.0.0.1:8802/):** two completed programs,
   eight furnished worlds, recorded robot trajectories and native material cameras.
   The reference has four valid archives; the unchanged local-model program has
@@ -41,6 +42,12 @@ compression provides actual force, energy and camera observations for BCC and
 Schwarz-P specimens. It is a bounded elastic model, not a fracture or empirically
 validated material predictor.
 
+**Current force-readback limitation:** source review found that the legacy
+spatial force channel uses body history after it is advanced. Force/work
+qualification is withheld pending a corrected, independently checked acquisition.
+Historical scorer outcomes remain recorded outcomes; they are not a new fidelity
+claim. See[the exact scope and next test](docs/contact-force-readback-limitation.md).
+
 Biology includes physical plate handling, reader jobs, matched recipe controls,
 source-derived measurements and separate preparation/technical-read identities.
 The endpoint surrogate's empirical predictive screen failed; the interface
@@ -64,7 +71,9 @@ reference skills, privileged odometry and IK; this is not learned general contro
 | MPM GS refinement001 | Failed original duplicate/work-sensitivity gates | Advanced plasticity remains numerically unqualified |
 | Portable replay assessment003 |299 independent checks passed across eight worlds | Byte/scene/trajectory/material/outcome correspondence; not new execution |
 | CFPS Gymnasium interface001 |17 checks passed on actual pinned data; all337 actions covered by six targeted tests | Configurable historical source-acquisition task, three context fixtures and sequential CPU vector isolation; no trained policy or new biology |
-| Software qualification157 |1014 tests passed, unchanged source membership and bytes | Zero failures/errors/skips; native physical and actual-model outcomes remain separate gates |
+| Actual adaptive materials campaign003 | Three source-backed physical trials; model selected best measured tested candidate;1303 strict checks passed | Supported bounded recommendation; hidden-catalog relative regret0.85827. No discovery, acquisition advantage or model-selected recovery |
+| Diffraction evidence ingestion001 |49 checks passed for two exact-identity public specimen bundles | Raw patterns, conflicting source fits and histories preserved. No phase truth, atomic CIFs, fresh acquisition or benchmark qualification |
+| Software qualification158 |1056 tests passed, unchanged source membership and bytes | Zero failures/errors/skips; later versioned readback/export changes have separate targeted checks. Physical/model outcomes remain separate gates |
 
 **Open central result:** a real agent must use fresh rehearsal evidence to make a
 useful revision and then protect its conclusion in a separate physical evaluation.
@@ -80,7 +89,10 @@ post-hoc evidence, never an agent observation or a benefit estimate.
 
 The newest native manager full-workflow attempt failed its 8% solid assay's
 work/elastic-energy quality gate after successful mobile handling and diagnostic
-reweighing. The graph-replay repair completed all seven refinement profiles, but the original energy/work-convergence limits still failed. A separately declared contact/preload diagnostic is next. The
+reweighing. The graph-replay repair completed all seven refinement profiles;
+the subsequent contact/preload diagnostic completed eight workers and an
+independent198-check raw review. No protocol passed the required numerical and
+force-history gates. A fresh corrected acquisition is now separately admitted. The
 native explicit-action and direct-model extensions are not physically qualified
 yet. The completed four-room reference/model records above remain unchanged.
 
@@ -94,6 +106,8 @@ yet. The completed four-room reference/model records above remain unchanged.
 - [Actual local-model CFPS transfer validation](docs/cfps-transfer-local-validation-v1.md)
 - [Run the configurable CFPS Gymnasium environment](docs/cfps-gym-v1.md)
 - [Scientific applications console and exact receipts](docs/scientific-applications-console-v1.md)
+- [Diffraction raw data, source assessments and ingestion limits](docs/diffraction-evidence-ingestion-v1.md)
+- [Interactive diffraction disagreement view](docs/diffraction-review-view-v1.md)
 - [Conditional scientific programs](docs/conditional-scientific-programs.md)
 - [Fresh physical rehearsal](docs/fresh-program-rehearsal.md)
 - [Actual native local-model campaign](docs/native-model-rehearsal.md)
@@ -112,17 +126,17 @@ yet. The completed four-room reference/model records above remain unchanged.
 
 ```bash
 # Read-only inventory of services, exact owners and saved evidence.
-python scripts/autolab.py status
+vendor/IsaacLab/.venv/bin/python scripts/autolab.py status
 
 # Execute the CPU software qualification in a fresh output directory.
-python scripts/qualify_software.py --output reports/MY-FRESH-SOFTWARE-ATTEMPT
+vendor/IsaacLab/.venv/bin/python scripts/qualify_software.py --output reports/MY-FRESH-SOFTWARE-ATTEMPT
 
 # Re-export the two independently recorded reference/model cases.
 vendor/IsaacLab/.venv/bin/python scripts/export_portable_replay.py \
   --output outputs/MY-REPLAY --report reports/MY-REPLAY-EXPORT
 
 # Move the resulting bundle to another computer; use its stdlib-only server.
-python -S outputs/MY-REPLAY/serve.py --port 8802
+python3 -S outputs/MY-REPLAY/serve.py --port 8802
 ```
 
 Use fresh output directories. Do not edit source/input bytes captured by a queued

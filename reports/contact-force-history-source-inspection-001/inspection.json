@@ -1,0 +1,59 @@
+{
+  "observed_utc": "2026-10-23T22:31:20.191895+00:00",
+  "scope": "Read-only source inspection; not an actual corrected force experiment, numerical qualification, or causal explanation of the energy residual.",
+  "records": [
+    {
+      "path": "labenv/spatial_process.py",
+      "sha256": "7ceba9e675b089fc8f5a4163429ea3506292d7c3c8e2d2d19d51ea8950b32109",
+      "relevant_line_numbers": [
+        121
+      ]
+    },
+    {
+      "path": "labenv/spatial_process_refined_v1.py",
+      "sha256": "ee2c1faefe2968ffd584e343c342ac2af0b932a64271b71fdea7c14b26fda07f",
+      "relevant_line_numbers": [
+        121
+      ]
+    },
+    {
+      "path": "labenv/spatial_process_refined_v2.py",
+      "sha256": "77a3b18ddfd68a4b1dd9141bf08915abf46108d6a24a6612b6fc94bce3953406",
+      "relevant_line_numbers": [
+        125
+      ]
+    },
+    {
+      "path": "labenv/spatial_process_protocol_v1.py",
+      "sha256": "46f4554e8c038d3f1c6cacdceb763fe95dcc330251be5aa8aea230bcf6ed86f2",
+      "relevant_line_numbers": [
+        177
+      ]
+    },
+    {
+      "path": "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/solver_vbd.py",
+      "sha256": "ebfff7b37a260e7068586a57c20404ba08d7269905de48af9a51f9a0d4d23d87",
+      "relevant_line_numbers": [
+        3081,
+        3241
+      ]
+    },
+    {
+      "path": "vendor/IsaacLab/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/solver_vbd.py",
+      "sha256": "d8ff6c214a47779ce5629aee5186401f8ff2090d5c225e9fef6996905e93dfd9",
+      "relevant_line_numbers": [
+        3725,
+        3887
+      ]
+    }
+  ],
+  "confirmed_native_runtime": "Newton1.5.2 / Warp1.16",
+  "source_finding": "Legacy private harvest receives solver.body_q_prev after solver.step, while installed API documents retaining its effective pre-step history. Rigid finalization advances the history.",
+  "possible_affected_channels": [
+    "contact damping/friction force",
+    "derived platen work"
+  ],
+  "cause_of_energy_gap_established": false,
+  "physical_motion_disproved": false,
+  "corrected_acquisition_qualified": false
+}

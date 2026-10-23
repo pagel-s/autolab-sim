@@ -8,12 +8,31 @@ results, start with [the overall tracker](expansion-status.md).
 | Entry point | Purpose | Dependencies |
 |---|---|---|
 | `http://127.0.0.1:8804/` | Scientific applications, actual choices/acquisitions, exact receipts and separate native room | Read-only owned service109; no physics/inference launched |
+| `http://127.0.0.1:8805/` | Raw diffraction, competing reported fits and original specimen histories | Read-only static service120; historical human review, no phase inference or new measurement |
 | `http://127.0.0.1:8802/` | Completed reference/model recorded laboratories | Python stdlib only; no GPU/models/Isaac |
 | `http://127.0.0.1:8801/?run=native-quantized-program-campaign-001&phase=rehearsal-000&world=0` | Current native 30B campaign/public records/material snapshots | Read-only observer002; physics actor is a separate owned job |
 | `http://127.0.0.1:8800/health` | Native local 30B backend health | Owned CPU quantized service002 |
 | `http://127.0.0.1:8803/` | Full native manager laboratory, diagnostic mass and actual mesh/actuator records | Read-only owned observer091; no model or physics launch |
 
-**Application-first walkthrough:** start at8804 and choose materials or biology. Inspect the actual selected action alongside the released explanation, then the tool response and source receipt. The native room embed is explicitly a separate engineering-reference run. Historical endpoint acquisitions are never presented as new empirical experiments.110 passed58 read-only HTTP/source/actual-choice checks; browser QA passed7 checks with one minor accessible-name follow-up. [Guide and fresh owned launch command](scientific-applications-console-v1.md).
+**Application-first walkthrough:** start at8804 and choose materials or biology. Inspect the actual selected action alongside the released explanation, then the tool response and source receipt. The native room embed is explicitly a separate engineering-reference run. Historical endpoint acquisitions are never presented as new empirical experiments. Updated115 passed63 read-only HTTP/source/actual-choice checks; browser QA passed7 checks with one minor accessible-name follow-up. [Guide and fresh owned launch command](scientific-applications-console-v1.md).
+
+**Diffraction review:**8805 serves `reports/diffraction-review-view-002/index.html`.
+It is a static, self-contained human review of two qualified historical specimen
+bundles. Switch specimens, raw/source-fit mode and angle range; compare the
+reported phase lists, residuals and separate manual ledger assessments. No phase
+winner or actual agent action is assigned. Typed export119 passed10 integrity
+checks and reopens all23 retained ingestion bindings. The original117 export is
+preserved; service118 exited onSIGTERM. New owned120 serves the hardened export
+with identical rendered HTML/data. Seven targeted actual-source/typing/security
+tests passed. A fresh export requires a completed matching ingestion:
+
+```bash
+python3 scripts/export_diffraction_review_v2.py \
+  --output reports/MY-FRESH-DIFFRACTION-VIEW
+```
+
+Open its self-contained HTML directly, or serve that exact output directory with
+`python3 -m http.server --bind 127.0.0.1`. See[the view guide](diffraction-review-view-v1.md).
 
 **Interact with a scientific task without a GPU:** the[CFPS Gymnasium example](cfps-gym-v1.md)
 provides actual`reset`/`step` calls, context/budget configuration and all337 choices.
@@ -28,7 +47,7 @@ checks. Copy the whole bundle, keep its manifest, and run its included standalon
 server with Python `-S`. It executes no device/model/physics operations.
 
 ```bash
-python -S outputs/portable-replay-004/serve.py --port 8802
+python3 -S outputs/portable-replay-004/serve.py --port 8802
 ```
 
 If8802 is already occupied, inspect its exact owned identity instead of starting a
@@ -40,8 +59,8 @@ physical rehearsals but exhausted its twelve-choice budget without finalization;
 049/070 did not qualify a transfer. Biology053 completed one fresh preparation
 with12 device checks, then exhausted its budget on repeated unchanged analysis.
 Native004/owner087 failed the fresh8% solid assay's energy gate;090/086 correctly
-refused.098/103 retained numerical failures and graph crashes;106 repaired graph execution but still failed the unchanged energy/work-convergence limits.107 is a new contact/preload diagnostic, not a qualified material provider.
-057 paired Cosmos/scientific models finished with two archives and zero scientifically valid conclusions;100 passed124 all-call token checks.088/089 adaptive campaign/review retain actual physical execution and independent audits.078/079 retain their resource
+refused.098/103 retained numerical failures and graph crashes;106 repaired graph execution but still failed the unchanged energy/work-convergence limits.107 completed eight diagnostic workers;112 independently passed198 raw checks, with no eligible protocol or force-history qualification.
+057 paired Cosmos/scientific models finished with two archives and zero scientifically valid conclusions;100 passed124 all-call token checks.088/089 completed three source-backed physical trials and a supported best-tested recommendation, with1303 strict checks passed. No acquisition advantage, discovery or model-selected physical recovery is established.078/079 retain their resource
 barriers. Biology094 has a new actual preparation request;099 independently
 reviews its terminal result.100 audits all actual057 token calls after exit.
 
@@ -50,6 +69,11 @@ must pass in order. Their new reward/profile/policy implementation is not physic
 qualification. The model receives public evidence only; the native policy holds
 physics at decision boundaries while waiting for inference. Sparse training
 utility and independent science/custody checks remain distinct.
+Legacy spatial force/history acquisition now has a separate known limitation;
+do not treat a nominal old energy/work gate as qualified force fidelity.107
+retains raw diagnostic evidence but its force-history qualification stays false.
+Fresh113 will compare corrected/public acquisition, with independent contact-law
+checks. See[the scope notice](contact-force-readback-limitation.md).
 See[the native policy contract](native-scientist-policy.md) and
 [reward units and actual SDK audit](native-training-rewards.md).
 
@@ -72,7 +96,7 @@ before044 exit and replaced with stricter049. Historical attempts are preserved.
 
 **Current qualification discipline:**151 ran802 tests without test failures but
 failed source stability during development.153 subsequently passed907 tests,
-zero failures/errors/skips and unchanged source membership/bytes;152 passed878.156 passed990 tests after155 retained seven audit-version errors.157 then passed1014 tests, zero failures/errors/skips and unchanged source membership/bytes, including the reviewed application/contact/boundary additions.
+zero failures/errors/skips and unchanged source membership/bytes;152 passed878.156 passed990 tests after155 retained seven audit-version errors.157 then passed1014 tests.158 passed1056 tests, zero failures/errors/skips and unchanged source membership/bytes. Later versioned readback/export modules have targeted checks and need their own whole-suite checkpoint.
 Later new modules require a new stable qualification. Freeze source before
 admission, retain failures/partial receipts, and use exact PID/start-tick/argv
 identities before stopping only owned jobs. A read timeout is not a restart reason.

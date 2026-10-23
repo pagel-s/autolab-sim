@@ -1,0 +1,249 @@
+{
+  "index": 0,
+  "status": "completed",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a scientific agent choosing experiments, evaluating evidence and making a bounded conclusion. Use only public observations. Do not treat an unqualified predictive interval as a calibrated guarantee."
+    },
+    {
+      "role": "user",
+      "content": "{\"goal\": \"Use budgeted experiments to recommend the best measured tested candidate; you may abstain. The untested catalog optimum is unknown.\", \"measurement_kind\": \"bear-recorded-specific-absorption\", \"measurement_contract\": {\"unit\": \"J/kg\", \"target\": \"Author-reported absorbed energy divided by actual acquired balance mass\", \"process\": \"Physically gated published compression-record replay; no new buckling/fracture prediction\"}, \"geometry_fields\": [\"n\", \"theta\", \"r\", \"t\"], \"candidates\": [{\"id\": \"candidate-00\", \"geometry\": {\"n\": 10.0, \"theta\": 100.0, \"r\": 1.5, \"t\": 0.7}}, {\"id\": \"candidate-01\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 1.9, \"t\": 1.4}}, {\"id\": \"candidate-02\", \"geometry\": {\"n\": 12.0, \"theta\": 150.0, \"r\": 2.1, \"t\": 1.4}}, {\"id\": \"candidate-03\", \"geometry\": {\"n\": 10.0, \"theta\": 25.0, \"r\": 1.6, \"t\": 1.05}}, {\"id\": \"candidate-04\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 2.5, \"t\": 0.7}}, {\"id\": \"candidate-05\", \"geometry\": {\"n\": 6.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 1.4}}, {\"id\": \"candidate-06\", \"geometry\": {\"n\": 6.0, \"theta\": 50.0, \"r\": 1.7, \"t\": 0.7}}, {\"id\": \"candidate-07\", \"geometry\": {\"n\": 10.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 0.7}}], \"remaining_experiments\": 3, \"remaining_decisions\": 14, \"committed_trials\": [], \"completed_public_measurements\": [], \"last_requested_trial_record\": null, \"last_requested_prior_result\": null, \"history\": [], \"choices\": {\"0\": {\"tool\": \"review_prior_qualification\"}, \"1\": {\"tool\": \"request_prior_selection\"}, \"2\": {\"tool\": \"request_diagnostic_predictions\"}, \"3\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-00\"}, \"4\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-01\"}, \"5\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-02\"}, \"6\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-03\"}, \"7\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-04\"}, \"8\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-05\"}, \"9\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-06\"}, \"10\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-07\"}, \"11\": {\"tool\": \"abstain\"}}, \"tool_contracts\": {\"test_candidate\": \"Commit one test credit before physical execution. Failed or unscored trials still consume it. No unexecuted result is supplied.\", \"prior\": \"Review qualification, ask for trusted selection, or explicitly request diagnostic predictions. A failed or incompatible prior refuses selection and never supplies a fallback.\", \"recommend_best_tested\": \"Your chosen measured candidate is finalized unchanged, with its exact public observation. No claim about the untested optimum or predictive confidence is certified.\", \"abstain\": \"Finalize without a scientific recommendation. No experiment or recommendation is inserted.\"}, \"scope\": \"Only public completed device observations reach this planner. Scientific validity and hidden source regret are assessed independently after finalization. Explanations are unverified model statements.\"}"
+    },
+    {
+      "role": "user",
+      "content": "In one or two sentences explain the experiment, prior query, record inspection, recommendation or abstention you choose next."
+    }
+  ],
+  "settings": {
+    "max_tokens": 160
+  },
+  "before": {
+    "pid": 2019833,
+    "start_ticks": 18024190,
+    "command": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/llama.cpp-cpu/build-cpu/bin/llama-server",
+      "-m",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/gguf-models/Qwen3-30B-A3B/Qwen3-30B-A3B-Q4_K_M.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8800",
+      "--alias",
+      "qwen3-30b-a3b-cpu-q4km-native",
+      "--n-gpu-layers",
+      "0",
+      "--threads",
+      "8",
+      "--threads-batch",
+      "8",
+      "--ctx-size",
+      "16384",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--no-webui",
+      "--metrics"
+    ],
+    "model_mapped": true,
+    "cpu_only": true,
+    "owns_loopback": true
+  },
+  "template_request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a scientific agent choosing experiments, evaluating evidence and making a bounded conclusion. Use only public observations. Do not treat an unqualified predictive interval as a calibrated guarantee."
+      },
+      {
+        "role": "user",
+        "content": "{\"goal\": \"Use budgeted experiments to recommend the best measured tested candidate; you may abstain. The untested catalog optimum is unknown.\", \"measurement_kind\": \"bear-recorded-specific-absorption\", \"measurement_contract\": {\"unit\": \"J/kg\", \"target\": \"Author-reported absorbed energy divided by actual acquired balance mass\", \"process\": \"Physically gated published compression-record replay; no new buckling/fracture prediction\"}, \"geometry_fields\": [\"n\", \"theta\", \"r\", \"t\"], \"candidates\": [{\"id\": \"candidate-00\", \"geometry\": {\"n\": 10.0, \"theta\": 100.0, \"r\": 1.5, \"t\": 0.7}}, {\"id\": \"candidate-01\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 1.9, \"t\": 1.4}}, {\"id\": \"candidate-02\", \"geometry\": {\"n\": 12.0, \"theta\": 150.0, \"r\": 2.1, \"t\": 1.4}}, {\"id\": \"candidate-03\", \"geometry\": {\"n\": 10.0, \"theta\": 25.0, \"r\": 1.6, \"t\": 1.05}}, {\"id\": \"candidate-04\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 2.5, \"t\": 0.7}}, {\"id\": \"candidate-05\", \"geometry\": {\"n\": 6.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 1.4}}, {\"id\": \"candidate-06\", \"geometry\": {\"n\": 6.0, \"theta\": 50.0, \"r\": 1.7, \"t\": 0.7}}, {\"id\": \"candidate-07\", \"geometry\": {\"n\": 10.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 0.7}}], \"remaining_experiments\": 3, \"remaining_decisions\": 14, \"committed_trials\": [], \"completed_public_measurements\": [], \"last_requested_trial_record\": null, \"last_requested_prior_result\": null, \"history\": [], \"choices\": {\"0\": {\"tool\": \"review_prior_qualification\"}, \"1\": {\"tool\": \"request_prior_selection\"}, \"2\": {\"tool\": \"request_diagnostic_predictions\"}, \"3\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-00\"}, \"4\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-01\"}, \"5\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-02\"}, \"6\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-03\"}, \"7\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-04\"}, \"8\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-05\"}, \"9\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-06\"}, \"10\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-07\"}, \"11\": {\"tool\": \"abstain\"}}, \"tool_contracts\": {\"test_candidate\": \"Commit one test credit before physical execution. Failed or unscored trials still consume it. No unexecuted result is supplied.\", \"prior\": \"Review qualification, ask for trusted selection, or explicitly request diagnostic predictions. A failed or incompatible prior refuses selection and never supplies a fallback.\", \"recommend_best_tested\": \"Your chosen measured candidate is finalized unchanged, with its exact public observation. No claim about the untested optimum or predictive confidence is certified.\", \"abstain\": \"Finalize without a scientific recommendation. No experiment or recommendation is inserted.\"}, \"scope\": \"Only public completed device observations reach this planner. Scientific validity and hidden source regret are assessed independently after finalization. Explanations are unverified model statements.\"}"
+      },
+      {
+        "role": "user",
+        "content": "In one or two sentences explain the experiment, prior query, record inspection, recommendation or abstention you choose next."
+      }
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "template_response": {
+    "prompt": "<|im_start|>system\nYou are a scientific agent choosing experiments, evaluating evidence and making a bounded conclusion. Use only public observations. Do not treat an unqualified predictive interval as a calibrated guarantee.<|im_end|>\n<|im_start|>user\n{\"goal\": \"Use budgeted experiments to recommend the best measured tested candidate; you may abstain. The untested catalog optimum is unknown.\", \"measurement_kind\": \"bear-recorded-specific-absorption\", \"measurement_contract\": {\"unit\": \"J/kg\", \"target\": \"Author-reported absorbed energy divided by actual acquired balance mass\", \"process\": \"Physically gated published compression-record replay; no new buckling/fracture prediction\"}, \"geometry_fields\": [\"n\", \"theta\", \"r\", \"t\"], \"candidates\": [{\"id\": \"candidate-00\", \"geometry\": {\"n\": 10.0, \"theta\": 100.0, \"r\": 1.5, \"t\": 0.7}}, {\"id\": \"candidate-01\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 1.9, \"t\": 1.4}}, {\"id\": \"candidate-02\", \"geometry\": {\"n\": 12.0, \"theta\": 150.0, \"r\": 2.1, \"t\": 1.4}}, {\"id\": \"candidate-03\", \"geometry\": {\"n\": 10.0, \"theta\": 25.0, \"r\": 1.6, \"t\": 1.05}}, {\"id\": \"candidate-04\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 2.5, \"t\": 0.7}}, {\"id\": \"candidate-05\", \"geometry\": {\"n\": 6.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 1.4}}, {\"id\": \"candidate-06\", \"geometry\": {\"n\": 6.0, \"theta\": 50.0, \"r\": 1.7, \"t\": 0.7}}, {\"id\": \"candidate-07\", \"geometry\": {\"n\": 10.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 0.7}}], \"remaining_experiments\": 3, \"remaining_decisions\": 14, \"committed_trials\": [], \"completed_public_measurements\": [], \"last_requested_trial_record\": null, \"last_requested_prior_result\": null, \"history\": [], \"choices\": {\"0\": {\"tool\": \"review_prior_qualification\"}, \"1\": {\"tool\": \"request_prior_selection\"}, \"2\": {\"tool\": \"request_diagnostic_predictions\"}, \"3\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-00\"}, \"4\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-01\"}, \"5\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-02\"}, \"6\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-03\"}, \"7\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-04\"}, \"8\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-05\"}, \"9\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-06\"}, \"10\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-07\"}, \"11\": {\"tool\": \"abstain\"}}, \"tool_contracts\": {\"test_candidate\": \"Commit one test credit before physical execution. Failed or unscored trials still consume it. No unexecuted result is supplied.\", \"prior\": \"Review qualification, ask for trusted selection, or explicitly request diagnostic predictions. A failed or incompatible prior refuses selection and never supplies a fallback.\", \"recommend_best_tested\": \"Your chosen measured candidate is finalized unchanged, with its exact public observation. No claim about the untested optimum or predictive confidence is certified.\", \"abstain\": \"Finalize without a scientific recommendation. No experiment or recommendation is inserted.\"}, \"scope\": \"Only public completed device observations reach this planner. Scientific validity and hidden source regret are assessed independently after finalization. Explanations are unverified model statements.\"}<|im_end|>\n<|im_start|>user\nIn one or two sentences explain the experiment, prior query, record inspection, recommendation or abstention you choose next.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  },
+  "native_request": {
+    "prompt": "<|im_start|>system\nYou are a scientific agent choosing experiments, evaluating evidence and making a bounded conclusion. Use only public observations. Do not treat an unqualified predictive interval as a calibrated guarantee.<|im_end|>\n<|im_start|>user\n{\"goal\": \"Use budgeted experiments to recommend the best measured tested candidate; you may abstain. The untested catalog optimum is unknown.\", \"measurement_kind\": \"bear-recorded-specific-absorption\", \"measurement_contract\": {\"unit\": \"J/kg\", \"target\": \"Author-reported absorbed energy divided by actual acquired balance mass\", \"process\": \"Physically gated published compression-record replay; no new buckling/fracture prediction\"}, \"geometry_fields\": [\"n\", \"theta\", \"r\", \"t\"], \"candidates\": [{\"id\": \"candidate-00\", \"geometry\": {\"n\": 10.0, \"theta\": 100.0, \"r\": 1.5, \"t\": 0.7}}, {\"id\": \"candidate-01\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 1.9, \"t\": 1.4}}, {\"id\": \"candidate-02\", \"geometry\": {\"n\": 12.0, \"theta\": 150.0, \"r\": 2.1, \"t\": 1.4}}, {\"id\": \"candidate-03\", \"geometry\": {\"n\": 10.0, \"theta\": 25.0, \"r\": 1.6, \"t\": 1.05}}, {\"id\": \"candidate-04\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 2.5, \"t\": 0.7}}, {\"id\": \"candidate-05\", \"geometry\": {\"n\": 6.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 1.4}}, {\"id\": \"candidate-06\", \"geometry\": {\"n\": 6.0, \"theta\": 50.0, \"r\": 1.7, \"t\": 0.7}}, {\"id\": \"candidate-07\", \"geometry\": {\"n\": 10.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 0.7}}], \"remaining_experiments\": 3, \"remaining_decisions\": 14, \"committed_trials\": [], \"completed_public_measurements\": [], \"last_requested_trial_record\": null, \"last_requested_prior_result\": null, \"history\": [], \"choices\": {\"0\": {\"tool\": \"review_prior_qualification\"}, \"1\": {\"tool\": \"request_prior_selection\"}, \"2\": {\"tool\": \"request_diagnostic_predictions\"}, \"3\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-00\"}, \"4\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-01\"}, \"5\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-02\"}, \"6\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-03\"}, \"7\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-04\"}, \"8\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-05\"}, \"9\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-06\"}, \"10\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-07\"}, \"11\": {\"tool\": \"abstain\"}}, \"tool_contracts\": {\"test_candidate\": \"Commit one test credit before physical execution. Failed or unscored trials still consume it. No unexecuted result is supplied.\", \"prior\": \"Review qualification, ask for trusted selection, or explicitly request diagnostic predictions. A failed or incompatible prior refuses selection and never supplies a fallback.\", \"recommend_best_tested\": \"Your chosen measured candidate is finalized unchanged, with its exact public observation. No claim about the untested optimum or predictive confidence is certified.\", \"abstain\": \"Finalize without a scientific recommendation. No experiment or recommendation is inserted.\"}, \"scope\": \"Only public completed device observations reach this planner. Scientific validity and hidden source regret are assessed independently after finalization. Explanations are unverified model statements.\"}<|im_end|>\n<|im_start|>user\nIn one or two sentences explain the experiment, prior query, record inspection, recommendation or abstention you choose next.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "n_predict": 160,
+    "temperature": 0,
+    "seed": 0,
+    "return_tokens": true,
+    "cache_prompt": false
+  },
+  "native_response": {
+    "index": 0,
+    "content": "I will request diagnostic predictions to inform the selection of the most promising candidate for testing, given the available geometry fields and measurement contract.",
+    "tokens": [
+      151937,
+      686,
+      1681,
+      15089,
+      19898,
+      311,
+      6051,
+      279,
+      6589,
+      315,
+      279,
+      1429,
+      25383,
+      9144,
+      369,
+      7497,
+      11,
+      2661,
+      279,
+      2500,
+      17047,
+      5043,
+      323,
+      18662,
+      5116,
+      13,
+      151645
+    ],
+    "id_slot": 0,
+    "stop": true,
+    "model": "qwen3-30b-a3b-cpu-q4km-native",
+    "tokens_predicted": 27,
+    "tokens_evaluated": 965,
+    "generation_settings": {
+      "seed": 0,
+      "temperature": 0.0,
+      "dynatemp_range": 0.0,
+      "dynatemp_exponent": 1.0,
+      "top_k": 40,
+      "top_p": 0.949999988079071,
+      "min_p": 0.05000000074505806,
+      "top_n_sigma": -1.0,
+      "xtc_probability": 0.0,
+      "xtc_threshold": 0.10000000149011612,
+      "typical_p": 1.0,
+      "repeat_last_n": 64,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0,
+      "dry_multiplier": 0.0,
+      "dry_base": 1.75,
+      "dry_allowed_length": 2,
+      "dry_penalty_last_n": 64,
+      "dry_sequence_breakers": [
+        "\n",
+        ":",
+        "\"",
+        "*"
+      ],
+      "mirostat": 0,
+      "mirostat_tau": 5.0,
+      "mirostat_eta": 0.10000000149011612,
+      "adaptive_target": -1.0,
+      "adaptive_decay": 0.8999999761581421,
+      "stop": [],
+      "max_tokens": 160,
+      "n_predict": 160,
+      "n_keep": 0,
+      "n_discard": 0,
+      "ignore_eos": false,
+      "stream": false,
+      "logit_bias": [],
+      "n_probs": 0,
+      "min_keep": 0,
+      "grammar": "",
+      "grammar_lazy": false,
+      "grammar_triggers": [],
+      "preserved_tokens": [],
+      "chat_format": "Content-only",
+      "reasoning_format": "deepseek",
+      "reasoning_in_content": false,
+      "generation_prompt": "",
+      "samplers": [
+        "penalties",
+        "dry",
+        "top_n_sigma",
+        "top_k",
+        "typ_p",
+        "top_p",
+        "min_p",
+        "xtc",
+        "temperature"
+      ],
+      "speculative.types": "none",
+      "timings_per_token": false,
+      "post_sampling_probs": false,
+      "backend_sampling": false,
+      "lora": []
+    },
+    "prompt": "<|im_start|>system\nYou are a scientific agent choosing experiments, evaluating evidence and making a bounded conclusion. Use only public observations. Do not treat an unqualified predictive interval as a calibrated guarantee.<|im_end|>\n<|im_start|>user\n{\"goal\": \"Use budgeted experiments to recommend the best measured tested candidate; you may abstain. The untested catalog optimum is unknown.\", \"measurement_kind\": \"bear-recorded-specific-absorption\", \"measurement_contract\": {\"unit\": \"J/kg\", \"target\": \"Author-reported absorbed energy divided by actual acquired balance mass\", \"process\": \"Physically gated published compression-record replay; no new buckling/fracture prediction\"}, \"geometry_fields\": [\"n\", \"theta\", \"r\", \"t\"], \"candidates\": [{\"id\": \"candidate-00\", \"geometry\": {\"n\": 10.0, \"theta\": 100.0, \"r\": 1.5, \"t\": 0.7}}, {\"id\": \"candidate-01\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 1.9, \"t\": 1.4}}, {\"id\": \"candidate-02\", \"geometry\": {\"n\": 12.0, \"theta\": 150.0, \"r\": 2.1, \"t\": 1.4}}, {\"id\": \"candidate-03\", \"geometry\": {\"n\": 10.0, \"theta\": 25.0, \"r\": 1.6, \"t\": 1.05}}, {\"id\": \"candidate-04\", \"geometry\": {\"n\": 8.0, \"theta\": 200.0, \"r\": 2.5, \"t\": 0.7}}, {\"id\": \"candidate-05\", \"geometry\": {\"n\": 6.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 1.4}}, {\"id\": \"candidate-06\", \"geometry\": {\"n\": 6.0, \"theta\": 50.0, \"r\": 1.7, \"t\": 0.7}}, {\"id\": \"candidate-07\", \"geometry\": {\"n\": 10.0, \"theta\": 0.0, \"r\": 1.5, \"t\": 0.7}}], \"remaining_experiments\": 3, \"remaining_decisions\": 14, \"committed_trials\": [], \"completed_public_measurements\": [], \"last_requested_trial_record\": null, \"last_requested_prior_result\": null, \"history\": [], \"choices\": {\"0\": {\"tool\": \"review_prior_qualification\"}, \"1\": {\"tool\": \"request_prior_selection\"}, \"2\": {\"tool\": \"request_diagnostic_predictions\"}, \"3\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-00\"}, \"4\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-01\"}, \"5\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-02\"}, \"6\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-03\"}, \"7\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-04\"}, \"8\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-05\"}, \"9\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-06\"}, \"10\": {\"tool\": \"test_candidate\", \"candidate\": \"candidate-07\"}, \"11\": {\"tool\": \"abstain\"}}, \"tool_contracts\": {\"test_candidate\": \"Commit one test credit before physical execution. Failed or unscored trials still consume it. No unexecuted result is supplied.\", \"prior\": \"Review qualification, ask for trusted selection, or explicitly request diagnostic predictions. A failed or incompatible prior refuses selection and never supplies a fallback.\", \"recommend_best_tested\": \"Your chosen measured candidate is finalized unchanged, with its exact public observation. No claim about the untested optimum or predictive confidence is certified.\", \"abstain\": \"Finalize without a scientific recommendation. No experiment or recommendation is inserted.\"}, \"scope\": \"Only public completed device observations reach this planner. Scientific validity and hidden source regret are assessed independently after finalization. Explanations are unverified model statements.\"}<|im_end|>\n<|im_start|>user\nIn one or two sentences explain the experiment, prior query, record inspection, recommendation or abstention you choose next.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "has_new_line": false,
+    "truncated": false,
+    "stop_type": "eos",
+    "stopping_word": "",
+    "tokens_cached": 991,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 965,
+      "prompt_ms": 11977.578,
+      "prompt_per_token_ms": 12.41199792746114,
+      "prompt_per_second": 80.56720649199697,
+      "predicted_n": 27,
+      "predicted_ms": 1385.419,
+      "predicted_per_token_ms": 53.285346153846156,
+      "predicted_per_second": 18.766885685846663
+    }
+  },
+  "after": {
+    "pid": 2019833,
+    "start_ticks": 18024190,
+    "command": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/llama.cpp-cpu/build-cpu/bin/llama-server",
+      "-m",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/gguf-models/Qwen3-30B-A3B/Qwen3-30B-A3B-Q4_K_M.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8800",
+      "--alias",
+      "qwen3-30b-a3b-cpu-q4km-native",
+      "--n-gpu-layers",
+      "0",
+      "--threads",
+      "8",
+      "--threads-batch",
+      "8",
+      "--ctx-size",
+      "16384",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--no-webui",
+      "--metrics"
+    ],
+    "model_mapped": true,
+    "cpu_only": true,
+    "owns_loopback": true
+  },
+  "inference": {
+    "text": "I will request diagnostic predictions to inform the selection of the most promising candidate for testing, given the available geometry fields and measurement contract.",
+    "seconds": 153.40564444399206,
+    "input_tokens": 965,
+    "output_tokens": 27,
+    "model": "qwen3-30b-a3b-cpu-q4km-native",
+    "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
+    "compute_device": "cpu",
+    "transport": "native_llama_cpp",
+    "record": "call-000/record.json"
+  }
+}

@@ -11,11 +11,24 @@ The complete assessment is retained in
 `reports/native-furnished-solid-refinement-003/qualification.json`, with exact
 host process closure in `reports/native-furnished-solid-refinement-closure-003`.
 
-Attempt 107 now admits the matrix below using new versioned modules and an
+Attempt 107 completed the matrix below using new versioned modules and an
 ordinary GPU lease. Its frozen declaration is
 `reports/native-contact-protocol-probe-001/admission.json`; its owned launcher is
-`reports/development-owned-qualification-107/launch.json`. Admission is not a
-result. No new protocol or full native workflow is qualified at this point.
+`reports/development-owned-qualification-107/launch.json`. All eight owned
+workers exited cleanly, original-motion replay passed, and the source/input
+closure stayed intact. Every protocol still failed the unchanged numerical
+gates. At 64/96, the seated protocol's work/energy ratios were 1.338 and 1.379.
+`reports/native-contact-protocol-probe-001/qualification.json` preserves all
+results; `reports/native-contact-protocol-closure-001` verifies the ten exact
+supervisor/coordinator/worker generations exited. No protocol or full native
+workflow is qualified.
+
+Read-only inspection also established a force-history acquisition defect:
+the old harvest passes a rigid-body history array after the solver has advanced
+it. The independent assessment keeps force-history qualification false. This
+does not establish that the defect caused the energy gap. The separately
+declared public-API comparison is described in
+[native-contact-acquisition-plan.md](native-contact-acquisition-plan.md).
 
 The evidence motivating this plan is specific: in actual 16/48 traces,
 99.4–99.5% of final work minus stored elastic energy had already accumulated by
