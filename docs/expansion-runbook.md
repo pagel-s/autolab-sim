@@ -2,6 +2,12 @@
 
 ## Current entry points — 24 October 2026
 
+**Corrected material replay:** open <http://127.0.0.1:8812/>. Choose a profile, click **Loaded snapshot**, drag the specimen to orbit, then play/pause or scrub the97 exact frames. The refined128×192 profile loads step307 at40.104ms; terminal step719 is93.750ms. Both earlier failed audits and actual8.000001g mass remain inspectable. Owner148/service003 passed2597HTTP,15browser and35independent service checks. The furnished room at8803 is a separate historical execution, not this CPU instrument. Original8811 preserves the rejected-mass run. [Exact service admission](../reports/contact-cycle-observer-v4-root-service-admission-001/approval.json),[read-only helper and restart boundaries](../reports/contact-cycle-observer-v4-service-preparation-001/README.md).
+
+**Latest numerical gate:** corrected CPU145 passed the independent V5 audit after software174 (1,365 tests,240 fresh modules,930 unchanged sources) and independent011/242-generation closure. This is a synthetic8g solid-coupon cycle on CPU, with four temporal/iteration profiles; GPU/full-room and empirical qualification remain open. Both older audit refusals remain failed. See[the exact result](../reports/native-contact-short-cycle-cpu-v5-independent-assessment-001/qualification.json) and[the new audit contract](contact-short-cycle-independent-audit-v5.md).
+
+**Diffraction preparation:** the separate isolated runtime and atomic/Bragg geometry checks are ready. This does not supply a qualified intensity/mixture instrument, phase truth for the historical specimens or a benchmark. See[the readiness evidence](../reports/diffraction-physics-readiness-001/review.md).
+
 This block supersedes older queue/service snapshots below. For scope and measured
 results, start with [the overall tracker](expansion-status.md).
 
@@ -807,4 +813,14 @@ includes exact journal paths and read-only prefix-assessment commands.
 
 Open <http://127.0.0.1:8811/> for responsive owner147. Select a numerical profile, use **Loaded snapshot**, play/pause or scrub the97 exact snapshots, and orbit the actual mesh. The four profiles retain2160 actual CPU steps. Force/work curves and the independent mass failure are different evidence layers; this is the rejected143 diagnostic, not a qualified material result. The original8810 prototype remains unchanged. See[the V2 guide](contact-cycle-observer-v2.md).
 
-Software170 completed with an observer error;171 aborted without a final test count. Do not treat either as a passing gate or relaunch either record. The new module-isolated qualifier is a separately reviewed architecture: every current module once, every1311 original ID retained, immediate fail-stop and exact source/runtime binding.172 remains pending until explicit admission. It does not establish that a long-lived interpreter is repaired. No144 construction or145 dynamics may bypass their software and independent-construction prerequisites.
+Software170 completed with an observer error;171 aborted without a final test count. Do not treat either as a passing gate or relaunch either record. The new module-isolated qualifier is a separately reviewed architecture: every current module once, every1311 original ID retained, immediate fail-stop and exact source/runtime binding. Actual172,173 and174 subsequently passed;174 covers1,365 tests/240 modules/930 sources. This does not establish that a long-lived interpreter is repaired. Actual144 construction and145 dynamics passed only their separate, bounded qualifications described above.
+
+## New qualification and construction gates
+
+Actual172 passed1324 tests/236 fresh module processes and preserved every1311 original test ID,916 source members and all238 clean terminal generations. This explicitly validates module isolation, not long-lived interpreter stability. Original170/171 remain failed. See[the actual independent172 review](../reports/python-runtime-independent-review-009/review.json).
+
+Actual144 constructed one intended8g SDK model and called zero time steps. Independent static readback passed;145 is a separately owned four-profile dynamics matrix. It must finish and pass its retained-array/force/work/refinement/ownership audit before any numerical qualification. Do not rerun an original owner or alter its source/frozen data. The reports-only launch witnesses and explicit admissions are in[the launch design](../reports/native-contact-v3-owned-launch-design-001/plan.json) and[the actual admissions](../reports/native-contact-v3-root-admission-001/matrix-approval.json).
+
+### Preserve the145 receipt refusal
+
+The original V3 assessment is `not_qualified`: it expects `owner145/admission.json`, while actual pre-execution records are `prelaunch.json`, `launch.json` and the root approval. Do not create that missing file retrospectively or relabel the original result. V4 also remains failed because its exact comparison did not canonicalize integer in-memory keys to JSON string keys. New V5 now binds the real records, reproduces all original numerical values, proves the exact old missing callsite, preserves both refusals and completes all15515 input rehashes/six genuine process lifetimes. Its seven checks pass under its separately reviewed postterminal contract and fresh174. No simulator rerun or numerical-limit change occurred; this does not qualify the later full room or a different material/topology.

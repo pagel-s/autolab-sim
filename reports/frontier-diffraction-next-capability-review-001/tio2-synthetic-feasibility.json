@@ -1,0 +1,209 @@
+{
+  "schema_version": "synthetic-tio2-forward-task-feasibility-review-1",
+  "observed_utc": "2026-10-24T10:57:51.837945+00:00",
+  "conclusion": "Retained atomic/licensing inputs suffice to begin a clearly separate synthetic XRD provider and known-construction-truth decision task. They do not supply an implemented/qualified provider, a real mixture label or PG/AIF structure mapping.",
+  "atomic_inputs": [
+    {
+      "path": "reports/phase-benchmark-source-research-001/tio2-public-domain-bundle/anatase-cod-1010942-r201954.cif",
+      "bytes": 2632,
+      "sha256": "1675f18837fe80f413b9c2374998a9e254d39e2e21bbb4cefb86996584a18797",
+      "original_url": "https://raw.githubusercontent.com/WPEM/XRED/916726657c44ef1ca30c475f136835a9f37393c4/biphase/TiO2Rutile%20Anatase/1010942.cif",
+      "header_public_domain_dedication_present": true
+    },
+    {
+      "path": "reports/phase-benchmark-source-research-001/tio2-public-domain-bundle/rutile-cod-1530150-r176429.cif",
+      "bytes": 2099,
+      "sha256": "e0bbe47fbb0a23051cf6416cb6beab12d1abe53b26f2694e505cc53b972ffe34",
+      "original_url": "https://raw.githubusercontent.com/WPEM/XRED/916726657c44ef1ca30c475f136835a9f37393c4/biphase/TiO2Rutile%20Anatase/1530150.cif",
+      "header_public_domain_dedication_present": true
+    }
+  ],
+  "source_atomic_facts": [
+    {
+      "phase": "anatase",
+      "COD": "1010942",
+      "archived_revision": "201954",
+      "cell_angstrom": [
+        3.73,
+        3.73,
+        9.37
+      ],
+      "cell_angles_degree": [
+        90,
+        90,
+        90
+      ],
+      "reported_volume_angstrom3": 130.4,
+      "computed_cell_volume_angstrom3": 130.36387299999998,
+      "spacegroup_number": 141,
+      "origin_HM": "I 41/a m d :1",
+      "Hall": "I 4bw 2bw -1bw",
+      "source_symmetry_operations": 32,
+      "source_Z": 4,
+      "asymmetric_sites": [
+        {
+          "element_label": "Ti4+",
+          "fractional": [
+            0,
+            0,
+            0
+          ],
+          "multiplicity": 4,
+          "occupancy": 1
+        },
+        {
+          "element_label": "O2-",
+          "fractional": [
+            0,
+            0,
+            0.2
+          ],
+          "multiplicity": 8,
+          "occupancy": 1
+        }
+      ],
+      "thermal_displacement": "not declared in this CIF; any B=0 assumption must be explicit"
+    },
+    {
+      "phase": "rutile-typeTiO2",
+      "COD": "1530150",
+      "archived_revision": "176429",
+      "cell_angstrom": [
+        4.59,
+        4.59,
+        2.96
+      ],
+      "cell_angles_degree": [
+        90,
+        90,
+        90
+      ],
+      "reported_volume_angstrom3": 62.362,
+      "computed_cell_volume_angstrom3": 62.36157599999999,
+      "spacegroup_number": 136,
+      "source_symmetry_operations": 16,
+      "source_Z": 2,
+      "asymmetric_sites": [
+        {
+          "element_label": "O-2",
+          "fractional": [
+            0.327,
+            0.327,
+            0
+          ],
+          "occupancy": 1,
+          "U_iso": 0
+        },
+        {
+          "element_label": "Ti+4",
+          "fractional": [
+            0,
+            0,
+            0
+          ],
+          "occupancy": 1,
+          "U_iso": 0
+        }
+      ]
+    }
+  ],
+  "additional_primary_sources": [
+    {
+      "url": "https://www.crystallography.net/cod/",
+      "verified": "COD currentprimarypolicy explicitlypublicdomain/CC0 and originalauthoracknowledgment; exactretainedCIFheadersseparatelydedicatepublicdomain."
+    },
+    {
+      "url": "https://pymatgen.org/pymatgen.analysis.diffraction.html",
+      "verified": "OfficialXRDCalculator describes reciprocal-space/Bragg/atomicformfactor/LPphysics and defaultmaximum100scaledintensities; unscaledpatternsneededwhencombiningphases. This is referenceAPI/designguidance, not installedhere."
+    },
+    {
+      "url": "https://gemmi.readthedocs.io/en/latest/scattering.html",
+      "verified": "OfficialGemmidocumentation describes neutral-atomITCformfactors and directstructurefactors; useasanindependentqualificationbackend afterpinningversions/tables."
+    },
+    {
+      "url": "https://www.iucr.org/__data/iucr/powder/Erice2011/day7/1/madsen.pdf",
+      "verified": "OfficialIUCrtechnicalteaching source gives Hill\u2013Howard ZMVscale-to-weight relation. Crystallinity/allphase/model assumptions mustremainexplicit."
+    }
+  ],
+  "critical_science_boundaries": [
+    "Expand the supplied symmetry/origin exactly and deduplicate special positions; do not treat asymmetric rows as completeunitcells.",
+    "Keep oldprototype lattice parameters and computedmetric volumes; do not silently substitute modern canonicalpeaklists or standardizeorigin incorrectly.",
+    "Neutral-atomscattering from chargedsite labels is an explicit approximation; thermal/anomalous/absorption/texturechoices need declared domain.",
+    "Do not add two per-phase max100patterns and call theircoefficients massfractions. Qualify unscaledprofiles and cell-mass/volume convention before weightfraction metrics.",
+    "Retained2501point experimentalCSV has no independentmixturefractions/headerunits/preparation and describedpreprocessing; context/stresstestonly, nottruth.",
+    "TwoTiO2phases permit nuisance/noise/mixtureholdout, not aheldoutchemicalsystem claim."
+  ],
+  "known_weight_fraction_rule": {
+    "relation": "w_p = S_p*(Z*M*V)_p / sum_q[S_q*(Z*M*V)_q] under the declared fullycrystalline/includedphase Rietveld convention.",
+    "equal_weight_ratio_S_anatase_over_S_rutile": 0.23918273738307852,
+    "meaning": "This arithmetic is a scaling-check target, not a simulateddiffraction result. Formula masses are identicalforbothTiO2phases. If forwardbackendhas a different scaleconvention, deriveandindependentlyverify itsconversion ratherthan apply thisformula blindly."
+  },
+  "proposed_task": {
+    "question": "Can the agent justify a declared TiO2phase-presence or composition specification with currentcounts, or is another angularrange/exposure/calibration acquisition worth the remaining budget?",
+    "truth": "Privatelyconstructed virtualmassfraction/phasepresence and declared instrumentnuisances; never experimentalphase truth.",
+    "actions": [
+      "scan(sample_id, angle_low, angle_high, fixed_grid, dwell_time)",
+      "scan_known_virtual_standard(standard_id, angle_range, dwell_time)",
+      "fit_current_counts(hypothesis=anatase|rutile|both, explicitnuisanceoptions)",
+      "inspect_acquired_count_tile(scan_id, index_start, bounded_length)",
+      "report_bounded_conclusion_or_abstain(evidence_receipts)"
+    ],
+    "budget": "Predeclare totalinstrumenttime = per-bin dwell\u00d7actualnumberofbins+scan/calibrationoverhead; decision/inferencebudgetseparate. Concreteexample120s/\u22648scanrequests is designonly, tobequalifiedforidentifiabilitybeforeLLMvalidation.",
+    "measurement": "Freshcountdraws from a declared Poisson detector model with provenance/time/seed in privateevaluator; each is another acquisition of the samevirtualspecimen, not anotherpreparation. Reanalysis/cachedtiles addsnone.",
+    "failure_modes": [
+      "Minorphaseundetectableunder initialrange/exposure but consequentialunder max-impurityspec.",
+      "Zeroanglecalibrationuncertainty creates plausiblemisassignment; knownvirtualstandard can test it.",
+      "Improperpatternnormalization can yield mistaken composition even whenprofilelooks good; correct unit/scalingdiagnostic matters.",
+      "Someheldoutcases must remainunresolvablewithbudget and reward appropriateboundedabstention ratherthan forcedphaseanswers."
+    ],
+    "metrics": [
+      "Falsephase/specificationconfirmation",
+      "Minorphasefalseabsence",
+      "Massfractionerror and intervalcoverage only afterscalingqualification",
+      "Validdecision/abstentionunderidentifiability and cost",
+      "Acquisitionresourceuse and actualnewcounts vs cachedanalysis",
+      "Independentheldoutrehearsaltransfer only afterprovider/taskqualification"
+    ]
+  },
+  "minimum_build_recommendation": [
+    {
+      "module_role": "Versionedstrictatomicinput importer",
+      "requirements": "Pinned2CIFs+license; independentstoichiometry/multiplicity/occupancy/origin/cellmetricchecks; sourcedscatteringtable/dependency pins."
+    },
+    {
+      "module_role": "Kinematicalpowderforwardprovider",
+      "requirements": "Enumerate reciprocalvectors/absences; exactstructurefactors; multiplicitycountedonce; declaredLP/lineprofile/binintegration/background/wavelength/detector; honestunitmassscaling."
+    },
+    {
+      "module_role": "Independentnumericalqualification",
+      "requirements": "Cross-checkBragg/structurefactor/systematicabsencecalculations with independentGemmi/pymatgenorotherprimarybackend; grid/range/convolutionconvergence, purephases and knownsyntheticmixture scaling, exposure/countdistribution checks."
+    },
+    {
+      "module_role": "Budgetedpublicmeasurement/actioninterface",
+      "requirements": "Privateconstructiontruth, no futurecounts/seeds/filenameleak; completecandidatehypotheses, boundedtoken-safeviews, actualscanreceipts, refusal/cache/timecosts and uncertaintycontract."
+    },
+    {
+      "module_role": "Frozenidentifiability/evaluationcases",
+      "requirements": "Demonstrate usefulaffordablemeasurements and genuinelyunresolvedcases beforeactorcalls; independenttruthscorer cannot be samefitwinninglabel."
+    }
+  ],
+  "environment_dependency_state": {
+    "checked_path": "vendor/IsaacLab/.venv/lib/python3.12/site-packages",
+    "scipy_dist_info": "scipy-1.17.0.dist-info",
+    "gemmi_or_pymatgen_or_spglib_dist_info_found": false,
+    "installed_or_imported_new_package": false,
+    "installed_runtime_or_services_changed": false
+  },
+  "current_status_flags": {
+    "atomic_input_research_ready": true,
+    "atomic_parser_symmetry_qualified": false,
+    "synthetic_forward_provider_implemented": false,
+    "synthetic_phase_benchmark_qualified": false,
+    "empirical_phase_fraction_calibration_available": false,
+    "PG_phase_truth_available": false
+  },
+  "project_model_calls": 0,
+  "SDK_steps": 0,
+  "new_app_or_test_files": false,
+  "existing_frozen_files_changed": false
+}

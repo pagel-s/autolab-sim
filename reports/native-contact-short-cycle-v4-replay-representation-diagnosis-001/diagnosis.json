@@ -1,0 +1,39 @@
+{
+  "status": "diagnosed_representation_defect_no_qualification_override",
+  "utc": "2026-10-24T11:24:51.172552+00:00",
+  "V4_status": "not_qualified",
+  "V4_error": "ValueError('Immutable V3 numerical/input replay differs from the preserved original result')",
+  "V4_exit_code": 1,
+  "actual_retained_serialized_fields_equal": {
+    "cases": true,
+    "refinement": true,
+    "construction_readback_binding": true,
+    "native_bootstrap_source_binding": true
+  },
+  "step_digest_count_by_case": {
+    "substeps-64-iterations-96": 360,
+    "substeps-64-iterations-192": 360,
+    "substeps-128-iterations-96": 720,
+    "substeps-128-iterations-192": 720
+  },
+  "direct_integer_key_mapping_equal_to_JSON_loaded_mapping": false,
+  "JSON_roundtrip_mapping_equal": true,
+  "source_callsite": "labenv/contact_short_cycle_audit_v1.py:388",
+  "source_expression": "last_iteration_digests[step]=iteration_state_digest(raw)",
+  "failing_new_V4_expression": "replay==core",
+  "basis": "V4 retains all recalculated cases in its failed receipt. Those entire serialized cases, all refinement values and both provenance bindings are exactly equal to the original V3 receipt. The immutable numerical routine uses integer step keys; the original JSON receipt uses strings. The new V4 fixture omitted that real field, so its exact raw-dictionary comparison rejects equivalent serialized data.",
+  "limitations": "The failed V4 result remains not_qualified. This diagnosis does not authorize source changes, normalize the existing receipt, rerun the assessment, synthesize the missing admission, or qualify physics. No production numerical replay was repeated for this diagnosis.",
+  "input_sha256": {
+    "reports/native-contact-short-cycle-cpu-v3-independent-assessment-001/qualification.json": "b8b2f2c0875184fd3dd6d1979ae25ca6c48c98297dc566ec68922164eca0d541",
+    "reports/native-contact-short-cycle-cpu-v4-independent-assessment-001/qualification.json": "6652cdcc9efa32b6b87859422561ec404cabcc5ac8671137fb02cb61c4e9733a",
+    "labenv/contact_short_cycle_audit_v1.py": "8e78ccd2bff8345876c8565865d9e55552b1935d428ad977e008f8574b381915",
+    "labenv/contact_short_cycle_audit_v4.py": "a8fbfa09b937bbf55d8fba3493f4ef62687db8f790bd60a9c56b44d34d8b7f0f",
+    "tests/test_contact_short_cycle_audit_v4.py": "3f821ce9d73fe473330f23ec4be99a388bd36ddc3936f0ea8114b4ff8a500935"
+  },
+  "SDK_calls": 0,
+  "model_calls": 0,
+  "physical_steps": 0,
+  "additional_actual_V4_invocations": 0,
+  "bounded_cpu_short_cycle_numerical_qualified": false,
+  "force_acquisition_qualified": false
+}

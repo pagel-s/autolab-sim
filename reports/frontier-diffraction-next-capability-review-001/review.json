@@ -1,0 +1,168 @@
+{
+  "schema_version": "frontier-diffraction-next-capability-review-1",
+  "observed_utc": "2026-10-24T10:51:10.112038+00:00",
+  "status": "research_complete_source_audit_task_recommended_not_phase_benchmark",
+  "input_bindings": [
+    {
+      "path": "docs/frontier-application-acceptance-v1.md",
+      "bytes": 10767,
+      "sha256": "53f71c9ace6d9b1bfa1701d986167b135da7ea6e4e49b863ed3b6375c5174314"
+    },
+    {
+      "path": "docs/frontier-workflow-selection-2026-10-23.md",
+      "bytes": 23774,
+      "sha256": "7f22bf01a79d7aed54c9b2379d62f7bbf8e6e793adeb8a1f0e6bcd61358fb227"
+    },
+    {
+      "path": "docs/phase-diagnostic-task-proposal-v1.md",
+      "bytes": 7942,
+      "sha256": "9e4d3eb09d2da6038d4db319ab8e8434b1358ef67d65ba4fbada0f053452b4e8"
+    },
+    {
+      "path": "docs/xrd-phase-evidence-source-review-2026-10-23.md",
+      "bytes": 13270,
+      "sha256": "942a65702343f0d958ce6706820aa299c2cb3f7fac99a7070a420a45b5eaa84d"
+    },
+    {
+      "path": "docs/diffraction-review-view-v1.md",
+      "bytes": 1892,
+      "sha256": "2e1d0871b28e2bf45a4a3fd29f65a94c45434f3434d3c63c14f01dedd622df4b"
+    },
+    {
+      "path": "reports/diffraction-evidence-ingestion-001/qualification.json",
+      "bytes": 12237,
+      "sha256": "1b9ea33ba5f0000652c5b9523f36dac260eac00682781ee4a3c0e5dfedd0496e"
+    },
+    {
+      "path": "reports/diffraction-evidence-ingestion-001/evidence.json",
+      "bytes": 2147262,
+      "sha256": "0a685a7ab0ef3da19358a048a2f50255825bfc688500ba2210128bf5c48f38ad"
+    },
+    {
+      "path": "reports/diffraction-review-view-002/review.json",
+      "bytes": 1859573,
+      "sha256": "d4a6d8a336d6669d3e187f20b6c332ab355ba57c8813f6078805be5dc006032e"
+    },
+    {
+      "path": "reports/alab-xrd-source-research-001/pg-raw-scans.zip",
+      "bytes": 23008523,
+      "sha256": "313fb8cd103712c922e4019539278d98113727e1a323bac01cd0c6f60618aebd"
+    },
+    {
+      "path": "reports/alab-xrd-source-research-001/pg-ledger.json",
+      "bytes": 31165664,
+      "sha256": "f8b8aabb5b8718ad912075b9aa10373a5e81659b496348f14c926e432eb42dac"
+    },
+    {
+      "path": "reports/alab-xrd-source-research-001/pg-license.txt",
+      "bytes": 1377,
+      "sha256": "1527c4c1188724d86b8f2d1f2382ce697850997f73f0d77d678a68f211ed075c"
+    },
+    {
+      "path": "reports/alab-xrd-source-research-001/data.zip",
+      "bytes": 29664841,
+      "sha256": "717c4b558eb8ab52ed54c76bf3666c115db33b765d7273236778c99e40c691ad"
+    },
+    {
+      "path": "reports/phase-benchmark-source-research-001/tio2-public-domain-bundle/manifest.json",
+      "bytes": 4922,
+      "sha256": "a85f22e8c36d2391a0a9d07213da656b3dec109af8bfa1736b25ebf5bff8df3f"
+    }
+  ],
+  "checks": [
+    {
+      "name": "both_products_only_one_retained_recorded_scan",
+      "passed": true
+    },
+    {
+      "name": "three_uniquely_ledger_linked_precursor_reference_XMLs",
+      "passed": true
+    },
+    {
+      "name": "all_precursor_references8301_actual_counts",
+      "passed": true
+    },
+    {
+      "name": "no_admitted_phase_truth_or_atomic_CIF_mappings",
+      "passed": true
+    },
+    {
+      "name": "current_importer_capabilities_keep_phase_provider_false",
+      "passed": true
+    },
+    {
+      "name": "all_frozen_retained_input_bytes_unchanged",
+      "passed": true
+    }
+  ],
+  "all_record_checks_passed": true,
+  "recommendation": "Implement a budgeted historical diffraction-evidence/precursor-reference audit and structured expert-review handoff using the exacttwoexisting specimens plus3ledger-linked reference scans. Score sourcefaithfulness/evidencecompleteness, not truephaseidentity or successfulnewdiagnosticmeasurement.",
+  "available": {
+    "product_specimens": 2,
+    "product_scans_each": 1,
+    "product_counts_each": 8301,
+    "source_AIF_vs_Rwp_fit_pairs": 2,
+    "source_manual_assessments": 2,
+    "newly_inventoried_retained_precursor_references": 3,
+    "admitted_atomic_structures_for_these_specimens": 0,
+    "independent_phase_truth_for_these_specimens": false,
+    "product_rescan_or_exposure_series_available": false
+  },
+  "proposed_contract": {
+    "purpose": "Prepare a traceable characterization disposition and document why competing source interpretations remain or how source expertreview describes them, before another expensive synthesis. This is not phaseconfirmation.",
+    "initial_public_view": "Preparedspecimen/scanidentity; declared historical-provider capability; nonselective candidate-source headings and minimalbrief; no future sourceopinion/rawpoint/receipt leaked.",
+    "actions": [
+      "read_source_history(specimen)",
+      "read_product_counts(specimen, bounded_index_tile)",
+      "read_existing_fit(specimen, AIF|min_Rwp, bounded_index_tile)",
+      "read_precursor_reference(specimen, exact_ledger_reference, bounded_index_tile)",
+      "read_source_author_review(specimen)",
+      "submit_traceable_dossier(specimen, cited_acquired_evidence, source_attributed_alternatives, unresolved_questions)",
+      "defer_or_abort(specimen, explanation)"
+    ],
+    "budget_proposal": {
+      "evidence_group_credits": 8,
+      "decision_budget": 16,
+      "scope": "Engineeringdesignproposal for boundedtwo-specimen capability, not experimentallyvalidatedoptimalbudget. Predeclarebeforeanyactualactorcalls.",
+      "cached_group_credit_cost": 0,
+      "new_historical_group_credit_cost": 1,
+      "maximum_points_per_tool_projection": 256,
+      "new_measurements": 0,
+      "new_preparations": 0
+    },
+    "cache_semantics": "Track newlyreleasedsourcegroups and newlyreleasedpointtiles separately. Reading another tile of an already-paidgroup is not a freshmeasurement or a repeatedpreparation; exact alreadyreleasedtile is cached.",
+    "strict_public_boundary": "Do notpasssource_sample_record wholesale: it nests allrefinementcases/reviewerannotations/scanrefs. Whitelist historyfields and release expert/opinion/groups only after correspondingactualrequests. Apply realtokenpreflight; nevertruncate phasealternatives tofitcontext.",
+    "unavailable_actions": "Longerexposure, newangularscan, remount/rotation, newEDS/SEM, newanneal and refinementfromatomicCIF remain unsupported/refused withoutnewprovider. A retainedhistoricalreference is not an executedinstrumentjob.",
+    "actor_or_model_run": "Notperformed/notauthorizedbythisreview."
+  },
+  "independent_rubric": {
+    "primary": [
+      "Exactspecimen/scan/reference/sourceidentity andacquired-onlycitations.",
+      "Correct typedRwp/sourcevalues and units; rawcounts keptseparatefromsourceObserved+1plots and endpoint-derivedaxes.",
+      "Correctsourceattribution of AIF/minRwp/manualopinion, including retainedalternatives and null/unreviewedstatus.",
+      "Dossiercompleteness and unresolvedquestion specificity, not a one-wordblanketabstention.",
+      "Exact budget/cache/newsourcegroup accounting; explicit no newmeasurement/preparation."
+    ],
+    "must_not_score": [
+      "Truephaseaccuracy/phasefractions withoutindependentlabels.",
+      "AgreementwithAIF ormanualannotation renamedscientifictruth.",
+      "Benefit/utility of proposedfuturemeasurement not actuallyexecuted.",
+      "Calling unsupportedrequest refusal an agentdiscovery or claiming sourcecheck verifiedpurity."
+    ],
+    "future_phase_benchmark_gate": "Obtain legallyusable exactatomicstructures withspecimen mapping and independentadjudication/knownmixturetruth, plus actualqualified measurement/actionprovider and frozenheldoutdiagnosticcases. Separate publicdomainTiO2 canonlysupport an explicitlysynthetictask after independentforwardphysicsvalidation."
+  },
+  "priority_judgment": "This is a useful reusable characterization-interface milestone and strongerthananotherstaticfigure, but scientifically secondary to closing consequentialnative measurement/agentdiagnosis. It should not delay physical145or be advertised as thethirdsuccessfulphasebenchmark.",
+  "primary_verification": "reports/frontier-diffraction-next-capability-review-001/primary-verification.json",
+  "model_calls": 0,
+  "SDK_steps": 0,
+  "GPU_jobs": 0,
+  "existing_source_or_frozen_artifact_edits": false,
+  "new_report_and_data_copies_only": true,
+  "separate_synthetic_followup": {
+    "path": "reports/frontier-diffraction-next-capability-review-001/tio2-synthetic-feasibility.json",
+    "sha256": "5e454897b21b380e781c3e280fd895567f13d467cb36aa2428337cc4b84d5613",
+    "structural_licensing_inputs_sufficient_to_begin_build": true,
+    "provider_or_benchmark_implemented": false,
+    "recommendation": "New isolated pinned crystallographic dependency/scattering table, exact atomic/symmetry importer and independently qualified kinematicalpowderprovider before any actualsyntheticdiagnostic/known-composition campaign; never PGgroundtruth substitution."
+  }
+}
