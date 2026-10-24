@@ -1,9 +1,17 @@
 # Experiment runbook
 
-## Current entry points — 23 October 2026
+## Current entry points — 24 October 2026
 
 This block supersedes older queue/service snapshots below. For scope and measured
 results, start with [the overall tracker](expansion-status.md).
+
+Application-level scientific acceptance is specified in the
+[frontier application matrix](frontier-application-acceptance-v1.md). The new
+[native published-source workflow](native-published-source-scientific-workflow-v1.md)
+has actual-source CPU preflight evidence and is admitted as124 behind exact116;
+it is not physically qualified yet. Its physical handling plus historical compression provider is a
+different domain from the still-failing fresh elastic assay. Do not reuse an
+elastic reward, source quantity or qualification flag across those domains.
 
 | Entry point | Purpose | Dependencies |
 |---|---|---|
@@ -14,7 +22,7 @@ results, start with [the overall tracker](expansion-status.md).
 | `http://127.0.0.1:8800/health` | Native local 30B backend health | Owned CPU quantized service002 |
 | `http://127.0.0.1:8803/` | Full native manager laboratory, diagnostic mass and actual mesh/actuator records | Read-only owned observer091; no model or physics launch |
 
-**Application-first walkthrough:** start at8804 and choose materials or biology. Inspect the actual selected action alongside the released explanation, then the tool response and source receipt. The native room embed is explicitly a separate engineering-reference run. Historical endpoint acquisitions are never presented as new empirical experiments. Updated115 passed63 read-only HTTP/source/actual-choice checks; browser QA passed7 checks with one minor accessible-name follow-up. [Guide and fresh owned launch command](scientific-applications-console-v1.md).
+**Application-first walkthrough:** start at8804 and choose materials or biology. Inspect the actual selected action alongside the released explanation, then the tool response and source receipt. The native room embed is explicitly a separate engineering-reference run. Historical endpoint acquisitions are never presented as new empirical experiments. Fresh131 passed74 read-only HTTP/source/actual-choice checks after CFPS104 ended in abstention; preceding115 passed63. Browser QA passed7 checks with one minor accessible-name follow-up. [Guide and fresh owned launch command](scientific-applications-console-v1.md).
 
 **Diffraction review:**8805 serves `reports/diffraction-review-view-002/index.html`.
 It is a static, self-contained human review of two qualified historical specimen
@@ -39,6 +47,9 @@ provides actual`reset`/`step` calls, context/budget configuration and all337 cho
 Owned qualification111 passed17 actual checker/source/reward/isolation checks.
 The six targeted tests exercise all337 actions. This is a source-data decision
 environment; it does not start the physical lab, a biological reaction or an LLM.
+The [structured command codec](cfps-action-codec-v1.md) adds explicit
+recipe/context parameters with a lossless337-action mapping. Seven additional
+tests exercise actual equivalent Gym steps, including all six context orders.
 
 **Portable delivery:** `outputs/portable-replay-004` includes both completed
 programs, eight own-world views, original trajectory bytes and camera metadata.
@@ -97,9 +108,18 @@ before044 exit and replaced with stricter049. Historical attempts are preserved.
 **Current qualification discipline:**151 ran802 tests without test failures but
 failed source stability during development.153 subsequently passed907 tests,
 zero failures/errors/skips and unchanged source membership/bytes;152 passed878.156 passed990 tests after155 retained seven audit-version errors.157 then passed1014 tests.158 passed1056 tests, zero failures/errors/skips and unchanged source membership/bytes. Later versioned readback/export modules have targeted checks and need their own whole-suite checkpoint.
-Later new modules require a new stable qualification. Freeze source before
+159 subsequently passed1084 tests;160 passed1136 tests with the same
+zero-failure/error/skip and source-stability checks, including the reviewed new
+source-domain, command, telemetry and CPU-probe code. Later modules require the
+next stable run.161 and162 subsequently crashed with SIGSEGV before a final suite
+result;160 is the last complete passing checkpoint. The[crash investigation](software-crash-investigation-2026-10-24.md)
+retains the failed workers and bounded diagnostics. Run local HTTP tests with the
+host permissions they require; sandbox socket refusal is a separate test error,
+not an explanation of the SIGSEGV. Freeze source before
 admission, retain failures/partial receipts, and use exact PID/start-tick/argv
 identities before stopping only owned jobs. A read timeout is not a restart reason.
+
+**New source-model path:** the[driver contract](native-source-scientist-contract.md) and[independent assessment guide](native-source-model-assessment.md) document one-world explicit control, qualified-reference membership, actual acknowledgment clocks and honest unresolved prefixes. The new driver refused the still-unqualified124 prerequisite before starting a worker. The[structured CFPS interface](cfps-structured-agent-v1.md) provides recipe/context commands and independent all-call evidence; it has not run a new model campaign. Do not promote these focused software passes to native/scientific qualification.
 
 **Runtime separation:** native Arena uses its own Isaac Lab submodule with
 Newton1.5.2/Warp1.16, while the CPU/USD runtime uses Newton1.6.1/Warp1.17. They are

@@ -1,0 +1,135 @@
+{
+  "schema_version": "native-finite-input-contract-check-1",
+  "status": "passed",
+  "created_utc": "2026-10-23T23:03:12.187730+00:00",
+  "scope": "Source-only preparation. Analytic tetrahedron/cuboid and tampering tests plus actual two authored finite inputs; no simulator provisioning/readback or force/numerical qualification.",
+  "test_count": 6,
+  "failures": 0,
+  "errors": 0,
+  "source_sha256": {
+    "labenv/finite_specimen_contract_v1.py": "f52659593d05f881ff427cf061c07ef90f8d520615e16f3d318638f1a6b35403",
+    "tests/test_finite_specimen_contract_v1.py": "340e62357ede4e41072a7e10597825a8b76719ae469ec50379736f99ab6c3e05",
+    "labenv/architected_geometry.py": "ddd2e85c2cc75d6670b0ab7eb8a4ced85ccc01a21ccf884d6ca8e5e31396ee99",
+    "labenv/spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332"
+  },
+  "input_sha256": {
+    "reports/native-architected-candidate-declaration-001/preparation.json": "b3bb7e108fa8b7c6f53b58cad8f848be122f1ace02db8362bb06a45ae469dd2f",
+    "reports/native-architected-candidate-declaration-001/finite-bcc-12-capped-mesh.json": "30a29d2afa7be14e2bfeafb5873fe23dc11585764dbbffd92d6c0a2b51f9e6d0",
+    "reports/native-architected-candidate-declaration-001/finite-schwarz-p-12-capped-mesh.json": "ca61a0f7f840743383f55b194966d8e51d9acd8c0ed44b850bf04de56a7d40dd",
+    "reports/native-architected-candidate-declaration-001/declaration.json": "ab36499e90d3b2d6966bc48d84b5d323c599a5dd9ede39f37a705af18b48fbeb"
+  },
+  "samples": [
+    {
+      "id": "finite-bcc-12-capped",
+      "mesh_artifact_sha256": "30a29d2afa7be14e2bfeafb5873fe23dc11585764dbbffd92d6c0a2b51f9e6d0",
+      "volume_m3": 2.0222222222222222e-05,
+      "mass_kg": 0.01011111111111111,
+      "centroid_m": [
+        -2.147488128743437e-18,
+        -6.103723699255901e-19,
+        0.02000000000000026
+      ],
+      "inertia_kg_m2": [
+        [
+          2.519720936214026e-06,
+          -2.2856360577403017e-22,
+          6.343041518553297e-23
+        ],
+        [
+          -2.167874949378975e-22,
+          2.7638679912551894e-06,
+          -1.2231096936619648e-22
+        ],
+        [
+          5.1119026584121506e-23,
+          -1.3274888578913228e-22,
+          1.5963461291152422e-06
+        ]
+      ],
+      "center_of_mass_from_envelope_center_m": [
+        -2.147488128743437e-18,
+        -6.103723699255901e-19,
+        2.6020852139652106e-16
+      ],
+      "job_parameters": {
+        "specimen_id": "finite-bcc-12-capped",
+        "dimensions_m": [
+          0.035,
+          0.03,
+          0.04
+        ],
+        "mass_kg": 0.01011111111111111,
+        "geometry": {
+          "type": "bcc",
+          "unit_cells": 1,
+          "resolution": 12,
+          "cap_layers": 1,
+          "relative_radius": 0.16
+        },
+        "solid_density_kg_m3": 500.0,
+        "young_pa": 50000.0,
+        "poisson": 0.3,
+        "max_strain": 0.08
+      }
+    },
+    {
+      "id": "finite-schwarz-p-12-capped",
+      "mesh_artifact_sha256": "ca61a0f7f840743383f55b194966d8e51d9acd8c0ed44b850bf04de56a7d40dd",
+      "volume_m3": 1.905555555555556e-05,
+      "mass_kg": 0.009527777777777779,
+      "centroid_m": [
+        -4.340889511940086e-19,
+        2.5095767490903625e-20,
+        0.02000000000000022
+      ],
+      "inertia_kg_m2": [
+        [
+          2.4943351337448895e-06,
+          -3.782972668075847e-24,
+          1.5384088850175113e-23
+        ],
+        [
+          -1.6645079739533728e-23,
+          2.7613024048354442e-06,
+          -5.724898637688115e-23
+        ],
+        [
+          1.7149476095277173e-23,
+          -7.338966976067144e-23,
+          1.7455552340535233e-06
+        ]
+      ],
+      "center_of_mass_from_envelope_center_m": [
+        -4.340889511940086e-19,
+        2.5095767490903625e-20,
+        2.185751579730777e-16
+      ],
+      "job_parameters": {
+        "specimen_id": "finite-schwarz-p-12-capped",
+        "dimensions_m": [
+          0.035,
+          0.03,
+          0.04
+        ],
+        "mass_kg": 0.009527777777777779,
+        "geometry": {
+          "type": "schwarz_p",
+          "unit_cells": 1,
+          "resolution": 12,
+          "cap_layers": 1,
+          "level_band": 0.65
+        },
+        "solid_density_kg_m3": 500.0,
+        "young_pa": 50000.0,
+        "poisson": 0.3,
+        "max_strain": 0.08
+      }
+    }
+  ],
+  "physics_started": false,
+  "native_mass_properties_provisioned": false,
+  "actual_physx_readbacks_verified": false,
+  "force_acquisition_qualified": false,
+  "numerical_profile_qualified": false,
+  "full_native_lab_qualified": false
+}

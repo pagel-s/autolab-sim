@@ -1,0 +1,418 @@
+{
+  "status": "completed_without_reproduction",
+  "scope": "Pure standard-library deepcopy stress; imports no application/native packages.",
+  "root_cause_identified": false,
+  "interpreter_bug_established": false,
+  "application_bug_established": false,
+  "repair_established": false,
+  "full_software_qualified": false,
+  "iterations": 13169,
+  "environment": {
+    "PYTHONMALLOC": "debug",
+    "MALLOC_CHECK_": "3",
+    "PYTHONPATH": "",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "runtime": {
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "executable": "/usr/bin/python3",
+    "base_executable": "/usr/bin/python3",
+    "prefix": "/usr",
+    "base_prefix": "/usr",
+    "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=1, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+    "sys_path": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-stdlib-diagnostic-001",
+      "/usr/lib/python314.zip",
+      "/usr/lib/python3.14",
+      "/usr/lib/python3.14/lib-dynload"
+    ],
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "config": {
+    "CONFIG_ARGS": "'--enable-shared' '--prefix=/usr' '--libdir=/usr/lib/x86_64-linux-gnu' '--enable-ipv6' '--enable-loadable-sqlite-extensions' '--with-dbmliborder=bdb:gdbm' '--with-computed-gotos' '--without-ensurepip' '--with-system-expat' '--with-dtrace' '--with-ssl-default-suites=openssl' '--with-system-libmpdec=no' '--with-wheel-pkg-dir=/usr/share/python-wheels/' 'MKDIR_P=/bin/mkdir -p' '--enable-experimental-jit=yes-off' 'CC=x86_64-linux-gnu-gcc'",
+    "PY_CFLAGS": "-fno-strict-overflow -Wsign-compare -DNDEBUG -g -O2 -Wall",
+    "PY_LDFLAGS": "-Wl,-Bsymbolic-functions -Wl,--package-metadata=%7B%22type%22:%22deb%22%2C%22os%22:%22ubuntu%22%2C%22name%22:%22python3.14%22%2C%22version%22:%223.14.4-1ubuntu0.2%22%2C%22architecture%22:%22amd64%22%7D  -Wl,-z,relro -g -fwrapv -O2    ",
+    "CC": "x86_64-linux-gnu-gcc",
+    "Py_DEBUG": 0,
+    "WITH_PYMALLOC": 1,
+    "PYTHONFRAMEWORK": ""
+  },
+  "progress": [
+    {
+      "iterations": 250,
+      "seconds": 0.377579372987384
+    },
+    {
+      "iterations": 500,
+      "seconds": 0.7646199250011705
+    },
+    {
+      "iterations": 750,
+      "seconds": 1.1456125619879458
+    },
+    {
+      "iterations": 1000,
+      "seconds": 1.5372693040117156
+    },
+    {
+      "iterations": 1250,
+      "seconds": 1.9168516600038856
+    },
+    {
+      "iterations": 1500,
+      "seconds": 2.2932395440002438
+    },
+    {
+      "iterations": 1750,
+      "seconds": 2.6701726560131647
+    },
+    {
+      "iterations": 2000,
+      "seconds": 3.049670745996991
+    },
+    {
+      "iterations": 2250,
+      "seconds": 3.427389699005289
+    },
+    {
+      "iterations": 2500,
+      "seconds": 3.804859244992258
+    },
+    {
+      "iterations": 2750,
+      "seconds": 4.183348980994197
+    },
+    {
+      "iterations": 3000,
+      "seconds": 4.567569540988188
+    },
+    {
+      "iterations": 3250,
+      "seconds": 4.945632460003253
+    },
+    {
+      "iterations": 3500,
+      "seconds": 5.322200972994324
+    },
+    {
+      "iterations": 3750,
+      "seconds": 5.700888360006502
+    },
+    {
+      "iterations": 4000,
+      "seconds": 6.077730054006679
+    },
+    {
+      "iterations": 4250,
+      "seconds": 6.470078062004177
+    },
+    {
+      "iterations": 4500,
+      "seconds": 6.850396280991845
+    },
+    {
+      "iterations": 4750,
+      "seconds": 7.22754192200955
+    },
+    {
+      "iterations": 5000,
+      "seconds": 7.616739671997493
+    },
+    {
+      "iterations": 5250,
+      "seconds": 7.994821032014443
+    },
+    {
+      "iterations": 5500,
+      "seconds": 8.369390072999522
+    },
+    {
+      "iterations": 5750,
+      "seconds": 8.748845550988335
+    },
+    {
+      "iterations": 6000,
+      "seconds": 9.125359702011338
+    },
+    {
+      "iterations": 6250,
+      "seconds": 9.50411145601538
+    },
+    {
+      "iterations": 6500,
+      "seconds": 9.881975349009736
+    },
+    {
+      "iterations": 6750,
+      "seconds": 10.25869554799283
+    },
+    {
+      "iterations": 7000,
+      "seconds": 10.63453565101372
+    },
+    {
+      "iterations": 7250,
+      "seconds": 11.01128166099079
+    },
+    {
+      "iterations": 7500,
+      "seconds": 11.382198690000223
+    },
+    {
+      "iterations": 7750,
+      "seconds": 11.762908420001622
+    },
+    {
+      "iterations": 8000,
+      "seconds": 12.14089462600532
+    },
+    {
+      "iterations": 8250,
+      "seconds": 12.516170324000996
+    },
+    {
+      "iterations": 8500,
+      "seconds": 12.902028201002395
+    },
+    {
+      "iterations": 8750,
+      "seconds": 13.277769918000558
+    },
+    {
+      "iterations": 9000,
+      "seconds": 13.659794428996975
+    },
+    {
+      "iterations": 9250,
+      "seconds": 14.044594034989132
+    },
+    {
+      "iterations": 9500,
+      "seconds": 14.426846513000783
+    },
+    {
+      "iterations": 9750,
+      "seconds": 14.80928192898864
+    },
+    {
+      "iterations": 10000,
+      "seconds": 15.189977322996128
+    },
+    {
+      "iterations": 10250,
+      "seconds": 15.574395431991434
+    },
+    {
+      "iterations": 10500,
+      "seconds": 15.9561439990066
+    },
+    {
+      "iterations": 10750,
+      "seconds": 16.34048365300987
+    },
+    {
+      "iterations": 11000,
+      "seconds": 16.72263486898737
+    },
+    {
+      "iterations": 11250,
+      "seconds": 17.10571289600921
+    },
+    {
+      "iterations": 11500,
+      "seconds": 17.49144476398942
+    },
+    {
+      "iterations": 11750,
+      "seconds": 17.870364472997608
+    },
+    {
+      "iterations": 12000,
+      "seconds": 18.243741668004077
+    },
+    {
+      "iterations": 12250,
+      "seconds": 18.61752418000833
+    },
+    {
+      "iterations": 12500,
+      "seconds": 18.99661056199693
+    },
+    {
+      "iterations": 12750,
+      "seconds": 19.36842451200937
+    },
+    {
+      "iterations": 13000,
+      "seconds": 19.741076122998493
+    }
+  ],
+  "input_sha256": {
+    "reports/cfps-transfer-agent-001/initial-public.json": "405b3617c2516b870961df21ddfb4a9be7de62d836a74ff03fb49bd7411f319c",
+    "reports/cfps-transfer-agent-001/transcript.json": "07ad56a0f8100884a0653306ebeb359bc6dcc0a9c67a5b9dbb17d2b2758d9dd8"
+  },
+  "source_sha256": {
+    "/usr/lib/python3.14/copy.py": "15154fde290d6e65b5007905689a47a9a5a724822c5e06eec35d9ffbb2a3aa69",
+    "/usr/lib/python3.14/json/decoder.py": "302ce57cb6f411122d7ef2ad2997c1fc0f184849fab3f1f585752f18f2195c73",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-stdlib-diagnostic-001/driver.py": "8ed86a103edb24e08cc3f0ece4897ff5d60a378f77ef0b8633c01e8695429f00",
+    "/usr/lib/python3.14/dis.py": "17d4d9a9195c9ee5aa27a96f3e0871f9363fd501e3a64ef20cb1cc876d7ad553",
+    "/usr/lib/python3.14/json/__init__.py": "95022d150a27a2bfd54ac21bfce35812c96b53c420bb7b018dcb573f13e52da0"
+  },
+  "initial_loaded_modules": {
+    "_frozen_importlib": "/usr/lib/python3.14/importlib/_bootstrap.py",
+    "_frozen_importlib_external": "/usr/lib/python3.14/importlib/_bootstrap_external.py",
+    "zipimport": "/usr/lib/python3.14/zipimport.py",
+    "codecs": "/usr/lib/python3.14/codecs.py",
+    "encodings.aliases": "/usr/lib/python3.14/encodings/aliases.py",
+    "encodings": "/usr/lib/python3.14/encodings/__init__.py",
+    "encodings.utf_8": "/usr/lib/python3.14/encodings/utf_8.py",
+    "__main__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-stdlib-diagnostic-001/driver.py",
+    "abc": "/usr/lib/python3.14/abc.py",
+    "stat": "/usr/lib/python3.14/stat.py",
+    "_collections_abc": "/usr/lib/python3.14/_collections_abc.py",
+    "genericpath": "/usr/lib/python3.14/genericpath.py",
+    "posixpath": "/usr/lib/python3.14/posixpath.py",
+    "os.path": "/usr/lib/python3.14/posixpath.py",
+    "os": "/usr/lib/python3.14/os.py",
+    "types": "/usr/lib/python3.14/types.py",
+    "enum": "/usr/lib/python3.14/enum.py",
+    "re._constants": "/usr/lib/python3.14/re/_constants.py",
+    "re._parser": "/usr/lib/python3.14/re/_parser.py",
+    "re._casefix": "/usr/lib/python3.14/re/_casefix.py",
+    "re._compiler": "/usr/lib/python3.14/re/_compiler.py",
+    "collections.abc": "/usr/lib/python3.14/_collections_abc.py",
+    "keyword": "/usr/lib/python3.14/keyword.py",
+    "operator": "/usr/lib/python3.14/operator.py",
+    "reprlib": "/usr/lib/python3.14/reprlib.py",
+    "collections": "/usr/lib/python3.14/collections/__init__.py",
+    "functools": "/usr/lib/python3.14/functools.py",
+    "copyreg": "/usr/lib/python3.14/copyreg.py",
+    "re": "/usr/lib/python3.14/re/__init__.py",
+    "json.scanner": "/usr/lib/python3.14/json/scanner.py",
+    "json.decoder": "/usr/lib/python3.14/json/decoder.py",
+    "json.encoder": "/usr/lib/python3.14/json/encoder.py",
+    "json": "/usr/lib/python3.14/json/__init__.py",
+    "_weakrefset": "/usr/lib/python3.14/_weakrefset.py",
+    "weakref": "/usr/lib/python3.14/weakref.py",
+    "copy": "/usr/lib/python3.14/copy.py",
+    "_hashlib": "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+    "hashlib": "/usr/lib/python3.14/hashlib.py",
+    "threading": "/usr/lib/python3.14/threading.py",
+    "sysconfig": "/usr/lib/python3.14/sysconfig/__init__.py",
+    "linecache": "/usr/lib/python3.14/linecache.py",
+    "textwrap": "/usr/lib/python3.14/textwrap.py",
+    "_py_warnings": "/usr/lib/python3.14/_py_warnings.py",
+    "warnings": "/usr/lib/python3.14/warnings.py",
+    "io": "/usr/lib/python3.14/io.py",
+    "token": "/usr/lib/python3.14/token.py",
+    "tokenize": "/usr/lib/python3.14/tokenize.py",
+    "ast": "/usr/lib/python3.14/ast.py",
+    "annotationlib": "/usr/lib/python3.14/annotationlib.py",
+    "_opcode_metadata": "/usr/lib/python3.14/_opcode_metadata.py",
+    "opcode": "/usr/lib/python3.14/opcode.py",
+    "dis": "/usr/lib/python3.14/dis.py",
+    "importlib._bootstrap": "/usr/lib/python3.14/importlib/_bootstrap.py",
+    "importlib._bootstrap_external": "/usr/lib/python3.14/importlib/_bootstrap_external.py",
+    "importlib": "/usr/lib/python3.14/importlib/__init__.py",
+    "importlib.machinery": "/usr/lib/python3.14/importlib/machinery.py",
+    "inspect": "/usr/lib/python3.14/inspect.py",
+    "dataclasses": "/usr/lib/python3.14/dataclasses.py",
+    "_colorize": "/usr/lib/python3.14/_colorize.py",
+    "contextlib": "/usr/lib/python3.14/contextlib.py",
+    "traceback": "/usr/lib/python3.14/traceback.py",
+    "fnmatch": "/usr/lib/python3.14/fnmatch.py",
+    "glob": "/usr/lib/python3.14/glob.py",
+    "pathlib._os": "/usr/lib/python3.14/pathlib/_os.py",
+    "ntpath": "/usr/lib/python3.14/ntpath.py",
+    "pathlib": "/usr/lib/python3.14/pathlib/__init__.py",
+    "_sysconfigdata__linux_x86_64-linux-gnu": "/usr/lib/python3.14/_sysconfigdata__linux_x86_64-linux-gnu.py"
+  },
+  "payload_fingerprints": [
+    "46657d68eb9ba2c486437f6ec9f4c48b02d993ece010c14e5e44102dce991ebc",
+    "ea03a7c002c39cbf4f1be054f3216363cfa2e173002c7ae37915a4ccf17a27ef",
+    "f623f4418f1db60a555c7171a190c31161cfaf762c2e0b0850d646ad9168ba2e"
+  ],
+  "iteration_budget_seconds": 20.0,
+  "maximum_iterations": 100000,
+  "deepcopy_calls": 26338,
+  "seconds": 20.001144101988757,
+  "validated_copies": 1648,
+  "final_loaded_modules": {
+    "_frozen_importlib": "/usr/lib/python3.14/importlib/_bootstrap.py",
+    "_frozen_importlib_external": "/usr/lib/python3.14/importlib/_bootstrap_external.py",
+    "zipimport": "/usr/lib/python3.14/zipimport.py",
+    "codecs": "/usr/lib/python3.14/codecs.py",
+    "encodings.aliases": "/usr/lib/python3.14/encodings/aliases.py",
+    "encodings": "/usr/lib/python3.14/encodings/__init__.py",
+    "encodings.utf_8": "/usr/lib/python3.14/encodings/utf_8.py",
+    "__main__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-stdlib-diagnostic-001/driver.py",
+    "abc": "/usr/lib/python3.14/abc.py",
+    "stat": "/usr/lib/python3.14/stat.py",
+    "_collections_abc": "/usr/lib/python3.14/_collections_abc.py",
+    "genericpath": "/usr/lib/python3.14/genericpath.py",
+    "posixpath": "/usr/lib/python3.14/posixpath.py",
+    "os.path": "/usr/lib/python3.14/posixpath.py",
+    "os": "/usr/lib/python3.14/os.py",
+    "types": "/usr/lib/python3.14/types.py",
+    "enum": "/usr/lib/python3.14/enum.py",
+    "re._constants": "/usr/lib/python3.14/re/_constants.py",
+    "re._parser": "/usr/lib/python3.14/re/_parser.py",
+    "re._casefix": "/usr/lib/python3.14/re/_casefix.py",
+    "re._compiler": "/usr/lib/python3.14/re/_compiler.py",
+    "collections.abc": "/usr/lib/python3.14/_collections_abc.py",
+    "keyword": "/usr/lib/python3.14/keyword.py",
+    "operator": "/usr/lib/python3.14/operator.py",
+    "reprlib": "/usr/lib/python3.14/reprlib.py",
+    "collections": "/usr/lib/python3.14/collections/__init__.py",
+    "functools": "/usr/lib/python3.14/functools.py",
+    "copyreg": "/usr/lib/python3.14/copyreg.py",
+    "re": "/usr/lib/python3.14/re/__init__.py",
+    "json.scanner": "/usr/lib/python3.14/json/scanner.py",
+    "json.decoder": "/usr/lib/python3.14/json/decoder.py",
+    "json.encoder": "/usr/lib/python3.14/json/encoder.py",
+    "json": "/usr/lib/python3.14/json/__init__.py",
+    "_weakrefset": "/usr/lib/python3.14/_weakrefset.py",
+    "weakref": "/usr/lib/python3.14/weakref.py",
+    "copy": "/usr/lib/python3.14/copy.py",
+    "_hashlib": "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+    "hashlib": "/usr/lib/python3.14/hashlib.py",
+    "threading": "/usr/lib/python3.14/threading.py",
+    "sysconfig": "/usr/lib/python3.14/sysconfig/__init__.py",
+    "linecache": "/usr/lib/python3.14/linecache.py",
+    "textwrap": "/usr/lib/python3.14/textwrap.py",
+    "_py_warnings": "/usr/lib/python3.14/_py_warnings.py",
+    "warnings": "/usr/lib/python3.14/warnings.py",
+    "io": "/usr/lib/python3.14/io.py",
+    "token": "/usr/lib/python3.14/token.py",
+    "tokenize": "/usr/lib/python3.14/tokenize.py",
+    "ast": "/usr/lib/python3.14/ast.py",
+    "annotationlib": "/usr/lib/python3.14/annotationlib.py",
+    "_opcode_metadata": "/usr/lib/python3.14/_opcode_metadata.py",
+    "opcode": "/usr/lib/python3.14/opcode.py",
+    "dis": "/usr/lib/python3.14/dis.py",
+    "importlib._bootstrap": "/usr/lib/python3.14/importlib/_bootstrap.py",
+    "importlib._bootstrap_external": "/usr/lib/python3.14/importlib/_bootstrap_external.py",
+    "importlib": "/usr/lib/python3.14/importlib/__init__.py",
+    "importlib.machinery": "/usr/lib/python3.14/importlib/machinery.py",
+    "inspect": "/usr/lib/python3.14/inspect.py",
+    "dataclasses": "/usr/lib/python3.14/dataclasses.py",
+    "_colorize": "/usr/lib/python3.14/_colorize.py",
+    "contextlib": "/usr/lib/python3.14/contextlib.py",
+    "traceback": "/usr/lib/python3.14/traceback.py",
+    "fnmatch": "/usr/lib/python3.14/fnmatch.py",
+    "glob": "/usr/lib/python3.14/glob.py",
+    "pathlib._os": "/usr/lib/python3.14/pathlib/_os.py",
+    "ntpath": "/usr/lib/python3.14/ntpath.py",
+    "pathlib": "/usr/lib/python3.14/pathlib/__init__.py",
+    "_sysconfigdata__linux_x86_64-linux-gnu": "/usr/lib/python3.14/_sysconfigdata__linux_x86_64-linux-gnu.py"
+  },
+  "actual_stdlib_only": true,
+  "stdlib_sources_unchanged": true,
+  "final_payload_fingerprints": [
+    "46657d68eb9ba2c486437f6ec9f4c48b02d993ece010c14e5e44102dce991ebc",
+    "ea03a7c002c39cbf4f1be054f3216363cfa2e173002c7ae37915a4ccf17a27ef",
+    "f623f4418f1db60a555c7171a190c31161cfaf762c2e0b0850d646ad9168ba2e"
+  ],
+  "specialized_deepcopy_list_disassembly": "172           RESUME_CHECK             0\n\n173           BUILD_LIST               0\n              STORE_FAST               3 (y)\n\n174           LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (y, memo)\n              LOAD_GLOBAL_BUILTIN      1 (id + NULL)\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (index: 111)\n              CACHE                    0 (module_keys_version: 30)\n              CACHE                    0 (builtin_keys_version: 27)\n              LOAD_FAST_BORROW         0 (x)\n              CALL_BUILTIN_O           1\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (func_version: 0)\n              CACHE                    0\n              STORE_SUBSCR_DICT\n              CACHE                    0 (counter: 832)\n\n175           LOAD_FAST_BORROW         3 (y)\n              LOAD_ATTR                2 (append)\n              CACHE                    0 (counter: 15916)\n              CACHE                    0 (version: 0)\n              CACHE                    0\n              CACHE                    0 (keys_version: 0)\n              CACHE                    0\n              CACHE                    0 (descr: 0)\n              CACHE                    0\n              CACHE                    0\n              CACHE                    0\n              STORE_FAST               4 (append)\n\n176           LOAD_FAST_BORROW         0 (x)\n              GET_ITER\n      L1:     FOR_ITER_LIST           17 (to L2)\n              CACHE                    0 (counter: 832)\n              STORE_FAST               5 (a)\n\n177           LOAD_FAST_BORROW         4 (append)\n              PUSH_NULL\n              LOAD_FAST_BORROW         2 (deepcopy)\n              PUSH_NULL\n              LOAD_FAST_BORROW_LOAD_FAST_BORROW 81 (a, memo)\n              CALL_PY_GENERAL          2\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (func_version: 1397)\n              CACHE                    0\n              CALL_BUILTIN_O           1\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (func_version: 0)\n              CACHE                    0\n              POP_TOP\n              JUMP_BACKWARD_NO_JIT    19 (to L1)\n              CACHE                    0 (counter: 65532)\n\n176   L2:     END_FOR\n              POP_ITER\n\n178           LOAD_FAST_BORROW         3 (y)\n              RETURN_VALUE\n",
+  "specialized_deepcopy_dict_disassembly": "198           RESUME_CHECK             0\n\n199           BUILD_MAP                0\n              STORE_FAST               3 (y)\n\n200           LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (y, memo)\n              LOAD_GLOBAL_BUILTIN      1 (id + NULL)\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (index: 111)\n              CACHE                    0 (module_keys_version: 30)\n              CACHE                    0 (builtin_keys_version: 27)\n              LOAD_FAST_BORROW         0 (x)\n              CALL_BUILTIN_O           1\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (func_version: 0)\n              CACHE                    0\n              STORE_SUBSCR_DICT\n              CACHE                    0 (counter: 832)\n\n201           LOAD_FAST_BORROW         0 (x)\n              LOAD_ATTR_METHOD_NO_DICT 3 (items + NULL|self)\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (version: 8)\n              CACHE                    0\n              CACHE                    0 (keys_version: 0)\n              CACHE                    0\n              CACHE                    0 (descr: 132996968699984)\n              CACHE                    0\n              CACHE                    0\n              CACHE                    0\n              CALL_METHOD_DESCRIPTOR_NOARGS 0\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (func_version: 0)\n              CACHE                    0\n              GET_ITER\n      L1:     FOR_ITER                21 (to L2)\n              CACHE                    0 (counter: 41372)\n              UNPACK_SEQUENCE_TWO_TUPLE 2\n              CACHE                    0 (counter: 832)\n              STORE_FAST_STORE_FAST   69 (key, value)\n\n202           LOAD_FAST_BORROW         2 (deepcopy)\n              PUSH_NULL\n              LOAD_FAST_BORROW_LOAD_FAST_BORROW 81 (value, memo)\n              CALL_PY_GENERAL          2\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (func_version: 1397)\n              CACHE                    0\n              LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (y, deepcopy)\n              PUSH_NULL\n              LOAD_FAST_BORROW_LOAD_FAST_BORROW 65 (key, memo)\n              CALL_PY_GENERAL          2\n              CACHE                    0 (counter: 832)\n              CACHE                    0 (func_version: 1397)\n              CACHE                    0\n              STORE_SUBSCR_DICT\n              CACHE                    0 (counter: 832)\n              JUMP_BACKWARD_NO_JIT    23 (to L1)\n              CACHE                    0 (counter: 65532)\n\n201   L2:     END_FOR\n              POP_ITER\n\n203           LOAD_FAST_BORROW         3 (y)\n              RETURN_VALUE\n"
+}

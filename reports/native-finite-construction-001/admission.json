@@ -1,0 +1,59 @@
+{
+  "schema_version": "native-finite-construction-1",
+  "runtime": {
+    "newton": "1.5.2",
+    "warp-lang": "1.16.0",
+    "numpy": "2.3.1"
+  },
+  "source_sha256": {
+    "labenv/__init__.py": "e8637f365d2ae8f0c233ccc34d8e8bf20ed7c2e5fd51b43b6d2bb1dd95ff14fa",
+    "labenv/architected_geometry.py": "ddd2e85c2cc75d6670b0ab7eb8a4ced85ccc01a21ccf884d6ca8e5e31396ee99",
+    "labenv/environment.py": "23395821a880ab249c8f88d99684bf0b457b9fadfac44d929123c277bc807dc9",
+    "labenv/finite_specimen_contract_v1.py": "f52659593d05f881ff427cf061c07ef90f8d520615e16f3d318638f1a6b35403",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "labenv/scenario.py": "d4294e39525b01c4ac3cc2fc86a4c81dcbf855c470af7b6dfd4627935ac8380a",
+    "labenv/spatial_fem.py": "113e8cdb7237c304d9664f274c2ac3aa5f7807a5c8caa62787380b7762ef0332",
+    "scripts/probe_native_finite_construction_v1.py": "bf7279dedc688b84274f1981a56224d628c4960f2ecf132de829cf8e1129d5e0",
+    "scripts/run_owned_command.py": "7d10080a38b1a5671a87d7bf952b133be9753c2668d2246c439252844c05ca36",
+    "scripts/workflow_runtime.py": "16dbe98a27d7b6a7ea737a5fdb4f20189d7a085406a1d7e69ff4a15caceb5ddd",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/geometry/types.py": "b6b6826430fa978280cd3bcce4896167b717a74de2e4ef52520412e70b0cfa53",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/sim/builder.py": "a4d537a16f6c887a6806cf89c8d1dc6331a6e0cf810d1f97e6e75d3ecf758352",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/sim/model.py": "9c743bce9e86421ee3aec1bb82794941e964581afc5925453e2d8075548306d0",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/sim/state.py": "6638816d5531389434aad1dd46924b536b7c6ec7b3091528fd804cf1aa542df7"
+  },
+  "input_sha256": {
+    "reports/native-architected-candidate-declaration-001/declaration.json": "ab36499e90d3b2d6966bc48d84b5d323c599a5dd9ede39f37a705af18b48fbeb",
+    "reports/native-architected-candidate-declaration-001/preparation.json": "b3bb7e108fa8b7c6f53b58cad8f848be122f1ace02db8362bb06a45ae469dd2f",
+    "reports/native-architected-candidate-declaration-001/finite-bcc-12-capped-mesh.json": "30a29d2afa7be14e2bfeafb5873fe23dc11585764dbbffd92d6c0a2b51f9e6d0",
+    "reports/native-architected-candidate-declaration-001/finite-schwarz-p-12-capped-mesh.json": "ca61a0f7f840743383f55b194966d8e51d9acd8c0ed44b850bf04de56a7d40dd"
+  },
+  "tolerances": {
+    "continuum_relative": 2e-05,
+    "continuum_mass_absolute_kg": 1e-09,
+    "centroid_absolute_m": 3e-08,
+    "inertia_absolute_kg_m2": 1e-12,
+    "nodal_mass_relative": 2e-05,
+    "nodal_mass_absolute_kg": 1e-10,
+    "inverse_rest_relative": 2e-05,
+    "inverse_rest_absolute_per_m": 0.001,
+    "placement_quantization_absolute_m": 2e-08
+  },
+  "origins_m": [
+    [
+      0.0,
+      0.0,
+      0.0003
+    ],
+    [
+      0.25,
+      0.0,
+      0.0003
+    ]
+  ],
+  "particle_radius_m": 0.0003,
+  "material_damping_Pa_s": 0.2,
+  "mass_assignment": "Unmodified SDK add_soft_mesh tetra-volume/4 allocation; no mass reassignment",
+  "dynamic_inertia_policy": "Retain both actual nodal and continuum integrals; exact dynamic correspondence is NOT qualified",
+  "scope": "Construct the two declared finite specimens in actual pinned Newton on CPU.\n\nNo solver, collision pipeline, Kit/CUDA context, GPU lease or timestep is used.\nConstruction correspondence is distinct from force acquisition, numerical\nconvergence, empirical material validation and full-room execution. Continuum\ntetra-volume inertia and the actual lumped nodal inertia are retained separately;\nexact cross-engine dynamic-inertia correspondence is never inferred.\n",
+  "created_utc": "2026-10-23T23:59:53.216296+00:00"
+}

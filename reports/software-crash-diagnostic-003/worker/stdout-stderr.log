@@ -1,0 +1,33 @@
+
+warning: Loadable section ".dynstr" outside of ELF segments
+  in /home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/bin/python3.12
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-diagnostic-002/driver.py", line 8, in <module>
+    raise SystemExit(worker(out,sources))
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/qualify_software.py", line 23, in worker
+    watch_parent()
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/owned_command.py", line 23, in watch_parent
+    raise RuntimeError('Owned command parent identity is missing or changed')
+RuntimeError: Owned command parent identity is missing or changed
+[Inferior 1 (process 2844024) exited with code 01]
+The program has no registers now.
+warning: Could not load shared library symbols for linux-vdso.so.1.
+Do you need "set solib-search-path" or "set sysroot"?
+From                To                  Syms Read   Shared Object Library
+                                        No          linux-vdso.so.1
+0x00007ffff7fa0000  0x00007ffff7fa5000  No          /usr/lib/x86_64-linux-gnu/libpthread.so.0
+0x00007ffff7f9b000  0x00007ffff7fa0000  No          /usr/lib/x86_64-linux-gnu/libdl.so.2
+0x00007ffff7f96000  0x00007ffff7f9b000  No          /usr/lib/x86_64-linux-gnu/libutil.so.1
+0x00007ffff7e70000  0x00007ffff7f96000  No          /usr/lib/x86_64-linux-gnu/libm.so.6
+0x00007ffff7e6b000  0x00007ffff7e70000  No          /usr/lib/x86_64-linux-gnu/librt.so.1
+0x00007ffff7c00000  0x00007ffff7e21000  No          /usr/lib/x86_64-linux-gnu/libc.so.6
+0x00007ffff7fc0000  0x00007ffff7fff000  No          /lib64/ld-linux-x86-64.so.2

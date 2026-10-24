@@ -1,0 +1,1264 @@
+{
+  "status": "completed_without_reproduction",
+  "scope": "Import-only native-extension groups followed by plain-container deepcopy stress. No application imports or computation on a GPU.",
+  "group": "numpy",
+  "root_cause_identified": false,
+  "interpreter_bug_established": false,
+  "application_bug_established": false,
+  "repair_established": false,
+  "full_software_qualified": false,
+  "iterations": 6697,
+  "progress": [
+    {
+      "iterations": 250,
+      "seconds": 0.7491483270132449
+    },
+    {
+      "iterations": 500,
+      "seconds": 1.4975079779978842
+    },
+    {
+      "iterations": 750,
+      "seconds": 2.245591125014471
+    },
+    {
+      "iterations": 1000,
+      "seconds": 2.9992782670015004
+    },
+    {
+      "iterations": 1250,
+      "seconds": 3.752715239999816
+    },
+    {
+      "iterations": 1500,
+      "seconds": 4.48677936301101
+    },
+    {
+      "iterations": 1750,
+      "seconds": 5.240098895010306
+    },
+    {
+      "iterations": 2000,
+      "seconds": 5.977869657013798
+    },
+    {
+      "iterations": 2250,
+      "seconds": 6.709481196012348
+    },
+    {
+      "iterations": 2500,
+      "seconds": 7.445693109999411
+    },
+    {
+      "iterations": 2750,
+      "seconds": 8.193340797995916
+    },
+    {
+      "iterations": 3000,
+      "seconds": 8.935000372002833
+    },
+    {
+      "iterations": 3250,
+      "seconds": 9.687578837008914
+    },
+    {
+      "iterations": 3500,
+      "seconds": 10.435722793015884
+    },
+    {
+      "iterations": 3750,
+      "seconds": 11.185939143004362
+    },
+    {
+      "iterations": 4000,
+      "seconds": 11.93308014399372
+    },
+    {
+      "iterations": 4250,
+      "seconds": 12.683905215992127
+    },
+    {
+      "iterations": 4500,
+      "seconds": 13.429848332016263
+    },
+    {
+      "iterations": 4750,
+      "seconds": 14.17703864700161
+    },
+    {
+      "iterations": 5000,
+      "seconds": 14.936013878002996
+    },
+    {
+      "iterations": 5250,
+      "seconds": 15.684240193018923
+    },
+    {
+      "iterations": 5500,
+      "seconds": 16.433175293001113
+    },
+    {
+      "iterations": 5750,
+      "seconds": 17.187303014012286
+    },
+    {
+      "iterations": 6000,
+      "seconds": 17.930646435997915
+    },
+    {
+      "iterations": 6250,
+      "seconds": 18.672125846002018
+    },
+    {
+      "iterations": 6500,
+      "seconds": 19.417881781992037
+    }
+  ],
+  "gpu_execution_performed": false,
+  "environment": {
+    "PYTHONMALLOC": "debug",
+    "MALLOC_CHECK_": "3",
+    "PYTHONPATH": "",
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "runtime": {
+    "version": "3.12.14 (main, Sep 24 2026, 17:57:43) [Clang 22.1.3 ]",
+    "executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+    "base_executable": "/home/sebastian/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+    "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=1, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+    "prefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu",
+    "base_prefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu",
+    "executable_sha256": "edffa803e5c4d73a1357f7f2c6c9fd38e9693712b2c06793e6a5e5cc1090d03a"
+  },
+  "config": {
+    "CONFIG_ARGS": "'--build=x86_64-unknown-linux-gnu' '--host=x86_64-unknown-linux-gnu' '--prefix=/install' '--with-openssl=/tools/deps' '--with-system-expat' '--with-system-libmpdec' '--without-ensurepip' '--with-readline=editline' 'MODULE_BUILDTYPE=static' '--enable-loadable-sqlite-extensions' '--enable-static-libpython-for-interpreter' '--enable-shared' '--enable-optimizations' '--enable-bolt' '--with-lto=full' '--with-build-python=/tools/host/bin/python3.12' '--with-dbmliborder=bdb' 'build_alias=x86_64-unknown-linux-gnu' 'host_alias=x86_64-unknown-linux-gnu' 'PKG_CONFIG=pkg-config --static' 'PKG_CONFIG_PATH=/tools/deps/share/pkgconfig:/tools/deps/lib/pkgconfig' 'CC=clang' 'CFLAGS= -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC ' 'LDFLAGS= -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1 -Wl,--exclude-libs,ALL' 'CPPFLAGS= -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC ' 'PROFILE_TASK=-m test --pgo -j 4' 'BOLT_COMMON_FLAGS=-update-debug-sections -skip-funcs=RC4_options/1,sha256_update/.*,sha512_update/.*,PyBlake2_blake2b_compress/.*,PyBlake2_blake2s_compress/.*,update_block.*' 'BOLT_APPLY_FLAGS=-update-debug-sections -skip-funcs=RC4_options/1,sha256_update/.*,sha512_update/.*,PyBlake2_blake2b_compress/.*,PyBlake2_blake2s_compress/.*,update_block.* -reorder-blocks=ext-tsp -reorder-functions=cdsort -split-functions -split-strategy=cdsplit -icf=safe -inline-all -split-eh -reorder-functions-use-hot-size -peepholes=none -jump-tables=aggressive -inline-ap -indirect-call-promotion=all -dyno-stats -frame-opt=hot' 'PANEL_CFLAGS=' 'PANEL_LIBS=-lpanelw -lncursesw'",
+    "PY_CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC",
+    "PY_LDFLAGS": "-Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1 -Wl,--exclude-libs,ALL",
+    "CC": "cc -pthread",
+    "Py_DEBUG": 0,
+    "WITH_PYMALLOC": 1
+  },
+  "before_import_modules": {
+    "_frozen_importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "_frozen_importlib_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "zipimport": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py",
+    "codecs": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py",
+    "encodings.aliases": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py",
+    "encodings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py",
+    "encodings.utf_8": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py",
+    "abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py",
+    "io": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py",
+    "__main__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001/driver.py",
+    "stat": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py",
+    "_collections_abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py",
+    "genericpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py",
+    "posixpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os.path": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py",
+    "types": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py",
+    "operator": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py",
+    "keyword": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py",
+    "reprlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py",
+    "collections": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py",
+    "functools": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py",
+    "enum": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py",
+    "re._constants": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py",
+    "re._parser": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py",
+    "re._casefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py",
+    "re._compiler": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py",
+    "copyreg": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py",
+    "re": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py",
+    "json.scanner": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py",
+    "json.decoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py",
+    "json.encoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py",
+    "json": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py",
+    "_weakrefset": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py",
+    "weakref": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py",
+    "copy": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py",
+    "hashlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py",
+    "threading": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py",
+    "sysconfig": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py",
+    "collections.abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py",
+    "token": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py",
+    "tokenize": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py",
+    "linecache": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py",
+    "textwrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py",
+    "contextlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py",
+    "traceback": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/traceback.py",
+    "opcode": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py",
+    "dis": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py",
+    "importlib._bootstrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "importlib._bootstrap_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "warnings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py",
+    "importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py",
+    "fnmatch": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py",
+    "ntpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py",
+    "urllib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py",
+    "ipaddress": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py",
+    "urllib.parse": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py",
+    "pathlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py",
+    "_sysconfigdata__linux_x86_64-linux-gnu": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py"
+  },
+  "explicit_site_packages": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages",
+  "sys_path": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001",
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python312.zip",
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12",
+    "/home/sebastian/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/lib-dynload"
+  ],
+  "declared_import_order": [
+    "numpy"
+  ],
+  "import_events": [
+    {
+      "module": "numpy",
+      "wall_seconds": 0.02723122198949568,
+      "file": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+      "version": "2.5.1"
+    }
+  ],
+  "after_import_modules": {
+    "_frozen_importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "_frozen_importlib_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "zipimport": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py",
+    "codecs": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py",
+    "encodings.aliases": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py",
+    "encodings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py",
+    "encodings.utf_8": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py",
+    "abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py",
+    "io": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py",
+    "__main__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001/driver.py",
+    "stat": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py",
+    "_collections_abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py",
+    "genericpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py",
+    "posixpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os.path": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py",
+    "types": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py",
+    "operator": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py",
+    "keyword": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py",
+    "reprlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py",
+    "collections": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py",
+    "functools": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py",
+    "enum": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py",
+    "re._constants": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py",
+    "re._parser": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py",
+    "re._casefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py",
+    "re._compiler": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py",
+    "copyreg": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py",
+    "re": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py",
+    "json.scanner": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py",
+    "json.decoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py",
+    "json.encoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py",
+    "json": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py",
+    "_weakrefset": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py",
+    "weakref": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py",
+    "copy": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py",
+    "hashlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py",
+    "threading": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py",
+    "sysconfig": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py",
+    "collections.abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py",
+    "token": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py",
+    "tokenize": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py",
+    "linecache": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py",
+    "textwrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py",
+    "contextlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py",
+    "traceback": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/traceback.py",
+    "opcode": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py",
+    "dis": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py",
+    "importlib._bootstrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "importlib._bootstrap_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "warnings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py",
+    "importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py",
+    "fnmatch": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py",
+    "ntpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py",
+    "urllib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py",
+    "ipaddress": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py",
+    "urllib.parse": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py",
+    "pathlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py",
+    "_sysconfigdata__linux_x86_64-linux-gnu": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py",
+    "numpy.version": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/version.py",
+    "numpy._expired_attrs_2_0": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_expired_attrs_2_0.py",
+    "numpy._utils._conversions": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/_conversions.py",
+    "numpy._utils": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/__init__.py",
+    "numpy._globals": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_globals.py",
+    "numpy._distributor_init": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_distributor_init.py",
+    "datetime": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/datetime.py",
+    "numpy.exceptions": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/exceptions.py",
+    "numpy._core._exceptions": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_exceptions.py",
+    "contextvars": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextvars.py",
+    "numpy._core.printoptions": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/printoptions.py",
+    "numpy.dtypes": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/dtypes.py",
+    "numpy._core._multiarray_umath": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+    "ast": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ast.py",
+    "importlib.machinery": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/machinery.py",
+    "inspect": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/inspect.py",
+    "numpy._utils._inspect": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/_inspect.py",
+    "numpy._core.overrides": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/overrides.py",
+    "numpy._core.multiarray": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/multiarray.py",
+    "numpy._core.umath": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/umath.py",
+    "numbers": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/numbers.py",
+    "numpy._core._string_helpers": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_string_helpers.py",
+    "numpy._core._type_aliases": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_type_aliases.py",
+    "numpy._core.numerictypes": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/numerictypes.py",
+    "struct": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/struct.py",
+    "_compat_pickle": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_compat_pickle.py",
+    "pickle": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pickle.py",
+    "numpy._core._methods": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py",
+    "numpy._core.fromnumeric": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
+    "numpy._core.shape_base": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/shape_base.py",
+    "numpy._core._ufunc_config": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_ufunc_config.py",
+    "numpy._core._asarray": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_asarray.py",
+    "numpy._core.arrayprint": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/arrayprint.py",
+    "numpy._core.numeric": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py",
+    "numpy._core.einsumfunc": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/einsumfunc.py",
+    "numpy._core.function_base": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/function_base.py",
+    "numpy._core.getlimits": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/getlimits.py",
+    "numpy._core.memmap": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/memmap.py",
+    "numpy._core.records": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/records.py",
+    "numpy._core._add_newdocs": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_add_newdocs.py",
+    "numpy._core._add_newdocs_scalars": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_add_newdocs_scalars.py",
+    "numpy._core._dtype": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_dtype.py",
+    "numpy._core._dtype_ctypes": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_dtype_ctypes.py",
+    "ctypes._endian": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ctypes/_endian.py",
+    "ctypes": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ctypes/__init__.py",
+    "numpy._core._internal": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_internal.py",
+    "numpy._pytesttester": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_pytesttester.py",
+    "numpy._core": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/__init__.py",
+    "numpy.__config__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/__config__.py",
+    "typing": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/typing.py",
+    "numpy._typing._nbit_base": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nbit_base.py",
+    "numpy._typing._nested_sequence": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nested_sequence.py",
+    "numpy._typing._shape": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_shape.py",
+    "numpy._typing._array_like": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_array_like.py",
+    "numpy._typing._char_codes": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_char_codes.py",
+    "numpy._typing._dtype_like": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_dtype_like.py",
+    "numpy._typing._nbit": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nbit.py",
+    "numpy._typing._scalars": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_scalars.py",
+    "numpy._typing._ufunc": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_ufunc.py",
+    "numpy._typing": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/__init__.py",
+    "numpy.lib._array_utils_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_array_utils_impl.py",
+    "numpy.lib._stride_tricks_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "numpy.lib._twodim_base_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_twodim_base_impl.py",
+    "numpy.lib.array_utils": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/array_utils.py",
+    "numpy.linalg._umath_linalg": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so",
+    "numpy.linalg._linalg": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py",
+    "numpy.linalg": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/__init__.py",
+    "numpy.matrixlib.defmatrix": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/matrixlib/defmatrix.py",
+    "numpy.matrixlib": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/matrixlib/__init__.py",
+    "numpy.lib._histograms_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_histograms_impl.py",
+    "numpy.lib._function_base_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py",
+    "numpy.lib._index_tricks_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_index_tricks_impl.py",
+    "numpy.lib._arraypad_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arraypad_impl.py",
+    "numpy.lib._arraysetops_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py",
+    "numpy.lib._arrayterator_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arrayterator_impl.py",
+    "numpy.lib._nanfunctions_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py",
+    "platform": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/platform.py",
+    "numpy.lib._utils_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_utils_impl.py",
+    "numpy.lib._format_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_format_impl.py",
+    "numpy.lib.format": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/format.py",
+    "numpy.lib._datasource": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_datasource.py",
+    "numpy.lib._iotools": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_iotools.py",
+    "numpy.lib._npyio_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py",
+    "numpy.lib._ufunclike_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_ufunclike_impl.py",
+    "numpy.lib._type_check_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_type_check_impl.py",
+    "numpy.lib._polynomial_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_polynomial_impl.py",
+    "numpy.lib._shape_base_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_shape_base_impl.py",
+    "numpy.lib._version": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_version.py",
+    "numpy.lib.introspect": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/introspect.py",
+    "numpy.lib.mixins": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/mixins.py",
+    "numpy.lib.npyio": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/npyio.py",
+    "numpy.lib._scimath_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_scimath_impl.py",
+    "numpy.lib.scimath": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/scimath.py",
+    "numpy.lib.stride_tricks": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/stride_tricks.py",
+    "numpy.lib": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/__init__.py",
+    "numpy._array_api_info": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_array_api_info.py",
+    "numpy": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/__init__.py"
+  },
+  "pinned_imported_files": {
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/bin/python3.12": {
+      "sha256": "edffa803e5c4d73a1357f7f2c6c9fd38e9693712b2c06793e6a5e5cc1090d03a",
+      "size_bytes": 30964240
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py": {
+      "sha256": "d4945c8410c4bab351741b04bca3de066f7c27ed7e38df89e206a96617102ffb",
+      "size_bytes": 32089
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_compat_pickle.py": {
+      "sha256": "12c8356a3d40bd0a336f13d7c6e2bed50d5c1a876563766a3175a6b328b5855e",
+      "size_bytes": 8761
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py": {
+      "sha256": "616f2d8ec4afc7f0d40c83a5c35f569dc00b4608209dacac9ac9a6cf573b9204",
+      "size_bytes": 51258
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py": {
+      "sha256": "91895a451d06e9f521a1171b31b9b19bc9740f35af00d4fa106338ab7167c9ac",
+      "size_bytes": 5893
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py": {
+      "sha256": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287",
+      "size_bytes": 6538
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ast.py": {
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d",
+      "size_bytes": 64452
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py": {
+      "sha256": "7b7839e53a77961153240aecfe11edc8054d05b1dedd83894450dae21ec05785",
+      "size_bytes": 36870
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py": {
+      "sha256": "7fdb04dd248ab37909f46d2085bfee56b32d7e91e49ad3a2fad99c453295659b",
+      "size_bytes": 52378
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py": {
+      "sha256": "9cb4208f99128a0489b6c8e6c61637617dd7d4250c59e065491957eda084dd10",
+      "size_bytes": 119
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py": {
+      "sha256": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6",
+      "size_bytes": 27637
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextvars.py": {
+      "sha256": "5ed260be8d1f4fe92261b7810b4bb1e8539c42093d7493f677d076e1a87f459a",
+      "size_bytes": 129
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py": {
+      "sha256": "cbd25547933176fcf6bb05c2adc9f4796d15ac20b9b82dcf890daea7203daeab",
+      "size_bytes": 8412
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py": {
+      "sha256": "c8eda41f05c6bf95a4da4726a530409d2485ae060b8d019b3a8034389a15d3e9",
+      "size_bytes": 7614
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ctypes/__init__.py": {
+      "sha256": "e048845f8f5c14a5fc873526a27da4a19d4eed25ab2f2a01fa6e0b79faca78d0",
+      "size_bytes": 18268
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ctypes/_endian.py": {
+      "sha256": "c5d692bdce10dfee242752620061bab684633bc72445a3def484961ef1bdbf3a",
+      "size_bytes": 2535
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/datetime.py": {
+      "sha256": "ef20dc6b3554cd585dddffdc573f1f9a7a54c522f2a3fb4576c44edbb1e14238",
+      "size_bytes": 268
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py": {
+      "sha256": "44c0b389c96124d8fb5cb0bc41c7a2aa7a6848ef4001b4000dcbd858efa4a1a2",
+      "size_bytes": 30227
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py": {
+      "sha256": "78c4744d407690f321565488710b5aaf6486b5afa8d185637aa1e7633ab59cd8",
+      "size_bytes": 5884
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py": {
+      "sha256": "6fdcc49ba23a0203ae6cf28e608f8e6297d7c4d77d52e651db3cb49b9564c6d2",
+      "size_bytes": 15677
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py": {
+      "sha256": "ba0cac060269583523ca9506473a755203037c57d466a11aa89a30a5f6756f3d",
+      "size_bytes": 1005
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py": {
+      "sha256": "f35e542d8c4c1d2b5e910138d726fa48774925f3c4dc5462793ebcb66aa55501",
+      "size_bytes": 81540
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py": {
+      "sha256": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+      "size_bytes": 5999
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py": {
+      "sha256": "de4a1d37c795e2a065124b5c49357893433bc6bb111b41277ccc9930ef08d4c9",
+      "size_bytes": 37940
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py": {
+      "sha256": "2b0b35d2206778af4081cf81dd9b513876e72c35a55bec941402e1fa62b1f1aa",
+      "size_bytes": 5572
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py": {
+      "sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab",
+      "size_bytes": 9349
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py": {
+      "sha256": "d540b5ac137fcb3e26a8d5f2939649e34373c6685f98a30a9f682cf231be5854",
+      "size_bytes": 4784
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py": {
+      "sha256": "d112d54b7831cf4a818d4841d5ff8003b54df220a6dabafa61f67d7c7a5603f7",
+      "size_bytes": 57057
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py": {
+      "sha256": "e6ad72f3f0f9b65c99ab52598cd02ab748511dcdce1dd51f18dace9be9a680c6",
+      "size_bytes": 69428
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/machinery.py": {
+      "sha256": "d045cd7ecf2a12b6ecbfbef79eb114e87ef2ebd756f5b705f73e6f3266e3dede",
+      "size_bytes": 880
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/inspect.py": {
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75",
+      "size_bytes": 127125
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py": {
+      "sha256": "7cec3cb8ac004058dd0a5af246e6d950fb59c7ddd0058fda48bcb3fcb98d8822",
+      "size_bytes": 3582
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py": {
+      "sha256": "ba8d3389ff084fcb232b48204ec04f2b3ea4bd0eadf7b18c814947d185de2c64",
+      "size_bytes": 81414
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py": {
+      "sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5",
+      "size_bytes": 14020
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py": {
+      "sha256": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6",
+      "size_bytes": 12525
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py": {
+      "sha256": "52bfb1b66029cc70fa3bd7fe11df9f2e03922d413407a341b387a22c987f24f8",
+      "size_bytes": 16075
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py": {
+      "sha256": "572958017eae8842eeddd0e3d18d3c56cc0a197348224915e1d87ce937841764",
+      "size_bytes": 2434
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py": {
+      "sha256": "18c2be738c04ad20ad375f6a71db34b3823c7f40b0340f5294d0e89f3c9b093b",
+      "size_bytes": 1073
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py": {
+      "sha256": "9eb9194707991b49f9fea67a5222b0e6a0e49c865cdffc69fbc80a1f829e77fb",
+      "size_bytes": 5800
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py": {
+      "sha256": "6c0d55ee892f98ef87b1ed3c50c9dfc7e267a98d2db47e08d3dc67529af56725",
+      "size_bytes": 30404
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/numbers.py": {
+      "sha256": "ac381960a3dc1db0498b0bd43d8ef278d6599713121a186b153ff09d9552e0db",
+      "size_bytes": 11467
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py": {
+      "sha256": "192f6008508f28d3273bff42eaea9b01c8394dab1607cd36aea778bdd166c3a6",
+      "size_bytes": 13174
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py": {
+      "sha256": "b2af20f67667203c1730e686cc5d0427becc94db4c97f1d3efe3ed2158473f6a",
+      "size_bytes": 10965
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py": {
+      "sha256": "54c43a1fc69c979c70d8f7d097174cee163bfe59937723ee353043dd4a0211e1",
+      "size_bytes": 40821
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py": {
+      "sha256": "10ba48ae8063cfe7589436041d0d4628c05f427c7709cf8e75e486f8930cc32c",
+      "size_bytes": 51052
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pickle.py": {
+      "sha256": "7e3447b6d993a6306a7893fd2fba916010ed79f8e09ceb56158a550fa8099a14",
+      "size_bytes": 66911
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/platform.py": {
+      "sha256": "f5ff83f15c841792be42709a6710dc8d7a9f72791c1ae4cad719b1fb0abe0a05",
+      "size_bytes": 43388
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py": {
+      "sha256": "03825681086638649a43480954f7f6a16b4da3bd41ece956864ae96e4f795cd9",
+      "size_bytes": 17356
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py": {
+      "sha256": "8ff3c37c63b917fcf8dc8d50993a502292a3dc159e41de4f4018c72a53d1c07b",
+      "size_bytes": 16315
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py": {
+      "sha256": "1b12d9136f23db6c3f6f26053fefc15ca964b886838c7b9c1fabf8d2efc1e5c8",
+      "size_bytes": 5444
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py": {
+      "sha256": "c75620761098a70ed75b9accef63ef2881d8abb6d4e5cbfd10074bd165eefe4d",
+      "size_bytes": 26399
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py": {
+      "sha256": "fa4fdb200f238f9e7817b63892b0d69833d8165134801e775e10cc113348a375",
+      "size_bytes": 5930
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py": {
+      "sha256": "a51a85b37cf3f44ba7ff25754da5f31306e4ccfa6eb3c017f9d37bdf4e770840",
+      "size_bytes": 41201
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py": {
+      "sha256": "e177bc70da83a7fbcde6fd261dc15da34e8a20873b1cccd4f9a1f8f27cca3779",
+      "size_bytes": 7148
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py": {
+      "sha256": "052af0327eae6941b69b05c088b3e748f79995635f80ac4cc7125eb333eb4c77",
+      "size_bytes": 5485
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/struct.py": {
+      "sha256": "9c231f9497caf513a22dee8f790b07f969b0e45854a0bdd6dd84b492e08c2856",
+      "size_bytes": 257
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py": {
+      "sha256": "ce56212ba89be181fb90fe62496e6d2e436befaf2dffd10e87ce37d1685271a8",
+      "size_bytes": 31850
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py": {
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+      "size_bytes": 19718
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py": {
+      "sha256": "846f450ae794e4aab823a163f8c71d27751148af33e91dd3de886686a4e8ebfb",
+      "size_bytes": 60200
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py": {
+      "sha256": "1a4d994ce9744f4bfe2d964fc24d112a1e76796a08c2e45a2d73c82a8587f922",
+      "size_bytes": 2511
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py": {
+      "sha256": "026f566ac63e60d69c8185a3880831b657accc5eac984fadf271fc99a5e5825d",
+      "size_bytes": 21570
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/traceback.py": {
+      "sha256": "2c44af2848836d9af0c7b3547469695cd22586c64274d362eafcf466af284bd6",
+      "size_bytes": 46393
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py": {
+      "sha256": "345474ef027a1273f353da9bdc1f7c18f65335e72e681bcc0376774cc51f2405",
+      "size_bytes": 10993
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/typing.py": {
+      "sha256": "be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c",
+      "size_bytes": 118836
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py": {
+      "sha256": "e6af7f475262f1de335bb2e41e26adb94d6103977cf5fe1ddc430dc6a3b1623f",
+      "size_bytes": 45676
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py": {
+      "sha256": "6405e281882932205eae641b2d31fba7776f94517a206d289465a1caffbf310e",
+      "size_bytes": 21909
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py": {
+      "sha256": "56f8d313fb74019e53eb9287400702fbce788b7fe30e097b0b6e06296f3f080c",
+      "size_bytes": 21513
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py": {
+      "sha256": "a96f1d7a7b6aaf421a3cf382b94b1422f4f0ad452fdd0bb61d635b560d7a4e91",
+      "size_bytes": 27840
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001/driver.py": {
+      "sha256": "6697ba5be6405d0b402a0a55d0c98029aac4cdfe027b6300f4ed8835f0e03552",
+      "size_bytes": 6031
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy.libs/libgfortran-83c28eba-b4027c22.so.5.0.0": {
+      "sha256": "fd1eab02b28ddb97628ca82220f0141336e390990d1d92ae6a3475aaf4f51b03",
+      "size_bytes": 2862249
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0": {
+      "sha256": "6bc3069003caec1f075be3c51ae8355332f081fa9465910c4b5724e7fe7d8ad4",
+      "size_bytes": 275553
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-017048f4.so": {
+      "sha256": "7f88e5cb3075a73d1610511f5de871c93e11701e862341c002ec8db936a60af8",
+      "size_bytes": 25128625
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/__config__.py": {
+      "sha256": "7662d938d2b6504df5f1c2dfc68a0c55b3afcff08137b06a6e967e9cd9534ff0",
+      "size_bytes": 5305
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/__init__.py": {
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11",
+      "size_bytes": 25220
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_array_api_info.py": {
+      "sha256": "2f80d08ce61c76c605d8a0633c0bffe974b9c374b6b566704233b0bd4e5b2046",
+      "size_bytes": 10388
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/__init__.py": {
+      "sha256": "837ce8aec8693095d2e1c7c306d385d1785a50be97a009935c64cae04e3555d2",
+      "size_bytes": 6662
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_add_newdocs.py": {
+      "sha256": "2fc06f2d919b16afc1e1f1abdb161bdce9eedafe3e07f127bb0f45b0841964c6",
+      "size_bytes": 215165
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_add_newdocs_scalars.py": {
+      "sha256": "db6f2b889f9dcfd7d5df64ef3a430f532b3fdbfc279c3b94f8451b1757a16efb",
+      "size_bytes": 12933
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_asarray.py": {
+      "sha256": "f5aa779032cd51c8ca49039fae454fcebd2d64647513576d0884ff61e68525d2",
+      "size_bytes": 3894
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_dtype.py": {
+      "sha256": "59a285cabfcef070f8c3e6eaa15c1d4fde4791983e374e275944fd638c11f926",
+      "size_bytes": 10514
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_dtype_ctypes.py": {
+      "sha256": "28f3e56a40ec3e4b938523abe6a1705b48c9f559e36ef5b811684e6c21d81881",
+      "size_bytes": 3726
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_exceptions.py": {
+      "sha256": "5fc120d61ab5b94f0bf7088ec05a368d1aba4b4be78c27606051e3de1016f42a",
+      "size_bytes": 5159
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_internal.py": {
+      "sha256": "497f1ce325bcc6ffc2ccf013e2cdd2ff2e32c55106a0a07997213d45d6c777a0",
+      "size_bytes": 29401
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py": {
+      "sha256": "724facf7e63c5b8fcc2fac14bf31a02cb048d9e28f516d86502ba5077a425476",
+      "size_bytes": 9393
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so": {
+      "sha256": "3aac21341706a466577d7c7caab9c5013e98ffb62cf98ae3bc46a3e1004f3ce0",
+      "size_bytes": 10682329
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_string_helpers.py": {
+      "sha256": "e929a0a22ea80f60ae9e3c014abf41676d079029ef5ba9d33db953394de95a78",
+      "size_bytes": 2845
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_type_aliases.py": {
+      "sha256": "fd576d1516aca4b752b374a3b448f03a9acc6b748243dd72f89619f7b300344d",
+      "size_bytes": 3797
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_ufunc_config.py": {
+      "sha256": "0e938bb63600619bfe9028e8f285f9ddcd925b62d0220690ec4a650a48ac45a5",
+      "size_bytes": 15611
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/arrayprint.py": {
+      "sha256": "ea1e7577acc4048383d842a628827e33dc544f06842ab5848b3ee3bb298eaea2",
+      "size_bytes": 65695
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/einsumfunc.py": {
+      "sha256": "4b4fc2d54ebe6b533f680fde2fa468d30449c2d44afc73041b6debb6e302dedf",
+      "size_bytes": 57834
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py": {
+      "sha256": "ed6b3fe56e1921ed140c9d8ddd26393faaaa9304846084ae3ce78146bcabe605",
+      "size_bytes": 143959
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/function_base.py": {
+      "sha256": "97925f5f2a271088cbff838a149a6312335d8dac80ac0314f0c85a31b442c1b5",
+      "size_bytes": 19689
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/getlimits.py": {
+      "sha256": "ec0927f602302ef9b449f2773151deaab480cb5ad8eff4c8bbba59e489daf106",
+      "size_bytes": 14614
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/memmap.py": {
+      "sha256": "9f79da21b64da6722a66cc86e126061b33371ad66139314580de483a0ebc254c",
+      "size_bytes": 12638
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/multiarray.py": {
+      "sha256": "afd14181b927aa10800a0c5dab5f456f52e219726847dbef379e313419029d49",
+      "size_bytes": 56885
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py": {
+      "sha256": "265d3fb8a947fc2c252b73b46febc5aaaec2c61f71b16f84839cd01355be8915",
+      "size_bytes": 80507
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/numerictypes.py": {
+      "sha256": "f80ee6bcbef2d80de08e6439f8808c6c63fdc5b4b2eff2404fca2ca3dc4da4f5",
+      "size_bytes": 14431
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/overrides.py": {
+      "sha256": "88cf63f86be1eba2a303d221f011af2077194d819c06a10c725f01c939afe4ca",
+      "size_bytes": 7478
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/printoptions.py": {
+      "sha256": "345a6fcb96e78dbbea9ca7aa42dd2f784131a400180153688865c7de98255807",
+      "size_bytes": 1056
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/records.py": {
+      "sha256": "bf0ffa47a868c210494dd351ebe9d58bea06bde6730e8224ca39979b12ba351b",
+      "size_bytes": 36873
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/shape_base.py": {
+      "sha256": "1d6e897dfdb7edf2d71e8ed75254a6e7106b1a947592f88d91af96d1ad2c469e",
+      "size_bytes": 32712
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/umath.py": {
+      "sha256": "fabc529bdfcc632ae82bcaaa5539494802757e5a52c492999e2ebfe10f396987",
+      "size_bytes": 2117
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_distributor_init.py": {
+      "sha256": "14148976054795071ae41ad011560fa059ba2924c98481675ad59b1241214d2a",
+      "size_bytes": 421
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_expired_attrs_2_0.py": {
+      "sha256": "a6cf0f96202d89f172abe6ad706fe252ba7672ee35091722bd70870c83a0426f",
+      "size_bytes": 3775
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_globals.py": {
+      "sha256": "fe13921c6f4a00bd12891da7d800f2a42f878c067d8ed881ddf0af3fbace3a36",
+      "size_bytes": 4156
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_pytesttester.py": {
+      "sha256": "cc2729e50688028a9aeedb131b2a12c0480f3477cc1c0e84be7f5d4177164002",
+      "size_bytes": 5658
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/__init__.py": {
+      "sha256": "23712a130b95f1134c0e93988ee72abe6c1015180277768ac13bae4fe1c8f59b",
+      "size_bytes": 4597
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_array_like.py": {
+      "sha256": "5c9d8a290c4d76fe7e85f4367f21fdc33f40eed80b44f66d6378629fb4271bf8",
+      "size_bytes": 3391
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_char_codes.py": {
+      "sha256": "c1ad22e8a3fb2405b257e8bdb303a07ff0a923ab23f7175bf5af3b6b62316bd1",
+      "size_bytes": 6562
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_dtype_like.py": {
+      "sha256": "060ecb1f4c35793a8a3b4fe200cb1151b51b7d17fc2e53ac7699da4271752bc7",
+      "size_bytes": 3706
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nbit.py": {
+      "sha256": "9a353bc8328b57ad47a79fbe36eae4c48272b136a7307df7b70e5ae2e725a284",
+      "size_bytes": 536
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nbit_base.py": {
+      "sha256": "496ed60d5b3b711b201c21e1608c9f2e3f4757f0173f85ffd83d7187e54da43c",
+      "size_bytes": 3014
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nested_sequence.py": {
+      "sha256": "3bc45b3564a962a54c203adede2390a7c852ba48349a4c9332a5e7abfe3f2c24",
+      "size_bytes": 2640
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_scalars.py": {
+      "sha256": "02ee1deaaea050040b408b9613fe4f1de80b45290a5c1bb38d5d70a76a6eb7f5",
+      "size_bytes": 873
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_shape.py": {
+      "sha256": "8086f11c19de0c82c78caa3617e4d4f0834ae82afd843befb0f88e9700137a3e",
+      "size_bytes": 246
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_ufunc.py": {
+      "sha256": "1ce91a13eeb05747dddeb9876460b7f580072087fcb72be5cde903e32e064310",
+      "size_bytes": 156
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/__init__.py": {
+      "sha256": "4a9a9d941150a1648e017b1efcd2ebb8ffdde730f9c0366f1d826121eb099caf",
+      "size_bytes": 3477
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/_conversions.py": {
+      "sha256": "d3133175e2cece20e61ec44cffc96e121e12fa441d328320e86c4d0c36acebd9",
+      "size_bytes": 329
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/_inspect.py": {
+      "sha256": "cc5b890011f4f03d4a82afde79c6240f53a0834397a75b78a2a8d9c4cd2474b9",
+      "size_bytes": 7436
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/dtypes.py": {
+      "sha256": "29ba7455e6125e2986d6e1149cd4ae9d699b208ad23edf1cd7482fdac29bda4a",
+      "size_bytes": 2909
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/exceptions.py": {
+      "sha256": "df16e967d97b1779a1c2dca6be5d2fa84e346a237c6e471e6a8f1a5df66c9795",
+      "size_bytes": 7709
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/__init__.py": {
+      "sha256": "9983bd3542d050794af5c33999f9d6caedb36fc2c4c3184442b842fef757d92d",
+      "size_bytes": 2694
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_array_utils_impl.py": {
+      "sha256": "4644b9438e60d2a4cc38e0fb70d2a36b0887e0ae2251b37a1a9bb6b4da0a7b6e",
+      "size_bytes": 1704
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arraypad_impl.py": {
+      "sha256": "69f17907431860505f879f7ac0f69be927464119e4068583b5f84f11fee63131",
+      "size_bytes": 33519
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py": {
+      "sha256": "9f896cc0ddc2f4f94ed7cf0b28fa5dba777ec77df3c44788afcd6448d55416b4",
+      "size_bytes": 37341
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arrayterator_impl.py": {
+      "sha256": "1ed3800c81ee1bd0036db3138268783ff9ae91ed55fbc13e14d10eddb54e18f0",
+      "size_bytes": 7218
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_datasource.py": {
+      "sha256": "9ead7eb599f6ed893aae85ddf9a8316502b4efd0595cea2b9ddf7af1ab097460",
+      "size_bytes": 22723
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_format_impl.py": {
+      "sha256": "b34d4671a88964e22002effe2cb376263156babbe37237594311dda05dd85771",
+      "size_bytes": 36881
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py": {
+      "sha256": "000d045b739c89974bfd9bae66beaa35bfd97ea7a06d13378aa234153a3b6116",
+      "size_bytes": 194274
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_histograms_impl.py": {
+      "sha256": "3f4f1940f437fe139d852031afe1c2b9f85e32a2c32f8d90c0125445af9f16cd",
+      "size_bytes": 38438
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_index_tricks_impl.py": {
+      "sha256": "e168b1ab86f91c9c8ab64e97b2fdc7eb3fe0559c8432d33c9b267b68b4eb407e",
+      "size_bytes": 31523
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_iotools.py": {
+      "sha256": "04e6c05a9fe7ebd9a92d888524bf15512926b9272b453ae5c4ac5c63ab816b48",
+      "size_bytes": 30889
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py": {
+      "sha256": "d923a746bdfc4cbc254cd932c03670a9f7566827002b2cf5dc40db8bc81bb5fb",
+      "size_bytes": 71405
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py": {
+      "sha256": "51eb4572baad1e8198f71b3488a3cbcdb81ac85aa3c15cc2708cd907198a1fb5",
+      "size_bytes": 96284
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_polynomial_impl.py": {
+      "sha256": "530f29b1db6a1610bd02291c94196e100a3dd7b80f3a278fb6173e29dd297545",
+      "size_bytes": 44222
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_scimath_impl.py": {
+      "sha256": "6f9ffec91cd62483bc75afd9e01f2a41eebc8fc9693bc82db4696f18da65cadc",
+      "size_bytes": 15684
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_shape_base_impl.py": {
+      "sha256": "b550d0cc5e7efe46dc1c77f0286330fcb4100fcbbeb98f41aa9127c2c44e01ec",
+      "size_bytes": 37860
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_stride_tricks_impl.py": {
+      "sha256": "0db57f30a81b00919e7922828cc23c4c32759c07a647639b76d1e157871fe862",
+      "size_bytes": 21372
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_twodim_base_impl.py": {
+      "sha256": "0b31bb9f23700e5bf20ab94648afc1357b175fb96b6e1fb80d248fbb461fcebb",
+      "size_bytes": 35240
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_type_check_impl.py": {
+      "sha256": "53a091170f8fe5fafb13e7b241f8d04c352185c1253125c389aba52ee37e4939",
+      "size_bytes": 20104
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_ufunclike_impl.py": {
+      "sha256": "f468fbb02ccb1038be6194044b04d3f873604c130f59841612109b0e1718feea",
+      "size_bytes": 6419
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_utils_impl.py": {
+      "sha256": "4cb745a05e5cef826bc6c38c55d62cd02113a61d4531b26098c7d86ff2ae2435",
+      "size_bytes": 16851
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_version.py": {
+      "sha256": "0affabe9bf73540e9b0febf2158f2d09746ef5de4eb069e3a976a57d8d9194e0",
+      "size_bytes": 4783
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/array_utils.py": {
+      "sha256": "5db732849f52d0894d9cff4dcbacb280b30400259650f34e53cbdebe3d531292",
+      "size_bytes": 144
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/format.py": {
+      "sha256": "9e9274789853eee28d2b96b49423067e226ff91e23c8d86220f7996c970d5c1b",
+      "size_bytes": 477
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/introspect.py": {
+      "sha256": "e97a1b86c7a928352ff339a83e47d53391206421afeb53f63ca97f6916c49074",
+      "size_bytes": 2749
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/mixins.py": {
+      "sha256": "cd047e8888c2492796c5ea4ae62fbbba34967f0163ad467fab18deac88a4c3a6",
+      "size_bytes": 7195
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/npyio.py": {
+      "sha256": "79a3ef7c7192cd413bd132471cb3823c85fd1b98a132e0447b1cbafcf36127d4",
+      "size_bytes": 68
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/scimath.py": {
+      "sha256": "aa315a41eab4cc4225ee02aa3a16a3fef9820bf29a15dc9398774b514912a792",
+      "size_bytes": 169
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/stride_tricks.py": {
+      "sha256": "c74fc17f097270102547706fa714e775e3fde9d1c14ff7c049b9134d3cc16202",
+      "size_bytes": 88
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/__init__.py": {
+      "sha256": "3b50094af1bb3530254d3bcb19349c612d5db6f859707320a466c7f71499abc2",
+      "size_bytes": 2076
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py": {
+      "sha256": "fb51e084cbb05b72a571a088299222055f3f176792ea9ea66186327a31ec787f",
+      "size_bytes": 114717
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so": {
+      "sha256": "de9fc1624c670392aae148b0ed848d69a6da6a0b7d0c30ba248354bb6da6246a",
+      "size_bytes": 231801
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/matrixlib/__init__.py": {
+      "sha256": "52de88a9f8ee03e930c28e8704e6008058d75c2fe1ed857fdc7c83b0a33bd9d9",
+      "size_bytes": 243
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/matrixlib/defmatrix.py": {
+      "sha256": "8ce552b26458ede8773335bba3835e1c6793f28d5c83ef29dcaa535a8f645c53",
+      "size_bytes": 30834
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/version.py": {
+      "sha256": "68d34ef01010ce7209e53c05e9836b06b8ab2bff9358ad17e8ebde7286527766",
+      "size_bytes": 293
+    },
+    "/usr/lib/locale/C.utf8/LC_CTYPE": {
+      "sha256": "40680545df4f92443c15e7c6f51a7fdc9154ebedd9eff1ed5c48437039add365",
+      "size_bytes": 369120
+    },
+    "/usr/lib/locale/locale-archive": {
+      "sha256": "dc0d80629dd3c805aff420244f479eefb5f8a0c096a0eb30763961a080149c8a",
+      "size_bytes": 5727920
+    },
+    "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache": {
+      "sha256": "52c227df9d53248238602c1ddaccd2c8ddc4cc6a61aa45d7c425af590b8806a5",
+      "size_bytes": 27028
+    },
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+      "sha256": "bda779ea9e9ad234f60315477d7cfd0bdde861cd8ddd9df8cdaf62f18c4cec14",
+      "size_bytes": 254864
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "sha256": "85e64f97e348786a8fb4d9f3d52fec289e2fb86bba20f0731dfe61990525e0f7",
+      "size_bytes": 2190608
+    },
+    "/usr/lib/x86_64-linux-gnu/libdl.so.2": {
+      "sha256": "59d725ca30596a9863f4fa2552a7125f834842abc86b40890231c129358965d2",
+      "size_bytes": 14408
+    },
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "sha256": "9d339ecb409578d6a5d587e6c537a8f9589b8a13fefba30d167433a4b5758bee",
+      "size_bytes": 187120
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "sha256": "1c488db6f4fe8cecb72456bc018de000b7a9b539c2994864b0416b5e8371b3d8",
+      "size_bytes": 1198376
+    },
+    "/usr/lib/x86_64-linux-gnu/libpthread.so.0": {
+      "sha256": "1327fc40710691dbd94e88b6cf4efce27fefe8fbb93f7d1164a75b4dccaea696",
+      "size_bytes": 14408
+    },
+    "/usr/lib/x86_64-linux-gnu/librt.so.1": {
+      "sha256": "9f3cc59207bcaaac74aaf7aca961f4816f0f4d945e4bd1c3cb98ec516becf161",
+      "size_bytes": 14624
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35": {
+      "sha256": "5bb0d21308f123b6ad46c6f35b42cedfcb8d6d439a53aa3dae04d880aaffdde3",
+      "size_bytes": 2735712
+    },
+    "/usr/lib/x86_64-linux-gnu/libutil.so.1": {
+      "sha256": "1d5fdfec85a9c4ca1e7a8c3125aac07c92d551b902a02fdd6bbdf8c66c9e4c4a",
+      "size_bytes": 14408
+    },
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1": {
+      "sha256": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de",
+      "size_bytes": 121272
+    }
+  },
+  "input_sha256": {
+    "reports/cfps-transfer-agent-001/initial-public.json": "405b3617c2516b870961df21ddfb4a9be7de62d836a74ff03fb49bd7411f319c",
+    "reports/cfps-transfer-agent-001/transcript.json": "07ad56a0f8100884a0653306ebeb359bc6dcc0a9c67a5b9dbb17d2b2758d9dd8"
+  },
+  "payload_fingerprints": [
+    "46657d68eb9ba2c486437f6ec9f4c48b02d993ece010c14e5e44102dce991ebc",
+    "ea03a7c002c39cbf4f1be054f3216363cfa2e173002c7ae37915a4ccf17a27ef",
+    "f623f4418f1db60a555c7171a190c31161cfaf762c2e0b0850d646ad9168ba2e"
+  ],
+  "iteration_budget_seconds": 20.0,
+  "maximum_iterations": 100000,
+  "deepcopy_calls": 13394,
+  "seconds": 20.007923069002572,
+  "validated_copies": 838,
+  "final_loaded_modules": {
+    "_frozen_importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "_frozen_importlib_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "zipimport": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py",
+    "codecs": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py",
+    "encodings.aliases": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py",
+    "encodings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py",
+    "encodings.utf_8": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py",
+    "abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py",
+    "io": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py",
+    "__main__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001/driver.py",
+    "stat": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py",
+    "_collections_abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py",
+    "genericpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py",
+    "posixpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os.path": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py",
+    "types": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py",
+    "operator": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py",
+    "keyword": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py",
+    "reprlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py",
+    "collections": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py",
+    "functools": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py",
+    "enum": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py",
+    "re._constants": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py",
+    "re._parser": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py",
+    "re._casefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py",
+    "re._compiler": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py",
+    "copyreg": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py",
+    "re": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py",
+    "json.scanner": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py",
+    "json.decoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py",
+    "json.encoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py",
+    "json": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py",
+    "_weakrefset": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py",
+    "weakref": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py",
+    "copy": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py",
+    "hashlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py",
+    "threading": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py",
+    "sysconfig": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py",
+    "collections.abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py",
+    "token": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py",
+    "tokenize": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py",
+    "linecache": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py",
+    "textwrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py",
+    "contextlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py",
+    "traceback": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/traceback.py",
+    "opcode": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py",
+    "dis": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py",
+    "importlib._bootstrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "importlib._bootstrap_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "warnings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py",
+    "importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py",
+    "fnmatch": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py",
+    "ntpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py",
+    "urllib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py",
+    "ipaddress": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py",
+    "urllib.parse": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py",
+    "pathlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py",
+    "_sysconfigdata__linux_x86_64-linux-gnu": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py",
+    "numpy.version": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/version.py",
+    "numpy._expired_attrs_2_0": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_expired_attrs_2_0.py",
+    "numpy._utils._conversions": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/_conversions.py",
+    "numpy._utils": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/__init__.py",
+    "numpy._globals": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_globals.py",
+    "numpy._distributor_init": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_distributor_init.py",
+    "datetime": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/datetime.py",
+    "numpy.exceptions": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/exceptions.py",
+    "numpy._core._exceptions": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_exceptions.py",
+    "contextvars": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextvars.py",
+    "numpy._core.printoptions": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/printoptions.py",
+    "numpy.dtypes": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/dtypes.py",
+    "numpy._core._multiarray_umath": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+    "ast": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ast.py",
+    "importlib.machinery": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/machinery.py",
+    "inspect": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/inspect.py",
+    "numpy._utils._inspect": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_utils/_inspect.py",
+    "numpy._core.overrides": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/overrides.py",
+    "numpy._core.multiarray": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/multiarray.py",
+    "numpy._core.umath": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/umath.py",
+    "numbers": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/numbers.py",
+    "numpy._core._string_helpers": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_string_helpers.py",
+    "numpy._core._type_aliases": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_type_aliases.py",
+    "numpy._core.numerictypes": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/numerictypes.py",
+    "struct": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/struct.py",
+    "_compat_pickle": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_compat_pickle.py",
+    "pickle": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pickle.py",
+    "numpy._core._methods": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py",
+    "numpy._core.fromnumeric": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py",
+    "numpy._core.shape_base": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/shape_base.py",
+    "numpy._core._ufunc_config": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_ufunc_config.py",
+    "numpy._core._asarray": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_asarray.py",
+    "numpy._core.arrayprint": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/arrayprint.py",
+    "numpy._core.numeric": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py",
+    "numpy._core.einsumfunc": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/einsumfunc.py",
+    "numpy._core.function_base": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/function_base.py",
+    "numpy._core.getlimits": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/getlimits.py",
+    "numpy._core.memmap": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/memmap.py",
+    "numpy._core.records": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/records.py",
+    "numpy._core._add_newdocs": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_add_newdocs.py",
+    "numpy._core._add_newdocs_scalars": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_add_newdocs_scalars.py",
+    "numpy._core._dtype": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_dtype.py",
+    "numpy._core._dtype_ctypes": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_dtype_ctypes.py",
+    "ctypes._endian": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ctypes/_endian.py",
+    "ctypes": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ctypes/__init__.py",
+    "numpy._core._internal": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_internal.py",
+    "numpy._pytesttester": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_pytesttester.py",
+    "numpy._core": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/__init__.py",
+    "numpy.__config__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/__config__.py",
+    "typing": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/typing.py",
+    "numpy._typing._nbit_base": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nbit_base.py",
+    "numpy._typing._nested_sequence": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nested_sequence.py",
+    "numpy._typing._shape": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_shape.py",
+    "numpy._typing._array_like": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_array_like.py",
+    "numpy._typing._char_codes": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_char_codes.py",
+    "numpy._typing._dtype_like": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_dtype_like.py",
+    "numpy._typing._nbit": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_nbit.py",
+    "numpy._typing._scalars": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_scalars.py",
+    "numpy._typing._ufunc": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/_ufunc.py",
+    "numpy._typing": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_typing/__init__.py",
+    "numpy.lib._array_utils_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_array_utils_impl.py",
+    "numpy.lib._stride_tricks_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_stride_tricks_impl.py",
+    "numpy.lib._twodim_base_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_twodim_base_impl.py",
+    "numpy.lib.array_utils": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/array_utils.py",
+    "numpy.linalg._umath_linalg": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so",
+    "numpy.linalg._linalg": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py",
+    "numpy.linalg": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/__init__.py",
+    "numpy.matrixlib.defmatrix": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/matrixlib/defmatrix.py",
+    "numpy.matrixlib": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/matrixlib/__init__.py",
+    "numpy.lib._histograms_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_histograms_impl.py",
+    "numpy.lib._function_base_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py",
+    "numpy.lib._index_tricks_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_index_tricks_impl.py",
+    "numpy.lib._arraypad_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arraypad_impl.py",
+    "numpy.lib._arraysetops_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py",
+    "numpy.lib._arrayterator_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_arrayterator_impl.py",
+    "numpy.lib._nanfunctions_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py",
+    "platform": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/platform.py",
+    "numpy.lib._utils_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_utils_impl.py",
+    "numpy.lib._format_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_format_impl.py",
+    "numpy.lib.format": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/format.py",
+    "numpy.lib._datasource": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_datasource.py",
+    "numpy.lib._iotools": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_iotools.py",
+    "numpy.lib._npyio_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py",
+    "numpy.lib._ufunclike_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_ufunclike_impl.py",
+    "numpy.lib._type_check_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_type_check_impl.py",
+    "numpy.lib._polynomial_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_polynomial_impl.py",
+    "numpy.lib._shape_base_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_shape_base_impl.py",
+    "numpy.lib._version": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_version.py",
+    "numpy.lib.introspect": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/introspect.py",
+    "numpy.lib.mixins": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/mixins.py",
+    "numpy.lib.npyio": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/npyio.py",
+    "numpy.lib._scimath_impl": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/_scimath_impl.py",
+    "numpy.lib.scimath": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/scimath.py",
+    "numpy.lib.stride_tricks": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/stride_tricks.py",
+    "numpy.lib": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/lib/__init__.py",
+    "numpy._array_api_info": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_array_api_info.py",
+    "numpy": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/__init__.py"
+  },
+  "final_mapped_files": [
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/bin/python3.12",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy.libs/libgfortran-83c28eba-b4027c22.so.5.0.0",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-017048f4.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so",
+    "/usr/lib/locale/C.utf8/LC_CTYPE",
+    "/usr/lib/locale/locale-archive",
+    "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6",
+    "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+    "/usr/lib/x86_64-linux-gnu/libm.so.6",
+    "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+    "/usr/lib/x86_64-linux-gnu/librt.so.1",
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+    "/usr/lib/x86_64-linux-gnu/libutil.so.1",
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1"
+  ],
+  "new_mapped_files_after_stress": [],
+  "final_payload_fingerprints": [
+    "46657d68eb9ba2c486437f6ec9f4c48b02d993ece010c14e5e44102dce991ebc",
+    "ea03a7c002c39cbf4f1be054f3216363cfa2e173002c7ae37915a4ccf17a27ef",
+    "f623f4418f1db60a555c7171a190c31161cfaf762c2e0b0850d646ad9168ba2e"
+  ],
+  "specialized_deepcopy_list_disassembly": "191           0 RESUME                   0\n\n192           2 BUILD_LIST               0\n              4 STORE_FAST__LOAD_FAST     3 (y)\n\n193           6 LOAD_FAST__LOAD_FAST     3 (y)\n              8 LOAD_FAST                1 (memo)\n             10 LOAD_GLOBAL_BUILTIN      1 (NULL + id)\n             12 CACHE                    0 (counter: 832)\n             14 CACHE                    0 (index: 27)\n             16 CACHE                    0 (module_keys_version: 150)\n             18 CACHE                    0 (builtin_keys_version: 27)\n             20 LOAD_FAST                0 (x)\n             22 CALL_NO_KW_BUILTIN_O     1\n             24 CACHE                    0 (counter: 832)\n             26 CACHE                    0 (func_version: 0)\n             28 CACHE                    0\n             30 STORE_SUBSCR_DICT\n             32 CACHE                    0 (counter: 832)\n\n194          34 LOAD_FAST                3 (y)\n             36 LOAD_ATTR                2 (append)\n             38 CACHE                    0 (counter: 11644)\n             40 CACHE                    0 (version: 0)\n             42 CACHE                    0\n             44 CACHE                    0 (keys_version: 0)\n             46 CACHE                    0\n             48 CACHE                    0 (descr: 0)\n             50 CACHE                    0\n             52 CACHE                    0\n             54 CACHE                    0\n             56 STORE_FAST__LOAD_FAST     4 (append)\n\n195          58 LOAD_FAST                0 (x)\n             60 GET_ITER\n        >>   62 FOR_ITER_LIST           17 (to 100)\n             64 CACHE                    0 (counter: 832)\n             66 STORE_FAST               5 (a)\n\n196          68 PUSH_NULL\n             70 LOAD_FAST                4 (append)\n             72 PUSH_NULL\n             74 LOAD_FAST__LOAD_FAST     2 (deepcopy)\n             76 LOAD_FAST__LOAD_FAST     5 (a)\n             78 LOAD_FAST                1 (memo)\n             80 CALL_PY_WITH_DEFAULTS     2\n             82 CACHE                    0 (counter: 832)\n             84 CACHE                    0 (func_version: 1507)\n             86 CACHE                    0\n             88 CALL_NO_KW_BUILTIN_O     1\n             90 CACHE                    0 (counter: 832)\n             92 CACHE                    0 (func_version: 0)\n             94 CACHE                    0\n             96 POP_TOP\n             98 JUMP_BACKWARD           19 (to 62)\n\n195     >>  100 END_FOR\n\n197         102 LOAD_FAST                3 (y)\n            104 RETURN_VALUE\n",
+  "specialized_deepcopy_dict_disassembly": "217           0 RESUME                   0\n\n218           2 BUILD_MAP                0\n              4 STORE_FAST__LOAD_FAST     3 (y)\n\n219           6 LOAD_FAST__LOAD_FAST     3 (y)\n              8 LOAD_FAST                1 (memo)\n             10 LOAD_GLOBAL_BUILTIN      1 (NULL + id)\n             12 CACHE                    0 (counter: 832)\n             14 CACHE                    0 (index: 27)\n             16 CACHE                    0 (module_keys_version: 150)\n             18 CACHE                    0 (builtin_keys_version: 27)\n             20 LOAD_FAST                0 (x)\n             22 CALL_NO_KW_BUILTIN_O     1\n             24 CACHE                    0 (counter: 832)\n             26 CACHE                    0 (func_version: 0)\n             28 CACHE                    0\n             30 STORE_SUBSCR_DICT\n             32 CACHE                    0 (counter: 832)\n\n220          34 LOAD_FAST                0 (x)\n             36 LOAD_ATTR_METHOD_NO_DICT     3 (NULL|self + items)\n             38 CACHE                    0 (counter: 832)\n             40 CACHE                    0 (version: 30)\n             42 CACHE                    0\n             44 CACHE                    0 (keys_version: 0)\n             46 CACHE                    0\n             48 CACHE                    0 (descr: 139647765400176)\n             50 CACHE                    0\n             52 CACHE                    0\n             54 CACHE                    0\n             56 CALL_NO_KW_METHOD_DESCRIPTOR_NOARGS     0\n             58 CACHE                    0 (counter: 832)\n             60 CACHE                    0 (func_version: 0)\n             62 CACHE                    0\n             64 GET_ITER\n        >>   66 FOR_ITER                24 (to 118)\n             68 CACHE                    0 (counter: 16588)\n             70 UNPACK_SEQUENCE_TWO_TUPLE     2\n             72 CACHE                    0 (counter: 832)\n             74 STORE_FAST__STORE_FAST     4 (key)\n             76 STORE_FAST               5 (value)\n\n221          78 PUSH_NULL\n             80 LOAD_FAST__LOAD_FAST     2 (deepcopy)\n             82 LOAD_FAST__LOAD_FAST     5 (value)\n             84 LOAD_FAST                1 (memo)\n             86 CALL_PY_WITH_DEFAULTS     2\n             88 CACHE                    0 (counter: 832)\n             90 CACHE                    0 (func_version: 1507)\n             92 CACHE                    0\n             94 LOAD_FAST                3 (y)\n             96 PUSH_NULL\n             98 LOAD_FAST__LOAD_FAST     2 (deepcopy)\n            100 LOAD_FAST__LOAD_FAST     4 (key)\n            102 LOAD_FAST                1 (memo)\n            104 CALL_PY_WITH_DEFAULTS     2\n            106 CACHE                    0 (counter: 832)\n            108 CACHE                    0 (func_version: 1507)\n            110 CACHE                    0\n            112 STORE_SUBSCR_DICT\n            114 CACHE                    0 (counter: 832)\n            116 JUMP_BACKWARD           26 (to 66)\n\n220     >>  118 END_FOR\n\n222         120 LOAD_FAST                3 (y)\n            122 RETURN_VALUE\n"
+}

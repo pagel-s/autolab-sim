@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "scope": "Seven CPU-only driver admission/selection/ackclock fixture tests in each runtime; no native room, servicecall or fullsuitequalification",
+  "source_sha256": {
+    "integrations/arena/qualify_native_source_scientist_v1.py": "d8dc1deda4849c43358941475b479376dccbfd81d7c7b58a9eb2680aa74b3f2d",
+    "tests/test_native_source_scientist_driver_v1.py": "8202fe9c198ab6cfcecf4d0f618bca28ffb2e549ad46ddb1feda07f06be4278d"
+  },
+  "sources_unchanged": true,
+  "runtimes": [
+    {
+      "runtime": "cpu",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+        "-X",
+        "faulthandler",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_source_scientist_driver_v1.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 1.2565521930227987,
+      "stdout_sha256": "6f1e0576a4ff514934ae3251707d43a7533f59caf35887cef197f652216b4781"
+    },
+    {
+      "runtime": "native",
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/bin/python",
+        "-X",
+        "faulthandler",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_source_scientist_driver_v1.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 1.2350592000002507,
+      "stdout_sha256": "348c92fc7f1bf840ad710aa72e7ca20bbf9a8600937ebb877afd3d01e5f909df"
+    }
+  ],
+  "native_physics_qualified": false,
+  "actual_model_run_qualified": false,
+  "prior_test_fixture_failures": [
+    "attempt001 erroneousbindingfieldmass_kg;actualrecorded_mass_kg",
+    "secondfixtureexpectedacceptkindomitted retained requested_action"
+  ]
+}

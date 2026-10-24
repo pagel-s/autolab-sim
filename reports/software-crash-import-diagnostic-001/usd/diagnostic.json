@@ -1,0 +1,1006 @@
+{
+  "status": "completed_without_reproduction",
+  "scope": "Import-only native-extension groups followed by plain-container deepcopy stress. No application imports or computation on a GPU.",
+  "group": "usd",
+  "root_cause_identified": false,
+  "interpreter_bug_established": false,
+  "application_bug_established": false,
+  "repair_established": false,
+  "full_software_qualified": false,
+  "iterations": 6574,
+  "progress": [
+    {
+      "iterations": 250,
+      "seconds": 0.7969654639891814
+    },
+    {
+      "iterations": 500,
+      "seconds": 1.5538586789916735
+    },
+    {
+      "iterations": 750,
+      "seconds": 2.3107772849907633
+    },
+    {
+      "iterations": 1000,
+      "seconds": 3.0720434699906036
+    },
+    {
+      "iterations": 1250,
+      "seconds": 3.8315927069925237
+    },
+    {
+      "iterations": 1500,
+      "seconds": 4.573559504002333
+    },
+    {
+      "iterations": 1750,
+      "seconds": 5.336687567993067
+    },
+    {
+      "iterations": 2000,
+      "seconds": 6.082281896000495
+    },
+    {
+      "iterations": 2250,
+      "seconds": 6.823284051002702
+    },
+    {
+      "iterations": 2500,
+      "seconds": 7.5721328890067525
+    },
+    {
+      "iterations": 2750,
+      "seconds": 8.32948558399221
+    },
+    {
+      "iterations": 3000,
+      "seconds": 9.078808099002345
+    },
+    {
+      "iterations": 3250,
+      "seconds": 9.843049532006262
+    },
+    {
+      "iterations": 3500,
+      "seconds": 10.613918133982224
+    },
+    {
+      "iterations": 3750,
+      "seconds": 11.382079267001245
+    },
+    {
+      "iterations": 4000,
+      "seconds": 12.15154380700551
+    },
+    {
+      "iterations": 4250,
+      "seconds": 12.922350851004012
+    },
+    {
+      "iterations": 4500,
+      "seconds": 13.686425958992913
+    },
+    {
+      "iterations": 4750,
+      "seconds": 14.454252580995671
+    },
+    {
+      "iterations": 5000,
+      "seconds": 15.225736528984271
+    },
+    {
+      "iterations": 5250,
+      "seconds": 15.992854955984512
+    },
+    {
+      "iterations": 5500,
+      "seconds": 16.758649314986542
+    },
+    {
+      "iterations": 5750,
+      "seconds": 17.5249625830038
+    },
+    {
+      "iterations": 6000,
+      "seconds": 18.271890926000196
+    },
+    {
+      "iterations": 6250,
+      "seconds": 19.02464360598242
+    },
+    {
+      "iterations": 6500,
+      "seconds": 19.77973739398294
+    }
+  ],
+  "gpu_execution_performed": false,
+  "environment": {
+    "PYTHONMALLOC": "debug",
+    "MALLOC_CHECK_": "3",
+    "PYTHONPATH": "",
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "runtime": {
+    "version": "3.12.14 (main, Sep 24 2026, 17:57:43) [Clang 22.1.3 ]",
+    "executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+    "base_executable": "/home/sebastian/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+    "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=1, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+    "prefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu",
+    "base_prefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu",
+    "executable_sha256": "edffa803e5c4d73a1357f7f2c6c9fd38e9693712b2c06793e6a5e5cc1090d03a"
+  },
+  "config": {
+    "CONFIG_ARGS": "'--build=x86_64-unknown-linux-gnu' '--host=x86_64-unknown-linux-gnu' '--prefix=/install' '--with-openssl=/tools/deps' '--with-system-expat' '--with-system-libmpdec' '--without-ensurepip' '--with-readline=editline' 'MODULE_BUILDTYPE=static' '--enable-loadable-sqlite-extensions' '--enable-static-libpython-for-interpreter' '--enable-shared' '--enable-optimizations' '--enable-bolt' '--with-lto=full' '--with-build-python=/tools/host/bin/python3.12' '--with-dbmliborder=bdb' 'build_alias=x86_64-unknown-linux-gnu' 'host_alias=x86_64-unknown-linux-gnu' 'PKG_CONFIG=pkg-config --static' 'PKG_CONFIG_PATH=/tools/deps/share/pkgconfig:/tools/deps/lib/pkgconfig' 'CC=clang' 'CFLAGS= -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC ' 'LDFLAGS= -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1 -Wl,--exclude-libs,ALL' 'CPPFLAGS= -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC ' 'PROFILE_TASK=-m test --pgo -j 4' 'BOLT_COMMON_FLAGS=-update-debug-sections -skip-funcs=RC4_options/1,sha256_update/.*,sha512_update/.*,PyBlake2_blake2b_compress/.*,PyBlake2_blake2s_compress/.*,update_block.*' 'BOLT_APPLY_FLAGS=-update-debug-sections -skip-funcs=RC4_options/1,sha256_update/.*,sha512_update/.*,PyBlake2_blake2b_compress/.*,PyBlake2_blake2s_compress/.*,update_block.* -reorder-blocks=ext-tsp -reorder-functions=cdsort -split-functions -split-strategy=cdsplit -icf=safe -inline-all -split-eh -reorder-functions-use-hot-size -peepholes=none -jump-tables=aggressive -inline-ap -indirect-call-promotion=all -dyno-stats -frame-opt=hot' 'PANEL_CFLAGS=' 'PANEL_LIBS=-lpanelw -lncursesw'",
+    "PY_CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC",
+    "PY_LDFLAGS": "-Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1 -Wl,--exclude-libs,ALL",
+    "CC": "cc -pthread",
+    "Py_DEBUG": 0,
+    "WITH_PYMALLOC": 1
+  },
+  "before_import_modules": {
+    "_frozen_importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "_frozen_importlib_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "zipimport": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py",
+    "codecs": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py",
+    "encodings.aliases": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py",
+    "encodings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py",
+    "encodings.utf_8": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py",
+    "abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py",
+    "io": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py",
+    "__main__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001/driver.py",
+    "stat": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py",
+    "_collections_abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py",
+    "genericpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py",
+    "posixpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os.path": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py",
+    "types": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py",
+    "operator": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py",
+    "keyword": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py",
+    "reprlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py",
+    "collections": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py",
+    "functools": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py",
+    "enum": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py",
+    "re._constants": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py",
+    "re._parser": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py",
+    "re._casefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py",
+    "re._compiler": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py",
+    "copyreg": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py",
+    "re": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py",
+    "json.scanner": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py",
+    "json.decoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py",
+    "json.encoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py",
+    "json": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py",
+    "_weakrefset": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py",
+    "weakref": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py",
+    "copy": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py",
+    "hashlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py",
+    "threading": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py",
+    "sysconfig": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py",
+    "collections.abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py",
+    "token": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py",
+    "tokenize": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py",
+    "linecache": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py",
+    "textwrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py",
+    "contextlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py",
+    "traceback": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/traceback.py",
+    "opcode": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py",
+    "dis": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py",
+    "importlib._bootstrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "importlib._bootstrap_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "warnings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py",
+    "importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py",
+    "fnmatch": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py",
+    "ntpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py",
+    "urllib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py",
+    "ipaddress": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py",
+    "urllib.parse": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py",
+    "pathlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py",
+    "_sysconfigdata__linux_x86_64-linux-gnu": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py"
+  },
+  "explicit_site_packages": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages",
+  "sys_path": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001",
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python312.zip",
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12",
+    "/home/sebastian/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/lib-dynload"
+  ],
+  "declared_import_order": [
+    "pxr.Usd",
+    "pxr.UsdGeom",
+    "pxr.UsdPhysics"
+  ],
+  "import_events": [
+    {
+      "module": "pxr.Usd",
+      "wall_seconds": 0.06395493901800364,
+      "file": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/__init__.py",
+      "version": null
+    },
+    {
+      "module": "pxr.UsdGeom",
+      "wall_seconds": 0.006098125013522804,
+      "file": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/__init__.py",
+      "version": null
+    },
+    {
+      "module": "pxr.UsdPhysics",
+      "wall_seconds": 0.010708236019127071,
+      "file": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/__init__.py",
+      "version": null
+    }
+  ],
+  "after_import_modules": {
+    "_frozen_importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "_frozen_importlib_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "zipimport": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py",
+    "codecs": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py",
+    "encodings.aliases": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py",
+    "encodings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py",
+    "encodings.utf_8": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py",
+    "abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py",
+    "io": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py",
+    "__main__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001/driver.py",
+    "stat": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py",
+    "_collections_abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py",
+    "genericpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py",
+    "posixpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os.path": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py",
+    "types": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py",
+    "operator": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py",
+    "keyword": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py",
+    "reprlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py",
+    "collections": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py",
+    "functools": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py",
+    "enum": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py",
+    "re._constants": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py",
+    "re._parser": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py",
+    "re._casefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py",
+    "re._compiler": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py",
+    "copyreg": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py",
+    "re": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py",
+    "json.scanner": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py",
+    "json.decoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py",
+    "json.encoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py",
+    "json": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py",
+    "_weakrefset": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py",
+    "weakref": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py",
+    "copy": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py",
+    "hashlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py",
+    "threading": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py",
+    "sysconfig": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py",
+    "collections.abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py",
+    "token": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py",
+    "tokenize": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py",
+    "linecache": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py",
+    "textwrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py",
+    "contextlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py",
+    "traceback": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/traceback.py",
+    "opcode": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py",
+    "dis": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py",
+    "importlib._bootstrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "importlib._bootstrap_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "warnings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py",
+    "importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py",
+    "fnmatch": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py",
+    "ntpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py",
+    "urllib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py",
+    "ipaddress": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py",
+    "urllib.parse": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py",
+    "pathlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py",
+    "_sysconfigdata__linux_x86_64-linux-gnu": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py",
+    "platform": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/platform.py",
+    "ast": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ast.py",
+    "importlib.machinery": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/machinery.py",
+    "inspect": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/inspect.py",
+    "pxr.Tf._tf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/_tf.so",
+    "pxr.Tf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/__init__.py",
+    "pxr.Trace._trace": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Trace/_trace.so",
+    "pxr.Trace": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Trace/__init__.py",
+    "pxr.Work._work": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Work/_work.so",
+    "pxr.Work": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Work/__init__.py",
+    "pxr.Plug._plug": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Plug/_plug.so",
+    "pxr.Plug": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Plug/__init__.py",
+    "pxr.Gf._gf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Gf/_gf.so",
+    "pxr.Gf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Gf/__init__.py",
+    "pxr.Vt._vt": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Vt/_vt.so",
+    "pxr.Vt": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Vt/__init__.py",
+    "pxr.Ar._ar": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ar/_ar.so",
+    "pxr.Ar": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ar/__init__.py",
+    "pxr.Kind._kind": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Kind/_kind.so",
+    "pxr.Kind": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Kind/__init__.py",
+    "pxr.Ts._ts": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ts/_ts.so",
+    "pxr.Ts": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ts/__init__.py",
+    "pxr.Sdf._sdf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdf/_sdf.so",
+    "pxr.Sdf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdf/__init__.py",
+    "pxr.Pcp._pcp": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Pcp/_pcp.so",
+    "pxr.Pcp": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Pcp/__init__.py",
+    "pxr.Usd._usd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/_usd.so",
+    "pxr.Usd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/__init__.py",
+    "pxr.UsdGeom._usdGeom": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/_usdGeom.so",
+    "pxr.UsdGeom": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/__init__.py",
+    "pxr.Sdr._sdr": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdr/_sdr.so",
+    "pxr.Sdr": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdr/__init__.py",
+    "pxr.UsdShade._usdShade": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdShade/_usdShade.so",
+    "pxr.UsdShade": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdShade/__init__.py",
+    "pxr.UsdPhysics._usdPhysics": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/_usdPhysics.so",
+    "pxr.UsdPhysics": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/__init__.py"
+  },
+  "pinned_imported_files": {
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/bin/python3.12": {
+      "sha256": "edffa803e5c4d73a1357f7f2c6c9fd38e9693712b2c06793e6a5e5cc1090d03a",
+      "size_bytes": 30964240
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py": {
+      "sha256": "d4945c8410c4bab351741b04bca3de066f7c27ed7e38df89e206a96617102ffb",
+      "size_bytes": 32089
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py": {
+      "sha256": "616f2d8ec4afc7f0d40c83a5c35f569dc00b4608209dacac9ac9a6cf573b9204",
+      "size_bytes": 51258
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py": {
+      "sha256": "91895a451d06e9f521a1171b31b9b19bc9740f35af00d4fa106338ab7167c9ac",
+      "size_bytes": 5893
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py": {
+      "sha256": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287",
+      "size_bytes": 6538
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ast.py": {
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d",
+      "size_bytes": 64452
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py": {
+      "sha256": "7b7839e53a77961153240aecfe11edc8054d05b1dedd83894450dae21ec05785",
+      "size_bytes": 36870
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py": {
+      "sha256": "7fdb04dd248ab37909f46d2085bfee56b32d7e91e49ad3a2fad99c453295659b",
+      "size_bytes": 52378
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py": {
+      "sha256": "9cb4208f99128a0489b6c8e6c61637617dd7d4250c59e065491957eda084dd10",
+      "size_bytes": 119
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py": {
+      "sha256": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6",
+      "size_bytes": 27637
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py": {
+      "sha256": "cbd25547933176fcf6bb05c2adc9f4796d15ac20b9b82dcf890daea7203daeab",
+      "size_bytes": 8412
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py": {
+      "sha256": "c8eda41f05c6bf95a4da4726a530409d2485ae060b8d019b3a8034389a15d3e9",
+      "size_bytes": 7614
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py": {
+      "sha256": "44c0b389c96124d8fb5cb0bc41c7a2aa7a6848ef4001b4000dcbd858efa4a1a2",
+      "size_bytes": 30227
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py": {
+      "sha256": "78c4744d407690f321565488710b5aaf6486b5afa8d185637aa1e7633ab59cd8",
+      "size_bytes": 5884
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py": {
+      "sha256": "6fdcc49ba23a0203ae6cf28e608f8e6297d7c4d77d52e651db3cb49b9564c6d2",
+      "size_bytes": 15677
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py": {
+      "sha256": "ba0cac060269583523ca9506473a755203037c57d466a11aa89a30a5f6756f3d",
+      "size_bytes": 1005
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py": {
+      "sha256": "f35e542d8c4c1d2b5e910138d726fa48774925f3c4dc5462793ebcb66aa55501",
+      "size_bytes": 81540
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py": {
+      "sha256": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+      "size_bytes": 5999
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py": {
+      "sha256": "de4a1d37c795e2a065124b5c49357893433bc6bb111b41277ccc9930ef08d4c9",
+      "size_bytes": 37940
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py": {
+      "sha256": "2b0b35d2206778af4081cf81dd9b513876e72c35a55bec941402e1fa62b1f1aa",
+      "size_bytes": 5572
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py": {
+      "sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab",
+      "size_bytes": 9349
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py": {
+      "sha256": "d540b5ac137fcb3e26a8d5f2939649e34373c6685f98a30a9f682cf231be5854",
+      "size_bytes": 4784
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py": {
+      "sha256": "d112d54b7831cf4a818d4841d5ff8003b54df220a6dabafa61f67d7c7a5603f7",
+      "size_bytes": 57057
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py": {
+      "sha256": "e6ad72f3f0f9b65c99ab52598cd02ab748511dcdce1dd51f18dace9be9a680c6",
+      "size_bytes": 69428
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/machinery.py": {
+      "sha256": "d045cd7ecf2a12b6ecbfbef79eb114e87ef2ebd756f5b705f73e6f3266e3dede",
+      "size_bytes": 880
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/inspect.py": {
+      "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75",
+      "size_bytes": 127125
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py": {
+      "sha256": "7cec3cb8ac004058dd0a5af246e6d950fb59c7ddd0058fda48bcb3fcb98d8822",
+      "size_bytes": 3582
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py": {
+      "sha256": "ba8d3389ff084fcb232b48204ec04f2b3ea4bd0eadf7b18c814947d185de2c64",
+      "size_bytes": 81414
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py": {
+      "sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5",
+      "size_bytes": 14020
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py": {
+      "sha256": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6",
+      "size_bytes": 12525
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py": {
+      "sha256": "52bfb1b66029cc70fa3bd7fe11df9f2e03922d413407a341b387a22c987f24f8",
+      "size_bytes": 16075
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py": {
+      "sha256": "572958017eae8842eeddd0e3d18d3c56cc0a197348224915e1d87ce937841764",
+      "size_bytes": 2434
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py": {
+      "sha256": "18c2be738c04ad20ad375f6a71db34b3823c7f40b0340f5294d0e89f3c9b093b",
+      "size_bytes": 1073
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py": {
+      "sha256": "9eb9194707991b49f9fea67a5222b0e6a0e49c865cdffc69fbc80a1f829e77fb",
+      "size_bytes": 5800
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py": {
+      "sha256": "6c0d55ee892f98ef87b1ed3c50c9dfc7e267a98d2db47e08d3dc67529af56725",
+      "size_bytes": 30404
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py": {
+      "sha256": "192f6008508f28d3273bff42eaea9b01c8394dab1607cd36aea778bdd166c3a6",
+      "size_bytes": 13174
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py": {
+      "sha256": "b2af20f67667203c1730e686cc5d0427becc94db4c97f1d3efe3ed2158473f6a",
+      "size_bytes": 10965
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py": {
+      "sha256": "54c43a1fc69c979c70d8f7d097174cee163bfe59937723ee353043dd4a0211e1",
+      "size_bytes": 40821
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py": {
+      "sha256": "10ba48ae8063cfe7589436041d0d4628c05f427c7709cf8e75e486f8930cc32c",
+      "size_bytes": 51052
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/platform.py": {
+      "sha256": "f5ff83f15c841792be42709a6710dc8d7a9f72791c1ae4cad719b1fb0abe0a05",
+      "size_bytes": 43388
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py": {
+      "sha256": "03825681086638649a43480954f7f6a16b4da3bd41ece956864ae96e4f795cd9",
+      "size_bytes": 17356
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py": {
+      "sha256": "8ff3c37c63b917fcf8dc8d50993a502292a3dc159e41de4f4018c72a53d1c07b",
+      "size_bytes": 16315
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py": {
+      "sha256": "1b12d9136f23db6c3f6f26053fefc15ca964b886838c7b9c1fabf8d2efc1e5c8",
+      "size_bytes": 5444
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py": {
+      "sha256": "c75620761098a70ed75b9accef63ef2881d8abb6d4e5cbfd10074bd165eefe4d",
+      "size_bytes": 26399
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py": {
+      "sha256": "fa4fdb200f238f9e7817b63892b0d69833d8165134801e775e10cc113348a375",
+      "size_bytes": 5930
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py": {
+      "sha256": "a51a85b37cf3f44ba7ff25754da5f31306e4ccfa6eb3c017f9d37bdf4e770840",
+      "size_bytes": 41201
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py": {
+      "sha256": "e177bc70da83a7fbcde6fd261dc15da34e8a20873b1cccd4f9a1f8f27cca3779",
+      "size_bytes": 7148
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py": {
+      "sha256": "052af0327eae6941b69b05c088b3e748f79995635f80ac4cc7125eb333eb4c77",
+      "size_bytes": 5485
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py": {
+      "sha256": "ce56212ba89be181fb90fe62496e6d2e436befaf2dffd10e87ce37d1685271a8",
+      "size_bytes": 31850
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py": {
+      "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+      "size_bytes": 19718
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py": {
+      "sha256": "846f450ae794e4aab823a163f8c71d27751148af33e91dd3de886686a4e8ebfb",
+      "size_bytes": 60200
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py": {
+      "sha256": "1a4d994ce9744f4bfe2d964fc24d112a1e76796a08c2e45a2d73c82a8587f922",
+      "size_bytes": 2511
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py": {
+      "sha256": "026f566ac63e60d69c8185a3880831b657accc5eac984fadf271fc99a5e5825d",
+      "size_bytes": 21570
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/traceback.py": {
+      "sha256": "2c44af2848836d9af0c7b3547469695cd22586c64274d362eafcf466af284bd6",
+      "size_bytes": 46393
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py": {
+      "sha256": "345474ef027a1273f353da9bdc1f7c18f65335e72e681bcc0376774cc51f2405",
+      "size_bytes": 10993
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py": {
+      "sha256": "e6af7f475262f1de335bb2e41e26adb94d6103977cf5fe1ddc430dc6a3b1623f",
+      "size_bytes": 45676
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py": {
+      "sha256": "6405e281882932205eae641b2d31fba7776f94517a206d289465a1caffbf310e",
+      "size_bytes": 21909
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py": {
+      "sha256": "56f8d313fb74019e53eb9287400702fbce788b7fe30e097b0b6e06296f3f080c",
+      "size_bytes": 21513
+    },
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py": {
+      "sha256": "a96f1d7a7b6aaf421a3cf382b94b1422f4f0ad452fdd0bb61d635b560d7a4e91",
+      "size_bytes": 27840
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001/driver.py": {
+      "sha256": "6697ba5be6405d0b402a0a55d0c98029aac4cdfe027b6300f4ed8835f0e03552",
+      "size_bytes": 6031
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ar/__init__.py": {
+      "sha256": "296d06c2e8bcadecfd1e622b19a3354b5af5b951fa2881e89974fcc0d9a02747",
+      "size_bytes": 185
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ar/_ar.so": {
+      "sha256": "5cb4d67f521df3284892a2b57757f1bd88df6846a5197957f4d9a07e980f465a",
+      "size_bytes": 602648
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Gf/__init__.py": {
+      "sha256": "01dd802e1595abbabe0dd412e659594634438c2a677a69192081a81b03fc29bf",
+      "size_bytes": 290
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Gf/_gf.so": {
+      "sha256": "1c623e31d28970251ac5e11d4e706836e2f47359024f78f1ba456f50e9dcc795",
+      "size_bytes": 7946192
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Kind/__init__.py": {
+      "sha256": "00e7c5b109e9ef6ded009a2fbb1b9ad50528e221180dd5918225e5ba14b9b3e4",
+      "size_bytes": 220
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Kind/_kind.so": {
+      "sha256": "c2c187fb2c0798c5ce9bb1fa8fffecd33177a3389422704c2ba92afa6e7cacd4",
+      "size_bytes": 109800
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Pcp/__init__.py": {
+      "sha256": "7ae835bb24a6f7ab7ff5de3e343145b4847da3e058b0a7609826a945788fd4ce",
+      "size_bytes": 2380
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Pcp/_pcp.so": {
+      "sha256": "3c682add189823dc5396823ee0042662e0ecfc02b406714aec792e5a2f09283a",
+      "size_bytes": 1692568
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Plug/__init__.py": {
+      "sha256": "5973644bc27b47a5584bc0e5421e882bb2aa8c82c2e5e7696619651b99074302",
+      "size_bytes": 253
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Plug/_plug.so": {
+      "sha256": "db1cb265e8c239b6496d8ad8e0d0489f3a1c0896a4865d32ea2022f6703ae5d8",
+      "size_bytes": 571736
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdf/__init__.py": {
+      "sha256": "b15546702661c618a3cbffbb9df044c213dc002b9012efeb791717344811e6af",
+      "size_bytes": 2042
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdf/_sdf.so": {
+      "sha256": "1e2b3ebb4d48ae4f0181768db6528451f5a376aaa4c5ce4410046f008fbbc0f1",
+      "size_bytes": 11345536
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdr/__init__.py": {
+      "sha256": "7e3397c29732d0606f23ec787639d55a7c4fbe38845e1ff5d8bdf92e5ef8371a",
+      "size_bytes": 220
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdr/_sdr.so": {
+      "sha256": "007a8b429c03491f9bc8ccded6d4edfb71066877b4e47dadde0acc45318cf85d",
+      "size_bytes": 1387672
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/__init__.py": {
+      "sha256": "483b9f300080181276c407210be09bba07e2bc43a65ec4a489df05d846226902",
+      "size_bytes": 11069
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/_tf.so": {
+      "sha256": "20270648b0e7d1f06fb9369fa8fd2bd7fcee78ce015d39eb396120077d481631",
+      "size_bytes": 2149112
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Trace/__init__.py": {
+      "sha256": "67a4c20312af7cc9b27356af2d159057007e7a2f820c84251609ed1c2b179975",
+      "size_bytes": 1936
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Trace/_trace.so": {
+      "sha256": "32fe1646b853a612afee89246329677c4f0e7aa1c8d6598533d36404c2a55704",
+      "size_bytes": 452824
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ts/__init__.py": {
+      "sha256": "710edd9c34bf48390beffb18db559040152bc4bf062e07a19eb02c0f9d415086",
+      "size_bytes": 409
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ts/_ts.so": {
+      "sha256": "a5b0cc7986240551865a35282a8fdffedbee4684491c507e7ad17a75627c991b",
+      "size_bytes": 912472
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/__init__.py": {
+      "sha256": "296d06c2e8bcadecfd1e622b19a3354b5af5b951fa2881e89974fcc0d9a02747",
+      "size_bytes": 185
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/_usd.so": {
+      "sha256": "4060f89944aef379a548dfcdf5d998086a9bcb412327c49e87fca2296d64e43d",
+      "size_bytes": 5739520
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/__init__.py": {
+      "sha256": "296d06c2e8bcadecfd1e622b19a3354b5af5b951fa2881e89974fcc0d9a02747",
+      "size_bytes": 185
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/_usdGeom.so": {
+      "sha256": "01508531385d66aafed8a9e8d0b15145a294a3a85663518e489b03fddb580d08",
+      "size_bytes": 3571064
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/__init__.py": {
+      "sha256": "edec069a2e138c7dbf8972092b904e1b94cc57f1390637cfac110a1095a4ef23",
+      "size_bytes": 247
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/_usdPhysics.so": {
+      "sha256": "bc93104b959891c97742770a35125add43c539093d181185867d0b79dfa0083d",
+      "size_bytes": 5175064
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdShade/__init__.py": {
+      "sha256": "296d06c2e8bcadecfd1e622b19a3354b5af5b951fa2881e89974fcc0d9a02747",
+      "size_bytes": 185
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdShade/_usdShade.so": {
+      "sha256": "86c8f86697f5ae2c8b15df332790ac2db755376d71113a06d2fc65acd2bd7cf0",
+      "size_bytes": 1918840
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Vt/__init__.py": {
+      "sha256": "37cd73fd76692b7d5faff0d6f7a379f6145f26727223b66683c5266442a4cdee",
+      "size_bytes": 1172
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Vt/_vt.so": {
+      "sha256": "b5e1eb9903502ada0013023bd49a7ec9d26739f121f5f9b6b28a6b105aa3c6d3",
+      "size_bytes": 15733624
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Work/__init__.py": {
+      "sha256": "63a1055e72270cdc8950065894294fa25ebbcea2d9f59c4e37d92f75a1e4c9dc",
+      "size_bytes": 268
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Work/_work.so": {
+      "sha256": "448a326e81183a85d886e0f56d2b586df281db0bdf438c2fb1cbf1ec18491b5a",
+      "size_bytes": 35488
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libtbb.so.12": {
+      "sha256": "505b0a6b53ab2933c3065ca171171ac70dfeb403de3bf3619a3c7fced9ce79b6",
+      "size_bytes": 293521
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_ar.so": {
+      "sha256": "5dbe0d426926fd7d1fea62eac81b7689426d2f41af8cf80dc00f4c48870a8425",
+      "size_bytes": 319928
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_arch.so": {
+      "sha256": "8e6af8426b5a55d6fd1f1eda38eac3e8d3d8b15550675d43e3fe6744c5802ef5",
+      "size_bytes": 292720
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_gf.so": {
+      "sha256": "47880dda8edb94407d72a17b956baf8e3ca51f03c333d0aef967de057414ec1d",
+      "size_bytes": 694736
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_js.so": {
+      "sha256": "8f2471bea702d5a14966ebaa76c6c1bf82787034ea25c3259b69869e6fd0e807",
+      "size_bytes": 216240
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_kind.so": {
+      "sha256": "6586ff89172c872faa5cd05d73a77e8c1e92a1479f1f565a2663eef41845393d",
+      "size_bytes": 56168
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_pcp.so": {
+      "sha256": "10b34f7de59740f0116d89b2d26749d893e9f8b02021e39ef61cf340138eed07",
+      "size_bytes": 2238360
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_plug.so": {
+      "sha256": "8414947097768d349dc2a7508e59e6f0dcba67dec44bc1b9af0e8c8f507e112c",
+      "size_bytes": 428192
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_python.so": {
+      "sha256": "06553e67f404de1b63a1711228ce3377ec87e6900552f7ce368afe9fa2c11572",
+      "size_bytes": 315120
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_sdf.so": {
+      "sha256": "602d6a2459879493c7c423d477eaacb63b150185f6e987b9609f92e536d48b2f",
+      "size_bytes": 11669824
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_sdr.so": {
+      "sha256": "49bb90caa301d7b12c5a2b8336e2dcbf0874cfb52cb2ff9c7a8a31bd2c40ea90",
+      "size_bytes": 805144
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_tf.so": {
+      "sha256": "9fea37d4981e4f77d6027b2862c640bca85e29e9d6ff17cf2d832c5f78be5fa6",
+      "size_bytes": 1515520
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_trace.so": {
+      "sha256": "82d396a19e94a6d870774fb74fc30910e32f3e44a3e1c8ab4c109bfdbe9044ab",
+      "size_bytes": 580920
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_ts.so": {
+      "sha256": "d399d17e7ac8fdb25c5bf3fbfe36ecf84c689c088cadbf06e13c84809b7abebc",
+      "size_bytes": 459848
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_usd.so": {
+      "sha256": "a9e605ee8a49a1a6f6c00e48cd674887ea9c741c05f4d2f344a2f8bbc624da05",
+      "size_bytes": 5937360
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_usdGeom.so": {
+      "sha256": "4199d0719f31a7a67451c8b819cf656bff06bb790d8fa0690b5eec4881199eb0",
+      "size_bytes": 2337080
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_usdPhysics.so": {
+      "sha256": "9f3e9ddfb9e1771a22826c200f99bc363a71ab82063a9159b5a9f8f186a3cb9a",
+      "size_bytes": 1614168
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_usdShade.so": {
+      "sha256": "442aee3978819ff70f7202a696261c8b99e8c48e5ec0e5554db87114faf1e475",
+      "size_bytes": 957880
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_vt.so": {
+      "sha256": "3b442f405ec74db5927fc618bfd171ddcb33ae562301709dcfd8a0ec63e9b239",
+      "size_bytes": 4741472
+    },
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_work.so": {
+      "sha256": "8c0ed4cb1946693ff11a99ebf6b0644dc2ae225135c67e798b29c0f9f39ed2cb",
+      "size_bytes": 97432
+    },
+    "/usr/lib/locale/C.utf8/LC_CTYPE": {
+      "sha256": "40680545df4f92443c15e7c6f51a7fdc9154ebedd9eff1ed5c48437039add365",
+      "size_bytes": 369120
+    },
+    "/usr/lib/locale/locale-archive": {
+      "sha256": "dc0d80629dd3c805aff420244f479eefb5f8a0c096a0eb30763961a080149c8a",
+      "size_bytes": 5727920
+    },
+    "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache": {
+      "sha256": "52c227df9d53248238602c1ddaccd2c8ddc4cc6a61aa45d7c425af590b8806a5",
+      "size_bytes": 27028
+    },
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+      "sha256": "bda779ea9e9ad234f60315477d7cfd0bdde861cd8ddd9df8cdaf62f18c4cec14",
+      "size_bytes": 254864
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "sha256": "85e64f97e348786a8fb4d9f3d52fec289e2fb86bba20f0731dfe61990525e0f7",
+      "size_bytes": 2190608
+    },
+    "/usr/lib/x86_64-linux-gnu/libdl.so.2": {
+      "sha256": "59d725ca30596a9863f4fa2552a7125f834842abc86b40890231c129358965d2",
+      "size_bytes": 14408
+    },
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "sha256": "9d339ecb409578d6a5d587e6c537a8f9589b8a13fefba30d167433a4b5758bee",
+      "size_bytes": 187120
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "sha256": "1c488db6f4fe8cecb72456bc018de000b7a9b539c2994864b0416b5e8371b3d8",
+      "size_bytes": 1198376
+    },
+    "/usr/lib/x86_64-linux-gnu/libpthread.so.0": {
+      "sha256": "1327fc40710691dbd94e88b6cf4efce27fefe8fbb93f7d1164a75b4dccaea696",
+      "size_bytes": 14408
+    },
+    "/usr/lib/x86_64-linux-gnu/librt.so.1": {
+      "sha256": "9f3cc59207bcaaac74aaf7aca961f4816f0f4d945e4bd1c3cb98ec516becf161",
+      "size_bytes": 14624
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35": {
+      "sha256": "5bb0d21308f123b6ad46c6f35b42cedfcb8d6d439a53aa3dae04d880aaffdde3",
+      "size_bytes": 2735712
+    },
+    "/usr/lib/x86_64-linux-gnu/libutil.so.1": {
+      "sha256": "1d5fdfec85a9c4ca1e7a8c3125aac07c92d551b902a02fdd6bbdf8c66c9e4c4a",
+      "size_bytes": 14408
+    }
+  },
+  "input_sha256": {
+    "reports/cfps-transfer-agent-001/initial-public.json": "405b3617c2516b870961df21ddfb4a9be7de62d836a74ff03fb49bd7411f319c",
+    "reports/cfps-transfer-agent-001/transcript.json": "07ad56a0f8100884a0653306ebeb359bc6dcc0a9c67a5b9dbb17d2b2758d9dd8"
+  },
+  "payload_fingerprints": [
+    "46657d68eb9ba2c486437f6ec9f4c48b02d993ece010c14e5e44102dce991ebc",
+    "ea03a7c002c39cbf4f1be054f3216363cfa2e173002c7ae37915a4ccf17a27ef",
+    "f623f4418f1db60a555c7171a190c31161cfaf762c2e0b0850d646ad9168ba2e"
+  ],
+  "iteration_budget_seconds": 20.0,
+  "maximum_iterations": 100000,
+  "deepcopy_calls": 13148,
+  "seconds": 20.010630159988068,
+  "validated_copies": 822,
+  "final_loaded_modules": {
+    "_frozen_importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "_frozen_importlib_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "zipimport": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py",
+    "codecs": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py",
+    "encodings.aliases": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py",
+    "encodings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py",
+    "encodings.utf_8": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py",
+    "abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py",
+    "io": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py",
+    "__main__": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/software-crash-import-diagnostic-001/driver.py",
+    "stat": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py",
+    "_collections_abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py",
+    "genericpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py",
+    "posixpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os.path": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py",
+    "os": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py",
+    "types": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py",
+    "operator": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py",
+    "keyword": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py",
+    "reprlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py",
+    "collections": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py",
+    "functools": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py",
+    "enum": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py",
+    "re._constants": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py",
+    "re._parser": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py",
+    "re._casefix": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py",
+    "re._compiler": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py",
+    "copyreg": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py",
+    "re": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py",
+    "json.scanner": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py",
+    "json.decoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py",
+    "json.encoder": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py",
+    "json": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py",
+    "_weakrefset": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py",
+    "weakref": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py",
+    "copy": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py",
+    "hashlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py",
+    "threading": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py",
+    "sysconfig": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py",
+    "collections.abc": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py",
+    "token": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py",
+    "tokenize": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py",
+    "linecache": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py",
+    "textwrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py",
+    "contextlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py",
+    "traceback": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/traceback.py",
+    "opcode": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py",
+    "dis": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py",
+    "importlib._bootstrap": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py",
+    "importlib._bootstrap_external": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py",
+    "warnings": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py",
+    "importlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py",
+    "fnmatch": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py",
+    "ntpath": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py",
+    "urllib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py",
+    "ipaddress": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py",
+    "urllib.parse": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py",
+    "pathlib": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py",
+    "_sysconfigdata__linux_x86_64-linux-gnu": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py",
+    "platform": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/platform.py",
+    "ast": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ast.py",
+    "importlib.machinery": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/machinery.py",
+    "inspect": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/inspect.py",
+    "pxr.Tf._tf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/_tf.so",
+    "pxr.Tf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/__init__.py",
+    "pxr.Trace._trace": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Trace/_trace.so",
+    "pxr.Trace": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Trace/__init__.py",
+    "pxr.Work._work": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Work/_work.so",
+    "pxr.Work": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Work/__init__.py",
+    "pxr.Plug._plug": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Plug/_plug.so",
+    "pxr.Plug": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Plug/__init__.py",
+    "pxr.Gf._gf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Gf/_gf.so",
+    "pxr.Gf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Gf/__init__.py",
+    "pxr.Vt._vt": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Vt/_vt.so",
+    "pxr.Vt": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Vt/__init__.py",
+    "pxr.Ar._ar": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ar/_ar.so",
+    "pxr.Ar": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ar/__init__.py",
+    "pxr.Kind._kind": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Kind/_kind.so",
+    "pxr.Kind": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Kind/__init__.py",
+    "pxr.Ts._ts": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ts/_ts.so",
+    "pxr.Ts": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ts/__init__.py",
+    "pxr.Sdf._sdf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdf/_sdf.so",
+    "pxr.Sdf": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdf/__init__.py",
+    "pxr.Pcp._pcp": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Pcp/_pcp.so",
+    "pxr.Pcp": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Pcp/__init__.py",
+    "pxr.Usd._usd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/_usd.so",
+    "pxr.Usd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/__init__.py",
+    "pxr.UsdGeom._usdGeom": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/_usdGeom.so",
+    "pxr.UsdGeom": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/__init__.py",
+    "pxr.Sdr._sdr": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdr/_sdr.so",
+    "pxr.Sdr": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdr/__init__.py",
+    "pxr.UsdShade._usdShade": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdShade/_usdShade.so",
+    "pxr.UsdShade": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdShade/__init__.py",
+    "pxr.UsdPhysics._usdPhysics": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/_usdPhysics.so",
+    "pxr.UsdPhysics": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/__init__.py"
+  },
+  "final_mapped_files": [
+    "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/bin/python3.12",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ar/_ar.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Gf/_gf.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Kind/_kind.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Pcp/_pcp.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Plug/_plug.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdf/_sdf.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdr/_sdr.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/_tf.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Trace/_trace.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ts/_ts.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/_usd.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/_usdGeom.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/_usdPhysics.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdShade/_usdShade.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Vt/_vt.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Work/_work.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libtbb.so.12",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_ar.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_arch.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_gf.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_js.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_kind.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_pcp.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_plug.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_python.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_sdf.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_sdr.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_tf.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_trace.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_ts.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_usd.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_usdGeom.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_usdPhysics.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_usdShade.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_vt.so",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/usd_exchange.libs/libusd_work.so",
+    "/usr/lib/locale/C.utf8/LC_CTYPE",
+    "/usr/lib/locale/locale-archive",
+    "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6",
+    "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+    "/usr/lib/x86_64-linux-gnu/libm.so.6",
+    "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+    "/usr/lib/x86_64-linux-gnu/librt.so.1",
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+    "/usr/lib/x86_64-linux-gnu/libutil.so.1"
+  ],
+  "new_mapped_files_after_stress": [],
+  "final_payload_fingerprints": [
+    "46657d68eb9ba2c486437f6ec9f4c48b02d993ece010c14e5e44102dce991ebc",
+    "ea03a7c002c39cbf4f1be054f3216363cfa2e173002c7ae37915a4ccf17a27ef",
+    "f623f4418f1db60a555c7171a190c31161cfaf762c2e0b0850d646ad9168ba2e"
+  ],
+  "specialized_deepcopy_list_disassembly": "191           0 RESUME                   0\n\n192           2 BUILD_LIST               0\n              4 STORE_FAST__LOAD_FAST     3 (y)\n\n193           6 LOAD_FAST__LOAD_FAST     3 (y)\n              8 LOAD_FAST                1 (memo)\n             10 LOAD_GLOBAL_BUILTIN      1 (NULL + id)\n             12 CACHE                    0 (counter: 832)\n             14 CACHE                    0 (index: 27)\n             16 CACHE                    0 (module_keys_version: 113)\n             18 CACHE                    0 (builtin_keys_version: 27)\n             20 LOAD_FAST                0 (x)\n             22 CALL_NO_KW_BUILTIN_O     1\n             24 CACHE                    0 (counter: 832)\n             26 CACHE                    0 (func_version: 0)\n             28 CACHE                    0\n             30 STORE_SUBSCR_DICT\n             32 CACHE                    0 (counter: 832)\n\n194          34 LOAD_FAST                3 (y)\n             36 LOAD_ATTR                2 (append)\n             38 CACHE                    0 (counter: 21948)\n             40 CACHE                    0 (version: 0)\n             42 CACHE                    0\n             44 CACHE                    0 (keys_version: 0)\n             46 CACHE                    0\n             48 CACHE                    0 (descr: 0)\n             50 CACHE                    0\n             52 CACHE                    0\n             54 CACHE                    0\n             56 STORE_FAST__LOAD_FAST     4 (append)\n\n195          58 LOAD_FAST                0 (x)\n             60 GET_ITER\n        >>   62 FOR_ITER_LIST           17 (to 100)\n             64 CACHE                    0 (counter: 832)\n             66 STORE_FAST               5 (a)\n\n196          68 PUSH_NULL\n             70 LOAD_FAST                4 (append)\n             72 PUSH_NULL\n             74 LOAD_FAST__LOAD_FAST     2 (deepcopy)\n             76 LOAD_FAST__LOAD_FAST     5 (a)\n             78 LOAD_FAST                1 (memo)\n             80 CALL_PY_WITH_DEFAULTS     2\n             82 CACHE                    0 (counter: 832)\n             84 CACHE                    0 (func_version: 1507)\n             86 CACHE                    0\n             88 CALL_NO_KW_BUILTIN_O     1\n             90 CACHE                    0 (counter: 832)\n             92 CACHE                    0 (func_version: 0)\n             94 CACHE                    0\n             96 POP_TOP\n             98 JUMP_BACKWARD           19 (to 62)\n\n195     >>  100 END_FOR\n\n197         102 LOAD_FAST                3 (y)\n            104 RETURN_VALUE\n",
+  "specialized_deepcopy_dict_disassembly": "217           0 RESUME                   0\n\n218           2 BUILD_MAP                0\n              4 STORE_FAST__LOAD_FAST     3 (y)\n\n219           6 LOAD_FAST__LOAD_FAST     3 (y)\n              8 LOAD_FAST                1 (memo)\n             10 LOAD_GLOBAL_BUILTIN      1 (NULL + id)\n             12 CACHE                    0 (counter: 832)\n             14 CACHE                    0 (index: 27)\n             16 CACHE                    0 (module_keys_version: 113)\n             18 CACHE                    0 (builtin_keys_version: 27)\n             20 LOAD_FAST                0 (x)\n             22 CALL_NO_KW_BUILTIN_O     1\n             24 CACHE                    0 (counter: 832)\n             26 CACHE                    0 (func_version: 0)\n             28 CACHE                    0\n             30 STORE_SUBSCR_DICT\n             32 CACHE                    0 (counter: 832)\n\n220          34 LOAD_FAST                0 (x)\n             36 LOAD_ATTR_METHOD_NO_DICT     3 (NULL|self + items)\n             38 CACHE                    0 (counter: 832)\n             40 CACHE                    0 (version: 30)\n             42 CACHE                    0\n             44 CACHE                    0 (keys_version: 0)\n             46 CACHE                    0\n             48 CACHE                    0 (descr: 131997973564016)\n             50 CACHE                    0\n             52 CACHE                    0\n             54 CACHE                    0\n             56 CALL_NO_KW_METHOD_DESCRIPTOR_NOARGS     0\n             58 CACHE                    0 (counter: 832)\n             60 CACHE                    0 (func_version: 0)\n             62 CACHE                    0\n             64 GET_ITER\n        >>   66 FOR_ITER                24 (to 118)\n             68 CACHE                    0 (counter: 59196)\n             70 UNPACK_SEQUENCE_TWO_TUPLE     2\n             72 CACHE                    0 (counter: 832)\n             74 STORE_FAST__STORE_FAST     4 (key)\n             76 STORE_FAST               5 (value)\n\n221          78 PUSH_NULL\n             80 LOAD_FAST__LOAD_FAST     2 (deepcopy)\n             82 LOAD_FAST__LOAD_FAST     5 (value)\n             84 LOAD_FAST                1 (memo)\n             86 CALL_PY_WITH_DEFAULTS     2\n             88 CACHE                    0 (counter: 832)\n             90 CACHE                    0 (func_version: 1507)\n             92 CACHE                    0\n             94 LOAD_FAST                3 (y)\n             96 PUSH_NULL\n             98 LOAD_FAST__LOAD_FAST     2 (deepcopy)\n            100 LOAD_FAST__LOAD_FAST     4 (key)\n            102 LOAD_FAST                1 (memo)\n            104 CALL_PY_WITH_DEFAULTS     2\n            106 CACHE                    0 (counter: 832)\n            108 CACHE                    0 (func_version: 1507)\n            110 CACHE                    0\n            112 STORE_SUBSCR_DICT\n            114 CACHE                    0 (counter: 832)\n            116 JUMP_BACKWARD           26 (to 66)\n\n220     >>  118 END_FOR\n\n222         120 LOAD_FAST                3 (y)\n            122 RETURN_VALUE\n"
+}

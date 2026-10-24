@@ -1,0 +1,73 @@
+{
+  "schema_version": "native-finite-candidate-declaration-1",
+  "declared_utc": "2026-10-23T22:57:45.976368+00:00",
+  "candidates": [
+    {
+      "id": "finite-bcc-12-capped",
+      "geometry": {
+        "type": "bcc",
+        "unit_cells": 1,
+        "resolution": 12,
+        "cap_layers": 1,
+        "relative_radius": 0.16
+      }
+    },
+    {
+      "id": "finite-schwarz-p-12-capped",
+      "geometry": {
+        "type": "schwarz_p",
+        "unit_cells": 1,
+        "resolution": 12,
+        "cap_layers": 1,
+        "level_band": 0.65
+      }
+    }
+  ],
+  "dimensions_m": [
+    0.035,
+    0.03,
+    0.04
+  ],
+  "solid_density_kg_m3": 500.0,
+  "young_pa": 50000.0,
+  "poisson": 0.3,
+  "max_strain": 0.08,
+  "protocol_id": "original-linear",
+  "protocol_total_s": 2.0,
+  "profiles": [
+    {
+      "substeps": 32,
+      "iterations": 96
+    },
+    {
+      "substeps": 64,
+      "iterations": 96
+    }
+  ],
+  "contact_stiffness_N_m": 1000.0,
+  "contact_record_capacity": 1024,
+  "contact_overflow_policy": "Retain actual unclipped count and raw artifact; refuse incomplete acquisition.",
+  "acceptance": {
+    "work_energy_ratio": [
+      0.8,
+      1.2
+    ],
+    "maximum_hold_force_imbalance": 0.05,
+    "minimum_determinant": 0.1,
+    "finest_pair_relative_energy_work_reaction_lt": 0.02
+  },
+  "force_acquisition_prerequisite": "Independent assessment of actual113 public/prestep acquisition; producer booleans insufficient.",
+  "qualification_scope": "Fixed explicit finite capped voxel meshes; not spatial mesh convergence or reproduction of empirical material data.",
+  "objective": "Recoverable elastic energy at8%compression divided by actual specimen mass, with valid balance evidence.",
+  "handling_scope": "Rigid cuboid envelope collider; explicit tetrahedral visual and mass/COM/inertia. Newton deformation only after actual instrument loading.",
+  "not_claimed": [
+    "crush energy absorption",
+    "impact prediction",
+    "fracture",
+    "plasticity",
+    "empirical material validation",
+    "learned robot policy",
+    "qualified native execution"
+  ],
+  "physics_started": false
+}

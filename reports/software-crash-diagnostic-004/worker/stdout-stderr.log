@@ -1,0 +1,374 @@
+
+warning: Loadable section ".dynstr" outside of ELF segments
+  in /home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/bin/python3.12
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+[Detaching after vfork from child process 2844335]
+[Detaching after vfork from child process 2844336]
+[Detaching after vfork from child process 2844367]
+[Detaching after vfork from child process 2844368]
+
+Thread 1 "python" received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+
+Thread 15 (Thread 0x7fff034456c0 (LWP 2844365) "python"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+No locals.
+#1  0x00007ffff7ca030c in __internal_syscall_cancel (a1=a1@entry=140733123848280, a2=<optimized out>, a3=a3@entry=54808000, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+        result = <optimized out>
+        pd = <optimized out>
+        ch = <optimized out>
+#2  0x00007ffff7ca06e7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x7ffefbdae858 <thread_status+88>, expected=54808000, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+        resultvar = <optimized out>
+        __arg6 = <optimized out>
+        __arg5 = <optimized out>
+        __arg4 = <optimized out>
+        __arg3 = <optimized out>
+        __arg2 = <optimized out>
+        __arg1 = <optimized out>
+        _a6 = <optimized out>
+        _a5 = <optimized out>
+        _a4 = <optimized out>
+        _a3 = <optimized out>
+        _a2 = <optimized out>
+        _a1 = <optimized out>
+#3  __futex_abstimed_wait_common (futex_word=0x7ffefbdae858 <thread_status+88>, expected=54808000, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+        err = <optimized out>
+        clockbit = 256
+        op = 393
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ffefbdae858 <thread_status+88>, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+No locals.
+#5  0x00007ffff7ca30c7 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x7ffefbdae810 <thread_status+16>, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+        signals = 0
+        g1_start = <optimized out>
+        buffer = {__routine = 0x7ffff7ca2e60 <__condvar_cleanup_waiting>, __arg = 0x7fff03444db0, __canceltype = 54808032, __prev = 0x0}
+        cbuffer = {wseq = 0, cond = 0x7ffefbdae838 <thread_status+56>, mutex = 0x7ffefbdae810 <thread_status+16>, private = 0}
+        err = <optimized out>
+        result = 0
+        wseq = <optimized out>
+        g = <optimized out>
+        seq = 0
+        flags = <optimized out>
+        private = 0
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x7ffefbdae810 <thread_status+16>) at ./nptl/pthread_cond_wait.c:453
+No locals.
+#7  0x00007ffefac393eb in blas_thread_server () from /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/../../scipy.libs/libscipy_openblas-6cdc3b4a.so
+No symbol table info available.
+#8  0x00007ffff7ca3dfa in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+        ret = <optimized out>
+        pd = <optimized out>
+        out = <optimized out>
+        unwind_buf = {cancel_jmp_buf = {{jmp_buf = {140733248198336, 565212397348636787, 140733248198336, 140737488308368, 0, 140737488308631, 565212397308790899, 565730286257490035}, mask_was_saved = 0}}, priv = {pad = {0x0, 0x0, 0x0, 0x0}, data = {prev = 0x0, cleanup = 0x0, canceltype = 0}}}
+        not_first_call = <optimized out>
+        prevstate = <optimized out>
+#9  0x00007ffff7d375cc in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+No locals.
+
+Thread 3 (Thread 0x7ffff49ff6c0 (LWP 2844331) "python"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+No locals.
+#1  0x00007ffff7ca030c in __internal_syscall_cancel (a1=a1@entry=140737217708120, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+        result = <optimized out>
+        pd = <optimized out>
+        ch = <optimized out>
+#2  0x00007ffff7ca06e7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x7fffefde4058 <thread_status+88>, expected=0, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+        resultvar = <optimized out>
+        __arg6 = <optimized out>
+        __arg5 = <optimized out>
+        __arg4 = <optimized out>
+        __arg3 = <optimized out>
+        __arg2 = <optimized out>
+        __arg1 = <optimized out>
+        _a6 = <optimized out>
+        _a5 = <optimized out>
+        _a4 = <optimized out>
+        _a3 = <optimized out>
+        _a2 = <optimized out>
+        _a1 = <optimized out>
+#3  __futex_abstimed_wait_common (futex_word=0x7fffefde4058 <thread_status+88>, expected=0, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+        err = <optimized out>
+        clockbit = 256
+        op = 393
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7fffefde4058 <thread_status+88>, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+No locals.
+#5  0x00007ffff7ca30c7 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x7fffefde4010 <thread_status+16>, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+        signals = 0
+        g1_start = <optimized out>
+        buffer = {__routine = 0x7ffff7ca2e60 <__condvar_cleanup_waiting>, __arg = 0x7ffff49feda0, __canceltype = 0, __prev = 0x0}
+        cbuffer = {wseq = 0, cond = 0x7fffefde4038 <thread_status+56>, mutex = 0x7fffefde4010 <thread_status+16>, private = 0}
+        err = <optimized out>
+        result = 0
+        wseq = <optimized out>
+        g = <optimized out>
+        seq = 0
+        flags = <optimized out>
+        private = 0
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x7fffefde4010 <thread_status+16>) at ./nptl/pthread_cond_wait.c:453
+No locals.
+#7  0x00007fffeec55793 in blas_thread_server () from /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-017048f4.so
+No symbol table info available.
+#8  0x00007ffff7ca3dfa in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+        ret = <optimized out>
+        pd = <optimized out>
+        out = <optimized out>
+        unwind_buf = {cancel_jmp_buf = {{jmp_buf = {140737297512128, 565736223371217011, 140737297512128, 140737488305568, 0, 140737488305831, 565736223331371123, 565730286257490035}, mask_was_saved = 0}}, priv = {pad = {0x0, 0x0, 0x0, 0x0}, data = {prev = 0x0, cleanup = 0x0, canceltype = 0}}}
+        not_first_call = <optimized out>
+        prevstate = <optimized out>
+#9  0x00007ffff7d375cc in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+No locals.
+
+Thread 2 (Thread 0x7ffff6eab6c0 (LWP 2844330) "python"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+No locals.
+#1  0x00007ffff7ca039c in __internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=0, a5=0, a6=0, nr=7) at ./nptl/cancellation.c:49
+        result = <optimized out>
+        pd = <optimized out>
+        ch = <optimized out>
+#2  __syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=0, nr=7) at ./nptl/cancellation.c:75
+        r = <optimized out>
+#3  0x00007ffff7d27c0e in __GI___poll (fds=<optimized out>, nfds=<optimized out>, timeout=<optimized out>) at ../sysdeps/unix/sysv/linux/poll.c:29
+No locals.
+#4  0x00000000019d0c85 in select_poll_poll ()
+No symbol table info available.
+#5  0x0000000001851647 in method_vectorcall_FASTCALL ()
+No symbol table info available.
+#6  0x0000000001819ca3 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#7  0x0000000001815207 in method_vectorcall ()
+No symbol table info available.
+#8  0x000000000198cb39 in thread_run ()
+No symbol table info available.
+#9  0x000000000198caa4 in pythread_wrapper ()
+No symbol table info available.
+#10 0x00007ffff7ca3dfa in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+        ret = <optimized out>
+        pd = <optimized out>
+        out = <optimized out>
+        unwind_buf = {cancel_jmp_buf = {{jmp_buf = {140737335965376, 565732763775060083, 140737335965376, 140737488340624, 0, 140737488340887, 565732763735214195, 565730286257490035}, mask_was_saved = 0}}, priv = {pad = {0x0, 0x0, 0x0, 0x0}, data = {prev = 0x0, cleanup = 0x0, canceltype = 0}}}
+        not_first_call = <optimized out>
+        prevstate = <optimized out>
+#11 0x00007ffff7d375cc in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+No locals.
+
+Thread 1 (Thread 0x7ffff7e66780 (LWP 2844327) "python"):
+#0  0x0000000000000000 in ?? ()
+No symbol table info available.
+#1  0x000000000181b890 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#2  0x0000000001815120 in method_vectorcall ()
+No symbol table info available.
+#3  0x0000000001824428 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#4  0x0000000001810d30 in _PyObject_Call_Prepend ()
+No symbol table info available.
+#5  0x0000000001874658 in slot_tp_call ()
+No symbol table info available.
+#6  0x0000000001819af3 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#7  0x0000000001815120 in method_vectorcall ()
+No symbol table info available.
+#8  0x0000000001824428 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#9  0x0000000001810d30 in _PyObject_Call_Prepend ()
+No symbol table info available.
+#10 0x0000000001874658 in slot_tp_call ()
+No symbol table info available.
+#11 0x0000000001819af3 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#12 0x0000000001815120 in method_vectorcall ()
+No symbol table info available.
+#13 0x0000000001824428 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#14 0x0000000001810d30 in _PyObject_Call_Prepend ()
+No symbol table info available.
+#15 0x0000000001874658 in slot_tp_call ()
+No symbol table info available.
+#16 0x0000000001819af3 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#17 0x0000000001815120 in method_vectorcall ()
+No symbol table info available.
+#18 0x0000000001824428 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#19 0x0000000001810d30 in _PyObject_Call_Prepend ()
+No symbol table info available.
+#20 0x0000000001874658 in slot_tp_call ()
+No symbol table info available.
+#21 0x0000000001819af3 in _PyEval_EvalFrameDefault ()
+No symbol table info available.
+#22 0x0000000001873de0 in PyEval_EvalCode ()
+No symbol table info available.
+#23 0x00000000018b87d7 in run_mod ()
+No symbol table info available.
+#24 0x0000000001a30b45 in pyrun_file ()
+No symbol table info available.
+#25 0x0000000001a3038e in _PyRun_SimpleFileObject ()
+No symbol table info available.
+#26 0x0000000001a3018a in _PyRun_AnyFileObject ()
+No symbol table info available.
+#27 0x0000000001a30115 in pymain_run_file_obj ()
+No symbol table info available.
+#28 0x0000000001a3001d in pymain_run_file ()
+No symbol table info available.
+#29 0x0000000001ade4b1 in Py_RunMain.warm ()
+No symbol table info available.
+#30 0x000000000198da0f in pymain_main ()
+No symbol table info available.
+#31 0x000000000198d86c in main ()
+No symbol table info available.
+rax            0x1496588           21587336
+rbx            0x7ffff72fd1c8      140737340494280
+rcx            0x7ffff7fabe70      140737353793136
+rdx            0x10                16
+rsi            0x0                 0
+rdi            0x7fff32b16200      140734043873792
+rbp            0x7fffffffa710      0x7fffffffa710
+rsp            0x7fffffffa2e8      0x7fffffffa2e8
+r8             0x7fff0007d990      140733193902480
+r9             0x7fff0007d9b0      140733193902512
+r10            0xfffffffd          4294967293
+r11            0x3                 3
+r12            0x7ffff72fd1ca      140737340494282
+r13            0x15c8dd0           22842832
+r14            0x7ffff7fabf38      140737353793336
+r15            0x7fff32b16200      140734043873792
+rip            0x0                 0x0
+eflags         0x10207             [ CF PF IF RF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+pl3_ssp        <unavailable>
+fs_base        0x7ffff7e66780      140737352460160
+gs_base        0x0                 0
+From                To                  Syms Read   Shared Object Library
+0x00007ffff7fc0000  0x00007ffff7fff000  Yes         /lib64/ld-linux-x86-64.so.2
+0x00007ffff7fa0000  0x00007ffff7fa5000  Yes         /usr/lib/x86_64-linux-gnu/libpthread.so.0
+0x00007ffff7f9b000  0x00007ffff7fa0000  Yes         /usr/lib/x86_64-linux-gnu/libdl.so.2
+0x00007ffff7f96000  0x00007ffff7f9b000  Yes         /usr/lib/x86_64-linux-gnu/libutil.so.1
+0x00007ffff7e70000  0x00007ffff7f96000  Yes         /usr/lib/x86_64-linux-gnu/libm.so.6
+0x00007ffff7e6b000  0x00007ffff7e70000  Yes         /usr/lib/x86_64-linux-gnu/librt.so.1
+0x00007ffff7c00000  0x00007ffff7e21000  Yes         /usr/lib/x86_64-linux-gnu/libc.so.6
+0x00007ffff5800000  0x00007ffff61c4000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so
+0x00007fffee800000  0x00007fffeff29000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libscipy_openblas64_-017048f4.so
+0x00007ffff5400000  0x00007ffff56a0000  Yes (*)     /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+0x00007ffff70c1000  0x00007ffff70ef000  Yes (*)     /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+0x00007ffff4e00000  0x00007ffff5400000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libgfortran-83c28eba-b4027c22.so.5.0.0
+0x00007ffff4a00000  0x00007ffff4e00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/_core/../../numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0
+0x00007ffff6227000  0x00007ffff6245000  Yes (*)     /usr/lib/x86_64-linux-gnu/libz.so.1
+0x00007ffff61f5000  0x00007ffff6227000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so
+0x00007ffff7b7e000  0x00007ffff7b84000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libtorch_global_deps.so
+0x00007fffea200000  0x00007fffea600000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cu13/lib/libcudart.so.13
+0x00007fffe9e00000  0x00007fffea200000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1
+0x00007fffc3e00000  0x00007fffe9e00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcublasLt.so.13
+0x00007fffbe600000  0x00007fffc3dac000  Yes (*)     /usr/lib/x86_64-linux-gnu/libcuda.so.1
+0x00007fffbb000000  0x00007fffbe600000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcublas.so.13
+0x00007fffbac00000  0x00007fffbb000000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn.so.9
+0x00007fffb4000000  0x00007fffbabc0000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc.so.13
+0x00007fffb3800000  0x00007fffb4000000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc-builtins.so.13.0
+0x00007fffb3200000  0x00007fffb36fc000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcupti.so.13
+0x00007fffa1800000  0x00007fffb3200000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcufft.so.12
+0x00007fff99000000  0x00007fffa1800000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcurand.so.10
+0x00007fff93000000  0x00007fff98f43000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libnvJitLink.so.13
+0x00007fff89200000  0x00007fff93000000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcusparse.so.12
+0x00007fff7b000000  0x00007fff890c1000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cusparselt/lib/libcusparseLt.so.0
+0x00007fff72600000  0x00007fff7b000000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcusolver.so.12
+0x00007fff66e00000  0x00007fff72600000  Yes         /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/nccl/lib/libnccl.so.2
+0x00007fff64400000  0x00007fff66e00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/nvshmem/lib/libnvshmem_host.so.3
+0x00007fff64000000  0x00007fff642f3000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcufile.so.0
+0x00007ffff7b78000  0x00007ffff7b7e000  Yes         /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/_C.cpython-312-x86_64-linux-gnu.so
+0x00007fff62800000  0x00007fff63e59000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so
+0x00007ffff56bb000  0x00007ffff5700000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libtorch.so
+0x00007ffff70f4000  0x00007ffff7100000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libshm.so
+0x00007fff4d000000  0x00007fff62693000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so
+0x00007fff35200000  0x00007fff4ce84000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so
+0x00007ffff4c67000  0x00007ffff4d00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libc10_cuda.so
+0x00007fffea4d5000  0x00007fffea600000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libc10.so
+0x00007fff34e00000  0x00007fff351c6000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/torch/lib/libtorch_nvshmem.so
+0x00007ffff655f000  0x00007ffff65ab000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/_bounded_integers.cpython-312-x86_64-linux-gnu.so
+0x00007ffff52cd000  0x00007ffff5300000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/bit_generator.cpython-312-x86_64-linux-gnu.so
+0x00007ffff40c2000  0x00007ffff40ff000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/_common.cpython-312-x86_64-linux-gnu.so
+0x00007ffff4003000  0x00007ffff40c2000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/_generator.cpython-312-x86_64-linux-gnu.so
+0x00007ffff61d4000  0x00007ffff61f5000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/_pcg64.cpython-312-x86_64-linux-gnu.so
+0x00007ffff4c48000  0x00007ffff4c67000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/_mt19937.cpython-312-x86_64-linux-gnu.so
+0x00007fffeff87000  0x00007fffeffa3000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/_philox.cpython-312-x86_64-linux-gnu.so
+0x00007ffff70ad000  0x00007ffff70c1000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/_sfc64.cpython-312-x86_64-linux-gnu.so
+0x00007fffbae6b000  0x00007fffbaf00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/random/mtrand.cpython-312-x86_64-linux-gnu.so
+0x00007fff32556000  0x00007fff3262a000  Yes         /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/regex/_regex.cpython-312-x86_64-linux-gnu.so
+0x00007fffeff2b000  0x00007fffeff87000  Yes         /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/yaml/_yaml.cpython-312-x86_64-linux-gnu.so
+0x00007ffff70ef000  0x00007ffff70f4000  Yes         /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/markupsafe/_speedups.cpython-312-x86_64-linux-gnu.so
+0x00007fffb3e3f000  0x00007fffb3f00000  Yes         /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/PIL/_imaging.cpython-312-x86_64-linux-gnu.so
+0x00007fffb3146000  0x00007fffb3200000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/PIL/../pillow.libs/libtiff-fc87e79d.so.6.2.0
+0x00007fff92f35000  0x00007fff93000000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/PIL/../pillow.libs/libjpeg-31e2ca52.so.62.4.0
+0x00007fff98f71000  0x00007fff99000000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/PIL/../pillow.libs/libopenjp2-b07f72ad.so.2.5.4
+0x00007fffea05b000  0x00007fffea09e000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/PIL/../pillow.libs/libxcb-ad31f5a3.so.1.1.0
+0x00007fff33948000  0x00007fff33b00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/PIL/../pillow.libs/libzstd-44be1190.so.1.5.7
+0x00007fffe9cbe000  0x00007fffe9d00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/PIL/../pillow.libs/liblzma-2be87c3e.so.5.8.3
+0x00007fff30e00000  0x00007fff31200000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/PIL/../pillow.libs/libXau-154567c4.so.6.0.0
+0x00007fffe9c93000  0x00007fffe9cbe000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/tensordict/_C.so
+0x00007fff72582000  0x00007fff72600000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/numpy/fft/_pocketfft_umath.cpython-312-x86_64-linux-gnu.so
+0x00007fff24e00000  0x00007fff2db48000  Yes         /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/triton/_C/libtriton.so
+0x00007fff66cab000  0x00007fff66d00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/google/_upb/_message.abi3.so
+0x00007fff22a00000  0x00007fff22f96000  Yes         /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/_awscrt.abi3.so
+0x00007ffff61c6000  0x00007ffff61d4000  Yes (*)     /usr/lib/x86_64-linux-gnu/libnuma.so.1
+0x00007fff22000000  0x00007fff22211000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/_tf.so
+0x00007fff21c00000  0x00007fff21f73000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/../../usd_exchange.libs/libusd_tf.so
+0x00007fff21ab7000  0x00007fff21c00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/../../usd_exchange.libs/libusd_arch.so
+0x00007fffc3db2000  0x00007fffc3e00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/../../usd_exchange.libs/libusd_python.so
+0x00007fff66c4c000  0x00007fff66cab000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Tf/../../usd_exchange.libs/libtbb.so.12
+0x00007fff21400000  0x00007fff21983000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/_usd.so
+0x00007fff20e00000  0x00007fff213ac000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_usd.so
+0x00007fff20a00000  0x00007fff20c24000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_pcp.so
+0x00007fff1fe00000  0x00007fff2093ed08  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_sdf.so
+0x00007fff63e8f000  0x00007fff63f00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_ts.so
+0x00007fff1f800000  0x00007fff1fc87000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_vt.so
+0x00007fff31007000  0x00007fff310b2000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_gf.so
+0x00007ffff6550000  0x00007ffff655f000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_kind.so
+0x00007fff626b1000  0x00007fff62700000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_ar.so
+0x00007fff4ce96000  0x00007fff4cf00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_plug.so
+0x00007ffff56a2000  0x00007ffff56bb000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_work.so
+0x00007fff318c7000  0x00007fff31956000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_trace.so
+0x00007fffbae35000  0x00007fffbae6b000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Usd/../../usd_exchange.libs/libusd_js.so
+0x00007fff30b6b000  0x00007fff30c00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ar/_ar.so
+0x00007fff22273000  0x00007fff22300000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Plug/_plug.so
+0x00007fff21f90000  0x00007fff22000000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Trace/_trace.so
+0x00007ffff6546000  0x00007ffff6550000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Work/_work.so
+0x00007fff1e800000  0x00007fff1f715000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Vt/_vt.so
+0x00007fff1e000000  0x00007fff1e7a9000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Gf/_gf.so
+0x00007fffea4b9000  0x00007fffea4d5000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Kind/_kind.so
+0x00007fff1de60000  0x00007fff1e000000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Pcp/_pcp.so
+0x00007fff1d200000  0x00007fff1dce2000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdf/_sdf.so
+0x00007fff1fd1f000  0x00007fff1fe00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Ts/_ts.so
+0x00007fff04e00000  0x00007fff0516f000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/_usdGeom.so
+0x00007fff04a00000  0x00007fff04c3d000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdGeom/../../usd_exchange.libs/libusd_usdGeom.so
+0x00007fff04400000  0x00007fff048f7000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/_usdPhysics.so
+0x00007fff04274000  0x00007fff04400000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/../../usd_exchange.libs/libusd_usdPhysics.so
+0x00007fff1f715000  0x00007fff1f800000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/../../usd_exchange.libs/libusd_usdShade.so
+0x00007fff20c3a000  0x00007fff20d00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdPhysics/../../usd_exchange.libs/libusd_sdr.so
+0x00007fff0409b000  0x00007fff04274000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/UsdShade/_usdShade.so
+0x00007fff03f46000  0x00007fff0409b000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/pxr/Sdr/_sdr.so
+0x00007ffff52b8000  0x00007ffff52cd000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so
+0x00007fffbe5d1000  0x00007fffbe600000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/_cyutility.cpython-312-x86_64-linux-gnu.so
+0x00007ffff4c43000  0x00007ffff4c48000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/charset_normalizer/md.cpython-312-x86_64-linux-gnu.so
+0x00007fffbabc6000  0x00007fffbac00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/charset_normalizer/md__mypyc.cpython-312-x86_64-linux-gnu.so
+0x00007fffa16d7000  0x00007fffa1700000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so
+0x00007fffea4b2000  0x00007fffea4b9000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so
+0x00007fff002a3000  0x00007fff00400000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so
+0x00007ffefa800000  0x00007ffefbee0000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/../../scipy.libs/libscipy_openblas-6cdc3b4a.so
+0x00007ffefa200000  0x00007ffefa800000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/../../scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+0x00007ffef9e00000  0x00007ffefa200000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/../../scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0
+0x00007fff00109000  0x00007fff002a3000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so
+0x00007fff98f52000  0x00007fff98f71000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so
+0x00007ffefa086000  0x00007ffefa200000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so
+0x00007fff20945000  0x00007fff20a00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so
+0x00007fff890cc000  0x00007fff89100000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so
+0x00007fffea04e000  0x00007fffea05b000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/special/_comb.cpython-312-x86_64-linux-gnu.so
+0x00007fff7aecd000  0x00007fff7af00000  Yes (*)     /home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages/scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so
+(*): Shared library is missing debugging information.

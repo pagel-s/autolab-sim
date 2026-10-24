@@ -1,0 +1,97 @@
+{
+  "schema_version": "phase-benchmark-source-feasibility-v1",
+  "scope": "Research only. No benchmark, classification, fitting, synthesis, model/GPU call or third-party code execution.",
+  "tio2_bundle": "tio2-public-domain-bundle/manifest.json",
+  "prepared_mixture_candidate": {
+    "paper": "https://doi.org/10.1107/S2052252524006766",
+    "repository_revision": "26ba3c77278047e84f3be09afb787edd5ec89b7a",
+    "raw_patterns_in_exact_directory": 32,
+    "label_file_sha256": "1ffd5b7e2406fcdff3b18f2a14db666681e95e715975bdd2aa39c2640f23b894",
+    "samples": [
+      {
+        "source_file": "proportion-2.xy",
+        "source_url": "https://raw.githubusercontent.com/titouansimonnet/XRD_Proportion_Inference/26ba3c77278047e84f3be09afb787edd5ec89b7a/Databases/Experimental/2.xy",
+        "sha256": "a8728a103101ffc91001b1ae3365d8d56f22dfffc5d4458d59bedb819ada8afc",
+        "points": 2905,
+        "source_angle_range": [
+          4.0001,
+          89.9904
+        ],
+        "source_labels_exact_strings": {
+          "file_name": "2.xy",
+          "Calcite": "0.202804986642921",
+          "Gibbsite": "0.797195013357079",
+          "Dolomite": "0",
+          "Hematite": "0"
+        },
+        "label_basis": "Source paper describes successive weighing; these are nominal weighed formulation fractions, not results inferred by our fitting.",
+        "uncertainty_or_stock_purity_certificate_in_inspected_files": null,
+        "no_new_preparation_or_measurement": true
+      },
+      {
+        "source_file": "proportion-6.xy",
+        "source_url": "https://raw.githubusercontent.com/titouansimonnet/XRD_Proportion_Inference/26ba3c77278047e84f3be09afb787edd5ec89b7a/Databases/Experimental/6.xy",
+        "sha256": "64303a89f073a7ce545b171c82786cdbd8053ddce8f8a8c02f965ddaff556c67",
+        "points": 2905,
+        "source_angle_range": [
+          4.0001,
+          89.9904
+        ],
+        "source_labels_exact_strings": {
+          "file_name": "6.xy",
+          "Calcite": "1",
+          "Gibbsite": "0",
+          "Dolomite": "0",
+          "Hematite": "0"
+        },
+        "label_basis": "Source paper describes successive weighing; these are nominal weighed formulation fractions, not results inferred by our fitting.",
+        "uncertainty_or_stock_purity_certificate_in_inspected_files": null,
+        "no_new_preparation_or_measurement": true
+      },
+      {
+        "source_file": "proportion-19.xy",
+        "source_url": "https://raw.githubusercontent.com/titouansimonnet/XRD_Proportion_Inference/26ba3c77278047e84f3be09afb787edd5ec89b7a/Databases/Experimental/19.xy",
+        "sha256": "2c6bce30728818cae49c69e760438dead0c4949e201c52dddd3a062fd9fe7c4c",
+        "points": 2905,
+        "source_angle_range": [
+          4.0001,
+          89.9904
+        ],
+        "source_labels_exact_strings": {
+          "file_name": "19.xy",
+          "Calcite": "0.203679078014184",
+          "Gibbsite": "0.198803191489362",
+          "Dolomite": "0.196882387706856",
+          "Hematite": "0.400635342789598"
+        },
+        "label_basis": "Source paper describes successive weighing; these are nominal weighed formulation fractions, not results inferred by our fitting.",
+        "uncertainty_or_stock_purity_certificate_in_inspected_files": null,
+        "no_new_preparation_or_measurement": true
+      }
+    ],
+    "legal_status": "Paper explicitly CC-BY; author repository root has no LICENSE. Do not infer that linked repository code/data are automatically CC-BY.",
+    "atomic_mapping_status": "Only Calcite AMCSD0000984 atomic CIF supplied in inspected simulation directory. Remaining3 exact CIF mappings/rights not established.",
+    "candidate_not_ready_for_unqualified_redistributable_benchmark": true
+  },
+  "qarr_candidate": {
+    "data_url": "https://www.iucr.org/what-we-do/digital-standards/data/datasets/qarr/data",
+    "structures_url": "https://www.iucr.org/__data/iucr/powder/QARR/letter/strucs.txt",
+    "weight_truth_url": "https://www.iucr.org/__data/iucr/powder/QARR/results.htm",
+    "source_access": "Readable through primary web tool; every direct programmatic retrieval in retrieval.json/followup-retrieval.json was403 or alternate404. No raw-byte checksum or downloaded atomic structure is claimed.",
+    "truth_basis": "Weighed physical mixtures plus separately reported XRF; not a phase fit as truth.",
+    "license": "IUCr compilation page encourages attributed reuse subject to collection-specific conditions; no explicit CC0/CC-BY data license found.",
+    "atomic_status": "Source supplies exact cells/positions/symmetry in strucs.txt, not CIF. Deterministic conversion and symmetry verification would still be required.",
+    "scientific_scope": "Quantification of named known phases, not open-world phase identification.",
+    "important_confounds": [
+      "Sample1a-h allcontainall3namedphases, so simple presence-only scoring is trivial.",
+      "Sample3has29.47wt%weighedglass; crystalline-only normalization must not be mistaken for whole-sample purity.",
+      "Source itself notes glass XRFunderestimate from unmeasuredsodium.",
+      "Multipleconvertedformats are copies ofoneacquisition, notnewobservations."
+    ]
+  },
+  "crystalshift_candidate": {
+    "repository_revision": "c4884ca1dbbd78135cd50f5e17141cdc0b6f43c8",
+    "finding": "Author code/data include published synthetic benchmark and many atomic CIFs named ICSDCollCode. MIT software license must not be assumed to sublicense those atomic files. Not selected as a clean redistributable source."
+  },
+  "recommendation": "Retain clean TiO2atomicinputs and specify a scientifically bounded syntheticdiagnostic-allocationtask; earn parser/forwardmodel/private-truth/decision/holdout/independentreview gates before implementingorclaimingphaseworkflow. Separately pursue32preparedmixtures onlyafter rightsand3missingatomicmappingsare resolved."
+}

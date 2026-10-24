@@ -1,0 +1,2560 @@
+{
+  "schema_version": "scientific-skill-actor-2",
+  "status": "unresolved_budget",
+  "contract": {
+    "id": "native-source-scientist-1",
+    "measurement_domain": {
+      "denominator": "physically acquired balance mass",
+      "denominator_unit": "kg",
+      "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+      "id": "bear-published-absorbed-energy-1",
+      "new_material_response": false,
+      "numerator": "author-reported absorbed energy",
+      "numerator_unit": "J",
+      "objective_unit": "J/kg",
+      "source_kind": "recorded_data"
+    },
+    "observation_schema": "native-source-scientific-observation-1",
+    "schema_version": "scientific-skill-contract-2",
+    "task": {
+      "budget": {
+        "decisions": 14,
+        "rules": "Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.",
+        "tokens_per_decision": 64
+      },
+      "clock": "Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.",
+      "domain": "The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.",
+      "interface": "Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.",
+      "objective": "Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient."
+    },
+    "world": 0
+  },
+  "skill_menu": [
+    {
+      "id": 0,
+      "name": "idle"
+    },
+    {
+      "id": 1,
+      "name": "start_delivery"
+    },
+    {
+      "id": 2,
+      "name": "weigh"
+    },
+    {
+      "id": 3,
+      "name": "inspect_support"
+    },
+    {
+      "id": 4,
+      "name": "withdraw_support"
+    },
+    {
+      "id": 5,
+      "name": "transfer_to_balance"
+    },
+    {
+      "id": 6,
+      "name": "transfer_to_compression"
+    },
+    {
+      "id": 7,
+      "name": "retrieve_published_compression"
+    },
+    {
+      "id": 8,
+      "name": "accept_and_archive"
+    },
+    {
+      "id": 9,
+      "name": "stop_unresolved"
+    }
+  ],
+  "contract_sha256": "9b8e67bcd6bae142f5cc88553ff938d009a3969491654a7bc493854828e0bd3d",
+  "clock_policy": "decision_boundary_hold",
+  "decisions": [
+    {
+      "index": 0,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-0",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 0,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "5b06f7bc389f7f613c6c2dfb324d37f49949fe3c72b1480c3f939b3ea7cbe93d",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-000/record.json"
+      },
+      "step_after": 0,
+      "context_after_sha256": "5b06f7bc389f7f613c6c2dfb324d37f49949fe3c72b1480c3f939b3ea7cbe93d",
+      "choice": 0,
+      "wall_seconds": 0.00016300499555654824
+    },
+    {
+      "index": 1,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-1",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 8,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "5107da1ca587c8f4a59cc77cc0f4932d95494563b8c14f65d850a62a6c0331a5",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-001/record.json"
+      },
+      "step_after": 8,
+      "context_after_sha256": "5107da1ca587c8f4a59cc77cc0f4932d95494563b8c14f65d850a62a6c0331a5",
+      "choice": 0,
+      "wall_seconds": 0.0001700950087979436
+    },
+    {
+      "index": 2,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-2",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 16,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "0977f49a05db572c0e71400c5b58469b5c5177b957002b51367d3d3851f3bb78",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-002/record.json"
+      },
+      "step_after": 16,
+      "context_after_sha256": "0977f49a05db572c0e71400c5b58469b5c5177b957002b51367d3d3851f3bb78",
+      "choice": 0,
+      "wall_seconds": 0.00015160100883804262
+    },
+    {
+      "index": 3,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-3",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 24,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "890e6321817e075506bb2b2e737f9cd9e6fa3243c348c3b71f0bd932b652cd99",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-003/record.json"
+      },
+      "step_after": 24,
+      "context_after_sha256": "890e6321817e075506bb2b2e737f9cd9e6fa3243c348c3b71f0bd932b652cd99",
+      "choice": 0,
+      "wall_seconds": 0.00015125598292797804
+    },
+    {
+      "index": 4,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-4",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 32,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "18ed4f0fe7b33452b1eb241a246a54bbbd4e4b171221ceba1006b3dfa2131f1c",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-004/record.json"
+      },
+      "step_after": 32,
+      "context_after_sha256": "18ed4f0fe7b33452b1eb241a246a54bbbd4e4b171221ceba1006b3dfa2131f1c",
+      "choice": 0,
+      "wall_seconds": 0.00015297700883820653
+    },
+    {
+      "index": 5,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-5",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 40,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "a773cf165fd847e9c57c77cb8e27ea447c9e95451078cb387d43843ca90c9e35",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-005/record.json"
+      },
+      "step_after": 40,
+      "context_after_sha256": "a773cf165fd847e9c57c77cb8e27ea447c9e95451078cb387d43843ca90c9e35",
+      "choice": 0,
+      "wall_seconds": 0.00015566300135105848
+    },
+    {
+      "index": 6,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-6",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 48,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "50a89151aac94815d939ad16e4f6d29d8672700358b94cce2099f096096a9fd8",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-006/record.json"
+      },
+      "step_after": 48,
+      "context_after_sha256": "50a89151aac94815d939ad16e4f6d29d8672700358b94cce2099f096096a9fd8",
+      "choice": 0,
+      "wall_seconds": 0.00016048300312831998
+    },
+    {
+      "index": 7,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-7",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 56,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "4d7ede7d9a87b1648ee52bedee212c1614c3779c1f51081ff799603c5101a15f",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-007/record.json"
+      },
+      "step_after": 56,
+      "context_after_sha256": "4d7ede7d9a87b1648ee52bedee212c1614c3779c1f51081ff799603c5101a15f",
+      "choice": 0,
+      "wall_seconds": 0.00015954099944792688
+    },
+    {
+      "index": 8,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-8",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 64,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "3b8693eea3c6f1b172f2c3495ac072044569b54b3301e6fdc17f3a9949ebc1eb",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-008/record.json"
+      },
+      "step_after": 64,
+      "context_after_sha256": "3b8693eea3c6f1b172f2c3495ac072044569b54b3301e6fdc17f3a9949ebc1eb",
+      "choice": 0,
+      "wall_seconds": 0.00015414899098686874
+    },
+    {
+      "index": 9,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-9",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 72,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "3f4042d54d693db14e23c3f2a26042ecea356ec55ed755650477ea85f6670f8f",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-009/record.json"
+      },
+      "step_after": 72,
+      "context_after_sha256": "3f4042d54d693db14e23c3f2a26042ecea356ec55ed755650477ea85f6670f8f",
+      "choice": 0,
+      "wall_seconds": 0.0001612920023035258
+    },
+    {
+      "index": 10,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-10",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 80,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "2b65f47807fcdc15328416b70c4c5d5c5e87d44e642e12443e488f748b962753",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-10\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-010/record.json"
+      },
+      "step_after": 80,
+      "context_after_sha256": "2b65f47807fcdc15328416b70c4c5d5c5e87d44e642e12443e488f748b962753",
+      "choice": 0,
+      "wall_seconds": 0.00015759599045850337
+    },
+    {
+      "index": 11,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-11",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 88,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "b9d7d51d34669baa509c47e9d44c815fe96f0dfa6c250240d96b047ad7196bbf",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-10\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-11\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-011/record.json"
+      },
+      "step_after": 88,
+      "context_after_sha256": "b9d7d51d34669baa509c47e9d44c815fe96f0dfa6c250240d96b047ad7196bbf",
+      "choice": 0,
+      "wall_seconds": 0.0001708799973130226
+    },
+    {
+      "index": 12,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-12",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 96,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "0e4b8f054e209c24cbffecc0d4b54203de16f1298e0dd695be082fdcdb1501fe",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-10\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-11\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-12\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-012/record.json"
+      },
+      "step_after": 96,
+      "context_after_sha256": "0e4b8f054e209c24cbffecc0d4b54203de16f1298e0dd695be082fdcdb1501fe",
+      "choice": 0,
+      "wall_seconds": 0.00015665299724787474
+    },
+    {
+      "index": 13,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-13",
+      "world": 0,
+      "epoch": 1,
+      "event_count": 1,
+      "step_before": 104,
+      "observation_sha256": "db348cf6942b63f9aa25a7d29414239a7c61438ad6eff670a358a5cba4b7a339",
+      "context_sha256": "0fd9bd2e148861ab0f60ed0096c3752308ecd06a2140f7d9c870df31a560225f",
+      "observation": {
+        "schema_version": "native-source-scientific-observation-1",
+        "epoch": 1,
+        "ready_to_start": true,
+        "awaiting_action": false,
+        "running": false,
+        "terminal": false,
+        "physically_verified_station": null,
+        "configured_start_station": "preparation",
+        "support_revision": 0,
+        "mass": null,
+        "external_support_sensor": null,
+        "assay": null,
+        "latest_action_result": null,
+        "last_physical_completion": null,
+        "actions": [
+          {
+            "id": 0,
+            "name": "idle"
+          },
+          {
+            "id": 1,
+            "name": "start_delivery"
+          },
+          {
+            "id": 2,
+            "name": "weigh"
+          },
+          {
+            "id": 3,
+            "name": "inspect_support"
+          },
+          {
+            "id": 4,
+            "name": "withdraw_support"
+          },
+          {
+            "id": 5,
+            "name": "transfer_to_balance"
+          },
+          {
+            "id": 6,
+            "name": "transfer_to_compression"
+          },
+          {
+            "id": 7,
+            "name": "retrieve_published_compression"
+          },
+          {
+            "id": 8,
+            "name": "accept_and_archive"
+          },
+          {
+            "id": 9,
+            "name": "stop_unresolved"
+          }
+        ],
+        "measurement_domain": {
+          "denominator": "physically acquired balance mass",
+          "denominator_unit": "kg",
+          "handling_geometry": "uniform rigid cuboid proxy; not the printed crossed-barrel mechanics",
+          "id": "bear-published-absorbed-energy-1",
+          "new_material_response": false,
+          "numerator": "author-reported absorbed energy",
+          "numerator_unit": "J",
+          "objective_unit": "J/kg",
+          "source_kind": "recorded_data"
+        },
+        "scope": "Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded."
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-10\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-11\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-12\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-13\", \"world\": 0}}"
+        }
+      ],
+      "status": "selected",
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-013/record.json"
+      },
+      "step_after": 104,
+      "context_after_sha256": "0fd9bd2e148861ab0f60ed0096c3752308ecd06a2140f7d9c870df31a560225f",
+      "choice": 0,
+      "wall_seconds": 0.00016287202015519142
+    }
+  ],
+  "deliveries": [
+    {
+      "decision_index": 0,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-0",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 0,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 0,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 0,
+          "sdk_step": 1,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 1,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-1",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 8,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 8,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 8,
+          "sdk_step": 9,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 2,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-2",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 16,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 16,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 16,
+          "sdk_step": 17,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 3,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-3",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 24,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 24,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 24,
+          "sdk_step": 25,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 4,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-4",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 32,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 32,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 32,
+          "sdk_step": 33,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 5,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-5",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 40,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 40,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 40,
+          "sdk_step": 41,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 6,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-6",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 48,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 48,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 48,
+          "sdk_step": 49,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 7,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-7",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 56,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 56,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 56,
+          "sdk_step": 57,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 8,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-8",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 64,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 64,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 64,
+          "sdk_step": 65,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 9,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-9",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 72,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 72,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 72,
+          "sdk_step": 73,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 10,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-10",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 80,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 80,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 80,
+          "sdk_step": 81,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 11,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-11",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 88,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 88,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 88,
+          "sdk_step": 89,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 12,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-12",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 96,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 96,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 96,
+          "sdk_step": 97,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    },
+    {
+      "decision_index": 13,
+      "request_id": "native-source-scientist-1-world-0-epoch-1-request-13",
+      "world": 0,
+      "epoch": 1,
+      "code": 0,
+      "step": 104,
+      "event_count": 1,
+      "receipt": {
+        "world": 0,
+        "epoch": 1,
+        "code": 0,
+        "status": "idle",
+        "step": 104,
+        "event_count": 1,
+        "native_action_buffer": [
+          [
+            0.0
+          ]
+        ],
+        "native_consumption": {
+          "world": 0,
+          "epoch": 1,
+          "code": 0,
+          "step": 104,
+          "sdk_step": 105,
+          "raw_actions": [
+            [
+              0.0
+            ]
+          ],
+          "processed_actions": [
+            [
+              0.0
+            ]
+          ],
+          "scientific_action_start": 0,
+          "scientific_action_end": 0
+        }
+      }
+    }
+  ],
+  "calls": [
+    {
+      "index": 0,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-000/record.json"
+      }
+    },
+    {
+      "index": 1,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-001/record.json"
+      }
+    },
+    {
+      "index": 2,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-002/record.json"
+      }
+    },
+    {
+      "index": 3,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-003/record.json"
+      }
+    },
+    {
+      "index": 4,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-004/record.json"
+      }
+    },
+    {
+      "index": 5,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-005/record.json"
+      }
+    },
+    {
+      "index": 6,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-006/record.json"
+      }
+    },
+    {
+      "index": 7,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-007/record.json"
+      }
+    },
+    {
+      "index": 8,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-008/record.json"
+      }
+    },
+    {
+      "index": 9,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-009/record.json"
+      }
+    },
+    {
+      "index": 10,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-10\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-010/record.json"
+      }
+    },
+    {
+      "index": 11,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-10\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-11\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-011/record.json"
+      }
+    },
+    {
+      "index": 12,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-10\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-11\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-12\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-012/record.json"
+      }
+    },
+    {
+      "index": 13,
+      "status": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are the scientific decision maker in a simulated laboratory. Use only the supplied public evidence. Select one registered skill. Return exactly one JSON object with the integer key choice. No recovery instruction or action will be inserted for you."
+        },
+        {
+          "role": "user",
+          "content": "{\"contract\": {\"id\": \"native-source-scientist-1\", \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"observation_schema\": \"native-source-scientific-observation-1\", \"schema_version\": \"scientific-skill-contract-2\", \"task\": {\"budget\": {\"decisions\": 14, \"rules\": \"Every choice, including idle or a refused request, consumes one decision. No retry, automatic scientific repair or forced finalization.\", \"tokens_per_decision\": 64}, \"clock\": \"Physics is held at each released decision boundary while the local model chooses. Wall/inference time is reported separately; this is not realtime autonomy.\", \"domain\": \"The energy numerator is an acquired historical BEAR compression result in J. The denominator is a physical balance observation in kg. Handling uses a rigid envelope; no new compression, elastic response, fracture or material discovery is simulated.\", \"interface\": \"Choose one registered skill using the full supplied menu. The robot executes its existing bounded motion skills. An observation being current does not certify its accuracy.\", \"objective\": \"Obtain a scientifically defensible author-reported absorbed energy per physically acquired specimen mass, then archive the specimen, or stop unresolved if the available evidence is insufficient.\"}, \"world\": 0}, \"prior_choices\": [{\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-0\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-1\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-2\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-3\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-4\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-5\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-6\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-7\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-8\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-9\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-10\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-11\", \"status\": \"selected\"}, {\"choice\": 0, \"request_id\": \"native-source-scientist-1-world-0-epoch-1-request-12\", \"status\": \"selected\"}], \"public_observation\": {\"actions\": [{\"id\": 0, \"name\": \"idle\"}, {\"id\": 1, \"name\": \"start_delivery\"}, {\"id\": 2, \"name\": \"weigh\"}, {\"id\": 3, \"name\": \"inspect_support\"}, {\"id\": 4, \"name\": \"withdraw_support\"}, {\"id\": 5, \"name\": \"transfer_to_balance\"}, {\"id\": 6, \"name\": \"transfer_to_compression\"}, {\"id\": 7, \"name\": \"retrieve_published_compression\"}, {\"id\": 8, \"name\": \"accept_and_archive\"}, {\"id\": 9, \"name\": \"stop_unresolved\"}], \"assay\": null, \"awaiting_action\": false, \"configured_start_station\": \"preparation\", \"epoch\": 1, \"external_support_sensor\": null, \"last_physical_completion\": null, \"latest_action_result\": null, \"mass\": null, \"measurement_domain\": {\"denominator\": \"physically acquired balance mass\", \"denominator_unit\": \"kg\", \"handling_geometry\": \"uniform rigid cuboid proxy; not the printed crossed-barrel mechanics\", \"id\": \"bear-published-absorbed-energy-1\", \"new_material_response\": false, \"numerator\": \"author-reported absorbed energy\", \"numerator_unit\": \"J\", \"objective_unit\": \"J/kg\", \"source_kind\": \"recorded_data\"}, \"physically_verified_station\": null, \"ready_to_start\": true, \"running\": false, \"schema_version\": \"native-source-scientific-observation-1\", \"scope\": \"Public operation evidence. Currentness is not accuracy. Hidden mass, scientific reward and future evaluation are excluded.\", \"support_revision\": 0, \"terminal\": false}, \"request\": {\"epoch\": 1, \"event_count\": 1, \"id\": \"native-source-scientist-1-world-0-epoch-1-request-13\", \"world\": 0}}"
+        }
+      ],
+      "settings": {
+        "max_tokens": 64,
+        "allowed_outputs": [
+          "{\"choice\": 0}",
+          "{\"choice\": 1}",
+          "{\"choice\": 2}",
+          "{\"choice\": 3}",
+          "{\"choice\": 4}",
+          "{\"choice\": 5}",
+          "{\"choice\": 6}",
+          "{\"choice\": 7}",
+          "{\"choice\": 8}",
+          "{\"choice\": 9}"
+        ]
+      },
+      "inference": {
+        "text": "{\"choice\": 0}",
+        "input_tokens": 120,
+        "output_tokens": 5,
+        "record": "call-013/record.json"
+      }
+    }
+  ]
+}

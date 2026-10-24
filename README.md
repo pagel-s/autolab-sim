@@ -9,6 +9,13 @@ A robot can complete its motions while producing an invalid measurement. The
 system records the action, contact/custody state, instrument observation and
 accepted or rejected conclusion, so that distinction can be examined and scored.
 
+The selected applications are **consequential mechanical-design screening,
+cell-free protein recipe transfer, and diffraction disagreement**. Their actual
+equipment/data chains, scientific questions, diagnostic decisions and release
+criteria are in the [frontier application acceptance matrix](docs/frontier-application-acceptance-v1.md).
+These are three development targets with separate evidence gates; the diffraction
+view is currently human review, not a qualified phase-decision benchmark.
+
 ## Try the evidence
 
 - **[Scientific missions](http://127.0.0.1:8804/):** start with the published materials or biology question, inspect actual model choices and acquired evidence, then open the separate native room/process. Historical source observations, synthetic physics and missing qualifications remain explicit. [Console guide](docs/scientific-applications-console-v1.md).
@@ -71,9 +78,28 @@ reference skills, privileged odometry and IK; this is not learned general contro
 | MPM GS refinement001 | Failed original duplicate/work-sensitivity gates | Advanced plasticity remains numerically unqualified |
 | Portable replay assessment003 |299 independent checks passed across eight worlds | Byte/scene/trajectory/material/outcome correspondence; not new execution |
 | CFPS Gymnasium interface001 |17 checks passed on actual pinned data; all337 actions covered by six targeted tests | Configurable historical source-acquisition task, three context fixtures and sequential CPU vector isolation; no trained policy or new biology |
+| Actual CFPS transfer agent001 |14 decisions/28 calls, two historical acquisitions, final abstention;622 strict integrity checks passed | No supported recipe recommendation, new reaction or optimization benefit; released rationale is retained separately from actual choices |
 | Actual adaptive materials campaign003 | Three source-backed physical trials; model selected best measured tested candidate;1303 strict checks passed | Supported bounded recommendation; hidden-catalog relative regret0.85827. No discovery, acquisition advantage or model-selected recovery |
 | Diffraction evidence ingestion001 |49 checks passed for two exact-identity public specimen bundles | Raw patterns, conflicting source fits and histories preserved. No phase truth, atomic CIFs, fresh acquisition or benchmark qualification |
-| Software qualification158 |1056 tests passed, unchanged source membership and bytes | Zero failures/errors/skips; later versioned readback/export changes have separate targeted checks. Physical/model outcomes remain separate gates |
+| Software qualification160; later release gate open |1136 tests passed at160;161/162/163 crashed before final results | The latest package is not fully regression-qualified. Targeted diagnostics do not establish a repair. See[the investigation](docs/software-crash-investigation-2026-10-24.md). Physical/model outcomes remain separate gates |
+
+A new native **published-source workflow** is admitted behind the existing job
+dependency: actual specimen
+mass/inertia/COM provisioning, contact weighing, released loading, guard and
+archive, followed by explicit historical compression retrieval. Source-domain
+preflight001 passed19 actual-source arithmetic/lineage checks; these use assumed
+mass fixtures, not native body or sensor readbacks. Independent rereading also
+verified both complete source curves. The physical integration is not yet
+qualified. It does not replace the failed fresh-deformation gates.
+
+The biology task also has a [lossless structured command interface](docs/cfps-action-codec-v1.md):
+all337 choices remain available, with explicit recipe/context parameters and
+unchanged acquisition, cache, refusal and budget behavior.
+
+The advanced-materials construction probe130 passed37 native CPU checks and82
+independent raw-array checks across9,696 tetrahedra. It validates model
+construction with zero timesteps. Nodal versus continuum inertia differs by
+1.23–1.32%; dynamic equivalence and numerical/material fidelity remain unqualified.
 
 **Open central result:** a real agent must use fresh rehearsal evidence to make a
 useful revision and then protect its conclusion in a separate physical evaluation.
