@@ -1,0 +1,260 @@
+{
+  "schema_version": "cfps-contract-fresh-launch-plan-1",
+  "status": "prepared_not_launched",
+  "model_generation_started": false,
+  "gpu_started": false,
+  "actor_contract": "cfps-unary-abstention-command-2",
+  "paths": {
+    "profile": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-runtime-001/profile.json",
+    "campaign": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-agent-001",
+    "actor_owner": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-137",
+    "review": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-agent-review-001",
+    "review_owner": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-138",
+    "service": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/local-cpu-quant-agent-002"
+  },
+  "required_gate": "reports/software-qualification-166/qualification.json",
+  "parameters": {
+    "conditioning": "AB",
+    "targets": [
+      "PS",
+      "DH5"
+    ],
+    "decision_budget": 14,
+    "acquisition_budget": 8,
+    "max_output_tokens": 512,
+    "recipes": 111,
+    "complete_commands": 337,
+    "acquisition_cost": 0.01,
+    "decision_cost": 0.001,
+    "actual_model_service": "local-cpu-quant-agent-002"
+  },
+  "fresh_paths_checked_absent": {
+    "profile": true,
+    "campaign": true,
+    "actor_owner": true,
+    "review": true,
+    "review_owner": true
+  },
+  "commands": {
+    "actor": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+      "-X",
+      "faulthandler",
+      "-u",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_cfps_contract_agent_v1.py",
+      "--output",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-agent-001",
+      "--service",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/local-cpu-quant-agent-002",
+      "--actor-contract",
+      "cfps-unary-abstention-command-2",
+      "--conditioning",
+      "AB",
+      "--targets",
+      "PS",
+      "DH5",
+      "--acquisition-budget",
+      "8",
+      "--decision-budget",
+      "14",
+      "--acquisition-cost",
+      "0.01",
+      "--decision-cost",
+      "0.001",
+      "--output-tokens",
+      "512"
+    ],
+    "actor_supervisor": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+      "-X",
+      "faulthandler",
+      "-u",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_owned_command.py",
+      "--output",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-137/command",
+      "--cwd",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "--",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+      "-X",
+      "faulthandler",
+      "-u",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_cfps_contract_agent_v1.py",
+      "--output",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-agent-001",
+      "--service",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/local-cpu-quant-agent-002",
+      "--actor-contract",
+      "cfps-unary-abstention-command-2",
+      "--conditioning",
+      "AB",
+      "--targets",
+      "PS",
+      "DH5",
+      "--acquisition-budget",
+      "8",
+      "--decision-budget",
+      "14",
+      "--acquisition-cost",
+      "0.01",
+      "--decision-cost",
+      "0.001",
+      "--output-tokens",
+      "512"
+    ],
+    "reviewer": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+      "-X",
+      "faulthandler",
+      "-u",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/review_cfps_contract_terminal_v1.py",
+      "--campaign",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-agent-001",
+      "--owner-record",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-137/launch.json",
+      "--output",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-agent-review-001",
+      "--runtime-profile",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-runtime-001/profile.json",
+      "--actor-contract",
+      "cfps-unary-abstention-command-2",
+      "--after-owner-record",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-137/launch.json"
+    ],
+    "reviewer_supervisor": [
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+      "-X",
+      "faulthandler",
+      "-u",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_owned_command.py",
+      "--output",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-138/command",
+      "--cwd",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "--",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+      "-X",
+      "faulthandler",
+      "-u",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/review_cfps_contract_terminal_v1.py",
+      "--campaign",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-agent-001",
+      "--owner-record",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-137/launch.json",
+      "--output",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-agent-review-001",
+      "--runtime-profile",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-runtime-001/profile.json",
+      "--actor-contract",
+      "cfps-unary-abstention-command-2",
+      "--after-owner-record",
+      "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-137/launch.json"
+    ]
+  },
+  "runtime_profile_preview": {
+    "schema_version": "cfps-mixed-python-binding-2",
+    "roles": {
+      "actor": {
+        "executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+        "resolved_executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+        "sha256": "87835382d3750b86dd9a014e527e0d1720875934b21053447e0fe0602d383d82"
+      },
+      "supervisor": {
+        "executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+        "resolved_executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+        "sha256": "87835382d3750b86dd9a014e527e0d1720875934b21053447e0fe0602d383d82"
+      },
+      "reviewer": {
+        "executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+        "resolved_executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+        "sha256": "87835382d3750b86dd9a014e527e0d1720875934b21053447e0fe0602d383d82"
+      },
+      "token": {
+        "executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/bin/python",
+        "resolved_executable": "/home/sebastian/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/bin/python3.12",
+        "sha256": "edffa803e5c4d73a1357f7f2c6c9fd38e9693712b2c06793e6a5e5cc1090d03a"
+      }
+    },
+    "bootstrap": {
+      "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/bootstrap/sitecustomize.py",
+      "sha256": "bbcd1c454bd23e62b9df9ae9d799ead6fe648ad0c90b652b9beb38e4f91edf69"
+    },
+    "package_root": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages",
+    "environment": {
+      "PYTHONPATH": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/bootstrap:/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages",
+      "CUDA_VISIBLE_DEVICES": "",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "PYTHONHOME": null,
+      "PYTHONMALLOC": null,
+      "PYTHONSTARTUP": null,
+      "PYTHONINSPECT": null,
+      "PYTHONOPTIMIZE": null,
+      "LD_PRELOAD": null
+    },
+    "qualification_inputs": {
+      "reports/python-runtime-full-assessment-001/assessment.json": "8e906fd223879ed2f942c3b26ae7f610214a2cdda8ebfca6c00af023033ef095",
+      "reports/software-qualification-164/qualification.json": "205aa563d69d33df2d86fbd185df74fa2bb2f97b7d2a4e1f20052131dfb04932"
+    },
+    "builder_sources": {
+      "labenv/cfps_runtime_binding_v2.py": "18a96f60ac0f87de6fe7f62ba84242874eecd1312a651de9850e111726462e30",
+      "scripts/prepare_cfps_runtime_profile_v2.py": "a1156394608e71705ffa992919e691a8633896e25f1de2d730de7b4f4fd464f5"
+    },
+    "isolated_suite_test_count": 1191,
+    "installed_runtime_modified": false,
+    "model_service_modified": false,
+    "old_runtime_crash_root_cause_identified": false,
+    "legacy_token_runtime_stability_qualified": false,
+    "scope": "Explicit mixed execution roles; isolated actor/reviewer, real installed token worker. Scientific/provider contracts and native model service remain unchanged."
+  },
+  "environment_controls": {
+    "PYTHONPATH": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/bootstrap:/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab/.venv/lib/python3.12/site-packages",
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "PYTHONHOME": null,
+    "PYTHONMALLOC": null,
+    "PYTHONSTARTUP": null,
+    "PYTHONINSPECT": null,
+    "PYTHONOPTIMIZE": null,
+    "LD_PRELOAD": null
+  },
+  "detached_supervisor_unset": [
+    "AUTOLAB_OWNED_COMMAND_PARENT_PID"
+  ],
+  "launcher": {
+    "path": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/cfps-contract-launch-plan-001/launch.py",
+    "sha256": "f1efd0ba89f4b4b5f95efd2549d86d6a96cd592d257d01051ad80314e3c3d46c",
+    "execute_flag_required": true
+  },
+  "contract_source_sha256": {
+    "labenv/cfps_action_codec_v2.py": "ee1ef9348d6c9765ef1427011b5fa2cb413ebbc18ac6590ee72d363cc54c917a",
+    "labenv/cfps_actor_contract_v1.py": "4fa20a3c79c2f94187989fc0469eff77da237225b75a17ed06658805cac2afd9",
+    "labenv/cfps_contract_audit_v1.py": "bc79efa997e953713e893a9d568de7a1865420e56117c61a4cbfc0a626ea6960",
+    "labenv/cfps_contract_terminal_v1.py": "4652629f8068a4dee73a9c6c7ed03bc7d856865e1a1f0c0186d8582df564c06b",
+    "scripts/run_cfps_contract_agent_v1.py": "298fc5cb85094220c5488cc56a0f1ca026e47e8deb0b3ee8059705b8980c5d24",
+    "scripts/review_cfps_contract_agent_v1.py": "571c8a82f5cbc32868aab8118bffda78fcea1df1d72dce63067dcd9b8a297084",
+    "scripts/review_cfps_contract_terminal_v1.py": "1421cdd7ce44b2be5019f57a1921a48abac6a0a6d954ae299461a4ca9f65bc12",
+    "tests/test_cfps_action_codec_v2.py": "4d4018e23d17f3c9459bd1315d0b6936e2b663dbecf8caa81325d0fc990d7598",
+    "tests/test_cfps_contract_agent_v1.py": "608798e7b0a6b92582e378fffa62e5ddc3309a3e7737423a167febf739c374e2",
+    "tests/test_cfps_contract_terminal_v1.py": "e1bda197af28d8d02a0736991ab41cd06f5f5fbed1eb0182a99de9a569d43d06",
+    "docs/cfps-unary-contract-v2.md": "fcad8072c7386ffe910ff59984d0ea74c18f755cd12f93e452018c37e948a25f"
+  },
+  "gates": [
+    "software166passed;0failures/errors/skips;sourcebytesunchanged",
+    "all11reviewedcontractsourcebytescurrentand10Pythonmemberspresentingate",
+    "allfreshpathsabsent",
+    "profile/currentqualifiedruntime/bootstrapunchanged",
+    "existingnativeCPUserviceexactPID/start/port/model/GGUFidentity"
+  ],
+  "host_capture": [
+    "actor137supervisor+coordinatorrawstat/start/PPID/argv/cwd/exe/environment",
+    "review138supervisor+reviewerrawhostgeneration",
+    "strictreviewercontemporaneousactorandtokenworkerproof",
+    "exacttokenworkerlegacyruntimeandterminalclosure"
+  ],
+  "original_outcome_preserved": "Actual133/134 retained untouched; onecall0acquisitionsabstention remains negative science result.",
+  "no_automatic_retry_or_process_intervention": true,
+  "no_scientific_outcome_inferred": true,
+  "scope": "Fresh versioned external command contract over unchanged historical source/Gym task; no automatic retry, no biological or causal benefit established."
+}

@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "token_text_integrity_passed": false,
+  "checks": [
+    {
+      "name": "bounded_actual_generated_token_ids",
+      "passed": true
+    },
+    {
+      "name": "actual_full_structured_reply_and_agent_text_identical",
+      "passed": true
+    },
+    {
+      "name": "complete_decoded_native_text",
+      "passed": true
+    },
+    {
+      "name": "one_known_EOS_at_actual_stop_boundary",
+      "passed": true
+    },
+    {
+      "name": "full_explanation_command_bytes_and_EOS_decode_exactly",
+      "passed": false
+    }
+  ],
+  "expected_decoded_text": "{\n  \"explanation\": \"The 'abstain' command is selected as per the explicit protocol reason provided, which states 'Policy selected explicit Gymnasium abstention action336.' This action is taken because the system is instructed to refrain from making a recommendation due to the specified policy reason, even though there are available recipes and data.\",\n  \"command\": {\n    \"action\": \"abstain\",\n    \"reason\": \"Policy selected explicit Gymnasium abstention action336.\"\n  }\n}<|im_end|>",
+  "decoded_text": "',  \"explanation\": \"The 'abstain' command is selected as per the explicit protocol reason provided, which states 'Policy selected explicit Gymnasium abstention action336.' This action is taken because the system is instructed to refrain from making a recommendation due to the specified policy reason, even though there are available recipes and data.\",\n  \"command\": {\n    \"action\": \"abstain\",\n    \"reason\": \"Policy selected explicit Gymnasium abstention action336.\"\n  }\n}<|im_end|>",
+  "scientific_success_qualified": false,
+  "model_generation_authentication_qualified": false,
+  "scope": "Complete unchanged structured-wire IDs/text consistency under the pinned live tokenizer; not scientific correctness or cryptographic generation authentication."
+}

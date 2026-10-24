@@ -5,13 +5,30 @@
 This block supersedes older queue/service snapshots below. For scope and measured
 results, start with [the overall tracker](expansion-status.md).
 
-**Tested CPU runtime:** isolated-runtime qualification164 passed1191 tests with
-unchanged844-source membership/bytes and no failures/errors/skips. Use the
+**Tested CPU runtime:** isolated-runtime qualification167 passed1239 tests with
+unchanged879-source membership/bytes and no failures/errors/skips. Independent
+review passed16 checks and verified actual terminal generations. Earlier166 passed1235,165
+passed1204 and164 passed1191. Later source additions need fresh checks. Use the
 [explicit executable/bootstrap instructions](python-runtime-validation-2026-10-24.md)
 for a fresh software check. The original installed interpreter's intermittent
 crash is unresolved; no existing runtime or owned job was replaced. Existing
 canonical launch/audit commands cannot silently swap interpreters. New modules
 and mixed-runtime roles require their own explicit source/runtime checks.
+
+**New actual executions:** CPU132 completed four local contact steps and retained
+actual mass/inverse/flags/material/contact readbacks plus36 iteration snapshots.
+Its independent207-check review confirms retained evidence, not a qualified
+elastic protocol. Structured CFPS133/134 completed one local-model choice and
+abstained with zero acquisitions; strict mixed-runtime review passed2472 checks.
+Do not rerun the existing launch plan into those output directories. Following166,
+conditioning135 completed six steps across factors1/.5/.25; its no-op control
+reproduces132 bit-for-bit. Reduced endpoint residuals are diagnostic evidence,
+not a qualified loading protocol. Fresh generic unary-contract actor137 and
+reviewer138 launched at08:23UTC with the unchanged14/8/512 budgets. Read their
+own terminal records before claiming a result; neither inherits scientific
+success from133/134. The initial root launcher invocation omitted its explicit
+PYTHONPATH and failed at import before any owner/model started; that failure is
+retained separately from the corrected actual launch.
 
 Application-level scientific acceptance is specified in the
 [frontier application matrix](frontier-application-acceptance-v1.md). The new
@@ -23,6 +40,9 @@ elastic reward, source quantity or qualification flag across those domains.
 
 | Entry point | Purpose | Dependencies |
 |---|---|---|
+| `http://127.0.0.1:8808/` | Compact current decision ledger beside separate native-room geometry; response expansion survives refresh | Read-only owner140/V2/catalog002. Whole-suite167,14 independent source checks and96 actual HTTP checks passed; selected software card remains166 |
+| `http://127.0.0.1:8807/` | Current actual137 decisions and software166, with pending strict review explicit | Read-only owner139/catalog002;92 actual HTTP/source/ownership checks passed, no new inference or physics started by viewer |
+| `http://127.0.0.1:8806/` | Development observatory: actual contact iterations, biology decision and bound public receipts | Read-only owner136; frozen software165/CPU132/biology133 catalog, separate native reference.94 actual HTTP/source/ownership checks passed |
 | `http://127.0.0.1:8804/` | Scientific applications, actual choices/acquisitions, exact receipts and separate native room | Read-only owned service109; no physics/inference launched |
 | `http://127.0.0.1:8805/` | Raw diffraction, competing reported fits and original specimen histories | Read-only static service120; historical human review, no phase inference or new measurement |
 | `http://127.0.0.1:8802/` | Completed reference/model recorded laboratories | Python stdlib only; no GPU/models/Isaac |
@@ -31,6 +51,16 @@ elastic reward, source quantity or qualification flag across those domains.
 | `http://127.0.0.1:8803/` | Full native manager laboratory, diagnostic mass and actual mesh/actuator records | Read-only owned observer091; no model or physics launch |
 
 **Application-first walkthrough:** start at8804 and choose materials or biology. Inspect the actual selected action alongside the released explanation, then the tool response and source receipt. The native room embed is explicitly a separate engineering-reference run. Historical endpoint acquisitions are never presented as new empirical experiments. Fresh131 passed74 read-only HTTP/source/actual-choice checks after CFPS104 ended in abstention; preceding115 passed63. Browser QA passed7 checks with one minor accessible-name follow-up. [Guide and fresh owned launch command](scientific-applications-console-v1.md).
+
+**Development walkthrough:**8806's Contact diagnosis tab plots actual per-iteration
+position updates and provides a force-residual table with units and scope.
+The ledger shows the actual one-call abstention and its released explanation;
+expand Actual tool response for the original public response. The native lab tab
+opens a separate earlier recorded full-room execution. Source disclosures link
+bounded display projections with their own digests and original input hashes.
+The displayed read time is not a worker heartbeat. Automatic15-second refresh
+currently collapses an expanded response; this minor issue is retained for the
+next renderer version rather than editing assets held by the live136 service.
 
 **Diffraction review:**8805 serves `reports/diffraction-review-view-002/index.html`.
 It is a static, self-contained human review of two qualified historical specimen

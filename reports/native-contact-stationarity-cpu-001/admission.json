@@ -1,0 +1,66 @@
+{
+  "schema_version": "native-contact-stationarity-cpu-admission-1",
+  "scope": "Four-step CPU diagnostic of actual VBD contact inputs and iteration balance.\n\nTwo isolated workers each run one held-pose priming step and one driven\nfirst-contact step from an explicitly retained107 checkpoint. Fresh solver\nhistory and the recorded priming drift make this a local checkpoint-start\ndiagnostic, not bit replay or an exact CPU/GPU continuation of107. Observer\nkernels write only private outputs. No GPU, Kit, model, service or queue action\nis performed. No force, numerical profile, empirical material or room workflow\ncan be qualified by this diagnostic.\n",
+  "source_sha256": {
+    "integrations/contact_cpu_bootstrap_v1/sitecustomize.py": "b6959dd9d3629ece5b383ec197eb5e0b97338b6bdf2ea0134d62822c5bfb901c",
+    "labenv/__init__.py": "e8637f365d2ae8f0c233ccc34d8e8bf20ed7c2e5fd51b43b6d2bb1dd95ff14fa",
+    "labenv/contact_stationarity_cpu_assessment_v1.py": "7d0392a1854c2fde7d90f4b96150a042f70bd04913e8d9799dba1e80ea14c60f",
+    "labenv/contact_stationarity_cpu_kernels_v1.py": "8a458eb210f07cf10d951376fde1b59dc8b61d510ead9e7ba66bea73e00a3de2",
+    "labenv/environment.py": "23395821a880ab249c8f88d99684bf0b457b9fadfac44d929123c277bc807dc9",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "labenv/scenario.py": "d4294e39525b01c4ac3cc2fc86a4c81dcbf855c470af7b6dfd4627935ac8380a",
+    "scripts/probe_native_contact_stationarity_cpu_v1.py": "65581b1b2c26c26afdb414fc17aedc360dc9c8c19b3a81c0b7fb1ac02f7746ac",
+    "scripts/run_owned_command.py": "7d10080a38b1a5671a87d7bf952b133be9753c2668d2246c439252844c05ca36",
+    "scripts/workflow_runtime.py": "16dbe98a27d7b6a7ea737a5fdb4f20189d7a085406a1d7e69ff4a15caceb5ddd"
+  },
+  "input_sha256": {
+    "reports/native-contact-protocol-probe-001/original-linear-substeps-64-iterations-96/batch.json": "940ad654ed938084b39b2509c3ffd12236a589fb367e934fe689cd4b0824c161",
+    "reports/native-contact-protocol-probe-001/original-linear-substeps-64-iterations-96/substep-states.npz": "71e790046a4845debb02c6597af6f2434b431451869905724fadbe07e1dbdf2a",
+    "reports/native-contact-protocol-independent-review-001/assessment.json": "877fb7b470802dc7fdeccce6145c9ccd15ef13c06810a521601c588f5b56160f"
+  },
+  "checkpoint_lineage": {
+    "checkpoint_index": 1689,
+    "target_index": 1690,
+    "drive_time_s": 0.43984375,
+    "checkpoint_acquisition_time_s": 0.4401041666666667,
+    "target_drive_time_s": 0.4401041666666667,
+    "source_upper_force_N": 11.851836204528809
+  },
+  "world": 0,
+  "job": {
+    "specimen_id": "world-1-epoch-1-specimen",
+    "dimensions_m": [
+      0.03500000014901161,
+      0.029999999329447746,
+      0.03999999910593033
+    ],
+    "mass_kg": 0.00800000037997961,
+    "max_strain": 0.08,
+    "young_pa": 50000.0,
+    "poisson": 0.3,
+    "cells": 5
+  },
+  "modes": [
+    "legacy",
+    "public_notify"
+  ],
+  "total_physical_step_budget": 4,
+  "timestep_s": 0.00026041666666666666,
+  "iterations": 96,
+  "selected_iterations": [
+    0,
+    1,
+    3,
+    7,
+    15,
+    31,
+    47,
+    63,
+    95
+  ],
+  "contact_capacity": 512,
+  "wall_budget_check": "cooperative between SDK steps only; no timeout signals/kill/restart",
+  "explicit_cleanup_policy": "Existing owned wrapper may forward explicit user/parent interruption and perform exception cleanup; any such event invalidates this diagnostic and never triggers retry",
+  "runtime_executable": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+  "created_utc": "2026-10-24T07:45:57.001913+00:00"
+}

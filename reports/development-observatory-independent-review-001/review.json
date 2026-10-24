@@ -1,0 +1,57 @@
+{
+  "schema_version": "development-observatory-independent-source-review-1",
+  "reviewed_utc": "2026-10-24T08:03:36.386339+00:00",
+  "status": "changes_required",
+  "input_sha256": {
+    "labenv/development_observatory_v1.py": "29bc544c2a283997a11e6013013fa362a6347f4a8526610fd0ae492527ae17ec",
+    "scripts/serve_development_observatory_v1.py": "367c6d9cf1c2e54bd1ca469542bd73463b2991ad0865a8bb1d24c17b3e2a26d3",
+    "viewer/observatory-v1.html": "708900329f782690180a77c7432353ddb5dd17b2f25823f49088e82f20f98a66",
+    "viewer/observatory-v1.js": "65c946090aa4c5df68df49dc0cb7563a72db641f1eb4857774ddbf5271bec86a",
+    "viewer/observatory-v1.css": "e19c6cd32341442660361da1cd0e77bacafd95274100669420c479ef087a8072",
+    "tests/test_development_observatory_v1.py": "ca8dabfc61d401c66722f93c9a41adf44f650e5e918fa7a8f536b8d7c0e0aa8f",
+    "docs/development-observatory-v1.md": "ed5a98c1741ebea81e6f870b1561b80a49a67b86a0443bc6be23ea38f0ead5a4"
+  },
+  "fixtures": {
+    "stale_agent_audit": {
+      "expected_old_sha": "524a3e6e2cf56d007146ce28060d17d109a2bac1f344b5ed2c72ed885e2f444c",
+      "current_agent_sha": "71ce6bfb6814cd50ebfa6f950569184bb231af98110b57fc26b7eca699062094",
+      "displayed_integrity": true,
+      "displayed_calls": 2,
+      "displayed_final": {
+        "kind": "recommendation"
+      }
+    },
+    "private_path_selected_under_public_alias": {
+      "catalog_accepted": true,
+      "public_receipt_enabled": true,
+      "selected_relative_path": "reports/cfps-structured-agent-review-001/qualification.json",
+      "private_fixture_payload_returned": true
+    }
+  },
+  "findings": [
+    {
+      "priority": "blocking",
+      "finding": "Displayed biology integrity can remain true after agent bytes change while original audit is stale.",
+      "required": "Bind displayed agent bytes to original audit input_sha256; otherwise unresolved/stale."
+    },
+    {
+      "priority": "blocking",
+      "finding": "Catalog can map a public alias to an evaluator path and expose its full raw receipt.",
+      "required": "Enforce eligible public record roles and reject public/private path overlap; retain private evaluator payload exclusion."
+    },
+    {
+      "priority": "semantic",
+      "finding": "Supported recommendation label is stronger than recorded_source_recommendation_completed.",
+      "required": "Use recorded source recommendation completed wording."
+    }
+  ],
+  "positive_findings": [
+    "Current actual counts agree:1204tests,1completedmodelcall,0acquisitions,abstention,4CPUsteps,9samples; iteration95update1.4356104126511673micrometres and frozenzRMS0.26778786150426365N.",
+    "Room8803 is separately labelled as earlier failed-gate native reference, with no biology attribution.",
+    "Static route allowlist, loopbackHost check, no mutation methods, exact receipt digest refusal, selected evaluator summary extraction, textContent rendering, and sourceguardafterstartup are present."
+  ],
+  "service_started": false,
+  "model_calls": false,
+  "sdk_execution": false,
+  "existing_app_or_report_edits": false
+}

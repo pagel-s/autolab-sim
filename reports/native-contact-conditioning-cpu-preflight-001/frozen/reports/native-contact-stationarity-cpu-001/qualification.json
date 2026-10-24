@@ -1,0 +1,42 @@
+{
+  "schema_version": "native-contact-stationarity-cpu-diagnostic-1",
+  "status": "completed_diagnostic_unqualified",
+  "diagnostic_capture_complete": true,
+  "actual_solver_step_calls": 4,
+  "physical_step_budget": 4,
+  "case_status": {
+    "legacy": "completed_diagnostic_unqualified",
+    "public_notify": "completed_diagnostic_unqualified"
+  },
+  "input_sha256": {
+    "reports/native-contact-protocol-probe-001/original-linear-substeps-64-iterations-96/batch.json": "940ad654ed938084b39b2509c3ffd12236a589fb367e934fe689cd4b0824c161",
+    "reports/native-contact-protocol-probe-001/original-linear-substeps-64-iterations-96/substep-states.npz": "71e790046a4845debb02c6597af6f2434b431451869905724fadbe07e1dbdf2a",
+    "reports/native-contact-protocol-independent-review-001/assessment.json": "877fb7b470802dc7fdeccce6145c9ccd15ef13c06810a521601c588f5b56160f"
+  },
+  "source_sha256": {
+    "integrations/contact_cpu_bootstrap_v1/sitecustomize.py": "b6959dd9d3629ece5b383ec197eb5e0b97338b6bdf2ea0134d62822c5bfb901c",
+    "labenv/__init__.py": "e8637f365d2ae8f0c233ccc34d8e8bf20ed7c2e5fd51b43b6d2bb1dd95ff14fa",
+    "labenv/contact_stationarity_cpu_assessment_v1.py": "7d0392a1854c2fde7d90f4b96150a042f70bd04913e8d9799dba1e80ea14c60f",
+    "labenv/contact_stationarity_cpu_kernels_v1.py": "8a458eb210f07cf10d951376fde1b59dc8b61d510ead9e7ba66bea73e00a3de2",
+    "labenv/environment.py": "23395821a880ab249c8f88d99684bf0b457b9fadfac44d929123c277bc807dc9",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "labenv/scenario.py": "d4294e39525b01c4ac3cc2fc86a4c81dcbf855c470af7b6dfd4627935ac8380a",
+    "scripts/probe_native_contact_stationarity_cpu_v1.py": "65581b1b2c26c26afdb414fc17aedc360dc9c8c19b3a81c0b7fb1ac02f7746ac",
+    "scripts/run_owned_command.py": "7d10080a38b1a5671a87d7bf952b133be9753c2668d2246c439252844c05ca36",
+    "scripts/workflow_runtime.py": "16dbe98a27d7b6a7ea737a5fdb4f20189d7a085406a1d7e69ff4a15caceb5ddd"
+  },
+  "case_qualification_sha256": {
+    "legacy": "a67f65005516d0bd0029100642480bcde0360284a97867a2c0ad5067209643e7",
+    "public_notify": "7049147ecc7a479debb5470839b75526e61b1a5d3f33d723deeb7e8a3b8bb897"
+  },
+  "owned_worker_receipts": [
+    "owner-legacy/owner.json",
+    "owner-public_notify/owner.json"
+  ],
+  "force_acquisition_qualified": false,
+  "numerical_profile_qualified": false,
+  "full_native_lab_qualified": false,
+  "causal_explanation_qualified": false,
+  "no_gpu_or_existing_job_changes": true,
+  "scope": "Four-step CPU diagnostic of actual VBD contact inputs and iteration balance.\n\nTwo isolated workers each run one held-pose priming step and one driven\nfirst-contact step from an explicitly retained107 checkpoint. Fresh solver\nhistory and the recorded priming drift make this a local checkpoint-start\ndiagnostic, not bit replay or an exact CPU/GPU continuation of107. Observer\nkernels write only private outputs. No GPU, Kit, model, service or queue action\nis performed. No force, numerical profile, empirical material or room workflow\ncan be qualified by this diagnostic.\n"
+}

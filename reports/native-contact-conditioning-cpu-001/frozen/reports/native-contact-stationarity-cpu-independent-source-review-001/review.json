@@ -1,0 +1,116 @@
+{
+  "schema_version": "native-contact-stationarity-cpu-independent-source-review-1",
+  "reviewed_utc": "2026-10-24T07:42:16.385083+00:00",
+  "status": "no_source_review_blocker",
+  "input_sha256": {
+    "scripts/probe_native_contact_stationarity_cpu_v1.py": "65581b1b2c26c26afdb414fc17aedc360dc9c8c19b3a81c0b7fb1ac02f7746ac",
+    "labenv/contact_stationarity_cpu_kernels_v1.py": "8a458eb210f07cf10d951376fde1b59dc8b61d510ead9e7ba66bea73e00a3de2",
+    "labenv/contact_stationarity_cpu_assessment_v1.py": "7d0392a1854c2fde7d90f4b96150a042f70bd04913e8d9799dba1e80ea14c60f",
+    "integrations/contact_cpu_bootstrap_v1/sitecustomize.py": "b6959dd9d3629ece5b383ec197eb5e0b97338b6bdf2ea0134d62822c5bfb901c",
+    "tests/test_contact_stationarity_cpu_v1.py": "447e3e36fe6cb02801224a6275441927d97134673e9bf52b754e91dd12e64828",
+    "docs/contact-stationarity-cpu-v1.md": "a4ae1f2517aa35a001a27c446bf002c51f6adb25b488aba55a9bc9d14058be69",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "reports/native-contact-protocol-probe-001/original-linear-substeps-64-iterations-96/batch.json": "940ad654ed938084b39b2509c3ffd12236a589fb367e934fe689cd4b0824c161",
+    "reports/native-contact-protocol-probe-001/original-linear-substeps-64-iterations-96/substep-states.npz": "71e790046a4845debb02c6597af6f2434b431451869905724fadbe07e1dbdf2a",
+    "reports/native-contact-protocol-independent-review-001/assessment.json": "877fb7b470802dc7fdeccce6145c9ccd15ef13c06810a521601c588f5b56160f",
+    "reports/native-contact-stationarity-cpu-preflight-002/qualification.json": "e6e258745c255945b39349ff75e3a760184dcc78839a0f7751f1a0a2b557996e",
+    "reports/native-contact-stationarity-cpu-preflight-002/stdout-stderr.log": "c74e7ee26e10355db0f1fee2b00b11311e4b549d8d1825095e283c63c84de90e",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/solver_vbd.py": "ebfff7b37a260e7068586a57c20404ba08d7269905de48af9a51f9a0d4d23d87",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/particle_vbd_kernels.py": "095faac8c2d76ba14e02e534910206e98f7b97404c159256e69b91413eef8bcf",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/vbd_coupling_kernels.py": "e87823fecc2adfd301b0b30d57fa1356e6112f0d3079d36e6cfa3262928a616f",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/rigid_vbd_kernels.py": "0a34069f3f6bc6e7b0063117371fc70f9808751b93053dfd7b3e6d401634cf3f"
+  },
+  "reviewed_source_final_hashes": {
+    "scripts/probe_native_contact_stationarity_cpu_v1.py": "65581b1b2c26c26afdb414fc17aedc360dc9c8c19b3a81c0b7fb1ac02f7746ac",
+    "labenv/contact_stationarity_cpu_kernels_v1.py": "8a458eb210f07cf10d951376fde1b59dc8b61d510ead9e7ba66bea73e00a3de2",
+    "labenv/contact_stationarity_cpu_assessment_v1.py": "7d0392a1854c2fde7d90f4b96150a042f70bd04913e8d9799dba1e80ea14c60f",
+    "integrations/contact_cpu_bootstrap_v1/sitecustomize.py": "b6959dd9d3629ece5b383ec197eb5e0b97338b6bdf2ea0134d62822c5bfb901c",
+    "tests/test_contact_stationarity_cpu_v1.py": "447e3e36fe6cb02801224a6275441927d97134673e9bf52b754e91dd12e64828",
+    "docs/contact-stationarity-cpu-v1.md": "a4ae1f2517aa35a001a27c446bf002c51f6adb25b488aba55a9bc9d14058be69"
+  },
+  "actual_baseline_binding_checks": {
+    "reports/native-contact-protocol-probe-001/original-linear-substeps-64-iterations-96/batch.json": true,
+    "reports/native-contact-protocol-probe-001/original-linear-substeps-64-iterations-96/substep-states.npz": true,
+    "batch_npz_hash": true
+  },
+  "review_method": "Independent source and installed SDK-source review plus seven pure observer-contract tests. No Newton/Warp SDK import or solver execution by reviewer.",
+  "reviewer_test_attempts": [
+    {
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+        "-X",
+        "faulthandler",
+        "-m",
+        "unittest",
+        "tests.test_contact_stationarity_cpu_v1",
+        "-v"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/integrations/contact_cpu_bootstrap_v1:/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages"
+      },
+      "returncode": 1,
+      "status": "test_import_resolution_failed",
+      "unittest_reported_tests": 1,
+      "actual_contract_tests": 0,
+      "errors": 1,
+      "evidence": "reviewer-test-attempt-001.txt",
+      "resolution": "Targeted discovery avoids dotted-module package resolution; no application code change."
+    },
+    {
+      "command": [
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+        "-X",
+        "faulthandler",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_contact_stationarity_cpu_v1.py",
+        "-v"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/integrations/contact_cpu_bootstrap_v1:/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages"
+      },
+      "returncode": 0,
+      "status": "passed",
+      "test_count": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "wall_seconds_reported_by_unittest": 0.05
+    }
+  ],
+  "findings": [
+    "Original112 receipt now binds both exact baseline files and batch NPZ path/hash/7680 rows/zero extra steps; both real file hashes independently rechecked.",
+    "Exact frozen107 row1689 to1690 lineage and 216-node/625-tet source fixture are retained; held-pose priming and fresh internal solver history prevent an exact-replay claim.",
+    "Observer calls the original particle iteration once; additional SDK contact/material kernels write private outputs, with actual solver buffer guards and raw unexpected state saved before metric/guard refusal.",
+    "Source materials, damping, contact coefficients, timestep and96 iterations remain declared physical inputs; no force/regime/acceptance gate was relaxed.",
+    "Consumed body history is retained separately from finalized history; simultaneous frozen-state residual is explicitly not the native sequential color-time RHS; computed block update is never applied.",
+    "Two worker modes each have two solver calls, for a maximum four calls. Cooperative240s checks only break between steps and never signal or restart.",
+    "Under root-authorized narrow cleanup contract, existing explicit user/parent interruption or exception cleanup is disclosed. Any nonclean receipt, interruption, forced kill or termination rejects capture and stops before the next mode.",
+    "Worker requires isolated GCC interpreter and explicit native package paths/versions, hidden CUDA and disabled user site; runtime binaries, source inputs and loaded SDK sources are retained. Actual host-generation evidence remains execution work."
+  ],
+  "resolved_blockers": [
+    "Missing exact checkpoint-to112 hash binding.",
+    "Overbroad no-kill wording clarified by root; interrupted/cleanup receipts now reject diagnostic and prevent next case."
+  ],
+  "blockers": [],
+  "pending": [
+    "Fresh whole-source gate including final six files.",
+    "Actual bounded CPU SDK execution and independent postterminal host/runtime/artifact review; no execution result is qualified by this source review."
+  ],
+  "force_acquisition_qualified": false,
+  "numerical_profile_qualified": false,
+  "scientific_qualification": false,
+  "physical_qualification": false,
+  "actual_sdk_solver_steps": 0,
+  "model_execution_performed": false
+}

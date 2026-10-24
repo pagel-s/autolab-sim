@@ -1,0 +1,105 @@
+{
+  "schema_version": "cfps-contract-action-observation-1",
+  "observed_utc": "2026-10-24T08:33:47.803691+00:00",
+  "status": "live_prefix_not_terminal",
+  "actual_completed_decisions": 2,
+  "actions": [
+    {
+      "index": 0,
+      "actual_model_explanation": "The 'acquire_controls' command is selected to obtain the background and reference control data for the specified target contexts 'PS' and 'DH5'. This step is essential to establish a baseline for comparison when evaluating the reported reaction wells.",
+      "selected_command": {
+        "action": "acquire_controls",
+        "context": "PS"
+      },
+      "actual_execution_receipt": {
+        "action": "acquire_controls",
+        "context": "PS"
+      },
+      "response": {
+        "outcome": "accepted",
+        "new_acquisitions": 1,
+        "new_empirical_experiments": 0,
+        "new_preparations": 0,
+        "cached": false
+      },
+      "terminated": false,
+      "truncated": false,
+      "current_final": null,
+      "acquired_target_groups": {
+        "DH5": {
+          "controls": false,
+          "recipe_ids": []
+        },
+        "PS": {
+          "controls": true,
+          "recipe_ids": []
+        }
+      }
+    },
+    {
+      "index": 1,
+      "actual_model_explanation": "The 'recommend' command is selected to suggest a recipe_id based on the acquired data and controls in both target contexts. This command requires the acquired data and controls in both targets, which are available in the provided context.",
+      "selected_command": {
+        "action": "recommend",
+        "recipe_id": "recipe-028bd965203b7b1ef553ef3e"
+      },
+      "actual_execution_receipt": {
+        "action": "recommend",
+        "recipe_id": "recipe-028bd965203b7b1ef553ef3e"
+      },
+      "response": {
+        "outcome": "refused_unacquired_evidence",
+        "new_acquisitions": 0,
+        "new_empirical_experiments": 0,
+        "new_preparations": 0
+      },
+      "terminated": false,
+      "truncated": false,
+      "current_final": null,
+      "acquired_target_groups": {
+        "DH5": {
+          "controls": false,
+          "recipe_ids": []
+        },
+        "PS": {
+          "controls": true,
+          "recipe_ids": []
+        }
+      }
+    }
+  ],
+  "input_bindings": {
+    "reports/cfps-contract-agent-001/agent.json": {
+      "path": "captured/reports/cfps-contract-agent-001/agent.json",
+      "sha256": "753a04a5d8e3af44aac0b6cefe33d1263cac8b23a10e61b0403f3d5691f267c0"
+    },
+    "reports/cfps-contract-agent-001/design.json": {
+      "path": "captured/reports/cfps-contract-agent-001/design.json",
+      "sha256": "e77212bc15b5674d8bf0dfba24a11ecf4f784284db40190ec8e91e890f10a589"
+    },
+    "reports/cfps-contract-agent-001/inference/call-000/record.json": {
+      "path": "captured/reports/cfps-contract-agent-001/inference/call-000/record.json",
+      "sha256": "9faecb6ac79cbcc55b7a3d4a429a6d0c05dde87d24f43dac74f4c71acfe6a9fb"
+    },
+    "reports/cfps-contract-agent-001/inference/call-001/record.json": {
+      "path": "captured/reports/cfps-contract-agent-001/inference/call-001/record.json",
+      "sha256": "a6756fcf518c2fa2bd431a64c5cedb585ad943dcd88b1faff34378d66e947088"
+    },
+    "reports/cfps-contract-agent-001/inference/context-preflights.json": {
+      "path": "captured/reports/cfps-contract-agent-001/inference/context-preflights.json",
+      "sha256": "3a856527641f55f674a53011273aba7050d43bbd4f281151a0271e2b7be2ecd3"
+    },
+    "reports/development-owned-qualification-137/launch.json": {
+      "path": "captured/reports/development-owned-qualification-137/launch.json",
+      "sha256": "1f8fe0d9477cf9b14b91998958039240d974991f9e8edc238c55c417eef95179"
+    },
+    "reports/development-owned-qualification-137/command/owner.json": {
+      "path": "captured/reports/development-owned-qualification-137/command/owner.json",
+      "sha256": "1228f27cf5a58b41ea3ad3cc38ab8e7b369720562294a68522a8344d18ddd3eb"
+    }
+  },
+  "interpretation": "Decision1 claims both target controls/data exist, but actual public state contains only PS controls and no target recipe. The unchanged environment refused the attempted recommendation as unacquired evidence. This is not a valid scientific recommendation.",
+  "scientific_recommendation_qualified": false,
+  "causal_interface_benefit_qualified": false,
+  "intervention_or_model_request_by_observer": false
+}

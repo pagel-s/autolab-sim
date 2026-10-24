@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autolab · Development observatory</title><link rel="stylesheet" href="/observatory-v2.css"></head>
+<body><header><a class="brand" href="/">AUTOLAB <span>Scientific observatory</span></a><nav>
+<a href="http://127.0.0.1:8804/" target="_blank" rel="noopener">Scientific missions ↗</a>
+<a href="http://127.0.0.1:8802/" target="_blank" rel="noopener">Eight-room replay ↗</a>
+<a href="http://127.0.0.1:8805/" target="_blank" rel="noopener">Diffraction evidence ↗</a></nav></header>
+<main><div class="intro"><div><p class="eyebrow">REHEARSE BEFORE YOU EXPERIMENT</p><h1>What actually happened?</h1>
+<p class="subtitle">The room, the decision and the measurement — with their evidence boundaries visible.</p></div>
+<div class="refresh"><span id="updated">Loading recorded evidence…</span><button id="refresh">Refresh evidence</button></div></div>
+<section class="metrics" aria-label="Recorded checkpoint metrics">
+<div><span>Software checks</span><strong id="software-count">—</strong><small id="software-status">Pending</small></div>
+<div><span>Actual CPU physics steps</span><strong id="physics-count">—</strong><small>Local contact diagnostic</small></div>
+<div><span>Completed model calls</span><strong id="model-count">—</strong><small>Historical biology task</small></div>
+<div><span>New target acquisitions</span><strong id="acquisition-count">—</strong><small>Source records, not new reactions</small></div></section>
+<section class="workspace"><div class="main-panel"><div class="tabs" role="tablist" aria-label="Evidence views">
+<button role="tab" aria-selected="true" aria-controls="room-panel" id="room-tab" data-panel="room">Native laboratory record</button>
+<button role="tab" aria-selected="false" aria-controls="contact-panel" id="contact-tab" data-panel="contact">Contact diagnosis</button></div>
+<div id="room-panel" role="tabpanel" aria-labelledby="room-tab"><div class="scope"><span class="tag">SEPARATE RECORDED RUN</span>
+<p id="room-scope"></p></div><iframe id="room" title="Separate recorded native laboratory reference" loading="lazy" src="http://127.0.0.1:8803/#stage"></iframe>
+<a class="room-link" href="http://127.0.0.1:8803/" target="_blank" rel="noopener">Open full native room controls ↗</a></div>
+<div id="contact-panel" role="tabpanel" aria-labelledby="contact-tab" hidden><div class="scope"><span class="tag">ACTUAL SDK OBSERVATIONS</span>
+<h2>Does contact settle?</h2><p id="physics-scope"></p></div><div class="plot-wrap"><svg id="contact-plot" viewBox="0 0 760 300" role="img" aria-label="Measured iteration update in micrometres versus solver iteration"></svg></div>
+<p class="plot-caption">Measured maximum position update per complete solver iteration (µm). Smaller updates alone do not establish force balance.</p>
+<div id="contact-table"></div><p class="scope" id="residual-scope"></p><div class="qualification" id="physics-qualification"></div></div></div>
+<aside><p class="eyebrow">ACTUAL BIOLOGY ACTOR</p><h2>Decision ledger</h2><p id="biology-scope"></p>
+<div id="biology-result" class="result"></div><div id="decisions"></div><p class="fine">Explanations are released model output. They are not certified scientific reasoning or private internal thoughts.</p></aside></section>
+<section class="sources"><details><summary>Inspect source bindings and public projection receipts</summary><p>Receipts contain only the displayed projection, with its own SHA256 and separate original input hashes. Raw evaluator payloads are not served. Changed inputs invalidate a receipt.</p><div id="sources"></div></details></section>
+<p id="error" role="status"></p><footer>Read-only observation · No experiment starts from this screen · Missing evidence stays missing</footer></main>
+<script src="/observatory-v2.js"></script></body></html>
