@@ -5,7 +5,7 @@
 This block supersedes older queue/service snapshots below. For scope and measured
 results, start with [the overall tracker](expansion-status.md).
 
-**Tested CPU runtime:** isolated-runtime qualification167 passed1239 tests with
+**Tested CPU runtime:** isolated-runtime qualification169 passed1285 tests with
 unchanged879-source membership/bytes and no failures/errors/skips. Independent
 review passed16 checks and verified actual terminal generations. Earlier166 passed1235,165
 passed1204 and164 passed1191. Later source additions need fresh checks. Use the
@@ -40,6 +40,7 @@ elastic reward, source quantity or qualification flag across those domains.
 
 | Entry point | Purpose | Dependencies |
 |---|---|---|
+| `http://127.0.0.1:8809/` | Current V3 evidence coverage and typed actual decision receipts beside the separate recorded native room | Read-only owner142/catalog003. Software168,115 actual HTTP checks and11 browser observations passed; no model or physics jobs start here |
 | `http://127.0.0.1:8808/` | Compact current decision ledger beside separate native-room geometry; response expansion survives refresh | Read-only owner140/V2/catalog002. Whole-suite167,14 independent source checks and96 actual HTTP checks passed; selected software card remains166 |
 | `http://127.0.0.1:8807/` | Current actual137 decisions and software166, with pending strict review explicit | Read-only owner139/catalog002;92 actual HTTP/source/ownership checks passed, no new inference or physics started by viewer |
 | `http://127.0.0.1:8806/` | Development observatory: actual contact iterations, biology decision and bound public receipts | Read-only owner136; frozen software165/CPU132/biology133 catalog, separate native reference.94 actual HTTP/source/ownership checks passed |

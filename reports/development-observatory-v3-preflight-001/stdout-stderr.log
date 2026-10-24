@@ -1,0 +1,47 @@
+test_actual_new_refused_analysis_and_cached_effects (tests.test_public_evidence_view_v1.PublicEvidenceViewTests.test_actual_new_refused_analysis_and_cached_effects) ... ok
+test_actual_public_coverage_preserves_prior_target_and_unknown_replicates (tests.test_public_evidence_view_v1.PublicEvidenceViewTests.test_actual_public_coverage_preserves_prior_target_and_unknown_replicates) ... ok
+test_extra_hidden_fields_are_not_projected_and_malformed_identifiers_refuse (tests.test_public_evidence_view_v1.PublicEvidenceViewTests.test_extra_hidden_fields_are_not_projected_and_malformed_identifiers_refuse) ... ok
+test_inconsistent_budget_and_unknown_public_schema_refuse (tests.test_public_evidence_view_v1.PublicEvidenceViewTests.test_inconsistent_budget_and_unknown_public_schema_refuse) ... ok
+test_pending_is_unknown_not_zero_and_invalid_effects_refuse (tests.test_public_evidence_view_v1.PublicEvidenceViewTests.test_pending_is_unknown_not_zero_and_invalid_effects_refuse) ... ok
+test_actual_http_projection_digest_private_routes_and_source_guard (tests.test_development_observatory_v3.EvidenceStateObserverTests.test_actual_http_projection_digest_private_routes_and_source_guard) ... FAIL
+test_actual_public_state_receipts_and_private_payload_boundary (tests.test_development_observatory_v3.EvidenceStateObserverTests.test_actual_public_state_receipts_and_private_payload_boundary) ... ERROR
+test_racing_actor_refuses_mixed_snapshot (tests.test_development_observatory_v3.EvidenceStateObserverTests.test_racing_actor_refuses_mixed_snapshot) ... ok
+test_requested_command_does_not_supply_evidence (tests.test_development_observatory_v3.EvidenceStateObserverTests.test_requested_command_does_not_supply_evidence) ... ERROR
+
+======================================================================
+ERROR: test_actual_public_state_receipts_and_private_payload_boundary (tests.test_development_observatory_v3.EvidenceStateObserverTests.test_actual_public_state_receipts_and_private_payload_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_development_observatory_v3.py", line 29, in test_actual_public_state_receipts_and_private_payload_boundary
+    data,receipts=build_snapshot(self.root,self.catalog)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/development_observatory_v3.py", line 35, in build_snapshot
+    state = cfps_state_view(json.loads(observed['public_json']))
+                                       ~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'public_json'
+
+======================================================================
+ERROR: test_requested_command_does_not_supply_evidence (tests.test_development_observatory_v3.EvidenceStateObserverTests.test_requested_command_does_not_supply_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_development_observatory_v3.py", line 45, in test_requested_command_does_not_supply_evidence
+    data,_=build_snapshot(self.root,self.catalog)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/labenv/development_observatory_v3.py", line 35, in build_snapshot
+    state = cfps_state_view(json.loads(observed['public_json']))
+                                       ~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'public_json'
+
+======================================================================
+FAIL: test_actual_http_projection_digest_private_routes_and_source_guard (tests.test_development_observatory_v3.EvidenceStateObserverTests.test_actual_http_projection_digest_private_routes_and_source_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_development_observatory_v3.py", line 68, in test_actual_http_projection_digest_private_routes_and_source_guard
+    code,raw=get('/api/evidence');self.assertEqual(code,200);data=json.loads(raw)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 200
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.687s
+
+FAILED (failures=1, errors=2)

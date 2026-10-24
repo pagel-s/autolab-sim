@@ -1,0 +1,48 @@
+{
+  "schema_version": "native-contact-relaxation-cpu-independent-source-review-1",
+  "reviewed_utc": "2026-10-24T08:06:00.705424+00:00",
+  "status": "no_source_review_blocker",
+  "input_sha256": {
+    "scripts/probe_native_contact_relaxation_cpu_v1.py": "1ae2c6fd49e46af5a561e893c7fd85bccc419db60c5a712d416162e7b9c36240",
+    "labenv/contact_relaxation_cpu_kernels_v1.py": "5729d556df7632d9f3d2d8bf4675f072a31177a69b5b71c53cee527d48f358dd",
+    "labenv/contact_relaxation_cpu_assessment_v1.py": "1c4a1133593d3ccb2be58a94907615d22a2acfc8e2d62b1babca156fb435c842",
+    "tests/test_contact_relaxation_cpu_v1.py": "87c99ccd20d48f6eb5f17a5866f6742d2e6b0660e8a918351bdc9a6252d2165d",
+    "docs/contact-relaxation-cpu-v1.md": "7d99764406335447d6a49d6e4df7b9d78588da7986cc93c0df42546b69c14fe7",
+    "labenv/contact_stationarity_cpu_assessment_v1.py": "7d0392a1854c2fde7d90f4b96150a042f70bd04913e8d9799dba1e80ea14c60f",
+    "labenv/contact_stationarity_cpu_kernels_v1.py": "8a458eb210f07cf10d951376fde1b59dc8b61d510ead9e7ba66bea73e00a3de2",
+    "scripts/probe_native_contact_stationarity_cpu_v1.py": "65581b1b2c26c26afdb414fc17aedc360dc9c8c19b3a81c0b7fb1ac02f7746ac",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "vendor/IsaacLab-Arena/.venv/lib/python3.12/site-packages/newton/_src/solvers/vbd/solver_vbd.py": "ebfff7b37a260e7068586a57c20404ba08d7269905de48af9a51f9a0d4d23d87",
+    "reports/native-contact-stationarity-cpu-independent-review-002/review.json": "0f4ee63bc557fd15d051f74d8359d7751c70c108cd84181186c6acdec7adafc3",
+    "reports/native-contact-stationarity-cpu-independent-review-002/postterminal-review.json": "2969c0e117f97cbfb38d834027999eb89667d0e95b68e87569894d5541b621dc"
+  },
+  "reviewed_source_final_hashes": {
+    "scripts/probe_native_contact_relaxation_cpu_v1.py": "1ae2c6fd49e46af5a561e893c7fd85bccc419db60c5a712d416162e7b9c36240",
+    "labenv/contact_relaxation_cpu_kernels_v1.py": "5729d556df7632d9f3d2d8bf4675f072a31177a69b5b71c53cee527d48f358dd",
+    "labenv/contact_relaxation_cpu_assessment_v1.py": "1c4a1133593d3ccb2be58a94907615d22a2acfc8e2d62b1babca156fb435c842",
+    "tests/test_contact_relaxation_cpu_v1.py": "87c99ccd20d48f6eb5f17a5866f6742d2e6b0660e8a918351bdc9a6252d2165d",
+    "docs/contact-relaxation-cpu-v1.md": "7d99764406335447d6a49d6e4df7b9d78588da7986cc93c0df42546b69c14fe7"
+  },
+  "actual132_typed_reference_binding_verified": true,
+  "reference_readset_file_count": 97,
+  "actual132_terminal_supplement_hashes_verified": true,
+  "findings": [
+    "Exactly three predeclared numerical factors1/.5/.25,each at most2SDKcalls; normal complete matrix requires6issued and6returned calls.",
+    "Each original96iteration SDK step executes its particle iteration exactlyonce periteration. Originalpre/postQ,D,collisionreference and guards are retained before the deliberate numerical stage.",
+    "Factor1 launches no relaxation kernel and requires exact132originalrawfields and both stepoutputs bitparity. SDK original _solve_particle_iteration already copies particle_q to state_out.",
+    "Otherfactors explicitly change only cumulativeD and Q=actualcollisionreference+D, then copyQout; body/history/inertia/force/Hessian/penaltyguards remain unchanged.",
+    "Private observers retain independent guards after deliberate numerical mutation; raw arrays precede method/parity/metric assertions and failures remain visible.",
+    "Ordinarypositiveexit failures permit nextdistinctpredeclaredfactor without retry. Explicitinterruption/signal/forcedcleanup stopsmatrix; aggregate requires all3clean/completed.",
+    "Actual112checkpoint and typed132independentraw+terminalclosure readsets are bound to current exacthashes, then copied/verified by producer; all scientific/physical/causalflagsremainFalse."
+  ],
+  "blockers": [],
+  "pending": [
+    "Next whole-source software166gate including finalsources.",
+    "Actual authorized boundedCPUexecution and independent raw/ownership/arithmetic review; source review is not an execution result."
+  ],
+  "validation": "Independent source and installedSDK-source review plus exactactual132metadata/readset binding; author7puretests+4ASTpasses reported. No SDK or model execution and no test-suite repeat.",
+  "scientific_qualification": false,
+  "physical_qualification": false,
+  "causal_explanation_qualified": false,
+  "sdk_solver_steps_performed_by_review": 0
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "native-contact-short-cycle-cpu-launch-plan-1",
+  "status": "planned_not_started",
+  "condition": "Independent source review, actual gate168 PASS and explicit parent actual-execution authorization are all required",
+  "created_utc": "2026-10-24T09:06:35.887213+00:00",
+  "command": [
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+    "-X",
+    "faulthandler",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/run_owned_command.py",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/development-owned-qualification-141/command",
+    "--cwd",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+    "--",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install/bin/python3.12",
+    "-X",
+    "faulthandler",
+    "-u",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/scripts/probe_native_contact_short_cycle_cpu_v1.py",
+    "--output",
+    "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-contact-short-cycle-cpu-001"
+  ],
+  "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+  "output": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/native-contact-short-cycle-cpu-001",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONPATH": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/integrations/contact_cpu_bootstrap_v1",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "predeclared_profiles": [
+    [
+      64,
+      96
+    ],
+    [
+      64,
+      192
+    ],
+    [
+      128,
+      96
+    ],
+    [
+      128,
+      192
+    ]
+  ],
+  "physical_step_budget": 2160,
+  "original_iteration_budget": 311040,
+  "numerical_factor": 0.25,
+  "genuine_new_physics_steps": 0,
+  "timeout_policy": "Cooperative elapsed checks between SDK calls only; no timeout signal/kill/restart. Explicit interruption/exception cleanup stops and invalidates the attempt, with no retry.",
+  "preflight_path": "reports/native-contact-short-cycle-cpu-preflight-005/qualification.json",
+  "preflight_sha256": "540bb9962278f9724794e193e3e75a7a8e437e37edebc71e8d6b0f0dc52f30c7",
+  "source_sha256": {
+    "scripts/probe_native_contact_short_cycle_cpu_v1.py": "556b9218aa3ea84d065e213dd4db38054560072cc0a1eceb3949bd0e0df45591",
+    "labenv/contact_short_cycle_contract_v1.py": "debd1fc2760042ce1fc7bdac50e4d44b27014b7f087f80badf4b0f7aeab58a45",
+    "tests/test_contact_short_cycle_contract_v1.py": "f717d97f8cbdd7dae5b502656a150434526a9bf8bf95228034ed0b0adffe6a9c",
+    "docs/contact-short-cycle-cpu-v1.md": "6dccc0f42809d2a7a70a851be600315b2e3ff694f0363b6e34c96425103e1907"
+  },
+  "scope": "Fresh accelerated synthetic CPU 8percent load/hold/return/settle numerical diagnostic. No empirical/rate/GPU/legacy107/fullroom or causal qualification. No GPU/job/service/queue changes."
+}

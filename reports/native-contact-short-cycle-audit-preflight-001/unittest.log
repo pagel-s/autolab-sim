@@ -1,0 +1,31 @@
+test_all_four_single_parameter_refinements_and_strict_two_percent (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_all_four_single_parameter_refinements_and_strict_two_percent) ... ok
+test_coherent_displacement_and_all_undeclared_guards (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_coherent_displacement_and_all_undeclared_guards) ... ok
+test_consumed_vs_finalized_history_is_not_interchangeable (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_consumed_vs_finalized_history_is_not_interchangeable) ... FAIL
+test_dense_imbalance_and_whole_cycle_minimum_do_not_pass_sparse_grid (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_dense_imbalance_and_whole_cycle_minimum_do_not_pass_sparse_grid) ... ok
+test_endpoint_elastic_gradient_and_objective_damping (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_endpoint_elastic_gradient_and_objective_damping) ... ok
+test_exact_nonvacuous_clocks_and_true_height_stroke (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_exact_nonvacuous_clocks_and_true_height_stroke) ... ok
+test_interrupted_or_forced_cleanup_zero_exit_never_qualifies (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_interrupted_or_forced_cleanup_zero_exit_never_qualifies) ... ok
+test_missing_nonfinite_overflow_duplicate_rotating_contacts_refuse (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_missing_nonfinite_overflow_duplicate_rotating_contacts_refuse) ... ok
+test_per_contact_force_torque_and_friction_law (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_per_contact_force_torque_and_friction_law) ... ok
+test_strict_work_limits_empty_and_nonfinite_hold_refuse (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_strict_work_limits_empty_and_nonfinite_hold_refuse) ... FAIL
+
+======================================================================
+FAIL: test_consumed_vs_finalized_history_is_not_interchangeable (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_consumed_vs_finalized_history_is_not_interchangeable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_contact_short_cycle_audit_v1.py", line 71, in test_consumed_vs_finalized_history_is_not_interchangeable
+    self.assertGreater(corrected['wrench'][1,2],legacy['wrench'][1,2])
+AssertionError: np.float64(19.999744415283203) not greater than np.float64(19.999744415283203)
+
+======================================================================
+FAIL: test_strict_work_limits_empty_and_nonfinite_hold_refuse (test_contact_short_cycle_audit_v1.ShortCycleIndependentAuditTests.test_strict_work_limits_empty_and_nonfinite_hold_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_contact_short_cycle_audit_v1.py", line 102, in test_strict_work_limits_empty_and_nonfinite_hold_refuse
+    self.assertFalse(gate_metrics(series,64,96,.008)['accepted'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.030s
+
+FAILED (failures=2)
