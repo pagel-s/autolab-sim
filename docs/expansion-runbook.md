@@ -5,6 +5,14 @@
 This block supersedes older queue/service snapshots below. For scope and measured
 results, start with [the overall tracker](expansion-status.md).
 
+**Tested CPU runtime:** isolated-runtime qualification164 passed1191 tests with
+unchanged844-source membership/bytes and no failures/errors/skips. Use the
+[explicit executable/bootstrap instructions](python-runtime-validation-2026-10-24.md)
+for a fresh software check. The original installed interpreter's intermittent
+crash is unresolved; no existing runtime or owned job was replaced. Existing
+canonical launch/audit commands cannot silently swap interpreters. New modules
+and mixed-runtime roles require their own explicit source/runtime checks.
+
 Application-level scientific acceptance is specified in the
 [frontier application matrix](frontier-application-acceptance-v1.md). The new
 [native published-source workflow](native-published-source-scientific-workflow-v1.md)
@@ -111,9 +119,10 @@ zero failures/errors/skips and unchanged source membership/bytes;152 passed878.1
 159 subsequently passed1084 tests;160 passed1136 tests with the same
 zero-failure/error/skip and source-stability checks, including the reviewed new
 source-domain, command, telemetry and CPU-probe code. Later modules require the
-next stable run.161 and162 subsequently crashed with SIGSEGV before a final suite
-result;160 is the last complete passing checkpoint. The[crash investigation](software-crash-investigation-2026-10-24.md)
-retains the failed workers and bounded diagnostics. Run local HTTP tests with the
+next stable run.161/162 and host163 subsequently crashed with SIGSEGV before a
+final suite result. Isolated GCC runtime164 then passed1191 tests with an identical
+source snapshot to163; installed-runtime crashes remain unresolved. The[crash investigation](software-crash-investigation-2026-10-24.md)
+retains the failures and the separate runtime qualification. Run local HTTP tests with the
 host permissions they require; sandbox socket refusal is a separate test error,
 not an explanation of the SIGSEGV. Freeze source before
 admission, retain failures/partial receipts, and use exact PID/start-tick/argv

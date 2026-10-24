@@ -81,7 +81,7 @@ reference skills, privileged odometry and IK; this is not learned general contro
 | Actual CFPS transfer agent001 |14 decisions/28 calls, two historical acquisitions, final abstention;622 strict integrity checks passed | No supported recipe recommendation, new reaction or optimization benefit; released rationale is retained separately from actual choices |
 | Actual adaptive materials campaign003 | Three source-backed physical trials; model selected best measured tested candidate;1303 strict checks passed | Supported bounded recommendation; hidden-catalog relative regret0.85827. No discovery, acquisition advantage or model-selected recovery |
 | Diffraction evidence ingestion001 |49 checks passed for two exact-identity public specimen bundles | Raw patterns, conflicting source fits and histories preserved. No phase truth, atomic CIFs, fresh acquisition or benchmark qualification |
-| Software qualification160; later release gate open |1136 tests passed at160;161/162/163 crashed before final results | The latest package is not fully regression-qualified. Targeted diagnostics do not establish a repair. See[the investigation](docs/software-crash-investigation-2026-10-24.md). Physical/model outcomes remain separate gates |
+| Isolated-runtime software qualification164 |1191 tests passed, zero failures/errors/skips; unchanged844-source snapshot, identical to failed163 | A passing GCC CPython3.12.14/source combination. Installed-runtime crashes remain unresolved; new modules need fresh checks. See[the runtime boundary](docs/python-runtime-validation-2026-10-24.md). Physical/model outcomes remain separate gates |
 
 A new native **published-source workflow** is admitted behind the existing job
 dependency: actual specimen
@@ -154,8 +154,12 @@ yet. The completed four-room reference/model records above remain unchanged.
 # Read-only inventory of services, exact owners and saved evidence.
 vendor/IsaacLab/.venv/bin/python scripts/autolab.py status
 
-# Execute the CPU software qualification in a fresh output directory.
-vendor/IsaacLab/.venv/bin/python scripts/qualify_software.py --output reports/MY-FRESH-SOFTWARE-ATTEMPT
+# Execute the CPU qualification using the explicitly tested isolated runtime.
+export AUTOLAB_ROOT="$(pwd)"
+CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 \
+  PYTHONPATH="$AUTOLAB_ROOT/.cache/python-stability-001/bootstrap:$AUTOLAB_ROOT/vendor/IsaacLab/.venv/lib/python3.12/site-packages" \
+  "$AUTOLAB_ROOT/.cache/python-stability-001/install/bin/python3.12" \
+  -X faulthandler scripts/qualify_software.py --output reports/MY-FRESH-SOFTWARE-ATTEMPT
 
 # Re-export the two independently recorded reference/model cases.
 vendor/IsaacLab/.venv/bin/python scripts/export_portable_replay.py \

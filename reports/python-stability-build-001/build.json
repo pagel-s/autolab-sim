@@ -1,0 +1,551 @@
+{
+  "schema_version": "isolated-cpython-build-1",
+  "status": "failed",
+  "scope": "Isolated official CPython3.12.14 GCC build; no global/venv mutation or GPU work.",
+  "coordinator_pid": 2887835,
+  "phases": [
+    {
+      "name": "gpg-import",
+      "command": [
+        "/usr/bin/gpg",
+        "--homedir",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/gnupg",
+        "--batch",
+        "--import",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/Thomas-Wouters.gpg"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825720.6275778,
+      "pid": 2887898,
+      "preterminal": {
+        "pid": 2887898,
+        "start_ticks": 22486592,
+        "command": [
+          "/usr/bin/gpg",
+          "--homedir",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/gnupg",
+          "--batch",
+          "--import",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/Thomas-Wouters.gpg"
+        ],
+        "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+        "stat_before": "2887898 (gpg) S 2887835 2887898 2887898 0 -1 4194304 322 221 16 4 0 0 0 0 20 0 1 0 22486592 16187392 1466 18446744073709551615 111371821604864 111371822475841 140724567953200 0 0 0 0 4096 17927 1 0 0 17 10 0 0 0 0 0 111371822697616 111371822723296 111372280528896 140724567955984 140724567956233 140724567956233 140724567961579 0\n",
+        "stat_after": "2887898 (gpg) R 2887835 2887898 2887898 0 -1 4194304 322 221 16 4 0 0 0 0 20 0 1 0 22486592 16187392 1466 18446744073709551615 111371821604864 111371822475841 140724567953200 0 0 0 0 4096 17927 1 0 0 17 19 0 0 0 0 0 111371822697616 111371822723296 111372280528896 140724567955984 140724567956233 140724567956233 140724567961579 0\n"
+      },
+      "observed_elapsed_seconds": 0.011309385299682617,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825721.639168
+    },
+    {
+      "name": "gpg-verify",
+      "command": [
+        "/usr/bin/gpg",
+        "--homedir",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/gnupg",
+        "--batch",
+        "--status-fd",
+        "1",
+        "--verify",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/Python-3.12.14.tar.xz.asc",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/Python-3.12.14.tar.xz"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825721.6394603,
+      "pid": 2887904,
+      "preterminal": {
+        "pid": 2887904,
+        "start_ticks": 22486694,
+        "command": [
+          "/usr/bin/gpg",
+          "--homedir",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/gnupg",
+          "--batch",
+          "--status-fd",
+          "1",
+          "--verify",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/Python-3.12.14.tar.xz.asc",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/Python-3.12.14.tar.xz"
+        ],
+        "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+        "stat_before": "2887904 (gpg) R 2887835 2887904 2887904 0 -1 4194304 260 0 0 0 0 0 0 0 20 0 1 0 22486694 16080896 1367 18446744073709551615 102557268930560 102557269801537 140730181905968 0 0 0 0 4096 17927 0 0 0 17 18 0 0 0 0 0 102557270023312 102557270048992 102558264193024 140730181908868 140730181909257 140730181909257 140730181914603 0\n",
+        "stat_after": "2887904 (gpg) R 2887835 2887904 2887904 0 -1 4194304 260 0 0 0 0 0 0 0 20 0 1 0 22486694 16080896 1367 18446744073709551615 102557268930560 102557269801537 140730181905968 0 0 0 0 4096 17927 0 0 0 17 18 0 0 0 0 0 102557270023312 102557270048992 102558264193024 140730181908868 140730181909257 140730181909257 140730181914603 0\n"
+      },
+      "observed_elapsed_seconds": 0.01970219612121582,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825722.668371
+    },
+    {
+      "name": "dependency-download",
+      "command": [
+        "/usr/bin/apt-get",
+        "download",
+        "zlib1g-dev",
+        "libffi-dev",
+        "libsqlite3-dev",
+        "libbz2-dev",
+        "liblzma-dev",
+        "libreadline-dev",
+        "libncurses-dev",
+        "libgdbm-dev",
+        "uuid-dev"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads",
+      "status": "exited",
+      "started_unix": 1792825722.6776328,
+      "pid": 2887906,
+      "preterminal": {
+        "pid": 2887906,
+        "start_ticks": 22486797,
+        "command": [
+          "/usr/bin/apt-get",
+          "download",
+          "zlib1g-dev",
+          "libffi-dev",
+          "libsqlite3-dev",
+          "libbz2-dev",
+          "liblzma-dev",
+          "libreadline-dev",
+          "libncurses-dev",
+          "libgdbm-dev",
+          "uuid-dev"
+        ],
+        "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads",
+        "stat_before": "2887906 (apt-get) R 2887835 2887906 2887906 0 -1 4194304 564 303 1 0 0 0 0 0 20 0 1 0 22486797 81104896 5542 18446744073709551615 104475758657536 104475758686793 140733547528992 0 0 0 0 4096 134217728 0 0 0 17 24 0 0 0 0 0 104475758700528 104475758702624 104476785647616 140733547534971 140733547535109 140733547535109 140733547540455 0\n",
+        "stat_after": "2887906 (apt-get) R 2887835 2887906 2887906 0 -1 4194304 564 303 1 0 0 0 0 0 20 0 1 0 22486797 81104896 5542 18446744073709551615 104475758657536 104475758686793 140733547528992 0 0 0 0 4096 134217728 0 0 0 17 24 0 0 0 0 0 104475758700528 104475758702624 104476785647616 140733547534971 140733547535109 140733547535109 140733547540455 0\n"
+      },
+      "observed_elapsed_seconds": 0.010955333709716797,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825723.6888754
+    },
+    {
+      "name": "dependency-extract-00",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/libbz2-dev_1.0.8-6ubuntu0.1_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825723.689422,
+      "pid": 2887911,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825724.1957698
+    },
+    {
+      "name": "dependency-extract-01",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/libffi-dev_3.5.2-4_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825724.1960027,
+      "pid": 2887916,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825724.711037
+    },
+    {
+      "name": "dependency-extract-02",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/libgdbm-dev_1.26-1build1_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825724.7113354,
+      "pid": 2887921,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825725.220208
+    },
+    {
+      "name": "dependency-extract-03",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/liblzma-dev_5.8.3-1ubuntu0.1_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825725.2291667,
+      "pid": 2887925,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825725.7362328
+    },
+    {
+      "name": "dependency-extract-04",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/libncurses-dev_6.6+20251231-1_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825725.7368064,
+      "pid": 2887934,
+      "preterminal": {
+        "pid": 2887934,
+        "start_ticks": 22487103,
+        "command": [
+          "/usr/bin/dpkg-deb",
+          "-x",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/libncurses-dev_6.6+20251231-1_amd64.deb",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+        ],
+        "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+        "stat_before": "2887934 (dpkg-deb) R 2887835 2887934 2887934 0 -1 4194304 23 0 0 0 0 0 0 0 20 0 1 0 22487103 1314816 64 18446744073709551615 98721702313984 98721702396229 140729548892976 0 0 0 0 0 0 0 0 0 17 23 0 0 0 0 0 98721702433808 98721702441192 98722380898304 140729548896770 140729548897028 140729548897028 140729548902374 0\n",
+        "stat_after": "2887934 (dpkg-deb) R 2887835 2887934 2887934 0 -1 4194304 38 0 0 0 0 0 0 0 20 0 1 0 22487103 2330624 64 18446744073709551615 98721702313984 98721702396229 140729548892976 0 0 0 0 0 0 0 0 0 17 23 0 0 0 0 0 98721702433808 98721702441192 98722380898304 140729548896770 140729548897028 140729548897028 140729548902374 0\n"
+      },
+      "observed_elapsed_seconds": 0.0012226104736328125,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825726.7384424
+    },
+    {
+      "name": "dependency-extract-05",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/libreadline-dev_8.3-4_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825726.7390897,
+      "pid": 2887938,
+      "preterminal": {
+        "pid": 2887938,
+        "start_ticks": 22487204,
+        "command": [
+          "/usr/bin/dpkg-deb",
+          "-x",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/libreadline-dev_8.3-4_amd64.deb",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+        ],
+        "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+        "stat_before": "2887938 (dpkg-deb) R 2887835 2887938 2887938 0 -1 4194304 3 0 0 0 0 0 0 0 20 0 1 0 22487204 1077248 0 18446744073709551615 0 0 140722585143818 0 0 0 0 0 0 0 0 0 17 18 0 0 0 0 0 0 0 0 140722585143818 0 0 0 0\n",
+        "stat_after": "2887938 (dpkg-deb) R 2887835 2887938 2887938 0 -1 4194304 12 0 0 0 0 0 0 0 20 0 1 0 22487204 1114112 0 18446744073709551615 110321963155456 110321963237701 140722585141904 0 0 0 0 0 0 0 0 0 17 18 0 0 0 0 0 110321963275280 110321963282664 110322441527296 140722585143818 140722585144068 140722585144068 140722585149414 0\n"
+      },
+      "observed_elapsed_seconds": 0.009290695190429688,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825727.7488484
+    },
+    {
+      "name": "dependency-extract-06",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/libsqlite3-dev_3.46.1-9ubuntu0.3_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825727.7497485,
+      "pid": 2887945,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825728.2646353
+    },
+    {
+      "name": "dependency-extract-07",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/uuid-dev_2.41.3-3ubuntu2.2_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825728.2735062,
+      "pid": 2887970,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825728.781102
+    },
+    {
+      "name": "dependency-extract-08",
+      "command": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/downloads/zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1ubuntu3.2_amd64.deb",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim",
+      "status": "exited",
+      "started_unix": 1792825728.7904232,
+      "pid": 2887976,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825729.2990966
+    },
+    {
+      "name": "configure",
+      "command": [
+        "/bin/bash",
+        "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/sources/Python-3.12.14/configure",
+        "--prefix=/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install",
+        "--disable-optimizations",
+        "--without-lto",
+        "--disable-bolt",
+        "--without-ensurepip"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/build",
+      "status": "exited",
+      "started_unix": 1792825730.0938203,
+      "pid": 2887980,
+      "preterminal": {
+        "pid": 2887980,
+        "start_ticks": 22487539,
+        "command": [
+          "/bin/bash",
+          "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/sources/Python-3.12.14/configure",
+          "--prefix=/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/install",
+          "--disable-optimizations",
+          "--without-lto",
+          "--disable-bolt",
+          "--without-ensurepip"
+        ],
+        "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/build",
+        "stat_before": "2887980 (bash) R 2887835 2887980 2887980 0 -1 4194304 12 0 0 0 0 0 0 0 20 0 1 0 22487539 2019328 0 18446744073709551615 109695688953856 109695690013089 140733826857424 0 0 0 0 0 0 0 0 0 17 21 0 0 0 0 0 109695690242288 109695690291336 109695729496064 140733826860854 140733826861161 140733826861161 140733826867182 0\n",
+        "stat_after": "2887980 (bash) R 2887835 2887980 2887980 0 -1 4194304 21 0 0 0 0 0 0 0 20 0 1 0 22487539 2027520 75 18446744073709551615 109695688953856 109695690013089 140733826857424 0 0 0 0 0 0 0 0 0 17 21 0 0 0 0 0 109695690242288 109695690291336 109695729496064 140733826860854 140733826861161 140733826861161 140733826867182 0\n"
+      },
+      "observed_elapsed_seconds": 14.005788087844849,
+      "returncode": 0,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825745.0999873
+    },
+    {
+      "name": "compile",
+      "command": [
+        "/usr/bin/make",
+        "-j4"
+      ],
+      "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/build",
+      "status": "exited",
+      "started_unix": 1792825745.1003225,
+      "pid": 2895070,
+      "preterminal": {
+        "pid": 2895070,
+        "start_ticks": 22489040,
+        "command": [
+          "/usr/bin/make",
+          "-j4"
+        ],
+        "cwd": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/build",
+        "stat_before": "2895070 (make) R 2887835 2895070 2895070 0 -1 4194304 1204 0 2 0 0 0 0 0 20 0 1 0 22489040 13721600 1661 18446744073709551615 104045984006144 104045984200593 140723099778912 0 0 0 65536 0 25252359 0 0 0 17 8 0 0 0 0 0 104045984249104 104045984257893 104045993734144 140723099781203 140723099781221 140723099781221 140723099787242 0\n",
+        "stat_after": "2895070 (make) R 2887835 2895070 2895070 0 -1 4194304 1204 0 2 0 0 0 0 0 20 0 1 0 22489040 13721600 1661 18446744073709551615 104045984006144 104045984200593 140723099778912 0 0 0 65536 0 25252359 0 0 0 17 8 0 0 0 0 0 104045984249104 104045984257893 104045993734144 140723099781203 140723099781221 140723099781221 140723099787242 0\n"
+      },
+      "observed_elapsed_seconds": 19.02891492843628,
+      "returncode": 2,
+      "stopped": true,
+      "termination_signal": null,
+      "finished_unix": 1792825765.1297889
+    }
+  ],
+  "downloads": {
+    "Python-3.12.14.tar.xz": {
+      "url": "https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz",
+      "final_url": "https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz",
+      "headers": {
+        "Connection": "close",
+        "Content-Length": "20820300",
+        "last-modified": "Wed, 12 Aug 2026 21:42:07 GMT",
+        "via": "1.1 varnish, 1.1 varnish, 1.1 varnish",
+        "content-type": "application/octet-stream",
+        "etag": "\"6a7ce8af-13db14c\"",
+        "x-clacks-overhead": "GNU Terry Pratchett",
+        "server": "nginx",
+        "Accept-Ranges": "bytes",
+        "Age": "1021774",
+        "Date": "Sat, 24 Oct 2026 07:08:38 GMT",
+        "X-Served-By": "cache-lga-kjfk8660036-LGA, cache-lga-kjfk8660036-LGA, cache-lga-kjfk8660032-LGA, cache-lcy-egml8630093-LCY",
+        "X-Cache": "MISS, HIT, HIT",
+        "X-Cache-Hits": "0, 26, 0",
+        "X-Timer": "S1792825719.675023,VS0,VE1",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload"
+      },
+      "size_bytes": 20820300,
+      "sha256": "5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a"
+    },
+    "Python-3.12.14.tar.xz.asc": {
+      "url": "https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz.asc",
+      "final_url": "https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz.asc",
+      "headers": {
+        "Connection": "close",
+        "Content-Length": "833",
+        "etag": "\"6a7ce8af-341\"",
+        "x-clacks-overhead": "GNU Terry Pratchett",
+        "server": "nginx",
+        "last-modified": "Wed, 12 Aug 2026 21:42:07 GMT",
+        "via": "1.1 varnish, 1.1 varnish, 1.1 varnish, 1.1 varnish",
+        "content-type": "application/octet-stream",
+        "Accept-Ranges": "bytes",
+        "Age": "985373",
+        "Date": "Sat, 24 Oct 2026 07:08:40 GMT",
+        "X-Served-By": "cache-lga21960-LGA, cache-lga21960-LGA, cache-lga21967-LGA, cache-lga-kjfk8660052-LGA, cache-lcy-egml8630025-LCY",
+        "X-Cache": "MISS, HIT, HIT, HIT",
+        "X-Cache-Hits": "0, 80, 24, 0",
+        "X-Timer": "S1792825720.086526,VS0,VE1",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload"
+      },
+      "size_bytes": 833,
+      "sha256": "5405161e94e0ef35994234edb7f31288311135e3d4c7b399e79c36ec2fd4adfc"
+    },
+    "Python-3.12.14.tar.xz.sigstore": {
+      "url": "https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz.sigstore",
+      "final_url": "https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz.sigstore",
+      "headers": {
+        "Connection": "close",
+        "Content-Length": "7391",
+        "last-modified": "Wed, 12 Aug 2026 21:42:07 GMT",
+        "etag": "\"6a7ce8af-1cdf\"",
+        "content-type": "application/octet-stream",
+        "server": "nginx",
+        "x-clacks-overhead": "GNU Terry Pratchett",
+        "via": "1.1 varnish, 1.1 varnish, 1.1 varnish",
+        "Accept-Ranges": "bytes",
+        "Age": "76460",
+        "Date": "Sat, 24 Oct 2026 07:08:40 GMT",
+        "X-Served-By": "cache-lga-kjfk8660026-LGA, cache-lga-kjfk8660026-LGA, cache-lga-kjfk8660026-LGA, cache-lon4246-LON",
+        "X-Cache": "MISS, HIT, MISS",
+        "X-Cache-Hits": "0, 17, 0",
+        "X-Timer": "S1792825720.167133,VS0,VE72",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload"
+      },
+      "size_bytes": 7391,
+      "sha256": "0e8c44607a6bee9541cf2ba6bef366a72fe4678053e54f796ea6c0489a3d5dbc"
+    },
+    "Thomas-Wouters.gpg": {
+      "url": "https://github.com/Yhg1s.gpg",
+      "final_url": "https://github.com/Yhg1s.gpg",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 07:08:40 GMT",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Vary": "X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With",
+        "ETag": "W/\"33c3af79f23a83c2a8a569bfd546601b\"",
+        "Cache-Control": "max-age=0, private, must-revalidate",
+        "Strict-Transport-Security": "max-age=31536000; includeSubdomains; preload",
+        "X-Frame-Options": "deny",
+        "X-Content-Type-Options": "nosniff",
+        "X-XSS-Protection": "0",
+        "Referrer-Policy": "origin-when-cross-origin, strict-origin-when-cross-origin",
+        "Content-Security-Policy": "default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net productionresultssa30.blob.core.windows.net productionresultssa31.blob.core.windows.net productionresultssa32.blob.core.windows.net productionresultssa33.blob.core.windows.net productionresultssa34.blob.core.windows.net productionresultssa35.blob.core.windows.net productionresultssa36.blob.core.windows.net productionresultssa37.blob.core.windows.net productionresultssa38.blob.core.windows.net productionresultssa39.blob.core.windows.net productionresultssa40.blob.core.windows.net productionresultssa41.blob.core.windows.net productionresultssa42.blob.core.windows.net productionresultssa43.blob.core.windows.net productionresultssa44.blob.core.windows.net productionresultssa45.blob.core.windows.net productionresultssa46.blob.core.windows.net productionresultssa47.blob.core.windows.net productionresultssa48.blob.core.windows.net productionresultssa49.blob.core.windows.net productionresultssa100.blob.core.windows.net productionresultssa101.blob.core.windows.net productionresultssa102.blob.core.windows.net productionresultssa103.blob.core.windows.net productionresultssa104.blob.core.windows.net productionresultssa105.blob.core.windows.net productionresultssa106.blob.core.windows.net productionresultssa107.blob.core.windows.net productionresultssa108.blob.core.windows.net productionresultssa109.blob.core.windows.net productionresultssa110.blob.core.windows.net productionresultssa111.blob.core.windows.net productionresultssa112.blob.core.windows.net productionresultssa113.blob.core.windows.net productionresultssa114.blob.core.windows.net productionresultssa115.blob.core.windows.net productionresultssa116.blob.core.windows.net productionresultssa117.blob.core.windows.net productionresultssa118.blob.core.windows.net productionresultssa119.blob.core.windows.net productionresultssa120.blob.core.windows.net productionresultssa121.blob.core.windows.net productionresultssa122.blob.core.windows.net productionresultssa123.blob.core.windows.net productionresultssa124.blob.core.windows.net productionresultssa125.blob.core.windows.net productionresultssa126.blob.core.windows.net productionresultssa127.blob.core.windows.net productionresultssa128.blob.core.windows.net productionresultssa129.blob.core.windows.net productionresultssa130.blob.core.windows.net productionresultssa131.blob.core.windows.net productionresultssa132.blob.core.windows.net productionresultssa133.blob.core.windows.net productionresultssa134.blob.core.windows.net productionresultssa135.blob.core.windows.net productionresultssa136.blob.core.windows.net productionresultssa137.blob.core.windows.net productionresultssa138.blob.core.windows.net productionresultssa139.blob.core.windows.net productionresultssa140.blob.core.windows.net productionresultssa141.blob.core.windows.net productionresultssa142.blob.core.windows.net productionresultssa143.blob.core.windows.net productionresultssa144.blob.core.windows.net productionresultssa145.blob.core.windows.net productionresultssa146.blob.core.windows.net productionresultssa147.blob.core.windows.net productionresultssa148.blob.core.windows.net productionresultssa149.blob.core.windows.net productionresultssa150.blob.core.windows.net productionresultssa151.blob.core.windows.net productionresultssa152.blob.core.windows.net productionresultssa153.blob.core.windows.net productionresultssa154.blob.core.windows.net productionresultssa155.blob.core.windows.net productionresultssa156.blob.core.windows.net productionresultssa157.blob.core.windows.net productionresultssa158.blob.core.windows.net productionresultssa159.blob.core.windows.net productionresultssa160.blob.core.windows.net productionresultssa161.blob.core.windows.net productionresultssa162.blob.core.windows.net productionresultssa163.blob.core.windows.net productionresultssa164.blob.core.windows.net productionresultssa165.blob.core.windows.net productionresultssa166.blob.core.windows.net productionresultssa167.blob.core.windows.net productionresultssa168.blob.core.windows.net productionresultssa169.blob.core.windows.net productionresultssa170.blob.core.windows.net productionresultssa171.blob.core.windows.net productionresultssa172.blob.core.windows.net productionresultssa173.blob.core.windows.net productionresultssa174.blob.core.windows.net productionresultssa175.blob.core.windows.net productionresultssa176.blob.core.windows.net productionresultssa177.blob.core.windows.net productionresultssa178.blob.core.windows.net productionresultssa179.blob.core.windows.net productionresultssa180.blob.core.windows.net productionresultssa181.blob.core.windows.net productionresultssa182.blob.core.windows.net productionresultssa183.blob.core.windows.net productionresultssa184.blob.core.windows.net productionresultssa185.blob.core.windows.net productionresultssa186.blob.core.windows.net productionresultssa187.blob.core.windows.net productionresultssa188.blob.core.windows.net productionresultssa189.blob.core.windows.net productionresultssa190.blob.core.windows.net productionresultssa191.blob.core.windows.net productionresultssa192.blob.core.windows.net productionresultssa193.blob.core.windows.net productionresultssa194.blob.core.windows.net productionresultssa195.blob.core.windows.net productionresultssa196.blob.core.windows.net productionresultssa197.blob.core.windows.net productionresultssa198.blob.core.windows.net productionresultssa199.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com wss://production-copilot-host-centralus.webpubsub.azure.com wss://production-copilot-host-centralus-02.webpubsub.azure.com wss://production-copilot-host-westus.webpubsub.azure.com api.github.com/cmc_internal/api/; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com *.googleusercontent.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com; script-src github.githubassets.com; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
+        "Server": "github.com",
+        "Accept-Ranges": "bytes",
+        "Set-Cookie": "_gh_sess=pUlw%2FJoC9hWuN1v5ogMDZ3mX6ryK2nMdQ0CmUCqyAuj4Z61pZHGfdTuUjleOs6oS0ZbisFLdvsido5VXTcc%2ByoIV7Qnmf%2FfYbF2DPRdK3i7h8hKDjAUKapvR%2F0Gx%2FBExvUzZPGgWOeF0rb49NTK%2FK%2B5WClyCjmY9m4iCA0%2FBZ%2FFT3Bf9xdnC1nzBVV21DskSIJW68sROlEddmVlmKkYvsNr9KjG5S%2B3VDKTfc5vVYxvVvYHS8QfqnrKlIwngXDBfMgoIB2tdR%2BOepdhilhYaNA%3D%3D--%2FBp9qj%2BqaL8b2tTt--MyiPphN%2BkiS5vkazld0FRA%3D%3D; path=/; HttpOnly; secure; SameSite=Lax",
+        "Content-Length": "7127",
+        "X-GitHub-Request-Id": "A9F2:2228F5:A3585D:FDDF11:6ADC5978",
+        "x-github-edge-region": "uksouth",
+        "connection": "close"
+      },
+      "size_bytes": 7127,
+      "sha256": "33c3af79f23a83c2a8a569bfd546601be400cb26dd7eb31f6d5e5b621667c391"
+    }
+  },
+  "global_runtime_mutated": false,
+  "queued_jobs_modified": false,
+  "gpu_work": false,
+  "root_cause_identified": false,
+  "repair_established": false,
+  "full_software_qualified": false,
+  "official_sha256_verified": true,
+  "official_release_url": "https://www.python.org/downloads/release/python-31214/",
+  "official_key_mapping_url": "https://www.python.org/downloads/metadata/pgp/",
+  "gpg_signature_verified": true,
+  "signing_primary_fingerprint": "7169605F62C751356D054A26A821E680E5FA6305",
+  "signing_fingerprint": "7169605F62C751356D054A26A821E680E5FA6305",
+  "development_packages": {
+    "libbz2-dev_1.0.8-6ubuntu0.1_amd64.deb": {
+      "sha256": "a983927bd8f7952d742814b53cef35c21b1836c920fa2e5002e48f2e6f46905e",
+      "bytes": 36182
+    },
+    "libffi-dev_3.5.2-4_amd64.deb": {
+      "sha256": "6f594146dc6f5d77694811c38c6743a99424e5bdd2e955afa82fcd19883f42cc",
+      "bytes": 66458
+    },
+    "libgdbm-dev_1.26-1build1_amd64.deb": {
+      "sha256": "8d2c3a6aec2a254a7fd4c696b05a9b5c25ef23d982374a3c8a60c47a1cdc4baa",
+      "bytes": 123948
+    },
+    "liblzma-dev_5.8.3-1ubuntu0.1_amd64.deb": {
+      "sha256": "b00302651654508be52052cd454851f7e1828f9d7ea8bb4cd4f1758084d66e1d",
+      "bytes": 178788
+    },
+    "libncurses-dev_6.6+20251231-1_amd64.deb": {
+      "sha256": "cb56b906b248df7aa5d55952480aadd5f3dae173bfbc6c71fadd12429af447f4",
+      "bytes": 389294
+    },
+    "libreadline-dev_8.3-4_amd64.deb": {
+      "sha256": "c50cba7fef41f571eacf1147de0c9ca7303e7429f6299c208b1838e993931329",
+      "bytes": 180250
+    },
+    "libsqlite3-dev_3.46.1-9ubuntu0.3_amd64.deb": {
+      "sha256": "57d0bdf2f1199e4305fd4b81a3ab665c5cb5b38654a0b8e032a1beca411e0418",
+      "bytes": 932112
+    },
+    "uuid-dev_2.41.3-3ubuntu2.2_amd64.deb": {
+      "sha256": "0ba791f89888491857c69ad3d59d8517d4926eae0c242f213579fc59ea0b5e94",
+      "bytes": 49148
+    },
+    "zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1ubuntu3.2_amd64.deb": {
+      "sha256": "2e4663ab8d018aff8351ee949e53971911b2aca3491eefde61e82111ee83cbc3",
+      "bytes": 895424
+    }
+  },
+  "no_development_packages_installed_globally": true,
+  "dependency_runtime_libraries": {
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de",
+    "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0": "1a0dc86f787f73e025a6e521056360afcbe70f2a82cd808132fefc2b4ee95daa",
+    "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6": "4633a4be13fdf05cb0f859e04fb06077a1fe30a90e405721a23873bd1f3d88a8",
+    "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4": "7138aeb748f73c150b1d34d67de69139a441910cd7b269076ba3c8b986dea9a7",
+    "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3": "515749273a91ca5e3b273b4025dc2c1f8827f90005baea0ab85ffb594e74f72f",
+    "/usr/lib/x86_64-linux-gnu/libreadline.so.8.3": "d2e865b97bc4631f9eec46a202d69f5407695734a3bbaeb8c838a93d1bfe5902",
+    "/usr/lib/x86_64-linux-gnu/libncursesw.so.6.6": "d392aa39297399808eccfeee96303b83c802c94379e24c8f98841fba11ff9758",
+    "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.6": "085dbbe5dc38619276bdd0af37ae588969b1308baded09a2990ce8824a602912",
+    "/usr/lib/x86_64-linux-gnu/libgdbm.so.6.0.0": "f761c391c1c84e3d9e534533cbf8a78d315613e614c349043a3b40b1c8f9bf7e",
+    "/usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0": "aef01d22b409ace7db97357b8b47332cd3e10c262ffa3c4014f3eeb44b968620"
+  },
+  "source_tree": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/sources/Python-3.12.14",
+  "source_configure_sha256": "d0cafdbd7291b9dba066980d5a94b88e2fd49005de30d624683fb6cdcd6b70fb",
+  "build_environment": {
+    "CC": "/usr/bin/gcc",
+    "CXX": "/usr/bin/g++",
+    "CFLAGS": "-O2 -g -fno-omit-frame-pointer",
+    "CPPFLAGS": "-I/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies/usr/include -I/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies/usr/include/x86_64-linux-gnu",
+    "LDFLAGS": "-L/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies/runtime-links",
+    "PKG_CONFIG_PATH": "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/.cache/python-stability-001/dependencies/usr/lib/x86_64-linux-gnu/pkgconfig",
+    "PYTHONPATH": "",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "error": "RuntimeError('Build phase failed:compile:2')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/python-stability-build-001/build_runtime.py\", line 83, in <module>\n    phase('compile',['/usr/bin/make','-j4'],BUILD,env)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/reports/python-stability-build-001/build_runtime.py\", line 38, in phase\n    if code:raise RuntimeError('Build phase failed:'+name+':'+str(code))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Build phase failed:compile:2\n"
+}

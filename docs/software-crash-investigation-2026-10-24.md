@@ -1,8 +1,10 @@
 # Software regression crash investigation
 
-This is a development blocker, not a failed scientific experiment. Do not describe
-the current package as fully qualified while the repeated interpreter crash is
-unexplained.
+This is a runtime-specific development blocker, not a failed scientific
+experiment. The installed runtime's intermittent crash remains unexplained.
+The isolated GCC runtime now has a separate passing complete source
+qualification; do not describe that pass as repairing the installed runtime or
+qualifying scientific/physical execution.
 
 ## Preserved evidence
 
@@ -21,6 +23,8 @@ unexplained.
 | `reports/software-crash-stdlib-diagnostic-001` |55,404 deepcopies completed across installed debug/default allocator conditions and a different system-Python control | No pure-stdlib reproducer; neither an application nor an interpreter bug is established |
 | `reports/software-crash-import-diagnostic-001` |52,162 deepcopies passed after isolated NumPy, Torch, USD and combined imports | Import-only stress did not reproduce the fault |
 | `reports/software-crash-alias-diagnostic-002` |64,874 deepcopies passed in a fresh stdlib-only process with the exact builtin object/alias graph of the smaller failing fixture | The captured input alone does not reproduce the failure |
+| `reports/python-runtime-comparison-001` |32 fresh ten-test processes passed,16 per runtime, sharing the same NumPy native bytes | The bounded comparison did not reproduce the old crash; no causal or repair result |
+| `reports/software-qualification-164` |1,191 tests passed on isolated GCC CPython3.12.14, zero failures/errors/skips; source snapshot identical to163 | A passing source/runtime combination, with genuine preterminal supervisor/worker observations; installed runtime remains unchanged and unresolved |
 
 The new native source-model assessment also retains a narrower intermittent
 deepcopy crash with only NumPy's two extension modules loaded. Its host preflight002
@@ -46,8 +50,10 @@ snapshot. These receipts must not be substituted for each other.
 
 ## Next acceptance boundary
 
-Identify a reproducible cause or document a narrowly justified runtime mitigation;
-then qualify a fresh, unchanged complete source snapshot with the HTTP permissions
-the suite needs. Preserve all failed attempts. A later passing run alone does not
-establish that the crash was repaired, qualify native physics, or validate the
-scientific applications.
+Use the separately qualified isolated runtime only through explicit runtime-aware
+launch and audit contracts. Preserve all failed attempts and keep investigating
+the installed interpreter independently. New source/runtime combinations need
+fresh qualification with the HTTP permissions the suite needs. A later pass
+alone does not establish a repair, qualify native physics or validate the
+scientific applications. See the [runtime validation record](python-runtime-validation-2026-10-24.md)
+for the build, comparison and exact execution boundary.
