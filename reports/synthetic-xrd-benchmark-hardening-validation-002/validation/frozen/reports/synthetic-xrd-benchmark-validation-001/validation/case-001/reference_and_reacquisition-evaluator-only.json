@@ -1,0 +1,92 @@
+{
+  "private": {
+    "evaluator_only": true,
+    "never_agent_input": true,
+    "truth": {
+      "anatase_mass_fraction": 0.35,
+      "offset_degree": -0.12,
+      "fwhm_degree": 0.12,
+      "common_gain": 1000.0,
+      "seed": 2020
+    },
+    "config": {
+      "schema_version": "synthetic-xrd-acquisition-contract-1",
+      "phases": [
+        "anatase",
+        "rutile"
+      ],
+      "known_reference_mass_fractions": [
+        0.5,
+        0.5
+      ],
+      "windows": {
+        "broad": {
+          "first_degree": 15.0,
+          "last_degree": 80.0,
+          "bins": 3250
+        },
+        "partial": {
+          "first_degree": 25.63,
+          "last_degree": 28.3,
+          "bins": 267
+        }
+      },
+      "exposures": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "time_budget_ticks": 10000,
+      "acquisition_budget": 8,
+      "decision_budget": 14,
+      "cost": {
+        "mount_ticks": 100,
+        "dwell_ticks_per_bin_exposure": 1,
+        "analysis_ticks": 100
+      },
+      "declared_tick_duration_s": 0.05,
+      "fit": {
+        "nominal_offset_degree": 0.0,
+        "nominal_width_degree": 0.12,
+        "offset_bounds_degree": [
+          -0.25,
+          0.25
+        ],
+        "width_bounds_degree": [
+          0.05,
+          0.35
+        ]
+      },
+      "scoring": {
+        "fraction_absolute_tolerance": 0.03
+      },
+      "scope": "Synthetic two-known-crystalline-phase characterization only; idealized costs/noise/atomic physics. Partial windows may clip line area; no empirical device timing, phase truth or discovery claim."
+    },
+    "public_trace_sha256": "a0a5d7a797bcee325626d0663a778f8d21c771c362dddf5a5c1d99b9b8139a81",
+    "empirical": false,
+    "science_scope": "Synthetic construction only; no experimental phase truth."
+  },
+  "score": {
+    "schema_version": "synthetic-xrd-independent-scoring-1",
+    "evaluator_only": true,
+    "never_agent_input": true,
+    "acquisition_and_budget_reconstruction_passed": true,
+    "reported": true,
+    "scientifically_correct_within_declared_synthetic_tolerance": true,
+    "accepted_biased_fraction": false,
+    "final_abstention": false,
+    "unresolved": false,
+    "actual_absolute_fraction_error": 0.0016975836066832617,
+    "private_construction_anatase_mass_fraction": 0.35,
+    "tolerance": 0.03,
+    "acquisitions": 3,
+    "reference_acquisitions": 1,
+    "time_spent_ticks": 7267,
+    "decisions": 6,
+    "analyses": 2,
+    "uncertainty_coverage_qualified": false,
+    "empirical_validation": false,
+    "outer_owner_or_actual_model_wire_qualification": false,
+    "scope": "Held-out-input-capable synthetic numeric scorer, not an empirical phase truth/CI/discovery claim."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source_original": "integrations/arena/furnished_scientific_core_v1.py",
+  "source_original_sha256": "e4d013eaf85550b30cdb5417d7a869353a8ca60c6f480b8460d5bf97f293dfa8",
+  "candidate": "reports/native-corrected-room-integration-candidate-001/sources/native_async_scientific_core_candidate_v1.py",
+  "candidate_sha256": "f5762030ddf91516d6c63062149fd7ec5bbfe44c36dd200731ed225f6b36149c",
+  "original_unchanged": true,
+  "literal_replacements": {
+    "class NativeScientificWorkflow:": "class NativeAsyncScientificWorkflow:",
+    "def __init__(self, env, network, output, plan, *, instrument_factory, measurement_domain):": "def __init__(self, env, network, output, plan, *, instrument_factory, measurement_domain, jobs_factory, native_session_id):",
+    "self.jobs = NativeInstrumentJobs(self.n, max_delay_steps=960)": "self.jobs = jobs_factory(self.n, native_session_id)\n        if self.jobs.native_session_id != native_session_id:\n            raise ValueError('Native admission and async jobs session mismatch')\n        self.native_session_id = native_session_id",
+    "schema_version='native-furnished-scientific-workflow-1'": "schema_version='native-async-stored-elastic-workflow-candidate-1'",
+    "origins=self.origins, report=self.report, output=self.output, event=self.event)": "origins=self.origins, report=self.report, output=self.output, event=self.event,\n                                            workflow=self, jobs=self.jobs, native_session_id=self.native_session_id)",
+    "other_jobs = {key: deepcopy(value) for key, value in self.jobs.pending.items() if value['world'] in others}": "other_jobs = self.job_metadata(others)",
+    "other_jobs == {key: value for key, value in self.jobs.pending.items() if value['world'] in others}": "other_jobs == self.job_metadata(others)",
+    "self.spatial.reset(world)": "self.spatial.reset(world)\n            self.spatial.port.restore_actuators_on_world_reset(world)",
+    "status, reason = self.spatial.handle(world, state, command, sample_position=sample_pos[world],": "typed = self.measurement_domain.assay_command(world, command, epoch=state['epoch'], operation_index=state['index'])\n                status, reason = self.spatial.handle(world, state, typed, sample_position=sample_pos[world],",
+    "contacts=contact[world], jobs=self.jobs, epoch=state['epoch'])": "contacts=contact[world], jobs=self.jobs, epoch=state['epoch'], step=self.report['steps'])",
+    "self.jobs.dispatch(self.report['steps'], lambda inputs: self.spatial.solve(inputs, len(self.jobs.batches)))": "self.jobs.dispatch(self.report['steps'])",
+    "scope='Actual native USD mesh and PhysX kinematic-actuator readbacks after integration; no camera captured.'": "scope='Actual local CPU-preview USD nodes and separate PhysX kinematic actuator after integration; no coupled deformation or camera.'"
+  },
+  "extra_method": "job_metadata ignores Future objects but retains logical neighbor lineage",
+  "SDK_steps": 0,
+  "new_native_controller_executed": false
+}

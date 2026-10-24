@@ -13,13 +13,15 @@ The selected applications are **consequential mechanical-design screening,
 cell-free protein recipe transfer, and diffraction disagreement**. Their actual
 equipment/data chains, scientific questions, diagnostic decisions and release
 criteria are in the [frontier application acceptance matrix](docs/frontier-application-acceptance-v1.md).
-These are three development targets with separate evidence gates; the diffraction
-view is currently human review, not a qualified phase-decision benchmark.
+These are three development targets with separate evidence gates. Diffraction
+now has a validated synthetic acquisition/decision task and an interactive
+scripted-run view; the historical specimen explorer remains human review.
 
-Current validation:1,365 tests passed across240 fresh owned processes, with all1,311 original test IDs and930 unchanged source members independently verified. Corrected8g CPU contact dynamics now pass an independent bounded numerical audit: all four temporal/iteration refinement pairs, exact raw-result replay and six original process lifetimes. Both earlier audit refusals remain failed and visible; the successful V5 operational contract is explicitly postterminal. This qualifies one synthetic CPU solid-coupon cycle, not GPU/full-room physics, empirical fidelity or agent benefit. Earlier long-lived-runtime failures remain unresolved.
+Current software gate 175 passed **1,431 tests across 242 fresh modules**, retaining all 1,365 prior test IDs and 930 prior source bytes plus 12 reviewed source additions. Independent review passed 19 checks and verified all 244 original test-process generations inactive. Corrected 8 g CPU contact dynamics separately pass a bounded numerical audit: four temporal/iteration refinement pairs, exact raw-result replay and six original process lifetimes. Both earlier physics-audit refusals remain failed and visible; V5 is explicitly a postterminal operational contract. This qualifies one synthetic CPU solid-coupon cycle; GPU/full-room physics, empirical fidelity and agent benefit remain open. Earlier long-lived-runtime failures remain unresolved.
 
 ## Try the evidence
 
+- **[Can we trust the diffraction result?](http://127.0.0.1:8813/):** choose Case 2 to inspect a 6.30% nominal report beside 35.17% after a joint reference measurement and broader rescan. Explore full detector spectra, recorded decisions, measurement costs and a separate evaluator panel. Both policies are scripted; no LLM benefit is claimed. Actual service checks passed 151 HTTP and 16 browser checks. [Walkthrough](docs/synthetic-xrd-operator-view-v1.md).
 - **[Qualified CPU material replay](http://127.0.0.1:8812/):** orbit the actual corrected8g specimen, play97 exact snapshots per profile, switch four numerical profiles and inspect all2,160 curve rows. Independent bounded V5 physics qualification is visible alongside both preserved audit refusals. Actual service checks:2,597 HTTP,15 browser and35 independent review checks. This recorded CPU cycle is separate from the furnished laboratory. [Guide](docs/contact-cycle-observer-v4.md).
 - **[Inside the recorded material](http://127.0.0.1:8811/):** orbit the actual CPU solver mesh, play or scrub exact load/hold/release snapshots, switch all four numerical profiles and inspect signed force plus producer-attributed work/elastic curves. The actual13.824g versus intended8g construction failure stays visible. Responsive browser checks and2601 HTTP/input/source checks passed; this read-only view does not qualify the physics or repair the unresolved long-lived runtime crash. [Guide](docs/contact-cycle-observer-v2.md).
 
@@ -74,6 +76,8 @@ budgets, refusals and explicit unresolved outcomes. Robot motion currently uses
 reference skills, privileged odometry and IK; this is not learned general control.
 
 ## Current results and honest boundaries
+
+A separate synthetic diffraction forward candidate passed552 checks and25 independent review checks: atomic structure factors, peak geometry, mass-mixture scaling, finite detector bins and explicit window loss. A configurable acquisition/analysis/decision task then passed16 tests and29 independent result checks. In four declared development cases, the nominal scripted policy accepted two biased fractions; a joint reference measurement and broader rescan corrected both, using three scans instead of one. This is synthetic scripted validation, with no empirical phase calibration, historical-specimen phase truth or demonstrated LLM benefit. [Forward outcome](reports/diffraction-forward-candidate-001/outcome.md),[decision-task outcomes](reports/synthetic-xrd-benchmark-validation-001/outcome.md).
 
 | Evidence | Result | Meaning |
 |---|---|---|

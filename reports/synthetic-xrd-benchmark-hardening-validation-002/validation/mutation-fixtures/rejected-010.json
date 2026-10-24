@@ -1,0 +1,183 @@
+{
+  "test": "test_fabricated_coherent_valid_command_refusal_rejected",
+  "evaluator_only": true,
+  "never_agent_input": true,
+  "mutated_private": {
+    "evaluator_only": true,
+    "never_agent_input": true,
+    "truth": {
+      "anatase_mass_fraction": 0.35,
+      "offset_degree": -0.12,
+      "fwhm_degree": 0.12,
+      "common_gain": 1000.0,
+      "seed": 2020
+    },
+    "config": {
+      "schema_version": "synthetic-xrd-acquisition-contract-1",
+      "phases": [
+        "anatase",
+        "rutile"
+      ],
+      "known_reference_mass_fractions": [
+        0.5,
+        0.5
+      ],
+      "windows": {
+        "broad": {
+          "first_degree": 15.0,
+          "last_degree": 80.0,
+          "bins": 3250
+        },
+        "partial": {
+          "first_degree": 25.63,
+          "last_degree": 28.3,
+          "bins": 267
+        }
+      },
+      "exposures": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "time_budget_ticks": 10000,
+      "acquisition_budget": 8,
+      "decision_budget": 14,
+      "cost": {
+        "mount_ticks": 100,
+        "dwell_ticks_per_bin_exposure": 1,
+        "analysis_ticks": 100
+      },
+      "declared_tick_duration_s": 0.05,
+      "fit": {
+        "nominal_offset_degree": 0.0,
+        "nominal_width_degree": 0.12,
+        "offset_bounds_degree": [
+          -0.25,
+          0.25
+        ],
+        "width_bounds_degree": [
+          0.05,
+          0.35
+        ]
+      },
+      "scoring": {
+        "fraction_absolute_tolerance": 0.03
+      },
+      "scope": "Synthetic two-known-crystalline-phase characterization only; idealized costs/noise/atomic physics. Partial windows may clip line area; no empirical device timing, phase truth or discovery claim."
+    },
+    "public_trace_sha256": "af42144de3766f3bb8110701a7fa57707d5e6757bcaf4d295bc1af7af442b244",
+    "empirical": false,
+    "science_scope": "Synthetic construction only; no experimental phase truth."
+  },
+  "mutated_trace": [
+    {
+      "command": {
+        "action": "acquire",
+        "specimen": "unknown",
+        "window": "partial",
+        "exposure": 1.0
+      },
+      "receipt": {
+        "accepted": false,
+        "effect": "refused",
+        "new_observations": 0,
+        "new_independent_preparations": 0,
+        "time_cost_ticks": 0,
+        "decision_cost": 1,
+        "error": "Unknown action; complete public action menu remains unchanged",
+        "public_state": {
+          "schema_version": "synthetic-xrd-public-state-1",
+          "config": {
+            "schema_version": "synthetic-xrd-acquisition-contract-1",
+            "phases": [
+              "anatase",
+              "rutile"
+            ],
+            "known_reference_mass_fractions": [
+              0.5,
+              0.5
+            ],
+            "windows": {
+              "broad": {
+                "first_degree": 15.0,
+                "last_degree": 80.0,
+                "bins": 3250
+              },
+              "partial": {
+                "first_degree": 25.63,
+                "last_degree": 28.3,
+                "bins": 267
+              }
+            },
+            "exposures": [
+              1.0,
+              2.0,
+              4.0
+            ],
+            "time_budget_ticks": 10000,
+            "acquisition_budget": 8,
+            "decision_budget": 14,
+            "cost": {
+              "mount_ticks": 100,
+              "dwell_ticks_per_bin_exposure": 1,
+              "analysis_ticks": 100
+            },
+            "declared_tick_duration_s": 0.05,
+            "fit": {
+              "nominal_offset_degree": 0.0,
+              "nominal_width_degree": 0.12,
+              "offset_bounds_degree": [
+                -0.25,
+                0.25
+              ],
+              "width_bounds_degree": [
+                0.05,
+                0.35
+              ]
+            },
+            "scoring": {
+              "fraction_absolute_tolerance": 0.03
+            },
+            "scope": "Synthetic two-known-crystalline-phase characterization only; idealized costs/noise/atomic physics. Partial windows may clip line area; no empirical device timing, phase truth or discovery claim."
+          },
+          "data_revision": 0,
+          "observations": [],
+          "analyses": [],
+          "time_spent_ticks": 0,
+          "acquisitions_used": 0,
+          "decisions_used": 1,
+          "final": null,
+          "terminated": false,
+          "truncated": false,
+          "available_actions": {
+            "acquire": [
+              "action",
+              "specimen:unknown|reference",
+              "window:configuredID",
+              "exposure:configuredValue"
+            ],
+            "analyze": [
+              "action",
+              "mode:nominal|reference_calibrated",
+              "unknown_ids:nonemptyUnique",
+              "reference_ids:unique"
+            ],
+            "report_fraction": [
+              "action",
+              "anatase_mass_fraction:[0,1]",
+              "evidence_ids:acquiredIncludingUnknown"
+            ],
+            "abstain": [
+              "action"
+            ]
+          },
+          "evidence_units": "Each scan is a fresh conditional Poisson acquisition of the same synthetic specimen. No fresh synthesis, biological repeat or independent preparation is performed.",
+          "private_evaluator_oracle_included": false
+        }
+      }
+    }
+  ],
+  "mutated_score": null,
+  "actual_rejection": "Complete canonical receipt/state differs at decision 0",
+  "is_original_actor_trajectory": false
+}

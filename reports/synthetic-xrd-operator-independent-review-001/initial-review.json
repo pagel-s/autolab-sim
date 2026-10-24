@@ -1,0 +1,39 @@
+{
+  "status": "changes_required_before_service_admission",
+  "reviewed_utc": "2026-10-24T12:36:45.411041+00:00",
+  "source_sha256": {
+    "reports/synthetic-xrd-operator-view-candidate-001/sources/export_xrd_operator_candidate_v1.py": "54f2ebea8706291ead552cf6a32db2226ad1b366ffe8c7e5f4c9eb10e99a46ae",
+    "reports/synthetic-xrd-operator-view-candidate-001/sources/serve_xrd_operator_candidate_v1.py": "36a6e732f3605d07393c93951dbb66b943590d49a486d24392e55757fbd0624c",
+    "reports/synthetic-xrd-operator-view-candidate-001/sources/test_xrd_operator_candidate_v1.py": "bef39b4e185fce289d8302cd1dd73a30ebdf91dd38a997475d38777a4714723c",
+    "reports/synthetic-xrd-operator-view-candidate-001/sources/xrd-operator-candidate-v1.css": "f683f8415bb75b3d2c2f8c9852bc5142e1f88b233df6673483d1ccc29c069764",
+    "reports/synthetic-xrd-operator-view-candidate-001/sources/xrd-operator-candidate-v1.html": "fc6c689cf4411a014bc1b68331cc261fa8b94b54e9eeb511bbdc705daafc14c3",
+    "reports/synthetic-xrd-operator-view-candidate-001/sources/xrd-operator-candidate-v1.js": "08b853d444c442c4e7dcaefd9b9fd7a57992b64ac10771e410c8704e28be6697"
+  },
+  "all_six_match_inspected_preflight": true,
+  "changed_sources": [],
+  "findings": [
+    {
+      "id": "host_guard",
+      "severity": "admission_blocker",
+      "evidence": "handler.do_GET validates paths/queries but never Host.",
+      "required_change": "Refuse nonlocal/mismatched Host before data read; pure handler fixture then actualHTTP check afterGO."
+    },
+    {
+      "id": "source_epoch",
+      "severity": "source_attribution_gap",
+      "evidence": "export reads assetbody into files map then rereads source for export_source_sha256 without epochguard.",
+      "required_change": "Capture once/consistentmanifest and verifycurrentepoch; also actualouter pre/post6sourcepins."
+    }
+  ],
+  "positive_findings": [
+    "Fixed rawdata input bound to exact independent29-check reviewSHA.",
+    "Actualreport_fraction value read directly from terminal publiccommand; no truth\u00b1error reconstruction.",
+    "Whitelisted scan/estimate/timeline projection removes latentnuisance/seed/means; rawpublishedlinks onlyoriginalpublictraces.",
+    "Evaluatortruth/errors separatelyhuman-postepisode labeled; outputdata is therefore operator-only, never futureagentinput.",
+    "All4cases/2scriptedpolicies/costs/jointintervention/synthetic scope explicit.",
+    "Controls reset scan selection oncase/method change; DOMtext safe; full267/3250 detectorbins retained."
+  ],
+  "actual_export_or_projection_invoked": false,
+  "actual_HTTP_requests": 0,
+  "service_browser_model_SDK_actions": 0
+}

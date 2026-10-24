@@ -1,0 +1,690 @@
+--- candidate-001/fresh_cpu_coordinator_candidate_v1.py
++++ candidate-002/fresh_cpu_coordinator_candidate_v1.py
+@@ -14,7 +14,7 @@
+ import threading
+ 
+ from cpu_contact_contract_candidate_v1 import Artifact, ProfileRegistry, require
+-from owned_cpu_contact_jobs_candidate_v1 import clean_terminal, save_new
++from owned_cpu_contact_jobs_candidate_v1 import clean_owned_child, save_new, capture_process_generation, observe_inactive_generation
+ 
+ 
+ def now():
+@@ -26,46 +26,12 @@
+ 
+ 
+ def capture_live(root, owner):
+-    """Actual bounded host/proc snapshot, never a synthesized generation flag."""
+-    pid, ticks = owner["owned_pid"], owner["owned_start_ticks"]
+-    proc = Path("/proc") / str(pid)
+-    start = now()
+-    before = (proc / "stat").read_text()
+-    fields = before.rsplit(")", 1)[1].split()
+-    command = [v.decode() for v in (proc / "cmdline").read_bytes().split(b"\0") if v]
+-    cwd = str((proc / "cwd").resolve())
+-    executable = (proc / "exe").resolve()
+-    maps = (proc / "maps").read_text()
+-    wanted = {"CUDA_VISIBLE_DEVICES", "PYTHONNOUSERSITE", "PYTHONPATH", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"}
+-    environment = {}
+-    for value in (proc / "environ").read_bytes().split(b"\0"):
+-        key, _, text = value.partition(b"=")
+-        if key.decode(errors="replace") in wanted:
+-            environment[key.decode()] = text.decode()
+-    after = (proc / "stat").read_text()
+-    tail = after.rsplit(")", 1)[1].split()
+-    require(int(fields[19]) == int(tail[19]) == ticks
+-            and fields[0] not in ("Z", "X", "x") and tail[0] not in ("Z", "X", "x")
+-            and int(fields[1]) == int(tail[1]) == owner["coordinator_pid"]
+-            and command == owner["command"] and cwd == str(root) and maps,
+-            "Actual host generation/parent/argv/cwd snapshot mismatch")
+-    return {"pid": pid, "start_ticks": ticks, "stat_before": before, "stat_after": after,
+-            "argv": command, "cwd": cwd, "environment": environment,
+-            "executable": str(executable), "executable_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
+-            "maps": maps, "observed_utc_start": start, "observed_utc_end": now()}
++    return capture_process_generation(root, owner["owned_pid"], owner["command"],
++                                      owner["coordinator_pid"], start_ticks=owner["owned_start_ticks"])
+ 
+ 
+ def terminal_observation(owner):
+-    result = {"pid": owner["owned_pid"], "start_ticks": owner["owned_start_ticks"], "observed_utc": now()}
+-    try:
+-        raw = Path(f"/proc/{owner['owned_pid']}/stat").read_text()
+-        fields = raw.rsplit(")", 1)[1].split()
+-        result.update(raw_stat=raw, same_generation_running=int(fields[19]) == owner["owned_start_ticks"]
+-                      and fields[0] not in ("Z", "X", "x"))
+-    except (FileNotFoundError, ProcessLookupError):
+-        result.update(proc_exists=False, same_generation_running=False)
+-    require(result["same_generation_running"] is False, "Owned child still active after wait")
+-    return result
++    return observe_inactive_generation(owner["owned_pid"], owner["owned_start_ticks"])
+ 
+ 
+ def run_owned_with_witness(root, job, role, command, run_owned):
+@@ -95,7 +61,7 @@
+         stop.set()
+         witness.join()
+         save_new(job / (role + "-witness-errors.json"), errors)
+-    clean_terminal({"supervisor_returncode": 0, "supervisor_pid": os.getpid(), "owner": owner}, command)
++    clean_owned_child(owner, command, supervisor_pid=os.getpid())
+     require(live.exists(), "A missing short-lived generation proof is preserved, never fabricated/retried")
+     post = job / (role + "-post.json")
+     save_new(post, terminal_observation(owner))
+--- candidate-001/fresh_cpu_raw_assessor_candidate_v1.py
++++ candidate-002/fresh_cpu_raw_assessor_candidate_v1.py
+@@ -13,7 +13,7 @@
+     Artifact, ASSESSMENT_SCHEMA, DOMAIN, ProfileRegistry, RUNTIME,
+     independent_metrics, require,
+ )
+-from owned_cpu_contact_jobs_candidate_v1 import _live_frame, clean_terminal, save_new
++from owned_cpu_contact_jobs_candidate_v1 import _live_frame, clean_owned_child, save_new
+ 
+ INDEPENDENT_V1 = "labenv/contact_short_cycle_audit_v1.py"
+ INDEPENDENT_V1_SHA = "8e78ccd2bff8345876c8565865d9e55552b1935d428ad977e008f8574b381915"
+@@ -84,7 +84,7 @@
+     expected = [python, "-X", "faulthandler", "-u", str(root / registry.payload["fresh_numerical_worker_entry"]["path"]),
+                 "--request", str(args.request.resolve()), "--output", str(folder),
+                 "--profile", str(root / registry.artifact.path)]
+-    clean_terminal({"supervisor_returncode": 0, "supervisor_pid": life["coordinator_pid"], "owner": life}, expected)
++    clean_owned_child(life, expected, supervisor_pid=life["coordinator_pid"])
+     _live_frame(live_ref.json(root), life, expected, registry, life["coordinator_pid"])
+     archive.pin(owner_ref.path, owner_ref.sha256); archive.pin(live_ref.path, live_ref.sha256)
+     model = archive.npz(folder / "actual-model.npz", metadata["actual_model_artifact"]["sha256"])
+--- candidate-001/owned_cpu_contact_jobs_candidate_v1.py
++++ candidate-002/owned_cpu_contact_jobs_candidate_v1.py
+@@ -2,17 +2,19 @@
+ 
+ No numerical solver is imported or invoked here. A future175-qualified NEW
+ coordinator entry must build one new model, run one cycle, run its independent
+-raw assessor, and publish only after all owned work is terminal. That entry is
+-not implemented/promoted by this candidate. Fake backends are unit fixtures.
++raw assessor, and publish only after all owned work is terminal. The candidate entry is
++implemented for review but not promoted or executed. Fake backends are unit fixtures.
+ """
+ from copy import deepcopy
+ from concurrent.futures import Future, ThreadPoolExecutor
+ from dataclasses import dataclass
+ from datetime import datetime, timezone
++import hashlib
+ import json
+ import os
+ from pathlib import Path
+ import subprocess
++import threading
+ from uuid import uuid4
+ 
+ from cpu_contact_contract_candidate_v1 import (
+@@ -41,18 +43,121 @@
+     fixture_only: bool
+ 
+ 
++def artifact_reference(root, path):
++    path = Path(path).resolve()
++    return Artifact(str(path.relative_to(root)), hashlib.sha256(path.read_bytes()).hexdigest()).as_dict()
++
++
++def capture_process_generation(root, pid, command, parent_pid, *, start_ticks=None):
++    """Actual read-only /proc capture in the namespace owning this process.
++
++    A namespace mismatch/missing generation fails; it never becomes a positive
++    proof. Numerical kernels, callbacks, signals and retries are absent here.
++    """
++    proc = Path("/proc") / str(pid)
++    started = datetime.now(timezone.utc).isoformat()
++    before = (proc / "stat").read_text()
++    fields = before.rsplit(")", 1)[1].split()
++    actual_command = [v.decode() for v in (proc / "cmdline").read_bytes().split(b"\0") if v]
++    cwd = str((proc / "cwd").resolve())
++    executable = (proc / "exe").resolve()
++    maps = (proc / "maps").read_text()
++    wanted = {"CUDA_VISIBLE_DEVICES", "PYTHONNOUSERSITE", "PYTHONPATH", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"}
++    environment = {}
++    for value in (proc / "environ").read_bytes().split(b"\0"):
++        key, _, text = value.partition(b"=")
++        if key.decode(errors="replace") in wanted:
++            environment[key.decode()] = text.decode()
++    after = (proc / "stat").read_text()
++    tail = after.rsplit(")", 1)[1].split()
++    ticks = int(fields[19])
++    require(before.startswith(str(pid) + " (") and after.startswith(str(pid) + " (")
++            and ticks == int(tail[19]) and (start_ticks is None or ticks == start_ticks)
++            and fields[0] not in ("Z", "X", "x") and tail[0] not in ("Z", "X", "x")
++            and int(fields[1]) == int(tail[1]) == parent_pid
++            and actual_command == list(command) and cwd == str(root) and maps,
++            "Actual host generation/parent/argv/cwd snapshot mismatch")
++    return {"pid": pid, "start_ticks": ticks, "stat_before": before, "stat_after": after,
++            "argv": actual_command, "cwd": cwd, "environment": environment,
++            "executable": str(executable), "executable_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
++            "maps": maps, "observed_utc_start": started,
++            "observed_utc_end": datetime.now(timezone.utc).isoformat()}
++
++
++def observe_inactive_generation(pid, start_ticks):
++    result = {"pid": pid, "start_ticks": start_ticks,
++              "observed_utc": datetime.now(timezone.utc).isoformat()}
++    try:
++        raw = Path(f"/proc/{pid}/stat").read_text()
++        fields = raw.rsplit(")", 1)[1].split()
++        result.update(raw_stat=raw, same_generation_running=int(fields[19]) == start_ticks
++                      and fields[0] not in ("Z", "X", "x"))
++    except (FileNotFoundError, ProcessLookupError):
++        result.update(proc_exists=False, same_generation_running=False)
++    require(result["same_generation_running"] is False, "Original owned generation remains active")
++    return result
++
++
+ class OwnedProcessBackend:
+-    """Future process port, not activated by this reports-only candidate.
+-
+-    Popen launches the standard owned supervisor and returns immediately.
+-    poll() never waits, runs physics, performs an audit, or renders geometry.
+-    There is no kill/terminate/retry API. Cancellation is cooperative via an
+-    immutable cancel request; any cancellation makes a result ineligible.
+-    A durable external host witness remains mandatory before publication.
++    """Future process port with a durable direct-Popen outer witness.
++
++    spawn()/poll() never run physics or host-proof validation on the native
++    control thread. A monitor retains the actual outer generation and observes
++    post-wait inactivity. Missing evidence fails publication after the process
++    drains. No timeout signal, kill, forced retry or invented proof is present.
+     """
+     def __init__(self, root):
+         self.root = Path(root).resolve()
+         self.processes = {}
++        self.witnesses = {}
++
++    def _witness_outer(self, process, spec, launch_error, result):
++        folder = confined(self.root, spec.folder)
++        errors, frame = [], None
++        wake = threading.Event()
++        try:
++            while process.poll() is None:
++                if frame is None:
++                    try:
++                        candidate = capture_process_generation(self.root, process.pid,
++                            spec.supervisor_command, result["parent_pid"])
++                        # If this direct Popen child exited during capture, a
++                        # later reused PID cannot be accepted as its generation.
++                        require(process.poll() is None, "Outer exited during live capture")
++                        save_new(folder / "supervisor-live.json", candidate)
++                        frame = candidate
++                    except (OSError, ValueError, KeyError, TypeError) as exc:
++                        errors.append({"observed_utc": datetime.now(timezone.utc).isoformat(), "error": repr(exc)})
++                wake.wait(.01)
++            code = process.poll()  # Actual direct-child return code after waitpid.
++            terminal = {"supervisor_returncode": code, "supervisor_pid": process.pid,
++                "publication": f"{spec.folder}/publication.json", "request": spec.request.as_dict(),
++                "launch_binding_failed": launch_error}
++            try:
++                terminal["owner"] = json.loads((folder / "owner/owner.json").read_bytes())
++            except (OSError, ValueError) as exc:
++                terminal["owner_error"] = repr(exc)
++            if frame is None:
++                raise ValueError("No positive outer generation was observed; no retry permitted")
++            post = observe_inactive_generation(process.pid, frame["start_ticks"])
++            post["actual_Popen_returncode"] = code
++            save_new(folder / "supervisor-post.json", post)
++            terminal["supervisor_host_evidence"] = {
++                "launch": artifact_reference(self.root, folder / "process-launch.json"),
++                "live_frame": artifact_reference(self.root, folder / "supervisor-live.json"),
++                "postterminal": artifact_reference(self.root, folder / "supervisor-post.json")}
++            result["terminal"] = terminal
++        except (OSError, ValueError, KeyError, TypeError) as exc:
++            errors.append({"observed_utc": datetime.now(timezone.utc).isoformat(), "error": repr(exc)})
++            # The monitor reaches this point only after the actual child exit,
++            # or after a witness error; poll() still tracks any live process.
++            result["witness_error"] = repr(exc)
++        finally:
++            try:
++                save_new(folder / "supervisor-witness-errors.json", errors)
++                result["errors_artifact"] = artifact_reference(self.root, folder / "supervisor-witness-errors.json")
++            except OSError as exc:
++                result["witness_error"] = repr(exc)
+ 
+     def spawn(self, spec):
+         require(not spec.fixture_only, "A fixture cannot launch any real process")
+@@ -63,44 +168,50 @@
+         environment["AUTOLAB_OWNED_COMMAND_PARENT_PID"] = str(os.getpid())
+         for key in ("PYTHONHOME", "PYTHONMALLOC"):
+             environment.pop(key, None)
++        started = datetime.now(timezone.utc).isoformat()
+         with (folder / "outer.log").open("xb") as stream:
+             process = subprocess.Popen(list(spec.supervisor_command), cwd=self.root,
+                 env=environment, stdin=subprocess.DEVNULL, stdout=stream,
+                 stderr=subprocess.STDOUT, start_new_session=True)
+-        # A host witness, not sandbox /proc, must retain positive identity proof.
+-        # If this launch-record write fails, keep tracking the process; do not
+-        # abandon/terminate/relaunch it and never publish an unbound result.
+         self.processes[spec.job_id] = (process, spec)
+-        record = {"schema_version": "fresh-solid-owned-launch-candidate-1",
+-                  "job_id": spec.job_id, "supervisor_pid": process.pid,
+-                  "supervisor_command": list(spec.supervisor_command),
+-                  "coordinator_command": list(spec.coordinator_command),
+-                  "request": spec.request.as_dict(), "environment": dict(spec.environment),
+-                  "created_utc": datetime.now(timezone.utc).isoformat(),
+-                  "generation_verified": False, "external_host_witness_required": True}
+         identity = {"job_id": spec.job_id, "supervisor_pid": process.pid}
++        state = {"parent_pid": os.getpid()}
++        self.witnesses[spec.job_id] = state
+         try:
+-            save_new(folder / "process-launch.json", record)
++            save_new(folder / "process-launch.json", {
++                "schema_version": "fresh-solid-owned-launch-candidate-2", "job_id": spec.job_id,
++                "supervisor_pid": process.pid, "supervisor_parent_pid": state["parent_pid"],
++                "supervisor_command": list(spec.supervisor_command),
++                "coordinator_command": list(spec.coordinator_command), "request": spec.request.as_dict(),
++                "environment": dict(spec.environment), "launch_started_utc": started,
++                "recorded_utc": datetime.now(timezone.utc).isoformat(),
++                "live_generation_artifact_required": True, "post_wait_inactivity_artifact_required": True})
+         except OSError as exc:
+-            # Still return the identity so the queue keeps polling the actual
+-            # process. A recording failure cannot free a live slot or retry it.
+             identity["launch_binding_failed"] = repr(exc)
++        # No host reads, hashing or thread join in this control callback.
++        thread = threading.Thread(target=self._witness_outer,
++            args=(process, spec, identity.get("launch_binding_failed"), state),
++            name="direct-owned-CPU-supervisor-witness", daemon=False)
++        state["thread"] = thread
++        try:
++            thread.start()
++        except RuntimeError as exc:
++            state["witness_error"] = repr(exc)
+         return identity
+ 
+     def poll(self, identity):
+-        process, spec = self.processes[identity["job_id"]]
+-        status = process.poll()
+-        if status is None:
++        process, _ = self.processes[identity["job_id"]]
++        if process.poll() is None:
+             return None
+-        owner_path = f"{spec.folder}/owner/owner.json"
+-        try:
+-            owner = json.loads(confined(self.root, owner_path).read_bytes())
+-        except (OSError, ValueError) as exc:
+-            return {"supervisor_returncode": status, "owner_error": repr(exc)}
+-        return {"supervisor_returncode": status, "owner": owner,
+-                "supervisor_pid": process.pid,
+-                "publication": f"{spec.folder}/publication.json",
+-                "request": spec.request.as_dict(), "launch_binding_failed": identity.get("launch_binding_failed")}
++        state = self.witnesses[identity["job_id"]]
++        if state["thread"].is_alive():
++            return None
++        if state.get("witness_error") or "terminal" not in state:
++            return {"supervisor_returncode": process.returncode,
++                "supervisor_witness_error": state.get("witness_error", "No terminal witness result")}
++        terminal = deepcopy(state["terminal"])
++        terminal["supervisor_host_evidence"]["witness_errors"] = state["errors_artifact"]
++        return terminal
+ 
+     def invalidate(self, identity, reason):
+         _, spec = self.processes[identity["job_id"]]
+@@ -111,52 +222,133 @@
+                 "cooperative_only": True, "signals_sent": False})
+ 
+ 
+-def clean_terminal(terminal, expected_command):
+-    require(not terminal.get("launch_binding_failed") and not terminal.get("owner_error"),
+-            "Missing launch/terminal evidence invalidates an actual attempt")
+-    owner = terminal["owner"]
+-    require(type(terminal["supervisor_returncode"]) is int and type(owner["returncode"]) is int,
+-            "Typed process returncodes required")
+-    require(terminal["supervisor_returncode"] == 0 and owner["status"] == "exited"
+-            and owner["returncode"] == 0 and owner["stopped"] is True,
+-            "Clean terminal owned supervisor/coordinator required")
++def clean_owned_child(owner, expected_command, *, supervisor_pid):
++    """Validate a completed child, without asserting its live parent's exit.
++
++    run_owned() waits for this child. Its coordinator may still be running and
++    must never supply an invented supervisor return code to this validator.
++    """
++    require(type(owner["returncode"]) is int, "Typed child process returncode required")
++    require(owner["status"] == "exited" and owner["returncode"] == 0 and owner["stopped"] is True,
++            "Clean terminal owned child required")
+     require(not any(owner.get(key) for key in ("interruption_signal", "termination_signal", "forced_kill")),
+-            "Interrupted/killed jobs can never publish, even if exitcode0")
++            "Interrupted/killed children can never publish, even if exitcode0")
+     integer(owner["owned_pid"], minimum=1)
+     integer(owner["owned_start_ticks"], minimum=1)
+     integer(owner["coordinator_pid"], minimum=1)
+-    integer(terminal["supervisor_pid"], minimum=1)
+-    require(owner["command"] == list(expected_command), "Exact owned worker argv required")
+-    require(owner["coordinator_pid"] == terminal["supervisor_pid"], "Outer supervisor identity changed")
+-
+-
+-def _live_frame(frame, owner, command, registry, parent_pid):
+-    """Parse retained raw proc fields; a passed/status boolean is insufficient."""
+-    for key in ("owned_pid", "owned_start_ticks"):
+-        integer(owner[key], minimum=1)
+-    require(frame["pid"] == owner["owned_pid"] and frame["start_ticks"] == owner["owned_start_ticks"]
++    integer(supervisor_pid, minimum=1)
++    require(owner["command"] == list(expected_command), "Exact owned child argv required")
++    require(owner["coordinator_pid"] == supervisor_pid, "Child supervisor identity changed")
++
++
++def clean_terminal(terminal, expected_command):
++    """Validate the real outer Popen result after the backend observes exit.
++
++    This is distinct from child completion inside a still-running coordinator.
++    None/nonzero/signalled outer results are never replaced by a synthetic0.
++    """
++    require(not terminal.get("launch_binding_failed") and not terminal.get("owner_error")
++            and not terminal.get("supervisor_witness_error"),
++            "Missing launch/terminal evidence invalidates an actual attempt")
++    require(type(terminal["supervisor_returncode"]) is int and terminal["supervisor_returncode"] == 0,
++            "Actual outer supervisor must have exited cleanly")
++    clean_owned_child(terminal["owner"], expected_command,
++                      supervisor_pid=terminal["supervisor_pid"])
++
++
++def _clock(value):
++    result = datetime.fromisoformat(value)
++    require(result.tzinfo is not None, "Timezone required for retained lifetime")
++    return result
++
++
++def _validate_process_frame(frame, *, pid, start_ticks, command, registry,
++                            parent_pid, lifetime_start, lifetime_end):
++    """Check raw process evidence against explicit identities, not passed flags."""
++    integer(pid, minimum=1); integer(start_ticks, minimum=1); integer(parent_pid, minimum=1)
++    require(frame["pid"] == pid and frame["start_ticks"] == start_ticks
+             and frame["argv"] == list(command) and frame["cwd"] == str(registry.root)
+             and frame["environment"] == {"CUDA_VISIBLE_DEVICES": "", "PYTHONNOUSERSITE": "1",
+                 "PYTHONPATH": str(registry.root / "integrations/contact_cpu_bootstrap_v1"),
+                 "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"}
+             and frame["executable_sha256"] == registry.payload["python_executable"]["sha256"],
+-            "Genuine retained generation/argv/cwd/native environment evidence required")
++            "Retained generation/argv/cwd/native environment evidence required")
+     require(frame["executable"] == str(registry.root / registry.payload["python_executable"]["path"])
+             and type(frame["maps"]) is str and bool(frame["maps"]), "Actual executable/maps readback required")
+     for name in ("stat_before", "stat_after"):
+         raw = frame[name]
+-        require(type(raw) is str and raw.startswith(str(owner["owned_pid"]) + " ("), "Raw proc pid mismatch")
++        require(type(raw) is str and raw.startswith(str(pid) + " ("), "Raw proc pid mismatch")
+         fields = raw.rsplit(")", 1)[1].split()
+         require(len(fields) >= 20 and fields[0] not in ("Z", "X", "x")
+-                and int(fields[1]) == parent_pid and int(fields[19]) == owner["owned_start_ticks"],
++                and int(fields[1]) == parent_pid and int(fields[19]) == start_ticks,
+                 "Raw proc generation/parent/stability evidence failed")
+-    def clock(value):
+-        result = datetime.fromisoformat(value)
+-        require(result.tzinfo is not None, "Timezone required for retained lifetime")
+-        return result
+-    require(clock(owner["started_utc"]) <= clock(frame["observed_utc_start"])
+-            <= clock(frame["observed_utc_end"]) <= clock(owner["finished_utc"]),
++    require(_clock(lifetime_start) <= _clock(frame["observed_utc_start"])
++            <= _clock(frame["observed_utc_end"]) <= _clock(lifetime_end),
+             "Live evidence is outside this exact lifetime")
++
++
++def _live_frame(frame, owner, command, registry, parent_pid):
++    _validate_process_frame(frame, pid=owner["owned_pid"], start_ticks=owner["owned_start_ticks"],
++        command=command, registry=registry, parent_pid=parent_pid,
++        lifetime_start=owner["started_utc"], lifetime_end=owner["finished_utc"])
++
++
++def _inactive_frame(post, *, pid, start_ticks, finished_utc):
++    require(post["pid"] == pid and post["start_ticks"] == start_ticks
++            and post["same_generation_running"] is False,
++            "Actual terminal-inactivity evidence required")
++    require(_clock(post["observed_utc"]) >= _clock(finished_utc),
++            "Terminal observation predates actual exit")
++    if "raw_stat" in post:
++        raw = post["raw_stat"]
++        require(type(raw) is str and raw.startswith(str(pid) + " ("), "Terminal raw proc pid mismatch")
++        fields = raw.rsplit(")", 1)[1].split()
++        require(int(fields[19]) != start_ticks or fields[0] in ("Z", "X", "x"),
++                "Terminal raw proc state contradicts inactivity")
++    else:
++        require(post["proc_exists"] is False, "Missing terminal proc observation cannot prove inactivity")
++
++
++def verify_outer_ownership(root, job, terminal, registry):
++    """Require direct-Popen supervisor proof after genuine outer exit.
++
++    These are actual monitor artifacts, not an asserted external-witness flag.
++    Child/coordinator lives remain checked in their separate closed envelope.
++    """
++    clean_terminal(terminal, job["spec"].coordinator_command)
++    evidence = terminal["supervisor_host_evidence"]
++    require(set(evidence) == {"launch", "live_frame", "postterminal", "witness_errors"},
++            "Complete actual outer supervisor evidence required")
++    expected = {"launch": "process-launch.json", "live_frame": "supervisor-live.json",
++                "postterminal": "supervisor-post.json", "witness_errors": "supervisor-witness-errors.json"}
++    refs = {key: Artifact.parse(value) for key, value in evidence.items()}
++    require(all(ref.path == job["folder"] + "/" + expected[key] for key, ref in refs.items()),
++            "Outer generation evidence escaped the exact fresh attempt")
++    launch, frame, post = [refs[key].json(root) for key in ("launch", "live_frame", "postterminal")]
++    require(type(refs["witness_errors"].json(root)) is list, "Retained outer observation errors required")
++    require(launch["schema_version"] == "fresh-solid-owned-launch-candidate-2"
++            and launch["job_id"] == job["key"] and launch["request"] == job["request_artifact"].as_dict()
++            and launch["supervisor_pid"] == terminal["supervisor_pid"]
++            and launch["supervisor_command"] == list(job["spec"].supervisor_command)
++            and launch["coordinator_command"] == list(job["spec"].coordinator_command)
++            and launch["environment"] == dict(job["spec"].environment)
++            and launch["live_generation_artifact_required"] is True
++            and launch["post_wait_inactivity_artifact_required"] is True,
++            "Actual outer launch/request/command/environment binding mismatch")
++    require(_clock(launch["launch_started_utc"]) <= _clock(launch["recorded_utc"])
++            <= _clock(frame["observed_utc_start"]), "Outer witness predates actual launch record")
++    _validate_process_frame(frame, pid=terminal["supervisor_pid"], start_ticks=frame["start_ticks"],
++        command=job["spec"].supervisor_command, registry=registry,
++        parent_pid=launch["supervisor_parent_pid"], lifetime_start=launch["launch_started_utc"],
++        lifetime_end=post["observed_utc"])
++    _inactive_frame(post, pid=terminal["supervisor_pid"], start_ticks=frame["start_ticks"],
++                    finished_utc=terminal["owner"]["finished_utc"])
++    require(type(post["actual_Popen_returncode"]) is int
++            and post["actual_Popen_returncode"] == terminal["supervisor_returncode"] == 0,
++            "Outer terminal proof must retain its actual clean Popen result")
++    require(terminal["supervisor_pid"] != terminal["owner"]["owned_pid"],
++            "Outer supervisor and coordinator must be distinct processes")
++    return {key: ref.as_dict() for key, ref in refs.items()}
+ 
+ 
+ def verify_completed_ownership(root, job, terminal, publication, registry):
+@@ -193,8 +385,7 @@
+         refs = [Artifact.parse(row[key]) for key in ("owner", "live_frame", "postterminal")]
+         require(all(r.path.startswith(job["folder"] + "/") for r in refs), "Child proof escaped fresh attempt")
+         life, frame, post = [r.json(root) for r in refs]
+-        clean_terminal({"supervisor_returncode": 0, "supervisor_pid": terminal["owner"]["owned_pid"],
+-                        "owner": life}, expected[role])
++        clean_owned_child(life, expected[role], supervisor_pid=terminal["owner"]["owned_pid"])
+         _live_frame(frame, life, expected[role], registry, terminal["owner"]["owned_pid"])
+         require(post["pid"] == life["owned_pid"] and post["start_ticks"] == life["owned_start_ticks"]
+                 and post["same_generation_running"] is False,
+@@ -231,6 +422,7 @@
+     require(p["schema_version"] == "fresh-solid-owned-publication-candidate-1"
+             and p["job_id"] == job["key"] and p["request_sha256"] == job["request_artifact"].sha256,
+             "Publication must bind this exact fresh request")
++    outer_proof = verify_outer_ownership(root, job, terminal, registry)
+     owned_closure, numerical_proof = verify_completed_ownership(root, job, terminal, p, registry)
+     audit_ref = Artifact.parse(p["assessment"])
+     require(audit_ref.path.startswith(job["folder"] + "/"), "Assessment must belong to this fresh attempt")
+@@ -306,7 +498,7 @@
+             "support_revision": request["support_revision"], "nonce": request["nonce"],
+             "metrics": metrics, "frames": frames_ref.as_dict(), "public_curve": public_ref.as_dict(),
+             "assessment": audit_ref.as_dict(), "request_sha256": job["request_artifact"].sha256,
+-            "completed_child_ownership": owned_closure,
++            "completed_child_ownership": owned_closure, "supervisor_host_evidence": outer_proof,
+             "profile_sha256": registry.profile_sha256, "fresh_acquisition_verified": True,
+             "actual_job_wall_elapsed_s": a["actual_job_wall_elapsed_s"],
+             "clock_domains": {"CPU_provider_path_s": .09375, "CPU_wall_elapsed_s": a["actual_job_wall_elapsed_s"],
+--- candidate-001/test_cpu_contact_candidate_v1.py
++++ candidate-002/test_cpu_contact_candidate_v1.py
+@@ -11,6 +11,9 @@
+ import tempfile
+ import unittest
+ from concurrent.futures import Future
++from unittest.mock import patch
++from types import SimpleNamespace
++import owned_cpu_contact_jobs_candidate_v1 as owned_jobs
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from cpu_contact_contract_candidate_v1 import (
+@@ -18,7 +21,8 @@
+     ProfileRegistry, canonical, confined, independent_metrics, public_observation, validate_custody,
+ )
+ from owned_cpu_contact_jobs_candidate_v1 import (
+-    FreshOwnedContactJobs, OwnedProcessBackend, clean_terminal,
++    FreshOwnedContactJobs, OwnedProcessBackend, clean_terminal, clean_owned_child,
++    verify_outer_ownership,
+ )
+ from room_cpu_contact_adapter_candidate_v1 import SavedFrameClock, RoomCPUContactAdapter
+ from fresh_cpu_numerical_worker_candidate_v1 import prepare_shared_context
+@@ -254,8 +258,24 @@
+             "schema_version": "fresh-solid-owned-publication-candidate-1", "job_id": key,
+             "request_sha256": job["request_artifact"].sha256, "assessment": a.as_dict(),
+             "completed_child_ownership": child_closure.as_dict()})
++        outer_frame = frame({"owned_pid": 321, "owned_start_ticks": 654},
++                            job["spec"].supervisor_command, 999)
++        outer = {
++            "launch": artifact(root, job["folder"] + "/process-launch.json", {
++                "schema_version": "fresh-solid-owned-launch-candidate-2", "job_id": key,
++                "supervisor_pid": 321, "supervisor_parent_pid": 999,
++                "supervisor_command": list(job["spec"].supervisor_command),
++                "coordinator_command": list(job["spec"].coordinator_command),
++                "request": job["request_artifact"].as_dict(), "environment": dict(job["spec"].environment),
++                "launch_started_utc": "2000-01-01T00:00:00+00:00", "recorded_utc": "2000-01-01T00:00:01+00:00",
++                "live_generation_artifact_required": True, "post_wait_inactivity_artifact_required": True}).as_dict(),
++            "live_frame": artifact(root, job["folder"] + "/supervisor-live.json", outer_frame).as_dict(),
++            "postterminal": artifact(root, job["folder"] + "/supervisor-post.json", {
++                "pid": 321, "start_ticks": 654, "same_generation_running": False, "proc_exists": False,
++                "observed_utc": "2000-01-01T00:00:11+00:00", "actual_Popen_returncode": 0}).as_dict(),
++            "witness_errors": artifact(root, job["folder"] + "/supervisor-witness-errors.json", []).as_dict()}
+         self.ready[key] = {"supervisor_returncode": 0, "supervisor_pid": 321, "owner": coordinator_owner,
+-            "publication": publication.path,
++            "publication": publication.path, "supervisor_host_evidence": outer,
+             "request": job["request_artifact"].as_dict()}
+ 
+ 
+@@ -431,7 +451,8 @@
+                 finally: f.tmp.cleanup()
+ 
+     def test_interrupted_zero_exit_is_not_a_clean_terminal(self):
+-        terminal = {"supervisor_returncode": 0, "owner": {"status": "exited", "returncode": 0,
++        terminal = {"supervisor_returncode": 0, "supervisor_pid": 3,
++            "owner": {"status": "exited", "returncode": 0, "coordinator_pid": 3,
+             "stopped": True, "owned_pid": 1, "owned_start_ticks": 2, "command": ["python"], "interruption_signal": 2}}
+         with self.assertRaises(ValueError): clean_terminal(terminal, ["python"])
+ 
+@@ -649,5 +670,122 @@
+         self.assertEqual(jobs.epochs, [1, 0])
+ 
+ 
++    def test_child_completion_never_asserts_live_parent_returncode(self):
++        owner = {"status": "exited", "returncode": 0, "stopped": True,
++            "owned_pid": 1001, "owned_start_ticks": 111, "coordinator_pid": 123,
++            "command": ["fixture-python"]}
++        clean_owned_child(owner, ["fixture-python"], supervisor_pid=123)
++        for key in ("interruption_signal", "termination_signal", "forced_kill"):
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                clean_owned_child({**owner, key: 2}, ["fixture-python"], supervisor_pid=123)
++        with self.assertRaises(ValueError):
++            clean_owned_child(owner, ["fixture-python"], supervisor_pid=999)
++
++    def test_actual_outer_returncode_none_nonzero_and_signal_refused(self):
++        owner = {"status": "exited", "returncode": 0, "stopped": True,
++            "owned_pid": 123, "owned_start_ticks": 456, "coordinator_pid": 321,
++            "command": ["fixture-python"]}
++        for code in (None, 1, -9, True):
++            with self.subTest(code=code), self.assertRaises(ValueError):
++                clean_terminal({"owner": owner, "supervisor_pid": 321,
++                    "supervisor_returncode": code}, ["fixture-python"])
++        clean_terminal({"owner": owner, "supervisor_pid": 321,
++            "supervisor_returncode": 0}, ["fixture-python"])
++
++    def test_no_supervisor_positive_frame_fails_without_retry(self):
++        jobs, backend = self.f.jobs()
++        key = jobs.submit(0, self.f.parameters(), 0); jobs.dispatch(8); backend.complete(key)
++        del backend.ready[key]["supervisor_host_evidence"]["live_frame"]
++        self.assertEqual(jobs.dispatch(16), [])
++        self.assertEqual(jobs.state(0, key), "failed")
++        jobs.dispatch(24); self.assertEqual(len(backend.spawned), 1)
++
++    def test_foreign_supervisor_raw_generation_refused_even_after_rehash(self):
++        jobs, backend = self.f.jobs()
++        key = jobs.submit(0, self.f.parameters(), 0); jobs.dispatch(8); backend.complete(key)
++        proof = backend.ready[key]["supervisor_host_evidence"]
++        ref = Artifact.parse(proof["live_frame"]); frame = ref.json(self.f.root)
++        fields = frame["stat_after"].rsplit(")", 1)[1].split(); fields[19] = "999999"
++        frame["stat_after"] = "321 (FIXTURE_NOT_ACTUAL_PROC) " + " ".join(fields)
++        proof["live_frame"] = artifact(self.f.root, ref.path, frame).as_dict()
++        self.assertEqual(jobs.dispatch(16), [])
++        self.assertEqual(jobs.state(0, key), "failed")
++
++    def test_no_supervisor_after_exit_proof_refused(self):
++        jobs, backend = self.f.jobs()
++        key = jobs.submit(0, self.f.parameters(), 0); jobs.dispatch(8); backend.complete(key)
++        del backend.ready[key]["supervisor_host_evidence"]["postterminal"]
++        self.assertEqual(jobs.dispatch(16), [])
++        self.assertEqual(jobs.state(0, key), "failed")
++
++    def test_supervisor_post_before_child_exit_or_still_live_refused(self):
++        jobs, backend = self.f.jobs()
++        key = jobs.submit(0, self.f.parameters(), 0); jobs.dispatch(8); backend.complete(key)
++        proof = backend.ready[key]["supervisor_host_evidence"]
++        ref = Artifact.parse(proof["postterminal"]); post = ref.json(self.f.root)
++        for change in ({"observed_utc": "2000-01-01T00:00:09+00:00"},
++                       {"same_generation_running": True}, {"start_ticks": 999},
++                       {"actual_Popen_returncode": 1}):
++            with self.subTest(change=change):
++                proof["postterminal"] = artifact(self.f.root, ref.path, {**post, **change}).as_dict()
++                with self.assertRaises(ValueError):
++                    verify_outer_ownership(self.f.root, jobs.jobs[key], backend.ready[key], self.f.registry)
++
++    def test_outer_monitor_preserves_missing_generation_without_any_process_spawn(self):
++        jobs, backend = self.f.jobs()
++        key = jobs.submit(0, self.f.parameters(), 0); jobs.dispatch(8)
++        actual = OwnedProcessBackend(self.f.root)
++        spec = jobs.jobs[key]["spec"]
++        # An already-terminal fake Popen has no live generation. This method
++        # never starts a process/thread or reads /proc in this pure fixture.
++        process = SimpleNamespace(pid=321, poll=lambda: 1)
++        state = {"parent_pid": 999}
++        actual._witness_outer(process, spec, None, state)
++        self.assertIn("No positive outer generation", state["witness_error"])
++        errors = Artifact.parse(state["errors_artifact"]).json(self.f.root)
++        self.assertTrue(errors)
++        self.assertFalse((self.f.root / spec.folder / "supervisor-live.json").exists())
++
++    def test_outer_monitor_binds_actual_poll_value_with_pure_readback_fixture(self):
++        jobs, backend = self.f.jobs()
++        key = jobs.submit(0, self.f.parameters(), 0); jobs.dispatch(8); backend.complete(key)
++        terminal = backend.ready[key]
++        proof = terminal["supervisor_host_evidence"]
++        sample_frame = Artifact.parse(proof["live_frame"]).json(self.f.root)
++        sample_post = Artifact.parse(proof["postterminal"]).json(self.f.root)
++        spec = jobs.jobs[key]["spec"]
++        # Existing positive fixture artifacts are moved aside; the monitor must
++        # create its own new outputs, never overwrite an earlier attempt.
++        for field in ("live_frame", "postterminal", "witness_errors"):
++            path = self.f.root / proof[field]["path"]
++            path.rename(path.with_suffix(".fixture-original"))
++        owner_path = self.f.root / spec.folder / "owner/owner.json"
++        owner_path.parent.mkdir()
++        owner_path.write_bytes(canonical(terminal["owner"]))
++        polls = iter((None, None, 0, 0))
++        process = SimpleNamespace(pid=321, poll=lambda: next(polls, 0))
++        state = {"parent_pid": 999}
++        actual = OwnedProcessBackend(self.f.root)
++        with patch.object(owned_jobs, "capture_process_generation", return_value=sample_frame), \
++             patch.object(owned_jobs, "observe_inactive_generation", return_value=sample_post):
++            actual._witness_outer(process, spec, None, state)
++        self.assertNotIn("witness_error", state)
++        observed = state["terminal"]
++        observed["supervisor_host_evidence"]["witness_errors"] = state["errors_artifact"]
++        self.assertEqual(observed["supervisor_returncode"], 0)
++        self.assertEqual(verify_outer_ownership(self.f.root, jobs.jobs[key], observed, self.f.registry),
++                         observed["supervisor_host_evidence"])
++
++    def test_host_capture_and_artifact_checks_are_outside_poll_callback(self):
++        import inspect
++        spawn_source = inspect.getsource(OwnedProcessBackend.spawn)
++        poll_source = inspect.getsource(OwnedProcessBackend.poll)
++        self.assertIn("thread.start()", spawn_source)
++        self.assertNotIn("capture_process_generation(", spawn_source)
++        self.assertNotIn(".join(", poll_source)
++        self.assertNotIn(".read_bytes(", poll_source)
++        self.assertNotIn("hashlib", poll_source)
++
++
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)

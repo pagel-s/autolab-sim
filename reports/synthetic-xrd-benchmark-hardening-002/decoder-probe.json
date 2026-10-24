@@ -1,0 +1,43 @@
+{
+  "status": "passed_stdlib_wire_decoder_only",
+  "checks": [
+    {
+      "raw_json": "{\"x\":1e400}",
+      "rejected": true,
+      "error": "Nonfinite JSON floating-point overflow: 1e400"
+    },
+    {
+      "raw_json": "{\"x\":-1e400}",
+      "rejected": true,
+      "error": "Nonfinite JSON floating-point overflow: -1e400"
+    },
+    {
+      "raw_json": "{\"outer\":[{\"x\":1e400}]}",
+      "rejected": true,
+      "error": "Nonfinite JSON floating-point overflow: 1e400"
+    },
+    {
+      "raw_json": "{\"x\":NaN}",
+      "rejected": true,
+      "error": "Nonfinite JSON constant: NaN"
+    },
+    {
+      "raw_json": "{\"x\":1,\"x\":2}",
+      "rejected": true,
+      "error": "Duplicate JSON member: x"
+    },
+    {
+      "name": "finite_positive_and_negative1e308",
+      "passed": true
+    },
+    {
+      "name": "default_integer_digit_limit_retained",
+      "passed": true,
+      "limit": 4300
+    }
+  ],
+  "source_sha256": "31eec6979cfd375e01dcf04fe40fe09be7c0b6e676b73a13e8cd8accf6f6575c",
+  "scientific_imports_or_calls": 0,
+  "audit_trajectory_invocations": 0,
+  "original001_preserved": true
+}

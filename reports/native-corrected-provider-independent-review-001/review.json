@@ -1,0 +1,111 @@
+{
+  "schema_version": "native-corrected-provider-independent-source-review-1",
+  "status": "not_ready_for_promotion",
+  "utc": "2026-10-24T12:10:55.938512+00:00",
+  "checks": [
+    {
+      "name": "exact_held_source_cpu_contact_contract_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_fresh_cpu_coordinator_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_fresh_cpu_numerical_worker_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_fresh_cpu_raw_assessor_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_owned_cpu_contact_jobs_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_room_cpu_contact_adapter_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_test_cpu_contact_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "29_retained_fixture_tests_exact_source_method_count",
+      "passed": true
+    },
+    {
+      "name": "fixture_log_matches_preflight_sha",
+      "passed": true
+    },
+    {
+      "name": "exact_actual_V5_and_constructor_anchors",
+      "passed": true
+    },
+    {
+      "name": "no_actual_candidate_process_or_SDK_execution_claimed",
+      "passed": true
+    },
+    {
+      "name": "child_vs_outer_terminal_proof_semantics",
+      "passed": false
+    },
+    {
+      "name": "required_outer_positive_host_witness_enforced",
+      "passed": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "prepromotion",
+      "path": "reports/native-corrected-provider-candidate-001/sources/owned_cpu_contact_jobs_candidate_v1.py",
+      "line": 114,
+      "finding": "clean_terminal requires supervisor returncode0, but coordinator/assessor/child-envelope callers supply a hardcoded0 while that supervising coordinator is still live. Final backend separately checks the real outer Popen status, so this is not evidence that the final outer gate is bypassed. The child contract nevertheless asserts an unobserved supervisor outcome.",
+      "required_change": "Separate clean_owned_child(owner,expected_command,parent_pid) from clean_outer_terminal(real_Popen_terminal,expected_command). Never synthesize a supervisor returncode. Add negative child interruption and actual outer nonzero/not-yet-terminal cases."
+    },
+    {
+      "id": "R2",
+      "priority": "prepromotion",
+      "path": "reports/native-corrected-provider-candidate-001/sources/owned_cpu_contact_jobs_candidate_v1.py",
+      "line": 80,
+      "finding": "process-launch.json declares external_host_witness_required and generation_verified=False, but publication verification neither reads this launch record nor requires an actual positive supervisor generation proof. Child and coordinator live frames plus actual Popen exit are checked; the declared outer witness requirement remains unenforced.",
+      "required_change": "Retain and bind actual outer supervisor live raw generation/command/cwd/executable/environment and actual post-wait terminal state, then require those artifacts and exact launch/request identity before publication. Missing observation must fail without retry or process abandonment."
+    }
+  ],
+  "input_sha256": {
+    "reports/native-corrected-provider-candidate-001/preflight-final.json": "748e4d3b5a9477b139c73a5e59f8c0bff7601812649c94c28e587721bde283d4",
+    "reports/native-corrected-provider-candidate-001/README.md": "1ebd1825c088daf59c64f32d3d2e346eee8d6b8a057f6eebe6215008015f2f87",
+    "reports/native-corrected-provider-candidate-001/fixture-preflight-008.log": "93180937c8658af659619a01383d27f2ee5dd88a718e9a841d200637b612b6e9",
+    "reports/native-corrected-provider-candidate-001/sources/cpu_contact_contract_candidate_v1.py": "bacfa8949b2abb4e0b65588bbbefeeb5658feffeb9763a44ca620bd95e4eeba8",
+    "reports/native-corrected-provider-candidate-001/sources/fresh_cpu_coordinator_candidate_v1.py": "0c05acbc4115ba8e534e76c0e0201c184d317a0e5d518088ee145d764f5760fe",
+    "reports/native-corrected-provider-candidate-001/sources/fresh_cpu_numerical_worker_candidate_v1.py": "4c86274b315049ef893a47e8fb7ea309c5df56c1ab49ff4d7990069b6b5d5573",
+    "reports/native-corrected-provider-candidate-001/sources/fresh_cpu_raw_assessor_candidate_v1.py": "b6595ab93b10b0d0cd011735f30e65f03d8b4f050187edfb32e0374037c8fb8e",
+    "reports/native-corrected-provider-candidate-001/sources/owned_cpu_contact_jobs_candidate_v1.py": "375193f86ddd4f20b1befbddfae5ac297b11cd9ee0e5b2d3c2e2edc5e93554a4",
+    "reports/native-corrected-provider-candidate-001/sources/room_cpu_contact_adapter_candidate_v1.py": "f3f42984a251a2611eb2fd9dca4a3c4fa148b89ed40ccba71264c650521a5dc5",
+    "reports/native-corrected-provider-candidate-001/sources/test_cpu_contact_candidate_v1.py": "7c2a93b9728a8e04293d68a2728affe4eed9a8432c7ced2994df0a2147a84393",
+    "labenv/contact_short_cycle_audit_v1.py": "8e78ccd2bff8345876c8565865d9e55552b1935d428ad977e008f8574b381915",
+    "scripts/probe_native_contact_short_cycle_cpu_v3.py": "5f3db677a5068bc788cf1ec8823dbaaa36edd43f49332b4908c7b5e70bfdf5c9",
+    "labenv/owned_command.py": "c1f045598dd36bfa07e21f2586cd3f81034d09a452dc08163a70f4c44b342cee",
+    "scripts/run_owned_command.py": "7d10080a38b1a5671a87d7bf952b133be9753c2668d2246c439252844c05ca36",
+    "reports/native-contact-short-cycle-cpu-v5-independent-assessment-001/qualification.json": "a9c8017fd17875f3f3a61aaa18e7cf388ac4746a7a6dac535ad843d2d88bb073",
+    "reports/native-contact-construction-independent-001/qualification.json": "2cd3fdf7a8eb9f8095086471c8a1c8513bbc80fb659c6a2a6aee11457ac4c5b4"
+  },
+  "scope": "Read-only full seven-source/API/retained-fixture review. No SDK, process, coordinator, raw assessor or model job executed. Candidate001 remains held; two concrete operational proof fixes required before promotion.",
+  "sound_boundaries": [
+    "Actual V5 and144 input closures are explicitly pinned; future175 gate required, historical145 cannot replace a fresh job.",
+    "Worker calls immutable V3case(128,192), one newly constructed720-step model; raw assessor independently reconstructs V1 full raw/contact/constitutive/iteration evidence and requires exact144 model arrays.",
+    "All720 acquisition clocks and dense signed-force/work-energy/J gates remain explicit; stored elastic energy is distinct from BEAR crush/absorbed energy.",
+    "Asynchronous owned work drains on cancellation/reset and cannot publish stale epoch/nonce/support lineage; no forced-timeout/retry API.",
+    "Public observation/curve are allowlists. CPU saved-frame presentation is explicitly512x replay of a fresh completed CPU job, with no two-way PhysX/Newton coupling."
+  ],
+  "integration_not_yet_qualified": [
+    "Actual NativePort, new native-core jobs injection, solid scene/filter/contact-sensor readbacks and disjoint elastic representation remain pending future source/episode qualification; fake port fixtures establish none of these.",
+    "Reports-only paths are not production full-suite inventory members. Promotion requires new actual application paths/source175 and the independent fresh-job contract; this report does not authorize execution."
+  ],
+  "retained_fixture_tests": 29,
+  "review_fixture_executions": 0,
+  "SDK_calls": 0,
+  "model_calls": 0
+}

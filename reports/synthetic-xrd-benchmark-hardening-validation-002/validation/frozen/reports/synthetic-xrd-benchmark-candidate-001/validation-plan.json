@@ -1,0 +1,54 @@
+{
+  "schema_version": "synthetic-xrd-candidate-validation-plan-1",
+  "source_sha256": {
+    "reports/synthetic-xrd-benchmark-candidate-001/acquired_analysis.py": "102d27f99c3f6f26b1f17f355e99e39e40c8750e0f2e00c4bc8ac28ef1b1f274",
+    "reports/synthetic-xrd-benchmark-candidate-001/environment.py": "82490cfbbef0202a4f3f8403cfac6c2ec262ea7eac16477403ea582d67dd845a",
+    "reports/synthetic-xrd-benchmark-candidate-001/evaluator.py": "74f6167d851ee17ca5ce1411957dab6d755c0bb8a186fee4a1458ef42a44e45e",
+    "reports/synthetic-xrd-benchmark-candidate-001/test_candidate.py": "9b99c7b568da462f7047ad9a3a08d29327649daab4c38b511b38ed40714cc4ed",
+    "reports/synthetic-xrd-benchmark-candidate-001/validate_candidate.py": "c93c36e753fffa72b5065c4778ed478cf33b59944f537097ee20287bd5fd1c2b",
+    "reports/diffraction-forward-candidate-001/provider_candidate.py": "4a32daf806110870ca58c795c97b68b32854de43ff92e7ed4f2ff9e4207108ec",
+    "reports/diffraction-forward-candidate-001/diagnostic.json": "404d2ed0cff096c2c2b8bdeff56ae2eccb62b574e1787a904e2cfaf2e84c8efa",
+    "reports/diffraction-forward-candidate-001/terminal-closure.json": "0c282c254c6887a2f454371133889bf8e84add7efbe59d6530af508a185c70d5",
+    "reports/diffraction-forward-candidate-001/root-diagnostic-approval.json": "226812a48d5fe2922bd6cd2c859642a5ee55cf1bf949ff022af7eb8992577122",
+    "reports/diffraction-physics-runtime-003/preparation.json": "9eae77894571218c4de7a5249503638140d7950a7c54e162be22ae79b0d89c9a",
+    ".cache/diffraction-physics-001/requirements.lock": "f719dc74ffa3bbe5f7cca0b1175c5ad4c22fab6c55b283a1f6269bf31af54833"
+  },
+  "runtime_sha256": "87835382d3750b86dd9a014e527e0d1720875934b21053447e0fe0602d383d82",
+  "source_only_preflight": true,
+  "tests": [
+    "CandidateTests.test_exact_config_and_domain_admission",
+    "CandidateTests.test_public_projection_has_no_private_truth_or_means",
+    "CandidateTests.test_fresh_repeat_costs_and_new_evidence_units",
+    "CandidateTests.test_refused_scan_does_not_consume_future_rng_or_time",
+    "CandidateTests.test_acquisition_and_time_resource_refusals",
+    "CandidateTests.test_typed_command_refusals_no_extra_fields_or_bool_exposure",
+    "CandidateTests.test_complete_menu_never_recommends_or_filters_by_oracle",
+    "CandidateTests.test_analysis_cache_is_idempotent_not_an_acquisition",
+    "CandidateTests.test_analysis_uses_acquired_arrays_not_mutated_private_truth",
+    "CandidateTests.test_analysis_rejects_unacquired_or_wrong_specimen_ids",
+    "CandidateTests.test_terminal_abstention_and_budget_exhaustion_are_distinct",
+    "CandidateTests.test_final_fraction_can_be_accepted_but_scientifically_wrong",
+    "CandidateTests.test_scorer_rejects_consistently_rehashed_count_mutation",
+    "CandidateTests.test_scorer_rejects_consistently_rehashed_budget_mutation",
+    "CandidateTests.test_high_count_matched_model_point_fit_correctness_not_CI_coverage",
+    "CandidateTests.test_high_count_acquired_reference_parameter_and_fraction_recovery"
+  ],
+  "test_count": 16,
+  "case_limit": 8,
+  "reference_policies": [
+    "nominal_partial_scan_then_report_point",
+    "partial_scan_then_known_reference_and_fresh_broad_reacquisition_then_report_point"
+  ],
+  "scientific_outcome_rule": "Independent private construction error <= configured0.03fraction tolerance. Refusal/unresolved/wrong final retained; no model outcome overwritten.",
+  "reference_validation_acceptance": [
+    "all16interface/fitcorrectness/mutationtests pass",
+    "atleast1actualnominalacceptedbiasedfraction",
+    "atleast1SAMEcaseactualreference/reacquisitioncorrection",
+    "allactualcounts/costs/currentness reconstructed, no script errors"
+  ],
+  "uncertainty_coverage_qualification": false,
+  "empirical_validation": false,
+  "actual_model_calls_authorized": 0,
+  "actual_SDK_GPU_calls_authorized": 0,
+  "actual_validation_run_authorized": false
+}

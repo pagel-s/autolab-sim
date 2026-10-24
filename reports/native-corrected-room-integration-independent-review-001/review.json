@@ -1,0 +1,102 @@
+{
+  "schema_version": "native-solid-room-independent-source-review-1",
+  "status": "not_ready_for_promotion",
+  "utc": "2026-10-24T12:31:34.190932+00:00",
+  "checks": [
+    {
+      "name": "exact_held_source_native_async_scientific_core_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_native_solid_configuration_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_native_solid_port_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_stored_elastic_room_contract_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "exact_held_source_test_native_solid_room_candidate_v1.py",
+      "passed": true
+    },
+    {
+      "name": "retained24_fixture_log_exact",
+      "passed": true
+    },
+    {
+      "name": "new_configuration_composes_declared_clock",
+      "passed": false
+    },
+    {
+      "name": "new_jobs_output_disjoint_and_fresh",
+      "passed": false
+    },
+    {
+      "name": "reviewed_pose_API_conventions_and_provisioning_order",
+      "passed": true,
+      "detail": "Local SDK APIs declare xyzw root pose; get_transforms/masses/inertias/COMs and indexed pose writers exist. Explicit provision is called before Workflow/controller construction. This is static compatibility only."
+    },
+    {
+      "name": "reviewed_custody_force_filter_frame_and_async_boundaries",
+      "passed": true,
+      "detail": "Six-partner contact order matches scene_v3 definition,19monitor registration is required, exact per-world filtered pair is read, CPU display has no collision/body API, platen uses actual rotated child offset, interlock precedes motion, jobs dispatch has no solve callback. Native pose/collision behavior remains unexecuted."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "startup_blocker",
+      "path": "reports/native-corrected-room-integration-candidate-001/sources/native_solid_configuration_candidate_v1.py",
+      "line": 205,
+      "finding": "configure() delegates to immutable scene_v3 base_configure which sets sim.dt=1/240, while SolidAction line129 requires exactly1/120. No override exists, so actual action construction refuses.",
+      "required_change": "In a new candidate explicitly assign the declared room dt1/120 and decimation8 after base_configure, with a fixture of actual base-configure composition. Disclose changed legacy motor timing and require new physical qualification; CPU provider method/clock unchanged."
+    },
+    {
+      "id": "R2",
+      "priority": "startup_blocker",
+      "path": "reports/native-corrected-room-integration-candidate-001/sources/native_solid_configuration_candidate_v1.py",
+      "line": 137,
+      "finding": "FreshOwnedContactJobs receives the room output itself. Provision writes room output/dynamics-sdk-sources first; jobs requires a nonexisting reports-relative directory and mkdir(exist_ok=False). Existing room output collides; a Path/absolute output also violates its string-relative prefix contract.",
+      "required_change": "Normalize room output to a repository-confined path and pass an explicit fresh reports-relative cpu-jobs child, distinct from room readback/report storage. Exercise existing room output plus fresh child and refusal of preexisting child/outside-root paths in pure fixtures."
+    }
+  ],
+  "input_sha256": {
+    "reports/native-corrected-room-integration-candidate-001/preflight-final.json": "430035a8bc73d98fca05ee119046c7d9ef31716d2b5df70b11b8de3453b9c4c6",
+    "reports/native-corrected-room-integration-candidate-001/README.md": "b9fbcbddbacff1700eec6cd8caeba253d73f93830a2fafdc89b3f401e464b138",
+    "reports/native-corrected-room-integration-candidate-001/sources/native_async_scientific_core_candidate_v1.py": "f5762030ddf91516d6c63062149fd7ec5bbfe44c36dd200731ed225f6b36149c",
+    "reports/native-corrected-room-integration-candidate-001/sources/native_solid_configuration_candidate_v1.py": "d0522e6e78ef2630967877285a901ffab1f4d28c24b77002d55d1f33e55e17f6",
+    "reports/native-corrected-room-integration-candidate-001/sources/native_solid_port_candidate_v1.py": "88f65cd11d9b799ebda924e3bf18545f6fa6ed977c1f201a7e4a9475ab76a4f1",
+    "reports/native-corrected-room-integration-candidate-001/sources/stored_elastic_room_contract_candidate_v1.py": "fbdcbbfed4887074a2cb741102b4f594a975cac144845505a7ddb382b987c88e",
+    "reports/native-corrected-room-integration-candidate-001/sources/test_native_solid_room_candidate_v1.py": "f54d605ac027f5450bfe2d3a526686e65ac2fcc8f9539bb6e6d76f28e896d65f",
+    "reports/native-corrected-room-integration-candidate-001/preflight-004.log": "7e00a945223f92bbe97b616336e5ce3c6165cc1edcbb86498caf9db9092bb19f",
+    "integrations/arena/furnished_workflow_scene_v3.py": "48276d6e9a72321c069c5ba9dac6ae15dad0fd12ec3f81a45ffdbf3b6ee96bf1",
+    "labenv/native_dynamics.py": "c0cb872c31ec11e484215fc8cccbf01e8177f3aff531728c8fe752edb6ad0195",
+    "labenv/native_array_readback_v1.py": "20b458bf9efb4994756b327dd64bd4fe4a7c67faa5ccc1e77878602b0409198b",
+    "reports/native-corrected-provider-candidate-002/sources/owned_cpu_contact_jobs_candidate_v1.py": "a65dd3f1161a52bbfee17a41ecb8ac01f271948f7e193af89b899d023a087c5c",
+    "reports/native-corrected-provider-candidate-002/sources/room_cpu_contact_adapter_candidate_v1.py": "f3f42984a251a2611eb2fd9dca4a3c4fa148b89ed40ccba71264c650521a5dc5",
+    "reports/native-corrected-provider-candidate-002/sources/cpu_contact_contract_candidate_v1.py": "bacfa8949b2abb4e0b65588bbbefeeb5658feffeb9763a44ca620bd95e4eeba8",
+    "vendor/IsaacLab/source/isaaclab/isaaclab/assets/rigid_object/base_rigid_object.py": "fa3b667b8762d45b1161bfab0d13d907f064fb6f75df87e6aee266409a8f6fac",
+    "vendor/IsaacLab/source/isaaclab_physx/isaaclab_physx/assets/rigid_object/rigid_object.py": "c072c2247be1867a48590ecbfb973f222bf3ec8b97cb5f9420d23ca7cf7c8ece",
+    "vendor/IsaacLab/source/isaaclab_physx/isaaclab_physx/assets/rigid_object/rigid_object_data.py": "7dcbd7cae14b7166f2aae9c7bbe8209cf3882e6175e0a34fe5ce6b97aec57daf",
+    "vendor/IsaacLab/source/isaaclab/isaaclab/utils/math.py": "be896b1734900f5ed5751de75a8ad517f131358934f5247968bd5f905ca9cd47"
+  },
+  "scope": "Full static five-source/local SDK/provider API review plus retained24fixture/5AST records only. No test rerun, Isaac/Torch/Warp/SDK imports, scene construction, controller, provider or physical job execution.",
+  "pending_actual_admission_prerequisites": [
+    "No actual native35x30x40mm geometry/profile has been assembled. Actual zero-step source/ownership/readback qualification must precede profile assembly; analytic box fixtures are not actual SDK evidence.",
+    "Verify real cloned parent/world scales and axes, body/COM/principal-axis/inertia and support-pad/CPU-fixture coordinate alignment. Port currently reads local Cube scale and actual root/child transforms; nominal lower-surface/station geometry must be bound to an independently read actual fixture.",
+    "Validate actual contact ordering/values, complete19monitor coverage and relevant pair filtering, kinematic write/readback timing, all720USD/platen frames, clocks, selected reset/neighbors, physical grasp/balance/archive under new room timestep. No old controller or physical success is inherited.",
+    "Root will promote only new standard manifest-covered paths, qualified imports and script entry paths before future175. Reports-only candidate paths are not production admission."
+  ],
+  "positive_scope": [
+    "Solid stored-elastic J and physically acquired kg are separate from BEAR absorbed/crush energy and private source mass.",
+    "Fresh CPU job, separate native rigid custody/gravity, noncolliding saved-frame preview and512x display are explicitly disjoint rather than a two-way coupled model.",
+    "Support revisions/session/world/epoch/specimen/job lineage and post-open rechecks are explicit; no LLM/reward/empirical/full-room qualification is claimed."
+  ],
+  "SDK_steps": 0,
+  "model_calls": 0,
+  "review_fixture_executions": 0
+}
