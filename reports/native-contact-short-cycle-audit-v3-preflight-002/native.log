@@ -1,0 +1,30 @@
+test_actual_element_lumped_mass_change_with_identical_geometry_is_accepted (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_actual_element_lumped_mass_change_with_identical_geometry_is_accepted) ... ok
+test_actual_matrix_must_match_zero_step_readback_including_extra_raw_fields (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_actual_matrix_must_match_zero_step_readback_including_extra_raw_fields) ... ok
+test_constructor_cannot_hide_a_timestep_as_zero_step_readback (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_constructor_cannot_hide_a_timestep_as_zero_step_readback) ... ok
+test_correct_total_but_uniform_wrong_nodal_allocation_is_rejected (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_correct_total_but_uniform_wrong_nodal_allocation_is_rejected) ... ok
+test_exact_failed143_inputs_are_required_and_never_relabelled (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_exact_failed143_inputs_are_required_and_never_relabelled) ... ok
+test_geometry_dtype_cannot_quietly_change_with_constructor (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_geometry_dtype_cannot_quietly_change_with_constructor) ... ok
+test_immutable_physics_and_prior_operational_helpers_are_explicit (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_immutable_physics_and_prior_operational_helpers_are_explicit) ... ok
+test_old_owner143_cannot_be_substituted_for_new145 (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_old_owner143_cannot_be_substituted_for_new145) ... ok
+test_original_wrong_mass_and_bad_inverse_mass_cannot_be_relabelled (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_original_wrong_mass_and_bad_inverse_mass_cannot_be_relabelled) ... ok
+test_postterminal_absence_cannot_substitute_for_a_live_worker_frame (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_postterminal_absence_cannot_substitute_for_a_live_worker_frame) ... ok
+test_valid_but_changed_solve_order_and_hidden_topology_change_are_rejected (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_valid_but_changed_solve_order_and_hidden_topology_change_are_rejected) ... FAIL
+test_zero_preload_reference_is_reconstructed_even_if_both_raw_labels_change (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_zero_preload_reference_is_reconstructed_even_if_both_raw_labels_change) ... ok
+
+======================================================================
+FAIL: test_valid_but_changed_solve_order_and_hidden_topology_change_are_rejected (test_contact_short_cycle_audit_v3.ConstructionAuditV3Tests.test_valid_but_changed_solve_order_and_hidden_topology_change_are_rejected)
+----------------------------------------------------------------------
+ValueError: A retained actual143 construction field changed dtype: particle_colors
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sebastian/Documents/Codex/2026-10-03/i-2/autolab-sim/tests/test_contact_short_cycle_audit_v3.py", line 64, in test_valid_but_changed_solve_order_and_hidden_topology_change_are_rejected
+    with self.assertRaisesRegex(ValueError, 'may change only'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "may change only" does not match "A retained actual143 construction field changed dtype: particle_colors"
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.056s
+
+FAILED (failures=1)

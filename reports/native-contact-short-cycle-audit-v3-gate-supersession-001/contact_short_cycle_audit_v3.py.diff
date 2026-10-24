@@ -1,0 +1,70 @@
+--- unadmitted170/labenv/contact_short_cycle_audit_v3.py
++++ unadmitted171/labenv/contact_short_cycle_audit_v3.py
+@@ -75,7 +75,7 @@
+ 
+ V2_OPERATIONAL_PATH='labenv/contact_short_cycle_audit_v2.py'
+ V2_OPERATIONAL_SHA256='15c460bde574b50a5523f227b1718226d24d585418d04fb593ef776c44d7c4f8'
+-SOFTWARE='reports/software-qualification-170/qualification.json'
++SOFTWARE='reports/software-qualification-171/qualification.json'
+ OWNER='reports/development-owned-qualification-145/launch.json'
+ CONSTRUCTION='reports/native-contact-construction-cpu-001'
+ CONSTRUCTION_OWNER='reports/development-owned-qualification-144/launch.json'
+@@ -163,7 +163,7 @@
+         'Construction owner must complete normally without interruption or forced cleanup')
+     job = launch['jobs'][0]
+     require(datetime.fromisoformat(gate['supervision']['finished_utc']) <= datetime.fromisoformat(launch['created_utc']),
+-        'Construction cannot precede fresh complete software170')
++        'Construction cannot precede fresh complete software171')
+     root = archive.root
+     interpreter = str(root/'.cache/python-stability-001/install/bin/python3.12')
+     command = [interpreter, '-X', 'faulthandler', '-u',
+@@ -201,10 +201,10 @@
+     archive.copies(case['source_sha256'], campaign/'sources')
+     verify_retained143_refusal(archive, case)
+     require(case['software_gate'] == SOFTWARE and SOFTWARE in case['input_sha256'],
+-        'Construction must explicitly bind complete software170')
++        'Construction must explicitly bind complete software171')
+     gate = archive.json(SOFTWARE, case['software_gate_sha256'])
+     require(case['input_sha256'][SOFTWARE] == case['software_gate_sha256'],
+-        'Construction software170 input receipt differs')
++        'Construction software171 input receipt differs')
+     ordinary = {name: digest for name, digest in case['source_sha256'].items()
+         if Path(name).parts[0] in ('labenv', 'scripts', 'integrations')}
+     validate_software_domain(gate, ordinary)
+@@ -290,7 +290,7 @@
+     require(set(review['review_source_sha256']) == review_sources
+         and all(admission['source_sha256'].get(path) == digest == gate['source_sha256'].get(path)
+             for path, digest in review['review_source_sha256'].items()),
+-        'The actual independent constructor reviewer must match the predeclared software170 source bytes')
++        'The actual independent constructor reviewer must match the predeclared software171 source bytes')
+     for path, digest in review['input_sha256'].items():
+         archive.pin(path, digest)
+         require(admission['input_sha256'].get(path) == digest,
+@@ -317,8 +317,8 @@
+     require(len(launch.get('jobs',[]))==1 and clean_owned_exit(life),'Clean exact outer ownership required')
+     job=launch['jobs'][0]
+     outer_admission=archive.json(owner_record.parent/'admission.json')
+-    require(outer_admission['software_gate']=='reports/software-qualification-170/qualification.json',
+-        'Fresh complete software170 admission required before actual execution')
++    require(outer_admission['software_gate']=='reports/software-qualification-171/qualification.json',
++        'Fresh complete software171 admission required before actual execution')
+     gate=archive.json(outer_admission['software_gate'],outer_admission['software_gate_sha256'])
+     require(gate['status']=='passed' and gate['sources_unchanged_during_run'] is True
+         and all(gate[name]==0 for name in ('failures','errors','skipped'))
+@@ -406,14 +406,14 @@
+         archive.copies(admission['input_sha256'],campaign/'frozen')
+         archive.copies(admission['source_sha256'],campaign/'sources')
+         gate=archive.json(SOFTWARE,admission['input_sha256'].get(SOFTWARE))
+-        require(SOFTWARE in admission['input_sha256'],'Software170 must be a frozen original input')
++        require(SOFTWARE in admission['input_sha256'],'Software171 must be a frozen original input')
+         validate_software_domain(gate,admission['source_sha256'])
+         bootstrap=verify_bootstrap_binding(archive,admission,campaign)
+         check('original141_zero_step_refusal_preserved',verify_retained141_refusal(archive,admission))
+         check('original143_mass_and_missing_live_host_refusals_preserved',verify_retained143_refusal(archive,admission))
+         construction_model,construction_binding=verify_construction_binding(archive,admission,campaign,gate)
+         check('independent_zero_step_actual_construction_bound_before145',True)
+-        check('software170_ordinary_domain_and_separate_exact_native_bootstrap_bound',True)
++        check('software171_ordinary_domain_and_separate_exact_native_bootstrap_bound',True)
+         required={'labenv/contact_short_cycle_audit_v1.py','labenv/contact_short_cycle_audit_v2.py','labenv/contact_short_cycle_audit_v3.py',
+             'scripts/assess_native_contact_short_cycle_cpu_v3.py',
+             'labenv/contact_short_cycle_contract_v1.py','labenv/contact_short_cycle_construction_v3.py','scripts/probe_native_contact_short_cycle_cpu_v3.py',

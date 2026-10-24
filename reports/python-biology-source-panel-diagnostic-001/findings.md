@@ -1,0 +1,7 @@
+# One fresh biology-module diagnostic
+
+All seven `test_biology_source_panel.py` tests passed once in a fresh process using the exact isolated GCC interpreter and software bootstrap. The worker loaded no Newton, Warp or Torch Python modules, made no SDK steps or model calls, and exited cleanly. Both actual owned generations were observed alive with exact PID/start/argv/parent/cwd, and both were genuinely absent afterward. All205 executed Python-source and14 dataset/config input copies still match their original bytes.
+
+The original171 failure remains unchanged: SIGABRT and a stack-smashing diagnostic while `deepcopy` was called by `biology_acquisition.acquire`, during the fourth source-panel test. Its faulthandler list contains43 third-party Python extensions, including Torch and SciPy. This fresh explicit module listed only the two NumPy third-party extensions. That difference reflects the much narrower import context; it does not identify the corrupting component. The list also does not enumerate every dynamically loaded native library.
+
+This single run did not reproduce the crash. It does not establish stability, repair the existing runtime, or qualify the whole suite. A versioned module-isolated harness can test the same complete test inventory in separate owned processes with no retries and failure-on-signal, while preserving this explicit limitation. The held V3 constructor and matrix were not run.

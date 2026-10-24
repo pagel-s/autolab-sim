@@ -1,0 +1,20 @@
+--- prior170/scripts/probe_native_contact_construction_cpu_v3.py
++++ new171/scripts/probe_native_contact_construction_cpu_v3.py
+@@ -12,7 +12,7 @@
+ from labenv.contact_short_cycle_construction_v3 import build_model,capture_model,guard_readback
+ from scripts import probe_native_contact_short_cycle_cpu_v2 as previous
+ 
+-SOFTWARE_GATE=ROOT/'reports/software-qualification-170/qualification.json'
++SOFTWARE_GATE=ROOT/'reports/software-qualification-171/qualification.json'
+ GEOMETRY='reports/native-contact-conditioning-cpu-001/alpha-0p25/actual-model.npz'
+ REFERENCE143='reports/native-contact-short-cycle-cpu-002/substeps-64-iterations-96/actual-model.npz'
+ REFERENCE143_Q='reports/native-contact-short-cycle-cpu-002/substeps-64-iterations-96/qualification.json'
+@@ -59,7 +59,7 @@
+             or gate.get('sources_unchanged_during_run') is not True
+             or not clean_owned_exit(gate.get('supervision',{}))
+             or set(outside)!={previous.BOOTSTRAP} or outside[previous.BOOTSTRAP]!=previous.BOOTSTRAP_SHA256):
+-        raise ValueError('Fresh170 must cover every ordinary source, with only the exact independently bound native bootstrap outside it')
++        raise ValueError('Fresh171 must cover every ordinary source, with only the exact independently bound native bootstrap outside it')
+     return dict([retain(SOFTWARE_GATE,output/'frozen')])
+ 
+ 

@@ -1,0 +1,29 @@
+{
+  "status": "planned_no_observations_yet",
+  "roles": [
+    "outer",
+    "coordinator",
+    "substeps-64-iterations-96",
+    "substeps-64-iterations-192",
+    "substeps-128-iterations-96",
+    "substeps-128-iterations-192"
+  ],
+  "preterminal_paths": [
+    "reports/development-owned-qualification-143/preterminal-initial-generations.json",
+    "reports/development-owned-qualification-143/preterminal-substeps-64-iterations-96.json",
+    "reports/development-owned-qualification-143/preterminal-substeps-64-iterations-192.json",
+    "reports/development-owned-qualification-143/preterminal-substeps-128-iterations-96.json",
+    "reports/development-owned-qualification-143/preterminal-substeps-128-iterations-192.json"
+  ],
+  "postterminal_path": "reports/development-owned-qualification-143/postterminal-host.json",
+  "requirements": [
+    "Capture host /proc only under require_escalated; do not infer liveness from owner JSON alone",
+    "Every positive frame retains stat_before/stat_after, exact PID/start/PPID/argv/cwd, executable and SHA, maps, prescribed native environment subset, per-process UTC start/end",
+    "Record launch.created_utc BEFORE Popen; collect additional outer/coordinator frames during each actual worker lifetime",
+    "Retain every worker generation once observed; no preterminal or terminal proof is overwritten",
+    "After all original processes finish, genuine host observation checks all six generations absent or inactive/reused with rawstat",
+    "Manifest is written only for actual existing observation files; no planned path is treated as captured evidence"
+  ],
+  "signals_sent": 0,
+  "SDK_calls": 0
+}

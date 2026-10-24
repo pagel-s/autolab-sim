@@ -18,6 +18,8 @@ view is currently human review, not a qualified phase-decision benchmark.
 
 ## Try the evidence
 
+- **[Inside the recorded material](http://127.0.0.1:8811/):** orbit the actual CPU solver mesh, play or scrub exact load/hold/release snapshots, switch all four numerical profiles and inspect signed force plus producer-attributed work/elastic curves. The actual13.824g versus intended8g construction failure stays visible. Responsive browser checks and2601 HTTP/input/source checks passed; this read-only view does not qualify the physics or repair the unresolved long-lived runtime crash. [Guide](docs/contact-cycle-observer-v2.md).
+
 - **[Current scientific evidence view](http://127.0.0.1:8809/):** V3 shows actual biology decisions, acquired versus missing target evidence, refused/cached/new/no-new-evidence actions and the separately labelled native-room record.115 actual HTTP checks,11 browser observations and whole-suite168 passed (1,271 tests). The room's numerical failure and pending actor review stay explicit. [Guide](docs/public-evidence-observatory-v3.md).
 - **[Compact room and decision view](http://127.0.0.1:8808/):** actual137 decisions beside the explicitly separate native-room reference; responses remain expanded on refresh. V2 passed four focused HTTP tests,14 independent source checks, whole-suite167 and96 actual service checks. Its selected software record remains166. [Guide](docs/development-observatory-v2.md).
 - **[Latest actual decisions](http://127.0.0.1:8807/):** live137 records, passed software166 and explicitly separate CPU/native reference evidence. The initial92-check actual HTTP/source/ownership validation passed; scientific integrity remains unresolved while the strict terminal review is pending.

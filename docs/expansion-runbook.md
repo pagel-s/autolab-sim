@@ -6,7 +6,7 @@ This block supersedes older queue/service snapshots below. For scope and measure
 results, start with [the overall tracker](expansion-status.md).
 
 **Tested CPU runtime:** isolated-runtime qualification169 passed1285 tests with
-unchanged879-source membership/bytes and no failures/errors/skips. Independent
+unchanged898-source membership/bytes and no failures/errors/skips. Independent
 review passed16 checks and verified actual terminal generations. Earlier166 passed1235,165
 passed1204 and164 passed1191. Later source additions need fresh checks. Use the
 [explicit executable/bootstrap instructions](python-runtime-validation-2026-10-24.md)
@@ -29,6 +29,8 @@ own terminal records before claiming a result; neither inherits scientific
 success from133/134. The initial root launcher invocation omitted its explicit
 PYTHONPATH and failed at import before any owner/model started; that failure is
 retained separately from the corrected actual launch.
+
+**Latest terminal results:**137/138 completed14 real local-model choices, two historical acquisition credits and no final recommendation/abstention. Core99, strict2547 and1258 fresh observer checks passed execution integrity; DH5 remained unmeasured. Actual143 completed2160 CPU steps, but its13.824g model failed the intended8g identity gate. A missing positive host observation for one worker is also retained. New volume-lumped construction and the exact recorded-mesh replay are under fresh170 software qualification; neither inherits a physics pass from143. See[terminal biology](../reports/cfps-contract-terminal-observation-001/summary.md) and[the material replay guide](contact-cycle-observer-v1.md).
 
 Application-level scientific acceptance is specified in the
 [frontier application matrix](frontier-application-acceptance-v1.md). The new
@@ -800,3 +802,9 @@ rehearsal. Request-prefix review 002 passed 142 checks; software qualification 1
 passed 739 tests. The physical phase is still waiting after owner 038. Its request
 must not be shown as completed physics or a scientific recovery. The new guide
 includes exact journal paths and read-only prefix-assessment commands.
+
+## Recorded CPU material inspection — 24 October checkpoint
+
+Open <http://127.0.0.1:8811/> for responsive owner147. Select a numerical profile, use **Loaded snapshot**, play/pause or scrub the97 exact snapshots, and orbit the actual mesh. The four profiles retain2160 actual CPU steps. Force/work curves and the independent mass failure are different evidence layers; this is the rejected143 diagnostic, not a qualified material result. The original8810 prototype remains unchanged. See[the V2 guide](contact-cycle-observer-v2.md).
+
+Software170 completed with an observer error;171 aborted without a final test count. Do not treat either as a passing gate or relaunch either record. The new module-isolated qualifier is a separately reviewed architecture: every current module once, every1311 original ID retained, immediate fail-stop and exact source/runtime binding.172 remains pending until explicit admission. It does not establish that a long-lived interpreter is repaired. No144 construction or145 dynamics may bypass their software and independent-construction prerequisites.

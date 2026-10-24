@@ -40,7 +40,7 @@ class ParentBoundBinaryTests(unittest.TestCase):
                 parent.kill();parent.wait(timeout=5)
                 def exited():
                     try:return(Path('/proc')/str(child)/'stat').read_text().rsplit(')',1)[1].split()[0]in('Z','X')
-                    except FileNotFoundError:return True
+                    except(FileNotFoundError,ProcessLookupError):return True
                 deadline=time.monotonic()+5
                 while not exited()and time.monotonic()<deadline:time.sleep(.02)
                 self.assertTrue(exited(),'Post-exec child survived the owning parent SIGKILL')

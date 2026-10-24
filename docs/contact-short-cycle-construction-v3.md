@@ -1,0 +1,11 @@
+# Version3: create the intended volume-lumped8g specimen
+
+The completed143 matrix used2160 actual CPU steps, but none qualified: the grid API created216 full cell masses and therefore13.824g rather than8g. All143 arrays, code, numerical limits and its missing second-worker live-host frame remain unchanged. Its promising force/work diagnostics belong to that actual invalid-mass system.
+
+Version3 uses the installed `add_soft_mesh` API with exactly the same216 rest coordinates,625 tetrahedra, density, material, contact law and intended8g physical design. That API distributes each tetrahedron's mass over its incident vertices during construction. No mass or inverse mass is assigned after construction. **Actual mass and inertia change relative to the invalid143 system**; this is a physical construction correction, not merely metadata. Any change in other retained model fields, including color ordering, fails before a time step and requires explicit review.
+
+The new construction-only probe creates one actual CPU model and initializes its solver without calling `step`. It saves actual raw arrays before identity assertions. The guard checks total mass, every nodal mass, inverse mass, static geometry/material/color/initial fields and geometric COM/nodal inertia. Uniform8g mass with the wrong per-node allocation cannot pass. Continuous and nodal inertia are both retained and remain distinct.
+
+Owner144 requires a fresh172 source gate and independent review. Only an independently passed construction readback may be frozen into a proposed145 matrix. Each fresh145 model must reproduce that actual144 readback exactly before integration. The four approved numerical conditions, trajectory,2160-call ceiling, unchanged acceptance limits and raw contact evidence remain as before. Neither probe nor matrix is launched automatically by development.
+
+A successful constructor qualification establishes actual API/readback identity only. Numerical force/work convergence, rate/empirical validity, CUDA reproduction and full-room scientific execution remain separate. The native bootstrap source domain remains separately bound to actual135 CPU evidence; software172 does not thereby acquire native-bootstrap execution evidence.
